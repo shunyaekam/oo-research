@@ -2,8 +2,8 @@
   "problems": [
     {
       "problem": "bernasconi-table2",
-      "runs": 163,
-      "seconds": "138.2",
+      "runs": 164,
+      "seconds": "143.0",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -11,8 +11,8 @@
     },
     {
       "problem": "e27-schmidt",
-      "runs": 163,
-      "seconds": "162.3",
+      "runs": 164,
+      "seconds": "163.0",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -20,17 +20,17 @@
     },
     {
       "problem": "gagatsos-2026-c1",
-      "runs": 612,
-      "seconds": "1,617.7",
+      "runs": 616,
+      "seconds": "1,624.3",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
-      "outcome": "search_receipt"
+      "outcome": "bounded_result"
     },
     {
       "problem": "golay43",
-      "runs": 327,
-      "seconds": "1,183.4",
+      "runs": 329,
+      "seconds": "1,196.6",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -109,6 +109,15 @@
       "outcome": "shortlist"
     },
     {
+      "problem": "lts-mo-352675",
+      "runs": 1,
+      "seconds": "127.8",
+      "tokens": "604,075 / 4,365",
+      "coverage": "1/1",
+      "stage": "scout",
+      "outcome": "duplicate"
+    },
+    {
       "problem": "lts-oeis-a100691",
       "runs": 1,
       "seconds": "118.8",
@@ -155,8 +164,8 @@
     },
     {
       "problem": "refined-bmv",
-      "runs": 173,
-      "seconds": "482.8",
+      "runs": 174,
+      "seconds": "486.7",
       "tokens": "727,597 / 9,879",
       "coverage": "7/10",
       "stage": "search",
@@ -182,8 +191,8 @@
     },
     {
       "problem": "thomson-11",
-      "runs": 40,
-      "seconds": "11.8",
+      "runs": 41,
+      "seconds": "12.2",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -209,8 +218,8 @@
     },
     {
       "problem": "werner-endpoint",
-      "runs": 327,
-      "seconds": "365.4",
+      "runs": 329,
+      "seconds": "366.9",
       "tokens": "67,096 / 624",
       "coverage": "1/1",
       "stage": "search",
@@ -328,6 +337,19 @@
       "measured_uncached_input": 47276,
       "measured_output": 3920,
       "measured_hosted_seconds": 98.589,
+      "lifetime_local_tactic_seconds": 0
+    },
+    {
+      "problem": "mo-352675",
+      "board_accepted_at": null,
+      "board_outcome": null,
+      "first_logged_worker_attempt": "2026-11-28T20:25:44.779+00:00",
+      "observed_hours_to_credit": null,
+      "hosted_calls": 1,
+      "calls_with_usage": 1,
+      "measured_uncached_input": 61355,
+      "measured_output": 4365,
+      "measured_hosted_seconds": 126.907,
       "lifetime_local_tactic_seconds": 0
     },
     {
