@@ -109,8 +109,10 @@ def run():
                [sys.executable,"checks/transport_polygon.py","advance"])
     search("refined-bmv", "checks/bmv_search.py", ['bmv-three-level'],
            [sys.executable,"checks/bmv_search.py","advance"])
-    search("bernasconi-table2", "checks/finite_spins.py", ['finite-spins'],
-           [sys.executable,"checks/finite_spins.py","advance"],timeout=180)
+    from checks.finite_spins import pending_jobs
+    if pending_jobs(RUNTIME / "campaign/finite-spins"):
+        search("bernasconi-table2", "checks/finite_spins.py", ["finite-spins"],
+               [sys.executable,"checks/finite_spins.py","advance"],timeout=180)
     call([sys.executable,"checks/scrutiny.py"])
     call([sys.executable,"formal/replay.py"])
     search("gagatsos-2026-c1", "excited_pairs.py", ['fock-pairs/excited'],

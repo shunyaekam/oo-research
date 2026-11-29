@@ -6,7 +6,6 @@ from math import comb
 from pathlib import Path
 import sys
 
-import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -39,7 +38,12 @@ def job_id(n, seed):
     return f"chain-{n}-" + (seed.lower() if seed else "global")
 
 
+def pending_jobs(directory):
+    return [job for job in JOBS if not (directory / (job_id(*job[:2]) + ".json")).is_file()]
+
+
 def energies(states):
+    import numpy as np
     # Direct sum of spin products for each displacement; no periodic wrapping.
     total = np.zeros(len(states), dtype=np.int64)
     for k in range(1, states.shape[1]):
@@ -102,6 +106,7 @@ def escape_barrier(original, n, scores):
 
 
 def solve(n, seed, baseline):
+    import numpy as np
     masks = [(1 << (n-k))-1 for k in range(1, n)]
     original = int(seed, 16) >> ((-n) % 4) if seed else 0
     if seed and (len(seed) != (n+3)//4 or int(seed, 16) != original << ((-n) % 4)

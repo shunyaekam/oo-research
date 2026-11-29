@@ -13,3 +13,9 @@ Order by the cost of obtaining **decisive evidence**. Record the original questi
 | Park exhausted methods | Bernasconi and Maxwell board formalization | The thirteen published spin seeds already have completed radius-three checks. Reopen for a different neighborhood or a new target energy. The Maxwell board attempt is a known theorem with repeated timeouts. Resume with a newly checked intermediate lemma or materially different proof. |
 
 Give a ready proof challenge first access to the existing hourly scout when eligible. Let the Mac run the longer searches in the background. Compare strategies by independently checked original questions per week and measured time/tokens to each one. Keep public benchmark acceptances in their own tally. [Worker ledger](../campaign/research-methods.md)
+
+## First short experiments
+
+A new Golay routine reduced repeated binary parities by changing input and output bases. All 128 deterministic seeds prepared the signed target under the existing checker. The best used 49 CNOTs (seed 43), above the published 44 and the target 43. Stop this greedy version here. Replay with Python 3.12. [Parity search](../checks/golay/parity_synthesis.py)
+
+A separate optical scan fixed the relative amplitudes to finite Fock projections of phase-locked rotational cat states. It tested 36 states across three rotation orders and two quadrature grids. The largest ratio on either grid was 0.839232 rounded upward; the same state gave 0.839088 on the finer grid. The threshold is one. No candidate qualified for rigorous integration. These finite projections and samples leave other states open. [Optical scan](../checks/rotation_cat_screen.py)

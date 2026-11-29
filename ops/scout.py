@@ -37,6 +37,8 @@ def pending(root):
         receipt = root/"campaign/scouting"/("audit-"+key+".json")
         if not receipt.exists():
             return dict(candidate, question=candidate["title"], candidate_note=note), receipt
+    parked_file = root/"discovery/parked-board-methods.json"
+    parked = load(parked_file) if parked_file.exists() else {}
     cards=load(root/"discovery/targets.json")
     admitted={source_key(c["source"]) for c in cards}
     catalogue_links={source_key(url) for c in cards for url in c["evidence_checked"]}
@@ -117,6 +119,12 @@ def pending(root):
     for _,lead in sorted(pool,key=order):
         if source_key(lead["source"]) in admitted:
             continue
+        stop = parked.get(lead["source"])
+        if stop and not lead.get("checked_helper"):
+            # Catalogue and intake aliases carry no frozen theorem. Only the
+            # scored queue can demonstrate that the declaration has changed.
+            if lead.get("listed_status") != "scored-proof" or fingerprint(lead["question"]) == stop["statement_hash"]:
+                continue
         identity=([lead["catalogue"],lead["id"],lead["question"],lead["listed_status"]] if "catalogue" in lead
                   else [lead["source"],lead["question"]])
         key=fingerprint(identity)[:24]
