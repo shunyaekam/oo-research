@@ -1,16 +1,29 @@
 'use strict';
 
-// The graph is built from the same subject and feed data used by the inspector.
 const inks = ['#347fa1','#3a9087','#6879a6','#628b6b','#8473a5','#508caa','#9a795e','#657c82'];
+const turn = 2 * Math.PI;
+const limit = (number, min, max) => Math.max(min, Math.min(number, max));
+
 function researchGraph(fields, selected) {
   const nodes = [{key:'notebook', type:'core', label:'Research', tint:'#4f7387'}];
-  fields.forEach((field,index) => {
-    const key = field.dataset.field, tint = inks[index % inks.length];
-    nodes.push({key:'q-'+key,type:'topic',parent:'notebook',tint,label:field.querySelector('h2').textContent,title:field.querySelector('h2').textContent,group:'field',id:key,branch:selected===key});
-    const papers = [...field.querySelectorAll('.paper')];
-    papers.forEach(p => nodes.push({key:'p-'+p.id,type:'record',parent:'q-'+key,tint,title:p.querySelector('.read').textContent,group:'paper',id:p.id,active:location.hash==='#note/'+p.id || location.hash==='#'+p.id}));
-    const work = fieldRecords(key,'records');
-    if (work.length) nodes.push({key:'live-'+key,type:'record',parent:'q-'+key,tint,title:work.length+' published notebook records',group:'records',id:key,active:selected===key && (location.hash.startsWith('#field/') || location.hash==='#records' || location.hash==='#rounds')});
+  fields.forEach((field, index) => {
+    const id = field.dataset.field, tint = inks[index % inks.length];
+    const parent = 'q-' + id;
+    const title = field.querySelector('h2').textContent;
+    nodes.push({key:parent,type:'topic',parent:'notebook',tint,label:title,title,group:'field',id,branch:selected===id});
+    for (const paper of field.querySelectorAll('.paper')) {
+      nodes.push({key:'p-'+paper.id,type:'record',parent,tint,title:paper.querySelector('.read').textContent,group:'paper',id:paper.id,
+        active:location.hash==='#note/'+paper.id || location.hash==='#'+paper.id});
+    }
+    for (const note of field.querySelectorAll('.research-note')) {
+      nodes.push({key:'n-'+note.id,type:'record',parent,tint,title:note.querySelector('.note-source').textContent,
+        group:'research-note',id:note.id,active:location.hash==='#research-note/'+note.id});
+    }
+    const work = fieldRecords(id,'records');
+    if (work.length) {
+      nodes.push({key:'live-'+id,type:'record',parent,tint,title:work.length+' published notebook records',group:'records',id,
+        active:selected===id && (location.hash.startsWith('#field/') || location.hash==='#records' || location.hash==='#rounds')});
+    }
   });
   return nodes;
 }
@@ -24,158 +37,327 @@ class ResearchMap {
     this.choose = choose;
     this.nodes = [];
     this.time = 0;
-    this.motion = document.getElementById('motion');
+    this.home = {yaw:-.13,pitch:.14};
+    this.view = {...this.home};
+    this.target = {...this.home};
+    const motion = document.getElementById('motion');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    this.paused = reduced.matches;
     this.setMotion = paused => {
       this.paused = paused;
-      this.motion.setAttribute('aria-pressed',String(paused));
-      this.motion.setAttribute('aria-label',paused ? 'Resume diagram motion' : 'Pause diagram motion');
-      this.motion.title = this.motion.getAttribute('aria-label');
-      this.motion.textContent = paused ? 'Resume flow' : 'Pause flow';
+      motion.setAttribute('aria-pressed',String(paused));
+      motion.textContent = paused ? 'Resume flow' : 'Pause flow';
       document.body.classList.toggle('paused',paused);
       this.restart();
     };
-    this.motion.addEventListener('click',() => this.setMotion(!this.paused));
-    reduced.addEventListener('change',e => this.setMotion(e.matches));
+    motion.addEventListener('click',() => this.setMotion(!this.paused));
+    reduced.addEventListener('change',event => this.setMotion(event.matches));
     document.addEventListener('visibilitychange',() => this.restart());
     this.resize = new ResizeObserver(() => {
       this.width = section.clientWidth;
       this.height = section.clientHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1,2);
+      this.compact = this.width < 660 || this.height < 305;
+      this.canOrbit = this.width >= 278 && this.height >= 350;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       this.canvas.width = Math.round(this.width * dpr);
       this.canvas.height = Math.round(this.height * dpr);
       this.ctx?.setTransform(dpr,0,0,dpr,0,0);
-      this.layout();
-      this.restart();
+      this.setViewMode();
     });
+    this.motionControls = document.getElementById('map-camera');
+    this.viewMode = document.getElementById('map-mode');
+    this.viewMode.onclick = () => {
+      this.preferList = !this.isList;
+      this.setViewMode();
+    };
+    this.bindCamera();
     this.resize.observe(section);
-    this.setMotion(this.paused);
+    this.setMotion(reduced.matches);
   }
+
+  setViewMode() {
+    this.isList = this.compact && (!this.canOrbit || this.preferList);
+    this.isOverview = this.compact && !this.isList;
+    this.section.classList.toggle('compact-map',!!this.isList);
+    this.section.classList.toggle('overview-map',!!this.isOverview);
+    this.section.tabIndex = this.isList ? -1 : 0;
+    if (this.isList) this.section.removeAttribute('aria-describedby');
+    else this.section.setAttribute('aria-describedby','map-instructions');
+    this.motionControls.hidden = this.compact;
+    document.getElementById('motion').hidden = this.compact;
+    this.viewMode.hidden = !this.compact || !this.canOrbit;
+    this.viewMode.textContent = this.isList ? 'Orbit view' : 'List view';
+    this.layout();
+    this.restart();
+  }
+
+  bindCamera() {
+    const controls = {ArrowLeft:[-.17,0],ArrowRight:[.17,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]};
+    const rotate = direction => {
+      const [yaw,pitch] = controls[direction];
+      this.orbit(this.target.yaw+yaw,this.target.pitch+pitch);
+    };
+    const reset = () => this.orbit(this.home.yaw,this.home.pitch);
+    this.motionControls.querySelector('[data-camera=left]').onclick = () => rotate('ArrowLeft');
+    this.motionControls.querySelector('[data-camera=right]').onclick = () => rotate('ArrowRight');
+    this.motionControls.querySelector('[data-camera=reset]').onclick = reset;
+    this.section.addEventListener('keydown', event => {
+      if (this.isList || event.target !== this.section || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (Object.hasOwn(controls,event.key)) rotate(event.key);
+      else if (event.key === 'Home') reset();
+      else return;
+      event.preventDefault();
+    });
+    this.section.addEventListener('pointerdown', event => {
+      if (this.isList || event.button !== 0 || event.target.closest('.vertex')) return;
+      this.drag = {id:event.pointerId,x:event.clientX,y:event.clientY,...this.target};
+      this.section.setPointerCapture(event.pointerId);
+      this.section.classList.add('orbiting');
+    });
+    this.section.addEventListener('pointermove', event => {
+      if (this.drag?.id !== event.pointerId) return;
+      this.orbit(this.drag.yaw+(event.clientX-this.drag.x)*.0045, this.drag.pitch+(event.clientY-this.drag.y)*.0045);
+    });
+    const end = () => {
+      this.drag = null;
+      this.section.classList.remove('orbiting');
+    };
+    this.section.addEventListener('lostpointercapture',end);
+  }
+
+  orbit(yaw,pitch) {
+    this.target.yaw = limit(yaw, -.41, .41);
+    this.target.pitch = limit(pitch, -.36, .36);
+    this.restart();
+  }
+
+  makeControl(node) {
+    const core = node.type === 'core';
+    const element = document.createElement(core ? 'a' : 'button');
+    element.dataset.key = node.key;
+    element.setAttribute('aria-haspopup','dialog');
+    element.style.setProperty('--tint',node.tint);
+    if (core) {
+      element.href = '#rounds';
+      const img = document.createElement('img');
+      img.src = 'site/assets/torus.png';
+      img.alt = '';
+      element.append(img);
+    } else {
+      element.type = 'button';
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      element.append(dot);
+      element.addEventListener('click',() => this.choose(node.group,node.id,element));
+    }
+    const label = document.createElement('span');
+    label.className = 'label';
+    element.append(label);
+    return element;
+  }
+
   update(fields,selected) {
     const nodes = researchGraph(fields,selected);
     const signature = JSON.stringify(nodes);
     if (signature === this.signature) return;
     this.signature = signature;
-    const focused = this.layer.contains(document.activeElement) && document.activeElement.dataset.key;
-    this.nodes = nodes;
-    this.layer.replaceChildren();
-    for (const n of nodes) {
-      const core = n.type === 'core';
-      const el = document.createElement(core ? 'a' : 'button');
-      n.el = el;
-      el.className = ['vertex',n.type,n.group === 'paper' ? 'paper-node' : '',n.branch ? 'branch' : '',n.active ? 'active' : ''].join(' ');
-      el.dataset.key = n.key;
-      el.style.setProperty('--tint',n.tint);
-      if (core) {
-        el.href = '#rounds';
-        const img = document.createElement('img');
-        img.src = 'site/assets/torus.png';
-        img.alt = '';
-        el.append(img);
-      } else {
-        el.type = 'button';
-        el.setAttribute('aria-pressed',String(!!n.active));
-        const dot = document.createElement('span');
-        dot.className = 'dot';
-        el.append(dot);
-        el.addEventListener('click',() => this.choose(n.group,n.id));
+    const existing = new Map(this.nodes.map(node => [node.key,node.el]));
+    const parents = new Map();
+    for (const node of nodes) {
+      const element = existing.get(node.key) || this.makeControl(node);
+      existing.delete(node.key);
+      node.el = element;
+      element.className = ['vertex',node.type,node.group === 'paper' ? 'paper-node' : '',node.group === 'research-note' ? 'note-node' : '',node.branch ? 'branch' : '',node.active ? 'active' : ''].filter(Boolean).join(' ');
+      element.title = node.type === 'core' ? 'Open research notebook' : node.title;
+      element.setAttribute('aria-label',element.title);
+      element.lastElementChild.textContent = node.label || node.title;
+      if (node.type === 'topic') {
+        const group = element.parentElement || document.createElement('div');
+        group.className = 'map-cluster';
+        group.style.setProperty('--cluster',node.tint);
+        if (!element.isConnected) {
+          group.append(element);
+          this.layer.append(group);
+        }
+        parents.set(node.key,group);
+      } else if (!element.isConnected) {
+        (parents.get(node.parent) || this.layer).append(element);
       }
-      el.title = core ? 'Open research notebook' : n.title;
-      el.setAttribute('aria-label',el.title);
-      if (n.label || n.type === 'record') {
-        const label = document.createElement('span');
-        label.className = 'label';
-        label.textContent = n.label || n.title;
-        el.append(label);
-      }
-      this.layer.append(el);
     }
+    for (const element of existing.values()) element.remove();
+    this.nodes = nodes;
     this.layout();
-    if (focused) this.nodes.find(n => n.key === focused)?.el.focus({preventScroll:true});
     this.restart();
   }
+
   layout() {
     if (!this.width || !this.height || !this.nodes.length) return;
-    const w = this.width, h = this.height, cx = w * .5, cy = h * .49;
-    const root = this.nodes[0], topics = this.nodes.filter(n => n.type === 'topic');
-    Object.assign(root,{x:cx,y:cy,phase:0});
-    topics.forEach((n,i) => {
-      const angle = -Math.PI / 2 + .17 + i * 2*Math.PI/topics.length;
-      if (w < 550) {
+    const [root] = this.nodes;
+    const topics = this.nodes.filter(node => node.type === 'topic');
+    const sector = turn / topics.length;
+    this.rx = Math.max(140, (this.width-115)*.48);
+    this.ry = Math.max(82, (this.height-87)*.48);
+    this.distance = Math.max(610, this.rx*2.6);
+    const depth = this.isOverview ? 58 : Math.min(150, this.ry*.94);
+    const place = (node, angle, radius, z) => {
+      node.x = this.rx * radius * Math.cos(angle);
+      node.y = this.ry * radius * Math.sin(angle);
+      node.z = z;
+    };
+    Object.assign(root,{x:0,y:0,z:depth*.4,phase:0});
+    topics.forEach((topic,index) => {
+      const angle = -Math.PI / 2 + .19 + index * sector;
+      const phase = index + 1;
+      place(topic,angle,.72+(.045*Math.cos(phase*2.4)),depth*Math.cos(phase*2.15)*.67);
+      topic.phase = phase;
+      if (this.isOverview) {
         const rows = Math.ceil(topics.length / 2);
-        const side = i < rows ? -1 : 1, row = i % rows;
-        Object.assign(n,{angle:side < 0 ? Math.PI : 0,x:cx+side*.31*w,y:h*(row+.5)/rows,phase:i+1});
-      } else Object.assign(n,{angle, x:cx + .32*w*Math.cos(angle), y:cy + .32*h*Math.sin(angle),phase:i+1});
-    });
-    for (const parent of [root,...topics]) {
-      const children = this.nodes.filter(n => n.type === 'record' && n.parent === parent.key);
-      children.forEach((n,i) => {
-        const spacing = Math.min(.97, 2*Math.PI/children.length);
-        const angle = (parent.angle ?? -.78) + (i-(children.length-1)/2)*spacing;
-        const rx = parent === root ? .18*w : Math.min(.12*w,100);
-        const ry = parent === root ? .17*h : Math.min(.10*h,75);
-        n.x = Math.max(22,Math.min(w-22,parent.x + rx*Math.cos(angle)));
-        n.y = Math.max(31,Math.min(h-20,parent.y + ry*Math.sin(angle)));
-        n.el.dataset.tooltipX = n.x < 100 ? 'left' : n.x > w-100 ? 'right' : 'center';
-        n.el.dataset.tooltipY = n.y < 90 ? 'below' : 'above';
-        n.phase = parent.phase*4+i+1;
+        const lane = index < rows ? -1 : 1;
+        const row = index % rows;
+        topic.x = this.width * lane * (.29 + .019*Math.sin(phase*2.2));
+        topic.y = this.ry * (2 * (row+.5)/rows - 1);
+        if (lane === 1) topic.y += 12;
+        return;
+      }
+      const children = this.nodes.filter(node => node.parent === topic.key);
+      const outside = Math.ceil(children.length / 2);
+      children.forEach((node,i) => {
+        const inner = i >= outside;
+        const count = inner ? children.length - outside : outside;
+        const lane = inner ? i - outside : i;
+        const offset = ((lane+.5) / count - .5) * sector * .88;
+        place(node,angle+offset,inner ? .45 : .98,
+          topic.z+depth*(inner ? -.6 : .6)*Math.sin((i+1)*2.4));
+        node.phase = phase*4+i+1;
       });
-    }
-    const byKey = new Map(this.nodes.map(n => [n.key,n]));
-    this.edges = this.nodes.slice(1).map(n => [byKey.get(n.parent),n]);
+    });
+    this.visibleNodes = this.isOverview ? [root,...topics] : this.nodes;
+    const byKey = new Map(this.visibleNodes.map(node => [node.key,node]));
+    this.edges = this.visibleNodes.slice(1).map(node => [byKey.get(node.parent),node]);
   }
+
   restart() {
     cancelAnimationFrame(this.frame);
     this.last = 0;
-    if (document.hidden || !this.edges) return;
+    if (this.isList || !this.edges) return;
+    if (this.paused || document.hidden) Object.assign(this.view,this.target);
     this.paint();
-    if (!this.paused) this.frame = requestAnimationFrame(t => this.tick(t));
-  }
-  tick(now) {
-    if (!this.last || now-this.last >= 32) {
-      this.time += this.last ? Math.min(now-this.last,100)/1000 : 0;
-      this.last = now;
-      this.paint();
+    if (!this.paused && !document.hidden && !document.getElementById('drawer').open && this.needsFrame()) {
+      this.frame = requestAnimationFrame(time => this.tick(time));
     }
-    this.frame = requestAnimationFrame(t => this.tick(t));
   }
+
+  needsFrame() {
+    return !this.isOverview || Math.abs(this.view.yaw-this.target.yaw) + Math.abs(this.view.pitch-this.target.pitch) > .001;
+  }
+
+  tick(now) {
+    const delta = this.last ? Math.min(now-this.last,50) : 16;
+    this.last = now;
+    const ease = 1 - Math.exp(-delta/120);
+    this.view.yaw += (this.target.yaw-this.view.yaw)*ease;
+    this.view.pitch += (this.target.pitch-this.view.pitch)*ease;
+    if (!this.isOverview) this.time += delta/1000;
+    this.paint();
+    if (this.needsFrame()) this.frame = requestAnimationFrame(time => this.tick(time));
+  }
+
+  separateRecords() {
+    const nodes = this.visibleNodes;
+    for (let pass=0;pass<5;pass++) {
+      for (let i=0;i<nodes.length;i++) {
+        const node = nodes[i];
+        if (node.type !== 'record') continue;
+        const a = node.position;
+        for (let j=0;j<nodes.length;j++) {
+          const other = nodes[j];
+          if (i === j || (j > i && other.type === 'record')) continue;
+          const b = other.position;
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const gap = Math.hypot(dx,dy);
+          const minimum = other.type === 'core' ? 49 : 24;
+          if (gap >= minimum) continue;
+          const adjustment = (minimum-gap) * (other.type === 'record' ? .5 : 1);
+          const sx = gap < .01 ? adjustment : adjustment*dx/gap;
+          const sy = gap < .01 ? 0 : adjustment*dy/gap;
+          a.x += sx;
+          a.y += sy;
+          if (other.type === 'record') {
+            b.x -= sx;
+            b.y -= sy;
+          }
+        }
+      }
+    }
+  }
+
   paint() {
     const ctx = this.ctx, t = this.time;
-    for (const n of this.nodes) {
-      const drift = n.type === 'core' ? 0 : n.type === 'topic' ? 2 : 3.2;
-      n.px = n.x + drift*Math.sin(t*.46+n.phase);
-      n.py = n.y + drift*Math.cos(t*.39+2*n.phase);
-      n.el.style.left = n.px + 'px';
-      n.el.style.top = n.py + 'px';
+    const yaw = this.view.yaw, pitch = this.view.pitch;
+    const sx = Math.sin(pitch), cx = Math.cos(pitch), sy = Math.sin(yaw), cy = Math.cos(yaw);
+    const project = (x,y,z) => {
+      const horizontal = x*cy + z*sy;
+      const depth = z*cy - x*sy;
+      const vertical = y*cx - depth*sx;
+      const zCamera = y*sx + depth*cx;
+      const scale = this.distance/(this.distance-zCamera);
+      return {x:this.width*.5+horizontal*scale,y:this.height*.49+vertical*scale,scale};
+    };
+    for (const node of this.visibleNodes) {
+      const drift = this.paused || this.isOverview || node.type === 'core' ? 0 : node.type === 'topic' ? 3 : 5;
+      node.position = project(node.x,node.y,node.z + drift*Math.sin(t*.8+node.phase));
+    }
+    if (!this.isOverview) this.separateRecords();
+    for (const node of this.visibleNodes) {
+      const position = node.position;
+      const x = limit(position.x,20,this.width-20), y = limit(position.y,22,this.height-40);
+      position.x = x;
+      position.y = y;
+      node.el.style.setProperty('--x',x+'px');
+      node.el.style.setProperty('--y',y+'px');
+      node.el.style.setProperty('--scale',position.scale);
+      node.el.style.zIndex = Math.round(position.scale*100);
+      node.el.dataset.tooltipX = x < 105 ? 'left' : x > this.width-105 ? 'right' : 'center';
+      node.el.dataset.tooltipY = y < 90 ? 'below' : 'above';
     }
     if (!ctx) return;
     ctx.clearRect(0,0,this.width,this.height);
-    for (const [a,b] of this.edges) {
-      const dx = b.px-a.px, dy = b.py-a.py;
-      const bend = b.type === 'topic' ? .23 : -.18;
-      const kx = (a.px+b.px)/2-dy*bend, ky = (a.py+b.py)/2+dx*bend;
-      const lit = b.branch || b.active;
+    for (const radius of [.44,.72,.99]) {
       ctx.beginPath();
-      ctx.moveTo(a.px,a.py);
-      ctx.quadraticCurveTo(kx,ky,b.px,b.py);
-      ctx.strokeStyle = b.tint;
-      ctx.lineWidth = lit ? 1.95 : b.type === 'topic' ? 1.25 : .95;
-      ctx.globalAlpha = lit ? .88 : .48;
+      for (let i=0;i<=72;i++) {
+        const angle = i*turn/72;
+        const {x,y} = project(this.rx*radius*Math.cos(angle),this.ry*radius*Math.sin(angle),-68);
+        if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = .53;
+      ctx.strokeStyle = '#cad8e1';
       ctx.stroke();
-      const progress = (t*(lit ? .15 : .085) + b.phase*.287)%1;
-      const point = p => [(1-p)**2*a.px+2*(1-p)*p*kx+p*p*b.px,(1-p)**2*a.py+2*(1-p)*p*ky+p*p*b.py];
-      if (!this.paused) {
-        for (let i=4;i>=0;i--) {
-          const p = progress-i*.012;
-          if (p < 0) continue;
-          const [x,y] = point(p);
-          ctx.beginPath();
-          ctx.arc(x,y,lit ? 2.75-i*.28 : 1.65-i*.16,0,2*Math.PI);
-          ctx.fillStyle = b.tint;
-          ctx.globalAlpha = (lit ? .95 : .62)*(1-i/5);
-          ctx.fill();
-        }
+    }
+    for (const [parent,node] of this.edges) {
+      const a = parent.position, b = node.position;
+      const bend = node.type === 'topic' ? .16 : -.09;
+      const control = project((parent.x+node.x)/2-(node.y-parent.y)*bend,
+        (parent.y+node.y)/2+(node.x-parent.x)*bend,(parent.z+node.z)/2+20);
+      const lit = node.branch || node.active;
+      ctx.beginPath();
+      ctx.moveTo(a.x,a.y);
+      ctx.quadraticCurveTo(control.x,control.y,b.x,b.y);
+      ctx.strokeStyle = node.tint;
+      ctx.lineWidth = b.scale*(lit ? 1.75 : node.type === 'topic' ? 1.25 : 1);
+      ctx.globalAlpha = lit ? .9 : .48;
+      ctx.stroke();
+      if (this.paused || this.isOverview) continue;
+      const progress = (t*(lit ? .15 : .095) + node.phase*.287)%1;
+      const point = p => [(1-p)**2*a.x+2*(1-p)*p*control.x+p*p*b.x,(1-p)**2*a.y+2*(1-p)*p*control.y+p*p*b.y];
+      for (let i=3;i>=0;i--) {
+        const p = progress-i*.015;
+        if (p < 0) continue;
+        const [x,y] = point(p);
+        ctx.beginPath();
+        ctx.arc(x,y,b.scale*(2.2-i*.32),0,turn);
+        ctx.fillStyle = node.tint;
+        ctx.globalAlpha = (lit ? .95 : .68)*(1-i/4);
+        ctx.fill();
       }
     }
     ctx.globalAlpha = 1;

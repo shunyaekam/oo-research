@@ -3,6 +3,7 @@
 const el = id => document.getElementById(id);
 const fields = [...document.querySelectorAll('.field')];
 const paperRows = [...document.querySelectorAll('.field .paper')];
+const researchNotes = [...document.querySelectorAll('.field .research-note')];
 const notes = el('paper-notes').content;
 const feed = new AtlasFeed();
 const labels = {questions:'Questions', records:'Work log', rounds:'Rounds'};
@@ -10,9 +11,8 @@ const notebookURL = 'https://github.com/shunyaekam/oo-research/blob/research/cam
 const ownerFields = new Map();
 const displayDate = new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
 const dateText = date => Number.isFinite(Date.parse(date)) ? displayDate.format(new Date(date)) : '';
-let pages = [], page = 0, frame = 0, chosenRow = null, activeView = '';
+let chosenRow = null, activeView = '', mapOpener = null;
 const dialog = el('drawer');
-el('mapboard').after(dialog);
 function make(tag, text, cls) {
   const item = document.createElement(tag);
   if (text) item.textContent = text;
@@ -36,6 +36,12 @@ function fieldRecords(key,group) {
 function noteFor(paper) { return notes.querySelector('article[data-paper="'+CSS.escape(paper.id)+'"]'); }
 let map;
 function layout() { if (map) map.update(fields,el('subject').value); }
+function updateInventory() {
+  const open = feed.rows.questions.filter(question=>question.status==='under_investigation').length;
+  const counts = [paperRows.length+' papers',researchNotes.length+' notes'];
+  if (feed.timestamp) counts.push(open+' open '+(open===1?'question':'questions'));
+  el('inventory').textContent=counts.join(' · ');
+}
 function prepField(field) {
   const key=field.dataset.field;
   for(const id of field.dataset.questions.split(' ').filter(Boolean)) ownerFields.set(id,key);
@@ -48,8 +54,7 @@ function dispatchFeed() {
   document.body.classList.toggle('quiet',!fresh);
   const prefixes={loading:'Connecting…',remote:'Last publication',snapshot:'Saved snapshot',offline:'Feed unavailable · last seen',unavailable:'Feed unavailable'};
   status.textContent = prefixes[feed.state]+(stamp?' · '+stamp:'');
-  const open = feed.rows.questions.filter(q=>q.status==='under_investigation').length;
-  el('inventory').textContent=paperRows.length+' papers'+(feed.timestamp?' · '+open+' open questions':'');
+  updateInventory();
   fields.forEach(field=>{
     const key=field.dataset.field, work=fieldRecords(key,'records'), questions=fieldRecords(key,'questions');
     const branch=field.querySelector('.feed-branch'), a=branch.querySelector('a');
@@ -64,25 +69,38 @@ function dispatchFeed() {
   layout();
   if(dialog.open && activeView==='feed') showRoute(false);
 }
-function panel(kind,title,spatial=false) {
+function panel(kind,title) {
+  const newTitle = el('dialog-title').textContent !== title;
   el('dialog-kind').textContent=kind;
   el('dialog-title').textContent=title;
   el('drawer-body').replaceChildren();
-  if(dialog.open && dialog.classList.contains('spatial') !== spatial) dialog.close();
-  dialog.classList.toggle('spatial',spatial);
-  if(!dialog.open) { if(spatial) dialog.show(); else dialog.showModal(); }
+  if (!dialog.open) {
+    dialog.showModal();
+    el('close').focus({preventScroll:true});
+    map.restart();
+  }
+  if (newTitle) {
+    dialog.scrollTop = 0;
+    el('close').focus({preventScroll:true});
+  }
   return el('drawer-body');
 }
 function closePanel() {
-  if(dialog.open)dialog.close();
+  const wasOpen = dialog.open;
+  if (wasOpen) dialog.close();
   activeView='';
   fields.forEach(f=>f.classList.remove('selected'));
   el('subject').value=''; layout();
-  document.body.classList.remove('inspecting');
+  if (wasOpen) {
+    const opener = mapOpener?.isConnected ? mapOpener : el('nodes').querySelector('.core');
+    opener?.focus({preventScroll:true});
+    map.restart();
+  }
+  mapOpener = null;
 }
 function notebookPanel(key,group) {
   const field=fieldByKey(key);
-  const body=panel(field?'Subject notebook':'Live notebook',field?fieldName(field):'Research notebook',true);
+  const body=panel(field?'Subject notebook':'Live notebook',field?fieldName(field):'Research notebook');
   activeView='feed';
   const modes = field ? ['questions','records'] : ['rounds','questions','records'];
   if(field && group==='questions' && !fieldRecords(key,'questions').length) group='records';
@@ -103,7 +121,6 @@ function notebookPanel(key,group) {
   const selected = key || (row ? ownerFields.get(owner) || 'notebook' : null);
   fields.forEach(f=>f.classList.toggle('selected',f.dataset.field===selected));
   if(selected) el('subject').value=selected;
-  document.body.classList.add('inspecting');
   layout();
   const readout=make('section');
   readout.setAttribute('aria-live','polite');
@@ -122,6 +139,16 @@ function notebookPanel(key,group) {
     }
     body.append(list);
   }
+  if (field?.querySelector('.note-source')) {
+    body.append(make('h3','Research notes'));
+    const list=make('ul',null,'field-papers');
+    for (const source of field.querySelectorAll('.note-source')) {
+      const item=make('li');
+      item.append(link(source.textContent,'#research-note/'+source.closest('.research-note').id));
+      list.append(item);
+    }
+    body.append(list);
+  }
   const arrows=make('div',null,'arrows');
   function arrow(label,delta){
     const btn=make('button',delta<0?'←':'→');btn.type='button';btn.dataset.control=delta<0?'prev':'next';btn.setAttribute('aria-label',label);
@@ -137,16 +164,28 @@ function notebookPanel(key,group) {
 }
 function showNote(paper) {
   activeView='paper';
-  fields.forEach(f=>f.classList.toggle('selected',f===paper.closest('.field')));
+  const field = selectSubject(paper);
   const source=paper.querySelector('.read');
-  el('subject').value=paper.closest('.field').dataset.field;
-  document.body.classList.add('inspecting'); layout();
-  const body=panel(fieldName(paper.closest('.field')),source.textContent,true);
+  const body=panel(fieldName(field),source.textContent);
   body.append(link('Read paper',source.href,'paper-go'));
   const note=noteFor(paper).cloneNode(true);
   note.querySelectorAll('details').forEach(d=>d.open=true);
   note.querySelectorAll('a[href="#'+paper.id+'"]').forEach(a=>a.remove());
   body.append(note);
+}
+function selectSubject(row) {
+  const field = row.closest('.field');
+  fields.forEach(f => f.classList.toggle('selected',f===field));
+  el('subject').value=field.dataset.field;
+  layout();
+  return field;
+}
+function showResearchNote(row) {
+  activeView='research-note';
+  selectSubject(row);
+  const source = row.querySelector('.note-source');
+  const body = panel(['Research note',row.dataset.status].filter(Boolean).join(' · '),source.textContent);
+  body.append(link('Read research note',source.href,'paper-go'),row.querySelector('template').content.cloneNode(true));
 }
 function findPanel() {
   activeView='find';
@@ -183,17 +222,23 @@ function showRoute(reset=true) {
   const hash=location.hash.slice(1),parts=hash.split('/');
   const focused=document.activeElement?.dataset?.control;
   if(reset)chosenRow=null;
-  document.body.classList.remove('inspecting');
   if(parts[0]==='field' && fieldByKey(parts[1]))notebookPanel(parts[1],parts[2]==='records'?'records':'questions');
   else if(Object.hasOwn(labels,hash))notebookPanel(null,hash);
   else if(hash==='find' || ((!hash||hash==='catalogue') && /[?&](q|area|method)=/.test(location.search)))findPanel();
   else if(hash==='verification'){
     activeView='verification';panel('Research map','Verification').append(el('verification-note').content.cloneNode(true));
   }else{
+    const researchNote=parts[0]==='research-note' && researchNotes.find(n=>n.id===parts[1]);
     const paper=paperRows.find(p=>p.id===(parts[0]==='note'?parts[1]:hash));
-    if(paper)showNote(paper);else closePanel();
+    if(researchNote)showResearchNote(researchNote);
+    else if(paper)showNote(paper);
+    else closePanel();
   }
-  if(!reset && focused)dialog.querySelector('[data-control="'+CSS.escape(focused)+'"]:not(:disabled)')?.focus({preventScroll:true});
+  if (focused && activeView==='feed') {
+    const control = dialog.querySelector('[data-control="'+CSS.escape(focused)+'"]:not(:disabled)');
+    const alternative = dialog.querySelector('.arrows button:not(:disabled)');
+    (control || alternative || el('close')).focus({preventScroll:true});
+  }
 }
 function dismiss() {
   const url=new URL(location.href);url.hash='';
@@ -202,25 +247,23 @@ function dismiss() {
 }
 document.body.classList.add('enhanced','quiet');
 fields.forEach(prepField);
-map = new ResearchMap(el('mapboard'),(group,id)=>{
-  if(group==='field') { el('subject').value=id; location.hash='field/'+id+'/questions'; layout(); }
-  else if(group==='records') { el('subject').value=id; location.hash='field/'+id+'/records'; layout(); }
-  else location.hash='note/'+id;
+map = new ResearchMap(el('mapboard'),(group,id,control)=>{
+  mapOpener = control;
+  if(group==='field') location.hash='field/'+id+'/questions';
+  else if(group==='records') location.hash='field/'+id+'/records';
+  else location.hash=(group==='research-note'?'research-note/':'note/')+id;
 });
-el('subject').onchange=()=>{const subject=el('subject').value; if(subject) location.hash='field/'+subject+'/questions'; else dismiss();};
+el('subject').onchange=()=>{const subject=el('subject').value; if(subject) { mapOpener=el('subject'); location.hash='field/'+subject+'/questions'; } else dismiss();};
+document.addEventListener('click',event=>{
+  if (dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const anchor = event.target.closest('a[href^="#"]');
+  if (anchor) mapOpener = anchor;
+});
 el('close').onclick=dismiss;
 dialog.addEventListener('cancel',event=>{event.preventDefault();dismiss();});
-dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)dismiss();}});
-document.addEventListener('keydown',e=>{
-  if (document.querySelector('dialog.lab-navigation[open]')) return;
-  if (e.key==='Escape' && dialog.open && dialog.classList.contains('spatial')) {
-    e.preventDefault(); dismiss(); return;
-  }
+dialog.addEventListener('keydown',e=>{
   if(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !['ArrowLeft','ArrowRight'].includes(e.key) || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
   if(dialog.open && activeView==='feed'){e.preventDefault();dialog.querySelector('[data-control="'+(e.key==='ArrowLeft'?'prev':'next')+'"]')?.click();}
 });
-el('motion').hidden=false;
 window.addEventListener('hashchange',()=>showRoute());
-new ResizeObserver(layout).observe(el('mapboard'));
-document.fonts.ready.then(layout);
-showRoute();layout();feed.addEventListener('change',dispatchFeed);feed.start();
+showRoute();layout();updateInventory();feed.addEventListener('change',dispatchFeed);feed.start();

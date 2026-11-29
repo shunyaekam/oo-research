@@ -1,0 +1,227 @@
+.research-plot {
+  --plot-ink: #172024;
+  --plot-muted: #555f64;
+  --plot-rule: #d8e0e1;
+  --plot-grid: #e4ebed;
+  --plot-accent: #075f58;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 26%);
+  gap: .8rem clamp(1rem, 3vw, 2.8rem);
+  color: var(--plot-ink);
+}
+.research-plot__chart {
+  padding: .8rem 1.4rem .65rem .85rem;
+  background: linear-gradient(150deg, #f3f8f7, #fbfcfc 76%);
+  border: 1px solid var(--plot-rule);
+  border-radius: .7rem;
+}
+.research-plot__field {
+  position: relative;
+  height: clamp(9rem, 36vh, 23rem);
+  margin: .95rem .35rem 1.75rem 2.75rem;
+  border-left: 1px solid #8d9b9c;
+  border-bottom: 1px solid #8d9b9c;
+}
+.research-plot__axis {
+  font-size: .82rem;
+  color: var(--plot-muted);
+}
+.research-plot__axis--x { text-align: center; margin-left: 2.75rem; }
+.research-plot__tick {
+  position: absolute;
+  pointer-events: none;
+  color: var(--plot-muted);
+  font: .68rem/1 var(--mono);
+}
+.research-plot__tick--x {
+  inset-block: 0;
+  border-left: 1px solid var(--plot-grid);
+}
+.research-plot__tick--x span {
+  position: absolute;
+  top: calc(100% + .62rem);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.research-plot__tick--y {
+  inset-inline: 0;
+  border-top: 1px solid var(--plot-grid);
+}
+.research-plot__tick--y span {
+  position: absolute;
+  right: calc(100% + .45rem);
+  transform: translateY(-50%);
+}
+.research-plot__point {
+  position: absolute;
+  transform: translate(-50%, 50%);
+  width: 1.65rem;
+  height: 1.65rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  color: var(--plot-accent);
+  background: transparent;
+  cursor: pointer;
+}
+.research-plot__mark {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: .62rem;
+  height: .62rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  color: #516770;
+  background: #fcfdfd;
+}
+.research-plot__mark[data-tier="1"] {
+  border-radius: 1px;
+  color: #087266;
+  background: currentColor;
+}
+.research-plot__mark[data-tier="2"] {
+  border-radius: 1px;
+  color: #105f83;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.research-plot__mark[data-tier="3"] {
+  border: 0;
+  border-radius: 0;
+  color: #72542e;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.research-plot [data-verified] > .research-plot__mark {
+  outline: 1px solid var(--plot-accent);
+  outline-offset: 2px;
+}
+.research-plot__point:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  z-index: 1;
+  border-color: currentColor;
+  background: #e4f1ee;
+}
+.research-plot__point:focus-visible,
+.research-plot__target:focus-visible {
+  outline: 2px solid var(--plot-ink);
+  outline-offset: 2px;
+}
+.research-plot__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .9rem;
+  padding: .65rem 0 0;
+  color: var(--plot-muted);
+  font-size: .78rem;
+}
+.research-plot__legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .42rem;
+}
+.research-plot__legend strong { color: var(--plot-ink); }
+.research-plot__aside {
+  display: grid;
+  align-content: start;
+  gap: .95rem;
+}
+.research-plot__detail {
+  min-width: 0;
+  padding: .1rem 0 0 .85rem;
+  border-left: 2px solid var(--plot-accent);
+  overflow-wrap: anywhere;
+}
+.research-plot h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.research-plot__readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  margin: .7rem 0 .55rem;
+}
+.research-plot__readings dt { color: var(--plot-muted); font-size: .75rem; }
+.research-plot__readings dd {
+  margin: .25rem 0 0;
+  font: .84rem/1.25 var(--mono);
+}
+.research-plot p { margin: .32rem 0; }
+.research-plot__assessment, .research-plot__outcome, .research-plot__rate, .research-plot__shelf {
+  font-size: .85rem;
+  line-height: 1.4;
+}
+.research-plot__outcome a { color: var(--plot-accent); text-underline-offset: .15em; }
+.research-plot__outcome small { display: block; color: var(--plot-muted); }
+.research-plot__shelf {
+  border-block-start: 1px solid var(--plot-rule);
+  padding-block-start: .75rem;
+}
+.research-plot__shelf p, .research-plot__empty, .research-plot__note { color: var(--plot-muted); }
+.research-plot__shelf strong { display: inline-block; margin: .25rem 0; }
+.research-plot__targets { list-style: none; padding: 0; margin: 0 0 .35rem; }
+.research-plot__target {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 1.85rem;
+  width: 100%;
+  padding: .24rem .4rem;
+  border: 1px solid transparent;
+  border-radius: .25rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.research-plot__target:is(:hover, [aria-pressed="true"]) {
+  background: #eaf3f1;
+  border-color: #c8dfda;
+}
+.research-plot__shelf summary { cursor: pointer; }
+.research-plot__note {
+  grid-column: 1 / -1;
+  font-size: .83rem;
+  line-height: 1.35;
+}
+@media (max-width: 730px) {
+  .research-plot { grid-template-columns: minmax(0, 1fr); }
+  .research-plot__chart { padding-right: 1.05rem; }
+  .research-plot__field {
+    height: clamp(8.5rem, 26vh, 15rem);
+    margin-left: 2.3rem;
+  }
+  .research-plot__axis--x { margin-left: 2.3rem; }
+  .research-plot__target { min-height: 2.25rem; }
+}
+.research-plot__chart-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .3rem .7rem;
+}
+.research-plot__axis-selector {
+  max-width: 100%;
+  min-height: 1.85rem;
+  padding: .15rem .35rem;
+  border: 1px solid #9cacab;
+  border-radius: .28rem;
+  background: #fff;
+  color: var(--plot-ink);
+  font: inherit;
+  font-size: .78rem;
+}
+.research-plot__axis-selector:focus-visible {
+  outline: 2px solid var(--plot-ink);
+  outline-offset: 2px;
+}
+@media (max-width: 730px) {
+  .research-plot__axis-selector { min-height: 2.15rem; }
+}

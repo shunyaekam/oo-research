@@ -1,0 +1,344 @@
+{
+  "hosted_rates": {
+    "lts-Arxiv.2607.27197.maxwell_conjecture.variants.three_charges.R1.H1": {
+      "samples": 1,
+      "output_tokens": 3220,
+      "hosted_seconds": 88.382455
+    },
+    "lts-Erdos1164.erdos_1164.R1.H2.R1.H1": {
+      "samples": 2,
+      "output_tokens": 8904,
+      "hosted_seconds": 248.628073
+    },
+    "lts-Erdos1165.erdos_1165.R1.H1": {
+      "samples": 1,
+      "output_tokens": 4634,
+      "hosted_seconds": 145.676261
+    },
+    "lts-Erdos1165.erdos_1165.R1.H2": {
+      "samples": 1,
+      "output_tokens": 4374,
+      "hosted_seconds": 142.552313
+    },
+    "lts-Erdos1166.erdos_1166.variants.dembo_peres_rosen_zeitouni.R1.H2": {
+      "samples": 1,
+      "output_tokens": 3149,
+      "hosted_seconds": 90.597209
+    },
+    "lts-OpenQuantumProblem23.hasSICPOVM_68.R1.H1": {
+      "samples": 2,
+      "output_tokens": 10876,
+      "hosted_seconds": 336.249892
+    },
+    "lts-mo-338936": {
+      "samples": 1,
+      "output_tokens": 3920,
+      "hosted_seconds": 98.588862
+    },
+    "lts-mo-352675": {
+      "samples": 1,
+      "output_tokens": 4365,
+      "hosted_seconds": 126.906947
+    },
+    "lts-oeis-a100691": {
+      "samples": 1,
+      "output_tokens": 4195,
+      "hosted_seconds": 118.061794
+    },
+    "lts-oeis-a284230": {
+      "samples": 1,
+      "output_tokens": 2527,
+      "hosted_seconds": 90.674563
+    },
+    "oqp:A13": {
+      "samples": 1,
+      "output_tokens": 1837,
+      "hosted_seconds": 57.12719
+    },
+    "oqp:A27": {
+      "samples": 1,
+      "output_tokens": 2077,
+      "hosted_seconds": 65.763216
+    },
+    "oqp:A42": {
+      "samples": 1,
+      "output_tokens": 2654,
+      "hosted_seconds": 108.568609
+    },
+    "oqp:A43": {
+      "samples": 2,
+      "output_tokens": 3937,
+      "hosted_seconds": 144.212849
+    },
+    "refined-bmv": {
+      "samples": 7,
+      "output_tokens": 9879,
+      "hosted_seconds": 361.421066
+    },
+    "werner-endpoint": {
+      "samples": 1,
+      "output_tokens": 624,
+      "hosted_seconds": 25.834953
+    }
+  },
+  "research_revision": "c48aaff0aa31043d23fab9de3854918c100b6e92",
+  "research_updated_at": "2026-11-28T23:57:21-05:00",
+  "methods": {
+    "problems": [
+      {
+        "problem": "bernasconi-table2",
+        "runs": 198,
+        "seconds": "207.6",
+        "tokens": "\u2014",
+        "coverage": "\u2014",
+        "stage": "search",
+        "outcome": "no_new_receipt"
+      },
+      {
+        "problem": "e27-schmidt",
+        "runs": 200,
+        "seconds": "331.9",
+        "tokens": "\u2014",
+        "coverage": "\u2014",
+        "stage": "search",
+        "outcome": "search_receipt"
+      },
+      {
+        "problem": "gagatsos-2026-c1",
+        "runs": 751,
+        "seconds": "2,225.1",
+        "tokens": "\u2014",
+        "coverage": "\u2014",
+        "stage": "search",
+        "outcome": "bounded_result"
+      },
+      {
+        "problem": "golay43",
+        "runs": 401,
+        "seconds": "2,837.5",
+        "tokens": "\u2014",
+        "coverage": "\u2014",
+        "stage": "search",
+        "outcome": "search_receipt"
+      },
+      {
+        "problem": "lts-Arxiv.2607.27197.maxwell_conjecture.variants.three_charges.R1.H1",
+        "runs": 1,
+        "seconds": "88.7",
+        "tokens": "337,260 / 3,220",
+        "coverage": "1/1",
+        "stage": "scout",
+        "outcome": "prior_resolution"
+      },
+      {
+        "problem": "lts-Arxiv.2607.27197.maxwell_conjecture.variants.three_equal_magnitudes",
+        "runs": 11,
+        "seconds": "1,753.6",
+        "tokens": "\u2014",
+        "coverage": "0/8",
+        "stage": "scout",
+        "outcome": "timeout"
+      },
+      {
+        "problem": "lts-Erdos1164.erdos_1164.R1.H2.R1.H1",
+        "runs": 3,
+        "seconds": "489.7",
+        "tokens": "878,620 / 8,904",
+        "coverage": "2/3",
+        "stage": "scout",
+        "outcome": "timeout"
+      },
+      {
+        "problem": "lts-Erdos1165.erdos_1165.R1.H1",
+        "runs": 1,
+        "seconds": "146.0",
+        "tokens": "975,341 / 4,634",
+        "coverage": "1/1",
+        "stage": "scout",
+        "outcome": "prior_resolution"
+      },
+      {
+        "problem": "lts-Erdos1165.erdos_1165.R1.H2",
+        "runs": 1,
+        "seconds": "143.0",
+        "tokens": "842,263 / 4,374",
+        "coverage": "1/1",
+        "stage": "scout",
+        "outcome": "prior_resolution"
+      },
+      {
+        "problem": "lts-Erdos1166.erdos_1166.variants.dembo_peres_rosen_zeitouni.R1.H2",
+        "runs": 1,
+        "seconds": "91.9",
+        "tokens": "494,151 / 3,149",
+        "coverage": "1/1",
+        "stage": "scout",
+        "outcome": "prior_resolution"
+      },
+      {
+        "problem": "lts-OpenQuantumProblem23.hasSICPOVM_68.R1.H1",
+        "runs": 2,
+        "seconds": "338.0",
+        "tokens": "996,404 / 10,876",
+        "coverage": "2/2",
+        "stage": "scout",
+        "outcome": "insufficient_evidence"
+      },
+      {
+        "problem": "lts-mo-338936",
+        "runs": 1,
+        "seconds": "98.8",
+        "tokens": "263,468 / 3,920",
+        "coverage": "1/1",
+        "stage": "scout",
+        "outcome": "shortlist"
+      },
+      {
+        "problem": "lts-mo-352675",
+        "runs": 1,
+        "seconds": "127.8",
+        "tokens": "604,075 / 4,365",
+        "coverage": "1/1",
+        "stage": "scout",
+        "outcome": "duplicate"
+      },
+      {
+        "problem": "lts-oeis-a100691",
+        "runs": 1,
+        "seconds": "118.8",
+        "tokens": "371,812 / 4,195",
+        "coverage": "1/1",
+        "stage": "scout",
+        "outcome": "prior_resolution"
+      },
+      {
+        "problem": "lts-oeis-a284230",
+        "runs": 2,
+        "seconds": "111.1",
+        "tokens": "185,342 / 2,527",
+        "coverage": "1/2",
+        "stage": "scout",
+        "outcome": "shortlist"
+      },
+      {
+        "problem": "oqp:A13",
+        "runs": 1,
+        "seconds": "57.6",
+        "tokens": "198,280 / 1,837",
+        "coverage": "1/1",
+        "stage": "scout",
+        "outcome": "shortlist"
+      },
+      {
+        "problem": "oqp:A27",
+        "runs": 1,
+        "seconds": "66.6",
+        "tokens": "233,142 / 2,077",
+        "coverage": "1/1",
+        "stage": "scout",
+        "outcome": "shortlist"
+      },
+      {
+        "problem": "oqp:A42",
+        "runs": 1,
+        "seconds": "109.2",
+        "tokens": "360,540 / 2,654",
+        "coverage": "1/1",
+        "stage": "scout",
+        "outcome": "shortlist"
+      },
+      {
+        "problem": "oqp:A43",
+        "runs": 2,
+        "seconds": "145.8",
+        "tokens": "509,988 / 3,937",
+        "coverage": "2/2",
+        "stage": "scout",
+        "outcome": "shortlist"
+      },
+      {
+        "problem": "refined-bmv",
+        "runs": 210,
+        "seconds": "520.5",
+        "tokens": "727,597 / 9,879",
+        "coverage": "7/10",
+        "stage": "search",
+        "outcome": "no_new_receipt"
+      },
+      {
+        "problem": "support-enumeration",
+        "runs": 25,
+        "seconds": "1,153.3",
+        "tokens": "\u2014",
+        "coverage": "\u2014",
+        "stage": "search",
+        "outcome": "search_receipt"
+      },
+      {
+        "problem": "thomson-10",
+        "runs": 50,
+        "seconds": "22.8",
+        "tokens": "\u2014",
+        "coverage": "\u2014",
+        "stage": "search",
+        "outcome": "bound_checked"
+      },
+      {
+        "problem": "thomson-11",
+        "runs": 50,
+        "seconds": "19.4",
+        "tokens": "\u2014",
+        "coverage": "\u2014",
+        "stage": "search",
+        "outcome": "bound_checked"
+      },
+      {
+        "problem": "thomson-13",
+        "runs": 50,
+        "seconds": "22.8",
+        "tokens": "\u2014",
+        "coverage": "\u2014",
+        "stage": "search",
+        "outcome": "bound_checked"
+      },
+      {
+        "problem": "thomson-14",
+        "runs": 50,
+        "seconds": "29.2",
+        "tokens": "\u2014",
+        "coverage": "\u2014",
+        "stage": "search",
+        "outcome": "bound_checked"
+      },
+      {
+        "problem": "werner-endpoint",
+        "runs": 401,
+        "seconds": "530.1",
+        "tokens": "67,096 / 624",
+        "coverage": "1/1",
+        "stage": "search",
+        "outcome": "bounded_result"
+      }
+    ]
+  },
+  "certificates": {
+    "wei-12-3-4": {
+      "title": "What is the minimum possible maximum generator weight of a binary [[12,3,4]] stabilizer code, over all codes and generating sets?",
+      "file": "wei-12-3-4.json",
+      "source": "https://arxiv.org/html/2601.19848v2#S7.T2",
+      "kind": "full_optimum"
+    },
+    "wei-12-4-4": {
+      "title": "What is the minimum possible maximum generator weight of a binary [[12,4,4]] stabilizer code, over all codes and generating sets?",
+      "file": "wei-12-4-4.json",
+      "source": "https://arxiv.org/html/2601.19848v2#S7.T2",
+      "kind": "full_optimum"
+    },
+    "wei-10-2-4": {
+      "title": "What is the minimum possible maximum generator weight of a binary [[10,2,4]] stabilizer code, over all codes and generating sets?",
+      "file": "wei-10-2-4.json",
+      "source": "https://arxiv.org/html/2601.19848v2#S7.T2",
+      "kind": "full_optimum"
+    }
+  }
+}
