@@ -2,74 +2,58 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>oo research · Lab results</title>
-<meta name="description" content="Three exact limits for quantum error checks, five improved sphere packings, and the open questions behind the next result.">
-<meta property="og:title" content="oo research · Lab results"><meta property="og:description" content="Explore what the lab proved, what it improved, and what is still under review.">
+<title>Discoveries · oo research</title>
+<meta name="description" content="Explore the lab’s published findings, one interactive experiment at a time.">
+<meta property="og:title" content="Discoveries · oo research"><meta property="og:description" content="Quantum error checks, sphere packings and other published results, with interactive figures and evidence.">
 <meta property="og:image" content="https://shunyaekam.github.io/oo-research/site/assets/research-preview.png?v=map4">
 <link rel="icon" href="site/assets/oo-mark.png?v=torus"><link rel="stylesheet" href="site/discoveries.css?v=white-view">
-<script src="site/discoveries.js?v=lab-results" defer></script><script src="site/sphere.js" defer></script>
-<link rel="stylesheet" href="site/flowly.css?v=edition3"><link rel="stylesheet" href="site/navigation.css?v=glass2"><script defer src="site/navigation.js?v=metrics"></script><script defer src="site/flowly.js"></script><link rel="stylesheet" href="site/lab-results.css?v=1"></head>
+<script defer src="site/discovery-exhibits.js?v=gallery3"></script><script src="site/discoveries.js?v=gallery3" defer></script><script src="site/sphere.js" defer></script>
+<link rel="stylesheet" href="site/flowly.css?v=edition3"><link rel="stylesheet" href="site/navigation.css?v=glass2"><script defer src="site/navigation.js?v=metrics"></script><script defer src="site/flowly.js"></script><link rel="stylesheet" href="site/discovery-exhibits.css?v=gallery3"><link rel="stylesheet" href="site/gallery.css?v=gallery3"></head>
 <body>
 <header class="lab-header"><a class="lab-mark home-wordmark" href="./" aria-label="oo research home"><img width="42" height="42" src="site/assets/torus.png" alt=""><span>oo research</span></a>
 <nav aria-label="Lab navigation"><a href="catalogue.html">Research map</a></nav>
 </header>
-<main id="discoveries" aria-label="Lab results">
-<section class="lab-overview" data-result="results" aria-labelledby="overview-title">
-<div class="lead-result">
-<div class="lead-copy">
-<p class="result-kind">Proved · Quantum error correction</p>
-<h1 id="overview-title">We cut a quantum error check from 8 qubits to 7.</h1>
-<p>Our code stores four qubits of information in twelve physical qubits. Its largest check touches seven qubits. Wei and colleagues listed eight and proved six impossible at the same level of protection. Seven is the exact minimum.</p>
-<a class="lead-action" href="papers/distance-four/">Read the proof</a> <a class="lead-secondary" href="#code">Explore the code</a>
-</div>
-<details class="casebook" open><summary>How small can the largest check be?</summary>
-<p>Three exact answers for distance-four quantum codes.</p>
-<table><thead><tr><th scope="col">Physical qubits</th><th scope="col">Qubits stored</th><th scope="col">Largest check</th></tr></thead>
-<tbody>
-<tr><td>12</td><td>4</td><td><a href="certificates/wei-12-4-4.json" aria-label="Check the seven-qubit certificate for the 12-qubit code storing four qubits"><strong>7</strong> qubits</a></td></tr>
-<tr><td>12</td><td>3</td><td><a href="certificates/wei-12-3-4.json" aria-label="Check the six-qubit certificate for the 12-qubit code storing three qubits"><strong>6</strong> qubits</a></td></tr>
-<tr><td>10</td><td>2</td><td><a href="certificates/wei-10-2-4.json" aria-label="Check the six-qubit certificate for the 10-qubit code storing two qubits"><strong>6</strong> qubits</a></td></tr>
-</tbody></table>
-</details>
-</div>
-<div class="results-digest">
-<a href="papers/sphere-packing/"><span class="result-kind">Improved · Sphere packing</span><h2>Five better ways to space points on a sphere</h2><p>Each arrangement puts its closest pair farther apart than the matching entry in Cohn’s November 25 table.</p></a>
-<a href="papers/missing-disk-record/"><span class="result-kind">Disproved · Lattice walks</span><h2>A disk holds 13 sites, but a walk stops at 12 steps</h2><p>This gives a counterexample to a proposed link between two counting sequences.</p></a>
-<a href="catalogue.html#research-note/scrooge-entropy-tail"><span class="result-kind">Under review · Quantum circuits</span><h2>Can rare circuits break the Scrooge prediction?</h2><p>We found a candidate exception. Its proof is under review.</p></a>
-</div>
-</section>
-<section class="result" data-result="lattice" hidden aria-labelledby="lattice-title">
-<div class="description"><h1 id="lattice-title">Thirteen sites.<br>Twelve steps.</h1>
-<p class="claim">A disk on the triangular lattice reaches its thirteenth site before a self-avoiding walk can take its thirteenth step. The six outer tips force a loop around the center.</p>
+<main id="discoveries" aria-label="Research discoveries" aria-roledescription="carousel">
+<section class="result" data-result="code" data-label="Quantum error checks" aria-labelledby="code-title">
+<div class="description"><p class="field">Quantum error correction · Exact optimum</p>
+<h1 id="code-title">We cut a quantum error check from 8 qubits to 7.</h1>
+<p class="claim">Our code stores four qubits of information in twelve physical qubits. Wei and colleagues listed an eight-qubit check and ruled out six. We built a code that reaches seven at the same level of protection.</p>
+<div class="paper-links"><a class="source" href="papers/distance-four/">Read the proof</a><a class="record" href="catalogue.html#research-note/capped-check-weight">The 54-touch follow-up</a></div></div>
+<figure class="code-experiment">
+<div class="qubit-scene"><div class="qubit-tray"><div id="code-grid" role="img" aria-label="Check 3 touches 7 of 12 physical qubits"><span class="qubit" data-op="Z"><i>Z</i><small>1</small></span><span class="qubit" data-op="X"><i>X</i><small>2</small></span><span class="qubit" data-op="X"><i>X</i><small>3</small></span><span class="qubit" data-op="X"><i>X</i><small>4</small></span><span class="qubit" data-op="I"><i>·</i><small>5</small></span><span class="qubit" data-op="X"><i>X</i><small>6</small></span><span class="qubit" data-op="X"><i>X</i><small>7</small></span><span class="qubit" data-op="I"><i>·</i><small>8</small></span><span class="qubit" data-op="X"><i>X</i><small>9</small></span><span class="qubit" data-op="I"><i>·</i><small>10</small></span><span class="qubit" data-op="I"><i>·</i><small>11</small></span><span class="qubit" data-op="I"><i>·</i><small>12</small></span></div></div></div>
+<figcaption><div class="check-readout"><span id="check-caption" aria-live="polite">Check 3 of 8 · 7 qubits touched</span> <button id="next-check" aria-label="Show next error check">Next check</button></div>
+<div class="experiment-options"><div class="switch" role="group" aria-label="Qubits stored"><button data-k="1" aria-pressed="false">Store 1</button><button data-k="3" aria-pressed="false">Store 3</button><button data-k="4" aria-pressed="true">Store 4</button></div><a class="record" id="certificate" href="certificates/wei-12-4-4.json">Certificate</a></div></figcaption>
+</figure></section>
+<section class="result" data-result="lattice" data-label="Lattice walks" hidden aria-labelledby="lattice-title">
+<div class="description"><p class="field">Lattice walks · Counterexample</p><h1 id="lattice-title">We fit 13 sites in a disk. A walk stops at 12 steps.</h1>
+<p class="claim">A disk on the triangular lattice reaches its thirteenth site before a self-avoiding walk can take its thirteenth step. The six outer tips force a loop around the center. This breaks the proposed match between two counting sequences.</p>
 <div class="measurement"><span>Squared radius</span><output>3</output></div>
 <a class="source" href="papers/missing-disk-record/">Read result <span aria-hidden="true">↗</span></a></div>
 <figure id="lattice-figure"><svg viewBox="0 0 200 180" role="img" aria-labelledby="disk-title"><title id="disk-title">The 13 sites in a triangular lattice disk. Six outer tips have two neighbors each.</title><circle class="boundary" cx="100" cy="90" r="77.942"/><line class="rim" x1="32.500" y1="51.029" x2="55.000" y2="90.000"/><line class="rim" x1="32.500" y1="51.029" x2="77.500" y2="51.029"/><line class="rim" x1="32.500" y1="128.971" x2="55.000" y2="90.000"/><line class="rim" x1="32.500" y1="128.971" x2="77.500" y2="128.971"/><line class="inside" x1="55.000" y1="90.000" x2="77.500" y2="51.029"/><line class="inside" x1="55.000" y1="90.000" x2="77.500" y2="128.971"/><line class="inside" x1="55.000" y1="90.000" x2="100.000" y2="90.000"/><line class="rim" x1="77.500" y1="51.029" x2="100.000" y2="12.058"/><line class="inside" x1="77.500" y1="51.029" x2="100.000" y2="90.000"/><line class="inside" x1="77.500" y1="51.029" x2="122.500" y2="51.029"/><line class="rim" x1="100.000" y1="12.058" x2="122.500" y2="51.029"/><line class="inside" x1="77.500" y1="128.971" x2="100.000" y2="90.000"/><line class="rim" x1="77.500" y1="128.971" x2="100.000" y2="167.942"/><line class="inside" x1="77.500" y1="128.971" x2="122.500" y2="128.971"/><line class="inside" x1="100.000" y1="90.000" x2="122.500" y2="51.029"/><line class="inside" x1="100.000" y1="90.000" x2="122.500" y2="128.971"/><line class="inside" x1="100.000" y1="90.000" x2="145.000" y2="90.000"/><line class="inside" x1="122.500" y1="51.029" x2="145.000" y2="90.000"/><line class="rim" x1="122.500" y1="51.029" x2="167.500" y2="51.029"/><line class="rim" x1="100.000" y1="167.942" x2="122.500" y2="128.971"/><line class="inside" x1="122.500" y1="128.971" x2="145.000" y2="90.000"/><line class="rim" x1="122.500" y1="128.971" x2="167.500" y2="128.971"/><line class="rim" x1="145.000" y1="90.000" x2="167.500" y2="51.029"/><line class="rim" x1="145.000" y1="90.000" x2="167.500" y2="128.971"/><circle class="site" cx="32.500" cy="51.029" r="3.7"/><circle class="site" cx="32.500" cy="128.971" r="3.7"/><circle class="site" cx="55.000" cy="90.000" r="3.7"/><circle class="site" cx="77.500" cy="51.029" r="3.7"/><circle class="site" cx="100.000" cy="12.058" r="3.7"/><circle class="site" cx="77.500" cy="128.971" r="3.7"/><circle class="origin" cx="100.000" cy="90.000" r="3.7"/><circle class="site" cx="122.500" cy="51.029" r="3.7"/><circle class="site" cx="100.000" cy="167.942" r="3.7"/><circle class="site" cx="122.500" cy="128.971" r="3.7"/><circle class="site" cx="145.000" cy="90.000" r="3.7"/><circle class="site" cx="167.500" cy="51.029" r="3.7"/><circle class="site" cx="167.500" cy="128.971" r="3.7"/></svg><figcaption><div class="switch" aria-label="Lattice view"><button data-lattice="sites" aria-pressed="true">Sites</button><button data-lattice="cycle" aria-pressed="false">Forced cycle</button></div><span id="lattice-caption" aria-live="polite">13 sites in the disk</span></figcaption></figure></section>
-<section class="result" data-result="packing" hidden aria-labelledby="packing-title">
+<section class="result" data-result="packing" data-label="Sphere packing" hidden aria-labelledby="packing-title">
 <div class="description">
-<h1 id="packing-title">418 points on<br>a sphere.</h1>
-<p class="claim">Our closest pair improves on Cohn’s November 25, 2026 entry.</p>
+<p class="field">Sphere packing · Improved constructions</p><h1 id="packing-title">We spaced points farther apart in five sphere packings.</h1>
+<p class="claim">Turn the 418-point sphere and compare its closest pair with the prior arrangement. In all five cases our minimum separation beats the corresponding entry in Cohn’s November 25, 2026 table.</p>
 <div class="measurement"><span>Minimum angle</span><output id="angle">10.3789768°</output></div>
 <a class="source" href="papers/sphere-packing/">Read paper <span aria-hidden="true">↗</span></a>
 </div>
 <figure><div class="scene-lens"><canvas id="sphere" tabindex="0" data-coordinates="papers/sphere-packing/coordinates.json" aria-label="Sphere with 418 points. Drag or use arrow keys to rotate." aria-describedby="pair"></canvas></div>
-<figcaption><div class="switch"><button id="prior" aria-pressed="false">Previous</button><button id="ours" aria-pressed="true">Ours</button></div><button class="focus-pair" id="center" aria-label="Center the closest pair"><i></i><span id="pair">Centers 12 and 26</span></button></figcaption></figure></section>
-<section class="result" data-result="code" aria-labelledby="code-title" hidden>
-<div class="description"><h1 id="code-title">One more qubit.<br>One heavier check.</h1>
-<p class="claim">At distance four, encoding a fourth logical qubit in twelve physical qubits raises the optimal check weight from six to seven.</p>
-<div class="measurement"><span>Optimal check weight</span><output id="optimum">7 qubits</output></div>
-<a class="source" href="papers/distance-four/">Read paper <span aria-hidden="true">↗</span></a></div>
-<figure><div class="code-figure"><div id="code-grid" aria-label="Each row is one check. Letters show Pauli operators on the qubits it touches."></div></div>
-<figcaption><div class="switch" aria-label="Logical qubits"><button data-k="3" aria-pressed="false">3 logical</button><button data-k="4" aria-pressed="true">4 logical</button></div><a class="record" id="certificate" href="certificates/wei-12-4-4.json">Certificate ↗</a></figcaption></figure></section>
-<section class="result" data-result="census" aria-labelledby="census-title" hidden>
-<div class="description"><h1 id="census-title">3,990 parents.<br>One polynomial.</h1>
-<p class="claim">Every binary [[10,2,d ≥ 4]] stabilizer code has the same weight distribution.</p>
+<figcaption><div class="switch"><button id="prior" aria-pressed="false">Prior packing</button><button id="ours" aria-pressed="true">Ours</button></div><button class="focus-pair" id="center" aria-label="Center the closest pair"><i></i><span id="pair">Centers 12 and 26</span></button></figcaption></figure></section>
+<section class="result" data-result="census" data-label="Code census" aria-labelledby="census-title" hidden>
+<div class="description"><p class="field">Quantum error correction · Exhaustive census</p><h1 id="census-title">We ruled out five-qubit checks for a ten-qubit code.</h1>
+<p class="claim">We checked 3,990 parent graph states. Every binary stabilizer code that stores two qubits in ten at distance four or higher has the same weight distribution. Its lightest nontrivial checks touch six qubits.</p>
 <div class="measurement"><span>Weight enumerator</span><output class="polynomial">1 + 90z⁶ + 135z⁸ + 30z¹⁰</output></div>
 <a class="source" href="papers/distance-four/">Read paper <span aria-hidden="true">↗</span></a></div>
 <figure><div class="histogram" role="img" aria-label="Counts of stabilizers by weight. Weight zero: 1. Six: 90. Eight: 135. Ten: 30. All other weights have zero.">
 <div style="--h:0.75%"><b>1</b><i></i><small>0</small></div><div style="--h:66.67%"><b>90</b><i></i><small>6</small></div><div style="--h:100%"><b>135</b><i></i><small>8</small></div><div style="--h:22.22%"><b>30</b><i></i><small>10</small></div></div>
 <figcaption><span>Stabilizer weight</span><a class="record" href="certificates/wei-10-2-4.json">Census certificate ↗</a></figcaption></figure></section>
-<noscript><style>.lead-secondary{display:none}</style></noscript>
+<noscript><p class="fallback">Browse the <a href="catalogue.html">papers and research notes</a>.</p></noscript>
 </main>
-<footer><nav class="overview-links" aria-label="Explore the lab"><a href="catalogue.html">All papers &amp; open questions</a><a href="metrics/">Research metrics</a></nav><nav hidden id="selector" aria-label="Choose a discovery"><a href="#results">Lab results</a><a href="#lattice">Lattice walks</a><a href="#packing">Packing</a><a href="#code">Check weight</a><a href="#census">Code census</a></nav></footer>
-
+<footer class="deck-footer"><nav class="deck" aria-label="Slideshow controls" hidden>
+<button id="prev-slide" aria-label="Previous discovery" title="Previous discovery">‹</button>
+<button id="choose-slide" aria-haspopup="dialog" aria-controls="discovery-index" title="Choose a discovery"><span id="slide-number"></span><span id="slide-name"></span><span aria-hidden="true">⌃</span></button>
+<button id="next-slide" aria-label="Next discovery" title="Next discovery">›</button>
+<button id="play-slides" aria-label="Pause slideshow" title="Pause slideshow"><span aria-hidden="true">Ⅱ</span></button>
+</nav></footer>
+<dialog id="discovery-index" class="lab-navigation" aria-label="Choose a discovery"><button class="picker-close" aria-label="Close discovery list" data-cue="cancel">×</button><div class="picker-body"><h2>Discoveries</h2><nav id="slide-links" aria-label="Choose a discovery"></nav></div></dialog>
 </body></html>
