@@ -9,6 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from lab import load, write
+from ops.hosted_rates import hosted_rates
 
 
 def git(*args):
@@ -141,7 +142,9 @@ def build():
     except subprocess.CalledProcessError:
         board = None
     cohort = scored_cohort(rows,portfolio,board) if board is not None else None
-    write(campaign/"method-summary.json",dict(problems=problems,comparison=peek,scored_cohort=cohort))
+    ledger_date = max((r["started_at"] for _, r in rows), default=None)
+    write(campaign/"method-summary.json",dict(problems=problems,comparison=peek,scored_cohort=cohort,
+          hosted_rates=hosted_rates(r for _, r in rows), hosted_rates_updated_at=ledger_date))
     output = render(rows,certificates,trials)
     (campaign/"research-methods.md").write_text(output)
 
