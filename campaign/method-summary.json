@@ -11,8 +11,8 @@
     },
     {
       "problem": "e27-schmidt",
-      "runs": 205,
-      "seconds": "334.9",
+      "runs": 206,
+      "seconds": "335.4",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -20,8 +20,8 @@
     },
     {
       "problem": "gagatsos-2026-c1",
-      "runs": 770,
-      "seconds": "2,250.9",
+      "runs": 774,
+      "seconds": "2,255.7",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -29,8 +29,8 @@
     },
     {
       "problem": "golay43",
-      "runs": 411,
-      "seconds": "2,919.3",
+      "runs": 413,
+      "seconds": "2,931.5",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -60,6 +60,15 @@
       "seconds": "489.7",
       "tokens": "878,620 / 8,904",
       "coverage": "2/3",
+      "stage": "scout",
+      "outcome": "timeout"
+    },
+    {
+      "problem": "lts-Erdos1164.erdos_1164.variants.dembo_peres_rosen_zeitouni",
+      "runs": 1,
+      "seconds": "15.0",
+      "tokens": "\u2014",
+      "coverage": "\u2014",
       "stage": "scout",
       "outcome": "timeout"
     },
@@ -173,8 +182,8 @@
     },
     {
       "problem": "refined-bmv",
-      "runs": 215,
-      "seconds": "521.5",
+      "runs": 216,
+      "seconds": "521.7",
       "tokens": "727,597 / 9,879",
       "coverage": "7/10",
       "stage": "search",
@@ -191,8 +200,8 @@
     },
     {
       "problem": "thomson-10",
-      "runs": 51,
-      "seconds": "23.0",
+      "runs": 52,
+      "seconds": "23.2",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -227,8 +236,8 @@
     },
     {
       "problem": "werner-endpoint",
-      "runs": 411,
-      "seconds": "540.4",
+      "runs": 413,
+      "seconds": "541.4",
       "tokens": "67,096 / 624",
       "coverage": "1/1",
       "stage": "search",
@@ -282,6 +291,19 @@
       "measured_output": 8904,
       "measured_hosted_seconds": 488.652,
       "lifetime_local_tactic_seconds": 45.263
+    },
+    {
+      "problem": "Erdos1164.erdos_1164.variants.dembo_peres_rosen_zeitouni",
+      "board_accepted_at": null,
+      "board_outcome": null,
+      "first_logged_worker_attempt": "2026-11-29T06:08:00.961+00:00",
+      "observed_hours_to_credit": null,
+      "hosted_calls": 0,
+      "calls_with_usage": 0,
+      "measured_uncached_input": 0,
+      "measured_output": 0,
+      "measured_hosted_seconds": 0,
+      "lifetime_local_tactic_seconds": 0
     },
     {
       "problem": "Erdos1165.erdos_1165.R1.H1",
@@ -470,5 +492,5 @@
       "hosted_seconds": 25.834953
     }
   },
-  "hosted_rates_updated_at": "2026-11-29T05:56:56.499+00:00"
+  "hosted_rates_updated_at": "2026-11-29T06:08:00.961+00:00"
 }
