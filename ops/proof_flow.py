@@ -231,7 +231,9 @@ def tick():
     # Keep active physics catalogue attempts moving within the shared hourly quota.
     timestamp=now()
     scored = bool(lead and lead[0].get("listed_status")=="scored-proof")
-    if scored:
+    if lead and "candidate_note" in lead[0]:
+        window="challenge-"+lead[1].stem+"-"+timestamp[:10]
+    elif scored:
         window="proof-"+timestamp[:13]
     elif lead and lead[0].get("catalogue")=="Left to Solve":
         window="desk-"+timestamp[:10]+"-"+str(int(timestamp[11:13])//4)
@@ -245,6 +247,8 @@ def tick():
         try:
             item, receipt = lead
             method = "source-screen-and-notebook" if item.get("catalogue") == "Left to Solve" else "source-screen"
+            if "candidate_note" in item:
+                method = "independent-candidate-challenge"
             if "prior_attempt" in item:
                 method = "continue-scored-lemma"
             if item.get("checked_helper"):

@@ -29,6 +29,14 @@ def eligible(row):
 
 
 def pending(root):
+    # A versioned candidate gets one fresh challenge before more source scouting.
+    for spec in sorted((root/"discovery/candidate-reviews").glob("*.json")):
+        candidate = load(spec)
+        note = spec.with_suffix(".md").read_text()
+        key = fingerprint([candidate, note])[:24]
+        receipt = root/"campaign/scouting"/("audit-"+key+".json")
+        if not receipt.exists():
+            return dict(candidate, question=candidate["title"], candidate_note=note), receipt
     cards=load(root/"discovery/targets.json")
     admitted={source_key(c["source"]) for c in cards}
     catalogue_links={source_key(url) for c in cards for url in c["evidence_checked"]}
@@ -178,7 +186,14 @@ def screen(job,ask):
             "solutions. State the quantifiers and what finding would settle it. Return verdict shortlist, "
             "prior_resolution, duplicate or insufficient_evidence. Record primary_sources as a JSON list "
             "of HTTPS URLs you consulted. This is intake, with no automatic solution credit.\n"+json.dumps(lead))
-    if lead.get("catalogue") == "Left to Solve":
+    if "candidate_note" in lead:
+        fields += ("weakest_step", "remaining_obligation")
+        prompt += (" Independently challenge this candidate. Read the original equations and corrections. "
+                   "Reconstruct or break the argument, including constants, ensemble, geometry and scope. "
+                   "Check earlier sources for the same obstruction. Report shortlist only if it survives; "
+                   "give remaining obligations. This review does not publish a solution.")
+        result=ask(prompt,fields,sources=True)
+    elif lead.get("catalogue") == "Left to Solve":
         fields += ("attempt", "proof_or_witness", "remaining_obligation")
         prompt += ("\nAttempt the physics problem in this same session. Consult its /agent.txt brief "
                    "and the original source. For an existing Lean target, work against its exact "
