@@ -1,6 +1,11 @@
 const results = [...document.querySelectorAll('[data-result]')];
 const selector = document.getElementById('selector');
 const certificates = new Map();
+const casebook = document.querySelector('.casebook');
+const compactResults = matchMedia('(max-width:760px) and (max-height:720px), (min-width:761px) and (max-height:500px)');
+function fitCasebook() { casebook.open = !compactResults.matches; }
+compactResults.addEventListener('change', fitCasebook);
+fitCasebook();
 let logicalQubits = '4';
 async function showCode(k) {
   logicalQubits = k;
@@ -47,6 +52,9 @@ function selectResult() {
     return;
   }
   const selected = active || results[0];
+  const isOverview = selected.dataset.result === 'results';
+  selector.hidden = isOverview;
+  document.querySelector('.overview-links').hidden = !isOverview;
   results.forEach(section => { section.hidden = section !== selected; });
   for (const link of selector.querySelectorAll('a')) {
     if (link.hash === '#' + selected.dataset.result) link.setAttribute('aria-current','true');
@@ -55,7 +63,7 @@ function selectResult() {
   if (selected.dataset.result === 'code') showCode(logicalQubits);
 }
 document.addEventListener('keydown', e => {
-  if (e.defaultPrevented || document.querySelector("dialog[open]") || e.altKey || e.metaKey || e.ctrlKey || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  if (!results[0].hidden || e.defaultPrevented || document.querySelector("dialog[open]") || e.altKey || e.metaKey || e.ctrlKey || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
   const current = results.findIndex(section => !section.hidden);
   const step = e.key === 'ArrowRight' ? 1 : -1;
   e.preventDefault();

@@ -2,19 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>oo research · Discoveries</title>
-<meta name="description" content="Explore exact results from oo research. Turn a sphere, inspect a quantum code, or follow the lab's live research record.">
-<meta property="og:title" content="oo research · Discoveries"><meta property="og:description" content="Explore verified results on triangular lattices, sphere packings and quantum codes.">
+<title>oo research · Lab results</title>
+<meta name="description" content="Three exact limits for quantum error checks, five improved sphere packings, and the open questions behind the next result.">
+<meta property="og:title" content="oo research · Lab results"><meta property="og:description" content="Explore what the lab proved, what it improved, and what is still under review.">
 <meta property="og:image" content="https://shunyaekam.github.io/oo-research/site/assets/research-preview.png?v=map4">
 <link rel="icon" href="site/assets/oo-mark.png?v=torus"><link rel="stylesheet" href="site/discoveries.css?v=white-view">
-<script src="site/discoveries.js?v=common-menu" defer></script><script src="site/sphere.js" defer></script>
-<link rel="stylesheet" href="site/flowly.css?v=edition3"><link rel="stylesheet" href="site/navigation.css?v=glass2"><script defer src="site/navigation.js?v=glass2"></script><script defer src="site/flowly.js"></script></head>
+<script src="site/discoveries.js?v=lab-results" defer></script><script src="site/sphere.js" defer></script>
+<link rel="stylesheet" href="site/flowly.css?v=edition3"><link rel="stylesheet" href="site/navigation.css?v=glass2"><script defer src="site/navigation.js?v=metrics"></script><script defer src="site/flowly.js"></script><link rel="stylesheet" href="site/lab-results.css?v=1"></head>
 <body>
-<header class="lab-header"><a class="lab-mark" href="./" aria-label="oo research home"><img width="42" height="42" src="site/assets/torus.png" alt=""></a>
+<header class="lab-header"><a class="lab-mark home-wordmark" href="./" aria-label="oo research home"><img width="42" height="42" src="site/assets/torus.png" alt=""><span>oo research</span></a>
 <nav aria-label="Lab navigation"><a href="catalogue.html">Research map</a></nav>
 </header>
-<main id="discoveries" aria-label="Discoveries">
-<section class="result" data-result="lattice" aria-labelledby="lattice-title">
+<main id="discoveries" aria-label="Lab results">
+<section class="lab-overview" data-result="results" aria-labelledby="overview-title">
+<div class="lead-result">
+<div class="lead-copy">
+<p class="result-kind">Proved · Quantum error correction</p>
+<h1 id="overview-title">We cut a quantum error check from 8 qubits to 7.</h1>
+<p>Our code stores four qubits of information in twelve physical qubits. Its largest check touches seven qubits. Wei and colleagues listed eight and proved six impossible at the same level of protection. Seven is the exact minimum.</p>
+<a class="lead-action" href="papers/distance-four/">Read the proof</a> <a class="lead-secondary" href="#code">Explore the code</a>
+</div>
+<details class="casebook" open><summary>How small can the largest check be?</summary>
+<p>Three exact answers for distance-four quantum codes.</p>
+<table><thead><tr><th scope="col">Physical qubits</th><th scope="col">Qubits stored</th><th scope="col">Largest check</th></tr></thead>
+<tbody>
+<tr><td>12</td><td>4</td><td><a href="certificates/wei-12-4-4.json" aria-label="Check the seven-qubit certificate for the 12-qubit code storing four qubits"><strong>7</strong> qubits</a></td></tr>
+<tr><td>12</td><td>3</td><td><a href="certificates/wei-12-3-4.json" aria-label="Check the six-qubit certificate for the 12-qubit code storing three qubits"><strong>6</strong> qubits</a></td></tr>
+<tr><td>10</td><td>2</td><td><a href="certificates/wei-10-2-4.json" aria-label="Check the six-qubit certificate for the 10-qubit code storing two qubits"><strong>6</strong> qubits</a></td></tr>
+</tbody></table>
+</details>
+</div>
+<div class="results-digest">
+<a href="papers/sphere-packing/"><span class="result-kind">Improved · Sphere packing</span><h2>Five better ways to space points on a sphere</h2><p>Each arrangement puts its closest pair farther apart than the matching entry in Cohn’s November 25 table.</p></a>
+<a href="papers/missing-disk-record/"><span class="result-kind">Disproved · Lattice walks</span><h2>A disk holds 13 sites, but a walk stops at 12 steps</h2><p>This gives a counterexample to a proposed link between two counting sequences.</p></a>
+<a href="catalogue.html#research-note/scrooge-entropy-tail"><span class="result-kind">Under review · Quantum circuits</span><h2>Can rare circuits break the Scrooge prediction?</h2><p>We found a candidate exception. Its proof is under review.</p></a>
+</div>
+</section>
+<section class="result" data-result="lattice" hidden aria-labelledby="lattice-title">
 <div class="description"><h1 id="lattice-title">Thirteen sites.<br>Twelve steps.</h1>
 <p class="claim">A disk on the triangular lattice reaches its thirteenth site before a self-avoiding walk can take its thirteenth step. The six outer tips force a loop around the center.</p>
 <div class="measurement"><span>Squared radius</span><output>3</output></div>
@@ -44,8 +68,8 @@
 <figure><div class="histogram" role="img" aria-label="Counts of stabilizers by weight. Weight zero: 1. Six: 90. Eight: 135. Ten: 30. All other weights have zero.">
 <div style="--h:0.75%"><b>1</b><i></i><small>0</small></div><div style="--h:66.67%"><b>90</b><i></i><small>6</small></div><div style="--h:100%"><b>135</b><i></i><small>8</small></div><div style="--h:22.22%"><b>30</b><i></i><small>10</small></div></div>
 <figcaption><span>Stabilizer weight</span><a class="record" href="certificates/wei-10-2-4.json">Census certificate ↗</a></figcaption></figure></section>
-<noscript><p>Explore the <a href="catalogue.html">research map</a> or the <a href="papers/sphere-packing/">packing result</a>.</p></noscript>
+<noscript><style>.lead-secondary{display:none}</style></noscript>
 </main>
-<footer><nav id="selector" aria-label="Choose a discovery"><a href="#lattice" aria-current="true">Lattice walks</a><a href="#packing">Packing</a><a href="#code">Check weight</a><a href="#census">Code census</a></nav></footer>
+<footer><nav class="overview-links" aria-label="Explore the lab"><a href="catalogue.html">All papers &amp; open questions</a><a href="metrics/">Research metrics</a></nav><nav hidden id="selector" aria-label="Choose a discovery"><a href="#results">Lab results</a><a href="#lattice">Lattice walks</a><a href="#packing">Packing</a><a href="#code">Check weight</a><a href="#census">Code census</a></nav></footer>
 
 </body></html>
