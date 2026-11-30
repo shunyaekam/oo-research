@@ -1,6 +1,6 @@
 # Remote lab registry
 
-[Searchable source data](catalog.json) · [Public JSON endpoint](https://research.shunyaekam.com/lab-network/registry/catalog.json) · [Last instrument observations](instruments.json) · [Propose a correction or lab](https://github.com/shunyaekam/oo-research/issues/new?title=Remote+lab+registry+suggestion)
+[Browse all operators and access routes](LABS.md) · [Searchable source data](catalog.json) · [Public JSON endpoint](https://research.shunyaekam.com/lab-network/registry/catalog.json) · [Last instrument observations](instruments.json) · [Propose a correction or lab](https://github.com/shunyaekam/oo-research/issues/new?title=Remote+lab+registry+suggestion)
 
 The directory records how a researcher can reach real physical equipment. Each operator has a stable ID. Its access routes describe the method, account or proposal needed, sample logistics, pricing basis and primary sources. A hardware listing supplies neither an available slot nor permission for oo research to sell one. All first-release records have exchange booking marked `unconnected`.
 
@@ -21,7 +21,7 @@ Access modes are `api`, `provider_sdk`, `proposal`, `staff_quote`, `remote_ui` a
 
 Submit a pull request editing [catalog.json](catalog.json) or open a suggestion with the operator, physical measurement, official access instructions and a dated source. Reuse the operator ID when adding another gateway. Include restrictions that matter to a buyer, such as prior proposal approval or shipping a specimen. Use `prospective` for announced facilities until an operator documents access. Keep rates linked to the provider; a numeric quote and its expiry belong in a specific order.
 
-From this directory, run `python3 registry.py` and `python3 -m unittest -v test_registry` to check the catalogue. Run `python3 audit.py` to compare the two public inventory sources against the checked-in observations. After reviewing any differences, `python3 audit.py --update` writes a complete new snapshot. An unsuccessful fetch leaves the previous snapshot intact.
+From this directory, run `python3 registry.py` and `python3 -m unittest -v test_registry` to check the catalogue. After edits to the records, run `python3 index_catalog.py` to regenerate the human index before testing. Run `python3 audit.py` to compare the two public inventory sources against the checked-in observations. After reviewing any differences, `python3 audit.py --update` writes a complete new snapshot. An unsuccessful fetch leaves the previous snapshot intact.
 
 ### First connection to pursue
 

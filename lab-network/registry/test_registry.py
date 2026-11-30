@@ -7,6 +7,10 @@ DATA = json.loads((r.HERE / "catalog.json").read_text())
 
 
 class DirectoryTest(TestCase):
+    def test_human_directory_matches(self):
+        from index_catalog import render
+        self.assertEqual(render(DATA), (r.HERE / "LABS.md").read_text())
+
     def test_curation(self):
         r.check(DATA)
         for change in (lambda d: d['labs'].append(d['labs'][0]),
