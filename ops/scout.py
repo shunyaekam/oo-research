@@ -94,6 +94,8 @@ def benchmark_job(root):
     queue = load(queue_path)
     if not unsolved_science.fresh(queue, datetime.now(timezone.utc)):
         return None
+    handoff = root / "discovery/unsolved-science-inflight.json"
+    in_flight = load(handoff) if handoff.is_file() else {}
     for target in queue["targets"]:
         # Refreshes and new reports supply context. Only a changed benchmark contract
         # opens a fresh attempt for a previously researched statement.
@@ -102,6 +104,8 @@ def benchmark_job(root):
         path = root / "campaign/scouting" / ("phys-" + key + ".json")
         lead = dict(target, catalogue=unsolved_science.CATALOGUE, listed_status="open",
                     upstream_revision=queue["upstream_revision"])
+        if target["id"] in in_flight:
+            lead["local_handoff"] = in_flight[target["id"]]
         if not path.exists():
             return lead, path
         challenge = path.with_name(path.stem + "-challenge.json")
@@ -152,7 +156,8 @@ def screen(job,ask):
         fields += ("attempt", "proof_or_witness", "remaining_obligation")
         prompt += (
             "\nWork the current PHYS specification. Compare the original sources, prior merged "
-            "contributions and Graveyard entries before attempting a distinct result. A catalogue "
+            "contributions, any local handoff and Graveyard entries before attempting a distinct result. "
+            "Verify the current status of citations to pull requests before claiming credit or reuse. A catalogue "
             "label or the existence of a verifier description alone does not establish that a "
             "machine verifier is available, and a code-validity check may cover only part of a "
             "milestone. Do not repeat credited results or relax the physical constraints. For "

@@ -74,8 +74,11 @@ class UnsolvedScienceTests(unittest.TestCase):
         self.fixture()
         queue = build_queue(self.root, "test-pin", self.now)
         self.save(QUEUE, queue)
+        handoff = [{"kind": "dead_end", "source": "https://example.org/pull/636"}]
+        self.save("discovery/unsolved-science-inflight.json", {"PHYS-0001": handoff})
         lead, first = pending(self.root)
         self.assertEqual(lead["catalogue"], CATALOGUE)
+        self.assertEqual(lead["local_handoff"], handoff)
         attempts = []
 
         def ask(prompt, fields, **options):
