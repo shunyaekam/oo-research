@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-30T20:55:37.897986+00:00",
+  "checked_at": "2026-11-30T20:59:09.993055+00:00",
   "upstream_revision": "6a5cde34f0385f11950df97b248020067cdaca9d",
   "catalogue_source": "https://github.com/Okidoki9903/unsolved-science/blob/6a5cde34f0385f11950df97b248020067cdaca9d/web/data/shards/physical-sciences.json",
   "scoring_source": "https://github.com/Okidoki9903/unsolved-science/blob/6a5cde34f0385f11950df97b248020067cdaca9d/tools/submission_lib.py",
@@ -13,6 +13,90 @@
   },
   "physics_count": 681,
   "targets": [
+    {
+      "id": "ARXP-30034",
+      "title": "Selected Open Problems in Continuous-Time Quantum Walks",
+      "source": "https://unsolvedscience.org/problems/#ARXP-30034",
+      "question": "For every finite primitive distance-regular graph on n vertices, must its infinite-time average mixing matrix for the adjacency quantum walk have rank n?",
+      "verification": {
+        "tier": "tier1_formal",
+        "adapter": "exact_numeric_verifier",
+        "verifier_repo": "verifiers/pending/arxp-30034",
+        "criteria": "Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.",
+        "compute_runs_on": "contributor_local"
+      },
+      "sources": [
+        {
+          "label": "arXiv (2024)",
+          "url": "http://arxiv.org/abs/2404.02236v1"
+        }
+      ],
+      "subfield": "Optics & Photonics",
+      "spec_audit": "community_audit_needed",
+      "milestones": [],
+      "dead_ends": [],
+      "prior_contributions": [
+        {
+          "kind": "solution",
+          "sha256": "adf94f9ecd19e323afd625d5b5ec18f2b5b8c2d35cf80e5f360c3cef55f91629",
+          "milestone_id": null,
+          "replication_of": null,
+          "status": "merged_upstream",
+          "summary": "Explicit infinite family of connected graphs with rank-2 average mixing matrix resolving Section 4.2 of arXiv:2404.02236",
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/6a5cde34f0385f11950df97b248020067cdaca9d/submissions/solutions/ARXP-30034/brean0-explicit-infinite-family-of-connected-gr.json"
+        },
+        {
+          "kind": "reduction",
+          "sha256": "2244ed6896e36c5f4c1c612320079c66c99791246995c9f8e7eec19ba2cb2300",
+          "milestone_id": null,
+          "replication_of": null,
+          "status": "merged_upstream",
+          "summary": "Reduce quantum average mixing rank to an exact distance test. The proof covers every primitive distance-regular graph of diameter two. An independent product construction covers non-middle Johnson slices. Two rational calculations agree for all 319 primitive parameter arrays in our 5,476-array catalogue screen. Unlisted graphs of larger diameter remain open.",
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/6a5cde34f0385f11950df97b248020067cdaca9d/submissions/solutions/ARXP-30034/shunyaekam-johnson-family-reduction.json"
+        },
+        {
+          "kind": "spec_audit",
+          "sha256": "8192f428364c28733979782de134ef2e1d43f2d0f05bf6f18f9affa8f2005b11",
+          "milestone_id": null,
+          "replication_of": null,
+          "status": "merged_upstream",
+          "summary": "Give each claim a numbered target in the Coutinho\u2013Guo survey. Two July 2026 preprints report a negative answer to Problem 3.2 on the nine-cycle. Problem 4.1 asks a different, universal question about the rank of a time average. Reproducible graph controls show how dropping one hypothesis yields a false counterexample.",
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/6a5cde34f0385f11950df97b248020067cdaca9d/submissions/solutions/ARXP-30034/shunyaekam-quantum-walk-scope.json"
+        }
+      ],
+      "research_section": {
+        "parent": "ARXP-30034",
+        "paper": "https://arxiv.org/abs/2404.02236",
+        "section": "4.1",
+        "question": "For every finite primitive distance-regular graph on n vertices, must its infinite-time average mixing matrix for the adjacency quantum walk have rank n?",
+        "source": "https://arxiv.org/html/2404.02236v1#S4",
+        "tracking": "https://github.com/shunyaekam/oo-research/issues/27",
+        "settlement": "Give one primitive distance-regular graph with a certified rank defect, or a proof for all such graphs. Confirm the graph and scope independently. Finite positive cases are controls.",
+        "worksheet": "checks/quantum_walk_rank.py",
+        "prior_art": [
+          "https://arxiv.org/abs/2610.10017",
+          "https://airr.science/papers/ARR-2026-0W80EN2QVQ8HDSED/versions/v1/"
+        ],
+        "excluded_sibling": {
+          "section": "3.2",
+          "reason": "Two 2026 papers report non-uniform mixing for the nine-cycle.",
+          "sources": [
+            "https://arxiv.org/abs/2607.04207",
+            "https://arxiv.org/abs/2607.28345"
+          ]
+        },
+        "family_proof": "campaign/quantum-walks/distance-rank/README.md",
+        "diameter_three": "campaign/quantum-walks/distance-rank/diameter-three.md",
+        "next_test": "For primitive diameter-three graphs a rank defect would require one integer eigenvalue satisfying the recorded quadratic and cosine equations. Seek an all-valency obstruction using intersection-number or multiplicity constraints, or a realized counterexample. Retain the earlier Johnson-family exclusion. The two-vertex boundary is already known.",
+        "reviewed_other_solutions": [
+          {
+            "sha256": "adf94f9ecd19e323afd625d5b5ec18f2b5b8c2d35cf80e5f360c3cef55f91629",
+            "source": "https://github.com/Okidoki9903/unsolved-science/pull/1224",
+            "reason": "The contributor names arXiv v1 Problem 4.2, rank two on an infinite family of connected graphs. Our v1 Problem 4.1 quantifies over primitive distance-regular graphs. Compare problem text and version, as the journal numbering differs."
+          }
+        ]
+      }
+    },
     {
       "id": "PHYS-0001",
       "title": "Optimal fault-tolerance thresholds for low-connectivity quantum LDPC codes",
@@ -73,6 +157,7 @@
       "prior_contributions": [
         {
           "kind": "milestone",
+          "sha256": "39d6ca39aa82098ac5cbb6cfdc29e9c634ca3dabc111cc7499510de5815644e9",
           "milestone_id": "PHYS-0001.M1",
           "replication_of": "PHYS-0001/rynkatze-bb72-12-6-certified",
           "status": "merged_upstream",
@@ -81,6 +166,7 @@
         },
         {
           "kind": "reduction",
+          "sha256": "27d88631d6721252d30690db7710523668f532a40c5297aca6fa329e5035ef7e",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -89,6 +175,7 @@
         },
         {
           "kind": "milestone",
+          "sha256": "e52536ac9c5ea61a146461076e6570096484633933a33ca462f7dbdbefa723b6",
           "milestone_id": "PHYS-0001.M2",
           "replication_of": null,
           "status": "merged_upstream",
@@ -97,6 +184,7 @@
         },
         {
           "kind": "milestone",
+          "sha256": "75f15650bf269a96507f2b5292ec33af5f52a4957baec7ea0112c37836207f5b",
           "milestone_id": "PHYS-0001.M1",
           "replication_of": "PHYS-0001/rynkatze-bb72-12-6-certified",
           "status": "merged_upstream",
@@ -105,6 +193,7 @@
         },
         {
           "kind": "spec_audit",
+          "sha256": "eb25ba921d11ead0ab74169de39cfa098428ad136a7454197776b26db111b11e",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -113,6 +202,7 @@
         },
         {
           "kind": "reduction",
+          "sha256": "f5b1f87f9c8c2bc342faedeb9a80282c3169874650bbd52cf33420ce6458f4a8",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -121,6 +211,7 @@
         },
         {
           "kind": "milestone",
+          "sha256": "6b708d0944f9fef79c018623f4b1f800473116a6c83234099c9a7e6e835abb20",
           "milestone_id": "PHYS-0001.M1",
           "replication_of": null,
           "status": "merged_upstream",
@@ -129,6 +220,7 @@
         },
         {
           "kind": "spec_audit",
+          "sha256": "41101ea24e8cd0c9e2e72fb77416ef50d11b287d567e6a2e3a80356f5e40f3cb",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -137,6 +229,7 @@
         },
         {
           "kind": "spec_audit",
+          "sha256": "8a2403b705f18f20f90276701da9d0a28e054b8b35cc4ce64f955160e3407be3",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -145,6 +238,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "477888e43526783819e7056728f4eb8ffa70b670481a69bf8120fb40bb221cbe",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -153,6 +247,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "133a9f1a3a665d1297745d79f1c1c4fd8fe8212b1fc9ad08ff5ab0354601e3e8",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -161,6 +256,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "c5e4464dbdd3d1f5963c504c9081cf7e0f89942e641e9ffa09ef37f522276cb4",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -169,6 +265,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "ee1f7f2c387e59ca929112de932784ed774fc0bb8db3a595e2436e03e28ef90b",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -177,6 +274,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "93ab5bba0eb80ff7fe54cde2d459361e92e1b2d5115277c2690a90cb296bfd6a",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -185,6 +283,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "720a62b450671a5110f64461885cda7876144a11d4b265612f5d3ac172be652a",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -193,6 +292,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "836c1159003fc5b77a937e7ff713e9798b4b1cb0834f41c6d3497b99fdeac3d3",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -201,6 +301,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "db6ccdadd2d43822f54d3ac38a18ada5686e68a14ebcf4c2bb6a4f25abeeceb7",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -209,6 +310,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "2623d5b05d9bcd5b11a639645f874e9baa8b4ee6bc3c4d9d3066d518c4d088fa",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -242,6 +344,7 @@
       "prior_contributions": [
         {
           "kind": "spec_audit",
+          "sha256": "d862361f3ddb3f4088909c1a9c98db27ca9b488dcac26b2f3e3d982af27dff00",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -250,6 +353,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "ad8a4f76353ceefc2ad2d40ae620d1ed98a6e24079c9988b9d802af12805e9cd",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -283,6 +387,7 @@
       "prior_contributions": [
         {
           "kind": "spec_audit",
+          "sha256": "d1274e6b66820a741853a7896c7668b8c2bb5028a2a684270bc1db1e549c0453",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -291,6 +396,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "8004296e51827babb8326d5b33e14a5898d71b2f27f64ef833ea0259ea11061e",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -324,6 +430,7 @@
       "prior_contributions": [
         {
           "kind": "spec_audit",
+          "sha256": "f4eb84eb810f21daa04d109f40cbba321f2e15de0eb7f6ba7edd5e755af986b3",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -332,6 +439,7 @@
         },
         {
           "kind": "spec_audit",
+          "sha256": "fca1ff85364ef682d8a99da1de92f1726542de74c1e6499f4fbc4d9ea811d735",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -340,6 +448,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "5e5d98852296a810e9a7284e0ffafee79d297f1bcc586c9d89d75d46e80787c6",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -373,6 +482,7 @@
       "prior_contributions": [
         {
           "kind": "reduction",
+          "sha256": "e73019e75a9994e5fe2d8edaf68a9476c3c8065c9c1ec8d3a01b5e27b0d6a31c",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -381,6 +491,7 @@
         },
         {
           "kind": "spec_audit",
+          "sha256": "b14c7f9c678b9271ca63de15f45ec15b3a098f45c89553c42d4e53dd025e55b6",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -389,6 +500,7 @@
         },
         {
           "kind": "spec_audit",
+          "sha256": "80737a8e41400865732ef9f65b44e5704dfdc8ec5b87c46816ac83a09cce50c4",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -422,6 +534,7 @@
       "prior_contributions": [
         {
           "kind": "spec_audit",
+          "sha256": "d511ffc31fdaf44692d63f6cbea7992850cfa1624568a8d317b1a816def59ccb",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -430,6 +543,7 @@
         },
         {
           "kind": "spec_audit",
+          "sha256": "7d3acc0fb1bf86784ac94928dc93ba981752c83fae20c5582e61a57564c1c473",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -438,6 +552,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "5fd3c62f177249bf1c97005e1b0aae9bfd913ba3bd0500750b2412945f809843",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -446,6 +561,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "8eea26521ed91bdd5de0d7a8cdad3f0440190e2ea9953a780fb515b6a75574a2",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -479,6 +595,7 @@
       "prior_contributions": [
         {
           "kind": "spec_audit",
+          "sha256": "32b41cc7211770ed6d73575771008786990663adc65a31c96fa9e46a397da9cf",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -487,6 +604,7 @@
         },
         {
           "kind": "spec_audit",
+          "sha256": "77bfad822b542f8d888fdb01d79a196605239afa806b747ff4de39cfd5ef1086",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -495,6 +613,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "8834412dccd2eaa566ee964b54de3fcf1d601cfaad3a9522ad1d23f39852338e",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -528,6 +647,7 @@
       "prior_contributions": [
         {
           "kind": "reduction",
+          "sha256": "07111ae6aa0aae3d8ea17a3fdb428f7ed853d9da34ad11d9a23e41e6a324375a",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -536,6 +656,7 @@
         },
         {
           "kind": "spec_audit",
+          "sha256": "9214e4f146d27778ac9386f4024e10b0758debd1393b9b04cad2c174c7d76736",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -544,6 +665,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "cb5c86fc77b011b14d7fd1a996700a2b916159597645125accec719b0ae97343",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -552,6 +674,7 @@
         },
         {
           "kind": "dead_end",
+          "sha256": "b35c125a7429ef484c7508458ef1334236777064453b0c7ff0095793d1ab2fda",
           "milestone_id": null,
           "replication_of": null,
           "status": "merged_upstream",
@@ -1383,7 +1506,7 @@
       "id": "ARXP-30034",
       "title": "Selected Open Problems in Continuous-Time Quantum Walks",
       "source": "http://arxiv.org/abs/2404.02236v1",
-      "route": "already_credited",
+      "route": "registered_other_section",
       "checker": false,
       "prior_reports": [
         "https://github.com/Okidoki9903/unsolved-science/blob/6a5cde34f0385f11950df97b248020067cdaca9d/submissions/solutions/ARXP-30034/brean0-explicit-infinite-family-of-connected-gr.json",

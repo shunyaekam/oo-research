@@ -1,5 +1,6 @@
 """Refresh a source-pinned queue for the Unsolved Science physics campaign."""
 import ast
+from hashlib import sha256
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -128,7 +129,7 @@ def build_queue(upstream, revision, now):
                 if row["problem_id"] != pid:
                     raise ValueError(f"Contribution path disagrees with problem ID: {path}")
                 prior[pid].append(dict(
-                    kind=row["contribution_type"],
+                    kind=row["contribution_type"], sha256=sha256(path.read_bytes()).hexdigest(),
                     milestone_id=row.get("milestone_id"),
                     replication_of=row.get("replication_of"),
                     status="merged_upstream",
@@ -138,7 +139,11 @@ def build_queue(upstream, revision, now):
     targets = []
     for pid, row in sorted(selected.items()):
         previous = prior[pid]
-        if any(item["kind"] == "solution" and not item["replication_of"] for item in previous):
+        solution_digests = {item["sha256"] for item in previous
+                            if item["kind"] == "solution" and not item["replication_of"]}
+        sections_for_target = [section for section in linked_sections.get(pid, [])
+                               if solution_digests <= {r["sha256"] for r in section.get("reviewed_other_solutions", [])}]
+        if solution_digests and not sections_for_target:
             continue
         # The milestone catalogue can still say "open" after its first accepted claim.
         credited_milestones = {item["milestone_id"] for item in previous
@@ -153,15 +158,20 @@ def build_queue(upstream, revision, now):
         )
         if pid not in linked_sections:
             targets.append(target)
-        for section in linked_sections[pid]:
+        for section in sections_for_target:
             targets.append(dict(target, question=section["question"], research_section=section))
+    screening = screen_catalogue(upstream, revision, rows, selected)
+    active_sections = {target["id"] for target in targets if "research_section" in target}
+    for row in screening:
+        if row["id"] in active_sections and row["route"] == "already_credited":
+            row["route"] = "registered_other_section"
     return dict(
         checked_at=now.isoformat(), upstream_revision=revision,
         catalogue_source=f"{UPSTREAM}/blob/{revision}/web/data/shards/physical-sciences.json",
         scoring_source=f"{UPSTREAM}/blob/{revision}/{RULES_SOURCE}",
         scoring_rules=scoring_rules(upstream),
         physics_count=len(physics), targets=targets,
-        screening=screen_catalogue(upstream, revision, rows, selected),
+        screening=screening,
     )
 
 

@@ -160,3 +160,32 @@ class UnsolvedScienceTests(unittest.TestCase):
                          ("rotation", independent))
         self.assertEqual(dispatch([independent, decisive], True, "rotation", benchmark=True),
                          ("review", decisive))
+
+class SectionCreditTest(unittest.TestCase):
+    def test_another_paper_section_requires_review_of_each_exact_submission(self):
+        from hashlib import sha256
+        from unittest.mock import patch
+        from lab import load
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "discovery").mkdir()
+            problem = dict(id="PHYS-0001", title="Paper", statement="Several questions",
+                           domain="Physical Sciences", field="Physics & Astronomy", status="open",
+                           source_type="curated_flagship", verification={}, sources=[dict(url="https://arxiv.org/abs/1234.5678")],
+                           subfield="Quantum Physics", spec_audit="fixed")
+            for name, data in [("shards/physical-sciences", [problem]), ("milestones", []), ("graveyard", [])]:
+                path = root / "web/data" / (name + ".json")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                write(path, data)
+            claim = root / "submissions/solutions/PHYS-0001/prior.json"
+            claim.parent.mkdir(parents=True)
+            write(claim, dict(problem_id="PHYS-0001", contribution_type="solution", summary="Other question"))
+            section = dict(parent=problem["id"], paper=problem["sources"][0]["url"], question="Remaining question",
+                           reviewed_other_solutions=[dict(sha256=sha256(claim.read_bytes()).hexdigest())])
+            write(root / "discovery/benchmark-sections.json", [section])
+            with patch("ops.unsolved_science.ROOT", root), patch("ops.unsolved_science.scoring_rules", return_value={}):
+                def build():
+                    return build_queue(root, "abc", datetime.now(timezone.utc))
+                self.assertEqual(build()["targets"][0]["question"], section["question"])
+                write(claim, dict(load(claim), summary="Revised theorem"))
+                self.assertEqual(build()["targets"], [])
