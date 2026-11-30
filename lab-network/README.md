@@ -2,6 +2,8 @@
 
 [Request a measurement](https://github.com/shunyaekam/oo-research/issues/new?template=measurement.yml) · [Offer an instrument or dataset](https://github.com/shunyaekam/oo-research/issues/new?template=lab-capability.yml) · [Browse requests](https://github.com/shunyaekam/oo-research/issues?q=is%3Aissue+in%3Atitle+%22%5BMeasurement%5D%22) · [Browse offers](https://github.com/shunyaekam/oo-research/issues?q=is%3Aissue+in%3Atitle+%22%5BLab+offer%5D%22)
 
+**First open request.** Can a three-port optical walk remember where the light entered? The prediction and decision rule are public. A photonics lab can contribute an existing phase scan. [Measurement #29](https://github.com/shunyaekam/oo-research/issues/29)
+
 Anyone with a GitHub account can open a public request or offer. To match, reply to the request with the instrument, achievable precision, availability and a quote if relevant. Researchers and labs choose their partners. An offer commits neither party to spending.
 
 Before a run, the requester and lab post the dated prediction, comparison, uncertainty rule and who approves the work. Keep a permanent link to that version. After a run, reply on the same request with the record below. A second person can replay the analysis and link discrepancies. A thread can close with agreement, disagreement or insufficient precision.
