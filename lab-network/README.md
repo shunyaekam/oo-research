@@ -1,4 +1,6 @@
-# Find a lab to test a prediction
+# Answer a physical question
+
+Search papers and datasets, get versioned files, run a physical check, or find a lab for a new measurement. [Use the science tools and replay two examples](evidence/README.md).
 
 [Browse the remote lab registry](registry/README.md) or read the [public machine-readable catalogue](https://research.shunyaekam.com/lab-network/registry/catalog.json).
 

@@ -1,6 +1,6 @@
 # Buy a measurement from an agent
 
-The MCP server exposes three public lab-discovery tools and four optional paper-market tools. [Remote lab directory](../registry/README.md). A buyer can find an instrument slot, check its paper wallet, pledge a maximum and read the evidence. A supplier uses a separate CLI. The pilot market trades one measurement of visible-light absorbance on a non-biological reference solution already held by the lab. One award produces three blank-corrected readings and an uncertainty for their mean.
+The MCP server exposes three public lab-discovery tools, four [science evidence tools](../evidence/README.md) and four optional paper-market tools. [Remote lab directory](../registry/README.md). A buyer can find an instrument slot, check its paper wallet, pledge a maximum and read the evidence. A supplier uses a separate CLI. The pilot market trades one measurement of visible-light absorbance on a non-biological reference solution already held by the lab. One award produces three blank-corrected readings and an uncertainty for their mean.
 
 ## Try the transaction
 

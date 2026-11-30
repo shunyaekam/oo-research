@@ -6,7 +6,7 @@ The directory records how a researcher can reach real physical equipment. Each o
 
 ### Try it with an agent
 
-Run `uv run --script /absolute/path/to/lab-network/exchange/agent.py` as a stdio MCP server. With no market environment variables it exposes just three read-only tools. The directory is fetched centrally from the public JSON endpoint, cached in the process for up to five minutes. If that read fails, results explicitly identify the bundled snapshot. Use the market environment settings only to enable the separate paper auction.
+Run `uv run --script /absolute/path/to/lab-network/exchange/agent.py` as a stdio MCP server. With no market environment variables it exposes the three directory tools below and four [science evidence tools](../evidence/README.md). The directory is fetched centrally from the public JSON endpoint, cached in the process for up to five minutes. If that read fails, results explicitly identify the bundled snapshot. Use the market environment settings only to enable the separate paper auction.
 
 | Tool call | Answer |
 | --- | --- |

@@ -12,9 +12,16 @@ from market import Market
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "registry"))
 import registry
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evidence"))
+import science
+
 market = Market(os.environ["OO_MARKET_DB"]) if os.environ.get("OO_MARKET_DB") else None
 buyer = os.environ.get("OO_BUYER")
 server = FastMCP("oo measurement exchange")
+server.tool()(science.find_evidence)
+server.tool()(science.get_dataset_files)
+server.tool()(science.check_window_delay)
+server.tool()(science.check_water_level)
 
 
 @server.tool()

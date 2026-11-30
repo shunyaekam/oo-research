@@ -24,7 +24,8 @@ async def call(db, buyer, tool, arguments):
             await session.initialize()
             tools = await session.list_tools()
             assert {t.name for t in tools.tools} == {"list_offers", "get_balance", "bid", "get_result",
-                                                   "find_labs", "get_lab", "discover_instruments"}
+                                                   "find_labs", "get_lab", "discover_instruments",
+                                                   "find_evidence", "get_dataset_files", "check_window_delay", "check_water_level"}
             result = await session.call_tool(tool, arguments)
             assert not result.isError, result
             if result.structuredContent is not None:
@@ -39,6 +40,11 @@ async def main():
         market = Market(db, lambda: now)
         lot = offer()["lot"]
         market.offer(**dict(offer(), closes=now+600, starts=now+700, finishes=now+800))
+        window = await call(db, "alpha", "check_window_delay", {})
+        assert window["decision"] == "exceeds_budget"
+        gauge = await call(db, "alpha", "check_water_level", dict(
+            station="8443970", day_utc="2024-01-12", threshold_m=3.5, use_snapshot=True))
+        assert gauge["decision"] == "observed_above"
         offers = await call(db, "alpha", "list_offers", {})
         assert offers["result"][0]["id"] == lot
         for buyer, sample, cap, threshold in [
