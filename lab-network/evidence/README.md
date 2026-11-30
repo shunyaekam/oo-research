@@ -17,6 +17,8 @@ Run `uv run --script /absolute/path/to/lab-network/exchange/agent.py` as a stdio
 
 **Coastal instrumentation.** The Boston example asks whether *an observed hourly sample* crossed a specified height. The tool reads NOAA's verified hourly height product, reports the datum and UTC time, and excludes flagged readings. A single valid sample above the threshold settles that question. Evidence for a day with no hourly sample above the threshold needs all 24 valid hours. A street's flood exposure would also need its elevation on a compatible datum and a hydraulic connection to the gauge. Higher cadence would be needed to bound a peak between hourly samples. Use `use_snapshot=True` to replay the [original response](boston-20240112.json) offline. [NOAA product documentation](https://api.tidesandcurrents.noaa.gov/api/prod/)
 
+**Three-port optics.** The [hardware figure replay](three-port/README.md) digitizes two settings from a published three-output length scan. It shows how fabrication imbalance can affect the return contrast and documents the evidence still needed for Measurement #29.
+
 ### Add a source
 
 Implement an adapter in [science.py](science.py) and expose it in the [MCP server](../exchange/agent.py). Provide the official endpoint, a reproducible example and a test for missing evidence. For physical data, preserve units, reference frame or datum, quality flags and time. For models, include valid inputs and the observation needed to test the prediction. [Crossref documentation](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) · [DataCite public API](https://support.datacite.org/docs/api) · [Figshare API](https://docs.figshare.com/)
