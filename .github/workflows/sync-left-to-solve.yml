@@ -1,7 +1,5 @@
 name: Publish accepted Left to Solve results
 on:
-  schedule:
-    - cron: '27 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
