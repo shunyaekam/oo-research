@@ -67,7 +67,7 @@ Run from this directory with Python 3 and SymPy 1.14.
 
 The input files from [Brouwer's machine-readable BCN and extended tables](https://aeb.win.tue.nl/drg/drgtables.html) are $IA3P,IA4P,IA5P,IA6P,IA7P,IA8,\ldots,IA13,IA4a,IA5a,IA6b,\ldots,IA17b$. The current per-file counts differ from the page's historical counts for some original files. The replay reads the actual text and reports 5,550 rows, 5,476 distinct arrays, 319 primitive arrays, and zero singular primitive arrays. There are 185, 75, 18, 21, 11, 7, 1, and 1 primitive arrays of diameters 3 through 10, respectively. The largest hypothetical order among the primitive arrays is 65,536. Many catalogue arrays have unknown or disproven realizability. Each full-rank certificate applies conditionally to every graph realizing its array.
 
-A next theorem target is diameter three beyond the catalogue's order bound. There the criterion asks whether the cubic cosine sum and quartic adjacency polynomial can share a root under the full primitive distance-regular feasibility constraints. This reduces the family to one rational resultant condition and its feasibility consequences.
+For primitive diameter-three graphs, the [integer obstruction](diameter-three.md) shows that a singularity must occur at one integer adjacency eigenvalue and checks all intersection arrays through a fixed valency bound. The question above that bound remains open.
 
 ## Input provenance and related work
 
