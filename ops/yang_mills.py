@@ -12,7 +12,9 @@ from ops.method_runs import measure
 TARGET = "yang-mills-mass-gap"
 DIR = Path("campaign/yang-mills")
 RELEASE = "certificates/yang-mills-mass-gap/release.json"
-NOTEBOOK = ("discovery/yang-mills.md", "checks/yang_mills/hidden_mode.py")
+NOTEBOOK = ("discovery/yang-mills.md", "checks/yang_mills/spectral-support.md",
+            "checks/yang_mills/DenseProbe.lean", "checks/yang_mills/transfer_moments.py",
+            "checks/yang_mills/hidden_mode.py")
 FIELDS = ("claim", "evidence", "sources", "weakest_step", "next_test", "scope")
 
 
@@ -36,8 +38,8 @@ def run(root, ask, day):
         prompt += ("Independently reconstruct the statement and try to break the last solver's "
                    "argument below. Recompute from original sources. Identify the first unproved step. ")
     else:
-        prompt += ("Attack the latest unresolved step. Start by locating a theorem on the continuum "
-                   "observable family if no earlier step exists. If an earlier route stalled, try a "
+        prompt += ("Attack the latest unresolved step. Use the current source trace of the continuum "
+                   "observable family and its first missing physical estimate. If an earlier route stalled, try a "
                    "different concrete construction or bound and explain the difference. ")
     if last:
         prompt += json.dumps(last["result"], ensure_ascii=False)
