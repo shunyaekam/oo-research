@@ -89,6 +89,11 @@ def run():
             if merge.returncode:
                 git("merge","--abort",check=False)
                 raise RuntimeError("conflicting edits in dedicated checkout; saved both histories")
+    from ops.yang_mills import notify_release
+    try:
+        notify_release(RUNTIME, SERVICE)
+    except (OSError, ValueError, subprocess.SubprocessError) as err:
+        print("Yang–Mills release notification deferred:", err, flush=True)
     call([sys.executable,"-m","unittest","-q"])
     call([sys.executable,"checks/small_qec/mean_check.py"])
     call([sys.executable,"ops/paper_checks.py"],timeout=900)

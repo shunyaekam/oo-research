@@ -242,6 +242,15 @@ def tick():
     history=ROOT/"campaign/agent-dispatch.json"
     previous=load(history).get("lane") if history.exists() else None
     lane,job=dispatch(docket,lead is not None and (not marker.exists() or not docket),previous,benchmark=benchmark)
+    from ops import yang_mills
+    day = timestamp[:10]
+    if lane in {"rotation", "idle"} and yang_mills.due(ROOT, day):
+        try:
+            if yang_mills.run(ROOT, answer, day):
+                write(history, {"lane": "yang_mills", "problem_id": yang_mills.TARGET, "at": now()})
+        except (OSError, ValueError, RuntimeError) as err:
+            print("Yang–Mills assignment deferred:", err, flush=True)
+        return
     if lane in {"benchmark_first", "benchmark_second", "scout"}:
         try:
             item, receipt = lead
