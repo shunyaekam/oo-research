@@ -22,16 +22,19 @@ def standing(board):
                for place in (5, 10)}
     for rank, row in enumerate(ranked, 1):
         if row["handle"].casefold() == HANDLE:
-            return dict(rank=rank, points=row["points"], contributors=len(ranked), cutoffs=cutoffs)
-    return dict(rank=None, points=0, contributors=len(ranked), cutoffs=cutoffs)
+            return dict(rank=rank, points=row["points"], contributors=len(ranked), cutoffs=cutoffs,
+                        full_solutions=row["solved_count"], credited_by_type={
+                            key: row.get(key) for key in ("spec_audits", "reductions_created",
+                                "dead_ends_logged", "milestones_verified", "wet_lab_predictions", "lab_confirmations")})
+    return dict(rank=None, points=0, contributors=len(ranked), cutoffs=cutoffs, full_solutions=0, credited_by_type={})
 
 
 def refresh(service):
     path = service / "benchmark-standing.json"
     old = json.loads(path.read_text()) if path.exists() else {}
     now = datetime.now(timezone.utc)
-    if old.get("cutoffs") and timedelta(0) <= now - datetime.fromisoformat(old["checked_at"]) < timedelta(hours=1):
-        return
+    if "full_solutions" in old and old.get("cutoffs") and timedelta(0) <= now - datetime.fromisoformat(old["checked_at"]) < timedelta(hours=1):
+        return old
     response = subprocess.check_output(["curl", "-fsSL", "--max-time", "12", URL], timeout=15)
     board = json.loads(response)
     state = standing(board)
@@ -40,9 +43,22 @@ def refresh(service):
         message = f'oo research reached #{state["rank"]} on Unsolved Science with {state["points"]} points.'
         subprocess.run(["osascript", "-e", f'display notification "{message}" with title "oo research"'],
                        check=True, timeout=5)
-    write(path, dict(state, checked_at=now.isoformat(), board_updated=board["updated_at"], source=URL))
+    state.update(checked_at=now.isoformat(), board_updated=board["updated_at"], source=URL)
+    write(path, state)
     print(state)
+    return state
 
 
 if __name__ == "__main__":
-    refresh(ROOT.parent)
+    from ops.method_report import cost
+    from ops.unsolved_science import QUEUE
+    state = refresh(ROOT.parent)
+    queue = json.loads((ROOT / QUEUE).read_text())
+    ids = {r["id"] for r in queue.get("screening", []) + queue["targets"]}
+    rows = [json.loads(p.read_text()) for p in (ROOT / "campaign/method-runs").glob("*.json")]
+    observed = [r for r in rows if r["problem_id"] in ids]
+    seconds, tokens, coverage = cost(observed)
+    report = dict(board=state, measured_worker=dict(recorded_runs=len(observed), job_seconds=seconds,
+                  input_output_tokens=tokens, hosted_token_coverage=coverage,
+                  scope="Scheduled worker receipts for current physics catalogue IDs. Input tokens include cached inputs. Interactive work and cash cost are unmeasured."))
+    write(ROOT / "campaign/unsolved-science/scorecard.json", report)
