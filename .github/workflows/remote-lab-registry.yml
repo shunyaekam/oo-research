@@ -1,0 +1,21 @@
+name: Remote lab registry
+on:
+  pull_request:
+    paths: ['lab-network/registry/**', 'lab-network/exchange/agent.py', '.github/workflows/remote-lab-registry.yml']
+  schedule:
+    - cron: '23 11 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    defaults:
+      run:
+        working-directory: lab-network/registry
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 registry.py && python3 -m unittest -v test_registry
+      - if: github.event_name != 'pull_request'
+        run: python3 audit.py
