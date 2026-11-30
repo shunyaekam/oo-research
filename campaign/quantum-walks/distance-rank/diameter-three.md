@@ -1,46 +1,47 @@
 # An integer obstruction in diameter three
 
-For [Coutinho and Guo's Problem 4.1](https://arxiv.org/html/2404.02236v1#S4), tracked in [issue 27](https://github.com/shunyaekam/oo-research/issues/27), a primitive distance-regular graph of diameter three can have a singular average mixing matrix only at one nonprincipal adjacency eigenvalue. That eigenvalue must be an integer. This allows a bounded exhaustive check of all possible intersection arrays, including arrays absent from the published catalogue. Higher valencies and diameters remain open.
+For [Coutinho and Guo's Problem 4.1](https://arxiv.org/html/2404.02236v1#S4), tracked in [issue 27](https://github.com/shunyaekam/oo-research/issues/27), a primitive distance-regular graph of diameter three can have a singular average mixing matrix only at one nonprincipal adjacency eigenvalue. That eigenvalue must be an integer. This allows a bounded exhaustive check of intersection arrays, including arrays absent from the published catalogue.
 
 ## At least two nonprincipal modes survive
 
-Let (E_0=J/N,E_1,ldots,E_d) be the orthogonal projectors of a primitive symmetric association scheme. Each (E_h) has constant strictly positive diagonal (m_h/N), where (m_h) is its rank. Write ((E_h)_{uv}=(m_h/N) u_i(h)) when ((u,v)) belongs to relation (i). Thus (u_0(h)=1). For (h>0), primitivity gives (u_i(h)
-eq 1) for all (i>0). Indeed (u_i(h)) is the eigenvalue of the (i)-th relation matrix on (E_h), divided by the valency of that relation. A connected regular graph has a simple valency eigenvalue.
+Let $E_0=J/N,E_1,\ldots,E_d$ be the orthogonal projectors of a primitive symmetric association scheme. Each $E_h$ has constant positive diagonal $m_h/N$, where $m_h$ is its rank. Write $(E_h)_{uv}=(m_h/N)u_i(h)$ when $(u,v)$ belongs to relation $i$. Thus $u_0(h)=1$. For $h>0$, primitivity gives $u_i(h)\ne 1$ for all $i>0$. Indeed, $u_i(h)$ is the eigenvalue of the $i$-th relation matrix on $E_h$ divided by that relation's valency. A connected regular graph has a simple valency eigenvalue.
 
-For any real Hamiltonian in the scheme algebra with distinct eigenvalues on the (E_h), the time-averaged mixing matrix is (sum_h E_hcirc E_h). It acts on each (E_h) by a scalar, as do its positive semidefinite summands. A zero scalar in the sum therefore implies a zero scalar for each summand. Its principal mode survives, since the matrix is stochastic.
+For any real Hamiltonian in the scheme algebra with distinct eigenvalues on the $E_h$, the time-averaged mixing matrix is $\sum_h E_h\circ E_h$. Each summand is positive semidefinite and acts on each $E_h$ by a scalar. A zero scalar in the sum implies a zero scalar for each summand. The principal mode survives because the average mixing matrix is stochastic.
 
-Suppose exactly one nonprincipal mode (E_j) survives. Then (E_jcirc E_j) lies in (operatorname{span}(E_0,E_j)). Comparing its entries on each relation shows that every (u_i(j)) satisfies a single monic quadratic (t^2-alpha t-eta=0). One root is 1. Because none of the nonidentity cosines is 1, all of them equal the other root. This puts (E_j) in (operatorname{span}(I,J)), and the conditions (E_j^2=E_j), (E_jJ=0), and (E_j
-eq 0) give (E_j=I-J/N). If (dgeq 2), this contradicts the existence of another nonprincipal idempotent.
+Suppose exactly one nonprincipal mode $E_j$ survives. Then $E_j\circ E_j$ lies in $\operatorname{span}(E_0,E_j)$. Comparing its entries on each relation shows that every $u_i(j)$ satisfies a single monic quadratic $t^2-\alpha t-\beta=0$. One root is $1$. Because none of the nonidentity cosines equals $1$, all of them equal the other root. This puts $E_j$ in $\operatorname{span}(I,J)$. Since $E_j$ is a nonzero projector with $E_jJ=0$, it equals $I-J/N$. For $d\geq 2$, this contradicts the existence of a second nonprincipal idempotent.
 
-If no nonprincipal mode survives, apply the same argument to any (E_j), (j>0), since (E_jcirc E_j) then lies in (operatorname{span}(E_0)). Thus at least two nonprincipal modes survive for every primitive symmetric scheme with (dgeq 2).
+If no nonprincipal mode survives, the same argument applies to any $E_j$ with $j>0$, since $E_j\circ E_j$ lies in $\operatorname{span}(E_0)$. At least two nonprincipal modes therefore survive for every primitive symmetric scheme with $d\geq 2$.
 
-For diameter three, there can be at most one singular mode. The [distance-polynomial criterion](README.md#rational-replay) identifies the singular eigenvalues with the roots of a gcd over (mathbb Q) between the four-eigenvalue adjacency polynomial and the sum of the cosine polynomials. Since the adjacency polynomial is squarefree, a nontrivial gcd in diameter three is a linear factor over (mathbb Q). Its root is a rational eigenvalue of an integer adjacency matrix, hence an integer.
+In diameter three, at most one mode can be singular. The [distance-polynomial criterion](README.md#rational-replay) identifies the singular eigenvalues with the roots of a gcd over $\mathbb{Q}$ between the squarefree adjacency polynomial and the sum of the cosine polynomials. A nontrivial gcd must therefore be linear, and its root is a rational eigenvalue of an integer matrix. Hence it is an integer.
 
 ## An all-valency case
 
-Write the three nonidentity valencies in increasing order (aleq bleq c), with their corresponding cosines (s_a,s_b,s_c) at a nonprincipal eigenvalue. The weighted cosine sum gives (a s_a+b s_b+c s_c=-1), so
+Write the three nonidentity valencies in increasing order $a\leq b\leq c$, with corresponding cosines $s_a,s_b,s_c$ at a nonprincipal eigenvalue. The weighted cosine sum is $as_a+bs_b+cs_c=-1$, so
 
-[
-1+s_a+s_b+s_c=1-rac1c+left(1-rac ac
-ight)s_a+left(1-rac bc
-ight)s_b.
-]
+$$
+1+s_a+s_b+s_c=1-\frac{1}{c}
++\left(1-\frac{a}{c}\right)s_a
++\left(1-\frac{b}{c}\right)s_b.
+$$
 
-In a primitive scheme on at least three vertices, every nonidentity relation is connected and nonbipartite. For if one were bipartite, its normalized eigenvalue (-1) would have a rank-one projector proportional to the outer product of its two-coloring sign vector. That projector lies in the scheme algebra, so each relation consists wholly of same-color or wholly of opposite-color pairs. The graph is regular and its two color classes have equal size. Some nonidentity relation therefore contains the pairs within a class and is disconnected, a contradiction.
+In a primitive scheme on at least three vertices, each nonidentity relation is connected and nonbipartite. If one were bipartite, the projector for its normalized eigenvalue $-1$ would be proportional to the outer product of the two-coloring sign vector. This projector lies in the scheme algebra and is constant on each relation. Each relation therefore consists wholly of same-color pairs or wholly of opposite-color pairs. The regular bipartite graph has two color classes of equal size, so some nonidentity relation contains a pair within a class and has no edges between the classes. That relation is disconnected, a contradiction.
 
-Consequently (s_a,s_b>-1). When (cleq a+b-1), the displayed expression is positive. If a coefficient of a cosine is positive, the expression is strictly greater than ((a+b-c-1)/c); if both coefficients vanish, it is (1-1/c>0). This gives full rank at arbitrary adjacency valency when the largest of the three relation valencies is smaller than the sum of the other two.
+Consequently $s_a,s_b>-1$. When $c\leq a+b-1$, the displayed expression is positive. If a coefficient of a cosine is positive, the expression is strictly greater than $(a+b-c-1)/c$. If both coefficients vanish, the expression is $1-1/c>0$. This proves full rank at arbitrary adjacency valency when the largest of the three relation valencies is smaller than the sum of the other two.
 
 ## Finite check
 
-The array is ({k,b_1,b_2;1,c_2,c_3}), with relation valencies (1,k,k_2,k_3). The checker enumerates the elementary necessary bounds (2leq k), (1leq b_2leq b_1<k), (1leq c_2leq c_3leq k), and (b_2+c_2leq k), keeping all arrays with integral (k_2=kb_1/c_2) and (k_3=k_2b_2/c_3). The monotonicity of (b_i) and (c_i) follows by choosing consecutive vertices along a geodesic from a fixed vertex. A neighbor on a shortest path to the farther vertex is also one step closer to that fixed vertex if it was already one step closer from the nearer vertex. Likewise a neighbor one step further from the farther vertex is one step further from the nearer vertex. More explicitly, for vertices (u,v) at distance (i+1) choose (w) adjacent to (u) at distance (i) from (v). Every neighbor of (v) at distance (i-1) from (w) is at distance (i) from (u), giving (c_ileq c_{i+1}). Every neighbor of (v) at distance (i+2) from (u) is at distance (i+1) from (w), giving (b_igeq b_{i+1}).
+The intersection array is $\{k,b_1,b_2;1,c_2,c_3\}$, with relation valencies $1,k,k_2,k_3$. The checker enumerates $2\leq k$, $1\leq b_2\leq b_1<k$, $1\leq c_2\leq c_3\leq k$, and $b_2+c_2\leq k$. It keeps arrays with integral $k_2=kb_1/c_2$ and $k_3=k_2b_2/c_3$.
 
-An integer singular adjacency eigenvalue (x) satisfies both (sum_i u_i(x)=0) and (sum_i k_i u_i(x)=0), the latter because (sum_i A_i=J). Subtracting these equations with coefficient (k_3) eliminates (u_3). Substituting (u_0=1, u_1=x/k, kb_1u_2=x^2-(k-b_1-1)x-k) gives the integer quadratic
+To see the monotonicity constraints, let $u,v$ be at distance $i+1$ and choose $w$ adjacent to $u$ at distance $i$ from $v$. Every neighbor of $v$ at distance $i-1$ from $w$ lies at distance $i$ from $u$, giving $c_i\leq c_{i+1}$. Every neighbor of $v$ at distance $i+2$ from $u$ lies at distance $i+1$ from $w$, giving $b_i\geq b_{i+1}$.
 
-[
-(k_3-k_2)(x^2-(k-b_1-1)x-k)+(k_3-k)b_1x+(k_3-1)kb_1=0.
-]
+A singular integer adjacency eigenvalue $x$ satisfies $\sum_i u_i(x)=0$ and $\sum_i k_i u_i(x)=0$, the latter because $\sum_i A_i=J$. Multiplying the first equation by $k_3$ and subtracting the second eliminates $u_3$. Substitute $u_0=1$, $u_1=x/k$, and $kb_1u_2=x^2-(k-b_1-1)x-k$ to obtain
 
-If the quadratic and linear coefficients both vanish, (k_3=k_2=k), and the remaining constant is strictly positive. The C++ sweep checks the exact integer discriminant or the linear case, then tests the full cosine sum and the degree-four adjacency equation in integers. A separate symbolic replay checks every emitted candidate and independently scans the smallest valencies by direct evaluation of all possible integer eigenvalues. It excludes arrays with a disconnected distance relation, a nonintegral proposed eigenvalue multiplicity, or a discrepancy between the trace and Schur-square null factors. The multiplicity formula follows by summing the squares of one projector row, which equals its diagonal entry by idempotence. The equality of both factors for a realizable array is established by the [distance-polynomial criterion](README.md#rational-replay).
+$$
+(k_3-k_2)\left(x^2-(k-b_1-1)x-k\right)
++(k_3-k)b_1x+(k_3-1)kb_1=0.
+$$
+
+If both the quadratic and linear coefficients vanish, then $k_3=k_2=k$ and the constant is positive. The C++ sweep solves the quadratic or linear equation in integers and tests the full cosine sum and degree-four adjacency equation. A separate SymPy replay checks every emitted candidate and independently evaluates all possible integer eigenvalues through valency eight. It excludes arrays with a disconnected distance relation, a nonintegral proposed eigenvalue multiplicity, or incompatible trace and Schur-square null factors. The multiplicity formula follows by summing the squares of one projector row, which equals its diagonal entry by idempotence. For any realizable array both factors agree by the [distance-polynomial criterion](README.md#rational-replay).
 
 Run with a C++17 compiler supporting 128-bit integers and Python with SymPy 1.14.
 
@@ -49,6 +50,10 @@ c++ -O3 -std=c++17 diameter_three.cpp -o /tmp/scan_d3
 python3 verify_diameter_three.py /tmp/scan_d3 --bound 512
 ```
 
-The [saved replay](diameter-three-results.txt) checks 5,583,362,419 arrays through adjacency valency 512. Its 26,213 integer candidate pairs are excluded by disconnected relations (12,567), nonintegral multiplicities (13,465), or incompatible Schur-square and trace factors (181). Thus every primitive diameter-three graph of adjacency valency at most 512 has full-rank average mixing.
+The [saved replay](diameter-three-results.txt) checks 5,583,362,419 arrays through adjacency valency 512. It excludes all 26,213 integer candidate pairs by disconnected relations (12,567), nonintegral multiplicities (13,465), or incompatible Schur-square and trace factors (181). Every primitive diameter-three graph of adjacency valency at most 512 therefore has full-rank average mixing.
 
-The previously checked [Johnson-family theorem](../johnson-rank.md) and catalogue sweep have different scopes. A priority check beyond the previously reviewed related work is pending.
+## Prior art and scope
+
+[Godsil, Theorem 8.1 and its proof](https://arxiv.org/pdf/1103.2578#page=16) gives the weighted Schur-square identity underlying the distance-polynomial criterion, attributing the tensor identity to Koppinen. Godsil applies it to pseudocyclic schemes, giving a full-rank special case for common nonidentity valency greater than one when the graph has a distinct eigenvalue on each idempotent. The arbitrary-valency inequality above includes that equal-valency case. [Coutinho, Godsil, Guo and Zhan](https://arxiv.org/abs/1709.03591) give a commutant formulation of mixing rank and establish rank results for other classes.
+
+A targeted web search for diameter-three average mixing rank and for resolutions of the primitive distance-regular problem found no statement of the one-integer-eigenvalue obstruction or the bound 512. [Godsil, Mullin and Roy](https://arxiv.org/abs/1301.5889) study instantaneous uniform mixing on small-diameter distance-regular graphs. [Kang's moment paper](https://arxiv.org/html/2610.10017v1) studies uniform mixing under a chosen time distribution on strongly regular graphs, and [Eriksson's preprint](https://airr.science/papers/ARR-2026-0W80EN2QVQ8HDSED/versions/v1/) studies Cesàro mixing for strongly regular graphs. These sources address related questions. The search was bounded and does not establish priority or resolve the original question at higher valencies or diameters.

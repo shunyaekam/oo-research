@@ -19,6 +19,8 @@ $$
 =\frac1N\sum_{i=0}^{d}\frac{A_i}{k_i}.
 $$
 
+Godsil gives this identity in the proof of Theorem 8.1 and credits Koppinen for the underlying tensor identity. The orthonormal-basis argument above gives a direct derivation for the symmetric case. [Godsil, Average Mixing of Continuous Quantum Walks](https://arxiv.org/pdf/1103.2578#page=16)
+
 Each summand is positive semidefinite by the Schur product theorem. Their sum has kernel equal to the intersection of their kernels for any positive weights. Thus $M$ has exactly the same kernel as
 
 $$
