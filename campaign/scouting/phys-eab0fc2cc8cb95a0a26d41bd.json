@@ -1,0 +1,66 @@
+{
+  "lead": {
+    "id": "PHYS-0004",
+    "title": "Electroweak Vacuum Decay & Higgs Metastability (\u03bb(\u03bc) < 0)",
+    "source": "https://unsolvedscience.org/problems/#PHYS-0004",
+    "question": "Determine to high loop order\u2014including quantum gravitational and beyond-Standard-Model corrections\u2014whether the Higgs quartic coupling \u03bb(\u03bc) turning negative at high energy scales implies true electroweak vacuum metastability and compute exact bounce-action decay lifetimes.",
+    "verification": {
+      "tier": "tier1_formal",
+      "adapter": "exact_numeric_verifier",
+      "verifier_repo": "verifiers/pending/phys-0004-vacuum-decay",
+      "criteria": "Reproducible multi-loop RGE and Coleman-De Luccia bounce action computation with explicit uncertainty bounds.",
+      "compute_runs_on": "contributor_local"
+    },
+    "sources": [
+      {
+        "label": "Review of Electroweak Vacuum Stability (arXiv)",
+        "url": "https://arxiv.org/abs/1809.06923"
+      }
+    ],
+    "subfield": "Particle & High-Energy Physics",
+    "spec_audit": "verified_spec",
+    "milestones": [],
+    "dead_ends": [],
+    "prior_contributions": [
+      {
+        "kind": "spec_audit",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Spec audit: the PHYS-0004 target is stated as a binary metastability verdict in a quantity (lambda) that is scheme-dependent, with lifetimes that are all far below the de Sitter recurrence time 10^9.8e121 yr and exponentially sensitive to m_t inside its 1-sigma band. Proposed scheme/scale fixing, an operational Gamma > H0 definition, and mandatory input vectors and uncertainty bands. Differs from the acknowledged PHYS-0004/rynkatze-spec-audit-criteria, which concerns the criteria accepting a reproduction of already-published NNLO work: this audit concerns the target quantity itself (scheme and scale dependence of lambda, and lifetimes below the de Sitter recurrence time), so the fix concerns the definition of the verdict, not what the verifier runs.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0004/ihatesas-metastability-verdict-not-observable.json"
+      },
+      {
+        "kind": "spec_audit",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "The criteria ask only for a reproduction of published SM NNLO running and the CdL bounce action. The open part (gravitational and BSM corrections) is never required.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0004/rynkatze-spec-audit-criteria.json"
+      },
+      {
+        "kind": "dead_end",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "The vacuum-decay lifetime is exp(8 pi^2/(3|lambda|)) with S_E ~ 10^3, so a 1% uncertainty in lambda(M_Pl) already spans 6-23 orders of magnitude and 10% spans 52-208. No exact lifetime can be quoted from a coupling known to order unity; the result is log10(tau) with a huge error bar by construction.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0004/ihatesas-vacuum-decay-exponential-sensitivity.json"
+      }
+    ],
+    "catalogue": "Unsolved Science",
+    "listed_status": "open",
+    "upstream_revision": "87689f7d81176e164999508decd4c261aa8b3748"
+  },
+  "review": {
+    "statement": "PHYS-0004 asks whether a Higgs quartic \u03bb(\u03bc) that turns negative at high scales implies electroweak vacuum metastability once high-loop, quantum-gravity, and beyond-Standard-Model corrections are included. It also asks for decay lifetimes from the bounce calculation. A universal reading quantifies over every admissible matched theory and cosmological background in which \u03bb crosses from positive to negative within the theory\u2019s validity range, in a specified renormalization prescription. The catalogue supplies neither the admissible theory class nor the matching and cosmological data needed to identify the physical case.",
+    "significance": "The sign of one running coefficient supplies less information than the effective action governing tunneling. Even after fixing the convention for the quartic, higher operators can affect vacuum ordering. A decay prediction also requires the fluctuation prefactor and a spacetime region over which to integrate the nucleation rate. A bounce exponent alone cannot determine a survival time.",
+    "settlement_test": "One admissible, fully matched countermodel with a genuine \u03bb crossing and a stable electroweak vacuum would refute the universal implication. Proving the implication would require control of the full effective action and decay channels throughout a specified class of theories. A lifetime for our vacuum would require a specified or empirically fixed theory, Wilson coefficients or UV matching, the cosmological background and survival region, and a reproducible multiloop calculation with a controlled truncation error. An independent calculation would need to recover the dominant admissible saddle, its subtracted Euclidean action and prefactor, including competing channels where relevant, and propagate uncertainties to the survival probability. A literal exact lifetime would additionally require control beyond finite loop order.",
+    "aliases": "Electroweak vacuum stability, Higgs vacuum metastability, Standard Model vacuum instability, near-criticality of the Higgs boson, electroweak false-vacuum decay, Coleman\u2013De Luccia Higgs tunneling.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://arxiv.org/abs/1205.6497\",\"https://arxiv.org/abs/1205.2893\",\"https://arxiv.org/abs/1307.3536\",\"https://arxiv.org/abs/1707.08124\",\"https://arxiv.org/abs/1707.09301\",\"https://doi.org/10.1103/PhysRevD.95.025008\",\"https://doi.org/10.1103/PhysRevD.95.056004\",\"https://arxiv.org/abs/1307.5193\",\"https://arxiv.org/abs/2406.05180\",\"https://arxiv.org/abs/2401.08811\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0004/rynkatze-spec-audit-criteria.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0004/ihatesas-metastability-verdict-not-observable.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0004/ihatesas-vacuum-decay-exponential-sensitivity.json\",\"https://github.com/Okidoki9903/unsolved-science/commit/87689f7d81176e164999508decd4c261aa8b3748\",\"https://github.com/Okidoki9903/unsolved-science/pulls\"]",
+    "attempt": "Degrassi and Buttazzo establish the conditional SM running and stability baseline. Andreassen\u2013Frost\u2013Schwartz and Chigusa\u2013Moroi\u2013Shoji calculate SM decay rates, while Rajantie\u2013Stopyra include gravitational backreaction and a nonminimal curvature coupling within their specified model. The catalogue\u2019s cited [Markkanen\u2013Rajantie\u2013Stopyra review, v2](https://arxiv.org/abs/1809.06923) surveys the dependence on cosmology. Branchina\u2013Messina already show that selected higher operators change the lifetime. Baratella et al. revise the one-loop gauge prefactor in v2, and Hiller et al. v4, revised March 2026, map stability for specified singlet portal extensions. These results cover conditional subproblems. [NNLO running](https://arxiv.org/abs/1307.3536) \u00b7 [SM rate](https://arxiv.org/abs/1707.08124) \u00b7 [Independent SM rate](https://arxiv.org/abs/1707.09301) \u00b7 [Gravity calculation](https://doi.org/10.1103/PhysRevD.95.025008) \u00b7 [Higher operators](https://arxiv.org/abs/1307.5193) \u00b7 [Prefactor revision](https://arxiv.org/abs/2406.05180) \u00b7 [Portal extensions](https://arxiv.org/abs/2401.08811)\n\nThe pinned rynkatze audit identifies a verifier criterion that can be satisfied by reproducing published calculations. The pinned ihateSAS audit concerns the definition of the verdict, and the ihateSAS Graveyard entry concerns the exponential sensitivity of the Fubini approximation. I used the benchmark instructions and found no separate local handoff. The live catalogue page and pending verifier path could not be retrieved. The pinned files establish their presence at the supplied revision. The pull-request lookup yielded no individually verifiable PR status for these entries. The calculation below is a separate algebraic test of vacuum ordering at a fixed quartic coefficient. [Criteria audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0004/rynkatze-spec-audit-criteria.json) \u00b7 [Verdict audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0004/ihatesas-metastability-verdict-not-observable.json) \u00b7 [Graveyard entry](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0004/ihatesas-vacuum-decay-exponential-sensitivity.json)",
+    "proof_or_witness": "A counterexample to the narrower algebraic implication that a negative quartic coefficient forces a lower minimum in a gauge-invariant Higgs potential. Set z = H\u2020H/M\u00b2 with M > 0 and write V/M\u2074 = (z\u22121)\u00b2 Q\u2096(z), where Q\u2096(z) = (z+1)\u00b2/4 + z\u00b3(z\u22121)\u00b2(z\u2212k). The reduction to z \u2265 0 is exact for a single doublet because field configurations of equal norm lie on the same gauge orbit. For every real k, z = 1 is a strict local minimum in the radial direction because Q\u2096(1) = 1. The coefficient of z\u00b2 is \u22121/2 for every k, since the varying part starts at z\u00b3. Each potential grows to +\u221e as z \u2192 +\u221e. For every k \u2264 0, Q\u2096 is strictly positive on z \u2265 0, so the electroweak orbit is the global minimum. For 0 \u2264 k \u2264 1, the correction is nonnegative at z \u2265 1, and on 0 \u2264 z \u2264 1 it is bounded below by \u2212[z(1\u2212z)]\u00b3 \u2265 \u22121/64. Thus Q\u2096 \u2265 15/64 on that interval and the same conclusion holds. For every k > 73/32, V(2)/M\u2074 = 9/4 + 8(2\u2212k) < 0. Coercivity then ensures a lower minimum, separated from z = 1 by a barrier. These are sufficient ranges; the transition between them was left unclassified.\n\nExact integer replay in JavaScript. The checker uses 4\u00b716\u2076\u00b7Q\u2096(n/16), whose sign equals that of V away from z = 1. The k = 0 control has a global electroweak minimum by termwise positivity, and the k = 3 control has a lower point by direct substitution. The same checker tests k = 1 and 4.\n\n```js\nconst d = 16n;\nfunction numerator(n, k) {\n  return (n+d)**2n * d**4n + 4n*n**3n*(n-d)**2n*(n-k*d);\n}\nfor (const k of [0n, 3n, 1n, 4n]) {\n  let first = null;\n  for (let n = 0n; n <= 64n; n++) {\n    if (n !== d && numerator(n, k) < 0n && first === null) first = Number(n);\n  }\n  console.log(Number(k), first, Number(numerator(2n*d, k) / d**6n));\n}\n```\n\nObserved triples `(k, first negative numerator index, 4V(2)/M\u2074)` are `(0, null, 73)`, `(3, 25, \u221223)`, `(1, null, 41)`, `(4, 24, \u221255)`. The grid spans z = 0 to 4 in steps of 1/16. The analytic bounds establish the continuous claims. A single z \u2265 0 with V(z) < 0 for k \u2264 1 would falsify the global-minimum claim. The witness uses a tree-level polynomial with free higher coefficients. It supplies no matched SM sign crossing, gravitational saddle or decay rate.",
+    "remaining_obligation": "The reviewer should expand the potential to verify the common quartic, check radial curvature and the global inequalities, and replay the integer signs. For a PHYS-0004 resolution, the reviewer must also verify physical admissibility of the matched theory over the entire field and curvature range sampled by the bounce, verify the negative \u03bb crossing in the stated prescription, and independently check the perturbative and numerical error budget for the relevant decay channels. Current upstream catalogue wording, individual PR status and an executable verifier remain unconfirmed. The algebraic result does not establish a physical countermodel or settle the catalogue question."
+  },
+  "completed_at": "2026-11-30T13:46:44.558999+00:00"
+}
