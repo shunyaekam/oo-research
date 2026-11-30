@@ -89,6 +89,10 @@ def run():
             if merge.returncode:
                 git("merge","--abort",check=False)
                 raise RuntimeError("conflicting edits in dedicated checkout; saved both histories")
+    try:
+        call([sys.executable, "ops/benchmark_standing.py"], timeout=25, check=False)
+    except (OSError, subprocess.TimeoutExpired) as err:
+        print("Leaderboard refresh deferred:", err, flush=True)
     from ops.yang_mills import notify_release
     try:
         notify_release(RUNTIME, SERVICE)
