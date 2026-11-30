@@ -58,7 +58,11 @@ if __name__ == "__main__":
     rows = [json.loads(p.read_text()) for p in (ROOT / "campaign/method-runs").glob("*.json")]
     observed = [r for r in rows if r["problem_id"] in ids]
     seconds, tokens, coverage = cost(observed)
+    complete = [r["usage"] for r in observed if r.get("model") and r.get("hosted_invoked", True)
+                and r.get("usage_complete") and r.get("usage")]
+    totals = {key: sum(u[key] for u in complete) if complete and all(isinstance(u.get(key), int) for u in complete) else None
+              for key in ("input_tokens", "cached_input_tokens", "output_tokens")}
     report = dict(board=state, measured_worker=dict(recorded_runs=len(observed), job_seconds=seconds,
-                  input_output_tokens=tokens, hosted_token_coverage=coverage,
+                  input_output_tokens=tokens, complete_usage_totals=totals, hosted_token_coverage=coverage,
                   scope="Scheduled worker receipts for current physics catalogue IDs. Input tokens include cached inputs. Interactive work and cash cost are unmeasured."))
     write(ROOT / "campaign/unsolved-science/scorecard.json", report)
