@@ -1,0 +1,140 @@
+"""Refresh a source-pinned queue for the Unsolved Science physics campaign."""
+import ast
+from collections import defaultdict
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from lab import load, write
+
+CATALOGUE = "Unsolved Science"
+UPSTREAM = "https://github.com/Okidoki9903/unsolved-science"
+SITE = "https://unsolvedscience.org"
+QUEUE = Path("campaign/unsolved-science/physics-queue.json")
+MAX_AGE = timedelta(hours=24)
+REFRESH_INTERVAL = timedelta(hours=2)
+RULES_SOURCE = "tools/submission_lib.py"
+RULES = {
+    "verified_solution": "solution",
+    "verified_milestone": "milestone",
+    "anti_loophole_spec_audit": "spec_audit",
+    "milestone_reduction": "reduction",
+    "documented_dead_end": "dead_end",
+    "independent_replication": "replication",
+}
+
+
+def scoring_rules(upstream):
+    # Read the current upstream point constants as data. The checked-in built
+    # leaderboard can be stale and does not necessarily include new point types.
+    tree = ast.parse((upstream / RULES_SOURCE).read_text())
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+                isinstance(target, ast.Name) and target.id == "POINTS" for target in node.targets):
+            values = ast.literal_eval(node.value)
+            return {label: values[key] for label, key in RULES.items()}
+    raise ValueError("Missing upstream POINTS table")
+
+
+def fresh(queue, now, max_age=MAX_AGE):
+    checked = datetime.fromisoformat(queue["checked_at"])
+    return timedelta() <= now - checked < max_age
+
+
+def physics_problem(row):
+    return (
+        re.fullmatch(r"PHYS-\d+", row["id"]) is not None
+        and row["domain"] == "Physical Sciences"
+        and row["field"] == "Physics & Astronomy"
+        and row["status"] == "open"
+    )
+
+
+def build_queue(upstream, revision, now):
+    data = upstream / "web/data"
+    rows = load(data / "shards/physical-sciences.json")
+    physics = {row["id"]: row for row in rows if physics_problem(row)}
+    if not physics:
+        raise ValueError("No open PHYS physics problems in the upstream shard")
+    # Start with reviewed flagship specifications. Bulk literature rows need their own
+    # physical scope check before they enter a hosted research queue.
+    selected = {pid: row for pid, row in physics.items() if row["source_type"] == "curated_flagship"}
+    if not selected:
+        raise ValueError("No curated PHYS physics problems in the upstream shard")
+    milestones = defaultdict(list)
+    for row in load(data / "milestones.json"):
+        milestones[row["parent_problem_id"]].append(row)
+
+    dead_ends = defaultdict(list)
+    for row in load(data / "graveyard.json"):
+        if row["problem_id"] in selected:
+            dead_ends[row["problem_id"]].append({key: row[key] for key in ("approach", "reason", "category")})
+
+    prior = defaultdict(list)
+    for pid in sorted(selected):
+        for area in ("solutions", "graveyard"):
+            for path in sorted((upstream / "submissions" / area / pid).glob("*.json")):
+                row = load(path)
+                if row["problem_id"] != pid:
+                    raise ValueError(f"Contribution path disagrees with problem ID: {path}")
+                prior[pid].append(dict(
+                    kind=row["contribution_type"],
+                    milestone_id=row.get("milestone_id"),
+                    replication_of=row.get("replication_of"),
+                    status="merged_upstream",
+                    summary=row.get("summary") or row.get("reason", ""),
+                    source=f"{UPSTREAM}/blob/{revision}/{path.relative_to(upstream).as_posix()}",
+                ))
+    targets = []
+    for pid, row in sorted(selected.items()):
+        previous = prior[pid]
+        if any(item["kind"] == "solution" and not item["replication_of"] for item in previous):
+            continue
+        # The milestone catalogue can still say "open" after its first accepted claim.
+        credited_milestones = {item["milestone_id"] for item in previous
+                               if item["kind"] == "milestone" and not item["replication_of"]}
+        targets.append(dict(
+            id=pid, title=row["title"], source=f"{SITE}/problems/#{pid}",
+            question=row["statement"], verification=row["verification"],
+            sources=row["sources"], subfield=row["subfield"], spec_audit=row["spec_audit"],
+            milestones=[dict(item, already_claimed=item["id"] in credited_milestones)
+                        for item in milestones[pid]],
+            dead_ends=dead_ends[pid], prior_contributions=previous,
+        ))
+    return dict(
+        checked_at=now.isoformat(), upstream_revision=revision,
+        catalogue_source=f"{UPSTREAM}/blob/{revision}/web/data/shards/physical-sciences.json",
+        scoring_source=f"{UPSTREAM}/blob/{revision}/{RULES_SOURCE}",
+        scoring_rules=scoring_rules(upstream),
+        physics_count=len(physics), targets=targets,
+    )
+
+
+def refresh(root, upstream, now):
+    path = root / QUEUE
+    if path.is_file() and fresh(load(path), now, REFRESH_INTERVAL):
+        print("Unsolved Science PHYS queue is current", flush=True)
+        return
+    if upstream.exists():
+        subprocess.run(["git", "-C", str(upstream), "fetch", "--depth=1", "origin", "main"],
+                       check=True, timeout=50)
+        subprocess.run(["git", "-C", str(upstream), "checkout", "--detach", "FETCH_HEAD"],
+                       check=True, timeout=20)
+    else:
+        subprocess.run(["git", "clone", "--depth=1", "--branch", "main", UPSTREAM + ".git", str(upstream)],
+                       check=True, timeout=65)
+    revision = subprocess.check_output(["git", "-C", str(upstream), "rev-parse", "HEAD"],
+                                       text=True, timeout=10).strip()
+    queue = build_queue(upstream, revision, now)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write(path, queue)
+    print(f"Unsolved Science PHYS {revision[:12]}: {len(queue['targets'])} curated targets "
+          f"from {queue['physics_count']} open catalogue entries", flush=True)
+
+
+if __name__ == "__main__":
+    refresh(ROOT, ROOT.parent / "unsolved-science-upstream", datetime.now(timezone.utc))

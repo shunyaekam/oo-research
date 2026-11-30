@@ -16,7 +16,7 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(dispatch([golay,older,ready],True,None),("review",ready))
         self.assertEqual(dispatch([],False,None),("idle",None))
 
-    def test_parked_statement_survives_catalogue_fallback(self):
+    def test_archived_statement_stays_inactive_after_reformulation(self):
         import json
         from datetime import datetime, timezone
         from pathlib import Path
@@ -45,4 +45,4 @@ class DispatchTests(unittest.TestCase):
             self.assertIsNone(pending(root))
             row["statement"] = "new formulation"
             save("campaign/left-to-solve/proof-queue.json", queue)
-            self.assertEqual(pending(root)[0]["question"], "new formulation")
+            self.assertIsNone(pending(root))

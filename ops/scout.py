@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from lab import load,write
 from ops.witness import fingerprint
+from ops import unsolved_science
 
 
 def source_key(url):
@@ -35,38 +36,23 @@ def pending(root):
         note = spec.with_suffix(".md").read_text()
         key = fingerprint([candidate, note])[:24]
         receipt = root/"campaign/scouting"/("audit-"+key+".json")
-        if not receipt.exists():
+        if not archived(candidate) and not receipt.exists():
             return dict(candidate, question=candidate["title"], candidate_note=note), receipt
     parked_file = root/"discovery/parked-board-methods.json"
     parked = load(parked_file) if parked_file.exists() else {}
     cards=load(root/"discovery/targets.json")
     admitted={source_key(c["source"]) for c in cards}
     catalogue_links={source_key(url) for c in cards for url in c["evidence_checked"]}
-    frontier_path=root/"checks/left_to_solve/frontier.json"
-    frontier={r["problem"]:r for r in load(frontier_path)} if frontier_path.exists() else {}
-    pool=[]
-    scored_path = root/"campaign/left-to-solve/proof-queue.json"
-    if scored_path.exists():
-        from ops.lts_standings import recent
-        scored = load(scored_path)
-        fresh = recent(scored, datetime.now(timezone.utc), 2)
-        from ops import lean_loop, proof_portfolio
-        for i, row in enumerate(scored["targets"]):
-            name = "lts-"+row["id"]
-            helper = proof_portfolio.checked_helper(root) if name == lean_loop.TARGET else None
-            if not fresh and not helper:
-                continue
-            lead = dict(id=name, source="https://lefttosolve.com/p/"+row["id"],
-                        question=row["statement"], title=row["title"], catalogue="Left to Solve",
-                        listed_status="scored-proof", task_kind=row["kind"], primary_source=row["source"],
-                        points=row["points"], desk_difficulty=row["difficulty"], notebook=row.get("notebook", []))
-            if helper:
-                lead["checked_helper"] = helper
-                lead["board_snapshot_fresh"] = fresh
-            pool.append((-10000+i,lead))
+    reply = human_followup(root)
+    if reply:
+        return reply
+    benchmark = benchmark_job(root)
+    if benchmark:
+        return benchmark
+    pool = []
     for index in sorted((root/"campaign/catalogue-index").glob("*.json")):
         for row in load(index)["rows"]:
-            if not eligible(row) or source_key(row["url"]) in catalogue_links:
+            if row["source"] == "Left to Solve" or not eligible(row) or source_key(row["url"]) in catalogue_links:
                 continue
             title=row["title"].lower()
             # This is a reading order for a literature scout, not a difficulty estimate.
@@ -74,96 +60,57 @@ def pending(root):
             lead=dict(id=row["id"],source=row["url"],question=row["title"],title=row["title"],
                       catalogue=row["source"],listed_status=row.get("status"),topics=row.get("topics",[]))
             manageable=str(row.get("difficulty","")).startswith(("1/5","2/5"))
-            if row["source"] == "Left to Solve":
-                lead["primary_source"] = row.get("primary_source")
-                lead["task_kind"] = row["task_kind"]
-                lead["desk_difficulty"] = row.get("difficulty")
-                candidate=frontier.get(row["id"].removeprefix("lts-"))
-                if candidate:
-                    lead.update(question=candidate["target"],decisive_test=candidate["decisive_test"],
-                                prior_source=candidate["prior_source"],blocker=candidate["blocker"],
-                                previous_attempt=candidate.get("attempt"))
-                    pool.append((-2,lead))
-                    continue
-                # Finite-width models admit exact transfer-matrix tests at every length.
-                finite_strip = any(token in title for token in ("grid", "strip", "prudent")) and (
-                    any(token in title for token in ("self-avoiding", "self avoiding", "prudent")))
-                if finite_strip:
-                    pool.append((-1,lead))
-                    continue
-                # An existing exact target or an elementary OEIS claim can be checked first.
-                if row.get("difficulty") is not None and row["difficulty"] <= 45 and (
-                        row["task_kind"] in {"known", "warmup"} or row["origin"].startswith("OEIS")):
-                    pool.append((0,lead))
-                    continue
             pool.append((0 if manageable and concrete else 1 if concrete else 3,lead))
     for batch in sorted((root/"campaign/intake").glob("*.json"),reverse=True):
         pool.extend((2,lead) for lead in load(batch))
-    # Alternate completed scouting briefs; either queue can use an empty slot.
-    briefs = (load(path) for path in (root/"campaign/scouting").glob("*.json"))
-    last = max((b for b in briefs if b.get("completed_at") and isinstance(b.get("lead"), dict)),
-               key=lambda b: b["completed_at"], default=None)
-    prefer_lab = last is None or last["lead"].get("catalogue") == "Left to Solve"
-    if prefer_lab:
-        reply = human_followup(root)
-        if reply:
-            return reply
 
     def order(item):
         priority, lead = item
-        lab = lead.get("catalogue") != "Left to Solve"
         subject = " ".join([lead.get("catalogue",""), lead["title"], *lead.get("topics",[])]).lower()
         focus = any(word in subject for word in ("quantum", "quant-ph", "gr-qc", "gravit", "spacetime",
                                                  "black hole", "entangl", "foundations", "relativity"))
-        return (lab != prefer_lab, lab and not focus, priority, lead.get("desk_difficulty") or 100, lead["id"])
-    for _,lead in sorted(pool,key=order):
-        if source_key(lead["source"]) in admitted:
+        return not focus, priority, lead["id"]
+
+    for _, lead in sorted(pool, key=order):
+        if archived(lead) or source_key(lead["source"]) in admitted or lead["source"] in parked:
             continue
-        stop = parked.get(lead["source"])
-        if stop and not lead.get("checked_helper"):
-            # Catalogue and intake aliases carry no frozen theorem. Only the
-            # scored queue can demonstrate that the declaration has changed.
-            if lead.get("listed_status") != "scored-proof" or fingerprint(lead["question"]) == stop["statement_hash"]:
-                continue
-        identity=([lead["catalogue"],lead["id"],lead["question"],lead["listed_status"]] if "catalogue" in lead
-                  else [lead["source"],lead["question"]])
-        key=fingerprint(identity)[:24]
-        path=root/"campaign/scouting"/(key+".json")
+        identity = ([lead["catalogue"], lead["id"], lead["question"], lead["listed_status"]] if "catalogue" in lead
+                    else [lead["source"], lead["question"]])
+        path = root/"campaign/scouting"/(fingerprint(identity)[:24]+".json")
         if not path.exists():
-            if lead.get("board_snapshot_fresh") is False:
-                continue
-            return lead,path
-        if lead.get("listed_status") == "scored-proof":
-            # Resume an exact live declaration once. The identity binds the prior
-            # result to this statement, so changed declarations start fresh.
-            followup = path.with_name(key + "-lemma.json")
-            review = load(path)["review"]
-            if followup.exists():
-                if not lead.get("checked_helper"):
-                    continue
-                review = load(followup)["review"]
-                followup = path.with_name(key + "-" + lead["checked_helper"][:16] + ".json")
-                if followup.exists():
-                    # Two bounded repair slots after a checked advance. A repeated source
-                    # hash cannot consume another slot, even if the previous draft failed.
-                    from hashlib import sha256
-                    from ops.hosted import SERVICE
-                    checkpoint = lean_loop.checkpoint_path(SERVICE,lead["id"])
-                    previous = sorted(path.parent.glob(followup.stem+"-repair-*.json"))
-                    if len(previous) >= 2 or not checkpoint.is_file():
-                        continue
-                    review = load(previous[0] if previous else followup)["review"]
-                    source_hash = sha256(checkpoint.read_bytes()).hexdigest()[:16]
-                    followup = path.with_name(followup.stem+"-repair-"+source_hash+".json")
-                    if followup.exists():
-                        continue
-                if review["verdict"] in {"duplicate", "prior_resolution"}:
-                    continue
-            if (review["verdict"] == "shortlist" or lead.get("checked_helper")) and all(
-                    review.get(field, "").strip() for field in ("proof_or_witness", "remaining_obligation")):
-                lead["prior_attempt"] = {field: review[field] for field in
-                                         ("primary_sources", "proof_or_witness", "remaining_obligation")}
-                return lead,followup
+            return lead, path
+    return None
+
+
+def archived(lead):
+    return (lead.get("catalogue") == "Left to Solve"
+            or urlsplit(lead["source"]).hostname in {"lefttosolve.com", "www.lefttosolve.com"})
+
+
+def benchmark_job(root):
+    queue_path = root / unsolved_science.QUEUE
+    if not queue_path.is_file():
+        return None
+    queue = load(queue_path)
+    if not unsolved_science.fresh(queue, datetime.now(timezone.utc)):
+        return None
+    for target in queue["targets"]:
+        # Refreshes and new reports supply context. Only a changed benchmark contract
+        # opens a fresh attempt for a previously researched statement.
+        contract = [target["id"], target["question"], target["verification"], target["milestones"]]
+        key = fingerprint(contract)[:24]
+        path = root / "campaign/scouting" / ("phys-" + key + ".json")
+        lead = dict(target, catalogue=unsolved_science.CATALOGUE, listed_status="open",
+                    upstream_revision=queue["upstream_revision"])
+        if not path.exists():
+            return lead, path
+        challenge = path.with_name(path.stem + "-challenge.json")
+        review = load(path)["review"]
+        if (not challenge.exists() and review["verdict"] == "shortlist"
+                and review.get("proof_or_witness", "").strip()):
+            lead["prior_attempt"] = {field: review[field] for field in
+                                     ("primary_sources", "proof_or_witness", "remaining_obligation")}
+            return lead, challenge
     return None
 
 
@@ -178,7 +125,7 @@ def human_followup(root):
             continue
         receipt = load(parent)
         lead, review = receipt["lead"], receipt["review"]
-        if lead.get("catalogue") == "Left to Solve" or review["verdict"] != "shortlist":
+        if archived(lead) or review["verdict"] != "shortlist":
             continue
         dest = parent.with_name(note.stem+"-idea-"+fingerprint(idea)[:16]+".json")
         if not dest.exists():
@@ -201,43 +148,32 @@ def screen(job,ask):
                    "Check earlier sources for the same obstruction. Report shortlist only if it survives; "
                    "give remaining obligations. This review does not publish a solution.")
         result=ask(prompt,fields,sources=True)
-    elif lead.get("catalogue") == "Left to Solve":
+    elif lead.get("catalogue") == unsolved_science.CATALOGUE:
         fields += ("attempt", "proof_or_witness", "remaining_obligation")
-        prompt += ("\nAttempt the physics problem in this same session. Consult its /agent.txt brief "
-                   "and the original source. For an existing Lean target, work against its exact "
-                   "declaration, including all hypotheses; for an unformalized one, derive or refute "
-                   "the source statement. Use the isolated notebook for calculations. Preserve a "
-                   "candidate proof or explicit counterexample, or the strongest concrete failure. "
-                   "State what remains for an independent checker. Identify earlier solutions with "
-                   "attribution. This output is a research draft.")
-        if lead.get("listed_status") == "scored-proof":
-            prompt += (" The live queue listed this target as point-bearing. Verify the current statement "
-                       "and existing proofs/PRs, then return the full Lean file in proof_or_witness "
-                       "if you can close it. Cite earlier authors for a formalization. Record the exact "
-                       "remaining lemma if unfinished. Only an independent kernel replay can certify it.")
-        prior_files = {}
+        prompt += (
+            "\nWork the current PHYS specification. Compare the original sources, prior merged "
+            "contributions and Graveyard entries before attempting a distinct result. A catalogue "
+            "label or the existence of a verifier description alone does not establish that a "
+            "machine verifier is available, and a code-validity check may cover only part of a "
+            "milestone. Do not repeat credited results or relax the physical constraints. For "
+            "PHYS-0001, the published [[72,12,6]] bivariate bicycle construction is a control. "
+            "A finite-size pseudo-threshold does not establish a family threshold. Preserve an "
+            "explicit reproducible calculation, a proof or counterexample for one precise claim, "
+            "or the strongest concrete failed test. State what an independent reviewer must check. "
+            "Return a research draft only. Never submit, contact maintainers, or claim points."
+        )
+        options = {}
         if "prior_attempt" in lead:
-            prior_files["prior_proof"] = lead["prior_attempt"]["proof_or_witness"]
-            compact = dict(lead, prior_attempt=dict(lead["prior_attempt"], proof_or_witness="See PreviousAttempt.txt if needed"))
-            prompt = ("Continue the attributed proof attempt on this frozen declaration. Start with "
-                      "remaining_obligation and the "
-                      "existing notebook. Produce Lean for that lemma and then the target if possible. "
-                      "Reuse the cited literature unless a specific issue requires another source. "
-                      "Distinguish compiled code from proposed code. Report the precise advance or "
-                      "failure in attempt, the proof in proof_or_witness and any remaining obligation. "
-                      "Use the same verdicts (shortlist, prior_resolution, duplicate, insufficient_evidence) "
-                      "and return primary_sources as a JSON list of consulted HTTPS URLs.\n" + json.dumps(compact))
-        files = tuple(lead.get("notebook", []))
-        continued = "prior_attempt" in lead
-        if continued:
-            # The scout already reviewed these primary sources. Spend this slot on the named lemma.
-            prompt += ("\nThis is an offline continuation. The cited URLs are inherited from the prior "
-                       "scout. Return that provenance in primary_sources; do not claim a fresh search. "
-                       "Use the newest notebook and checked helpers wherever they supersede the old blocker.")
-        from ops import lean_loop
-        if not files and lead["id"] not in lean_loop.TARGETS:
-            files = ("checks/left_to_solve/targets.json",)
-        result=ask(prompt,fields,sources=not continued,notebook=files,**prior_files)
+            prior = lead["prior_attempt"]
+            options["prior_proof"] = prior["proof_or_witness"]
+            prompt += (
+                "\nThis is a fresh independent challenge of the proposal in PreviousAttempt.txt. "
+                "Reproduce the calculation or give a concrete counterexample to its weakest step. "
+                "Check whether the result satisfies the original quantifiers and duplicates work "
+                "already published or merged. State the unresolved obligation and the limits of "
+                "any local checks."
+            )
+        result = ask(prompt, fields, sources=True, notebook=(str(unsolved_science.QUEUE),), **options)
     else:
         fields += ("attempt", "remaining_obligation", "human_brief")
         prompt += (" For an open tractable case, try the smallest decisive calculation now. For a hard "
@@ -257,10 +193,3 @@ def screen(job,ask):
         raise ValueError("Incomplete source screen")
     path.parent.mkdir(exist_ok=True)
     write(path,dict(lead=lead,review=result,completed_at=datetime.now(timezone.utc).isoformat()))
-
-    if lead.get("catalogue") == "Left to Solve":
-        feed = path.parents[1]/"left-to-solve"/"latest.json"
-        feed.parent.mkdir(exist_ok=True)
-        receipts = load(feed) if feed.exists() else []
-        receipt = dict(key=path.stem, title=lead["title"], verdict=result["verdict"])
-        write(feed, [receipt]+[r for r in receipts if r["key"]!=receipt["key"]][:19])

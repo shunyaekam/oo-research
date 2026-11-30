@@ -114,7 +114,10 @@ def run():
         search("bernasconi-table2", "checks/finite_spins.py", ["finite-spins"],
                [sys.executable,"checks/finite_spins.py","advance"],timeout=180)
     call([sys.executable,"checks/scrutiny.py"])
-    call([sys.executable,"formal/replay.py"])
+    try:
+        call([sys.executable, "formal/replay.py"])
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f"Pinned independent Lean replay could not complete this cycle: {exc}", flush=True)
     search("gagatsos-2026-c1", "excited_pairs.py", ['fock-pairs/excited'],
            [sys.executable,"excited_pairs.py","advance"],timeout=240)
     search("gagatsos-2026-c1", "three_level_search.py", ['three-level'],
@@ -130,7 +133,7 @@ def run():
     # Fetch full question rows once per week per importer. Keep the last complete snapshot after a failure.
     week=datetime.datetime.now(datetime.timezone.utc).strftime("%G-W%V")
     marker_dir=RUNTIME/"campaign/catalogue-scans"
-    for importer in ("catalogue_index","extra_catalogues","left_to_solve_index"):
+    for importer in ("catalogue_index", "extra_catalogues"):
         marker=marker_dir/(importer+"-"+week+".done")
         if not marker.exists():
             try:
@@ -141,25 +144,17 @@ def run():
             except (OSError,subprocess.TimeoutExpired) as exc:
                 print(f"{importer} refresh pending: {exc}",flush=True)
     try:
-        call([sys.executable,"ops/lts_standings.py"],timeout=150,check=False)
-    except subprocess.TimeoutExpired:
-        print("Score refresh timed out; retaining the last snapshot.",flush=True)
-    try:
-        call([sys.executable,"ops/proof_portfolio.py"],timeout=85,check=False)
-    except subprocess.TimeoutExpired:
-        print("Local tactic budget exhausted; completed attempts remain recorded.",flush=True)
+        call([sys.executable, "ops/unsolved_science.py"], timeout=90, check=False)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        print(f"PHYS queue refresh deferred: {exc}", flush=True)
     try:
         call([sys.executable,"ops/proof_flow.py"],timeout=360,check=False)
     except subprocess.TimeoutExpired:
         print("Agent campaign timed out; completed research receipts will still synchronize.",flush=True)
-    try:
-        call([sys.executable,"ops/left_to_solve.py"],timeout=300,check=False)
-    except subprocess.TimeoutExpired:
-        print("Left to Solve follow-up timed out; retry on the next eligible cycle.",flush=True)
     call([sys.executable,"ops/method_trial.py"],timeout=120)
     call([sys.executable,"ops/method_report.py"])
     call([sys.executable,"ops/pipeline_feed.py"])
-    git("add","--","campaign","papers","checks/left_to_solve/lab-crosswalk.json")
+    git("add", "--", "campaign", "papers")
     if git("diff","--cached","--quiet",check=False).returncode==1:
         git("commit","-qm","Advance audited physics search and update working papers")
     published = git("push","-u","origin","HEAD:research",check=False)

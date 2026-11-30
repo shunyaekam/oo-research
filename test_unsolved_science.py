@@ -1,0 +1,111 @@
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from lab import write
+from ops.proof_flow import dispatch
+from ops.scout import pending, screen
+from ops.unsolved_science import CATALOGUE, QUEUE, build_queue
+
+
+class UnsolvedScienceTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.now = datetime.now(timezone.utc)
+        self.problem = dict(id="PHYS-0001", title="Fixture", statement="Quantified fixture",
+                            domain="Physical Sciences", field="Physics & Astronomy", status="open",
+                            source_type="curated_flagship", verification={"criteria": "exact"},
+                            sources=[], subfield="Quantum Physics", spec_audit="verified_spec")
+        self.milestone = dict(id="PHYS-0001.M1", parent_problem_id="PHYS-0001", status="open")
+
+    def save(self, relative, value):
+        path = self.root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write(path, value)
+
+    def fixture(self):
+        self.save("web/data/shards/physical-sciences.json", [
+            self.problem,
+            dict(self.problem, id="PHYS-0002", field="Engineering"),
+            dict(self.problem, id="ASTR-0003"),
+            dict(self.problem, id="PHYS-0004", source_type="openalex_literature"),
+            dict(self.problem, id="PHYS-0005", status="solved"),
+        ])
+        self.save("web/data/milestones.json", [self.milestone])
+        self.save("web/data/graveyard.json", [
+            dict(problem_id="PHYS-0001", approach="old approach", reason="test", category="theoretical_barrier"),
+        ])
+        rules = self.root / "tools/submission_lib.py"
+        rules.parent.mkdir()
+        rules.write_text('raise RuntimeError("Upstream code must not execute")\n'
+                         'POINTS = {"solution": 500, "milestone": 150, "spec_audit": 50, '
+                         '"reduction": 40, "dead_end": 20, "replication": 40}\n')
+        self.save("discovery/targets.json", [])
+        self.save("campaign/catalogue-index/left-to-solve.json", {"rows": [
+            dict(id="lts-old", source="Left to Solve", url="https://lefttosolve.com/p/old",
+                 title="Old", physics=True, kind="problem", status="open"),
+        ]})
+        self.save("campaign/left-to-solve/proof-queue.json", {"targets": [{"id": "old"}]})
+
+    def merge_milestone(self, **extra):
+        self.save("submissions/solutions/PHYS-0001/alice-fixture.json",
+                  dict(problem_id="PHYS-0001", contribution_type="milestone",
+                       milestone_id=self.milestone["id"], summary="Prior fixture", **extra))
+
+    def test_queue_filters_scope_and_records_merge_separately_from_credit(self):
+        self.fixture()
+        self.merge_milestone(replication_of="prior-claim")
+        queue = build_queue(self.root, "test-pin", self.now)
+        self.assertEqual(queue["physics_count"], 2)
+        self.assertEqual(queue["scoring_rules"]["independent_replication"], 40)
+        self.assertEqual([target["id"] for target in queue["targets"]], ["PHYS-0001"])
+        lead = queue["targets"][0]
+        self.assertFalse(lead["milestones"][0]["already_claimed"])
+        self.assertEqual(lead["prior_contributions"][0]["status"], "merged_upstream")
+        self.assertNotIn("points", lead)
+        self.merge_milestone()
+        queue = build_queue(self.root, "test-pin", self.now)
+        self.assertTrue(queue["targets"][0]["milestones"][0]["already_claimed"])
+
+    def test_benchmark_attempt_and_independent_challenge_keep_archives_inactive(self):
+        self.fixture()
+        queue = build_queue(self.root, "test-pin", self.now)
+        self.save(QUEUE, queue)
+        lead, first = pending(self.root)
+        self.assertEqual(lead["catalogue"], CATALOGUE)
+        attempts = []
+
+        def ask(prompt, fields, **options):
+            attempts.append((prompt, options))
+            result = {field: "fixture" for field in fields}
+            return dict(result, verdict="shortlist", primary_sources='["https://example.org/source"]')
+
+        screen((lead, first), ask)
+        lead, second = pending(self.root)
+        self.assertEqual(second.name, first.stem + "-challenge.json")
+        self.assertEqual(lead["prior_attempt"]["remaining_obligation"], "fixture")
+        screen((lead, second), ask)
+        self.assertIn("fresh independent challenge", attempts[1][0])
+        self.assertEqual(attempts[1][1]["prior_proof"], "fixture")
+        self.assertIsNone(pending(self.root))
+
+        queue["targets"][0]["question"] = "Revised target"
+        self.save(QUEUE, queue)
+        self.assertNotEqual(pending(self.root)[1], first)
+        queue["checked_at"] = (self.now - timedelta(days=2)).isoformat()
+        self.save(QUEUE, queue)
+        self.assertIsNone(pending(self.root))
+
+    def test_dispatch_preserves_independent_rotation_and_decisive_reviews(self):
+        independent = (True, False, "b", "golay43")
+        decisive = (False, False, "z", "other")
+        self.assertEqual(dispatch([independent], True, "rotation", benchmark=True), ("benchmark_first", None))
+        self.assertEqual(dispatch([independent], True, "benchmark_first", benchmark=True),
+                         ("benchmark_second", None))
+        self.assertEqual(dispatch([independent], True, "benchmark_second", benchmark=True),
+                         ("rotation", independent))
+        self.assertEqual(dispatch([independent, decisive], True, "rotation", benchmark=True),
+                         ("review", decisive))

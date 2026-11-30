@@ -187,16 +187,16 @@ def add_discovered_circuit(rec,contract):
     return False
 
 
-def dispatch(docket, scout_due, previous, scored=False):
-    """Give scored physics two of three available slots. Decisive review comes first."""
+def dispatch(docket, scout_due, previous, benchmark=False):
+    """Give benchmark physics two of three available slots. Decisive review comes first."""
     positives = [row for row in docket if not row[0]]
     if positives:
         return "review", min(positives)
-    if scored and scout_due:
-        if previous == "board_first":
-            return "board_second", None
-        if previous != "board_second" or not docket:
-            return "board_first", None
+    if benchmark and scout_due:
+        if previous == "benchmark_first":
+            return "benchmark_second", None
+        if previous != "benchmark_second" or not docket:
+            return "benchmark_first", None
     elif scout_due and (previous != "scout" or not docket):
         return "scout", None
     if docket:
@@ -226,33 +226,32 @@ def tick():
             pending_positive=bool(rec["attempts"] and rec["attempts"][-1].get("result",{}).get("decisive"))
             docket.append((not pending_positive, rec["status"]=="solve" and bool(rec["attempts"]),
                            rec["updated_at"],pid,path,rec))
-    from ops.scout import pending,screen
+    from ops.scout import pending, screen
+    from ops.unsolved_science import CATALOGUE
     lead=pending(ROOT)
     # Keep active physics catalogue attempts moving within the shared hourly quota.
     timestamp=now()
-    scored = bool(lead and lead[0].get("listed_status")=="scored-proof")
+    benchmark = bool(lead and lead[0].get("catalogue") == CATALOGUE)
     if lead and "candidate_note" in lead[0]:
         window="challenge-"+lead[1].stem+"-"+timestamp[:10]
-    elif scored:
-        window="proof-"+timestamp[:13]
-    elif lead and lead[0].get("catalogue")=="Left to Solve":
-        window="desk-"+timestamp[:10]+"-"+str(int(timestamp[11:13])//4)
+    elif benchmark:
+        window = "phys-hour-" + timestamp[:13]
     else:
         window="day-"+timestamp[:10]
     marker=ROOT/"campaign/scouting"/(window+".json")
     history=ROOT/"campaign/agent-dispatch.json"
     previous=load(history).get("lane") if history.exists() else None
-    lane,job=dispatch(docket,lead is not None and (not marker.exists() or not docket),previous,scored=scored)
-    if lane in {"board_first", "board_second", "scout"}:
+    lane,job=dispatch(docket,lead is not None and (not marker.exists() or not docket),previous,benchmark=benchmark)
+    if lane in {"benchmark_first", "benchmark_second", "scout"}:
         try:
             item, receipt = lead
-            method = "source-screen-and-notebook" if item.get("catalogue") == "Left to Solve" else "source-screen"
+            method = "benchmark-physics-notebook" if benchmark else "source-screen"
             if "candidate_note" in item:
                 method = "independent-candidate-challenge"
             if "prior_attempt" in item:
-                method = "continue-scored-lemma"
-            if item.get("checked_helper"):
-                method = "pinned-lean-repair"
+                method = "independent-benchmark-challenge"
+            if benchmark:
+                print(f"Unsolved Science {item['id']}: {method}", flush=True)
             model, effort = model_for(item["id"], "scout")
             with measure(ROOT, item["id"], "scout", method, model=model, reasoning_effort=effort) as run:
                 screen(lead, partial(answer, problem_id=item["id"], stage="scout", metrics=run))
