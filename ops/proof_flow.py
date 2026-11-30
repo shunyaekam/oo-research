@@ -12,7 +12,7 @@ import time
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from lab import load, write
-from ops.hosted import generate, HourlyLimit, model_for
+from ops.hosted import generate, HourlyLimit, PreflightUnavailable, model_for
 from ops.method_runs import measure
 from ops.witness import contracts, fingerprint, replay
 
@@ -255,6 +255,8 @@ def tick():
         try:
             item, receipt = lead
             method = "benchmark-physics-notebook" if benchmark else "source-screen"
+            if item.get("source_intake"):
+                method = "benchmark-paper-intake"
             if "candidate_note" in item:
                 method = "independent-candidate-challenge"
             if "prior_attempt" in item:
@@ -267,7 +269,7 @@ def tick():
                 run["evidence"] = str(receipt.relative_to(ROOT))
                 run["outcome"] = load(receipt)["review"]["verdict"]
             write(marker,{"lead":lead[0]["source"]})
-        except HourlyLimit as exc:
+        except (HourlyLimit, PreflightUnavailable) as exc:
             print(exc)
             return
         except (ValueError, OSError, RuntimeError) as exc:
@@ -299,7 +301,7 @@ def tick():
             run["witness_hash"] = last.get("witness_hash")
             run["evidence"] = str(path.relative_to(ROOT))
             write(path, rec)
-    except HourlyLimit as err:
+    except (HourlyLimit, PreflightUnavailable) as err:
         print(err)
         return
     except (OSError,ValueError,RuntimeError) as err:

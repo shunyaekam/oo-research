@@ -127,6 +127,29 @@ class UnsolvedScienceTests(unittest.TestCase):
         self.assertFalse(any(q.get("research_section") for q in build_queue(
             self.root, "test-pin", self.now)["targets"]))
 
+    def test_full_screen_and_intake_challenge(self):
+        from lab import load
+        self.fixture()
+        shard = self.root / "web/data/shards/physical-sciences.json"
+        row = dict(self.problem, id="ARXP-33333", source_type="arxiv_preprint",
+                   sources=[{"url": "https://arxiv.org/abs/0000.1111"}], title="Finite spin chain")
+        self.save("web/data/shards/physical-sciences.json", load(shard) + [row])
+        queue = build_queue(self.root, "some-revision", self.now)
+        self.save(QUEUE, queue)
+        listed = {r["id"]: r["route"] for r in queue["screening"]}
+        self.assertEqual(listed[row["id"]], "read_primary_source")
+        self.assertEqual(listed["PHYS-0004"], "locate_primary_source")
+        lead, path = pending(self.root)
+        self.assertTrue(lead["source_intake"])
+        path.parent.mkdir(parents=True)
+        review = dict(verdict="shortlist", statement="Exact finite case", primary_sources="[]",
+                      settlement_test="test", proof_or_witness="candidate", remaining_obligation="proof")
+        write(path, {"review": review})
+        challenge, dest = pending(self.root)
+        self.assertEqual(challenge["question"], "Exact finite case")
+        self.assertEqual(challenge["prior_attempt"], review)
+        self.assertNotEqual(path, dest)
+
     def test_dispatch_preserves_independent_rotation_and_decisive_reviews(self):
         independent = (True, False, "b", "golay43")
         decisive = (False, False, "z", "other")

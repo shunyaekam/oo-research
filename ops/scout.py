@@ -78,9 +78,7 @@ def pending(root):
                     else [lead["source"], lead["question"]])
         path = root/"campaign/scouting"/(fingerprint(identity)[:24]+".json")
         if not path.exists():
-            if next_attempt is None:
-                next_attempt = lead, path
-            continue
+            return lead, path
     return None
 
 
@@ -100,7 +98,9 @@ def benchmark_job(root):
     in_flight = load(handoff) if handoff.is_file() else {}
     next_attempt = None
     # A source-checked numbered question with a runnable control precedes an open-ended survey.
-    targets = sorted(queue["targets"], key=lambda item: "research_section" not in item)
+    screened = queue.get("screening", [])
+    ready = {r["id"] for r in screened if r["checker"]}
+    targets = sorted(queue["targets"], key=lambda item: ("research_section" not in item, item["id"] not in ready))
     for target in targets:
         # Refreshes and new reports supply context. Only a changed benchmark contract
         # opens a fresh attempt for a previously researched statement.
@@ -125,6 +125,30 @@ def benchmark_job(root):
             lead["prior_attempt"] = {field: review[field] for field in
                                      ("primary_sources", "proof_or_witness", "remaining_obligation")}
             return lead, challenge
+    # Complete reviews and work on an actual checker or registered subsection first.
+    if next_attempt and (not screened or next_attempt[0]["id"] in ready or "research_section" in next_attempt[0]):
+        return next_attempt
+    next_source = None
+    for row in screened:
+        if row["route"] != "read_primary_source":
+            continue
+        key = fingerprint([row["id"], row["source"], row["title"]])[:24]
+        path = root / "campaign/scouting" / ("source-" + key + ".json")
+        lead = dict(row, catalogue=unsolved_science.CATALOGUE, question=row["title"],
+                    source_intake=True, upstream_revision=queue["upstream_revision"])
+        if not path.exists():
+            if next_source is None:
+                next_source = lead, path
+            continue
+        review = load(path)["review"]
+        challenge = path.with_name(path.stem + "-challenge.json")
+        if review["verdict"] == "shortlist" and not challenge.exists():
+            for field in ("statement", "primary_sources", "settlement_test", "proof_or_witness", "remaining_obligation"):
+                lead[field] = review[field]
+            lead.update(question=review["statement"], source_intake=False, prior_attempt=review)
+            return lead, challenge
+    if next_source:
+        return next_source
     return next_attempt
 
 
@@ -162,6 +186,14 @@ def screen(job,ask):
                    "Check earlier sources for the same obstruction. Report shortlist only if it survives; "
                    "give remaining obligations. This review does not publish a solution.")
         result=ask(prompt,fields,sources=True)
+    elif lead.get("source_intake"):
+        fields += ("proof_or_witness", "remaining_obligation", "human_brief")
+        prompt += (" This is a paper-level intake lead. Read the original paper and merged reports, "
+                   "then later primary papers. Name a numbered question, its hypotheses and a decisive "
+                   "test. If already answered give the theorem and source. Shortlist only with a "
+                   "precise unresolved claim. Try one small check and label its scope. In human_brief "
+                   "explain one place physical intuition would change the next step in plain language.")
+        result = ask(prompt, fields, sources=True)
     elif lead.get("catalogue") == unsolved_science.CATALOGUE:
         fields += ("attempt", "proof_or_witness", "remaining_obligation")
         prompt += (

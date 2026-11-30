@@ -49,15 +49,21 @@ def provider_limit(events, stderr):
     return False
 
 
+class PreflightUnavailable(RuntimeError):
+    """Authentication could not be checked before dispatch. A later cycle can retry."""
+
+
+def check_hour(service, now):
+    path = service / "hosted-hour.json"
+    if path.exists() and now - json.loads(path.read_text())["started_at"] < 3600:
+        raise HourlyLimit("Hosted research already used this hour.")
+
+
 def reserve(service, now):
     with (service / "hosted-hour.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        path = service / "hosted-hour.json"
-        if path.exists():
-            last = json.loads(path.read_text())["started_at"]
-            if now - last < 3600:
-                raise HourlyLimit("Hosted research already used this hour.")
-        write(path, {"started_at": now})
+        check_hour(service, now)
+        write(service / "hosted-hour.json", {"started_at": now})
 
 
 def generate(prompt, schema, *, problem_id=None, stage=None, notebook=(), sources=False, metrics=None, prior_proof=None):
@@ -69,8 +75,12 @@ def generate(prompt, schema, *, problem_id=None, stage=None, notebook=(), source
         raise HourlyLimit("Hosted research is disabled in the lab settings.")
     env = {k: os.environ[k] for k in ("HOME", "USER", "TMPDIR", "LANG") if k in os.environ}
     env["PATH"] = str(Path(executable).parent) + ":/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
-    login = subprocess.run([executable, "login", "status"], env=env,
-                           capture_output=True, text=True, timeout=15)
+    check_hour(SERVICE, time.time())  # The dispatch-time reservation still enforces the limit atomically.
+    try:
+        login = subprocess.run([executable, "login", "status"], env=env,
+                               capture_output=True, text=True, timeout=15)
+    except subprocess.TimeoutExpired as exc:
+        raise PreflightUnavailable("Codex sign-in check timed out before a research request. Retry next cycle.") from exc
     if login.returncode or "Logged in using ChatGPT" not in login.stdout + login.stderr:
         raise RuntimeError("Hosted research requires a Codex ChatGPT sign-in.")
     with tempfile.TemporaryDirectory() as work:

@@ -14,3 +14,9 @@ Sources of these methods include the Unsolved Science submissions for Friedland'
 - [darylmartis](https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/solutions/CS-0001/darylmartis-laderman-3x3-rank23-20261129.json)
 - [0jz](https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/solutions/CS-0001/0jz-winograd-2x2-7m-15a.json)
 - [Brean0](https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/solutions/ARXC-30003/brean0-conjecture-6-ak-synchronizing-proof.json)
+
+### Reading the full physics catalogue
+
+The queue's `screening` field covers every open Physics & Astronomy entry in the physical-sciences shard, across identifier prefixes. Each row records its first available DOI/arXiv source (or another catalogue link), merged reports and whether the upstream tree contains the named verifier's Python entry point. Inspect what a checker actually proves. Titles order the reading list. A journal article can settle its own suggested benchmark: for example, [the square-lattice Ising B1 correction](https://github.com/Okidoki9903/unsolved-science/pull/2851). Sections of a review can have different dispositions.
+
+An unworked primary-source lead can enter the hourly reading queue ahead of an open-ended flagship with a pending checker. A shortlisted statement gets an independent challenge. Record a solved problem only after independent replay against the exact target and the required publication checks. The hourly quota, internal proof rotation and Yang–Mills lane apply as before.

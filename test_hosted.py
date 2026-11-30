@@ -32,6 +32,21 @@ class HostedQuotaTest(unittest.TestCase):
 
 
 class HostedRoutingTest(unittest.TestCase):
+    def test_login_timeout_leaves_slot_free(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "settings.json").write_text(json.dumps({"hosted_codex": "/fake/codex"}))
+            with patch.object(hosted, "SERVICE", root), patch.object(subprocess, "run",
+                    side_effect=subprocess.TimeoutExpired("codex login status", 15)) as run:
+                with self.assertRaises(hosted.PreflightUnavailable):
+                    hosted.generate("test", {})
+                self.assertFalse((root / "hosted-hour.json").exists())
+                reserve(root, hosted.time.time())
+                with self.assertRaises(HourlyLimit):
+                    hosted.generate("test", {})
+                run.assert_called_once()
+
     def test_cli_receives_problem_model_and_effort(self):
         for problem, stage, model, effort in [
                 ("refined-bmv", "solve", "gpt-6.2-astra", "medium"),

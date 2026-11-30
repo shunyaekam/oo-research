@@ -54,6 +54,40 @@ def physics_problem(row):
     )
 
 
+def screen_catalogue(upstream, revision, rows, selected):
+    """Rank sources for reading. A title match cannot qualify a problem for solution credit."""
+    screening = []
+    for row in rows:
+        if row["domain"] != "Physical Sciences" or row["field"] != "Physics & Astronomy" or row["status"] != "open":
+            continue
+        pid = row["id"]
+        if not re.fullmatch(r"[A-Z]+-[0-9]+", pid):
+            raise ValueError("Invalid catalogue problem ID")
+        links = [item["url"] for item in row["sources"]]
+        direct = next((url for url in links if re.match(r"https?://(?:www\.)?(?:doi\.org|arxiv\.org)/", url)), None)
+        contributions = sorted((upstream / "submissions/solutions" / pid).glob("*.json"))
+        reports = [load(path) for path in contributions]
+        claimed = any(r["contribution_type"] == "solution" and not r.get("replication_of") for r in reports)
+        verifier = row["verification"].get("verifier_repo", "")
+        checker = bool(re.fullmatch(r"verifiers/[a-zA-Z0-9_-]+", verifier)
+                       and (upstream / verifier / "verify.py").is_file())
+        if claimed:
+            route = "already_credited"
+        elif pid in selected:
+            route = "registered"
+        elif direct:
+            route = "read_primary_source"
+        else:
+            route = "locate_primary_source"
+        title = row["title"].lower()
+        focus = bool(re.search(r"quantum|condensed|entangl|ising|spin chain|hubbard", (row["subfield"]+" "+title).lower()))
+        concrete = bool(re.search(r"counterexample|finite[- ]|conjecture|spin chain|ising|error.correct|rank bound", title))
+        priority = (not checker, not (focus and concrete), not concrete, not focus, pid)
+        screening.append((priority, dict(id=pid, title=row["title"], source=direct or next(iter(links), ""),
+            route=route, checker=checker, prior_reports=[f"{UPSTREAM}/blob/{revision}/{p.relative_to(upstream).as_posix()}" for p in contributions])))
+    return [row for _, row in sorted(screening)]
+
+
 def build_queue(upstream, revision, now):
     data = upstream / "web/data"
     rows = load(data / "shards/physical-sciences.json")
@@ -127,12 +161,13 @@ def build_queue(upstream, revision, now):
         scoring_source=f"{UPSTREAM}/blob/{revision}/{RULES_SOURCE}",
         scoring_rules=scoring_rules(upstream),
         physics_count=len(physics), targets=targets,
+        screening=screen_catalogue(upstream, revision, rows, selected),
     )
 
 
 def refresh(root, upstream, now):
     path = root / QUEUE
-    if path.is_file() and fresh(load(path), now, REFRESH_INTERVAL):
+    if path.is_file() and "screening" in load(path) and fresh(load(path), now, REFRESH_INTERVAL):
         print("Unsolved Science PHYS queue is current", flush=True)
         return
     if upstream.exists():

@@ -1,0 +1,26 @@
+{
+  "lead": {
+    "id": "ARXP-30067",
+    "title": "Zero-Temperature Dynamics of Ising Spin Systems Following a Deep Quench: Results and Open Problems",
+    "source": "http://arxiv.org/abs/cond-mat/9911353v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/6a5cde34f0385f11950df97b248020067cdaca9d/submissions/solutions/ARXP-30067/jakeybakeypants-spec-audit-zero-t-ising-finite-size.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Zero-Temperature Dynamics of Ising Spin Systems Following a Deep Quench: Results and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "6a5cde34f0385f11950df97b248020067cdaca9d"
+  },
+  "review": {
+    "verdict": "prior_resolution",
+    "statement": "Proposed B1 square-lattice unbiased homogeneous ferromagnet: every site flips infinitely often almost surely.",
+    "primary_sources": "[\"https://arxiv.org/abs/cond-mat/9911353\"]",
+    "settlement_test": "Section 1 matches the geometry, clocks and ties. Section 3 proves the classification.",
+    "remaining_obligation": "This disposition applies to B1 only. Other models in the review require a separate exact statement.",
+    "human_brief": "Tiny periodic magnets can freeze. The proven statement concerns an infinite square grid and unbounded time.",
+    "board_submission": "https://github.com/Okidoki9903/unsolved-science/pull/2851"
+  },
+  "completed_at": "2026-11-30T20:56:50.831773+00:00"
+}
