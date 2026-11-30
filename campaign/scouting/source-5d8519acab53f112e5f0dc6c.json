@@ -1,0 +1,28 @@
+{
+  "lead": {
+    "id": "ARXP-30033",
+    "title": "XXX Spin Chain: from Bethe Solution to Open Problems",
+    "source": "http://arxiv.org/abs/cond-mat/0701491v2",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/dbf91826b57d980ebe53d02e53731d0cb50658be/submissions/solutions/ARXP-30033/rpinho-xxz-gapped-entropy-answered.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "XXX Spin Chain: from Bethe Solution to Open Problems",
+    "source_intake": true,
+    "upstream_revision": "dbf91826b57d980ebe53d02e53731d0cb50658be"
+  },
+  "review": {
+    "statement": "ARXP-30033, open problem 2 in Korepin and P\u00e2\u0163u, \u00a7III.3. For every fixed anisotropy \u0394 < \u22121 in the paper\u2019s sign convention, calculate lim_{\u2113\u2192\u221e} \u2212Tr(\u03c1\u2113 ln \u03c1\u2113), where \u03c1\u2113 is the zero-field ground-state reduced density matrix of \u2113 consecutive sites in the infinite spin-\u00bd XXZ chain. The question appears in both arXiv versions. The source leaves the choice between a pure N\u00e9el phase and the translation-invariant ground-state limit implicit. [Original statement](https://arxiv.org/html/cond-mat/0701491v2#S3.SS3)",
+    "significance": "The question asks for the exact anisotropy-dependent entropy plateau, in nats, across the massive antiferromagnetic regime. A long interval has two entangling boundaries. The choice of ground state can also add a contribution from mixing the two N\u00e9el phases.",
+    "settlement_test": "Fix the infinite-volume ground-state convention and derive the exact limit at every fixed \u0394 < \u22121 for both even and odd block lengths. An exact limiting block spectrum or equivalent normalized moment formula that yields the von Neumann entropy settles the question. A half-chain entropy or a near-critical scaling law alone leaves the interval constant undetermined.",
+    "aliases": "Massive antiferromagnetic XXZ block entanglement entropy, large-interval von Neumann entropy saturation, gapped XXZ corner-transfer-matrix spectrum. A \u03c0 rotation about z on alternating sites maps the paper\u2019s \u0394 < \u22121 convention to the positive-exchange convention \u0394AF = |\u0394| > 1 and preserves block entropy.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/html/cond-mat/0701491v1\",\"https://arxiv.org/html/cond-mat/0701491v2\",\"https://arxiv.org/abs/cond-mat/0701491v2\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/dbf91826b57d980ebe53d02e53731d0cb50658be/submissions/solutions/ARXP-30033/rpinho-xxz-gapped-entropy-answered.json\",\"https://arxiv.org/html/cond-mat/9810174\",\"https://arxiv.org/html/hep-th/0405152\",\"https://arxiv.org/html/1007.0881\",\"https://arxiv.org/html/1911.09588\",\"https://arxiv.org/html/2002.04367\",\"https://arxiv.org/abs/2311.17196\",\"https://arxiv.org/abs/2107.13358\"]",
+    "proof_or_witness": "Let \u03b5 = arccosh|\u0394|. In either pure N\u00e9el phase the result is S\u221e = 2\u2211_{j\u22651}[ln(1 + e^{\u22122j\u03b5}) + 2j\u03b5/(1 + e^{2j\u03b5})]. The earlier corner-transfer-matrix work gives the single-cut spectrum and entropy. Calabrese, Collura, Di Giulio and Murciano supply the two-cut result in \u00a72, Eq. (9) and the odd-block discussion. Both block parities have the total spectral generating function \u220f_{j\u22651}(1+x^j)\u00b2. Substituting x = e^{\u22122\u03b5} and evaluating ln Z \u2212 x ln(x) \u2202\u2093 ln Z gives the series. For the equal mixture obtained by taking a symmetry-preserving thermodynamic limit, the two phases become distinguishable on long blocks by staggered magnetization, so the entropy gains ln 2. This confirms the merged report\u2019s formula and supplies a direct primary source for the interval step. [Peschel\u2013Kaulke\u2013Legeza](https://arxiv.org/html/cond-mat/9810174), [Calabrese\u2013Cardy](https://arxiv.org/html/hep-th/0405152), [two-cut spectrum](https://arxiv.org/html/2002.04367#S2). Small check, formula evaluation only. At \u0394 = \u22125/4, e^{\u22122\u03b5} = 1/4. Summing through j = 24 gives 1.68000838 nats in a pure phase and 2.37315556 nats for the equal mixture.",
+    "remaining_obligation": "Question 2 is resolved once the ground-state convention is recorded. The paper-level entry also contains separate correlation and boundary-condition prompts. The merged report\u2019s description of the other prompts as having no stated target is too broad. For example, \u00a7IV.1 asks for finite-temperature dynamical XXZ asymptotics, and later work gives a leading formula in a space-like cone. The six-vertex literature also gives explicit results for selected domain-wall observables. This verdict covers question 2 only and carries no new solution credit. [Space-like asymptotics](https://arxiv.org/abs/2311.17196), [domain-wall correlation functions](https://arxiv.org/abs/2107.13358)",
+    "human_brief": "In the Ising limit, either alternating spin pattern is a product state, so its block entropy is zero. An equal mixture gives one bit because the block can tell which pattern it contains. That changes the first numerical check. Establish which state the calculation selects before comparing its entropy plateau with the formula."
+  },
+  "completed_at": "2026-11-30T23:38:01.615860+00:00"
+}
