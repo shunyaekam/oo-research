@@ -10,6 +10,19 @@ Two controls. A four-state system can hide a slow excitation from one observable
 
 On a fixed graph, spin networks provide a basis for the gauge-invariant Haar square-integrable functions. This identifies a finite-graph candidate family. Passing from that space to the continuum Hilbert space of the specific theory needs a separate construction. [Baez](https://arxiv.org/abs/gr-qc/9411007). Source inspection gives a stronger starting point: OperatorContent.dense_words states density of the span of registered word vectors in F.action.operators.H. The combined acceptance proof invokes registered_words_dense. The next obligation is to match that space and its projected vectors to the time evolution and then bound each correlation with a common positive exponent. The low-energy spectral projection is linear, so vanishing on the generators suffices. The pinned source lines are in campaign/yang-mills/start.json. Distinguish a dense field algebra from a single field insertion.
 
+## Fixed-time transfer moment criterion
+
+Let $H$ be a nonnegative self-adjoint Hamiltonian on the vacuum complement, let $\tau>0$ be a fixed step in physical time, and set $T=e^{-\tau H}$. For a family $D$ with dense linear span, write $c_u(k)=\langle u,T^k u\rangle$. A gap of at least $m>0$ is equivalent to the following condition with $r=e^{-\tau m}$: for every $u\in D$, $c_u(2n+1)\le r c_u(2n)$ along some unbounded sequence of integers $n\ge0$. The sequence may depend on the generator.
+
+Indeed, a gap gives $T\le rI$, which gives every inequality by testing on $T^n u$. Conversely, for any $s\in(r,1]$, the spectral measure of $T$ gives
+$$
+c_u(2n+1)-r c_u(2n)
+\ge (s-r)s^{2n}\|\mathbf{1}_{[s,1]}(T)u\|^2-r^{2n+1}\|u\|^2.
+$$
+On $[s,1]$ the integrand is bounded below by $(s-r)s^{2n}$, on $[r,s)$ it is nonnegative, and on $[0,r)$ it is bounded below by $-r^{2n+1}$. Thus each passing comparison bounds the squared spectral weight above $s$ by $r(r/s)^{2n}\|u\|^2/(s-r)$. An unbounded sequence forces this weight to zero. The projections vanish on the dense span of $D$ and hence everywhere. Taking $s\downarrow r$ gives $T\le rI$ and the Hamiltonian bound.
+
+An exact control uses a positive transfer operator with eigenvalues $1/4$ and $3/4$, target $r=1/2$, and a cyclic unit vector with squared slow-mode weight $w=(1+2\cdot 3^{2N})^{-1}$. Its moment residual has the sign of $w3^{2n}-(1-w)$, so every index through $N$ passes and $N+1$ fails. Run `python3 checks/yang_mills/transfer_moments.py`. The example has an excitation gap below the target even though the measured vector has overlap with both energies. This criterion assumes the reconstructed time transfer on the registered word Hilbert space. Its application still requires the operator identification and unbounded-index inequalities at a common physical threshold. A finite prefix alone gives the spectral-weight estimate for the vectors tested.
+
 ## Other routes and obligations
 
 Cao, Nissim and Sheffield prove boundary-uniform slab correlation decay at strong coupling in their conditional spin model. Its use in a lattice area law is an implication in a specified direction. In SU(2), d=4 the pointwise curvature estimate 1−24β is saturated on an even periodic slab by alternating diagonal tangent directions and central boundary links A=−I, B=I. Try averaged or block estimates if their hypotheses survive arbitrary allowed boundary fields. [Slab paper](https://arxiv.org/abs/2509.04688v2). Look for long-distance identities in [Liu and Yang](https://arxiv.org/abs/2601.04316) and compare [Chatterjee](https://arxiv.org/abs/2006.16229). Cite original theorems and identify finite, infinite-volume and continuum conclusions separately.
