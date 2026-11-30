@@ -1,0 +1,65 @@
+{
+  "lead": {
+    "id": "ARXP-30034",
+    "title": "Selected Open Problems in Continuous-Time Quantum Walks",
+    "source": "https://unsolvedscience.org/problems/#ARXP-30034",
+    "question": "For every finite primitive distance-regular graph on n vertices, must its infinite-time average mixing matrix for the adjacency quantum walk have rank n?",
+    "verification": {
+      "tier": "tier1_formal",
+      "adapter": "exact_numeric_verifier",
+      "verifier_repo": "verifiers/pending/arxp-30034",
+      "criteria": "Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.",
+      "compute_runs_on": "contributor_local"
+    },
+    "sources": [
+      {
+        "label": "arXiv (2024)",
+        "url": "http://arxiv.org/abs/2404.02236v1"
+      }
+    ],
+    "subfield": "Optics & Photonics",
+    "spec_audit": "community_audit_needed",
+    "milestones": [],
+    "dead_ends": [],
+    "prior_contributions": [],
+    "research_section": {
+      "parent": "ARXP-30034",
+      "paper": "https://arxiv.org/abs/2404.02236",
+      "section": "4.1",
+      "question": "For every finite primitive distance-regular graph on n vertices, must its infinite-time average mixing matrix for the adjacency quantum walk have rank n?",
+      "source": "https://arxiv.org/html/2404.02236v1#S4",
+      "tracking": "https://github.com/shunyaekam/oo-research/issues/27",
+      "settlement": "Give one primitive distance-regular graph with a certified rank defect, or a proof for all such graphs. Confirm the graph and scope independently. Finite positive cases are controls.",
+      "worksheet": "checks/quantum_walk_rank.py",
+      "prior_art": [
+        "https://arxiv.org/abs/2610.10017",
+        "https://airr.science/papers/ARR-2026-0W80EN2QVQ8HDSED/versions/v1/"
+      ],
+      "excluded_sibling": {
+        "section": "3.2",
+        "reason": "Two 2026 papers report non-uniform mixing for the nine-cycle.",
+        "sources": [
+          "https://arxiv.org/abs/2607.04207",
+          "https://arxiv.org/abs/2607.28345"
+        ]
+      },
+      "family_proof": "campaign/quantum-walks/distance-rank/README.md",
+      "next_test": "Work on diameter three above the finite catalogue using the rank criterion in the supplied note. Can the cubic distance-polynomial sum and the quartic adjacency polynomial have a common root for a realizable primitive array? Use integrality, positivity and graph feasibility to prove exclusion or produce a realized counterexample. Retain the earlier Johnson-family exclusion. The two-vertex boundary is already known."
+    },
+    "catalogue": "Unsolved Science",
+    "listed_status": "open",
+    "upstream_revision": "37034ddfd5ca9e39cd532694faadd0d0b01780e1"
+  },
+  "review": {
+    "statement": "ARXP-30034, Coutinho\u2013Guo Open Problem 4.1 in arXiv v1 and Open Problem 4.2 in the journal version. For every integer n \u2265 3 and every finite simple undirected distance-regular graph G on n vertices for which every nonzero-distance relation graph is connected, does the adjacency Hamiltonian A give rank(M\u0302) = n, where M\u0302 = lim_{T\u2192\u221e} T\u207b\u00b9\u222b\u2080\u1d40 |exp(itA)|\u00b2 dt and the absolute square is entrywise? I use n \u2265 3 for the research target, consistent with the paper\u2019s lead-in and the supplied handoff. The literal all-orders wording includes the known K\u2082 counterexample under this definition of primitivity. Its two adjacency projectors each have entrywise square J\u2082/4, so M\u0302 = J\u2082/2 has rank 1. [arXiv v1](https://arxiv.org/html/2404.02236v1#S4), [journal version](https://www.degruyterbrill.com/document/doi/10.1515/spma-2024-0025/html), [Godsil\u2019s earlier work](https://arxiv.org/abs/1103.2578)",
+    "significance": "Full rank makes the infinite-time transition profiles of the starting vertices linearly independent. The draft gives an order-independent obstruction in diameter three. A rank defect requires a common factor of degree one or two over \u211a between the distance-polynomial sum and the adjacency minimal polynomial.",
+    "settlement_test": "For the n \u2265 3 target, prove invertibility over the full quantified class or exhibit one actual graph and independently certify distance regularity, connectivity of every distance relation, and a nonzero kernel of M\u0302 using exact arithmetic. For diameter three, an actual graph plus a nonconstant exact gcd as defined below suffices. Finite positive cases and feasible arrays without realizations have narrower scope.",
+    "aliases": "Coutinho\u2013Guo 4.1 (arXiv v1), Coutinho\u2013Guo 4.2 (journal), full rank or nonsingularity of the adjacency continuous-time Ces\u00e0ro average mixing matrix. The handoff also formulates it as invertibility of the uniformly weighted sum of normalized distance matrices.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/html/2404.02236v1#S4\",\"https://arxiv.org/abs/2404.02236\",\"https://www.degruyterbrill.com/document/doi/10.1515/spma-2024-0025/html\",\"https://arxiv.org/abs/1103.2578\",\"https://arxiv.org/abs/2610.10017\",\"https://airr.science/papers/ARR-2026-0W80EN2QVQ8HDSED/versions/v1/\",\"https://arxiv.org/html/2610.27498v1#S5\",\"https://github.com/shunyaekam/oo-research/issues/27\",\"https://github.com/Okidoki9903/unsolved-science\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/main/web/data/graveyard.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/main/web/data/milestones.json\"]",
+    "attempt": "I compared the original and journal wording, the local handoff, the public tracker, and the published Graveyard and milestone files before using the handoff\u2019s kernel criterion. The Graveyard and milestone files had no ARXP-30034 match. Issue #27 showed no linked branches or PRs. The upstream solution directory and filtered PR view were inaccessible, so I could not independently confirm the full merged-submission history or establish a registered verifier. The handoff reports the diameter-two proof and the catalogue screen. The assigned brief records the earlier Johnson-family exclusion, which stays in scope as prior work. The later Kang and Eriksson sources address uniform averaging or projector-entry questions and supplied no resolution of the n \u2265 3 universal statement. The replay below uses the local worksheet as a control and the trace of the handoff\u2019s rational kernel for a distinct proof.",
+    "proof_or_witness": "Control replay from the workspace root: `python3 checks/quantum_walk_rank.py`. I ran it using `/Library/Developer/CommandLineTools/usr/bin/python3` and obtained exit 0. C\u2084 with spectrum {\u22122,0,2} is imprimitive, diameter 2, rank 2/4. Petersen with spectrum {3,\u22122,1} is primitive, diameter 2, rank 10/10. O\u2084 with spectrum {4,\u22123,2,\u22121} is primitive, diameter 3, rank 35/35. The worksheet checks the distance relations, constructs rational spectral projectors, and uses exact elimination.\n\nProof for every realized diameter-three distance-regular graph, including every primitive one, at every order. Write A\u1d62 = p\u1d62(A) for its distance matrices, k\u1d62 for their valencies, g = \u03a3\u1d62\u208c\u2080\u00b3 p\u1d62/k\u1d62, and f for the monic adjacency minimal polynomial. The rational polynomials p\u1d62 are obtained from the intersection recurrence. The handoff\u2019s kernel identity gives ker(M\u0302) = ker(g(A)). Let h = f/(x\u2212k\u2081). This is a monic cubic in \u211a[x], and k\u2081 has multiplicity one by connectedness. Since g(k\u2081) = 4, any common factor of f and g divides h. If a cubic factor were common, h would divide g, and g(A) would act by 4 on the constants and by zero on each of the three other eigenspaces. Its trace would then be 4. But g(A) has diagonal 1 because A\u2080 = I, k\u2080 = 1, and each other distance matrix has zero diagonal. Its trace is therefore n. The equality n = 4 would force the graph to be P\u2084, since a diametral geodesic uses all four vertices and any additional edge shortens it. P\u2084 is irregular. Thus deg gcd(f,g) \u2264 2. In particular, if h is irreducible over \u211a, then M\u0302 has full rank. This argument has no catalogue order cutoff.",
+    "remaining_obligation": "An independent reviewer should replay the controls and check the positive-weight kernel identity, the rational distance-polynomial recurrence, and the trace calculation on all adjacency eigenspaces. A realized diameter-three distance-regular graph with deg gcd(f,g) = 3 would falsify the draft claim. For the remaining diameter-three cases, resolve whether an integral nonprincipal eigenvalue or both roots of an irreducible quadratic can be zeros of g in a realized primitive graph. The full n \u2265 3 problem also requires the remaining higher-diameter cases. Literature priority and upstream merged-submission coverage remain unverified."
+  },
+  "completed_at": "2026-11-30T06:57:36.485951+00:00"
+}
