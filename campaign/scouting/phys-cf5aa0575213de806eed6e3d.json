@@ -1,0 +1,101 @@
+{
+  "lead": {
+    "id": "ARXP-30034",
+    "title": "Selected Open Problems in Continuous-Time Quantum Walks",
+    "source": "https://unsolvedscience.org/problems/#ARXP-30034",
+    "question": "For every finite primitive distance-regular graph on n vertices, must its infinite-time average mixing matrix for the adjacency quantum walk have rank n?",
+    "verification": {
+      "tier": "tier1_formal",
+      "adapter": "exact_numeric_verifier",
+      "verifier_repo": "verifiers/pending/arxp-30034",
+      "criteria": "Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.",
+      "compute_runs_on": "contributor_local"
+    },
+    "sources": [
+      {
+        "label": "arXiv (2024)",
+        "url": "http://arxiv.org/abs/2404.02236v1"
+      }
+    ],
+    "subfield": "Optics & Photonics",
+    "spec_audit": "community_audit_needed",
+    "milestones": [],
+    "dead_ends": [],
+    "prior_contributions": [
+      {
+        "kind": "solution",
+        "sha256": "adf94f9ecd19e323afd625d5b5ec18f2b5b8c2d35cf80e5f360c3cef55f91629",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Explicit infinite family of connected graphs with rank-2 average mixing matrix resolving Section 4.2 of arXiv:2404.02236",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/6a5cde34f0385f11950df97b248020067cdaca9d/submissions/solutions/ARXP-30034/brean0-explicit-infinite-family-of-connected-gr.json"
+      },
+      {
+        "kind": "reduction",
+        "sha256": "2244ed6896e36c5f4c1c612320079c66c99791246995c9f8e7eec19ba2cb2300",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Reduce quantum average mixing rank to an exact distance test. The proof covers every primitive distance-regular graph of diameter two. An independent product construction covers non-middle Johnson slices. Two rational calculations agree for all 319 primitive parameter arrays in our 5,476-array catalogue screen. Unlisted graphs of larger diameter remain open.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/6a5cde34f0385f11950df97b248020067cdaca9d/submissions/solutions/ARXP-30034/shunyaekam-johnson-family-reduction.json"
+      },
+      {
+        "kind": "spec_audit",
+        "sha256": "8192f428364c28733979782de134ef2e1d43f2d0f05bf6f18f9affa8f2005b11",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Give each claim a numbered target in the Coutinho\u2013Guo survey. Two July 2026 preprints report a negative answer to Problem 3.2 on the nine-cycle. Problem 4.1 asks a different, universal question about the rank of a time average. Reproducible graph controls show how dropping one hypothesis yields a false counterexample.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/6a5cde34f0385f11950df97b248020067cdaca9d/submissions/solutions/ARXP-30034/shunyaekam-quantum-walk-scope.json"
+      }
+    ],
+    "research_section": {
+      "parent": "ARXP-30034",
+      "paper": "https://arxiv.org/abs/2404.02236",
+      "section": "4.1",
+      "question": "For every finite primitive distance-regular graph on n vertices, must its infinite-time average mixing matrix for the adjacency quantum walk have rank n?",
+      "source": "https://arxiv.org/html/2404.02236v1#S4",
+      "tracking": "https://github.com/shunyaekam/oo-research/issues/27",
+      "settlement": "Give one primitive distance-regular graph with a certified rank defect, or a proof for all such graphs. Confirm the graph and scope independently. Finite positive cases are controls.",
+      "worksheet": "checks/quantum_walk_rank.py",
+      "prior_art": [
+        "https://arxiv.org/abs/2610.10017",
+        "https://airr.science/papers/ARR-2026-0W80EN2QVQ8HDSED/versions/v1/"
+      ],
+      "excluded_sibling": {
+        "section": "3.2",
+        "reason": "Two 2026 papers report non-uniform mixing for the nine-cycle.",
+        "sources": [
+          "https://arxiv.org/abs/2607.04207",
+          "https://arxiv.org/abs/2607.28345"
+        ]
+      },
+      "family_proof": "campaign/quantum-walks/distance-rank/README.md",
+      "diameter_three": "campaign/quantum-walks/distance-rank/diameter-three.md",
+      "next_test": "For primitive diameter-three graphs a rank defect would require one integer eigenvalue satisfying the recorded quadratic and cosine equations. Seek an all-valency obstruction using intersection-number or multiplicity constraints, or a realized counterexample. Retain the earlier Johnson-family exclusion. The two-vertex boundary is already known.",
+      "reviewed_other_solutions": [
+        {
+          "sha256": "adf94f9ecd19e323afd625d5b5ec18f2b5b8c2d35cf80e5f360c3cef55f91629",
+          "source": "https://github.com/Okidoki9903/unsolved-science/pull/1224",
+          "reason": "The contributor names arXiv v1 Problem 4.2, rank two on an infinite family of connected graphs. Our v1 Problem 4.1 quantifies over primitive distance-regular graphs. Compare problem text and version, as the journal numbering differs."
+        }
+      ]
+    },
+    "catalogue": "Unsolved Science",
+    "listed_status": "open",
+    "upstream_revision": "6a5cde34f0385f11950df97b248020067cdaca9d"
+  },
+  "review": {
+    "statement": "ARXP-30034, numbered research section only. For every finite simple undirected primitive distance-regular graph G on n vertices, does the continuous-time walk with adjacency Hamiltonian A have ordinary matrix rank n for its Ces\u00e0ro average mixing matrix M = lim_{T\u2192\u221e} (1/T)\u222b\u2080\u1d40 |exp(itA)|^{\u22182} dt? Under the all-distance-relations-connected definition of primitive, the literal quantifier includes K\u2082. The journal\u2019s lead-in suggests an intended order-at-least-three question, which is a separate quantifier.",
+    "significance": "Full rank means the n long-time averaged vertex-to-vertex probability profiles are linearly independent. The draft below establishes full rank for a family of primitive distance-regular graphs of unbounded diameter.",
+    "settlement_test": "A negative settlement requires one realized graph, a certificate of distance regularity and connectedness of every nonidentity distance relation, and an exact nonzero kernel vector for the adjacency-walk average. A positive settlement requires a proof for every graph in the stated scope. For the literal statement, K\u2082 already supplies the negative settlement. For the interpretation n \u2265 3, an in-scope counterexample or universal proof is still needed.",
+    "aliases": "Ordinary full rank or nonsingularity of the standard infinite-time average mixing matrix, also called the Ces\u00e0ro average mixing matrix. The target is arXiv v1 Open Problem 4.1 and journal Open Problem 4.2. The journal\u2019s Open Problem 4.1 asks about infinitely many rank-two examples. The numbering change is more than a swap, as v1 Open Problem 4.2 asks about nonnegative rank.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/html/2404.02236v1#S4\",\"https://arxiv.org/abs/2404.02236\",\"https://www.degruyterbrill.com/document/doi/10.1515/spma-2024-0025/html\",\"https://arxiv.org/pdf/1103.2578\",\"https://github.com/shunyaekam/oo-research/issues/27\",\"https://github.com/Okidoki9903/unsolved-science/pull/1224\",\"https://github.com/Okidoki9903/unsolved-science/blob/6a5cde34f0385f11950df97b248020067cdaca9d/submissions/solutions/ARXP-30034/brean0-explicit-infinite-family-of-connected-gr.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/6a5cde34f0385f11950df97b248020067cdaca9d/submissions/solutions/ARXP-30034/shunyaekam-johnson-family-reduction.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/6a5cde34f0385f11950df97b248020067cdaca9d/submissions/solutions/ARXP-30034/shunyaekam-quantum-walk-scope.json\",\"https://arxiv.org/html/2610.10017v1\",\"https://arxiv.org/html/2610.27498v1\",\"https://airr.science/papers/ARR-2026-0W80EN2QVQ8HDSED/versions/v1/\",\"https://www.sciencedirect.com/science/article/am/pii/S0095895618300285\"]",
+    "attempt": "The literal verdict follows from the known P\u2082 case, explicitly recorded in the survey and local handoff. For n \u2265 3, the primary-source search located related strongly regular graph formulas and other averaging questions, with no universal resolution found. The pinned contribution records cover the distance-rank criterion, diameter two, non-middle Johnson slices, a finite array screen, and the scope audit. GitHub marks PR #1224 merged. Its rank-two construction concerns the journal\u2019s rank-two question, and its check explicitly reports that no machine verifier was registered at the time. I confirmed the other two records in the pinned tree. The available workspace contained the benchmark instructions, worksheet, and README handoff. The referenced diameter-three note and a Graveyard entry for this target were unavailable. I ran `python3 checks/quantum_walk_rank.py` before testing the bilinear forms family. The exact controls returned C\u2084 (diameter 2, imprimitive, rank 2/4), Petersen (diameter 2, primitive, rank 10/10), and O\u2084 (diameter 3, primitive, rank 35/35). The same worksheet functions gave diameter 2, primitive, rank 64/64 for the binary 2-by-3 bilinear forms graph with spectrum 21, 5, \u22123. The binary diameter-three replays below test the distinct full-rank-matrix difference construction. [Survey](https://arxiv.org/html/2404.02236v1#S4) \u00b7 [Merged PR](https://github.com/Okidoki9903/unsolved-science/pull/1224) \u00b7 [Tracking issue](https://github.com/shunyaekam/oo-research/issues/27)",
+    "proof_or_witness": "Known literal witness. K\u2082 has one connected nonidentity distance relation. Its adjacency projectors are E\u00b1 = (1/2)[[1, \u00b11], [\u00b11, 1]]. Their entrywise squares sum to J\u2082/2, which kills (1,\u22121). [Coutinho\u2013Guo v1](https://arxiv.org/html/2404.02236v1#S4)\n\nDistinct family proof. Let q be any prime power, 1 \u2264 m \u2264 n, and q^{mn} > 2. On V = Mat_{m\u00d7n}(F_q), join X,Y when rank(X\u2212Y)=1. Rank subadditivity and decomposition into rank-one matrices give distance rank(X\u2212Y). Translations and invertible row and column transformations are transitive on ordered pairs at each distance, proving distance regularity. For each distance i, rank-i matrices generate V additively. Indeed, every nonzero scalar multiple of an elementary matrix is equivalent under row and column transformations to E\u2081\u2081. For i=1 the generators already contain these multiples. For i\u22652, E\u2081\u2081 is the difference of two rank-i matrices supported on the leading i-by-i block. For q>2 take diagonal matrices with first entries a and a\u22121 for a outside {0,1}, and remaining entries 1. For q=2 use the 2-by-2 swap matrix with and without E\u2081\u2081, adjoining an identity block of size i\u22122. Both are invertible. Hence all distance relations are connected. [Brouwer et al., bilinear forms graph eigenmatrices](https://www.sciencedirect.com/science/article/am/pii/S0095895618300285)\n\nFix a nontrivial additive character \u03c8 of F_q and label Fourier characters by \u03c7_B(X)=\u03c8(\u03a3 B_ab X_ab). The adjacency eigenvalue of \u03c7_B depends only on rank B because the dual row and column actions preserve rank and the rank-one connection set is invariant. In the orthonormal Fourier basis the real spectral projector E_\u03bb is the sum of f_B f_B* over labels of eigenvalue \u03bb, where f_B=\u03c7_B/\u221a|V|. Expanding E_\u03bb\u2218E_\u03bb gives a sum of positive semidefinite outer products of f_B\u2218f_C. Consequently M has full rank if every character label is a sum of two labels of the same adjacency eigenvalue. The set of full-row-rank labels is closed under negation, so it suffices to express every Z as a difference of two full-row-rank matrices.\n\nReduce Z by invertible row and column operations to a rectangular matrix with leading diagonal I_r and zeros elsewhere. For q>2 take B supported on the leading m columns, diagonal with a outside {0,1} in the first r positions and 1 elsewhere. Then B and B\u2212Z both have full row rank. For q=2 and r\u22652, write r as a sum of 2s and 3s. On those blocks use the companion matrices of t\u00b2+t+1 and t\u00b3+t+1, respectively, with identity on the remaining m\u2212r coordinates. Both companion polynomials are nonzero at 0 and 1, so subtracting I_r preserves invertibility. For q=2 and r=1 with m\u22652 use the swap block above. For q=2, r=1, m=1, the order assumption forces n\u22652, and B=e\u2082 works. For r=0 take any full-row-rank B. Undo the row and column operations. Every Fourier mode therefore occurs in at least one of the positive semidefinite terms, proving rank M=q^{mn}.\n\nExact replay for the binary difference step. Ordered pair counts depend only on rank(Z) by invertible row and column transformations. The code enumerates one diagonal representative at each rank. Observed counts were [1, 0], [42, 30, 26], [168, 72, 56, 48], and [2520, 1848, 1608, 1504], respectively.\n\n```python\ndef counts(m, n):\n    def rank(x):\n        basis = {}\n        for i in range(m):\n            v = (x >> (i*n)) & ((1 << n) - 1)\n            while v and v.bit_length() in basis:\n                v ^= basis[v.bit_length()]\n            if v:\n                basis[v.bit_length()] = v\n        return len(basis)\n    full = {x for x in range(1 << (m*n)) if rank(x) == m}\n    result = []\n    for r in range(m + 1):\n        z = sum(1 << (i*(n+1)) for i in range(r))\n        result.append(sum((x ^ z) in full for x in full))\n    return result\n\nfor m, n, expected in [(1, 1, [1, 0]), (2, 3, [42, 30, 26]),\n                       (3, 3, [168, 72, 56, 48]),\n                       (3, 4, [2520, 1848, 1608, 1504])]:\n    assert counts(m, n) == expected\n```",
+    "remaining_obligation": "An independent reviewer should verify the primitivity convention at K\u2082, the dual-action argument for Fourier eigenvalues, the projector expansion, and the binary block cases. Any allowed bilinear forms graph with a zero Fourier mixing eigenvalue would falsify the family claim. The finite replay only covers the four listed binary sizes. Literature priority for the family argument remains unverified, and the universal order-at-least-three question remains open in the sources reviewed."
+  },
+  "completed_at": "2026-11-30T21:26:57.858360+00:00"
+}
