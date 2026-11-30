@@ -23,7 +23,8 @@ async def call(db, buyer, tool, arguments):
         async with ClientSession(reader, writer) as session:
             await session.initialize()
             tools = await session.list_tools()
-            assert {t.name for t in tools.tools} == {"list_offers", "get_balance", "bid", "get_result"}
+            assert {t.name for t in tools.tools} == {"list_offers", "get_balance", "bid", "get_result",
+                                                   "find_labs", "get_lab", "discover_instruments"}
             result = await session.call_tool(tool, arguments)
             assert not result.isError, result
             if result.structuredContent is not None:

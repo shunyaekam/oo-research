@@ -1,0 +1,150 @@
+{
+  "aqt": {
+    "lab_id": "aqt",
+    "status": "catalogue_read",
+    "evidence": "provider_device_documentation",
+    "source": "https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.md",
+    "observed_at": "2026-11-30T20:08:13.842938+00:00",
+    "availability": "unknown",
+    "instruments": [
+      {
+        "id": "arn:aws:braket:eu-north-1::device/qpu/aqt/Ibex-Q1",
+        "name": "IBEX-Q1",
+        "region": "eu-north-1",
+        "technique": "gate-based"
+      }
+    ]
+  },
+  "ionq": {
+    "lab_id": "ionq",
+    "status": "catalogue_read",
+    "evidence": "provider_device_documentation",
+    "source": "https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.md",
+    "observed_at": "2026-11-30T20:08:13.843005+00:00",
+    "availability": "unknown",
+    "instruments": [
+      {
+        "id": "arn:aws:braket:us-east-1::device/qpu/ionq/Forte-1",
+        "name": "Forte-1",
+        "region": "us-east-1",
+        "technique": "gate-based"
+      },
+      {
+        "id": "arn:aws:braket:us-east-1::device/qpu/ionq/Forte-Enterprise-1",
+        "name": "Forte-Enterprise-1",
+        "region": "us-east-1",
+        "technique": "gate-based"
+      }
+    ]
+  },
+  "iqm": {
+    "lab_id": "iqm",
+    "status": "catalogue_read",
+    "evidence": "provider_device_documentation",
+    "source": "https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.md",
+    "observed_at": "2026-11-30T20:08:13.843052+00:00",
+    "availability": "unknown",
+    "instruments": [
+      {
+        "id": "arn:aws:braket:eu-north-1::device/qpu/iqm/Garnet",
+        "name": "Garnet",
+        "region": "eu-north-1",
+        "technique": "gate-based"
+      },
+      {
+        "id": "arn:aws:braket:eu-north-1::device/qpu/iqm/Emerald",
+        "name": "Emerald",
+        "region": "eu-north-1",
+        "technique": "gate-based"
+      }
+    ]
+  },
+  "lco": {
+    "lab_id": "lco",
+    "status": "catalogue_read",
+    "evidence": "provider_api",
+    "source": "https://observe.lco.global/api/instruments/",
+    "observed_at": "2026-11-30T20:08:15.138960+00:00",
+    "availability": "unknown",
+    "instruments": [
+      {
+        "id": "0M4-SCICAM-QHY600",
+        "name": "0m4 SCICAM QHY600"
+      },
+      {
+        "id": "1M0-SCICAM-SINISTRO",
+        "name": "1.0 meter Sinistro"
+      },
+      {
+        "id": "2M0-FLOYDS-SCICAM",
+        "name": "2.0 meter FLOYDS"
+      },
+      {
+        "id": "2M0-SCICAM-MUSCAT",
+        "name": "2.0 meter Muscat"
+      },
+      {
+        "id": "BLANCO_DECAM",
+        "name": "Blanco DECam"
+      },
+      {
+        "id": "BLANCO_DECAM_TOO",
+        "name": "Blanco DECam ToO"
+      },
+      {
+        "id": "BLANCO_NEWFIRM",
+        "name": "Blanco NEWFIRM"
+      },
+      {
+        "id": "SOAR_GHTS_REDCAM",
+        "name": "Goodman Spectrograph RedCam"
+      },
+      {
+        "id": "SOAR_GHTS_REDCAM_IMAGER",
+        "name": "Goodman Spectrograph RedCam Imager"
+      },
+      {
+        "id": "SOAR_TRIPLESPEC",
+        "name": "Soar TripleSpec"
+      }
+    ]
+  },
+  "quera": {
+    "lab_id": "quera",
+    "status": "catalogue_read",
+    "evidence": "provider_device_documentation",
+    "source": "https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.md",
+    "observed_at": "2026-11-30T20:08:15.139146+00:00",
+    "availability": "unknown",
+    "instruments": [
+      {
+        "id": "arn:aws:braket:us-east-1::device/qpu/quera/Aquila",
+        "name": "Aquila",
+        "region": "us-east-1",
+        "technique": "Analog Hamiltonian Simulation"
+      }
+    ]
+  },
+  "rigetti": {
+    "lab_id": "rigetti",
+    "status": "catalogue_read",
+    "evidence": "provider_device_documentation",
+    "source": "https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.md",
+    "observed_at": "2026-11-30T20:08:15.139224+00:00",
+    "availability": "unknown",
+    "instruments": [
+      {
+        "id": "arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3",
+        "name": "Ankaa-3",
+        "region": "us-west-1",
+        "technique": "gate-based"
+      },
+      {
+        "id": "arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q",
+        "name": "Cepheus-1-108Q",
+        "region": "us-west-1",
+        "technique": "gate-based"
+      }
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 # Find a lab to test a prediction
 
+[Browse the remote lab registry](registry/README.md) or read the [public machine-readable catalogue](https://research.shunyaekam.com/lab-network/registry/catalog.json).
+
 **For agents:** [Run the instrument market prototype](exchange/README.md). Discover a slot, pool bids for the same optical measurement, and get a receipt over MCP. The prototype uses paper funds.
 
 [Request a measurement](https://github.com/shunyaekam/oo-research/issues/new?template=measurement.yml) · [Offer an instrument or dataset](https://github.com/shunyaekam/oo-research/issues/new?template=lab-capability.yml) · [Browse requests](https://github.com/shunyaekam/oo-research/issues?q=is%3Aissue+in%3Atitle+%22%5BMeasurement%5D%22) · [Browse offers](https://github.com/shunyaekam/oo-research/issues?q=is%3Aissue+in%3Atitle+%22%5BLab+offer%5D%22)

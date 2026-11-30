@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "labs": [
+    {
+      "id": "aqt",
+      "name": "Alpine Quantum Technologies",
+      "fields": [
+        "quantum"
+      ],
+      "capabilities": [
+        "gate-based quantum circuits",
+        "physical QPU"
+      ],
+      "sample_or_input": "Digital program matched to a named hardware backend.",
+      "routes": [
+        {
+          "channel": "Amazon Braket",
+          "mode": "api",
+          "requires": "AWS account with Braket permissions and access to the device region.",
+          "pricing": "Task/shot or reservation pricing, depending on device.",
+          "sources": [
+            "https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html",
+            "https://aws.amazon.com/braket/pricing/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "cmu-mcf",
+      "name": "Carnegie Mellon Materials Characterization Facility",
+      "fields": [
+        "materials",
+        "condensed matter"
+      ],
+      "capabilities": [
+        "materials characterization",
+        "remote fee-for-service analysis"
+      ],
+      "sample_or_input": "Arrange sample and measurement scope with the facility.",
+      "routes": [
+        {
+          "channel": "External sample service",
+          "mode": "staff_quote",
+          "requires": "An external contract is available to academic, government and corporate users.",
+          "pricing": "External fee for service; rates and terms depend on the work.",
+          "sources": [
+            "https://engineering.cmu.edu/mcf/about/access.html"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "diamond",
+      "name": "Diamond Light Source",
+      "fields": [
+        "condensed matter",
+        "materials"
+      ],
+      "capabilities": [
+        "I11 powder X-ray diffraction",
+        "crystal structure"
+      ],
+      "sample_or_input": "Post or courier an approved sample. Results are accessed online.",
+      "routes": [
+        {
+          "channel": "I11 Rapid Access",
+          "mode": "proposal",
+          "requires": "Electronic rapid-access proposal reviewed for urgent, short measurements.",
+          "pricing": "Confirm eligibility and terms with the user office.",
+          "sources": [
+            "https://www.diamond.ac.uk/Instruments/Crystallography/I11/RapidAccess.html"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "dwave",
+      "name": "D-Wave",
+      "fields": [
+        "quantum"
+      ],
+      "capabilities": [
+        "quantum annealing",
+        "physical QPU"
+      ],
+      "sample_or_input": "Digital optimization problem compatible with the selected QPU.",
+      "routes": [
+        {
+          "channel": "Leap Solver API",
+          "mode": "api",
+          "requires": "Authorized Leap project and access token. Select a QPU solver.",
+          "pricing": "Project allocation or commercial terms.",
+          "sources": [
+            "https://docs.dwavequantum.com/en/latest/leap_sapi/sapi_rest.html",
+            "https://docs.dwavequantum.com/en/latest/ocean/sapi_access_basic.html"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "emerald",
+      "name": "Emerald Cloud Lab",
+      "fields": [
+        "optics",
+        "analytical chemistry"
+      ],
+      "capabilities": [
+        "UV-visible absorbance",
+        "spectrophotometry of physical samples"
+      ],
+      "sample_or_input": "A supported physical sample and blank under the lab’s custody.",
+      "routes": [
+        {
+          "channel": "Symbolic Lab Language",
+          "mode": "provider_sdk",
+          "requires": "Eligible lab account and valid sample and instrument objects.",
+          "pricing": "Account-specific. Request an all-in measurement quote.",
+          "sources": [
+            "https://www.emeraldcloudlab.com/helpfiles/experimentabsorbanceintensity",
+            "https://www.emeraldcloudlab.com/helpfiles/validexperimentabsorbanceintensityq"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "esrf",
+      "name": "European Synchrotron Radiation Facility",
+      "fields": [
+        "materials",
+        "condensed matter"
+      ],
+      "capabilities": [
+        "industrial synchrotron characterization",
+        "staff-operated sample measurement"
+      ],
+      "sample_or_input": "Send the sample to ESRF after agreeing on the measurement.",
+      "routes": [
+        {
+          "channel": "ESRF Industry full service",
+          "mode": "staff_quote",
+          "requires": "Business Development Office scopes the experiment and issues a quotation.",
+          "pricing": "Provider quote and terms.",
+          "sources": [
+            "https://www.esrf.fr/Industry/our-services"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "ibm-quantum",
+      "name": "IBM Quantum",
+      "fields": [
+        "quantum"
+      ],
+      "capabilities": [
+        "gate-based quantum circuits",
+        "physical QPU"
+      ],
+      "sample_or_input": "Digital circuit. Backend availability depends on account, instance and region.",
+      "routes": [
+        {
+          "channel": "IBM Quantum Platform",
+          "mode": "api",
+          "requires": "IBM Quantum account and authorized instance.",
+          "pricing": "Plan-dependent. Check quota and price for that instance.",
+          "sources": [
+            "https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information",
+            "https://quantum.cloud.ibm.com/docs/en/guides/plans-overview"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "ionq",
+      "name": "IonQ",
+      "fields": [
+        "quantum"
+      ],
+      "capabilities": [
+        "gate-based quantum circuits",
+        "physical QPU"
+      ],
+      "sample_or_input": "Digital program matched to a named hardware backend.",
+      "routes": [
+        {
+          "channel": "Amazon Braket",
+          "mode": "api",
+          "requires": "AWS account with Braket permissions and access to the device region.",
+          "pricing": "Task/shot or reservation pricing, depending on device.",
+          "sources": [
+            "https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html",
+            "https://aws.amazon.com/braket/pricing/"
+          ],
+          "exchange_booking": "unconnected"
+        },
+        {
+          "channel": "IonQ Quantum Cloud",
+          "mode": "api",
+          "requires": "IonQ account and API key with access to the target QPU.",
+          "pricing": "Account terms. Check before submission.",
+          "sources": [
+            "https://docs.ionq.com/api-reference/v0.4/backends/get-backends",
+            "https://ionq.com/quantum-cloud"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "iqm",
+      "name": "IQM",
+      "fields": [
+        "quantum"
+      ],
+      "capabilities": [
+        "gate-based quantum circuits",
+        "physical QPU"
+      ],
+      "sample_or_input": "Digital program matched to a named hardware backend.",
+      "routes": [
+        {
+          "channel": "Amazon Braket",
+          "mode": "api",
+          "requires": "AWS account with Braket permissions and access to the device region.",
+          "pricing": "Task/shot or reservation pricing, depending on device.",
+          "sources": [
+            "https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html",
+            "https://aws.amazon.com/braket/pricing/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "labsland",
+      "name": "LabsLand",
+      "fields": [
+        "electronics",
+        "education"
+      ],
+      "capabilities": [
+        "analog circuits",
+        "voltage and current measurements"
+      ],
+      "sample_or_input": "Browser-controlled physical circuit hardware. Check the individual lab configuration.",
+      "routes": [
+        {
+          "channel": "Hive electronics laboratory",
+          "mode": "remote_ui",
+          "requires": "LabsLand access for the applicable real-time electronics lab.",
+          "pricing": "License or institutional plan.",
+          "sources": [
+            "https://labsland.com/en/campaigns/hive/",
+            "https://labsland.com/en/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "lco",
+      "name": "Las Cumbres Observatory",
+      "fields": [
+        "astronomy",
+        "optics"
+      ],
+      "capabilities": [
+        "telescope imaging",
+        "spectroscopy"
+      ],
+      "sample_or_input": "Digital observation target and observing constraints.",
+      "routes": [
+        {
+          "channel": "LCO Observation Portal",
+          "mode": "api",
+          "requires": "Public instrument catalogue. Observations require an authorized proposal and time allocation.",
+          "pricing": "Proposal allocation or separately agreed access.",
+          "sources": [
+            "https://developers.lco.global/",
+            "https://observe.lco.global/api/instruments/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "ornl-neutrons",
+      "name": "Oak Ridge National Laboratory Neutron User Facilities",
+      "fields": [
+        "condensed matter",
+        "materials"
+      ],
+      "capabilities": [
+        "neutron scattering",
+        "mail-in sample measurement"
+      ],
+      "sample_or_input": "Ship approved samples using instrument-specific loading instructions.",
+      "routes": [
+        {
+          "channel": "Neutron mail-in proposals",
+          "mode": "proposal",
+          "requires": "Instrument-specific proposal and staff acceptance.",
+          "pricing": "Confirm eligibility and terms for the chosen instrument.",
+          "sources": [
+            "https://neutrons-user-facilities.ornl.gov/mail-in-proposals/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "quantinuum",
+      "name": "Quantinuum",
+      "fields": [
+        "quantum"
+      ],
+      "capabilities": [
+        "gate-based quantum circuits",
+        "physical QPU"
+      ],
+      "sample_or_input": "Digital circuit targeting a hardware system.",
+      "routes": [
+        {
+          "channel": "Nexus",
+          "mode": "api",
+          "requires": "Nexus credentials and an organization with hardware allocation.",
+          "pricing": "Confirm allocation with the provider.",
+          "sources": [
+            "https://docs.quantinuum.com/nexus/",
+            "https://docs.quantinuum.com/product-updates/posts/nexus_8_2025_pytket_quantinuum/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "quera",
+      "name": "QuEra",
+      "fields": [
+        "quantum"
+      ],
+      "capabilities": [
+        "analog Hamiltonian simulation",
+        "physical QPU"
+      ],
+      "sample_or_input": "Digital program matched to a named hardware backend.",
+      "routes": [
+        {
+          "channel": "Amazon Braket",
+          "mode": "api",
+          "requires": "AWS account with Braket permissions and access to the device region.",
+          "pricing": "Task/shot or reservation pricing, depending on device.",
+          "sources": [
+            "https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html",
+            "https://aws.amazon.com/braket/pricing/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "rigetti",
+      "name": "Rigetti Computing",
+      "fields": [
+        "quantum"
+      ],
+      "capabilities": [
+        "gate-based quantum circuits",
+        "physical QPU"
+      ],
+      "sample_or_input": "Digital program matched to a named hardware backend.",
+      "routes": [
+        {
+          "channel": "Amazon Braket",
+          "mode": "api",
+          "requires": "AWS account with Braket permissions and access to the device region.",
+          "pricing": "Task/shot or reservation pricing, depending on device.",
+          "sources": [
+            "https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html",
+            "https://aws.amazon.com/braket/pricing/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "ssrl",
+      "name": "Stanford Synchrotron Radiation Lightsource",
+      "fields": [
+        "condensed matter",
+        "materials"
+      ],
+      "capabilities": [
+        "mail-in powder X-ray diffraction"
+      ],
+      "sample_or_input": "Pilot for eligible nonhazardous samples in capillaries at room temperature.",
+      "routes": [
+        {
+          "channel": "SSRL powder diffraction pilot",
+          "mode": "proposal",
+          "requires": "User registration, required training and a short proposal.",
+          "pricing": "Confirm terms and the next eligible beamtime.",
+          "sources": [
+            "https://web.slac.stanford.edu/stonegroup/PXRD"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "tamu-nmr",
+      "name": "Texas A&M Chemistry NMR Facility",
+      "fields": [
+        "materials",
+        "analytical chemistry"
+      ],
+      "capabilities": [
+        "NMR spectroscopy",
+        "solid-state NMR spectroscopy"
+      ],
+      "sample_or_input": "Contact the facility before shipping and arrange sample return.",
+      "routes": [
+        {
+          "channel": "External sample service",
+          "mode": "staff_quote",
+          "requires": "Customer form and advance notice to the NMR staff. Solid-state samples need staff clearance.",
+          "pricing": "Request current applicable terms from the facility.",
+          "sources": [
+            "https://nmr.tamu.edu/ExternalUsers.php"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "utah-aurora",
+      "name": "University of Utah AURORA",
+      "fields": [
+        "condensed matter",
+        "materials"
+      ],
+      "capabilities": [
+        "2D quantum materials",
+        "optical characterization",
+        "cryogenic transport"
+      ],
+      "sample_or_input": "Project describes handling and characterization of physical 2D materials.",
+      "routes": [
+        {
+          "channel": "AURORA programmable laboratory project",
+          "mode": "prospective",
+          "requires": "Confirm external onboarding, available methods and interface with the operators.",
+          "pricing": "External price and saleable slots unconfirmed.",
+          "sources": [
+            "https://www.flux.utah.edu/project/aurora/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "uwyo-nmr",
+      "name": "University of Wyoming NMR Service",
+      "fields": [
+        "materials",
+        "analytical chemistry"
+      ],
+      "capabilities": [
+        "solution NMR spectroscopy",
+        "solid-state NMR spectroscopy"
+      ],
+      "sample_or_input": "Deliver or mail an accepted sample following the facility instructions.",
+      "routes": [
+        {
+          "channel": "External sample service",
+          "mode": "staff_quote",
+          "requires": "Contact the NMR service with the requested analysis.",
+          "pricing": "Published time-based rates and per-sample minima; full-service solid-state work has a separate price basis.",
+          "sources": [
+            "https://www.uwyo.edu/chemistry/instrumentation/NMR/nmr-service.html"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-11-30"
+    }
+  ]
+}

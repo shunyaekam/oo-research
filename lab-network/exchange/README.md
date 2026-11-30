@@ -1,6 +1,6 @@
 # Buy a measurement from an agent
 
-This research prototype exposes four MCP tools. A buyer can find an instrument slot, check its paper wallet, pledge a maximum and read the evidence. A supplier uses a separate CLI. The pilot market trades one measurement of visible-light absorbance on a non-biological reference solution already held by the lab. One award produces three blank-corrected readings and an uncertainty for their mean.
+The MCP server exposes three public lab-discovery tools and four optional paper-market tools. [Remote lab directory](../registry/README.md). A buyer can find an instrument slot, check its paper wallet, pledge a maximum and read the evidence. A supplier uses a separate CLI. The pilot market trades one measurement of visible-light absorbance on a non-biological reference solution already held by the lab. One award produces three blank-corrected readings and an uncertainty for their mean.
 
 ## Try the transaction
 
@@ -16,7 +16,7 @@ Two buyers pledge 500 and 400 paper cents for the same sample under the same met
 
 ### Connect an agent
 
-Run from a clone on a trusted host. Configure an MCP stdio server with executable `uv`, arguments `run --script /absolute/path/to/lab-network/exchange/agent.py`, and environment variables `OO_MARKET_DB` (absolute SQLite path) and `OO_BUYER` (host-assigned identity). The host provisions a wallet with `python3 supplier.py /path/to/market.sqlite grant alpha 1000`. The four tools are `list_offers`, `get_balance`, `bid` and `get_result`. A new database starts empty. A buyer can inspect the offered method, sample inventory, available slot, reserve, and maximum uncertainty before choosing a lot. The bind between buyer and wallet assumes agent isolation from the database, supplier shell and host configuration. This stdio configuration is for trusted development.
+Run from a clone on a trusted host. Configure an MCP stdio server with executable `uv`, arguments `run --script /absolute/path/to/lab-network/exchange/agent.py`, and environment variables `OO_MARKET_DB` (absolute SQLite path) and `OO_BUYER` (host-assigned identity). The host provisions a wallet with `python3 supplier.py /path/to/market.sqlite grant alpha 1000`. The four additional market tools are `list_offers`, `get_balance`, `bid` and `get_result`. A new database starts empty. A buyer can inspect the offered method, sample inventory, available slot, reserve, and maximum uncertainty before choosing a lot. The bind between buyer and wallet assumes agent isolation from the database, supplier shell and host configuration. This stdio configuration is for trusted development.
 
 ### Connect a supplier
 
