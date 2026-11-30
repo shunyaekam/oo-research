@@ -1,0 +1,17 @@
+# Find a lab to test a prediction
+
+[Request a measurement](https://github.com/shunyaekam/oo-research/issues/new?template=measurement.yml) · [Offer an instrument or dataset](https://github.com/shunyaekam/oo-research/issues/new?template=lab-capability.yml) · [Browse requests](https://github.com/shunyaekam/oo-research/issues?q=is%3Aissue+in%3Atitle+%22%5BMeasurement%5D%22) · [Browse offers](https://github.com/shunyaekam/oo-research/issues?q=is%3Aissue+in%3Atitle+%22%5BLab+offer%5D%22)
+
+Anyone with a GitHub account can open a public request or offer. To match, reply to the request with the instrument, achievable precision, availability and a quote if relevant. Researchers and labs choose their partners. An offer commits neither party to spending.
+
+Before a run, the requester and lab post the dated prediction, comparison, uncertainty rule and who approves the work. Keep a permanent link to that version. After a run, reply on the same request with the record below. A second person can replay the analysis and link discrepancies. A thread can close with agreement, disagreement or insufficient precision.
+
+| Measurement record | What to supply |
+| --- | --- |
+| Provenance | Request and prediction version, instrument, calibration, date, responsible lab, public raw data or lawful access conditions |
+| Result | Observed value, units, control, uncertainty and important departures from the agreed test |
+| Replay | Code or calculation, exact inputs, environment and independent check |
+| Decision | What changed, who can act, next test if inconclusive |
+| Turnaround and cost | Time to first qualified match and measured result, quoted and actual expense with currency |
+
+The pilot covers quantum, condensed matter and adjacent physical measurements. A sponsor can request a quote. This public exchange currently uses manual matching. Private plant or participant records belong with their owners.

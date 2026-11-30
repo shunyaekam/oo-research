@@ -1,0 +1,42 @@
+name: Request a physics measurement
+description: Match a falsifiable prediction to a lab, instrument, or existing dataset.
+title: "[Measurement] "
+body:
+  - type: markdown
+    attributes:
+      value: "This is a public request. Use material you can share. A lab can propose a test in the discussion. Each party approves its own costs before booking."
+  - type: input
+    id: source
+    attributes:
+      label: Source or evidence
+      placeholder: Public paper, data, repository, or dated prediction
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: What decision will this measurement change?
+      description: Give the competing explanations and who would use the answer.
+    validations:
+      required: true
+  - type: textarea
+    id: prediction
+    attributes:
+      label: Prediction and rejection rule
+      description: Give the observable, units, expected range, control and uncertainty. State what counts as inconclusive.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Instrument or existing data needed
+      description: Include resolution, available materials and the smallest test that can decide the question.
+    validations:
+      required: true
+  - type: input
+    id: terms
+    attributes:
+      label: Sponsor and maximum approved cost
+      placeholder: "Example: existing public data only, $0 approved"
+    validations:
+      required: true

@@ -1,0 +1,30 @@
+name: Offer an instrument or dataset
+description: Help a researcher find an experimental partner.
+title: "[Lab offer] "
+body:
+  - type: input
+    id: owner
+    attributes:
+      label: Lab or public contact handle
+    validations:
+      required: true
+  - type: textarea
+    id: capability
+    attributes:
+      label: What can you measure?
+      description: Include the instrument or dataset, observable, units, usable range and uncertainty.
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Public method, facility page or example data
+    validations:
+      required: true
+  - type: textarea
+    id: availability
+    attributes:
+      label: Access and terms
+      description: Name the turnaround, location if relevant, data-sharing limits, and who can quote or approve a run.
+    validations:
+      required: true
