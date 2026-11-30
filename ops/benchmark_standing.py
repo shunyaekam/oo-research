@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -31,8 +30,8 @@ def refresh(service):
     now = datetime.now(timezone.utc)
     if old and timedelta(0) <= now - datetime.fromisoformat(old["checked_at"]) < timedelta(hours=1):
         return
-    with urlopen(Request(URL, headers={"Cache-Control": "no-cache"}), timeout=12) as response:
-        board = json.load(response)
+    response = subprocess.check_output(["curl", "-fsSL", "--max-time", "12", URL], timeout=15)
+    board = json.loads(response)
     state = standing(board)
     if (state["rank"] or 21) <= 20 < (old.get("rank") or 21) and sys.platform == "darwin":
         message = f'oo research reached #{state["rank"]} on Unsolved Science with {state["points"]} points.'
