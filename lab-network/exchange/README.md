@@ -9,6 +9,7 @@ From this directory, run:
 ```sh
 python3 demo.py
 python3 -m unittest -v test_market
+uv run --script replay_mcp.py
 ```
 
 Two buyers pledge 500 and 400 paper cents for the same sample under the same method. A third pledges 700 for a different sample. The instrument's reserve is 600. The shared request wins the single slot and clears at 700. The first two buyers pay 389 and 311 paper cents. The third buyer's full hold is released. In the synthetic example, a mean of 0.450 absorbance units with expanded uncertainty 0.010 supports the first buyer's threshold of 0.40 and contradicts the second buyer's threshold of 0.48. Both buyers receive the same acquisition hash.
