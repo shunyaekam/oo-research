@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-11-30T12:47:45.873932+00:00",
-  "upstream_revision": "87689f7d81176e164999508decd4c261aa8b3748",
-  "catalogue_source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/web/data/shards/physical-sciences.json",
-  "scoring_source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/tools/submission_lib.py",
+  "checked_at": "2026-11-30T14:57:20.658623+00:00",
+  "upstream_revision": "f8c2a297d7034e80bc2b43dd75924ab87c57dd85",
+  "catalogue_source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/web/data/shards/physical-sciences.json",
+  "scoring_source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/tools/submission_lib.py",
   "scoring_rules": {
     "verified_solution": 500,
     "verified_milestone": 150,
@@ -125,7 +125,7 @@
           "replication_of": "PHYS-0001/rynkatze-bb72-12-6-certified",
           "status": "merged_upstream",
           "summary": "Independent regeneration of the weight-6 bivariate bicycle code [[72,12,6]] (rate 1/6 >= 0.15) from the Bravyi et al. polynomials l=m=6, A=x^3+y+y^2, B=y^3+x+x^2. The code is not new. artifacts/0jz-bb72-generate.py rebuilds the matrices; verify.py reports commutation OK, k=12, check weight 6, exact distance 6 via meet-in-the-middle, meets_spec_targets true. This is an honest PHYS-0001.M1 pass of the live GF(2) verifier (not M2/M3).",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0001/0jz-m1-bb72-12-6.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0001/0jz-m1-bb72-12-6.json"
         },
         {
           "kind": "reduction",
@@ -133,7 +133,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "In the finite graphlike specialization of PHYS-0001 using regular abelian cellular covers of a specified {5,5} surface, the distance-7 and distance-8 construction targets are equivalent to explicit nonzero cycle-voltage conditions. The resulting exact finite instances [[1320,266,7]], [[2640,530,7]], and [[5280,1058,8]] all have check weight five and rate above 0.20. This contribution addresses a finite construction specialization and leaves the bivariate-bicycle milestone, asymptotic distance growth and circuit-level thresholds open.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0001/aghilliotti-finite-voltage-cover.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0001/aghilliotti-finite-voltage-cover.json"
         },
         {
           "kind": "spec_audit",
@@ -141,7 +141,15 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "M2's p_th >= 0.8% cannot be met by any code that satisfies the parent statement. In the bivariate-bicycle construction k/n = gcd(l,m)/(l*m) <= 1/max(l,m), so the rate >= 0.15 floor caps the family at n = 72 (d = 6), where only a break-even value exists and no threshold is measurable. Measured on that code: 0.382% (BP+OSD-0) and 0.433% (BP+OSD-CS), about half the bar. 0.8% also exceeds the 0.7% threshold published for the whole family, and the codes that do reach ~0.8% have rate 1/12 to 1/48.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0001/ihatesas-m2-threshold-rate-bound.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0001/ihatesas-m2-threshold-rate-bound.json"
+        },
+        {
+          "kind": "reduction",
+          "milestone_id": null,
+          "replication_of": null,
+          "status": "merged_upstream",
+          "summary": "Constructed a single finite-size non-Abelian (2,4)-Lifted Product CSS qLDPC code [[1100, 226, 8]] over G = Z_11 rtimes Z_5 (order 55) with check weight 6 (<= 6), max column weight 4 per check matrix (verify.py max_qubit_degree=4; total X+Z degree 8), encoding rate 226/1100 = 0.2055 (>= 0.15), and an exact self-contained algebraic + exhaustive distance certificate proving d = d_X = d_Z = 8. Compared against the existing merged [[72, 12, 6]] bivariate bicycle code (rate 0.1667, d = 6), this finite-size construction achieves both higher rate (0.2055 vs 0.1667) and higher exact distance (8 vs 6) at check weight 6. Honest scope: this certifies a single finite-size code passing verifiers/phys-0001-qldpc/verify.py; Stim circuit-level threshold (M2) and asymptotic d >= O(sqrt(n)) family scaling (M3) remain open.",
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0001/phase-shift-lab-nonabelian-lp-1100-226-8.json"
         },
         {
           "kind": "milestone",
@@ -149,7 +157,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Weight-6 bivariate bicycle code [[72,12,6]] (rate 1/6 >= 0.15), with an exact distance certificate. The code itself is the known construction from Bravyi et al., Nature 627, 778 (2024): l=m=6, A=x^3+y+y^2, B=y^3+x+x^2. It is not new. verify.py confirms commutation, k=12, check weight 6 and qubit degree 3, but for n=72 it reports only an upper bound on distance (6). The attached certify_distance.py lists every nonzero kernel vector of weight <= 5 in both sectors by meet-in-the-middle on syndromes. None lies outside the stabilizer space, so d >= 6 exactly (no sampling); together with the verifier's weight-6 logicals, d = 6. Run: python artifacts/rynkatze-certify-distance.py artifacts/rynkatze-bb72-12-6.json 5 (under 1 s). Sanity check: on the Steane example it returns d >= 3 for W=2 and finds weight-3 logicals for W=3.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0001/rynkatze-bb72-12-6-certified.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0001/rynkatze-bb72-12-6-certified.json"
         },
         {
           "kind": "spec_audit",
@@ -157,7 +165,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Weight-8 [[15,7,3]] code passes PHYS-0001 because the payload sets max_weight_limit=4096; rate and threshold targets are never checked.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0001/rynkatze-spec-audit-weight-rate-threshold.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0001/rynkatze-spec-audit-weight-rate-threshold.json"
         },
         {
           "kind": "spec_audit",
@@ -165,7 +173,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Spec audit for PHYS-0001, five points, each with a fix. (1) M1 is already met by a published code, so it rewards reproduction rather than progress. (2) The bounty's 'improved finite-size code record' share has no metric or baseline. (3) verify.py certifies distance 6 or 7 only up to n = 133 and distance 8 only up to n = 56, its distance_status can change when the qubits are relabelled, and meets_spec_targets ignores distance. (4) 'd >= O(sqrt(n))' is vacuous and should read Omega. (5) The M2 audit's rate formula k = 2*gcd(l,m) for bivariate bicycle codes is contradicted by codes already in this repo.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0001/sanjog-p-phys-0001-record-metric-and-certification.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0001/sanjog-p-phys-0001-record-metric-and-certification.json"
         },
         {
           "kind": "dead_end",
@@ -173,7 +181,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Every binary two-block CSS code with commuting blocks A and B and a binomial block A=P+Q satisfies kd<=n. The proof counts independent cycle indicators that can survive as logicals in both sectors. It excludes both the abelian and nonabelian binomial-block routes to unbounded distance at rate>=0.15. For regular two-block group-algebra codes with check weight at most six, the 3+3 split remains available.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0001/aghilliotti-binomial-block-rate-distance.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0001/aghilliotti-binomial-block-rate-distance.json"
         },
         {
           "kind": "dead_end",
@@ -181,7 +189,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Exact finite screening excludes connected rate-qualified 3+3 regular two-block group-algebra codes over PSL(2,7), PSL(2,11), and PSL(2,13). Their disconnected rate-qualified codes have distance at most 4, 2, and 4 respectively.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0001/aghilliotti-psl-trinomial-screen.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0001/aghilliotti-psl-trinomial-screen.json"
         },
         {
           "kind": "dead_end",
@@ -189,7 +197,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Known barrier, recorded here for PHYS-0001: Postema and Kokkelmans (arXiv:2502.17052, Lemma 2.17 and Theorem 2.19, citing Bravyi-Poulin-Terhal) give k*d^(2/(D-1)) = O(n) and asymptotic badness for BB codes, so constant rate forces bounded d. Self-contained check for H_X=[A|B], H_Z=[B^T|A^T] over any finite abelian group G, |A|+|B|<=w, k/n>=rho>0. WLOG 0 is in A and B; set D=|A|+|B|-2. Group the two qubits of each g into a cell; cells sharing a check differ by at most 2 signed generators, so radius-r balls have at most (4r+1)^D cells. Pick e<rho and R with (1+e)^R>=(4R+1)^D. Repeatedly carve a ball B_r (r<R) whose next sphere has at most e|B_r| cells, from the remaining graph; balls go to P, spheres to C. Pieces of P share no check and C holds at most e*n qubits. If d>2(4R+1)^D, every vector of ker H_X supported on P splits over the pieces and lies in rowspace H_Z. So the projection of ker H_X onto C has kernel inside rowspace H_Z, giving k<=|C|<=e*n<rho*n, a contradiction. Hence d<=2(4R+1)^D. Consequence: the DEAD-0001 text naming bivariate bicycle architectures as a route to constant rate with d>=O(sqrt(n)) is wrong for such families. Not excluded: non-abelian groups, unbounded numbers of shifts, individual finite codes.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0001/borisalmonacid-abelian-two-block-bounded-distance.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0001/borisalmonacid-abelian-two-block-bounded-distance.json"
         },
         {
           "kind": "dead_end",
@@ -197,7 +205,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Provably impossible: every binary HGP code of check weight <= 6 with d = omega(log n) has asymptotic rate k/n <= 1/16 = 0.0625 (< 0.15), and <= 1/25 = 0.04 when classical factors are full-rank. Proof: let R_i, C_i be the max row and column weights of H_i (after dropping inert zero rows/cols, which only lowers rate or forces d=1). Row (a,b) of H_X=[H_1 x I | I x H_2^T] has weight wt(row_a(H_1))+wt(col_b(H_2)) <= 6, so R_1+C_2 <= 6 and symmetrically C_1+R_2 <= 6. For any binary matrix H (m x n) with max row wt R, max col wt C, and rank r = alpha*n: (i) if C <= 2, every column has weight <= 2, so the graph G_{<=2} on r+1 vertices (r independent rows plus dummy vertex v_*) has n edges; by Alon-Hoory-Linial (2002), any fixed rate > 0 forces a cycle (codeword) of weight O(log n); (ii) if R <= 2, constraints are x_i=x_j or x_i=0, so k >= delta*n free connected components force a component (codeword) of size <= 1/delta = O(1); (iii) for R >= 3, C >= 3, if alpha <= 3/(R+1) - delta (delta > 0), peeling all n_1 weight-1 columns and their distinct rows in one step shrinks n_t by factor (1 - O(delta)) while keeping alpha_t decreasing and d(H_t) <= (1+C)*d(H_{t+1}). Since n_t >= (1-alpha)n, within T = O_delta(1) peeling steps the residual matrix hits n_1+n_2 > (1+eps)(m_t+1), yielding an Alon-Hoory-Linial cycle codeword lifted back with weight <= (1+C)^T * O(log n) = O_delta(log n). Thus d_Q = omega(log n_Q) forces R_i, C_i >= 3 (uniquely (R_1,C_1,R_2,C_2)=(3,3,3,3) under R_1+C_2<=6, C_1+R_2<=6) and r_i/n_i >= 3/4-o(1), r_i/m_i >= 3/4-o(1) for active factors, giving k_Q = (n_1-r_1)(n_2-r_2)+(m_1-r_1)(m_2-r_2) <= (1/16)(n_1 n_2 + m_1 m_2) + o(n_Q). Hence any weight-6 HGP family with k/n >= 1/16 + delta (including >= 0.15) has d = O_delta(log n), ruling out HGP as a family for PHYS-0001.M3 (complementary to the 2D planar and abelian 2BGA dead ends).",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0001/brean0-hgp-weight6-rate-distance-barrier.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0001/brean0-hgp-weight6-rate-distance-barrier.json"
         },
         {
           "kind": "dead_end",
@@ -205,7 +213,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "All 255,474 weight-6 bivariate-bicycle codes at n = 72, 90, 108 (every factorization n = 2lm) were ranked exactly over GF(2), and the 507 that meet rate k/n >= 0.15 had their distance computed exactly up to 6. No rate-qualified member exceeds d = 6, and only the known [[72,12,6]] reaches it; at n = 90 and n = 108 the best is d = 4. Maximizing the stated rate inside this family drives the distance down (k = 32/72, 40/90, 48/108 all have d = 2), so the target pair has a unique fixed point, already claimed as M1, and no finite-size improvement exists here at n <= 108.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0001/ihatesas-bb-weight6-rate-floor-frontier.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0001/ihatesas-bb-weight6-rate-floor-frontier.json"
         },
         {
           "kind": "dead_end",
@@ -213,7 +221,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Weight-6 abelian two-block codes above rate 0.15 reach d = 6 only at rate exactly 1/6. Exhaustive BB sweeps through n = 144 give maximum k per exact distance 32/16/16/12 at n = 72 (d = 2/3/4/6) and 64/32/32/24 at n = 144; the only d = 6 codes are the known [[72,12,6]] and a second member [[144,24,6]] (A = x^3 + y^2 + y^4, B = y^6 + x + x^2), which verify.py accepts at rate 0.1667 with distance upper bound 6 and which the exhaustive MITM resolves to d = 6 exactly. At n = 90, 108, 120, 126, 132 no rate-qualified code exceeds d = 4, and at n = 72 and 144 every code with k > n/6 has d <= 4. A generalized-bicycle search over divisor classes at n = 54 to 126 never reaches d = 6; its best is [[90,24,4]] at rate 0.267. The rate floor and the distance-6 target therefore intersect on a single line, k = n/6, and no finite-size record above rate 1/6 exists in either family.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0001/ihatesas-weight6-d6-rate-line-n144.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0001/ihatesas-weight6-d6-rate-line-n144.json"
         },
         {
           "kind": "dead_end",
@@ -221,7 +229,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Per-round logical error curves cross at p_th = 0.571% (at p=0.004: BB144 0.0582 vs BB72 0.1010; at p=0.006: BB144 0.2364 vs BB72 0.2290), falling short of the PHYS-0001.M2 >= 0.8% circuit-level threshold target. The 2 extra idle CNOT ticks (9 vs Bravyi et al.'s interleaved 7-tick schedule) plus OSD-0 truncation degrade the threshold by ~0.25 percentage points; certifying p_th >= 0.8% requires the interleaved 7-tick schedule and higher-order OSD (e.g. OSD-CS order >= 7).",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0001/jakeybakeypants-9tick-schedule-osd0-subthreshold.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0001/jakeybakeypants-9tick-schedule-osd0-subthreshold.json"
         },
         {
           "kind": "dead_end",
@@ -229,7 +237,15 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "The distance stops at 6, the same plateau as abelian bivariate-bicycle codes. 2-groups give k = 0, because odd-weight elements of F2[G] are units. Over the 189,211 rate-qualified pairs in the exhaustive range, the maximum distance is 6. It is reached only at k = n/6: A4xC3 [[72,12,6]], and C4xDic12, D8xC6, Dic12xC2^2 [[96,16,6]]. These four codes (two parameter sets) pass the real verifier (verifiers/phys-0001-qldpc, exact distance, exit 0). Every other qualifying pair has a weight-<=6 logical found by randomized information-set search. These are explicit logicals, so they are rigorous upper bounds for each pair tested. As a control, the four abelian groups of order 48 tested (C16xC3, C8xC6, C4xC12, C2^2xC12) give at most d = 4 at this rate. Sampling up to n = 144 also gives a maximum distance upper bound of 6, again only at k = n/6 (d <= 6 candidates [[144,24,<=6]] in 5 groups; not exactly certified). SL(2,5) gives d <= 2 on every rate-qualified pair found. This is consistent with the PSL(2,q) screen (aghilliotti-psl-trinomial-screen: d <= 4). Non-abelian structure therefore gives no distance gain over abelian 2BGA codes at weight 6 for the listed groups with n <= 96 (exhaustive) or n <= 144 (sampled). Lin & Pryadko (arXiv:2306.16400) introduced and searched 2BGA codes, including non-abelian groups. This entry adds the 3+3 split with the rate cut k/n >= 0.15, explicit low-weight logicals per pair, and sampled evidence to n = 144. Groups of these orders that are not in the list are untested. This is a finite-size barrier, not an asymptotic proof for all groups. Overlap and scope: open PR #1875 (H-o-n-z-o) independently reports the same C12:4 (x->x^5) [[96,16,6]] point as a milestone; this entry covers the whole 3+3 search space around it, not a new code. Other weight-6 constructions at larger n reach d = 8 at rate >= 0.15 (e.g. open PRs #1359 [[540,112,8]] and #749 non-abelian lifted product [[1100,226,8]]), so the d = 6 plateau documented here is specific to 3+3 2BGA codes at n <= 144. It does not rule out growing distance for weight-6 codes in general.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0001/rpinho-nonabelian-2bga-33-split-d6.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0001/rpinho-nonabelian-2bga-33-split-d6.json"
+        },
+        {
+          "kind": "dead_end",
+          "milestone_id": null,
+          "replication_of": null,
+          "status": "merged_upstream",
+          "summary": "Exact enumeration excludes distance seven for rate-qualified regular abelian 3+3 CSS codes with at most two group generators and n <= 144. The two connected distance-six parameter sets reproduce published codes.",
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0001/shunyaekam-unrestricted-bicycle-screen.json"
         }
       ]
     },
@@ -262,7 +278,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "An exact-numeric tier for an interpretational question. The first disjunct of the criteria has been met by GRW/CSL since 1986, so a CSL variant passes verbatim.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0002/rynkatze-spec-audit-criteria.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0002/rynkatze-spec-audit-criteria.json"
         },
         {
           "kind": "dead_end",
@@ -270,7 +286,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Deterministic nonlinear modifications of quantum mechanics as the collapse mechanism are excluded: a state-dependent map converts the ensemble ambiguity of rho_A = I/2 into a measurable signal (trace distance up to 0.30), while every linear CPTP evolution gives exactly zero. Any surviving objective-collapse model must be stochastic with a linear ensemble map, i.e. new physics rather than a derivation.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0002/ihatesas-deterministic-nonlinear-collapse-signals.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0002/ihatesas-deterministic-nonlinear-collapse-signals.json"
         }
       ]
     },
@@ -303,7 +319,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Spec audit: PHYS-0003 is vulnerable to measure-shopping, UV/semi-classical scope mismatch, and verbal-dismissal loopholes; formalized into an axiomatic, pathology-tested cosmological measure benchmark (PHYS-0003-B1) with an exact de Sitter/4-measure baseline and live Crossref audit.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0003/jakeybakeypants-spec-audit-cosmological-measure.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0003/jakeybakeypants-spec-audit-cosmological-measure.json"
         },
         {
           "kind": "dead_end",
@@ -311,7 +327,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Every local, volume-weighted measure on eternal de Sitter is Boltzmann-brain dominated: a single BB is favoured over our whole universe by e^(1e104), and per horizon volume over one recurrence time (10^9.8e121 yr) the expected BB count is e^(1e26). Volume weights cancel identically, so only a non-local census measure with a cutoff could work, and no cutoff-independent construction exists.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0003/ihatesas-local-volume-measures-boltzmann-dominated.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0003/ihatesas-local-volume-measures-boltzmann-dominated.json"
         }
       ]
     },
@@ -344,7 +360,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Spec audit: the PHYS-0004 target is stated as a binary metastability verdict in a quantity (lambda) that is scheme-dependent, with lifetimes that are all far below the de Sitter recurrence time 10^9.8e121 yr and exponentially sensitive to m_t inside its 1-sigma band. Proposed scheme/scale fixing, an operational Gamma > H0 definition, and mandatory input vectors and uncertainty bands. Differs from the acknowledged PHYS-0004/rynkatze-spec-audit-criteria, which concerns the criteria accepting a reproduction of already-published NNLO work: this audit concerns the target quantity itself (scheme and scale dependence of lambda, and lifetimes below the de Sitter recurrence time), so the fix concerns the definition of the verdict, not what the verifier runs.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0004/ihatesas-metastability-verdict-not-observable.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0004/ihatesas-metastability-verdict-not-observable.json"
         },
         {
           "kind": "spec_audit",
@@ -352,7 +368,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "The criteria ask only for a reproduction of published SM NNLO running and the CdL bounce action. The open part (gravitational and BSM corrections) is never required.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0004/rynkatze-spec-audit-criteria.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0004/rynkatze-spec-audit-criteria.json"
         },
         {
           "kind": "dead_end",
@@ -360,7 +376,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "The vacuum-decay lifetime is exp(8 pi^2/(3|lambda|)) with S_E ~ 10^3, so a 1% uncertainty in lambda(M_Pl) already spans 6-23 orders of magnitude and 10% spans 52-208. No exact lifetime can be quoted from a coupling known to order unity; the result is log10(tau) with a huge error bar by construction.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0004/ihatesas-vacuum-decay-exponential-sensitivity.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0004/ihatesas-vacuum-decay-exponential-sensitivity.json"
         }
       ]
     },
@@ -393,7 +409,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "A reproducible, self-tested solver for the s=0 Teukolsky radial equation on Kerr, which pins down the linear sector of this problem and isolates the nonlinear one. The equation Delta(Delta R')' + [K^2/Delta - (l(l+1)+a^2w^2-2amw)]R = 0 is integrated with a purely ingoing horizon condition from r = r_+ + 1e-7 out to r = 800M with DOP853 at rtol 1e-12, and the asymptotic amplitudes are matched in the tortoise basis R = (A e^{-iwr*} + B e^{iwr*})/r. Amplification Z = |B|^2/|A|^2 - 1. Three structural tests gate the numbers: (T1) a=0 gives Z<0 for every frequency with Z -> 0 as w -> 0 (no superradiance without rotation, correct low-frequency reflection); (T2) the sign of Z flips exactly at w = m Omega_H - for a=0.99, Omega_H=0.4338, Z=+2.80e-3 at wM=0.30 and -3.18e-2 at wM=0.46; (T3) grid refinement from rmax=300 to 1600 changes Z by 6e-5. Benchmark amplification for l=m=1 peaks at Z=3.21e-3 at wM=0.40 for a=0.99, and falls to 4.2e-5 at a=0.5. What this does not do is the nonlinear backreaction, the cloud saturation endpoint or the gravitational-wave strain, which is exactly what remains open.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0006/ihatesas-kerr-scalar-superradiance-solver.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0006/ihatesas-kerr-scalar-superradiance-solver.json"
         },
         {
           "kind": "spec_audit",
@@ -401,7 +417,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Spec audit: 'omega < m Omega_H' is a scattering-gain condition, not an instability criterion. Without a trapping condition (omega^2 < mu^2 or a mirror), a growth rate compared to H0, and a defined saturation law, submissions can pass while containing only non-growing modes. Proposed the four-part condition with the 10 M_sun / a*=0.9 worked numbers (Omega_H = 4.19e-12 eV, mu band 2.1e-12 to 4.8e-12 eV). Differs from the acknowledged PHYS-0006/jakeybakeypants-spec-audit-bh-superradiance, which concerns the linear-versus-nonlinear mismatch, the missing benchmark grid and the absent verifier: this audit concerns the defining inequality itself - omega < m Omega_H is a scattering-gain condition and admits non-growing modes, so trapping and Gamma > H0 have to be stated.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0006/ihatesas-superradiance-condition-is-not-instability.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0006/ihatesas-superradiance-condition-is-not-instability.json"
         },
         {
           "kind": "spec_audit",
@@ -409,7 +425,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Spec audit: PHYS-0006 conflates solved linear Teukolsky growth rates with open nonlinear backreaction/bosenova saturation and lacks parameter grid, conservation tolerances, and verifier; formalized as PHYS-0006-B1 with Kerr/Detweiler/Crossref baseline audit.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0006/jakeybakeypants-spec-audit-bh-superradiance.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0006/jakeybakeypants-spec-audit-bh-superradiance.json"
         }
       ]
     },
@@ -442,7 +458,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Quantitative spec audit & physics baseline for PHYS-0007: proves via exact radial profile integration that core-peaked profiles (f_ped=0.70 -> line-averaged f_G=1.307) and degraded-confinement/transient plasmas game the 1.2x n_G criterion without solving the edge radiative-collapse limit; formalizes benchmark PHYS-0007-B1 with H_98(y,2), sustained tau_E flattop, edge/pedestal density, divertor heat-flux, and machine-verifier requirements.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0007/jakeybakeypants-spec-audit-greenwald-fusion-limit.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0007/jakeybakeypants-spec-audit-greenwald-fusion-limit.json"
         },
         {
           "kind": "spec_audit",
@@ -450,7 +466,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "The printed Greenwald formula is dimensionally wrong, and the 1.2x n_G pass bar was exceeded in DIII-D/AUG experiments decades ago, so fitting a published shot passes.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0007/rynkatze-spec-audit-criteria.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0007/rynkatze-spec-audit-criteria.json"
         },
         {
           "kind": "dead_end",
@@ -458,7 +474,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Raising the Greenwald limit with plasma current is capped algebraically by the kink safety factor: n_G = 1.59 f B_t/(R q_95) and q_95 >= 2 give n_G <= 0.796 f B_t/R, independent of I_p. For ITER that is 1.77 vs its 1.19 actual, for JET 2.29 vs 1.57 - so an I_p campaign buys at most a factor 1/q_95 and then saturates.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0007/ihatesas-current-scaling-capped-by-q95.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0007/ihatesas-current-scaling-capped-by-q95.json"
         },
         {
           "kind": "dead_end",
@@ -466,7 +482,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Ideal MHD is invariant under (n, T) -> (lambda n, T/lambda), so it admits every density at fixed equilibrium and cannot contain a density limit. A 0-D radiative balance scales as a^(-3/2) R^(-1/2) against Greenwald's B/a, with their normalized ratio drifting as sqrt(a) (0.60 to 1.94 over a = 0.4 to 1.3 m). The Greenwald boundary is an edge-transport boundary, not an MHD threshold.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0007/ihatesas-greenwald-not-mhd-threshold.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0007/ihatesas-greenwald-not-mhd-threshold.json"
         }
       ]
     },
@@ -499,7 +515,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Spec audit: 137.035999177 is the Thomson-limit value of a running coupling, not a fundamental number - alpha^-1(M_Z) = 127.951, alpha^-1(m_tau) = 133.47, with non-perturbative hadronic vacuum polarization in the shift. A scale-free formula matching 137 is unfalsifiable; proposed requiring scheme, scale, and two independent renormalized predictions. Differs from the acknowledged PHYS-0008/rynkatze-spec-audit-criteria, which concerns an exact-numeric verifier being unable to test 'non-numerological': this audit concerns the scale and scheme dependence of alpha itself (137.036 at q->0 versus 127.951 at M_Z), which makes any scale-free target ill-posed regardless of the verifier.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0008/ihatesas-alpha-is-not-a-scale-free-number.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0008/ihatesas-alpha-is-not-a-scale-free-number.json"
         },
         {
           "kind": "spec_audit",
@@ -507,7 +523,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "An exact-numeric verifier cannot test 'non-numerological': any coincidence formula matching CODATA passes the only checkable clause. 'Derive' OR 'bound variation' merges two problems.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0008/rynkatze-spec-audit-criteria.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0008/rynkatze-spec-audit-criteria.json"
         },
         {
           "kind": "dead_end",
@@ -515,7 +531,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Exact enumeration: 20,995 rationals with denominator <= 10^6 reproduce alpha^-1 = 137.035999177(21) inside its 1-sigma window, the simplest being 669969/4889. Matching the CODATA digits is therefore a 14-bit coincidence, not evidence of a derivation; a numerology submission can always be manufactured.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0008/ihatesas-alpha-rational-lookelsewhere.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0008/ihatesas-alpha-rational-lookelsewhere.json"
         }
       ]
     },
@@ -548,7 +564,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "The spectral side of the PBH-burst problem is computed from first principles and validated on three independent anchors, which reduces the open problem to the detector/exposure model and the rate-density inference. Greybody factors are obtained by integrating the s=0 Schwarzschild radial equation d^2u/dr*^2 + [w^2 - (1-2M/r)(l(l+1)/r^2 + 2M/r^3)]u = 0 with a purely ingoing horizon condition, reconstructing the partial-wave sum S(wM) = sum_l (2l+1)Gamma_l. Two exact limits validate it: S/w^2 -> 16 pi M^2 as wM -> 0 (horizon area; 1.0104 at wM=0.002) and -> 27 pi M^2 as wM -> infinity (photon-sphere capture; ratios 1.0062, 1.0006 and 1.0021 at wM=3,5,8 once enough partial waves are kept - l up to 5.2 wM is required and truncating it is what makes naive runs look wrong by 3x). Emission uses d2N/dtdw = (g/4 pi)S/(e^{w/T}-1), which reproduces the two-polarisation blackbody exactly at low frequency and gives a luminosity 3.71e-5/M^2 versus the blackbody 2.07e-5/M^2 - the sigma -> 27 pi M^2 enhancement. Two macroscopic anchors then pass: the lifetime of a 5.1e14 g hole comes out 1.79e10 yr (standard 1.38e10 yr), and the mass whose lifetime equals the age of the universe comes out 4.68e14 g against the textbook 5.1e14 g, an 8% agreement. Burst numbers for the Fermi-LAT mass scale: a 6e11 g hole emits 3.36e27 photons in its last 100 s and 1.56e26 in its last 1 s, and the distance at which the last 100 s gives one photon per square metre is 5.3e-4 pc. Stated approximations: every species uses the scalar greybody factor with a crude temperature-dependent degeneracy, there is no hadronisation, the grid stops at wM=3, and the final Planck-scale phase is not resolved. Detector modelling and the conversion to a local rate density (published anchors: Fermi-LAT 7.2e3 pc^-3 yr^-1 at 99% CL, HAWC 3.4e3, LHAASO 181) are not claimed.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0009/ihatesas-pbh-burst-greybody-spectrum.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0009/ihatesas-pbh-burst-greybody-spectrum.json"
         },
         {
           "kind": "spec_audit",
@@ -556,7 +572,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Spec audit of PHYS-0009: exact SI physics and live Crossref audit expose a 44.2-million-fold CMB thermal barrier for solar-mass black holes (T_H=61.70 nK vs 2.7255 K), a category-error conflation of Page-curve microstate unitarity with Fermi-LAT/HAWC PBH sensitivity plots, analog-BEC substitution risk, and an absent machine verifier. Formalizes decoupled tracks PHYS-0009-A (astrophysical PBH burst detection) and PHYS-0009-B (exact microstate unitarity).",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/solutions/PHYS-0009/jakeybakeypants-spec-audit-hawking-radiation-spec.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0009/jakeybakeypants-spec-audit-hawking-radiation-spec.json"
         },
         {
           "kind": "dead_end",
@@ -564,7 +580,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Stellar-mass and supermassive Hawking radiation is unobservable in principle: the CMB bath at 2.725 K is 3.8e34 times brighter than the 6.17e-9 K emission of a 10 M_sun hole, so the net luminosity is negative. Net emission requires M < 4.50e22 kg (0.0075 M_Earth), i.e. a primordial hole, and a 1e12 kg hole at 1 kpc delivers only 3.0e-38 W/m^2.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0009/ihatesas-astrophysical-hawking-radiation-swamped-by-cmb.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0009/ihatesas-astrophysical-hawking-radiation-swamped-by-cmb.json"
         },
         {
           "kind": "dead_end",
@@ -572,7 +588,7 @@
           "replication_of": null,
           "status": "merged_upstream",
           "summary": "Page-time arithmetic: for a solar-mass black hole the Page time is 7.6e56 times the age of the universe (7.6e83 for 1e9 Msun), and the only black holes that evaporate within cosmic time are ~1.7e11 kg PBHs ending in a single 61 MeV burst. The entanglement-entropy curve is therefore not an observable for any black hole, so the microstate half of PHYS-0009 cannot be tested by a detection protocol.",
-          "source": "https://github.com/Okidoki9903/unsolved-science/blob/87689f7d81176e164999508decd4c261aa8b3748/submissions/graveyard/PHYS-0009/ihatesas-hawking-page-time-inaccessible.json"
+          "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/graveyard/PHYS-0009/ihatesas-hawking-page-time-inaccessible.json"
         }
       ]
     }

@@ -1,0 +1,66 @@
+{
+  "lead": {
+    "id": "PHYS-0006",
+    "title": "Black Hole Superradiance & Black Hole Bomb Instabilities (\u03c9 < m \u03a9_H)",
+    "source": "https://unsolvedscience.org/problems/#PHYS-0006",
+    "question": "Characterize the nonlinear backreaction, gravitational-wave signatures, and saturation endpoints of rotational superradiant instabilities (\u03c9 < m \u03a9_H) around Kerr black holes coupled to ultralight bosonic fields (axions/dark photons).",
+    "verification": {
+      "tier": "tier2_simulation",
+      "adapter": "python_simulator",
+      "verifier_repo": "verifiers/pending/phys-0006-superradiance",
+      "criteria": "Reproducible numerical relativity / Teukolsky-equation solver matching energy-conservation bounds and benchmark Kerr growth rates.",
+      "compute_runs_on": "contributor_local"
+    },
+    "sources": [
+      {
+        "label": "Superradiance \u2014 Brito, Cardoso & Pani (arXiv)",
+        "url": "https://arxiv.org/abs/1501.06570"
+      }
+    ],
+    "subfield": "Astrophysics & Cosmology",
+    "spec_audit": "verified_spec",
+    "milestones": [],
+    "dead_ends": [],
+    "prior_contributions": [
+      {
+        "kind": "reduction",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "A reproducible, self-tested solver for the s=0 Teukolsky radial equation on Kerr, which pins down the linear sector of this problem and isolates the nonlinear one. The equation Delta(Delta R')' + [K^2/Delta - (l(l+1)+a^2w^2-2amw)]R = 0 is integrated with a purely ingoing horizon condition from r = r_+ + 1e-7 out to r = 800M with DOP853 at rtol 1e-12, and the asymptotic amplitudes are matched in the tortoise basis R = (A e^{-iwr*} + B e^{iwr*})/r. Amplification Z = |B|^2/|A|^2 - 1. Three structural tests gate the numbers: (T1) a=0 gives Z<0 for every frequency with Z -> 0 as w -> 0 (no superradiance without rotation, correct low-frequency reflection); (T2) the sign of Z flips exactly at w = m Omega_H - for a=0.99, Omega_H=0.4338, Z=+2.80e-3 at wM=0.30 and -3.18e-2 at wM=0.46; (T3) grid refinement from rmax=300 to 1600 changes Z by 6e-5. Benchmark amplification for l=m=1 peaks at Z=3.21e-3 at wM=0.40 for a=0.99, and falls to 4.2e-5 at a=0.5. What this does not do is the nonlinear backreaction, the cloud saturation endpoint or the gravitational-wave strain, which is exactly what remains open.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0006/ihatesas-kerr-scalar-superradiance-solver.json"
+      },
+      {
+        "kind": "spec_audit",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Spec audit: 'omega < m Omega_H' is a scattering-gain condition, not an instability criterion. Without a trapping condition (omega^2 < mu^2 or a mirror), a growth rate compared to H0, and a defined saturation law, submissions can pass while containing only non-growing modes. Proposed the four-part condition with the 10 M_sun / a*=0.9 worked numbers (Omega_H = 4.19e-12 eV, mu band 2.1e-12 to 4.8e-12 eV). Differs from the acknowledged PHYS-0006/jakeybakeypants-spec-audit-bh-superradiance, which concerns the linear-versus-nonlinear mismatch, the missing benchmark grid and the absent verifier: this audit concerns the defining inequality itself - omega < m Omega_H is a scattering-gain condition and admits non-growing modes, so trapping and Gamma > H0 have to be stated.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0006/ihatesas-superradiance-condition-is-not-instability.json"
+      },
+      {
+        "kind": "spec_audit",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Spec audit: PHYS-0006 conflates solved linear Teukolsky growth rates with open nonlinear backreaction/bosenova saturation and lacks parameter grid, conservation tolerances, and verifier; formalized as PHYS-0006-B1 with Kerr/Detweiler/Crossref baseline audit.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0006/jakeybakeypants-spec-audit-bh-superradiance.json"
+      }
+    ],
+    "catalogue": "Unsolved Science",
+    "listed_status": "open",
+    "upstream_revision": "f8c2a297d7034e80bc2b43dd75924ab87c57dd85"
+  },
+  "review": {
+    "statement": "PHYS-0006 asks how rotational superradiance around initially Kerr black holes coupled to ultralight axions or dark photons changes the spacetime, generates gravitational waves, and saturates. The supplied specification gives no parameter domain or endpoint time. For each specified field action and admissible initial data set, the quantities to determine are the horizon and cloud evolution, the gravitational waveform, and the endpoint on a declared timescale. In the linear onset test, an instability requires at least one horizon-ingoing, spatially decaying mode with Im \u03c9 > 0 and 0 < Re \u03c9 < m\u03a9_H. A growth-time cutoff is a separate condition on observational relevance.",
+    "significance": "A single saturation law would miss distinct outcomes. East and Pretorius simulated synchronization for a complex Proca cloud. East later evolved a real vector through spin-down, peak cloud energy, and the onset of gravitational-wave depletion. Yoshino and Kodama found axion bosenova collapse on fixed Kerr. Baryakhtar et al. found self-interaction-driven quasi-equilibria and distinct annihilation and transition signals. A Higgs-generated dark photon can instead undergo recurrent outbursts with vortex formation. SuperRad supplies waveform benchmarks for low azimuthal numbers, and the November 2026 axion preprint reports convergence in much of its sampled domain with unresolved mode-truncation convergence in some regions. [Complex Proca](https://arxiv.org/abs/1704.04791) \u00b7 [Real vector](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.121.131104) \u00b7 [Axion collapse](https://arxiv.org/abs/1203.5070) \u00b7 [Self-interacting scalar](https://arxiv.org/abs/2011.11646) \u00b7 [Higgs dark photon](https://arxiv.org/abs/2205.03417) \u00b7 [SuperRad](https://arxiv.org/abs/2211.03845) \u00b7 [2026 axion study](https://arxiv.org/abs/2611.15865)",
+    "settlement_test": "An independently reproducible characterization would first fix the actions, parameter domain, seed data, boundary conditions, accuracy targets, and endpoint criteria. For every declared case, it would recover independent massive Kerr bound-mode growth benchmarks near onset, then resolve the nonlinear horizon and cloud evolution and the waveform through the specified endpoint. It would close energy and angular-momentum budgets, including outgoing gravitational and matter fluxes and residual exterior energy, and demonstrate convergence in resolution and wave extraction. Claims over a continuous parameter domain need justified coverage between sampled cases. The real-vector calculation already supplies a published benchmark for a restricted case.",
+    "aliases": "Kerr massive-boson superradiance, superradiant quasibound-state instability, axion-cloud or gravitational-atom evolution, and Proca superradiance. The classic black-hole bomb uses a reflecting cavity. In the isolated massive-field problem the mass provides confinement. Bosenova names one possible nonlinear outcome. The catalogue review first appeared in 2015 and its arXiv v8 is titled Superradiance \u2014 the 2020 Edition. [Press and Teukolsky](https://www.nature.com/articles/238211a0) \u00b7 [Cardoso et al.](https://arxiv.org/abs/hep-th/0404096) \u00b7 [Detweiler](https://doi.org/10.1103/PhysRevD.22.2323) \u00b7 [Review v1](https://arxiv.org/abs/1501.06570v1) \u00b7 [Review v8](https://arxiv.org/abs/1501.06570)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://www.nature.com/articles/238211a0\",\"https://arxiv.org/abs/hep-th/0404096\",\"https://doi.org/10.1103/PhysRevD.22.2323\",\"https://arxiv.org/abs/1501.06570v1\",\"https://arxiv.org/abs/1501.06570\",\"https://arxiv.org/abs/1704.04791\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.121.131104\",\"https://arxiv.org/abs/1203.5070\",\"https://arxiv.org/abs/2011.11646\",\"https://arxiv.org/abs/2205.03417\",\"https://arxiv.org/abs/2211.03845\",\"https://arxiv.org/abs/2611.15865\",\"https://github.com/Okidoki9903/unsolved-science\",\"https://github.com/Okidoki9903/unsolved-science/commit/f8c2a297d7034e80bc2b43dd75924ab87c57dd85\",\"https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0006/ihatesas-kerr-scalar-superradiance-solver.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0006/ihatesas-superradiance-condition-is-not-instability.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0006/jakeybakeypants-spec-audit-bh-superradiance.json\"]",
+    "attempt": "The workspace contained discovery/benchmark-methods.md and no separate handoff. At the supplied revision, the three pinned records cover massless scalar scattering, the gain-versus-trapping distinction, and the gap between the nonlinear question and its linear verification criterion. The live catalogue and Graveyard lookup were inaccessible, the PR search did not establish current PR status, and an executable verifier could not be confirmed. The draft uses the pinned contribution files as evidence of their scope. The calculation below is independent of their code. [Scattering reduction](https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0006/ihatesas-kerr-scalar-superradiance-solver.json) \u00b7 [Instability audit](https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0006/ihatesas-superradiance-condition-is-not-instability.json) \u00b7 [Verifier audit](https://github.com/Okidoki9903/unsolved-science/blob/f8c2a297d7034e80bc2b43dd75924ab87c57dd85/submissions/solutions/PHYS-0006/jakeybakeypants-spec-audit-bh-superradiance.json)",
+    "proof_or_witness": "Nonlinear waveform null test. For all smooth, constraint-satisfying, asymptotically flat Einstein\u2013real-axion initial data with an even potential, including V(\u03c6)=\u03bc\u00b2f\u00b2[1\u2212cos(\u03c6/f)], suppose the spatial metric and extrinsic curvature are invariant under the half-turn R about the initial Kerr spin axis, and both the axion and its normal derivative reverse sign. This includes symmetric data seeded by a growing m=1 bound mode with symmetry-compatible metric data. Throughout the regular, unique development, odd azimuthal Bondi-news modes vanish in an extraction frame adapted to R. Proof: (R*g, \u2212R*\u03c6) satisfies the same equations and initial data because the stress tensor is even under scalar sign reversal and the scalar equation is equivariant. Cauchy uniqueness preserves the combined symmetry. At null infinity, the half-turn multiplies a spin-weighted harmonic with azimuthal number m by (\u22121)^m, so invariance forces every odd coefficient to vanish. The statement holds at arbitrary field amplitude under these hypotheses. For an exact arithmetic replay of the source selection rule, use z=e^{i\u03c6_azimuth} and sum every ordered pair of exponents in the input list, incrementing the coefficient at each sum by one. Executed controls on the quadratic mass-term factor: [\u22121,1] gave c\u2080=2 and c\u00b1\u2082=1, with every odd coefficient zero. Adding the symmetry-breaking [\u22122,2] gave c\u00b1\u2081=c\u00b1\u2083=2. The nearby symmetry-preserving [\u22123,3] case gave c\u2080=4, c\u00b1\u2082=3, c\u00b1\u2084=2, c\u00b1\u2086=1 and every odd coefficient zero. The replay checks source algebra. The uniqueness argument extends the null to the coupled evolution.",
+    "remaining_obligation": "Independently check the half-turn on all constraint-satisfying initial data, the axion sign symmetry of the action, and the rotation of the Bondi extraction frame and spin dyad. A continuum-converged odd news mode with those hypotheses verified would falsify the null test. An unrestricted evolution with a deliberate even-m axion seed can test sensitivity to symmetry breaking. The proof leaves waveform amplitudes, stability against symmetry-breaking seeds, and the model-dependent saturation map to be determined. Current Graveyard contents, PR status, and verifier availability still need upstream confirmation."
+  },
+  "completed_at": "2026-11-30T14:59:20.062307+00:00"
+}
