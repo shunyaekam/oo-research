@@ -78,7 +78,9 @@ def pending(root):
                     else [lead["source"], lead["question"]])
         path = root/"campaign/scouting"/(fingerprint(identity)[:24]+".json")
         if not path.exists():
-            return lead, path
+            if next_attempt is None:
+                next_attempt = lead, path
+            continue
     return None
 
 
@@ -96,7 +98,10 @@ def benchmark_job(root):
         return None
     handoff = root / "discovery/unsolved-science-inflight.json"
     in_flight = load(handoff) if handoff.is_file() else {}
-    for target in queue["targets"]:
+    next_attempt = None
+    # A source-checked numbered question with a runnable control precedes an open-ended survey.
+    targets = sorted(queue["targets"], key=lambda item: "research_section" not in item)
+    for target in targets:
         # Refreshes and new reports supply context. Only a changed benchmark contract
         # opens a fresh attempt for a previously researched statement.
         contract = [target["id"], target["question"], target["verification"], target["milestones"]]
@@ -107,7 +112,9 @@ def benchmark_job(root):
         if target["id"] in in_flight:
             lead["local_handoff"] = in_flight[target["id"]]
         if not path.exists():
-            return lead, path
+            if next_attempt is None:
+                next_attempt = lead, path
+            continue
         challenge = path.with_name(path.stem + "-challenge.json")
         review = load(path)["review"]
         if (not challenge.exists() and review["verdict"] == "shortlist"
@@ -115,7 +122,7 @@ def benchmark_job(root):
             lead["prior_attempt"] = {field: review[field] for field in
                                      ("primary_sources", "proof_or_witness", "remaining_obligation")}
             return lead, challenge
-    return None
+    return next_attempt
 
 
 def human_followup(root):
@@ -178,7 +185,14 @@ def screen(job,ask):
                 "already published or merged. State the unresolved obligation and the limits of "
                 "any local checks."
             )
-        result = ask(prompt, fields, sources=True, notebook=(str(unsolved_science.QUEUE),), **options)
+        files = ["discovery/benchmark-methods.md"]
+        section = lead.get("research_section")
+        if section:
+            files.append(section["worksheet"])
+            prompt += (" Work only the numbered research section. Run its supplied worksheet as a "
+                       "control, then attempt a distinct exact witness or a proof beyond the controls.")
+        prompt += " Follow discovery/benchmark-methods.md and include replayable evidence in the answer."
+        result = ask(prompt, fields, sources=True, notebook=tuple(files), **options)
     else:
         fields += ("attempt", "remaining_obligation", "human_brief")
         prompt += (" For an open tractable case, try the smallest decisive calculation now. For a hard "

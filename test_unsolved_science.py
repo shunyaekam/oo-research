@@ -102,6 +102,31 @@ class UnsolvedScienceTests(unittest.TestCase):
         self.save(QUEUE, queue)
         self.assertIsNone(pending(self.root))
 
+    def test_ranked_paper_section_and_pending_independent_review(self):
+        self.fixture()
+        shard = self.root / "web/data/shards/physical-sciences.json"
+        from lab import load
+        rows = load(shard)
+        row = dict(self.problem, id="ARXP-30034", source_type="arxiv_preprint",
+                   sources=[{"url": "http://arxiv.org/abs/2404.02236v1"}])
+        self.save("web/data/shards/physical-sciences.json", rows + [row])
+        queue = build_queue(self.root, "test-pin", self.now)
+        self.save(QUEUE, queue)
+        lead, path = pending(self.root)
+        self.assertEqual(lead["research_section"]["section"], "4.1")
+        self.assertIn("primitive distance-regular", lead["question"])
+        self.save(QUEUE, dict(queue, targets=[q for q in queue["targets"] if q["id"] == "PHYS-0001"]))
+        _, earlier = pending(self.root)
+        earlier.parent.mkdir(parents=True, exist_ok=True)
+        write(earlier, {"review": {"verdict": "shortlist", "proof_or_witness": "evidence",
+                                   "primary_sources": "[]", "remaining_obligation": "review"}})
+        self.save(QUEUE, queue)
+        self.assertEqual(pending(self.root)[1].stem, earlier.stem + "-challenge")
+        row["sources"] = [{"url": "https://arxiv.org/abs/2404.022360"}]
+        self.save("web/data/shards/physical-sciences.json", rows + [row])
+        self.assertFalse(any(q.get("research_section") for q in build_queue(
+            self.root, "test-pin", self.now)["targets"]))
+
     def test_dispatch_preserves_independent_rotation_and_decisive_reviews(self):
         independent = (True, False, "b", "golay43")
         decisive = (False, False, "z", "other")

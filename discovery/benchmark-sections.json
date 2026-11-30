@@ -1,0 +1,24 @@
+[
+  {
+    "parent": "ARXP-30034",
+    "paper": "https://arxiv.org/abs/2404.02236",
+    "section": "4.1",
+    "question": "For every finite primitive distance-regular graph on n vertices, must its infinite-time average mixing matrix for the adjacency quantum walk have rank n?",
+    "source": "https://arxiv.org/html/2404.02236v1#S4",
+    "tracking": "https://github.com/shunyaekam/oo-research/issues/27",
+    "settlement": "Give one primitive distance-regular graph with a certified rank defect, or a proof for all such graphs. Confirm the graph and scope independently. Finite positive cases are controls.",
+    "worksheet": "checks/quantum_walk_rank.py",
+    "prior_art": [
+      "https://arxiv.org/abs/2610.10017",
+      "https://airr.science/papers/ARR-2026-0W80EN2QVQ8HDSED/versions/v1/"
+    ],
+    "excluded_sibling": {
+      "section": "3.2",
+      "reason": "Two 2026 papers report non-uniform mixing for the nine-cycle.",
+      "sources": [
+        "https://arxiv.org/abs/2607.04207",
+        "https://arxiv.org/abs/2607.28345"
+      ]
+    }
+  }
+]

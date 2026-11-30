@@ -65,6 +65,18 @@ def build_queue(upstream, revision, now):
     selected = {pid: row for pid, row in physics.items() if row["source_type"] == "curated_flagship"}
     if not selected:
         raise ValueError("No curated PHYS physics problems in the upstream shard")
+    sections = load(ROOT / "discovery/benchmark-sections.json")
+    by_id = {row["id"]: row for row in rows}
+    linked_sections = defaultdict(list)
+    for section in sections:
+        row = by_id.get(section["parent"])
+        if not row or row["status"] != "open" or row["field"] != "Physics & Astronomy":
+            continue
+        source_urls = [item["url"].replace("http://", "https://") for item in row["sources"]]
+        if not any(re.sub(r"v[0-9]+$", "", url) == section["paper"] for url in source_urls):
+            continue
+        selected[row["id"]] = row
+        linked_sections[row["id"]].append(section)
     milestones = defaultdict(list)
     for row in load(data / "milestones.json"):
         milestones[row["parent_problem_id"]].append(row)
@@ -97,14 +109,18 @@ def build_queue(upstream, revision, now):
         # The milestone catalogue can still say "open" after its first accepted claim.
         credited_milestones = {item["milestone_id"] for item in previous
                                if item["kind"] == "milestone" and not item["replication_of"]}
-        targets.append(dict(
+        target = dict(
             id=pid, title=row["title"], source=f"{SITE}/problems/#{pid}",
             question=row["statement"], verification=row["verification"],
             sources=row["sources"], subfield=row["subfield"], spec_audit=row["spec_audit"],
             milestones=[dict(item, already_claimed=item["id"] in credited_milestones)
                         for item in milestones[pid]],
             dead_ends=dead_ends[pid], prior_contributions=previous,
-        ))
+        )
+        if pid not in linked_sections:
+            targets.append(target)
+        for section in linked_sections[pid]:
+            targets.append(dict(target, question=section["question"], research_section=section))
     return dict(
         checked_at=now.isoformat(), upstream_revision=revision,
         catalogue_source=f"{UPSTREAM}/blob/{revision}/web/data/shards/physical-sciences.json",
@@ -132,7 +148,7 @@ def refresh(root, upstream, now):
     queue = build_queue(upstream, revision, now)
     path.parent.mkdir(parents=True, exist_ok=True)
     write(path, queue)
-    print(f"Unsolved Science PHYS {revision[:12]}: {len(queue['targets'])} curated targets "
+    print(f"Unsolved Science PHYS {revision[:12]}: {len(queue['targets'])} targets "
           f"from {queue['physics_count']} open catalogue entries", flush=True)
 
 

@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-30T04:38:09.977887+00:00",
+  "checked_at": "2026-11-30T04:43:27.982646+00:00",
   "upstream_revision": "37034ddfd5ca9e39cd532694faadd0d0b01780e1",
   "catalogue_source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/web/data/shards/physical-sciences.json",
   "scoring_source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/tools/submission_lib.py",
@@ -13,6 +13,52 @@
   },
   "physics_count": 681,
   "targets": [
+    {
+      "id": "ARXP-30034",
+      "title": "Selected Open Problems in Continuous-Time Quantum Walks",
+      "source": "https://unsolvedscience.org/problems/#ARXP-30034",
+      "question": "For every finite primitive distance-regular graph on n vertices, must its infinite-time average mixing matrix for the adjacency quantum walk have rank n?",
+      "verification": {
+        "tier": "tier1_formal",
+        "adapter": "exact_numeric_verifier",
+        "verifier_repo": "verifiers/pending/arxp-30034",
+        "criteria": "Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.",
+        "compute_runs_on": "contributor_local"
+      },
+      "sources": [
+        {
+          "label": "arXiv (2024)",
+          "url": "http://arxiv.org/abs/2404.02236v1"
+        }
+      ],
+      "subfield": "Optics & Photonics",
+      "spec_audit": "community_audit_needed",
+      "milestones": [],
+      "dead_ends": [],
+      "prior_contributions": [],
+      "research_section": {
+        "parent": "ARXP-30034",
+        "paper": "https://arxiv.org/abs/2404.02236",
+        "section": "4.1",
+        "question": "For every finite primitive distance-regular graph on n vertices, must its infinite-time average mixing matrix for the adjacency quantum walk have rank n?",
+        "source": "https://arxiv.org/html/2404.02236v1#S4",
+        "tracking": "https://github.com/shunyaekam/oo-research/issues/27",
+        "settlement": "Give one primitive distance-regular graph with a certified rank defect, or a proof for all such graphs. Confirm the graph and scope independently. Finite positive cases are controls.",
+        "worksheet": "checks/quantum_walk_rank.py",
+        "prior_art": [
+          "https://arxiv.org/abs/2610.10017",
+          "https://airr.science/papers/ARR-2026-0W80EN2QVQ8HDSED/versions/v1/"
+        ],
+        "excluded_sibling": {
+          "section": "3.2",
+          "reason": "Two 2026 papers report non-uniform mixing for the nine-cycle.",
+          "sources": [
+            "https://arxiv.org/abs/2607.04207",
+            "https://arxiv.org/abs/2607.28345"
+          ]
+        }
+      }
+    },
     {
       "id": "PHYS-0001",
       "title": "Optimal fault-tolerance thresholds for low-connectivity quantum LDPC codes",
