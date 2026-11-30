@@ -13,11 +13,11 @@
     {
       "name": "QIQCOP Zoo",
       "url": "https://qiqc-op.com/",
-      "count": 217,
+      "count": 240,
       "scope": "Every current database/problems_json record in the maintainer repository, including solved questions. Merged aliases have no separate row.",
-      "revision": "6da6b3bed1dfef797f26b6899ba483a3e0a06a05",
-      "expected": 217,
-      "repository": "https://github.com/Naixu-Guo/quantum-open-problems/tree/6da6b3bed1dfef797f26b6899ba483a3e0a06a05/database/problems_json"
+      "revision": "7ff40cc8a08b45794ea4a97c64de503277868cdb",
+      "expected": 240,
+      "repository": "https://github.com/Naixu-Guo/quantum-open-problems/tree/7ff40cc8a08b45794ea4a97c64de503277868cdb/database/problems_json"
     },
     {
       "name": "Clay Millennium Prize Problems",
@@ -25,7 +25,7 @@
       "count": 7,
       "scope": "All seven historical prize problems. The source distinguishes active, unsolved, and solved. The collection includes pure mathematics.",
       "expected": 7,
-      "sha256": "78b689e45d7eda4572fd92842010911100246d254fdd4688fcb8c11af1c539a0"
+      "sha256": "5cdbe6fc1298f54253941b5edbe9ae7d287fcd7e18fe337a692a41998eff30ba"
     },
     {
       "name": "Wolfram Rule 30 Prizes",
@@ -52,7 +52,7 @@
     {
       "name": "Recorded arXiv intake",
       "url": "https://github.com/shunyaekam/oo-research/tree/research/campaign/intake",
-      "count": 5,
+      "count": 9,
       "scope": "Every distinct lead saved by the lab's weekly arXiv query. The query samples up to six recent abstracts from three categories and matches open-question language."
     }
   ],
@@ -597,13 +597,25 @@
       "source": "IQOQI Vienna"
     },
     {
+      "id": "qiqc-op_01b6d53b3c2b1ef9",
+      "title": "Complete isoentangled mutually unbiased bases of two qutrits",
+      "url": "https://qiqc-op.com/problem/op_01b6d53b3c2b1ef9/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Foundations",
+        "Mutually unbiased bases"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_02bb8f8228649ac3",
       "title": "Advantage of fully general superchannel-discrimination strategies",
       "url": "https://qiqc-op.com/problem/op_02bb8f8228649ac3/",
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum metrology",
+        "Quantum Statistical Inference",
         "Channel discrimination",
         "Quantum hypothesis testing",
         "Superchannels and quantum combs"
@@ -617,11 +629,10 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum Resource Theory",
         "Channel simulation",
-        "Superchannels and quantum combs",
-        "Quantum error mitigation"
+        "Superchannels and quantum combs"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -632,8 +643,8 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum metrology",
-        "Quantum Communication",
+        "Quantum Statistical Inference",
+        "Quantum Information Theory",
         "Channel discrimination",
         "Quantum hypothesis testing",
         "Quantum relative entropy",
@@ -648,10 +659,11 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum metrology",
+        "Quantum Statistical Inference",
         "Quantum Resource Theory",
         "Quantum estimation",
-        "Indefinite causal order"
+        "Indefinite causal order",
+        "Quantum sensing and metrology"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -667,6 +679,30 @@
         "Entanglement measures",
         "Local operations and classical communication",
         "PPT-preserving operations"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_0ace432292929e70",
+      "title": "A 33-dimensional code correcting one error on 11 qubits",
+      "url": "https://qiqc-op.com/problem/op_0ace432292929e70/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Error Correction",
+        "Quantum coding theory"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_0af3e22238a42d74",
+      "title": "Optimal dimension of a 9-qubit code that detects 1 error",
+      "url": "https://qiqc-op.com/problem/op_0af3e22238a42d74/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Error Correction",
+        "Quantum coding theory"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -690,7 +726,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability"
       ],
       "source": "QIQCOP Zoo"
@@ -715,7 +751,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum metrology",
+        "Quantum Statistical Inference",
         "Quantum Resource Theory",
         "Quantum state discrimination",
         "Local operations and classical communication"
@@ -742,7 +778,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum Resource Theory",
         "Entanglement cost",
         "Quantum communication complexity",
@@ -784,7 +820,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability"
       ],
       "source": "QIQCOP Zoo"
@@ -796,8 +832,8 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum metrology",
-        "Quantum Communication",
+        "Quantum Information Theory",
+        "Quantum Statistical Inference",
         "Channel discrimination",
         "Quantum relative entropy",
         "Superchannels and quantum combs"
@@ -811,7 +847,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability",
         "Hamiltonian complexity",
         "Quantum Max-Cut"
@@ -838,9 +874,21 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability",
         "Quantum circuit complexity"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_161b5f34e4751e33",
+      "title": "Polynomial fractional coloring for Pauli shadow tomography",
+      "url": "https://qiqc-op.com/problem/op_161b5f34e4751e33/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Statistical Inference",
+        "Quantum tomography"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -851,7 +899,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability"
       ],
       "source": "QIQCOP Zoo"
@@ -863,7 +911,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability"
       ],
       "source": "QIQCOP Zoo"
@@ -875,7 +923,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum source coding",
         "Channel simulation"
       ],
@@ -888,7 +936,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum capacity",
         "Bosonic channels"
       ],
@@ -901,7 +949,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Classical capacity",
         "Bosonic channels",
         "Additivity and regularization"
@@ -928,7 +976,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Channel simulation",
         "One-shot and finite-blocklength bounds"
       ],
@@ -942,7 +990,7 @@
       "status": "unsolved",
       "topics": [
         "Quantum Resource Theory",
-        "Quantum metrology",
+        "Quantum Statistical Inference",
         "Quantum hypothesis testing",
         "Channel discrimination",
         "Quantum relative entropy"
@@ -956,7 +1004,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Hamiltonian simulation",
         "Computational complexity and computability"
       ],
@@ -969,7 +1017,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum Resource Theory",
         "Classical capacity",
         "Additivity and regularization",
@@ -986,7 +1034,7 @@
       "topics": [
         "Quantum Cryptography",
         "Superactivation",
-        "Secret-key distillation"
+        "Classical secret-key agreement"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -997,7 +1045,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Matrix and entropy inequalities"
       ],
       "source": "QIQCOP Zoo"
@@ -1023,7 +1071,7 @@
       "status": "unsolved",
       "topics": [
         "Quantum Resource Theory",
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Entanglement measures",
         "Quantum capacity",
         "Private capacity"
@@ -1076,7 +1124,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum capacity",
         "Bosonic channels"
       ],
@@ -1089,8 +1137,8 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
-        "Quantum Communication",
+        "Quantum Computation",
+        "Quantum Information Theory",
         "Decoding algorithms",
         "Classical capacity",
         "Quantum state discrimination"
@@ -1119,7 +1167,7 @@
       "status": "unsolved",
       "topics": [
         "Quantum Cryptography",
-        "Secret-key distillation",
+        "Secret-key capacity",
         "Bosonic channels"
       ],
       "source": "QIQCOP Zoo"
@@ -1155,10 +1203,11 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum metrology",
-        "Quantum algorithm",
-        "Quantum estimation",
-        "Computational complexity and computability"
+        "Quantum Statistical Inference",
+        "Quantum Computation",
+        "Hamiltonian learning",
+        "Computational complexity and computability",
+        "Quantum sensing and metrology"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -1169,7 +1218,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability",
         "Quantum circuit complexity"
       ],
@@ -1182,7 +1231,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability"
       ],
       "source": "QIQCOP Zoo"
@@ -1194,7 +1243,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability"
       ],
       "source": "QIQCOP Zoo"
@@ -1206,7 +1255,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Verification of quantum computation",
         "Computational complexity and computability"
       ],
@@ -1219,7 +1268,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability",
         "Quantum supremacy",
         "IQP sampling"
@@ -1233,10 +1282,23 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum magic",
         "Quantum circuit complexity",
         "Computational complexity and computability"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_382825d5d6cb3224",
+      "title": "Additivity of unassisted classical capacity",
+      "url": "https://qiqc-op.com/problem/op_382825d5d6cb3224/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Classical capacity",
+        "Additivity and regularization"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -1247,7 +1309,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum capacity",
         "Strong converses"
       ],
@@ -1260,7 +1322,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum source coding"
       ],
       "source": "QIQCOP Zoo"
@@ -1272,7 +1334,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability"
       ],
       "source": "QIQCOP Zoo"
@@ -1284,7 +1346,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Random circuit sampling",
         "Computational complexity and computability",
         "Quantum supremacy"
@@ -1298,7 +1360,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum circuit complexity"
       ],
       "source": "QIQCOP Zoo"
@@ -1318,13 +1380,25 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_3ca7a14810280d8c",
+      "title": "Optimal dimension of 11-qubit distance-4 codes",
+      "url": "https://qiqc-op.com/problem/op_3ca7a14810280d8c/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Error Correction",
+        "Quantum coding theory"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_3cd14aef409b226b",
       "title": "Multimode constrained output entropy of a pure-loss channel",
       "url": "https://qiqc-op.com/problem/op_3cd14aef409b226b/",
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Bosonic channels",
         "Matrix and entropy inequalities"
       ],
@@ -1351,7 +1425,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum Cryptography",
         "Quantum capacity",
         "Private capacity",
@@ -1366,7 +1440,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability",
         "Quantum supremacy",
         "IQP sampling"
@@ -1380,7 +1454,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum capacity",
         "Channel degradability",
         "Strong converses"
@@ -1395,7 +1469,7 @@
       "status": "unsolved",
       "topics": [
         "Quantum Resource Theory",
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum state preparation",
         "Resource conversion",
         "Computational complexity and computability"
@@ -1409,7 +1483,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Clifford hierarchy",
         "Computational complexity and computability"
       ],
@@ -1422,8 +1496,8 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum metrology",
-        "Quantum estimation",
+        "Quantum Statistical Inference",
+        "Quantum tomography",
         "One-shot and finite-blocklength bounds"
       ],
       "source": "QIQCOP Zoo"
@@ -1436,7 +1510,7 @@
       "status": "unsolved",
       "topics": [
         "Quantum Foundations",
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Matrix and entropy inequalities"
       ],
       "source": "QIQCOP Zoo"
@@ -1462,7 +1536,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum capacity"
       ],
       "source": "QIQCOP Zoo"
@@ -1544,6 +1618,20 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_4ada32907dfeb9b5",
+      "title": "GHZ distillation rate of a triangle of dephased Bell pairs",
+      "url": "https://qiqc-op.com/problem/op_4ada32907dfeb9b5/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Resource Theory",
+        "Entanglement cost",
+        "Local operations and classical communication",
+        "Entanglement distillation"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_4b453163f7f8c748",
       "title": "LOCC entanglement cost of PPT-entangled Gaussian states",
       "url": "https://qiqc-op.com/problem/op_4b453163f7f8c748/",
@@ -1578,7 +1666,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum linear algebra",
         "Computational complexity and computability"
       ],
@@ -1591,7 +1679,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum circuit complexity",
         "Hamiltonian simulation"
       ],
@@ -1604,7 +1692,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum channel structure"
       ],
       "source": "QIQCOP Zoo"
@@ -1616,8 +1704,8 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
-        "Quantum algorithm",
+        "Quantum Information Theory",
+        "Quantum Computation",
         "Quantum capacity",
         "Computational complexity and computability"
       ],
@@ -1630,7 +1718,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Classical capacity",
         "Strong converses",
         "Additivity and regularization"
@@ -1644,7 +1732,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Boson sampling",
         "Computational complexity and computability"
       ],
@@ -1666,13 +1754,26 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_56a94cef9e09d45c",
+      "title": "Constant-round interactive synthesis from one input state",
+      "url": "https://qiqc-op.com/problem/op_56a94cef9e09d45c/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Computation",
+        "Computational complexity and computability",
+        "Verification of quantum computation"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_56cf60cdecde44f7",
       "title": "Collective cost of tensor-power state preparation",
       "url": "https://qiqc-op.com/problem/op_56cf60cdecde44f7/",
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum state preparation",
         "Quantum circuit complexity",
         "Additivity and regularization"
@@ -1687,7 +1788,7 @@
       "status": "unsolved",
       "topics": [
         "Quantum Cryptography",
-        "Secret-key distillation",
+        "Privacy amplification",
         "Quantum relative entropy"
       ],
       "source": "QIQCOP Zoo"
@@ -1700,9 +1801,9 @@
       "status": "unsolved",
       "topics": [
         "Quantum Cryptography",
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Superactivation",
-        "Secret-key distillation"
+        "Secret-key capacity"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -1713,7 +1814,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Clifford hierarchy"
       ],
       "source": "QIQCOP Zoo"
@@ -1737,7 +1838,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum Resource Theory",
         "Channel simulation",
         "Quantum communication complexity",
@@ -1753,9 +1854,21 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability",
         "Quantum separability"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_62429171778f2136",
+      "title": "Exact error exponent for quantum state exclusion",
+      "url": "https://qiqc-op.com/problem/op_62429171778f2136/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Statistical Inference",
+        "Quantum hypothesis testing"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -1767,7 +1880,7 @@
       "status": "unsolved",
       "topics": [
         "Quantum Error Correction",
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum LDPC codes",
         "Quantum circuit complexity"
       ],
@@ -1780,7 +1893,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum circuit complexity",
         "Hamiltonian simulation"
       ],
@@ -1806,7 +1919,7 @@
       "status": "unsolved",
       "topics": [
         "Quantum Foundations",
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Bell nonlocality",
         "Quantum communication complexity"
       ],
@@ -1832,8 +1945,8 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum algorithm",
-        "Hamiltonian simulation"
+        "Quantum Dynamics and Many-Body Theory",
+        "Rotating-wave approximation"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -1856,7 +1969,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum capacity",
         "Additivity and regularization"
       ],
@@ -1869,7 +1982,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum Resource Theory",
         "Local unitary equivalence",
         "Computational complexity and computability"
@@ -1897,7 +2010,7 @@
       "status": "solved",
       "topics": [
         "Quantum Resource Theory",
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum separability",
         "Quantum channel structure"
       ],
@@ -1922,7 +2035,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Matrix and entropy inequalities"
       ],
       "source": "QIQCOP Zoo"
@@ -1973,7 +2086,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum capacity",
         "Bosonic channels"
       ],
@@ -1986,7 +2099,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Gaussian quantum information",
         "Quantum channel structure"
       ],
@@ -1999,8 +2112,9 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Resource Theory",
-        "Gaussian quantum information"
+        "Quantum Dynamics and Many-Body Theory",
+        "Gaussian quantum information",
+        "Open quantum systems"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -2011,8 +2125,10 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
-        "Quantum channel structure"
+        "Quantum Dynamics and Many-Body Theory",
+        "Quantum Information Theory",
+        "Quantum channel structure",
+        "Open quantum systems"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -2023,7 +2139,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability"
       ],
       "source": "QIQCOP Zoo"
@@ -2035,7 +2151,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Random circuit sampling",
         "Computational complexity and computability"
       ],
@@ -2048,7 +2164,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Superactivation",
         "Quantum capacity",
         "Bosonic channels"
@@ -2089,10 +2205,23 @@
       "title": "Convergence of the JRF iteration for mixed-state discrimination",
       "url": "https://qiqc-op.com/problem/op_76e284219621a785/",
       "kind": "problem",
+      "status": "solved",
+      "topics": [
+        "Quantum Statistical Inference",
+        "Quantum state discrimination"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_787284adc73c8f63",
+      "title": "Exact Gilbert--Varshamov distance for rate-one-half quantum LDPC codes",
+      "url": "https://qiqc-op.com/problem/op_787284adc73c8f63/",
+      "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum metrology",
-        "Quantum state discrimination"
+        "Quantum Error Correction",
+        "Quantum LDPC codes",
+        "Quantum coding theory"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -2116,7 +2245,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Channel degradability",
         "Quantum channel structure"
       ],
@@ -2170,7 +2299,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Channel degradability",
         "Quantum channel structure"
       ],
@@ -2183,7 +2312,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Classical capacity",
         "Quantum coding theory"
       ],
@@ -2196,9 +2325,9 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum metrology",
-        "Quantum algorithm",
-        "Quantum estimation",
+        "Quantum Statistical Inference",
+        "Quantum Computation",
+        "Hamiltonian learning",
         "Computational complexity and computability",
         "Quantum thermodynamics"
       ],
@@ -2213,7 +2342,7 @@
       "topics": [
         "Quantum Foundations",
         "Matrix and entropy inequalities",
-        "Gaussian quantum information"
+        "Wigner functions"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -2224,9 +2353,23 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum recovery",
         "Matrix and entropy inequalities"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_89a8760b846e58b1",
+      "title": "Distillable tripartite GHZ states from tripartite W states by LOCC",
+      "url": "https://qiqc-op.com/problem/op_89a8760b846e58b1/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Resource Theory",
+        "Entanglement cost",
+        "Local operations and classical communication",
+        "Entanglement distillation"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -2237,7 +2380,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Bosonic channels",
         "Classical capacity",
         "One-shot and finite-blocklength bounds"
@@ -2251,7 +2394,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum metrology",
+        "Quantum Foundations",
         "Gaussian quantum information"
       ],
       "source": "QIQCOP Zoo"
@@ -2263,10 +2406,22 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum recovery",
         "Quantum relative entropy",
         "Matrix and entropy inequalities"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_8cd24cb9148d9dab",
+      "title": "Exact CNOT count for arbitrary three-qubit unitaries",
+      "url": "https://qiqc-op.com/problem/op_8cd24cb9148d9dab/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Computation",
+        "Quantum circuit complexity"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -2277,9 +2432,10 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum metrology",
+        "Quantum Statistical Inference",
         "Quantum estimation",
-        "Gaussian quantum information"
+        "Gaussian quantum information",
+        "Quantum sensing and metrology"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -2290,7 +2446,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Boson sampling",
         "Computational complexity and computability"
       ],
@@ -2303,7 +2459,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability"
       ],
       "source": "QIQCOP Zoo"
@@ -2313,10 +2469,10 @@
       "title": "Optimal single-copy tomography of fermionic Gaussian states",
       "url": "https://qiqc-op.com/problem/op_91c81ca77b99eebf/",
       "kind": "problem",
-      "status": "unsolved",
+      "status": "solved",
       "topics": [
-        "Quantum metrology",
-        "Quantum estimation",
+        "Quantum Statistical Inference",
+        "Quantum tomography",
         "Gaussian quantum information",
         "One-shot and finite-blocklength bounds"
       ],
@@ -2329,7 +2485,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum capacity",
         "Bosonic channels"
       ],
@@ -2342,10 +2498,10 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Resource Theory",
-        "Quantum algorithm",
+        "Quantum Dynamics and Many-Body Theory",
+        "Quantum Computation",
         "Quantum thermodynamics",
-        "Quantum state preparation",
+        "Quantum Gibbs sampling",
         "Quantum relative entropy"
       ],
       "source": "QIQCOP Zoo"
@@ -2357,7 +2513,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability",
         "Quantum supremacy",
         "Random circuit sampling"
@@ -2386,7 +2542,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum circuit complexity"
       ],
       "source": "QIQCOP Zoo"
@@ -2398,7 +2554,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum Cryptography",
         "Quantum communication complexity",
         "Position-based quantum cryptography"
@@ -2412,7 +2568,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum capacity",
         "Bosonic channels"
       ],
@@ -2426,8 +2582,21 @@
       "status": "unsolved",
       "topics": [
         "Quantum Cryptography",
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum circuit complexity",
+        "Computational complexity and computability",
+        "Quantum pseudorandomness"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_9ce69cbf239dab98",
+      "title": "Linear-query quantum detection of a four-cycle",
+      "url": "https://qiqc-op.com/problem/op_9ce69cbf239dab98/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Computation",
         "Computational complexity and computability"
       ],
       "source": "QIQCOP Zoo"
@@ -2439,7 +2608,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability"
       ],
       "source": "QIQCOP Zoo"
@@ -2464,7 +2633,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum metrology",
+        "Quantum Statistical Inference",
         "Quantum Resource Theory",
         "Quantum hypothesis testing",
         "Local operations and classical communication",
@@ -2506,7 +2675,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum channel structure"
       ],
       "source": "QIQCOP Zoo"
@@ -2518,7 +2687,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum metrology",
+        "Quantum Statistical Inference",
         "Channel discrimination",
         "Quantum hypothesis testing",
         "Superchannels and quantum combs"
@@ -2532,7 +2701,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum capacity",
         "Channel degradability"
       ],
@@ -2546,7 +2715,7 @@
       "status": "solved",
       "topics": [
         "Quantum Resource Theory",
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum magic",
         "Resource conversion",
         "Quantum state preparation"
@@ -2596,11 +2765,10 @@
       "title": "Exact spectral gap of random Pauli rotations",
       "url": "https://qiqc-op.com/problem/op_aaf9791beced84e4/",
       "kind": "problem",
-      "status": "unsolved",
+      "status": "solved",
       "topics": [
-        "Quantum algorithm",
-        "Random circuit sampling",
-        "Quantum circuit complexity"
+        "Quantum Computation",
+        "Random quantum circuits"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -2624,7 +2792,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Additivity and regularization",
         "Quantum channel structure",
         "Matrix and entropy inequalities"
@@ -2638,7 +2806,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum Resource Theory",
         "Classical capacity",
         "Entanglement-assisted communication",
@@ -2679,7 +2847,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability",
         "Quantum supremacy",
         "Boson sampling"
@@ -2705,7 +2873,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum linear algebra",
         "Computational complexity and computability"
       ],
@@ -2732,8 +2900,8 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum metrology",
-        "Quantum algorithm",
+        "Quantum Statistical Inference",
+        "Quantum Computation",
         "Quantum hypothesis testing",
         "One-shot and finite-blocklength bounds",
         "Quantum thermodynamics"
@@ -2759,9 +2927,21 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Channel degradability",
         "Quantum channel structure"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_b42a403999364c59",
+      "title": "Can pairwise Bell nonlocality be transitive among three qubits?",
+      "url": "https://qiqc-op.com/problem/op_b42a403999364c59/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Foundations",
+        "Bell nonlocality"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -2772,8 +2952,9 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Resource Theory",
-        "Gaussian quantum information"
+        "Quantum Dynamics and Many-Body Theory",
+        "Gaussian quantum information",
+        "Open quantum systems"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -2796,7 +2977,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum capacity",
         "Bosonic channels"
       ],
@@ -2838,7 +3019,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Bosonic channels",
         "Matrix and entropy inequalities"
       ],
@@ -2865,8 +3046,20 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Hamiltonian complexity",
+        "Computational complexity and computability"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_bee5499963f5e390",
+      "title": "Minimum number of messages for quantum interactive proofs",
+      "url": "https://qiqc-op.com/problem/op_bee5499963f5e390/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Computation",
         "Computational complexity and computability"
       ],
       "source": "QIQCOP Zoo"
@@ -2878,7 +3071,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Additivity and regularization",
         "Matrix and entropy inequalities",
         "Quantum channel structure"
@@ -2919,7 +3112,7 @@
       "status": "solved",
       "topics": [
         "Quantum Foundations",
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Bell nonlocality",
         "Quantum communication complexity"
       ],
@@ -2932,7 +3125,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum Cryptography",
         "Superactivation",
         "Quantum capacity",
@@ -2949,8 +3142,8 @@
       "status": "unsolved",
       "topics": [
         "Quantum Cryptography",
-        "Quantum Communication",
-        "Secret-key distillation",
+        "Quantum Information Theory",
+        "Secret-key capacity",
         "Local operations and classical communication"
       ],
       "source": "QIQCOP Zoo"
@@ -2962,7 +3155,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Boson sampling",
         "Computational complexity and computability"
       ],
@@ -2976,7 +3169,7 @@
       "status": "unsolved",
       "topics": [
         "Quantum Error Correction",
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum coding theory",
         "Quantum state preparation",
         "Quantum circuit complexity"
@@ -2990,7 +3183,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum source coding",
         "Strong converses"
       ],
@@ -3028,7 +3221,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum recovery",
         "Quantum relative entropy",
         "Matrix and entropy inequalities"
@@ -3054,7 +3247,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum capacity",
         "Channel degradability",
         "Strong converses"
@@ -3068,7 +3261,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Clifford hierarchy"
       ],
       "source": "QIQCOP Zoo"
@@ -3080,7 +3273,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum Cryptography",
         "Private capacity",
         "Additivity and regularization"
@@ -3094,7 +3287,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Matrix and entropy inequalities"
       ],
       "source": "QIQCOP Zoo"
@@ -3106,8 +3299,8 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum metrology",
-        "Quantum estimation",
+        "Quantum Statistical Inference",
+        "Quantum tomography",
         "One-shot and finite-blocklength bounds"
       ],
       "source": "QIQCOP Zoo"
@@ -3132,7 +3325,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Boson sampling",
         "Computational complexity and computability"
       ],
@@ -3145,9 +3338,35 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum relative entropy",
         "One-shot and finite-blocklength bounds"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_da0450f40da1eea8",
+      "title": "Distillation rate of W states from a Bell triangle",
+      "url": "https://qiqc-op.com/problem/op_da0450f40da1eea8/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Resource Theory",
+        "Entanglement cost",
+        "Local operations and classical communication",
+        "Entanglement distillation"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_dc24864a357ab2ed",
+      "title": "A quadratic copy lower bound for Majorana correlations with persistent memory",
+      "url": "https://qiqc-op.com/problem/op_dc24864a357ab2ed/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Statistical Inference",
+        "Quantum tomography"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -3171,7 +3390,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Computational complexity and computability",
         "Matrix and entropy inequalities"
       ],
@@ -3208,8 +3427,21 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum metrology",
-        "Quantum estimation"
+        "Quantum Statistical Inference",
+        "Quantum tomography"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_dfb4aa012543d43a",
+      "title": "Quantum capacity of the symmetric platypus channel",
+      "url": "https://qiqc-op.com/problem/op_dfb4aa012543d43a/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Quantum capacity",
+        "Additivity and regularization"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -3234,7 +3466,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Clifford hierarchy"
       ],
       "source": "QIQCOP Zoo"
@@ -3246,7 +3478,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum capacity",
         "Local operations and classical communication"
       ],
@@ -3273,7 +3505,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Additivity and regularization",
         "Matrix and entropy inequalities",
         "Quantum channel structure"
@@ -3289,7 +3521,7 @@
       "topics": [
         "Quantum Cryptography",
         "Computational complexity and computability",
-        "Quantum state preparation"
+        "One-way state generators"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -3301,7 +3533,7 @@
       "status": "unsolved",
       "topics": [
         "Quantum Resource Theory",
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum hypothesis testing",
         "Quantum relative entropy",
         "One-shot and finite-blocklength bounds"
@@ -3315,10 +3547,23 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Additivity and regularization",
         "Matrix and entropy inequalities",
         "Quantum channel structure"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_ebdd8afcc5dfa08c",
+      "title": "Low-rate reliability of the qubit erasure channel",
+      "url": "https://qiqc-op.com/problem/op_ebdd8afcc5dfa08c/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Quantum capacity",
+        "Quantum coding theory"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -3341,7 +3586,7 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum algorithm",
+        "Quantum Computation",
         "Quantum Resource Theory",
         "Quantum separability",
         "Computational complexity and computability"
@@ -3367,9 +3612,9 @@
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Resource Theory",
+        "Quantum Dynamics and Many-Body Theory",
         "Quantum thermodynamics",
-        "Quantum state preparation"
+        "Tensor networks"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -3396,7 +3641,8 @@
       "topics": [
         "Quantum Cryptography",
         "Computational complexity and computability",
-        "Quantum circuit complexity"
+        "Quantum circuit complexity",
+        "Quantum pseudorandomness"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -3414,6 +3660,18 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_f481af11654b3f28",
+      "title": "Projective Bell-locality threshold of two-qubit Werner states",
+      "url": "https://qiqc-op.com/problem/op_f481af11654b3f28/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Foundations",
+        "Bell nonlocality"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_f60b9a99d7945e3b",
       "title": "Real four-quhex absolutely maximally entangled state",
       "url": "https://qiqc-op.com/problem/op_f60b9a99d7945e3b/",
@@ -3426,13 +3684,39 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_f8345db004d2e958",
+      "title": "Addressable transversal T gates on good quantum LDPC codes",
+      "url": "https://qiqc-op.com/problem/op_f8345db004d2e958/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Error Correction",
+        "Quantum LDPC codes",
+        "Quantum coding theory"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_f92f25883c32f923",
+      "title": "Exact two-copy value of the quantum cloning game",
+      "url": "https://qiqc-op.com/problem/op_f92f25883c32f923/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Foundations",
+        "Bell nonlocality",
+        "Position-based quantum cryptography"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_fc663252f5664f40",
       "title": "Zero two-way quantum capacity of endpoint Holevo--Werner channels",
       "url": "https://qiqc-op.com/problem/op_fc663252f5664f40/",
       "kind": "problem",
       "status": "unsolved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum Resource Theory",
         "Quantum capacity",
         "Bound entanglement",
@@ -3448,10 +3732,24 @@
       "status": "solved",
       "topics": [
         "Quantum Error Correction",
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Quantum capacity",
         "Quantum coding theory",
         "Decoding algorithms"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_fcdb7b87c7c5a06d",
+      "title": "Distillable tripartite W states from tripartite GHZ states by LOCC",
+      "url": "https://qiqc-op.com/problem/op_fcdb7b87c7c5a06d/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Resource Theory",
+        "Entanglement cost",
+        "Local operations and classical communication",
+        "Entanglement distillation"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -3462,7 +3760,7 @@
       "kind": "problem",
       "status": "solved",
       "topics": [
-        "Quantum Communication",
+        "Quantum Information Theory",
         "Channel degradability",
         "Private capacity"
       ],
@@ -4950,7 +5248,7 @@
       "kind": "lead",
       "status": "unreviewed_lead",
       "topics": [],
-      "batch": "2026-W48.json",
+      "batch": "2026-W49.json",
       "source": "Recorded arXiv intake"
     },
     {
@@ -4991,6 +5289,46 @@
       "status": "unreviewed_lead",
       "topics": [],
       "batch": "2026-W48.json",
+      "source": "Recorded arXiv intake"
+    },
+    {
+      "id": "intake-arxiv-2611.36680v1",
+      "title": "Quantum Step Recursion: Complexity Classes, Exact Spectra, and Structural Separations",
+      "url": "https://arxiv.org/abs/2611.36680v1",
+      "kind": "lead",
+      "status": "unreviewed_lead",
+      "topics": [],
+      "batch": "2026-W49.json",
+      "source": "Recorded arXiv intake"
+    },
+    {
+      "id": "intake-arxiv-2611.36025v1",
+      "title": "Emergent Dynamical Scale Invariance in Long-Range Quantum Spin Chains",
+      "url": "https://arxiv.org/abs/2611.36025v1",
+      "kind": "lead",
+      "status": "unreviewed_lead",
+      "topics": [],
+      "batch": "2026-W49.json",
+      "source": "Recorded arXiv intake"
+    },
+    {
+      "id": "intake-arxiv-2611.34429v1",
+      "title": "Native higher-order optimization with entropy quantum computing",
+      "url": "https://arxiv.org/abs/2611.34429v1",
+      "kind": "lead",
+      "status": "unreviewed_lead",
+      "topics": [],
+      "batch": "2026-W49.json",
+      "source": "Recorded arXiv intake"
+    },
+    {
+      "id": "intake-arxiv-2611.33312v1",
+      "title": "Gauge symmetry permits extremely low-depth random unitary circuits",
+      "url": "https://arxiv.org/abs/2611.33312v1",
+      "kind": "lead",
+      "status": "unreviewed_lead",
+      "topics": [],
+      "batch": "2026-W49.json",
       "source": "Recorded arXiv intake"
     }
   ]

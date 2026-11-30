@@ -1,0 +1,173 @@
+{
+  "lead": {
+    "id": "PHYS-0001",
+    "title": "Optimal fault-tolerance thresholds for low-connectivity quantum LDPC codes",
+    "source": "https://unsolvedscience.org/problems/#PHYS-0001",
+    "question": "Construct a family of quantum LDPC codes with check weight <= 6 achieving encoding rate k/n >= 0.15 and distance d >= O(sqrt(n)) while maximizing circuit-level depolarizing fault-tolerance thresholds.",
+    "verification": {
+      "tier": "tier1_formal",
+      "adapter": "exact_numeric_verifier",
+      "verifier_repo": "verifiers/phys-0001-qldpc",
+      "metric": "Exact symplectic commutation H_X * H_Z^T = 0 (mod 2), certified GF(2) logical rank k, and circuit threshold under Stim",
+      "criteria": "Exact commutation over GF(2), weight <= 6, rate >= target, and reproducible Stim threshold report",
+      "compute_runs_on": "contributor_local"
+    },
+    "sources": [
+      {
+        "label": "Open Problems in Quantum Information (IQOQI)",
+        "url": "https://oqp.iqoqi.oeaw.ac.at/"
+      }
+    ],
+    "subfield": "Quantum Physics & Quantum Information",
+    "spec_audit": "verified_spec",
+    "milestones": [
+      {
+        "id": "PHYS-0001.M1",
+        "parent_problem_id": "PHYS-0001",
+        "title": "Construct finite-size bivariate bicycle qLDPC code with weight <= 6 and rate >= 0.15 passing GF(2) verifier",
+        "status": "open",
+        "credit_share_pct": 30,
+        "verifier": "verifiers/phys-0001-qldpc/verify.py",
+        "already_claimed": true
+      },
+      {
+        "id": "PHYS-0001.M2",
+        "parent_problem_id": "PHYS-0001",
+        "title": "Certify circuit-level depolarizing threshold p_th >= 0.8% via reproducible Stim Monte Carlo decoder",
+        "status": "open",
+        "credit_share_pct": 35,
+        "verifier": "verifiers/phys-0001-qldpc/verify.py",
+        "already_claimed": false
+      },
+      {
+        "id": "PHYS-0001.M3",
+        "parent_problem_id": "PHYS-0001",
+        "title": "Prove asymptotic distance scaling d >= O(sqrt(n)) for the constructed family",
+        "status": "open",
+        "credit_share_pct": 35,
+        "verifier": "lean4 / formal proof review",
+        "already_claimed": false
+      }
+    ],
+    "dead_ends": [
+      {
+        "approach": "Purely 2D local planar stabilizer layouts (surface-code generalizations) attempting constant rate k/n >= 0.15",
+        "reason": "Provably blocked by the Bravyi\u2013Poulin\u2013Terhal (BPT) trade-off bound k * d^2 <= O(n) in 2D Euclidean space. Any code achieving both constant rate and d >= O(sqrt(n)) MUST use non-local long-range connectivity (e.g. lifted product, balanced product, or bivariate bicycle architectures).",
+        "category": "theoretical_barrier"
+      }
+    ],
+    "prior_contributions": [
+      {
+        "kind": "milestone",
+        "milestone_id": "PHYS-0001.M1",
+        "replication_of": "PHYS-0001/rynkatze-bb72-12-6-certified",
+        "status": "merged_upstream",
+        "summary": "Independent regeneration of the weight-6 bivariate bicycle code [[72,12,6]] (rate 1/6 >= 0.15) from the Bravyi et al. polynomials l=m=6, A=x^3+y+y^2, B=y^3+x+x^2. The code is not new. artifacts/0jz-bb72-generate.py rebuilds the matrices; verify.py reports commutation OK, k=12, check weight 6, exact distance 6 via meet-in-the-middle, meets_spec_targets true. This is an honest PHYS-0001.M1 pass of the live GF(2) verifier (not M2/M3).",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/solutions/PHYS-0001/0jz-m1-bb72-12-6.json"
+      },
+      {
+        "kind": "reduction",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "In the finite graphlike specialization of PHYS-0001 using regular abelian cellular covers of a specified {5,5} surface, the distance-7 and distance-8 construction targets are equivalent to explicit nonzero cycle-voltage conditions. The resulting exact finite instances [[1320,266,7]], [[2640,530,7]], and [[5280,1058,8]] all have check weight five and rate above 0.20. This contribution addresses a finite construction specialization and leaves the bivariate-bicycle milestone, asymptotic distance growth and circuit-level thresholds open.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/solutions/PHYS-0001/aghilliotti-finite-voltage-cover.json"
+      },
+      {
+        "kind": "spec_audit",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "M2's p_th >= 0.8% cannot be met by any code that satisfies the parent statement. In the bivariate-bicycle construction k/n = gcd(l,m)/(l*m) <= 1/max(l,m), so the rate >= 0.15 floor caps the family at n = 72 (d = 6), where only a break-even value exists and no threshold is measurable. Measured on that code: 0.382% (BP+OSD-0) and 0.433% (BP+OSD-CS), about half the bar. 0.8% also exceeds the 0.7% threshold published for the whole family, and the codes that do reach ~0.8% have rate 1/12 to 1/48.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/solutions/PHYS-0001/ihatesas-m2-threshold-rate-bound.json"
+      },
+      {
+        "kind": "milestone",
+        "milestone_id": "PHYS-0001.M1",
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Weight-6 bivariate bicycle code [[72,12,6]] (rate 1/6 >= 0.15), with an exact distance certificate. The code itself is the known construction from Bravyi et al., Nature 627, 778 (2024): l=m=6, A=x^3+y+y^2, B=y^3+x+x^2. It is not new. verify.py confirms commutation, k=12, check weight 6 and qubit degree 3, but for n=72 it reports only an upper bound on distance (6). The attached certify_distance.py lists every nonzero kernel vector of weight <= 5 in both sectors by meet-in-the-middle on syndromes. None lies outside the stabilizer space, so d >= 6 exactly (no sampling); together with the verifier's weight-6 logicals, d = 6. Run: python artifacts/rynkatze-certify-distance.py artifacts/rynkatze-bb72-12-6.json 5 (under 1 s). Sanity check: on the Steane example it returns d >= 3 for W=2 and finds weight-3 logicals for W=3.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/solutions/PHYS-0001/rynkatze-bb72-12-6-certified.json"
+      },
+      {
+        "kind": "spec_audit",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Weight-8 [[15,7,3]] code passes PHYS-0001 because the payload sets max_weight_limit=4096; rate and threshold targets are never checked.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/solutions/PHYS-0001/rynkatze-spec-audit-weight-rate-threshold.json"
+      },
+      {
+        "kind": "dead_end",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Every binary two-block CSS code with commuting blocks A and B and a binomial block A=P+Q satisfies kd<=n. The proof counts independent cycle indicators that can survive as logicals in both sectors. It excludes both the abelian and nonabelian binomial-block routes to unbounded distance at rate>=0.15. For regular two-block group-algebra codes with check weight at most six, the 3+3 split remains available.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/graveyard/PHYS-0001/aghilliotti-binomial-block-rate-distance.json"
+      },
+      {
+        "kind": "dead_end",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Exact finite screening excludes connected rate-qualified 3+3 regular two-block group-algebra codes over PSL(2,7), PSL(2,11), and PSL(2,13). Their disconnected rate-qualified codes have distance at most 4, 2, and 4 respectively.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/graveyard/PHYS-0001/aghilliotti-psl-trinomial-screen.json"
+      },
+      {
+        "kind": "dead_end",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Known barrier, recorded here for PHYS-0001: Postema and Kokkelmans (arXiv:2502.17052, Lemma 2.17 and Theorem 2.19, citing Bravyi-Poulin-Terhal) give k*d^(2/(D-1)) = O(n) and asymptotic badness for BB codes, so constant rate forces bounded d. Self-contained check for H_X=[A|B], H_Z=[B^T|A^T] over any finite abelian group G, |A|+|B|<=w, k/n>=rho>0. WLOG 0 is in A and B; set D=|A|+|B|-2. Group the two qubits of each g into a cell; cells sharing a check differ by at most 2 signed generators, so radius-r balls have at most (4r+1)^D cells. Pick e<rho and R with (1+e)^R>=(4R+1)^D. Repeatedly carve a ball B_r (r<R) whose next sphere has at most e|B_r| cells, from the remaining graph; balls go to P, spheres to C. Pieces of P share no check and C holds at most e*n qubits. If d>2(4R+1)^D, every vector of ker H_X supported on P splits over the pieces and lies in rowspace H_Z. So the projection of ker H_X onto C has kernel inside rowspace H_Z, giving k<=|C|<=e*n<rho*n, a contradiction. Hence d<=2(4R+1)^D. Consequence: the DEAD-0001 text naming bivariate bicycle architectures as a route to constant rate with d>=O(sqrt(n)) is wrong for such families. Not excluded: non-abelian groups, unbounded numbers of shifts, individual finite codes.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/graveyard/PHYS-0001/borisalmonacid-abelian-two-block-bounded-distance.json"
+      },
+      {
+        "kind": "dead_end",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Provably impossible: every binary HGP code of check weight <= 6 with d = omega(log n) has asymptotic rate k/n <= 1/16 = 0.0625 (< 0.15), and <= 1/25 = 0.04 when classical factors are full-rank. Proof: let R_i, C_i be the max row and column weights of H_i (after dropping inert zero rows/cols, which only lowers rate or forces d=1). Row (a,b) of H_X=[H_1 x I | I x H_2^T] has weight wt(row_a(H_1))+wt(col_b(H_2)) <= 6, so R_1+C_2 <= 6 and symmetrically C_1+R_2 <= 6. For any binary matrix H (m x n) with max row wt R, max col wt C, and rank r = alpha*n: (i) if C <= 2, every column has weight <= 2, so the graph G_{<=2} on r+1 vertices (r independent rows plus dummy vertex v_*) has n edges; by Alon-Hoory-Linial (2002), any fixed rate > 0 forces a cycle (codeword) of weight O(log n); (ii) if R <= 2, constraints are x_i=x_j or x_i=0, so k >= delta*n free connected components force a component (codeword) of size <= 1/delta = O(1); (iii) for R >= 3, C >= 3, if alpha <= 3/(R+1) - delta (delta > 0), peeling all n_1 weight-1 columns and their distinct rows in one step shrinks n_t by factor (1 - O(delta)) while keeping alpha_t decreasing and d(H_t) <= (1+C)*d(H_{t+1}). Since n_t >= (1-alpha)n, within T = O_delta(1) peeling steps the residual matrix hits n_1+n_2 > (1+eps)(m_t+1), yielding an Alon-Hoory-Linial cycle codeword lifted back with weight <= (1+C)^T * O(log n) = O_delta(log n). Thus d_Q = omega(log n_Q) forces R_i, C_i >= 3 (uniquely (R_1,C_1,R_2,C_2)=(3,3,3,3) under R_1+C_2<=6, C_1+R_2<=6) and r_i/n_i >= 3/4-o(1), r_i/m_i >= 3/4-o(1) for active factors, giving k_Q = (n_1-r_1)(n_2-r_2)+(m_1-r_1)(m_2-r_2) <= (1/16)(n_1 n_2 + m_1 m_2) + o(n_Q). Hence any weight-6 HGP family with k/n >= 1/16 + delta (including >= 0.15) has d = O_delta(log n), ruling out HGP as a family for PHYS-0001.M3 (complementary to the 2D planar and abelian 2BGA dead ends).",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/graveyard/PHYS-0001/brean0-hgp-weight6-rate-distance-barrier.json"
+      },
+      {
+        "kind": "dead_end",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "All 255,474 weight-6 bivariate-bicycle codes at n = 72, 90, 108 (every factorization n = 2lm) were ranked exactly over GF(2), and the 507 that meet rate k/n >= 0.15 had their distance computed exactly up to 6. No rate-qualified member exceeds d = 6, and only the known [[72,12,6]] reaches it; at n = 90 and n = 108 the best is d = 4. Maximizing the stated rate inside this family drives the distance down (k = 32/72, 40/90, 48/108 all have d = 2), so the target pair has a unique fixed point, already claimed as M1, and no finite-size improvement exists here at n <= 108.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/graveyard/PHYS-0001/ihatesas-bb-weight6-rate-floor-frontier.json"
+      },
+      {
+        "kind": "dead_end",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Weight-6 abelian two-block codes above rate 0.15 reach d = 6 only at rate exactly 1/6. Exhaustive BB sweeps through n = 144 give maximum k per exact distance 32/16/16/12 at n = 72 (d = 2/3/4/6) and 64/32/32/24 at n = 144; the only d = 6 codes are the known [[72,12,6]] and a second member [[144,24,6]] (A = x^3 + y^2 + y^4, B = y^6 + x + x^2), which verify.py accepts at rate 0.1667 with distance upper bound 6 and which the exhaustive MITM resolves to d = 6 exactly. At n = 90, 108, 120, 126, 132 no rate-qualified code exceeds d = 4, and at n = 72 and 144 every code with k > n/6 has d <= 4. A generalized-bicycle search over divisor classes at n = 54 to 126 never reaches d = 6; its best is [[90,24,4]] at rate 0.267. The rate floor and the distance-6 target therefore intersect on a single line, k = n/6, and no finite-size record above rate 1/6 exists in either family.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/graveyard/PHYS-0001/ihatesas-weight6-d6-rate-line-n144.json"
+      },
+      {
+        "kind": "dead_end",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Per-round logical error curves cross at p_th = 0.571% (at p=0.004: BB144 0.0582 vs BB72 0.1010; at p=0.006: BB144 0.2364 vs BB72 0.2290), falling short of the PHYS-0001.M2 >= 0.8% circuit-level threshold target. The 2 extra idle CNOT ticks (9 vs Bravyi et al.'s interleaved 7-tick schedule) plus OSD-0 truncation degrade the threshold by ~0.25 percentage points; certifying p_th >= 0.8% requires the interleaved 7-tick schedule and higher-order OSD (e.g. OSD-CS order >= 7).",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/graveyard/PHYS-0001/jakeybakeypants-9tick-schedule-osd0-subthreshold.json"
+      }
+    ],
+    "catalogue": "Unsolved Science",
+    "listed_status": "open",
+    "upstream_revision": "37034ddfd5ca9e39cd532694faadd0d0b01780e1"
+  },
+  "review": {
+    "statement": "PHYS-0001 asks for an explicit binary CSS qLDPC family with check weight at most 6, encoding rate at least 0.15, and distance growing at least as the square root of block length, while maximizing the circuit-level depolarizing fault-tolerance threshold. I interpret the catalogue\u2019s \u2018d \u2265 O(\u221an)\u2019 as d = \u03a9(\u221an). Formally, there must exist a sequence with n_i \u2192 \u221e, a uniform bound on qubit degree, a constant c > 0 and an index i\u2080 such that for every i \u2265 i\u2080 the checks commute, every check has weight at most 6, k_i = n_i \u2212 rank\u2082 H_X,i \u2212 rank\u2082 H_Z,i \u2265 0.15 n_i, and d_i \u2265 c\u221an_i. The published [[72,12,6]] bivariate bicycle code is the finite control.",
+    "significance": "The draft proves a distance obstruction for regular two-block group-algebra codes over nonabelian groups whose commutator subgroups are small. It applies to the trinomial\u2013trinomial case left open by the Graveyard\u2019s binomial-block argument, and to even as well as odd quotient-fiber sizes. In this class, any family meeting the rate and square-root distance requirements must have commutator subgroup size \u03a9(\u221an). The proof extends the abelian Graveyard partition argument by applying it to the quotient graph and counting qubits in the lifted regions.",
+    "settlement_test": "For feasibility, give one explicit infinite family satisfying all the stated code constraints, with a proof of the distance bound. For M2, specify the allowed connectivity, circuit schedule, ancillas, decoder, depolarizing channels at each location, memory duration and logical failure event. With those choices fixed, a threshold p* means that for every fixed 0 \u2264 p < p*, the chosen logical failure probability tends to zero along the qualifying family. A reproducible Stim report for the 0.8% target should include the circuits, decoder versions and settings, seeds or raw counts, uncertainty, and scaling across increasing sizes of that same family. A finite-size crossing estimates a threshold under a scaling model. A proof of optimality also requires an upper bound over the agreed class of families and protocols. The record leaves that optimization class underspecified.",
+    "aliases": "Related search terms include bivariate bicycle (BB) codes, generalized bicycle codes, quantum two-block group-algebra (2BGA) codes, lifted-product codes, coset-based qLDPC codes, and high-threshold, low-overhead fault-tolerant quantum memory. These name constructions or research programs relevant to PHYS-0001. The exact numerical conjunction was identified in the supplied catalogue record. The catalogue landing page could not be retrieved, and the IQOQI index supplied no matching formulation in the material consulted.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://oqp.iqoqi.oeaw.ac.at/\",\"https://arxiv.org/html/2308.07915\",\"https://doi.org/10.1038/s41586-024-07107-7\",\"https://arxiv.org/html/2502.17052v4\",\"https://arxiv.org/abs/0909.5200\",\"https://arxiv.org/abs/2202.13641\",\"https://journals.aps.org/pra/abstract/10.1103/PhysRevA.109.022407\",\"https://arxiv.org/abs/2511.13560\",\"https://arxiv.org/html/2606.17268v1\",\"https://arxiv.org/html/2607.28621v1\",\"https://arxiv.org/abs/2610.19451\",\"https://journals.aps.org/prxquantum/abstract/10.1103/67xf-zdjb\",\"https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/verifiers/phys-0001-qldpc/verify.py\",\"https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/solutions/PHYS-0001/rynkatze-bb72-12-6-certified.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/solutions/PHYS-0001/aghilliotti-finite-voltage-cover.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/solutions/PHYS-0001/ihatesas-m2-threshold-rate-bound.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/graveyard/PHYS-0001/borisalmonacid-abelian-two-block-bounded-distance.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/graveyard/PHYS-0001/aghilliotti-binomial-block-rate-distance.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/graveyard/PHYS-0001/aghilliotti-psl-trinomial-screen.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/graveyard/PHYS-0001/brean0-hgp-weight6-rate-distance-barrier.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/graveyard/PHYS-0001/ihatesas-weight6-d6-rate-line-n144.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/graveyard/PHYS-0001/jakeybakeypants-9tick-schedule-osd0-subthreshold.json\"]",
+    "attempt": "Bravyi et al. supply the weight-six finite control at rate 1/6. Their arXiv version reports 0.8% and the Nature version reports 0.7%. Neither benchmark establishes a threshold in the PHYS-0001 feasible class. BPT excludes the two-dimensional geometrically local route. Postema and Kokkelmans v4 give fixed-weight bicycle tradeoffs. Quantum Tanner codes establish asymptotically good qLDPC families, with the simultaneous PHYS-0001 constants and circuit objective still to verify. Later BB covering and coset constructions give related families. The October 2026 high-girth weight-six construction gives [[6N,2N+2,6]], which clears the rate floor while its distance stays fixed. [Bravyi et al. preprint](https://arxiv.org/html/2308.07915) \u00b7 [Nature version](https://doi.org/10.1038/s41586-024-07107-7) \u00b7 [Bicycle characterization v4](https://arxiv.org/html/2502.17052v4) \u00b7 [High-girth construction](https://arxiv.org/abs/2610.19451)\n\nThe merged M1 certificate and replication cover the finite control. The finite voltage-cover reduction reaches weight five, rate above 0.20 and distances 7\u20138 at three sizes. The merged M2 audit\u2019s blanket n \u2264 72 inference conflicts with the Graveyard\u2019s reported rate-qualified [[144,24,6]]. The reported 0.571% crossing of those two distances-six blocks measures that experiment\u2019s finite-size behavior. The binomial, finite PSL and weight-six hypergraph-product entries concern other restrictions. Hirasaki and Lee give a related odd-index distance comparison with a base code. The calculation below uses the rate of the full code and allows even fibers, with no assumption that the quotient code encodes any logical qubits. [Finite cover reduction](https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/solutions/PHYS-0001/aghilliotti-finite-voltage-cover.json) \u00b7 [M2 audit](https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/solutions/PHYS-0001/ihatesas-m2-threshold-rate-bound.json) \u00b7 [Weight-six sweep](https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/graveyard/PHYS-0001/ihatesas-weight6-d6-rate-line-n144.json) \u00b7 [Lift comparison, Corollary 6](https://arxiv.org/html/2607.28621v1)\n\nI inspected the pinned verifier source. It rejects a payload weight limit above six, computes GF(2) commutation and ranks, and puts the rate-floor result in meets_spec_targets. The generic verified flag can pass below the rate floor. The script distinguishes exact finite distances from upper bounds and explicitly leaves family scaling and Stim thresholds unchecked. I did not execute the verifier or run a circuit simulation. The web-access skill file was blocked by the workspace permissions, so I used the web tool directly. [Pinned verifier](https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/verifiers/phys-0001-qldpc/verify.py)",
+    "proof_or_witness": "Claim. For every finite group G and every binary regular 2BGA code H_X = [A | B], H_Z = [B\u1d40 | A\u1d40], where A and B are sums of left and right regular permutations respectively with total support at most six, k/n \u2265 3/20 implies d \u2264 2\u00b74097\u2076\u00b7|[G,G]|.\n\nLet Q = G/[G,G], let s = |[G,G]|, and assign the column labelled g in each of the two blocks to the cell g[G,G]. Each cell contains 2s qubits. Join two distinct cells whenever an H_X row touches both. In Q, each touched cell is the row\u2019s projected group label multiplied by one of the projected support elements or its inverse. Hence every graph step multiplies by a product of at most two signed generators drawn from the at most six projected support elements. Because Q is abelian, a radius-r ball lies among products with six exponents each in [\u22122r,2r]. Its size is at most (4r+1)\u2076. This bound holds in every induced subgraph as well.\n\nIn the current induced subgraph, choose any center and consider its concentric balls. Some r < 1024 has next sphere of size at most |B_r|/8. Otherwise the ball of radius 1024 has size greater than (9/8)\u00b9\u2070\u00b2\u2074, which exceeds 4097\u2076 since (9/8)\u2078 > 2 and 4097 < 2\u00b9\u00b3. Keep B_r as a piece, set its next sphere aside, and remove both before continuing. No edge joins different kept pieces. The total number of set-aside cells is at most one eighth the total number of kept cells, so the set-aside qubits C number at most n/9. Each kept piece contains at most 2s\u00b74097\u2076 qubits.\n\nSuppose d > 2s\u00b74097\u2076. Every vector in ker H_X that vanishes on C splits over the kept pieces. Each piece restriction separately lies in ker H_X because an H_X row touches at most one kept piece. Its weight is below d, so it lies in row(H_Z) by the CSS distance definition. Thus ker(\u03c0_C restricted to ker H_X) \u2286 row(H_Z), where \u03c0_C is coordinate projection to C. Rank\u2013nullity on ker H_X now gives k = dim ker H_X \u2212 dim row(H_Z) \u2264 rank(\u03c0_C restricted to ker H_X) \u2264 |C| \u2264 n/9. This contradicts k/n \u2265 3/20. In particular, along any sequence with |[G,G]| = o(\u221an), the bound gives d = o(\u221an). The proof uses the [regular 2BGA construction](https://journals.aps.org/pra/abstract/10.1103/PhysRevA.109.022407) and extends the [abelian Graveyard argument](https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/submissions/graveyard/PHYS-0001/borisalmonacid-abelian-two-block-bounded-distance.json).",
+    "remaining_obligation": "An independent reviewer should verify the two-block support convention, the two-shift bound after projection, the separation of retained pieces, the n/9 count, and the CSS rank\u2013nullity step. They should also compare the precise full-code-rate claim to the lift literature before assigning novelty. The bound is deliberately coarse. The parent construction, asymptotic threshold at or above 0.8%, and optimality all remain open in this draft. The obstruction leaves regular 2BGA sequences with sufficiently large commutator subgroups and other eligible CSS architectures in scope."
+  },
+  "completed_at": "2026-11-30T04:40:16.670533+00:00"
+}

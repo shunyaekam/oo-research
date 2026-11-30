@@ -54,30 +54,30 @@
       "detail": "Every real relabeling is covered for the fixed square-root cost on levels 0, 9 and 25. The registered convex-power conjecture concerns q greater than one."
     }
   ],
-  "updated_at": "2026-11-29T06:59:09+00:00",
+  "updated_at": "2026-11-30T04:40:25+00:00",
   "counts": {
-    "leads": 3,
+    "leads": 7,
     "problems": 9,
-    "attempts": 109564531186,
+    "attempts": 111219183869,
     "candidates": 0,
     "partial_results": 8,
     "solutions": 1,
     "exclusions": 3
   },
   "evaluations": {
-    "werner": 1761701,
+    "werner": 1770498,
     "coherent-cats": 40960,
-    "coherent-bands": 13512,
-    "three-level": 27177,
+    "coherent-bands": 13544,
+    "three-level": 27241,
     "agent-witnesses": 1,
     "bmv-three-level": 192,
     "transport-polygons": 1088,
     "golay-circuits": 322980,
-    "golay-graphs": 6168000,
+    "golay-graphs": 6348000,
     "golay-repairs": 269543351,
-    "golay-splices": 7436956296,
-    "golay-splice-tails": 101849498828,
-    "schmidt-seven-pairs": 197100
+    "golay-splices": 7549315554,
+    "golay-splice-tails": 103391537480,
+    "schmidt-seven-pairs": 262980
   },
   "attempts_definition": "Recorded search evaluations across the listed arms. Repeated states may occur.",
   "problems": [
@@ -212,12 +212,44 @@
   ],
   "leads": [
     {
+      "id": "arxiv-2611.36680v1",
+      "title": "Quantum Step Recursion: Complexity Classes, Exact Spectra, and Structural Separations",
+      "status": "unreviewed_lead",
+      "url": "https://arxiv.org/abs/2611.36680v1",
+      "detail": "The obstruction to common exact representatives of projectively equivalent families forms an abelian two-primary torsion group whose triviality remains open.",
+      "receipt": "https://github.com/shunyaekam/oo-research/blob/research/campaign/intake/2026-W49.json"
+    },
+    {
+      "id": "arxiv-2611.36025v1",
+      "title": "Emergent Dynamical Scale Invariance in Long-Range Quantum Spin Chains",
+      "status": "unreviewed_lead",
+      "url": "https://arxiv.org/abs/2611.36025v1",
+      "detail": "Universal bound states and correlation relations are established, but these classes' manifestation in real-time dynamics remains open.",
+      "receipt": "https://github.com/shunyaekam/oo-research/blob/research/campaign/intake/2026-W49.json"
+    },
+    {
+      "id": "arxiv-2611.34429v1",
+      "title": "Native higher-order optimization with entropy quantum computing",
+      "status": "unreviewed_lead",
+      "url": "https://arxiv.org/abs/2611.34429v1",
+      "detail": "Whether it extends to time to solution at larger sizes remains open.",
+      "receipt": "https://github.com/shunyaekam/oo-research/blob/research/campaign/intake/2026-W49.json"
+    },
+    {
+      "id": "arxiv-2611.33312v1",
+      "title": "Gauge symmetry permits extremely low-depth random unitary circuits",
+      "status": "unreviewed_lead",
+      "url": "https://arxiv.org/abs/2611.33312v1",
+      "detail": "This motivates a quantum-information analogue of the weak gravity conjecture, requiring the available charged spectrum to support complete local screening in addition to superextremality.",
+      "receipt": "https://github.com/shunyaekam/oo-research/blob/research/campaign/intake/2026-W49.json"
+    },
+    {
       "id": "arxiv-2611.31971v1",
       "title": "Field-Dependent Kinetics, Exact Kinks, and a Moduli-Space Route from Self-Dual Yang-Mills Theory",
       "status": "unreviewed_lead",
       "url": "https://arxiv.org/abs/2611.31971v1",
       "detail": "Full identification of the sextic potential within a specific gauge-theory moduli dynamics remains open and is formulated as a research program.",
-      "receipt": "https://github.com/shunyaekam/oo-research/blob/research/campaign/intake/2026-W48.json"
+      "receipt": "https://github.com/shunyaekam/oo-research/blob/research/campaign/intake/2026-W49.json"
     },
     {
       "id": "arxiv-2611.31116v1",
@@ -418,8 +450,8 @@
       "id": "schmidt-pair-search",
       "title": "Rank-seven frames in local dimension 16",
       "status": "under_investigation",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/schmidt-seven-pairs/000364.json",
-      "detail": "197,100 exact frame evaluations. Largest pair weight 2. A weight above 2 would defeat the proposed proof extension.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/schmidt-seven-pairs/000486.json",
+      "detail": "262,980 exact frame evaluations. Largest pair weight 2. A weight above 2 would defeat the proposed proof extension.",
       "problem_id": "e27-schmidt"
     },
     {
@@ -427,7 +459,7 @@
       "title": "Replace three Golay gates with two",
       "status": "exact_search",
       "url": "https://github.com/shunyaekam/oo-research/blob/research/discovery/golay43.md",
-      "detail": "101,849,498,828 edits with one insertion anywhere and one optional inverse-end gate across 294 records. No circuit reached the 43-gate target in these edits.",
+      "detail": "103,391,537,480 edits with one insertion anywhere and one optional inverse-end gate across 303 records. No circuit reached the 43-gate target in these edits.",
       "problem_id": "golay43"
     },
     {
@@ -435,7 +467,7 @@
       "title": "Replace two Golay gates with one",
       "status": "exact_search",
       "url": "https://github.com/shunyaekam/oo-research/blob/research/discovery/golay43.md",
-      "detail": "7,436,956,296 edits across 294 records. No circuit reached the 43-gate target in these edits.",
+      "detail": "7,549,315,554 edits across 303 records. No circuit reached the 43-gate target in these edits.",
       "problem_id": "golay43"
     },
     {
@@ -451,7 +483,7 @@
       "title": "Rebuild the Golay circuit",
       "status": "under_investigation",
       "url": "https://github.com/shunyaekam/oo-research/blob/research/discovery/golay43.md",
-      "detail": "6,168,000 graph construction trials. Best verified preparation uses 44 CNOTs.",
+      "detail": "6,348,000 graph construction trials. Best verified preparation uses 44 CNOTs.",
       "problem_id": "golay43"
     },
     {
@@ -479,28 +511,28 @@
       "problem_id": "refined-bmv"
     },
     {
-      "id": "round-439",
-      "title": "Research round 439",
+      "id": "round-440",
+      "title": "Research round 440",
       "status": "completed",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/rounds/00000439.json",
-      "detail": "2,214 Werner vectors evaluated.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/rounds/00000440.json",
+      "detail": "8,797 Werner vectors evaluated.",
       "problem_id": "werner-endpoint",
-      "updated_at": "2026-11-29T06:58:34.958801+00:00"
+      "updated_at": "2026-11-30T04:37:55.982073+00:00"
     },
     {
-      "id": "coherent-bands-00000427",
+      "id": "coherent-bands-00000428",
       "title": "Coherent-band screen",
       "status": "screen_only",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/coherent-bands/00000427.json",
-      "detail": "32 states tested on photon levels 2, 3, 4, 5, 6, 7.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/coherent-bands/00000428.json",
+      "detail": "32 states tested on photon levels 0, 1, 3, 6, 9, 12.",
       "problem_id": "gagatsos-2026-c1"
     },
     {
-      "id": "three-level-batch-00000426",
+      "id": "three-level-batch-00000427",
       "title": "Three-level screen",
       "status": "screen_only",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/three-level/batch-00000426.json",
-      "detail": "64 states tested on photon levels 0, 2, 4.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/three-level/batch-00000427.json",
+      "detail": "64 states tested on photon levels 0, 2, 5.",
       "problem_id": "gagatsos-2026-c1"
     },
     {
