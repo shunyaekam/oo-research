@@ -105,6 +105,9 @@ def benchmark_job(root):
         # Refreshes and new reports supply context. Only a changed benchmark contract
         # opens a fresh attempt for a previously researched statement.
         contract = [target["id"], target["question"], target["verification"], target["milestones"]]
+        section = target.get("research_section", {})
+        if section.get("next_test"):
+            contract.append([section["family_proof"], section["next_test"]])
         key = fingerprint(contract)[:24]
         path = root / "campaign/scouting" / ("phys-" + key + ".json")
         lead = dict(target, catalogue=unsolved_science.CATALOGUE, listed_status="open",
@@ -189,6 +192,8 @@ def screen(job,ask):
         section = lead.get("research_section")
         if section:
             files.append(section["worksheet"])
+            if section.get("family_proof"):
+                files.append(section["family_proof"])
             prompt += (" Work only the numbered research section. Run its supplied worksheet as a "
                        "control, then attempt a distinct exact witness or a proof beyond the controls.")
         prompt += " Follow discovery/benchmark-methods.md and include replayable evidence in the answer."
