@@ -1,0 +1,74 @@
+{
+  "lead": {
+    "id": "PHYS-0007",
+    "title": "Overcoming the Tokamak Fusion Density Limit (Greenwald Limit: n_G = I_p / (\u03c0 a\u00b2))",
+    "source": "https://unsolvedscience.org/problems/#PHYS-0007",
+    "question": "Develop a predictive first-principles magnetohydrodynamic + edge-turbulence control theory explaining and reliably surpassing the empirical Greenwald plasma density limit n_G = I_p / (\u03c0 a\u00b2) without triggering disruptive radiative collapses.",
+    "verification": {
+      "tier": "tier2_simulation",
+      "adapter": "docker_benchmark",
+      "verifier_repo": "verifiers/pending/phys-0007-greenwald",
+      "criteria": "Reproducible edge-turbulence / MHD control simulation preventing radiative collapse above 1.2x n_G validated against DIII-D/JET open shots.",
+      "compute_runs_on": "contributor_local"
+    },
+    "sources": [
+      {
+        "label": "First-Principles Theory of the Tokamak Density Limit (PRL / arXiv)",
+        "url": "https://arxiv.org/abs/2202.07577"
+      }
+    ],
+    "subfield": "Plasma Physics",
+    "spec_audit": "verified_spec",
+    "milestones": [],
+    "dead_ends": [],
+    "prior_contributions": [
+      {
+        "kind": "spec_audit",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Quantitative spec audit & physics baseline for PHYS-0007: proves via exact radial profile integration that core-peaked profiles (f_ped=0.70 -> line-averaged f_G=1.307) and degraded-confinement/transient plasmas game the 1.2x n_G criterion without solving the edge radiative-collapse limit; formalizes benchmark PHYS-0007-B1 with H_98(y,2), sustained tau_E flattop, edge/pedestal density, divertor heat-flux, and machine-verifier requirements.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/82dd7acb7e1ef3edb005567ecf5ba890182bf8f3/submissions/solutions/PHYS-0007/jakeybakeypants-spec-audit-greenwald-fusion-limit.json"
+      },
+      {
+        "kind": "spec_audit",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "The printed Greenwald formula is dimensionally wrong, and the 1.2x n_G pass bar was exceeded in DIII-D/AUG experiments decades ago, so fitting a published shot passes.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/82dd7acb7e1ef3edb005567ecf5ba890182bf8f3/submissions/solutions/PHYS-0007/rynkatze-spec-audit-criteria.json"
+      },
+      {
+        "kind": "dead_end",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Raising the Greenwald limit with plasma current is capped algebraically by the kink safety factor: n_G = 1.59 f B_t/(R q_95) and q_95 >= 2 give n_G <= 0.796 f B_t/R, independent of I_p. For ITER that is 1.77 vs its 1.19 actual, for JET 2.29 vs 1.57 - so an I_p campaign buys at most a factor 1/q_95 and then saturates.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/82dd7acb7e1ef3edb005567ecf5ba890182bf8f3/submissions/graveyard/PHYS-0007/ihatesas-current-scaling-capped-by-q95.json"
+      },
+      {
+        "kind": "dead_end",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Ideal MHD is invariant under (n, T) -> (lambda n, T/lambda), so it admits every density at fixed equilibrium and cannot contain a density limit. A 0-D radiative balance scales as a^(-3/2) R^(-1/2) against Greenwald's B/a, with their normalized ratio drifting as sqrt(a) (0.60 to 1.94 over a = 0.4 to 1.3 m). The Greenwald boundary is an edge-transport boundary, not an MHD threshold.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/82dd7acb7e1ef3edb005567ecf5ba890182bf8f3/submissions/graveyard/PHYS-0007/ihatesas-greenwald-not-mhd-threshold.json"
+      }
+    ],
+    "catalogue": "Unsolved Science",
+    "listed_status": "open",
+    "upstream_revision": "82dd7acb7e1ef3edb005567ecf5ba890182bf8f3"
+  },
+  "review": {
+    "statement": "PHYS-0007 asks for a predictive first-principles MHD and edge-turbulence theory with a controller that reliably sustains tokamak operation above 1.2 times the empirical Greenwald density without disruptive radiative collapse, validated against open DIII-D and JET shots. The unit convention is n_G = 10\u00b2\u2070 m\u207b\u00b3 \u00d7 [I_p in MA]/[\u03c0(a in m)\u00b2], and the catalogue threshold uses line-averaged electron density. The supplied arXiv identifier resolves to Weighted Programming. The matching plasma study is Giacomin et al., PRL 128, 185003, with preprint arXiv:2204.02911. [Supplied arXiv record](https://arxiv.org/abs/2202.07577) \u00b7 [Matching PRL](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.128.185003)",
+    "significance": "Greenwald et al. identified several mechanisms that can limit attainable density. Giacomin et al. derived a heating-dependent edge-turbulence scaling for the disruptive L-mode limit using AUG, JET, and TCV data. Earlier DIII-D experiments reached a line-average fraction of 1.4, Ding et al. reported up to 1.25 with high confinement and a representative pedestal fraction near 0.7, and Garofalo et al. later reported simultaneous line-average fraction \u22651.4 and H\u2089\u2088(y,2) \u22651.5 for multiple confinement times. EAST reached 1.3\u20131.65 with a startup technique informed by plasma\u2013wall self-organization. Maris et al. found a cross-machine empirical edge-collisionality boundary and demonstrated feedback avoidance on DIII-D using learned risk metrics, including H-mode back-transition avoidance during a current ramp-down. These results establish distinct parts of the physics and control case. The full benchmark still requires a frozen first-principles model, joint sustained edge and line-density performance, and held-out validation on both named machines. [Greenwald et al.](https://www.jp-petit.org/NUCLEAIRE/ITER/ITER_fusion_non_controlee/greewald_limit_1988.pdf) \u00b7 [Early DIII-D experiment](https://www.sciencedirect.com/science/article/abs/pii/S0022311500006607) \u00b7 [Ding et al.](https://doi.org/10.1038/s41586-024-07313-3) \u00b7 [Garofalo et al.](https://doi.org/10.1088/1741-4326/ae93dc) \u00b7 [EAST experiment](https://conferences.iaea.org/event/392/papers/36230/files/13527-manuscript_IAEA_FEC2025_submitted.pdf) \u00b7 [Collisionality scaling](https://arxiv.org/abs/2611.21899) \u00b7 [Feedback experiments](https://andrewmaris.com/publication/realtime-avoidance-density-limit)",
+    "settlement_test": "Exhibit one coupled core\u2013edge\u2013SOL model and controller with closures, parameters, actuator bounds, test-shot manifest, scoring rules, and declared perturbation envelope frozen before evaluation. For every case in a preregistered set of controlled success trials, require one continuous stationary flattop of at least 5 \u03c4_E throughout which line-average density exceeds 1.2 n_G, pedestal density is at least n_G, H\u2089\u2088(y,2) is at least 1, and peak divertor heat flux is at most 10 MW/m\u00b2, with zero disruptive radiative collapse, X-point MARFE instability, locked-mode disruption, or current quench. Retain the catalogue's strict \u2018above\u2019 threshold and the audit's additional constraints. Separately, score predictions for every shot in the frozen held-out set, including collapse and non-collapse cases. Use the B1 proposal's minimum of 20 public discharges including at least five above 1.2 n_G, with both DIII-D and JET represented. Fix the precise error tolerance within the audit's proposed 15\u201320% range, classification criteria, diagnostic uncertainty treatment, and required reliability before seeing the test outcomes. Independent reproduction of both the joint control result and the held-out boundary predictions would settle the operational claim for that declared domain. [B1 audit](https://github.com/Okidoki9903/unsolved-science/pull/53)",
+    "aliases": "Greenwald limit, Greenwald density limit, Greenwald fraction f_G or f_Gr, tokamak density limit, disruptive L-mode density limit (LDL), H-mode density limit (HDL), and edge-collisionality density-limit scaling. LDL and HDL are related regime-specific boundaries. MARFE is a radiative instability or precursor, and EAST's density-free regime is a related operating regime.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/2202.07577\",\"https://www.jp-petit.org/NUCLEAIRE/ITER/ITER_fusion_non_controlee/greewald_limit_1988.pdf\",\"https://arxiv.org/abs/2204.02911\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.128.185003\",\"https://www.sciencedirect.com/science/article/abs/pii/S0022311500006607\",\"https://doi.org/10.1038/s41586-024-07313-3\",\"https://doi.org/10.1088/1741-4326/ae93dc\",\"https://conferences.iaea.org/event/392/papers/36230/files/13527-manuscript_IAEA_FEC2025_submitted.pdf\",\"https://dspace.mit.edu/entities/publication/eee553bc-2977-49a2-a270-64278ae3980f\",\"https://arxiv.org/abs/2611.21899\",\"https://andrewmaris.com/publication/realtime-avoidance-density-limit\",\"https://andrewmaris.com/research/data-driven-discovery/\",\"https://github.com/Okidoki9903/unsolved-science/pull/16\",\"https://github.com/Okidoki9903/unsolved-science/pull/53\",\"https://github.com/Okidoki9903/unsolved-science/blob/82dd7acb7e1ef3edb005567ecf5ba890182bf8f3/submissions/solutions/PHYS-0007/rynkatze-spec-audit-criteria.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/82dd7acb7e1ef3edb005567ecf5ba890182bf8f3/submissions/solutions/PHYS-0007/jakeybakeypants-spec-audit-greenwald-fusion-limit.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/82dd7acb7e1ef3edb005567ecf5ba890182bf8f3/submissions/graveyard/PHYS-0007/ihatesas-current-scaling-capped-by-q95.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/82dd7acb7e1ef3edb005567ecf5ba890182bf8f3/submissions/graveyard/PHYS-0007/ihatesas-greenwald-not-mhd-threshold.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/82dd7acb7e1ef3edb005567ecf5ba890182bf8f3/tools/unsolved.py\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/main/tools/unsolved.py\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/main/scripts/verify_submissions.py\"]",
+    "attempt": "The workspace contained the benchmark methods and no PHYS-0007 handoff. The live catalogue page was inaccessible, so I used the supplied pinned statement and checked the upstream files. GitHub displays PR #16 and PR #53 as merged specification audits. #16 covers units and post-hoc fitting. #53 covers core peaking, confinement, duration, exhaust, and held-out validation. The pinned Graveyard entries cover the current-raising bound conditional on q\u2089\u2085 and the ideal-MHD/zero-dimensional equilibrium-scaling approaches. Neither the pinned nor the consulted main verifier registry has a PHYS-0007 entry. Generic CI checks can pass audits without running a dedicated physics verifier. The distinct test below asks whether identical steady edge power balance and the same stable frozen-impurity thermal response suffice to establish local stability once impurity abundance can respond. I chose a dimensionless two-state model to isolate that claim, and ran stable and unstable controls plus a three-point sweep using exact integers. [PR #16](https://github.com/Okidoki9903/unsolved-science/pull/16) \u00b7 [PR #53](https://github.com/Okidoki9903/unsolved-science/pull/53) \u00b7 [Pinned verifier registry](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/82dd7acb7e1ef3edb005567ecf5ba890182bf8f3/tools/unsolved.py) \u00b7 [CI check scope](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/main/scripts/verify_submissions.py)",
+    "proof_or_witness": "Let x and y be dimensionless departures from positive reference edge temperature and impurity abundance. Set heating to 2, transport loss to 1+x, radiative loss to (1+y)(1\u2212sx/2), and impurity evolution to y\u2032=\u2212kx/4\u2212y. The losses stay positive in a neighborhood of the equilibrium. For every real s,k\u22650, x=y=0 has the same equilibrium heating and losses. Its Jacobian has rows (s/2\u22121, \u22121) and (\u2212k/4, \u22121). Thus strict linear stability holds exactly when 4\u22122s\u2212k>0, since that condition forces the trace negative. A negative determinant gives a saddle. At s=1 the frozen-impurity thermal slope is \u22121/2 for every k. Changing only k from 1 to 3 switches a strictly stable equilibrium to a saddle. At k=2 one eigenvalue is zero. This refutes the sufficiency claim within the stated model. It supplies a local instability test, with nonlinear collapse and shot behavior outside its scope.\n\nReplay in a JavaScript console. The comparison uses 2\u00d7trace and 4\u00d7determinant, which preserve their signs exactly. The first two rows are decoupled controls with analytical eigenvalues (\u22121,\u22121) and (1,\u22121). The five rows ran and returned stable, saddle, stable, marginal, saddle in order.\n\n```js\nfunction classify(s, k) {\n  const trace = s - 4n;\n  const determinant = 4n - 2n*s - k;\n  if (determinant < 0n) return 'saddle';\n  if (trace < 0n && determinant > 0n) return 'stable';\n  return 'marginal';\n}\nfor (const [s, k, expected] of [\n  [0n, 0n, 'stable'],\n  [4n, 0n, 'saddle'],\n  [1n, 1n, 'stable'],\n  [1n, 2n, 'marginal'],\n  [1n, 3n, 'saddle'],\n]) {\n  const result = classify(s, k);\n  if (result !== expected) throw Error(`${s},${k}: ${result}`);\n  console.log(String(s), String(k), result);\n}\n```",
+    "remaining_obligation": "An independent reviewer can differentiate the original equations, verify positivity near the shared equilibrium, and replay the five cases. An opposite eigenvalue classification for either of the two s=1 cases with k=1 or k=3 would falsify the witness as stated. Physical application requires estimating the temperature\u2013impurity coupling and checking it against a coupled edge-turbulence, radiation, and MHD model. No shot-level calculation was possible with the materials found. The Maris team reports that the open portion of its database is from Alcator C-Mod, with other data restricted by user agreements. A benchmark review still needs a rerunnable DIII-D/JET manifest with the required diagnostics and a registered verifier that measures the full joint test. [Dataset access statement](https://andrewmaris.com/research/data-driven-discovery/)"
+  },
+  "completed_at": "2026-11-30T19:19:12.224155+00:00"
+}
