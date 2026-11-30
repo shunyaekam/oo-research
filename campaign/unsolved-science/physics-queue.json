@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-30T06:04:47.561533+00:00",
+  "checked_at": "2026-11-30T06:31:29.449155+00:00",
   "upstream_revision": "37034ddfd5ca9e39cd532694faadd0d0b01780e1",
   "catalogue_source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/web/data/shards/physical-sciences.json",
   "scoring_source": "https://github.com/Okidoki9903/unsolved-science/blob/37034ddfd5ca9e39cd532694faadd0d0b01780e1/tools/submission_lib.py",
@@ -57,8 +57,8 @@
             "https://arxiv.org/abs/2607.28345"
           ]
         },
-        "family_proof": "campaign/quantum-walks/johnson-rank.md",
-        "next_test": "Use the family proof as a control. Move outside Johnson-type subset walks. For one new primitive distance-regular family, try spanning vertex indicators by products of eigenvectors with the same eigenvalue, or compute a whole missing spectral direction that would disprove full rank. Check earlier work before calling an example a discovery."
+        "family_proof": "campaign/quantum-walks/distance-rank/README.md",
+        "next_test": "Work on diameter three above the finite catalogue using the rank criterion in the supplied note. Can the cubic distance-polynomial sum and the quartic adjacency polynomial have a common root for a realizable primitive array? Use integrality, positivity and graph feasibility to prove exclusion or produce a realized counterexample. Retain the earlier Johnson-family exclusion. The two-vertex boundary is already known."
       }
     },
     {
