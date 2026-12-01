@@ -257,17 +257,23 @@ def tick():
             method = "benchmark-physics-notebook" if benchmark else "source-screen"
             if item.get("source_intake"):
                 method = "benchmark-paper-intake"
+            if item.get("continuation"):
+                method = "reviewed-section-solve"
             if "candidate_note" in item:
                 method = "independent-candidate-challenge"
             if "prior_attempt" in item:
                 method = "independent-benchmark-challenge"
             if benchmark:
                 print(f"Unsolved Science {item['id']}: {method}", flush=True)
-            model, effort = model_for(item["id"], "scout")
-            with measure(ROOT, item["id"], "scout", method, model=model, reasoning_effort=effort) as run:
-                screen(lead, partial(answer, problem_id=item["id"], stage="scout", metrics=run))
+            stage = "solve" if method == "reviewed-section-solve" else "scout"
+            model, effort = model_for(item["id"], stage)
+            with measure(ROOT, item["id"], stage, method, model=model, reasoning_effort=effort) as run:
+                screen(lead, partial(answer, problem_id=item["id"], stage=stage, metrics=run))
                 run["evidence"] = str(receipt.relative_to(ROOT))
-                run["outcome"] = load(receipt)["review"]["verdict"]
+                review = load(receipt)["review"]
+                run["outcome"] = review["verdict"]
+                if "evidence_kind" in review:
+                    run["evidence_kind"] = review["evidence_kind"]
             write(marker,{"lead":lead[0]["source"]})
         except (HourlyLimit, PreflightUnavailable) as exc:
             print(exc)

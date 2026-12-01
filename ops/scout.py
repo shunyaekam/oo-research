@@ -1,5 +1,6 @@
 """Screen one external intake lead against primary sources within the shared model quota."""
 from datetime import datetime, timezone
+from hashlib import sha256
 import json
 import re
 from pathlib import Path
@@ -87,6 +88,31 @@ def archived(lead):
             or urlsplit(lead["source"]).hostname in {"lefttosolve.com", "www.lefttosolve.com"})
 
 
+def reviewed_section_job(root, lead, challenge):
+    """A registered experiment gets one solve and, for a claimed advance, one review."""
+    section = lead.get("research_section", {})
+    if not section.get("next_test") or not section.get("worksheet") or not challenge.is_file():
+        return None
+    review = load(challenge)["review"]
+    if review["verdict"] != "shortlist" or not review.get("remaining_obligation", "").strip():
+        return None
+    materials = [section[key] for key in ("worksheet", "family_proof", "diameter_three", "frontier_note", "rank_checker")
+                 if section.get(key)]
+    digests = [sha256((root / name).read_bytes()).hexdigest() for name in materials]
+    key = fingerprint([challenge.stem, review["remaining_obligation"], section["next_test"], digests])[:24]
+    attempt = challenge.with_name("continue-" + key + ".json")
+    job = dict(lead, continuation=True, remaining_obligation=review["remaining_obligation"],
+               basis_receipt=challenge.name)
+    if not attempt.exists():
+        return job, attempt
+    result = load(attempt)["review"]
+    audit = attempt.with_name(attempt.stem + "-challenge.json")
+    if (result["verdict"] == "shortlist" and result.get("evidence_kind") == "new_claim"
+            and result.get("proof_or_witness", "").strip() and not audit.exists()):
+        return dict(job, prior_attempt=result, basis_receipt=attempt.name), audit
+    return None
+
+
 def benchmark_job(root):
     queue_path = root / unsolved_science.QUEUE
     if not queue_path.is_file():
@@ -97,6 +123,7 @@ def benchmark_job(root):
     handoff = root / "discovery/unsolved-science-inflight.json"
     in_flight = load(handoff) if handoff.is_file() else {}
     next_attempt = None
+    continuation = None
     # A source-checked numbered question with a runnable control precedes an open-ended survey.
     screened = queue.get("screening", [])
     ready = {r["id"] for r in screened if r["checker"]}
@@ -125,6 +152,10 @@ def benchmark_job(root):
             lead["prior_attempt"] = {field: review[field] for field in
                                      ("primary_sources", "proof_or_witness", "remaining_obligation")}
             return lead, challenge
+        if continuation is None:
+            continuation = reviewed_section_job(root, lead, challenge)
+    if continuation:
+        return continuation
     # Complete reviews and work on an actual checker or registered subsection first.
     if next_attempt and (not screened or next_attempt[0]["id"] in ready or "research_section" in next_attempt[0]):
         return next_attempt
@@ -142,7 +173,8 @@ def benchmark_job(root):
             continue
         review = load(path)["review"]
         challenge = path.with_name(path.stem + "-challenge.json")
-        if review["verdict"] == "shortlist" and not challenge.exists():
+        if (review["verdict"] == "shortlist" and not challenge.exists()
+                and review.get("evidence_kind", "new_claim") == "new_claim"):
             for field in ("statement", "primary_sources", "settlement_test", "proof_or_witness", "remaining_obligation"):
                 lead[field] = review[field]
             lead.update(question=review["statement"], source_intake=False, prior_attempt=review)
@@ -172,13 +204,26 @@ def human_followup(root):
     return None
 
 
+def evidence_instruction():
+    return (" Set evidence_kind to new_claim for a distinct mathematical claim with a replayable "
+            "argument or witness, control_only for a known case or illustrative model, or "
+            "no_claim for literature and conjectures. This is a routing hint only.")
+
+
 def screen(job,ask):
     lead,path=job
     fields=("statement","significance","settlement_test","aliases","verdict","primary_sources")
+    context = lead.copy()
+    prior = context.pop("prior_attempt", None)
+    if prior:
+        # The notebook receives the proof once as a separate file.
+        context["previous_review"] = {k: prior[k] for k in ("primary_sources", "remaining_obligation")
+                                      if k in prior}
+        context.pop("proof_or_witness", None)
     prompt=("Search primary sources for the exact statement, alternative names, later versions and prior "
             "solutions. State the quantifiers and what finding would settle it. Return verdict shortlist, "
             "prior_resolution, duplicate or insufficient_evidence. Record primary_sources as a JSON list "
-            "of HTTPS URLs you consulted. This is intake, with no automatic solution credit.\n"+json.dumps(lead))
+            "of HTTPS URLs you consulted. This is intake, with no automatic solution credit.\n"+json.dumps(context))
     if "candidate_note" in lead:
         fields += ("weakest_step", "remaining_obligation")
         prompt += (" Independently challenge this candidate. Read the original equations and corrections. "
@@ -193,6 +238,8 @@ def screen(job,ask):
                    "test. If already answered give the theorem and source. Shortlist only with a "
                    "precise unresolved claim. Try one small check and label its scope. In human_brief "
                    "explain one place physical intuition would change the next step in plain language.")
+        fields += ("evidence_kind",)
+        prompt += evidence_instruction()
         result = ask(prompt, fields, sources=True)
     elif lead.get("catalogue") == unsolved_science.CATALOGUE:
         fields += ("attempt", "proof_or_witness", "remaining_obligation")
@@ -224,10 +271,20 @@ def screen(job,ask):
         section = lead.get("research_section")
         if section:
             files.append(section["worksheet"])
-            if section.get("family_proof"):
-                files.append(section["family_proof"])
+            files.extend(section[key] for key in ("family_proof", "diameter_three", "frontier_note", "rank_checker")
+                         if section.get(key))
             prompt += (" Work only the numbered research section. Run its supplied worksheet as a "
-                       "control, then attempt a distinct exact witness or a proof beyond the controls.")
+                       "control, then attempt a distinct exact witness or a proof beyond the controls. "
+                       "State the original quantifiers and the narrower next_test separately. "
+                       "Grade prior_resolution against the assigned test: a known boundary case "
+                       "outside it is a control. Preserve the scope of any partial result.")
+        if lead.get("continuation"):
+            fields += ("evidence_kind",)
+            prompt += evidence_instruction()
+            if not prior:
+                prompt += (" This is a solver session. Start at the reviewed remaining obligation "
+                           "and next_test. Read the supplied results. Attempt a distinct exact advance "
+                           "beyond those results and report the smallest check that could refute it.")
         prompt += " Follow discovery/benchmark-methods.md and include replayable evidence in the answer."
         result = ask(prompt, fields, sources=True, notebook=tuple(files), **options)
     else:
@@ -242,6 +299,8 @@ def screen(job,ask):
             prompt += (" Test the human suggestion on the toy example first. Show what would "
                        "falsify it, what happened, and whether the exact original target advances.")
         result=ask(prompt,fields,sources=True)
+    if "evidence_kind" in fields and result["evidence_kind"] not in {"new_claim", "control_only", "no_claim"}:
+        raise ValueError("Unknown kind of mathematical evidence")
     links=json.loads(result["primary_sources"])
     if (result["verdict"] not in ("shortlist","prior_resolution","duplicate","insufficient_evidence")
          or not isinstance(links,list) or not links or not all(isinstance(u,str) and urlsplit(u).scheme=="https"

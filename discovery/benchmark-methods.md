@@ -20,3 +20,9 @@ Sources of these methods include the Unsolved Science submissions for Friedland'
 The queue's `screening` field covers every open Physics & Astronomy entry in the physical-sciences shard, across identifier prefixes. Each row records its first available DOI/arXiv source (or another catalogue link), merged reports and whether the upstream tree contains the named verifier's Python entry point. Inspect what a checker actually proves. Titles order the reading list. A journal article can settle its own suggested benchmark: for example, [the square-lattice Ising B1 correction](https://github.com/Okidoki9903/unsolved-science/pull/2851). Sections of a review can have different dispositions.
 
 An unworked primary-source lead can enter the hourly reading queue ahead of an open-ended flagship with a pending checker. A shortlisted statement gets an independent challenge. Record a solved problem only after independent replay against the exact target and the required publication checks. The hourly quota, internal proof rotation and Yang–Mills lane apply as before.
+
+## Handoff after a review
+
+A paper can contain many claims. Record the exact section, quantifiers, previous evidence and remaining obligation. The worker distinguishes an illustrative control, literature without a claim, and a proposed mathematical advance. New paper-intake controls do not consume a second hosted call for review. Historical receipts without this distinction keep their previous routing.
+
+On a registered, reviewed section with an explicit next test and worksheet, a shortlist opens one further solving session. The key binds the challenge, remaining obligation, stated test and actual input-file contents. A claim with a replayable argument gets a separate challenge. A control or exhausted continuation parks this route until its evidence changes. The worker stores the prior proof once and keeps the existing hourly limit. See the [audit and measurement](worker-audit-2026-12-01.md).
