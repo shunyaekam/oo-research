@@ -8,16 +8,25 @@ import sys
 from pathlib import Path
 from mcp.server.fastmcp import FastMCP
 from market import Market
+from upstream import UPSTREAM_TOOLS
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "registry"))
 import registry
+from measurements import search_measurements
+from facilities import search_facilities, directory_coverage, facility_details
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evidence"))
 import science
+from measurement_plan import BETA_TOOLS
 
 market = Market(os.environ["OO_MARKET_DB"]) if os.environ.get("OO_MARKET_DB") else None
 buyer = os.environ.get("OO_BUYER")
 server = FastMCP("oo measurement exchange")
+for tool in (*UPSTREAM_TOOLS, *BETA_TOOLS):
+    server.tool()(tool)
+server.tool()(search_measurements)
+server.tool()(search_facilities)
+server.tool()(directory_coverage)
 server.tool()(science.find_evidence)
 server.tool()(science.get_dataset_files)
 server.tool()(science.check_window_delay)
@@ -26,14 +35,14 @@ server.tool()(science.check_water_level)
 
 @server.tool()
 def find_labs(query: str = "", mode: str = "") -> dict:
-    """Search remote physical lab operators by technique, field or name. Optional mode: api, provider_sdk, proposal, staff_quote, remote_ui or prospective."""
+    """Search remote physical lab operators by technique, field or name. Optional mode: api, provider_sdk, proposal, staff_quote, remote_ui, facility_intake or prospective."""
     return registry.search(query, mode)
 
 
 @server.tool()
 def get_lab(lab_id: str) -> dict:
     """Read an operator's supported measurements, entry requirements, pricing basis and sources."""
-    return registry.details(lab_id)
+    return facility_details(lab_id)
 
 
 @server.tool()

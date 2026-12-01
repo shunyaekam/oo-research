@@ -2,6 +2,83 @@
   "schema_version": 1,
   "labs": [
     {
+      "id": "alba",
+      "name": "ALBA Synchrotron",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://www.albasynchrotron.es"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "als",
+      "name": "Advanced Light Source",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://als.lbl.gov"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "aps",
+      "name": "Argonne Advanced Photon Source",
+      "fields": [
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamlines",
+        "X-ray characterization"
+      ],
+      "sample_or_input": "Specify the specimen, technique and required output.",
+      "routes": [
+        {
+          "channel": "User access",
+          "mode": "proposal",
+          "requires": "Facility approval required. Remote and mail-in modes are published for individual beamlines. Current availability unknown.",
+          "pricing": "Check individual service listing and eligibility; confirm total with supplier.",
+          "sources": [
+            "https://www.aps.anl.gov/Beamlines/Beamline-Directory"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
       "id": "aqt",
       "name": "Alpine Quantum Technologies",
       "fields": [
@@ -28,6 +105,110 @@
       "reviewed_on": "2026-11-30"
     },
     {
+      "id": "australian-synchrotron",
+      "name": "Australian Synchrotron",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://www.ansto.gov.au"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "bessy-ii",
+      "name": "BESSY II at Helmholtz-Zentrum Berlin",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://www.helmholtz-berlin.de"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "chess",
+      "name": "Cornell High Energy Synchrotron Source",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://www.chess.cornell.edu"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "cls",
+      "name": "Canadian Light Source",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://www.lightsource.ca"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
       "id": "cmu-mcf",
       "name": "Carnegie Mellon Materials Characterization Facility",
       "fields": [
@@ -52,6 +233,32 @@
         }
       ],
       "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "desy",
+      "name": "Deutsches Elektronen-Synchrotron",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://photon-science.desy.de"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
     },
     {
       "id": "diamond",
@@ -104,6 +311,1525 @@
         }
       ],
       "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "eag",
+      "name": "Eurofins EAG Laboratories",
+      "fields": [
+        "materials"
+      ],
+      "capabilities": [
+        "materials characterization",
+        "microscopy",
+        "chemical analysis"
+      ],
+      "sample_or_input": "Describe the specimen and required measurement.",
+      "routes": [
+        {
+          "channel": "Commercial testing inquiry",
+          "mode": "staff_quote",
+          "requires": "Confirm specimen, method, deliverables and receiving site with the operator.",
+          "pricing": "Quote required for the job.",
+          "sources": [
+            "https://www.eag.com/services/materials/chemical-analysis-services/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "element",
+      "name": "Element Materials Technology",
+      "fields": [
+        "materials"
+      ],
+      "capabilities": [
+        "materials testing",
+        "calibration",
+        "failure analysis"
+      ],
+      "sample_or_input": "Describe the specimen and required measurement.",
+      "routes": [
+        {
+          "channel": "Commercial testing inquiry",
+          "mode": "staff_quote",
+          "requires": "Confirm specimen, method, deliverables and receiving site with the operator.",
+          "pricing": "Quote required for the job.",
+          "sources": [
+            "https://www.element.com/locations"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01",
+      "locations": [
+        {
+          "id": "element/aalen",
+          "name": "Aalen",
+          "region": "Germany",
+          "country": "Germany",
+          "techniques": [
+            "corrosion",
+            "failure analysis",
+            "materials testing"
+          ]
+        },
+        {
+          "id": "element/aberdeen",
+          "name": "Aberdeen",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "welding",
+            "materials testing"
+          ]
+        },
+        {
+          "id": "element/abu-dhabi-umm-al-naar",
+          "name": "Abu Dhabi - Umm al Naar",
+          "region": "UAE",
+          "country": "UAE",
+          "techniques": [
+            "calibration",
+            "corrosion",
+            "metallurgy",
+            "materials testing",
+            "coating"
+          ]
+        },
+        {
+          "id": "element/al-futtaim-element-dubai-dubai-investments-park-1",
+          "name": "Al Futtaim Element Dubai - Dubai Investments Park 1",
+          "region": "UAE",
+          "country": "UAE",
+          "techniques": [
+            "materials testing"
+          ]
+        },
+        {
+          "id": "element/al-futtaim-element-dubai-dubai-investments-park-2",
+          "name": "Al Futtaim Element Dubai - Dubai Investments Park 2",
+          "region": "UAE",
+          "country": "UAE",
+          "techniques": []
+        },
+        {
+          "id": "element/altbach",
+          "name": "Altbach",
+          "region": "Germany",
+          "country": "Germany",
+          "techniques": [
+            "materials testing"
+          ]
+        },
+        {
+          "id": "element/amsterdam",
+          "name": "Amsterdam",
+          "region": "Netherlands",
+          "country": "Netherlands",
+          "techniques": [
+            "corrosion",
+            "failure analysis",
+            "welding",
+            "materials testing"
+          ]
+        },
+        {
+          "id": "element/anaheim",
+          "name": "Anaheim",
+          "region": "California",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/ang-mo-kio",
+          "name": "Ang Mo Kio",
+          "region": "Singapore",
+          "country": "Singapore",
+          "techniques": [
+            "calibration",
+            "electrical",
+            "vibration",
+            "dimensional"
+          ]
+        },
+        {
+          "id": "element/arboga",
+          "name": "Arboga",
+          "region": "Sweden",
+          "country": "Sweden",
+          "techniques": [
+            "calibration"
+          ]
+        },
+        {
+          "id": "element/atlanta-gainesville",
+          "name": "Atlanta - Gainesville",
+          "region": "Georgia",
+          "country": "United States",
+          "techniques": [
+            "battery"
+          ]
+        },
+        {
+          "id": "element/bad-friedrichshall",
+          "name": "Bad Friedrichshall",
+          "region": "Germany",
+          "country": "Germany",
+          "techniques": [
+            "materials testing",
+            "radiography"
+          ]
+        },
+        {
+          "id": "element/baltimore",
+          "name": "Baltimore",
+          "region": "Maryland",
+          "country": "United States",
+          "techniques": [
+            "failure analysis",
+            "thermal",
+            "materials testing",
+            "electronics"
+          ]
+        },
+        {
+          "id": "element/berlin",
+          "name": "Berlin",
+          "region": "Germany",
+          "country": "Germany",
+          "techniques": []
+        },
+        {
+          "id": "element/berlin-hennigsdorf",
+          "name": "Berlin - Hennigsdorf",
+          "region": "Germany",
+          "country": "Germany",
+          "techniques": [
+            "calibration",
+            "electrical",
+            "dimensional"
+          ]
+        },
+        {
+          "id": "element/birchwood",
+          "name": "Birchwood",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/birmingham",
+          "name": "Birmingham",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/boston-hopkinton",
+          "name": "Boston-Hopkinton",
+          "region": "Massachusetts",
+          "country": "United States",
+          "techniques": [
+            "battery"
+          ]
+        },
+        {
+          "id": "element/boucherville",
+          "name": "Boucherville",
+          "region": "Canada",
+          "country": "Canada",
+          "techniques": [
+            "EMC",
+            "electronics"
+          ]
+        },
+        {
+          "id": "element/boulder",
+          "name": "Boulder",
+          "region": "Colorado",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/bowling-green",
+          "name": "Bowling Green",
+          "region": "Kentucky",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/boxborough",
+          "name": "Boxborough",
+          "region": "Massachusetts",
+          "country": "United States",
+          "techniques": [
+            "electronics"
+          ]
+        },
+        {
+          "id": "element/breda",
+          "name": "Breda",
+          "region": "Netherlands",
+          "country": "Netherlands",
+          "techniques": [
+            "metallurgy",
+            "failure analysis",
+            "welding",
+            "materials testing"
+          ]
+        },
+        {
+          "id": "element/bremen",
+          "name": "Bremen",
+          "region": "Germany",
+          "country": "Germany",
+          "techniques": [
+            "calibration",
+            "electrical",
+            "dimensional"
+          ]
+        },
+        {
+          "id": "element/bristol-filton",
+          "name": "Bristol Filton",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/bristol-quayside",
+          "name": "Bristol Quayside",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/broken-arrow",
+          "name": "Broken Arrow",
+          "region": "Oklahoma",
+          "country": "United States",
+          "techniques": [
+            "failure analysis",
+            "polymer"
+          ]
+        },
+        {
+          "id": "element/burton",
+          "name": "Burton",
+          "region": "Michigan",
+          "country": "United States",
+          "techniques": [
+            "EMC",
+            "electrical",
+            "vibration",
+            "battery"
+          ]
+        },
+        {
+          "id": "element/cambridge",
+          "name": "Cambridge",
+          "region": "Canada",
+          "country": "Canada",
+          "techniques": [
+            "corrosion",
+            "metallurgy",
+            "failure analysis"
+          ]
+        },
+        {
+          "id": "element/cardiff",
+          "name": "Cardiff",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/charlotte",
+          "name": "Charlotte",
+          "region": "North Carolina",
+          "country": "United States",
+          "techniques": [
+            "corrosion",
+            "failure analysis",
+            "welding",
+            "coating"
+          ]
+        },
+        {
+          "id": "element/chicago",
+          "name": "Chicago",
+          "region": "Illinois",
+          "country": "United States",
+          "techniques": [
+            "corrosion",
+            "failure analysis",
+            "welding"
+          ]
+        },
+        {
+          "id": "element/chicago-mount-prospect",
+          "name": "Chicago Mount Prospect",
+          "region": "Illinois",
+          "country": "United States",
+          "techniques": [
+            "EMC"
+          ]
+        },
+        {
+          "id": "element/cincinnati",
+          "name": "Cincinnati",
+          "region": "Ohio",
+          "country": "United States",
+          "techniques": [
+            "mechanical testing",
+            "fatigue",
+            "materials testing"
+          ]
+        },
+        {
+          "id": "element/cirencester-cotswold-airport",
+          "name": "Cirencester - Cotswold Airport",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/cleveland",
+          "name": "Cleveland",
+          "region": "Ohio",
+          "country": "United States",
+          "techniques": [
+            "failure analysis",
+            "mechanical testing",
+            "welding"
+          ]
+        },
+        {
+          "id": "element/cleveland-middleburg-heights",
+          "name": "Cleveland - Middleburg Heights",
+          "region": "Ohio",
+          "country": "United States",
+          "techniques": [
+            "radiography"
+          ]
+        },
+        {
+          "id": "element/columbia",
+          "name": "Columbia",
+          "region": "Maryland",
+          "country": "United States",
+          "techniques": [
+            "EMC"
+          ]
+        },
+        {
+          "id": "element/cradley-heath",
+          "name": "Cradley Heath",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "radiography"
+          ]
+        },
+        {
+          "id": "element/daleville",
+          "name": "Daleville",
+          "region": "Indiana",
+          "country": "United States",
+          "techniques": [
+            "metallurgy",
+            "failure analysis",
+            "welding",
+            "materials testing"
+          ]
+        },
+        {
+          "id": "element/dammam",
+          "name": "Dammam",
+          "region": "Saudi Arabia",
+          "country": "Saudi Arabia",
+          "techniques": []
+        },
+        {
+          "id": "element/deeside",
+          "name": "Deeside",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "environmental testing"
+          ]
+        },
+        {
+          "id": "element/derby",
+          "name": "Derby",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/des-moines",
+          "name": "Des Moines",
+          "region": "Iowa",
+          "country": "United States",
+          "techniques": [
+            "fatigue"
+          ]
+        },
+        {
+          "id": "element/detroit-warren-11-mile",
+          "name": "Detroit Warren 11 Mile",
+          "region": "Michigan",
+          "country": "United States",
+          "techniques": [
+            "corrosion",
+            "vibration",
+            "battery"
+          ]
+        },
+        {
+          "id": "element/detroit-warren-concept",
+          "name": "Detroit Warren Concept",
+          "region": "Michigan",
+          "country": "United States",
+          "techniques": [
+            "environmental testing",
+            "vibration",
+            "materials testing"
+          ]
+        },
+        {
+          "id": "element/detroit-wixom",
+          "name": "Detroit Wixom",
+          "region": "Michigan",
+          "country": "United States",
+          "techniques": [
+            "corrosion",
+            "metallurgy",
+            "failure analysis",
+            "mechanical testing",
+            "fatigue"
+          ]
+        },
+        {
+          "id": "element/doha-salwa-industrial-area-eng",
+          "name": "Doha - Salwa Industrial Area (ENG)",
+          "region": "Qatar",
+          "country": "Qatar",
+          "techniques": [
+            "materials testing"
+          ]
+        },
+        {
+          "id": "element/doha-salwa-industrial-area-env",
+          "name": "Doha - Salwa Industrial Area (ENV)",
+          "region": "Qatar",
+          "country": "Qatar",
+          "techniques": [
+            "environmental testing"
+          ]
+        },
+        {
+          "id": "element/dongtan",
+          "name": "Dongtan",
+          "region": "South Korea",
+          "country": "South Korea",
+          "techniques": [
+            "EMC",
+            "electrical",
+            "battery"
+          ]
+        },
+        {
+          "id": "element/dongtan-sandan",
+          "name": "Dongtan-Sandan",
+          "region": "South Korea",
+          "country": "South Korea",
+          "techniques": [
+            "corrosion",
+            "mechanical testing"
+          ]
+        },
+        {
+          "id": "element/dubai-barsha-heights",
+          "name": "Dubai - Barsha Heights",
+          "region": "UAE",
+          "country": "UAE",
+          "techniques": []
+        },
+        {
+          "id": "element/dublin",
+          "name": "Dublin",
+          "region": "Ireland",
+          "country": "Ireland",
+          "techniques": []
+        },
+        {
+          "id": "element/dudley-blackbrook-business-park",
+          "name": "Dudley - Blackbrook Business Park",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "corrosion",
+            "mechanical testing"
+          ]
+        },
+        {
+          "id": "element/edmonton-fluids",
+          "name": "Edmonton - Fluids",
+          "region": "Canada",
+          "country": "Canada",
+          "techniques": []
+        },
+        {
+          "id": "element/enfield",
+          "name": "Enfield",
+          "region": "Connecticut",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/esbjerg",
+          "name": "Esbjerg",
+          "region": "Denmark",
+          "country": "Denmark",
+          "techniques": [
+            "calibration",
+            "electrical",
+            "dimensional"
+          ]
+        },
+        {
+          "id": "element/fort-myers",
+          "name": "Fort Myers",
+          "region": "Florida",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/fremont",
+          "name": "Fremont",
+          "region": "California",
+          "country": "United States",
+          "techniques": [
+            "EMC"
+          ]
+        },
+        {
+          "id": "element/gary",
+          "name": "Gary",
+          "region": "Indiana",
+          "country": "United States",
+          "techniques": [
+            "metallurgy",
+            "mechanical testing",
+            "tensile"
+          ]
+        },
+        {
+          "id": "element/gent",
+          "name": "Gent",
+          "region": "Belgium",
+          "country": "Belgium",
+          "techniques": []
+        },
+        {
+          "id": "element/glasgow",
+          "name": "Glasgow",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/gothenburg",
+          "name": "Gothenburg",
+          "region": "Sweden",
+          "country": "Sweden",
+          "techniques": [
+            "calibration"
+          ]
+        },
+        {
+          "id": "element/greenville",
+          "name": "Greenville",
+          "region": "South Carolina",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/hamburg",
+          "name": "Hamburg",
+          "region": "Germany",
+          "country": "Germany",
+          "techniques": [
+            "corrosion",
+            "metallurgy",
+            "failure analysis",
+            "fatigue",
+            "welding"
+          ]
+        },
+        {
+          "id": "element/hamburg-norderstedt",
+          "name": "Hamburg - Norderstedt",
+          "region": "Germany",
+          "country": "Germany",
+          "techniques": [
+            "calibration",
+            "electrical",
+            "dimensional"
+          ]
+        },
+        {
+          "id": "element/hartford",
+          "name": "Hartford",
+          "region": "Connecticut",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/herning",
+          "name": "Herning",
+          "region": "Denmark",
+          "country": "Denmark",
+          "techniques": [
+            "calibration",
+            "dimensional"
+          ]
+        },
+        {
+          "id": "element/high-wycombe",
+          "name": "High Wycombe",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "mechanical testing",
+            "acoustics"
+          ]
+        },
+        {
+          "id": "element/hitchin",
+          "name": "Hitchin",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "materials testing",
+            "polymer",
+            "composite"
+          ]
+        },
+        {
+          "id": "element/houston-yorktown",
+          "name": "Houston Yorktown",
+          "region": "Texas",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/hull",
+          "name": "Hull",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "environmental testing",
+            "EMC",
+            "electrical"
+          ]
+        },
+        {
+          "id": "element/huntington-beach",
+          "name": "Huntington Beach",
+          "region": "California",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/huntsville",
+          "name": "Huntsville",
+          "region": "Alabama",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/irvine",
+          "name": "Irvine",
+          "region": "California",
+          "country": "United States",
+          "techniques": [
+            "EMC"
+          ]
+        },
+        {
+          "id": "element/jeddah",
+          "name": "Jeddah",
+          "region": "Saudi Arabia",
+          "country": "Saudi Arabia",
+          "techniques": [
+            "materials testing",
+            "soil"
+          ]
+        },
+        {
+          "id": "element/johannesburg",
+          "name": "Johannesburg",
+          "region": "South Africa",
+          "country": "South Africa",
+          "techniques": [
+            "environmental testing"
+          ]
+        },
+        {
+          "id": "element/johor",
+          "name": "Johor",
+          "region": "Malaysia",
+          "country": "Malaysia",
+          "techniques": []
+        },
+        {
+          "id": "element/jupiter",
+          "name": "Jupiter",
+          "region": "Florida",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/kaki-bukit",
+          "name": "Kaki Bukit",
+          "region": "Singapore",
+          "country": "Singapore",
+          "techniques": [
+            "geotechnical",
+            "soil"
+          ]
+        },
+        {
+          "id": "element/kamisu-shi",
+          "name": "Kamisu-shi",
+          "region": "Japan",
+          "country": "Japan",
+          "techniques": []
+        },
+        {
+          "id": "element/karlskoga",
+          "name": "Karlskoga",
+          "region": "Sweden",
+          "country": "Sweden",
+          "techniques": [
+            "failure analysis"
+          ]
+        },
+        {
+          "id": "element/kitchener",
+          "name": "Kitchener",
+          "region": "Canada",
+          "country": "Canada",
+          "techniques": [
+            "corrosion",
+            "vibration"
+          ]
+        },
+        {
+          "id": "element/kowloon",
+          "name": "Kowloon",
+          "region": "Hong Kong",
+          "country": "Hong Kong",
+          "techniques": []
+        },
+        {
+          "id": "element/lancaster",
+          "name": "Lancaster",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "fatigue"
+          ]
+        },
+        {
+          "id": "element/linkoping",
+          "name": "Linköping",
+          "region": "Sweden",
+          "country": "Sweden",
+          "techniques": [
+            "calibration",
+            "composite",
+            "coating"
+          ]
+        },
+        {
+          "id": "element/london",
+          "name": "London",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/longmont-emi",
+          "name": "Longmont - EMI",
+          "region": "Colorado",
+          "country": "United States",
+          "techniques": [
+            "EMC"
+          ]
+        },
+        {
+          "id": "element/longmont-environmental",
+          "name": "Longmont Environmental",
+          "region": "Colorado",
+          "country": "United States",
+          "techniques": [
+            "environmental testing",
+            "thermal",
+            "vibration"
+          ]
+        },
+        {
+          "id": "element/los-angeles",
+          "name": "Los Angeles",
+          "region": "California",
+          "country": "United States",
+          "techniques": [
+            "mechanical testing",
+            "electrical",
+            "materials testing",
+            "composite"
+          ]
+        },
+        {
+          "id": "element/los-angeles-104th-street",
+          "name": "Los Angeles 104th Street",
+          "region": "California",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/ludvika",
+          "name": "Ludvika",
+          "region": "Sweden",
+          "country": "Sweden",
+          "techniques": [
+            "calibration"
+          ]
+        },
+        {
+          "id": "element/luton",
+          "name": "Luton",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/malvern",
+          "name": "Malvern",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "EMC"
+          ]
+        },
+        {
+          "id": "element/melbourne",
+          "name": "Melbourne",
+          "region": "Florida",
+          "country": "United States",
+          "techniques": [
+            "corrosion",
+            "EMC",
+            "vibration"
+          ]
+        },
+        {
+          "id": "element/milan",
+          "name": "Milan",
+          "region": "Italy",
+          "country": "Italy",
+          "techniques": []
+        },
+        {
+          "id": "element/minneapolis-bloomington",
+          "name": "Minneapolis Bloomington",
+          "region": "Minnesota",
+          "country": "United States",
+          "techniques": [
+            "environmental testing"
+          ]
+        },
+        {
+          "id": "element/minneapolis-brooklyn-park",
+          "name": "Minneapolis Brooklyn Park",
+          "region": "Minnesota",
+          "country": "United States",
+          "techniques": [
+            "EMC"
+          ]
+        },
+        {
+          "id": "element/monterrey",
+          "name": "Monterrey",
+          "region": "Mexico",
+          "country": "Mexico",
+          "techniques": [
+            "materials testing"
+          ]
+        },
+        {
+          "id": "element/muelheim",
+          "name": "Muelheim",
+          "region": "Germany",
+          "country": "Germany",
+          "techniques": [
+            "failure analysis",
+            "welding"
+          ]
+        },
+        {
+          "id": "element/namsa",
+          "name": "Namsa",
+          "region": "South Korea",
+          "country": "South Korea",
+          "techniques": [
+            "battery"
+          ]
+        },
+        {
+          "id": "element/neom",
+          "name": "NEOM",
+          "region": "Saudi Arabia",
+          "country": "Saudi Arabia",
+          "techniques": [
+            "environmental testing"
+          ]
+        },
+        {
+          "id": "element/new-berlin",
+          "name": "New Berlin",
+          "region": "Wisconsin",
+          "country": "United States",
+          "techniques": [
+            "failure analysis",
+            "polymer"
+          ]
+        },
+        {
+          "id": "element/newark",
+          "name": "Newark",
+          "region": "California",
+          "country": "United States",
+          "techniques": [
+            "thermal",
+            "vibration"
+          ]
+        },
+        {
+          "id": "element/newcastle",
+          "name": "Newcastle",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "acoustics"
+          ]
+        },
+        {
+          "id": "element/nummela",
+          "name": "Nummela",
+          "region": "Finland",
+          "country": "Finland",
+          "techniques": [
+            "calibration",
+            "electrical",
+            "dimensional"
+          ]
+        },
+        {
+          "id": "element/nykoping",
+          "name": "Nyköping",
+          "region": "Sweden",
+          "country": "Sweden",
+          "techniques": []
+        },
+        {
+          "id": "element/oulu",
+          "name": "Oulu",
+          "region": "Finland",
+          "country": "Finland",
+          "techniques": [
+            "calibration",
+            "electrical",
+            "dimensional"
+          ]
+        },
+        {
+          "id": "element/oxford",
+          "name": "Oxford",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/pilsen",
+          "name": "Pilsen",
+          "region": "Czech Republic",
+          "country": "Czech Republic",
+          "techniques": []
+        },
+        {
+          "id": "element/pittsfield",
+          "name": "Pittsfield",
+          "region": "Massachusetts",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/plano",
+          "name": "Plano",
+          "region": "Texas",
+          "country": "United States",
+          "techniques": [
+            "electronics"
+          ]
+        },
+        {
+          "id": "element/plymouth",
+          "name": "Plymouth",
+          "region": "Michigan",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/portland-hillsboro-elam-young",
+          "name": "Portland Hillsboro Elam Young",
+          "region": "Oregon",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/portland-hillsboro-evergreen",
+          "name": "Portland Hillsboro Evergreen",
+          "region": "Oregon",
+          "country": "United States",
+          "techniques": [
+            "EMC"
+          ]
+        },
+        {
+          "id": "element/portland-milwaukie",
+          "name": "Portland Milwaukie",
+          "region": "Oregon",
+          "country": "United States",
+          "techniques": [
+            "mechanical testing",
+            "chemical analysis"
+          ]
+        },
+        {
+          "id": "element/rancho-dominguez",
+          "name": "Rancho Dominguez",
+          "region": "California",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/reading",
+          "name": "Reading",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/rockford",
+          "name": "Rockford",
+          "region": "Illinois",
+          "country": "United States",
+          "techniques": [
+            "EMC"
+          ]
+        },
+        {
+          "id": "element/rolls-royce-dahlewitz",
+          "name": "Rolls-Royce, Dahlewitz",
+          "region": "Germany",
+          "country": "Germany",
+          "techniques": [
+            "vibration",
+            "materials testing"
+          ]
+        },
+        {
+          "id": "element/rotherham",
+          "name": "Rotherham",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/san-bernardino",
+          "name": "San Bernardino",
+          "region": "California",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/san-jose-piercy",
+          "name": "San Jose, Piercy",
+          "region": "California",
+          "country": "United States",
+          "techniques": [
+            "EMC",
+            "electronics"
+          ]
+        },
+        {
+          "id": "element/sastamala",
+          "name": "Sastamala",
+          "region": "Finland",
+          "country": "Finland",
+          "techniques": [
+            "calibration",
+            "electrical",
+            "dimensional"
+          ]
+        },
+        {
+          "id": "element/seattle-bothell-120th",
+          "name": "Seattle - Bothell 120th",
+          "region": "Washington",
+          "country": "United States",
+          "techniques": [
+            "EMC"
+          ]
+        },
+        {
+          "id": "element/seattle-bothell-222nd-street",
+          "name": "Seattle - Bothell 222nd Street",
+          "region": "Washington",
+          "country": "United States",
+          "techniques": [
+            "corrosion",
+            "vibration"
+          ]
+        },
+        {
+          "id": "element/seville",
+          "name": "Seville",
+          "region": "Spain",
+          "country": "Spain",
+          "techniques": [
+            "vibration",
+            "materials testing"
+          ]
+        },
+        {
+          "id": "element/sheffield-magna-way",
+          "name": "Sheffield - Magna Way",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "metallurgy",
+            "materials testing"
+          ]
+        },
+        {
+          "id": "element/sheffield-temple-close-magna-34",
+          "name": "Sheffield - Temple Close Magna 34",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "calibration",
+            "mechanical testing",
+            "materials testing"
+          ]
+        },
+        {
+          "id": "element/singapore-tuas-loop",
+          "name": "Singapore Tuas Loop",
+          "region": "Singapore",
+          "country": "Singapore",
+          "techniques": [
+            "environmental testing",
+            "materials testing",
+            "soil"
+          ]
+        },
+        {
+          "id": "element/singapore-warringtonfire",
+          "name": "Singapore Warringtonfire",
+          "region": "Singapore",
+          "country": "Singapore",
+          "techniques": []
+        },
+        {
+          "id": "element/skelmersdale",
+          "name": "Skelmersdale",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "EMC"
+          ]
+        },
+        {
+          "id": "element/st-paul",
+          "name": "St Paul",
+          "region": "Minnesota",
+          "country": "United States",
+          "techniques": [
+            "metallurgy",
+            "failure analysis",
+            "mechanical testing",
+            "welding"
+          ]
+        },
+        {
+          "id": "element/stevenage-fira",
+          "name": "Stevenage (FIRA)",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/stockholm-kista",
+          "name": "Stockholm, Kista",
+          "region": "Sweden",
+          "country": "Sweden",
+          "techniques": [
+            "calibration",
+            "electrical",
+            "dimensional"
+          ]
+        },
+        {
+          "id": "element/stockport",
+          "name": "Stockport",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/straubing",
+          "name": "Straubing",
+          "region": "Germany",
+          "country": "Germany",
+          "techniques": [
+            "EMC",
+            "electrical"
+          ]
+        },
+        {
+          "id": "element/surrey-hills",
+          "name": "Surrey Hills",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "EMC"
+          ]
+        },
+        {
+          "id": "element/suwon",
+          "name": "Suwon",
+          "region": "South Korea",
+          "country": "South Korea",
+          "techniques": []
+        },
+        {
+          "id": "element/swindon",
+          "name": "Swindon",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/taastrup",
+          "name": "Taastrup",
+          "region": "Denmark",
+          "country": "Denmark",
+          "techniques": [
+            "calibration",
+            "electrical",
+            "dimensional"
+          ]
+        },
+        {
+          "id": "element/teesside",
+          "name": "Teesside",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "metallurgy",
+            "mechanical testing",
+            "chemical analysis"
+          ]
+        },
+        {
+          "id": "element/tempe",
+          "name": "Tempe",
+          "region": "Arizona",
+          "country": "United States",
+          "techniques": [
+            "EMC"
+          ]
+        },
+        {
+          "id": "element/toronto-oakville-fire-testing-building-science",
+          "name": "Toronto Oakville - Fire Testing & Building Science",
+          "region": "Canada",
+          "country": "Canada",
+          "techniques": []
+        },
+        {
+          "id": "element/toulouse",
+          "name": "Toulouse",
+          "region": "France",
+          "country": "France",
+          "techniques": [
+            "fatigue"
+          ]
+        },
+        {
+          "id": "element/trollhattan",
+          "name": "Trollhattan",
+          "region": "Sweden",
+          "country": "Sweden",
+          "techniques": [
+            "calibration",
+            "electrical",
+            "dimensional"
+          ]
+        },
+        {
+          "id": "element/tuas-westpoint",
+          "name": "Tuas Westpoint",
+          "region": "Singapore",
+          "country": "Singapore",
+          "techniques": [
+            "corrosion",
+            "metallurgy",
+            "failure analysis",
+            "fatigue",
+            "coating"
+          ]
+        },
+        {
+          "id": "element/vaasa",
+          "name": "Vaasa",
+          "region": "Finland",
+          "country": "Finland",
+          "techniques": [
+            "calibration"
+          ]
+        },
+        {
+          "id": "element/warrington",
+          "name": "Warrington",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/warwick",
+          "name": "Warwick",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "vibration"
+          ]
+        },
+        {
+          "id": "element/wednesbury",
+          "name": "Wednesbury",
+          "region": "UK",
+          "country": "UK",
+          "techniques": []
+        },
+        {
+          "id": "element/wichita",
+          "name": "Wichita",
+          "region": "Kansas",
+          "country": "United States",
+          "techniques": []
+        },
+        {
+          "id": "element/wiesloch",
+          "name": "Wiesloch",
+          "region": "Germany",
+          "country": "Germany",
+          "techniques": [
+            "calibration",
+            "electrical"
+          ]
+        },
+        {
+          "id": "element/wimborne",
+          "name": "Wimborne",
+          "region": "UK",
+          "country": "UK",
+          "techniques": [
+            "environmental testing",
+            "EMC"
+          ]
+        },
+        {
+          "id": "element/yongin-giheung",
+          "name": "Yongin - Giheung",
+          "region": "South Korea",
+          "country": "South Korea",
+          "techniques": []
+        },
+        {
+          "id": "element/yongin-unhak-1",
+          "name": "Yongin - Unhak 1",
+          "region": "South Korea",
+          "country": "South Korea",
+          "techniques": [
+            "EMC",
+            "electrical",
+            "battery"
+          ]
+        },
+        {
+          "id": "element/yongin-unhak-2",
+          "name": "Yongin - Unhak 2",
+          "region": "South Korea",
+          "country": "South Korea",
+          "techniques": [
+            "EMC"
+          ]
+        },
+        {
+          "id": "element/yongin-yejik",
+          "name": "Yongin – Yejik",
+          "region": "South Korea",
+          "country": "South Korea",
+          "techniques": [
+            "EMC",
+            "energy efficiency"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elettra",
+      "name": "Elettra-Sincrotrone Trieste",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://www.elettra.eu"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
     },
     {
       "id": "emerald",
@@ -185,6 +1911,32 @@
       "reviewed_on": "2026-11-30"
     },
     {
+      "id": "intertek",
+      "name": "Intertek",
+      "fields": [
+        "materials"
+      ],
+      "capabilities": [
+        "materials testing",
+        "fatigue testing",
+        "metallurgy"
+      ],
+      "sample_or_input": "Describe the specimen and required measurement.",
+      "routes": [
+        {
+          "channel": "Commercial testing inquiry",
+          "mode": "staff_quote",
+          "requires": "Confirm specimen, method, deliverables and receiving site with the operator.",
+          "pricing": "Quote required for the job.",
+          "sources": [
+            "https://www.intertek.com/testing/materials/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
       "id": "ionq",
       "name": "IonQ",
       "fields": [
@@ -248,6 +2000,31 @@
       "reviewed_on": "2026-11-30"
     },
     {
+      "id": "isgs",
+      "name": "Illinois State Geological Survey, XRD/XRF laboratory",
+      "fields": [
+        "materials"
+      ],
+      "capabilities": [
+        "powder diffraction",
+        "X-ray fluorescence"
+      ],
+      "sample_or_input": "Specify the specimen, technique and required output.",
+      "routes": [
+        {
+          "channel": "Service request",
+          "mode": "staff_quote",
+          "requires": "Agree scope with lab manager before mailing samples. External billing registration required.",
+          "pricing": "Check individual service listing and eligibility; confirm total with supplier.",
+          "sources": [
+            "https://geochemistry.isgs.illinois.edu/labs/xrd-xrf-materials-characterization-laboratory/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
       "id": "labsland",
       "name": "LabsLand",
       "fields": [
@@ -302,6 +2079,591 @@
       "reviewed_on": "2026-11-30"
     },
     {
+      "id": "lnls",
+      "name": "Brazilian Synchrotron Light Laboratory",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://lnls.cnpem.br"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "max-iv",
+      "name": "MAX IV Laboratory",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://www.maxiv.lu.se"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "measurlabs",
+      "name": "Measurlabs",
+      "fields": [
+        "materials"
+      ],
+      "capabilities": [
+        "contract materials testing",
+        "analytical testing services"
+      ],
+      "sample_or_input": "Specify the specimen, technique and required output.",
+      "routes": [
+        {
+          "channel": "Service request",
+          "mode": "staff_quote",
+          "requires": "Organization requests an offer and ships an agreed sample. Orders and reports are available in its portal.",
+          "pricing": "Check individual service listing and eligibility; confirm total with supplier.",
+          "sources": [
+            "https://measurlabs.com/about/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "mineralanalytik",
+      "name": "Mineralanalytik",
+      "fields": [
+        "materials"
+      ],
+      "capabilities": [
+        "powder X-ray diffraction"
+      ],
+      "sample_or_input": "Specify the specimen, technique and required output.",
+      "routes": [
+        {
+          "channel": "Service request",
+          "mode": "staff_quote",
+          "requires": "Mail-in mineral analysis. Posted checkout terms apply to EU customers; other customers request an invoice. Confirm ordering with the operator. Shipping is additional as applicable.",
+          "pricing": "Check individual service listing and eligibility; confirm total with supplier.",
+          "sources": [
+            "https://mineralanalytik.de/en/xrd-powder-diffraction"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-cnf",
+      "name": "Cornell Nanoscale Science and Technology Facility (CNF)",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/cnf",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-cns",
+      "name": "Center for Nanoscale Systems (CNS)",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/cns",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-ky-multiscale",
+      "name": "Kentucky Multi-Scale Manufacturing and Nano Integration Node (KY Multiscale)",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/ky-multiscale",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-manth",
+      "name": "Mid-Atlantic Nanotechnology Hub (MANTH)",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/manth",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-minic",
+      "name": "Midwest Nanotechnology Infrastructure Corridor (MiNIC)",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/minic",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-mont",
+      "name": "Montana Nanotechnology Facility (MONT)",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/mont",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-nanoearth",
+      "name": "Virginia Tech National Center for Earth and Environmental Nanotechnology Infrastructure (NanoEarth)",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/nanoearth",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-nanostanford",
+      "name": "nano@stanford",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/nanostanford",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-nci-sw",
+      "name": "Nanotechnology Collaborative Infrastructure Southwest (NCI-SW)",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/nci-sw",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-nnf",
+      "name": "Nebraska Nanoscale Facility (NNF)",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/nnf",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-nni",
+      "name": "Northwest Nanotechnology Infrastructure (NNI)",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/nni",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-rtnn",
+      "name": "Research Triangle Nanotechnology Network (RTNN)",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/rtnn",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-sdni",
+      "name": "San Diego Nanotechnology Infrastructure (SDNI)",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/sdni",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-senic",
+      "name": "Southeastern Nanotechnology Infrastructure Corridor (SENIC)",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/senic",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-shyne-resource",
+      "name": "Soft and Hybrid Nanotechnology Experimental (SHyNE) Resource",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/shyne-resource",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nnci-tnf",
+      "name": "Texas Nanofabrication Facility (TNF)",
+      "fields": [
+        "nanotechnology",
+        "materials"
+      ],
+      "capabilities": [
+        "shared nanotechnology facilities"
+      ],
+      "sample_or_input": "Describe the sample, process and requested instrument. Remote execution requires site confirmation.",
+      "routes": [
+        {
+          "channel": "NNCI site intake",
+          "mode": "facility_intake",
+          "requires": "Follow the site profile to the user facility. Confirm staff-operated or on-site access per instrument.",
+          "pricing": "Site-specific user fees and eligibility.",
+          "sources": [
+            "https://nnci.net/sites/tnf",
+            "https://nnci.net/sites/view-all",
+            "https://nnci.net/get-started"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nsls-ii",
+      "name": "National Synchrotron Light Source II",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://www.bnl.gov"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "nsrrc",
+      "name": "National Synchrotron Radiation Research Center",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://www.nsrrc.org.tw"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
       "id": "ornl-neutrons",
       "name": "Oak Ridge National Laboratory Neutron User Facilities",
       "fields": [
@@ -326,6 +2688,58 @@
         }
       ],
       "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "pal",
+      "name": "Pohang Accelerator Laboratory",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://pal.postech.ac.kr"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "photon-factory",
+      "name": "Photon Factory",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://www2.kek.jp"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
     },
     {
       "id": "quantinuum",
@@ -406,6 +2820,313 @@
       "reviewed_on": "2026-11-30"
     },
     {
+      "id": "science-exchange",
+      "name": "Science Exchange",
+      "fields": [
+        "sourcing network"
+      ],
+      "capabilities": [
+        "contract research procurement"
+      ],
+      "sample_or_input": "Describe the research service and procurement requirements.",
+      "routes": [
+        {
+          "channel": "Procurement platform",
+          "mode": "remote_ui",
+          "requires": "Submit requirements through a buyer account or request platform access.",
+          "pricing": "Supplier proposal or contract.",
+          "sources": [
+            "https://www.scienceexchange.com/platform/integrations"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "scientist-com",
+      "name": "Scientist.com",
+      "fields": [
+        "sourcing network"
+      ],
+      "capabilities": [
+        "research procurement and supplier proposals"
+      ],
+      "sample_or_input": "Describe the research service and procurement requirements.",
+      "routes": [
+        {
+          "channel": "Procurement platform",
+          "mode": "remote_ui",
+          "requires": "Submit requirements through a buyer account or request platform access.",
+          "pricing": "Supplier proposal or contract.",
+          "sources": [
+            "https://www.scientist.com/press-releases/scientist-com-launches-agentic-ai-platform-for-research-procurement"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "sesame",
+      "name": "Synchrotron-light for Experimental Science and Applications in the Middle East",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://www.sesame.org.jo"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "sgs",
+      "name": "SGS",
+      "fields": [
+        "materials"
+      ],
+      "capabilities": [
+        "metallography",
+        "hardness",
+        "tensile testing"
+      ],
+      "sample_or_input": "Describe the specimen and required measurement.",
+      "routes": [
+        {
+          "channel": "Commercial testing inquiry",
+          "mode": "staff_quote",
+          "requires": "Confirm specimen, method, deliverables and receiving site with the operator.",
+          "pricing": "Quote required for the job.",
+          "sources": [
+            "https://www.sgs.com/en-ca/services/metallurgical-materials-testing-laboratory"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "siam-photon",
+      "name": "Siam Photon Laboratory",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://slri.or.th"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "skyfi",
+      "name": "SkyFi",
+      "fields": [
+        "earth observation",
+        "remote sensing"
+      ],
+      "capabilities": [
+        "satellite imagery",
+        "new observation tasking"
+      ],
+      "sample_or_input": "Specify observation area, time window, resolution and sensor requirements.",
+      "routes": [
+        {
+          "channel": "Supplier MCP",
+          "mode": "api",
+          "requires": "Requires an authorized supplier account and imagery terms.",
+          "pricing": "Provider quote for the acquisition.",
+          "sources": [
+            "https://skyfi.com/en/mcp"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "skynet",
+      "name": "Skynet Global Observatory",
+      "fields": [
+        "astronomy"
+      ],
+      "capabilities": [
+        "optical and radio telescope observations"
+      ],
+      "sample_or_input": "Specify the celestial target, observing window and required instrument.",
+      "routes": [
+        {
+          "channel": "Observation API",
+          "mode": "api",
+          "requires": "An observing account with access to a compatible telescope queue is required.",
+          "pricing": "Account credits or allocated telescope time.",
+          "sources": [
+            "https://docs.skynetgo.org/api-reference/",
+            "https://skynetgo.org/support/faqs"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "skywatch",
+      "name": "SkyWatch",
+      "fields": [
+        "earth observation",
+        "remote sensing"
+      ],
+      "capabilities": [
+        "satellite imagery",
+        "new observation tasking"
+      ],
+      "sample_or_input": "Specify observation area, time window, resolution and sensor requirements.",
+      "routes": [
+        {
+          "channel": "Supplier MCP",
+          "mode": "api",
+          "requires": "Requires an authorized supplier account and imagery terms.",
+          "pricing": "Provider quote for the acquisition.",
+          "sources": [
+            "https://docs.skywatch.com/docs/mcp/setup-guide/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "sls",
+      "name": "Swiss Light Source",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://www.psi.ch"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "solaris",
+      "name": "SOLARIS National Synchrotron Radiation Centre",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://synchrotron.uj.edu.pl"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "spring-8",
+      "name": "SPring-8",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://www.spring8.or.jp"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "ssls",
+      "name": "Singapore Synchrotron Light Source",
+      "fields": [
+        "photon science",
+        "materials"
+      ],
+      "capabilities": [
+        "synchrotron beamtime"
+      ],
+      "sample_or_input": "Submit a beamtime proposal describing the sample, method and required instrument.",
+      "routes": [
+        {
+          "channel": "User proposal portal",
+          "mode": "proposal",
+          "requires": "Use the facility-specific application linked in the APS worldwide directory. Confirm beamline and call availability.",
+          "pricing": "Allocation or facility-specific terms; confirm proprietary rates separately.",
+          "sources": [
+            "https://www.aps.anl.gov/node/16421",
+            "https://ssls.nus.edu.sg"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
       "id": "ssrl",
       "name": "Stanford Synchrotron Radiation Lightsource",
       "fields": [
@@ -455,6 +3176,54 @@
         }
       ],
       "reviewed_on": "2026-11-30"
+    },
+    {
+      "id": "testxchange",
+      "name": "testxchange",
+      "fields": [
+        "sourcing network"
+      ],
+      "capabilities": [
+        "testing and certification sourcing"
+      ],
+      "sample_or_input": "Describe the research service and procurement requirements.",
+      "routes": [
+        {
+          "channel": "Procurement platform",
+          "mode": "remote_ui",
+          "requires": "Submit requirements through a buyer account or request platform access.",
+          "pricing": "Supplier proposal or contract.",
+          "sources": [
+            "https://www.testxchange.com/b2b/lab-marketplace/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
+    },
+    {
+      "id": "unimib",
+      "name": "University of Milano-Bicocca, Department of Materials Science",
+      "fields": [
+        "materials"
+      ],
+      "capabilities": [
+        "materials characterization"
+      ],
+      "sample_or_input": "Specify the specimen, technique and required output.",
+      "routes": [
+        {
+          "channel": "Service request",
+          "mode": "staff_quote",
+          "requires": "Enterprise service inquiry by email. Confirm intake, shipping and terms for each sample.",
+          "pricing": "Check individual service listing and eligibility; confirm total with supplier.",
+          "sources": [
+            "https://www.mater.unimib.it/en/enterprise-services/consultancy-and-experimental-activity/materials-characterization"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-01"
     },
     {
       "id": "utah-aurora",
@@ -509,5 +3278,60 @@
       ],
       "reviewed_on": "2026-11-30"
     }
-  ]
+  ],
+  "revision": 2026120101,
+  "rosters": {
+    "nnci": {
+      "source": "https://nnci.net/sites/view-all",
+      "reviewed_on": "2026-12-01",
+      "lab_ids": [
+        "nnci-cns",
+        "nnci-cnf",
+        "nnci-ky-multiscale",
+        "nnci-manth",
+        "nnci-minic",
+        "nnci-mont",
+        "nnci-nanostanford",
+        "nnci-nci-sw",
+        "nnci-nnf",
+        "nnci-nni",
+        "nnci-rtnn",
+        "nnci-sdni",
+        "nnci-shyne-resource",
+        "nnci-senic",
+        "nnci-tnf",
+        "nnci-nanoearth"
+      ]
+    },
+    "aps-portals": {
+      "source": "https://www.aps.anl.gov/node/16421",
+      "reviewed_on": "2026-12-01",
+      "lab_ids": [
+        "als",
+        "aps",
+        "lnls",
+        "cls",
+        "chess",
+        "nsls-ii",
+        "ssrl",
+        "australian-synchrotron",
+        "alba",
+        "bessy-ii",
+        "desy",
+        "diamond",
+        "elettra",
+        "esrf",
+        "max-iv",
+        "solaris",
+        "sls",
+        "nsrrc",
+        "pal",
+        "photon-factory",
+        "siam-photon",
+        "ssls",
+        "spring-8",
+        "sesame"
+      ]
+    }
+  }
 }

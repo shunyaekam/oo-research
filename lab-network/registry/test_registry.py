@@ -46,3 +46,37 @@ class DirectoryTest(TestCase):
             cached = r.instruments('lco')
             self.assertTrue(cached['observed_at'])
             self.assertEqual(cached['status'], 'last_observation_provider_unavailable')
+
+
+class CoverageTest(TestCase):
+    def test_source_counts_and_resolvable_search(self):
+        from facilities import cpsc_snapshot, directory_coverage, facility_details, search_facilities
+        with mock.patch("facilities.catalog", return_value=(DATA,"bundled_snapshot")):
+            totals = directory_coverage()
+            self.assertEqual(totals["cpsc_registrations"], totals["cpsc_source_total"])
+            rows = cpsc_snapshot()["labs"]
+            self.assertEqual(len({r["id"] for r in rows}), len(rows))
+            self.assertEqual(sum(totals["cpsc_by_body"].values()), len(rows))
+            for roster in DATA["rosters"].values():
+                ids = roster["lab_ids"]
+                self.assertEqual(len(ids),len(set(ids)))
+                self.assertTrue(set(ids) <= {lab["id"] for lab in DATA["labs"]})
+            first = search_facilities("lead XRF","cpsc",limit=1)
+            self.assertGreater(first["count"],1)
+            second = search_facilities("lead XRF","cpsc",offset=first["next_offset"],limit=1)
+            self.assertNotEqual(first["results"][0]["id"],second["results"][0]["id"])
+            self.assertTrue(any("XRF" in s for s in facility_details(first["results"][0]["id"])["scopes"]))
+            sites = search_facilities("Germany calibration","element")
+            self.assertGreater(sites["count"],0)
+            self.assertTrue(all(s["country"]=="Germany" for s in sites["results"]))
+            self.assertEqual(search_facilities("",limit=1)["count"],len(rows)+totals["directory_entries"]+sum(totals["named_locations_by_supplier"].values()))
+
+    def test_published_snapshot_cannot_hide_newer_local_revision(self):
+        older = dict(DATA)
+        older.pop("revision")
+        with mock.patch.object(r,"fetch",return_value=json.dumps(older).encode()):
+            r.catalog.cache_clear()
+            try:
+                self.assertEqual(r.catalog(0)[1],"newer_bundled_snapshot")
+            finally:
+                r.catalog.cache_clear()

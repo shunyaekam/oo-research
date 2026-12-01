@@ -1,0 +1,277 @@
+"""Evidence and acquisition planning for a single physical specimen."""
+
+import asyncio
+from collections import Counter
+from datetime import datetime, timezone
+from decimal import Decimal
+from functools import reduce
+from hashlib import sha256
+import json
+from math import gcd
+from pathlib import Path
+import re
+from typing import Annotated, Literal
+from urllib.parse import quote
+
+import httpx
+from pydantic import Field
+from measurements import search_measurements
+from upstream import upstream_material_labs
+
+DATABASES = {
+    "Materials Project": (
+        "https://optimade.materialsproject.org/v1/structures",
+        "calculated structure",
+    ),
+    "Alexandria PBEsol": (
+        "https://alexandria.icams.rub.de/pbesol/v1/structures",
+        "calculated structure",
+    ),
+    "NIST JARVIS-DFT": (
+        "https://jarvis.nist.gov/optimade/jarvisdft/v1/structures",
+        "calculated structure",
+    ),
+    "NOMAD": (
+        "https://nomad-lab.eu/prod/v1/optimade/v1/structures",
+        "repository record; check original entry for method",
+    ),
+}
+ELEMENTS = set(
+    (
+        "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr "
+        "Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm "
+        "Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr "
+        "Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og"
+    ).split()
+)
+METHODS = {
+    "powder XRD": ("qualitative powder XRD", "X-ray diffraction"),
+    "thin-film GIXRD": ("GIXRD", "X-ray diffraction"),
+    "XRF": ("XRF", "X-ray fluorescence"),
+    "electron microscopy": ("electron microscopy", "electron microscopy"),
+    "infrared spectroscopy": ("infrared", "infrared spectroscopy"),
+    "thermal analysis": ("thermal", "thermal analysis"),
+    "mechanical testing": ("mechanical", "mechanical testing"),
+}
+Method = Literal[
+    "powder XRD",
+    "thin-film GIXRD",
+    "XRF",
+    "electron microscopy",
+    "infrared spectroscopy",
+    "thermal analysis",
+    "mechanical testing",
+]
+
+
+def reduced_formula(value):
+    terms = re.findall(r"([A-Z][a-z]?)([1-9][0-9]*)?", value)
+    if (
+        not 1 <= len(value) <= 64
+        or not terms
+        or "".join(e + n for e, n in terms) != value
+    ):
+        raise ValueError(
+            "Supply a plain chemical formula with integer counts, e.g. SiO2."
+        )
+    counts = Counter()
+    for element, number in terms:
+        if element not in ELEMENTS:
+            raise ValueError("Unrecognized element in formula.")
+        counts[element] += int(number or 1)
+    factor = reduce(gcd, counts.values())
+    return "".join(
+        e + (str(n // factor) if n // factor > 1 else "")
+        for e, n in sorted(counts.items())
+    )
+
+
+async def search_reference_structures(
+    formula: str, limit: Annotated[int, Field(ge=1, le=5)] = 2
+) -> dict:
+    """Find reference structures by exact reduced formula across four public OPTIMADE sources. Links give full records."""
+    normalized = reduced_formula(formula)
+    async with httpx.AsyncClient(timeout=8, follow_redirects=True) as client:
+
+        async def read(name, url, kind):
+            try:
+                params = {
+                    "filter": f'chemical_formula_reduced="{normalized}"',
+                    "page_limit": limit,
+                    "response_fields": "chemical_formula_reduced,chemical_formula_descriptive,nsites",
+                }
+                async with (
+                    asyncio.timeout(12),
+                    client.stream("GET", url, params=params) as response,
+                ):
+                    response.raise_for_status()
+                    payload = bytearray()
+                    async for chunk in response.aiter_bytes():
+                        payload.extend(chunk)
+                        if len(payload) > 4_000_000:
+                            raise ValueError("Response too large")
+                records = []
+                for item in json.loads(payload)["data"][:limit]:
+                    attrs = item["attributes"]
+                    if (
+                        item["type"] != "structures"
+                        or attrs["chemical_formula_reduced"] != normalized
+                    ):
+                        raise ValueError("Unexpected record for query")
+                    records.append(
+                        dict(
+                            id=item["id"],
+                            formula=attrs["chemical_formula_reduced"],
+                            sites=attrs.get("nsites"),
+                            raw_url=url + "/" + quote(str(item["id"]), safe=""),
+                        )
+                    )
+                return dict(provider=name, status="ok", evidence=kind, records=records)
+            except (
+                httpx.HTTPError,
+                TimeoutError,
+                ValueError,
+                KeyError,
+                TypeError,
+            ) as exc:
+                return dict(
+                    provider=name,
+                    status="unavailable",
+                    detail=type(exc).__name__,
+                    records=[],
+                )
+
+        sources = await asyncio.gather(
+            *(read(name, *params) for name, params in DATABASES.items())
+        )
+    return dict(
+        formula=normalized,
+        sources=sources,
+        checked_at=datetime.now(timezone.utc).isoformat(),
+    )
+
+
+async def plan_material_measurement(
+    decision: Annotated[str, Field(min_length=1, max_length=300)],
+    method: Method,
+    currency: Annotated[str, Field(pattern="^[A-Z]{3}$")] = "EUR",
+    budget: Annotated[float, Field(ge=0, allow_inf_nan=False)] = 250,
+    evidence_policy: Literal["fresh_specimen", "references_allowed"] = "fresh_specimen",
+    formula: str = "",
+) -> dict:
+    """For one specimen, compare sourced per-sample prices with budget, find more suppliers, and optionally check reference structures. Budget is in major currency units."""
+    if not decision.strip():
+        raise ValueError("State the decision this measurement will inform.")
+    query, upstream_method = METHODS[method]
+
+    async def candidates():
+        try:
+            result = await asyncio.wait_for(
+                upstream_material_labs(upstream_method, 3), timeout=12
+            )
+            return dict(
+                status="ok",
+                source="Physical Validation",
+                matches=result["total_matches"],
+                examples=result["companies"],
+            )
+        except (TimeoutError, ValueError):
+            return dict(status="unavailable", source="Physical Validation")
+
+    want_refs = evidence_policy == "references_allowed" and bool(formula)
+    if want_refs:
+        suppliers, refs = await asyncio.gather(
+            candidates(), search_reference_structures(formula, 1)
+        )
+    else:
+        suppliers, refs = await candidates(), None
+    listing = search_measurements(query, currency, "sample", True, limit=5)
+    choices = []
+    for r in listing["measurements"]:
+        p = r["price"]
+        base = Decimal(str(r["listed_low_with_disclosed_fees"]))
+        extra = Decimal(str((p["additional_mandatory_fee"] or {}).get("amount", 0)))
+        high = (
+            float(Decimal(str(p["high"])) + extra)
+            if p.get("high") is not None
+            else None
+        )
+        choices.append(
+            dict(
+                supplier=listing["providers"][r["provider"]]["name"],
+                service=r["name"],
+                low=float(base),
+                high=high,
+                tax=p["tax"],
+                turnaround=r["turnaround"],
+                source=r["source"],
+                intake=listing["providers"][r["provider"]]["access"],
+                budget_check="listed minimum exceeds cap"
+                if base > Decimal(str(budget))
+                else "requires all-in quote",
+            )
+        )
+    has_refs = bool(refs and any(s["records"] for s in refs["sources"]))
+    if has_refs:
+        next_step = "Inspect the reference records for the competing phases. If they cannot settle the decision, request a specimen-specific quote."
+    elif any(x["budget_check"] == "requires all-in quote" for x in choices):
+        next_step = "Get a binding delivered quote and confirm method, specimen handling, raw files and turnaround with the shortlisted lab."
+    elif choices:
+        next_step = "The listed minima exceed the cap. Seek another quote or revisit the budget before booking."
+    else:
+        next_step = "Obtain a per-sample quote from a compatible supplier. No comparable published price was found for this method and currency."
+    return dict(
+        decision=decision,
+        method=method,
+        evidence_policy=evidence_policy,
+        reference_structures=refs,
+        currency=currency,
+        budget=budget,
+        indicative_prices=choices,
+        price_basis=listing["pricing_basis"],
+        additional_supplier_search=suppliers,
+        next_step=next_step,
+        spent=0,
+        quote_request=dict(
+            status="draft",
+            sample_count=1,
+            decision=decision,
+            method=method,
+            maximum_delivered_price=dict(amount=budget, currency=currency),
+            supplier_to_confirm=[
+                "specimen and handling requirements",
+                "fitness for the decision",
+                "raw data, units, calibration and detection limits",
+                "all-in price including preparation, tax and freight",
+                "turnaround from sample receipt",
+            ],
+            candidate_services=[r["source"] for r in choices],
+        ),
+    )
+
+
+def replay_reference_quantum(include_shots: bool = False) -> dict:
+    """Return the beta's recorded IBM hardware receipt and verify the ordered data before reporting it."""
+    path = (
+        Path(__file__).resolve().parents[1] / "evidence/quantum/kingston-bell-256.json"
+    )
+    data = json.loads(path.read_text())
+    shots = data["raw_shots"]
+    if (
+        len(shots) != data["request"]["shots"]
+        or dict(Counter(shots)) != data["counts"]
+        or sha256(("\n".join(shots) + "\n").encode()).hexdigest() != data["raw_sha256"]
+    ):
+        raise ValueError("Hardware receipt verification failed.")
+    if not include_shots:
+        del data["raw_shots"]
+    return dict(
+        evidence_type="previous physical acquisition", verified=True, receipt=data
+    )
+
+
+BETA_TOOLS = (
+    plan_material_measurement,
+    search_reference_structures,
+    replay_reference_quantum,
+)

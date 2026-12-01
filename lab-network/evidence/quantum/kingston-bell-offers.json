@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-12-01T00:03:12.070075+00:00",
+  "currency": "USD",
+  "offers": [
+    {
+      "provider": "ibm",
+      "device": "ibm_kingston",
+      "qpu_usd": 0,
+      "offer_type": "free_allocation",
+      "price_source": "https://quantum.cloud.ibm.com/docs/en/guides/plans-overview",
+      "terms": "Uses the host's limited Open Plan quota.",
+      "submission": "enabled"
+    },
+    {
+      "provider": "rigetti",
+      "device": "Cepheus-1-108Q",
+      "arn": "arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q",
+      "qpu_usd": 0.4088,
+      "offer_type": "tariff_estimate",
+      "tariff_reviewed_on": "2026-11-30",
+      "price_source": "https://aws.amazon.com/braket/pricing/",
+      "terms": "On-demand QPU fee only. Ancillary charges and taxes depend on the account.",
+      "submission": "estimate_only"
+    }
+  ],
+  "unavailable": []
+}

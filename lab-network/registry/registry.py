@@ -13,7 +13,7 @@ PUBLIC = "https://research.shunyaekam.com/lab-network/registry/catalog.json"
 BR = "https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.md"
 LCO = "https://observe.lco.global/api/instruments/"
 BR_LABS = {"aqt", "ionq", "iqm", "quera", "rigetti"}
-MODES = {"api", "provider_sdk", "proposal", "staff_quote", "remote_ui", "prospective"}
+MODES = {"api", "provider_sdk", "proposal", "staff_quote", "remote_ui", "prospective", "facility_intake"}
 
 
 def fetch(url):
@@ -61,10 +61,14 @@ def check(doc):
 
 @lru_cache(maxsize=1)
 def catalog(bucket):
+    bundled = check(json.loads((HERE / "catalog.json").read_text()))
     try:
-        return check(json.loads(fetch(PUBLIC))), "public_registry"
+        published = check(json.loads(fetch(PUBLIC)))
+        if published.get("revision", 0) < bundled.get("revision", 0):
+            return bundled, "newer_bundled_snapshot"
+        return published, "public_registry"
     except (OSError, ValueError, TypeError, KeyError):
-        return check(json.loads((HERE / "catalog.json").read_text())), "bundled_snapshot"
+        return bundled, "bundled_snapshot"
 
 
 def search(query="", mode=""):

@@ -1,0 +1,3687 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "booking": "discovery_only",
+  "providers": {
+    "measurlabs": {
+      "name": "Measurlabs",
+      "access": "Organization requests an offer and ships an agreed sample. Orders and reports are available in its portal.",
+      "source": "https://measurlabs.com/about/"
+    },
+    "aps": {
+      "name": "Argonne Advanced Photon Source",
+      "access": "Facility approval required. Remote and mail-in modes are published for individual beamlines. Current availability unknown.",
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory"
+    },
+    "mineralanalytik": {
+      "name": "Mineralanalytik",
+      "access": "Mail-in mineral analysis. Posted checkout terms apply to EU customers; other customers request an invoice. Confirm ordering with the operator. Shipping is additional as applicable.",
+      "source": "https://mineralanalytik.de/en/xrd-powder-diffraction"
+    },
+    "isgs": {
+      "name": "Illinois State Geological Survey, XRD/XRF laboratory",
+      "access": "Agree scope with lab manager before mailing samples. External billing registration required.",
+      "source": "https://geochemistry.isgs.illinois.edu/labs/xrd-xrf-materials-characterization-laboratory/"
+    },
+    "unimib": {
+      "name": "University of Milano-Bicocca, Department of Materials Science",
+      "access": "Enterprise service inquiry by email. Confirm intake, shipping and terms for each sample.",
+      "source": "https://www.mater.unimib.it/en/enterprise-services/consultancy-and-experimental-activity/materials-characterization"
+    }
+  },
+  "measurements": [
+    {
+      "id": "aps/1-BM-B,C",
+      "provider": "aps",
+      "name": "APS 1-BM-B,C",
+      "fields": [
+        "Optics testing",
+        "Detector testing",
+        "Topography",
+        "Wavefront Interferometry",
+        "Coherence Measurements"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/1-ID-B,C,E",
+      "provider": "aps",
+      "name": "APS 1-ID-B,C,E",
+      "fields": [
+        "High-energy x-ray diffraction",
+        "Tomography",
+        "Small-angle x-ray scattering",
+        "Fluorescence spectroscopy",
+        "Pair distribution function",
+        "Phase contrast imaging"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/10-BM-B",
+      "provider": "aps",
+      "name": "APS 10-BM-B",
+      "fields": [
+        "X-ray absorption fine structure",
+        "Time-resolved x-ray absorption fine structure",
+        "Microfluorescence"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote",
+        "Mail-in"
+      ],
+      "operator_group": "MR-CAT"
+    },
+    {
+      "id": "aps/10-ID-B",
+      "provider": "aps",
+      "name": "APS 10-ID-B",
+      "fields": [
+        "X-ray absorption fine structure",
+        "Time-resolved x-ray absorption fine structure",
+        "Microfluorescence",
+        "X-ray photoemission spectroscopy",
+        "X-ray emission spectroscopy"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote",
+        "Mail-in"
+      ],
+      "operator_group": "MR-CAT"
+    },
+    {
+      "id": "aps/11-BM-B",
+      "provider": "aps",
+      "name": "APS 11-BM-B",
+      "fields": [
+        "Powder diffraction"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote",
+        "Mail-in"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/11-ID-B",
+      "provider": "aps",
+      "name": "APS 11-ID-B",
+      "fields": [
+        "X-ray total scattering, pair distribution function (PDF)",
+        "High-energy x-ray diffraction",
+        "Grazing incidence diffraction"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/11-ID-C",
+      "provider": "aps",
+      "name": "APS 11-ID-C",
+      "fields": [
+        "High-energy x-ray diffraction",
+        "Diffuse x-ray scattering",
+        "X-ray total scattering, pair distribution function (PDF)",
+        "Grazing incidence diffraction"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/12-BM-B",
+      "provider": "aps",
+      "name": "APS 12-BM-B",
+      "fields": [
+        "X-ray absorption fine structure",
+        "Small-angle x-ray scattering",
+        "Wide-angle x-ray scattering"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote",
+        "Mail-in"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/12-ID-B",
+      "provider": "aps",
+      "name": "APS 12-ID-B",
+      "fields": [
+        "Small-angle x-ray scattering",
+        "Grazing incidence small-angle scattering",
+        "Wide-angle x-ray scattering",
+        "Grazing incidence diffraction"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/13-ID-E",
+      "provider": "aps",
+      "name": "APS 13-ID-E",
+      "fields": [
+        "Micro x-ray absorption fine structure",
+        "Microdiffraction",
+        "Fluorescence spectroscopy",
+        "Microfluorescence"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote"
+      ],
+      "operator_group": "GSECARS"
+    },
+    {
+      "id": "aps/16-BM-B,D",
+      "provider": "aps",
+      "name": "APS 16-BM-B,D",
+      "fields": [
+        "High-pressure multi-anvil press",
+        "High-pressure diamond anvil cell - single crystal",
+        "White Laue Single Crystal Diffraction",
+        "Radiography",
+        "Pair distribution function",
+        "Microdiffraction",
+        "Tomography"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote"
+      ],
+      "operator_group": "HPCAT-XSD"
+    },
+    {
+      "id": "aps/16-ID-B",
+      "provider": "aps",
+      "name": "APS 16-ID-B",
+      "fields": [
+        "Microdiffraction",
+        "High-pressure diamond anvil cell",
+        "High-pressure diamond anvil cell - single crystal"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote"
+      ],
+      "operator_group": "HPCAT-XSD"
+    },
+    {
+      "id": "aps/16-ID-D,E",
+      "provider": "aps",
+      "name": "APS 16-ID-D,E",
+      "fields": [
+        "High pressure x-ray Raman spectroscopy",
+        "High pressure x-ray non-resonant and resonant emission",
+        "High-pressure diamond anvil cell",
+        "Inelastic x-ray scattering (1 eV resolution)",
+        "X-ray absorption fine structure"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote"
+      ],
+      "operator_group": "HPCAT-XSD"
+    },
+    {
+      "id": "aps/17-BM-B",
+      "provider": "aps",
+      "name": "APS 17-BM-B",
+      "fields": [
+        "Powder diffraction",
+        "X-ray total scattering, pair distribution function (PDF)"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote",
+        "Mail-in"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/2-ID-D",
+      "provider": "aps",
+      "name": "APS 2-ID-D",
+      "fields": [
+        "X-ray fluorescence micro/nanoprobe",
+        "X-ray fluorescence microscopy (XFM)",
+        "X-ray fluorescence tomography",
+        "Ptychography",
+        "X-ray absorption near-edge structure"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote",
+        "Mail-in"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/20-BM-B",
+      "provider": "aps",
+      "name": "APS 20-BM-B",
+      "fields": [
+        "X-ray absorption fine structure"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote",
+        "Mail-in"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/25-ID-C",
+      "provider": "aps",
+      "name": "APS 25-ID-C",
+      "fields": [
+        "X-ray absorption fine structure",
+        "Microfluorescence",
+        "X-ray emission spectroscopy",
+        "Micro x-ray absorption fine structure"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote",
+        "Mail-in"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/25-ID-D,E",
+      "provider": "aps",
+      "name": "APS 25-ID-D,E",
+      "fields": [
+        "X-ray Raman scattering",
+        "Time-resolved x-ray absorption fine structure",
+        "Time-resolved x-ray scattering",
+        "Inelastic x-ray scattering (1 eV resolution)"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote",
+        "Mail-in"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/26-ID-C",
+      "provider": "aps",
+      "name": "APS 26-ID-C",
+      "fields": [
+        "Ptychography",
+        "Nanodiffraction",
+        "Coherent x-ray scattering",
+        "X-ray fluorescence microscopy (XFM)"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote",
+        "Mail-in"
+      ],
+      "operator_group": "CNM/XSD"
+    },
+    {
+      "id": "aps/29-ID-C,D",
+      "provider": "aps",
+      "name": "APS 29-ID-C,D",
+      "fields": [
+        "Angle-resolved photoemission spectroscopy (ARPES)",
+        "Resonant soft x-ray scattering (RSXS)",
+        "Magnetic circular dichroism",
+        "X-ray magnetic linear dichroism"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/33-ID-C",
+      "provider": "aps",
+      "name": "APS 33-ID-C",
+      "fields": [
+        "Ptychography",
+        "X-ray fluorescence microscopy (XFM)",
+        "Tomography"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/4-ID-B,G,H",
+      "provider": "aps",
+      "name": "APS 4-ID-B,G,H",
+      "fields": [
+        "Magnetic circular dichroism",
+        "Magnetic x-ray scattering",
+        "High pressure resonant/magnetic scattering",
+        "Dichroic ptychography",
+        "High pressure x-ray magnetic circular dichroism",
+        "X-ray linear dichroism"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/5-BM-B",
+      "provider": "aps",
+      "name": "APS 5-BM-B",
+      "fields": [
+        "X-ray absorption fine structure",
+        "High-energy x-ray diffraction",
+        "General diffraction",
+        "X-ray absorption near-edge structure"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Mail-in"
+      ],
+      "operator_group": "DND-CAT"
+    },
+    {
+      "id": "aps/5-ID-B,C,D",
+      "provider": "aps",
+      "name": "APS 5-ID-B,C,D",
+      "fields": [
+        "Powder diffraction",
+        "X-ray standing waves",
+        "X-ray optics development/techniques",
+        "Small-angle x-ray scattering",
+        "Surface diffraction",
+        "X-ray reflectivity",
+        "Wide-angle x-ray scattering"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Mail-in"
+      ],
+      "operator_group": "DND-CAT"
+    },
+    {
+      "id": "aps/6-ID-B,C",
+      "provider": "aps",
+      "name": "APS 6-ID-B,C",
+      "fields": [
+        "Magnetic x-ray scattering",
+        "Anomalous and resonant scattering",
+        "General diffraction",
+        "Grazing incidence diffraction"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/6-ID-D",
+      "provider": "aps",
+      "name": "APS 6-ID-D",
+      "fields": [
+        "High-energy x-ray diffraction",
+        "Pair distribution function",
+        "3D Pair distribution function (3D-PDF)",
+        "Powder diffraction"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/7-ID-B,C,D",
+      "provider": "aps",
+      "name": "APS 7-ID-B,C,D",
+      "fields": [
+        "Time-resolved x-ray scattering",
+        "Nano-imaging",
+        "Wide-angle x-ray scattering",
+        "Surface diffraction"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/8-BM-B",
+      "provider": "aps",
+      "name": "APS 8-BM-B",
+      "fields": [
+        "Fluorescence spectroscopy"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Mail-in"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "aps/9-BM-B,C",
+      "provider": "aps",
+      "name": "APS 9-BM-B,C",
+      "fields": [
+        "X-ray absorption fine structure",
+        "X-ray absorption near-edge structure"
+      ],
+      "source": "https://www.aps.anl.gov/Beamlines/Beamline-Directory",
+      "price": null,
+      "turnaround": null,
+      "access": [
+        "Remote",
+        "Mail-in"
+      ],
+      "operator_group": "XSD"
+    },
+    {
+      "id": "isgs/16clay",
+      "provider": "isgs",
+      "name": "Clay fraction under 16 µm XRD",
+      "fields": [
+        "geological materials",
+        "X-ray diffraction"
+      ],
+      "source": "https://geochemistry.isgs.illinois.edu/labs/xrd-xrf-materials-characterization-laboratory/pricing-billing-and-payment/",
+      "price": {
+        "currency": "USD",
+        "unit": "sample",
+        "low": 102,
+        "high": 102,
+        "kind": "external_rate",
+        "additional_mandatory_fee": null,
+        "tax": "unspecified"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "isgs/2clay",
+      "provider": "isgs",
+      "name": "Clay fraction under 2 µm XRD",
+      "fields": [
+        "geological materials",
+        "X-ray diffraction"
+      ],
+      "source": "https://geochemistry.isgs.illinois.edu/labs/xrd-xrf-materials-characterization-laboratory/pricing-billing-and-payment/",
+      "price": {
+        "currency": "USD",
+        "unit": "sample",
+        "low": 113,
+        "high": 113,
+        "kind": "external_rate",
+        "additional_mandatory_fee": null,
+        "tax": "unspecified"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "isgs/mbp",
+      "provider": "isgs",
+      "name": "McCrone bulk powder XRD",
+      "fields": [
+        "geological materials",
+        "X-ray diffraction"
+      ],
+      "source": "https://geochemistry.isgs.illinois.edu/labs/xrd-xrf-materials-characterization-laboratory/pricing-billing-and-payment/",
+      "price": {
+        "currency": "USD",
+        "unit": "sample",
+        "low": 125,
+        "high": 125,
+        "kind": "external_rate",
+        "additional_mandatory_fee": null,
+        "tax": "unspecified"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "isgs/xbp",
+      "provider": "isgs",
+      "name": "Bulk powder XRD",
+      "fields": [
+        "geological materials",
+        "X-ray diffraction"
+      ],
+      "source": "https://geochemistry.isgs.illinois.edu/labs/xrd-xrf-materials-characterization-laboratory/pricing-billing-and-payment/",
+      "price": {
+        "currency": "USD",
+        "unit": "sample",
+        "low": 88,
+        "high": 88,
+        "kind": "external_rate",
+        "additional_mandatory_fee": null,
+        "tax": "unspecified"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "isgs/xrf-pellet",
+      "provider": "isgs",
+      "name": "Pressed pellet XRF",
+      "fields": [
+        "geological materials",
+        "X-ray fluorescence"
+      ],
+      "source": "https://geochemistry.isgs.illinois.edu/labs/xrd-xrf-materials-characterization-laboratory/pricing-billing-and-payment/",
+      "price": {
+        "currency": "USD",
+        "unit": "sample",
+        "low": 373,
+        "high": 373,
+        "kind": "external_rate",
+        "additional_mandatory_fee": null,
+        "tax": "unspecified"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "isgs/xrf-powder",
+      "provider": "isgs",
+      "name": "Powder or liquid XRF",
+      "fields": [
+        "geological materials",
+        "X-ray fluorescence"
+      ],
+      "source": "https://geochemistry.isgs.illinois.edu/labs/xrd-xrf-materials-characterization-laboratory/pricing-billing-and-payment/",
+      "price": {
+        "currency": "USD",
+        "unit": "sample",
+        "low": 148,
+        "high": 148,
+        "kind": "external_rate",
+        "additional_mandatory_fee": null,
+        "tax": "unspecified"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "isgs/xrf-solid",
+      "provider": "isgs",
+      "name": "Bulk solid XRF",
+      "fields": [
+        "geological materials",
+        "X-ray fluorescence"
+      ],
+      "source": "https://geochemistry.isgs.illinois.edu/labs/xrd-xrf-materials-characterization-laboratory/pricing-billing-and-payment/",
+      "price": {
+        "currency": "USD",
+        "unit": "sample",
+        "low": 130,
+        "high": 130,
+        "kind": "external_rate",
+        "additional_mandatory_fee": null,
+        "tax": "unspecified"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/4-point-probe-method--resistivity--conductivity-measurement",
+      "provider": "measurlabs",
+      "name": "Resistivity and conductivity by 4-point probe method",
+      "fields": [
+        "electrical properties"
+      ],
+      "source": "https://measurlabs.com/products/4-point-probe-method--resistivity--conductivity-measurement/",
+      "price": null,
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/aes-auger-electron-spectroscopy",
+      "provider": "measurlabs",
+      "name": "AES measurement",
+      "fields": [
+        "metals and minerals"
+      ],
+      "source": "https://measurlabs.com/products/aes-auger-electron-spectroscopy/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 438,
+        "high": 960,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/afm-surface-imaging",
+      "provider": "measurlabs",
+      "name": "AFM surface imaging",
+      "fields": [
+        "microscopy"
+      ],
+      "source": "https://measurlabs.com/products/afm-surface-imaging/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 220,
+        "high": 349,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/afm-surface-roughness",
+      "provider": "measurlabs",
+      "name": "AFM surface roughness measurement",
+      "fields": [
+        "microscopy"
+      ],
+      "source": "https://measurlabs.com/products/afm-surface-roughness/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 220,
+        "high": 349,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/air-jet-sieve-method-for-particle-size-analysis",
+      "provider": "measurlabs",
+      "name": "Particle size distribution with the air jet sieve method",
+      "fields": [
+        "microscopy",
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/air-jet-sieve-method-for-particle-size-analysis/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 235,
+        "high": 235,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/air-permeance-paper-board",
+      "provider": "measurlabs",
+      "name": "Air permeability of paper or board",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/air-permeance-paper-board/",
+      "price": null,
+      "turnaround": "4 – 5 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/artificial-weathering-uv-chamber",
+      "provider": "measurlabs",
+      "name": "Artificial weathering in fluorescent UV chamber according to ASTM G154",
+      "fields": [
+        "building materials"
+      ],
+      "source": "https://measurlabs.com/products/artificial-weathering-uv-chamber/",
+      "price": null,
+      "turnaround": "8 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/asbestos-in-material-samples",
+      "provider": "measurlabs",
+      "name": "Asbestos in material samples (toys, construction products, etc.)",
+      "fields": [
+        "microscopy"
+      ],
+      "source": "https://measurlabs.com/products/asbestos-in-material-samples/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 145,
+        "high": 145,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/astm-d877-dielectric-breakdown-voltage-of-insulating-liquids",
+      "provider": "measurlabs",
+      "name": "Dielectric breakdown voltage of insulating liquids",
+      "fields": [
+        "electrical properties"
+      ],
+      "source": "https://measurlabs.com/products/astm-d877-dielectric-breakdown-voltage-of-insulating-liquids/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 209,
+        "high": 209,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/bet-specific-surface-area-pore-size",
+      "provider": "measurlabs",
+      "name": "Specific surface area + pore size analysis",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/bet-specific-surface-area-pore-size/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 163,
+        "high": 361,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/biochar-basic-quality-analysis",
+      "provider": "measurlabs",
+      "name": "Biochar: basic quality analysis",
+      "fields": [
+        "thermal analysis"
+      ],
+      "source": "https://measurlabs.com/products/biochar-basic-quality-analysis/",
+      "price": null,
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/broad-ion-beam-bib-preparation",
+      "provider": "measurlabs",
+      "name": "Broad Ion Beam (BIB) sample preparation",
+      "fields": [
+        "microscopy"
+      ],
+      "source": "https://measurlabs.com/products/broad-ion-beam-bib-preparation/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 176,
+        "high": 371,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/bulk-voc-from-powder-sample",
+      "provider": "measurlabs",
+      "name": "Volatile organic compound (VOC) emissions from solids and liquids",
+      "fields": [
+        "building materials"
+      ],
+      "source": "https://measurlabs.com/products/bulk-voc-from-powder-sample/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 409,
+        "high": 409,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/capillary-flow-porometry-of-hollow-fibretubular",
+      "provider": "measurlabs",
+      "name": "Capillary flow porometry (CFP) measurement",
+      "fields": [
+        "rheology"
+      ],
+      "source": "https://measurlabs.com/products/capillary-flow-porometry-of-hollow-fibretubular/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 478,
+        "high": 478,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/cement-heat-of-hydration",
+      "provider": "measurlabs",
+      "name": "EN 196-11: Cement heat of hydration",
+      "fields": [
+        "thermal analysis"
+      ],
+      "source": "https://measurlabs.com/products/cement-heat-of-hydration/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 451,
+        "high": 451,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/charpy-impact-test-for-metals",
+      "provider": "measurlabs",
+      "name": "Charpy impact test for metals by ISO 148",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/charpy-impact-test-for-metals/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 99,
+        "high": 300,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/cleanliness-of-automotive-components--vda-191--iso-16232",
+      "provider": "measurlabs",
+      "name": "Cleanliness of automotive components according to VDA 19.1 and ISO 16232",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/cleanliness-of-automotive-components--vda-191--iso-16232/",
+      "price": null,
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/compression-strength-of-plastics",
+      "provider": "measurlabs",
+      "name": "Compression strength of plastics",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/compression-strength-of-plastics/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 220,
+        "high": 220,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/conductive-afm-c-afm-measurement",
+      "provider": "measurlabs",
+      "name": "C-AFM measurement",
+      "fields": [
+        "electrical properties"
+      ],
+      "source": "https://measurlabs.com/products/conductive-afm-c-afm-measurement/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 260,
+        "high": 450,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/constant-cold-temperature-or-dry-heat-testing",
+      "provider": "measurlabs",
+      "name": "Constant cold temperature or dry heat testing",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/constant-cold-temperature-or-dry-heat-testing/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 185,
+        "high": 282,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/contact-angle",
+      "provider": "measurlabs",
+      "name": "Contact angle and surface energy",
+      "fields": [
+        "surface characterization"
+      ],
+      "source": "https://measurlabs.com/products/contact-angle/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 90,
+        "high": 240,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/creep-and-stress-rupture-of-metals-by-iso-204-and-astm-e139",
+      "provider": "measurlabs",
+      "name": "Creep and stress rupture testing of metals (ISO 204, ASTM E139)",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/creep-and-stress-rupture-of-metals-by-iso-204-and-astm-e139/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 89,
+        "high": null,
+        "kind": "starting_at",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/cryo-sem-edx-imaging",
+      "provider": "measurlabs",
+      "name": "Cryo-SEM-EDX imaging",
+      "fields": [
+        "microscopy"
+      ],
+      "source": "https://measurlabs.com/products/cryo-sem-edx-imaging/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 428,
+        "high": 658,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/crystallographic-structure-analysis-with-ebsd",
+      "provider": "measurlabs",
+      "name": "Crystallographic structure analysis with EBSD",
+      "fields": [
+        "microscopy"
+      ],
+      "source": "https://measurlabs.com/products/crystallographic-structure-analysis-with-ebsd/",
+      "price": null,
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/dielectric-constant-relative-permittivity",
+      "provider": "measurlabs",
+      "name": "Dielectric constant (relative permittivity)",
+      "fields": [
+        "electrical properties"
+      ],
+      "source": "https://measurlabs.com/products/dielectric-constant-relative-permittivity/",
+      "price": null,
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/dielectric-strength-measurement-for-plastics",
+      "provider": "measurlabs",
+      "name": "Dielectric strength of plastics",
+      "fields": [
+        "electrical properties"
+      ],
+      "source": "https://measurlabs.com/products/dielectric-strength-measurement-for-plastics/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 459,
+        "high": 1159,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "4 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/dishwasher-safe-test-rapid-test-for-ceramics",
+      "provider": "measurlabs",
+      "name": "Rapid dishwasher-safe test for ceramics",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/dishwasher-safe-test-rapid-test-for-ceramics/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 235,
+        "high": 235,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/droplet-size-analysis-of-sprays-and-aerosols",
+      "provider": "measurlabs",
+      "name": "Droplet size analysis for sprays",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/droplet-size-analysis-of-sprays-and-aerosols/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 490,
+        "high": 1128,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/dsc-thermal-characterisation",
+      "provider": "measurlabs",
+      "name": "Thermal characterization with DSC",
+      "fields": [
+        "thermal analysis"
+      ],
+      "source": "https://measurlabs.com/products/dsc-thermal-characterisation/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 267,
+        "high": 267,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/dustiness-of-bulk-materials-according-to-en-15051-2",
+      "provider": "measurlabs",
+      "name": "Dustiness of bulk materials according to EN 15051-2",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/dustiness-of-bulk-materials-according-to-en-15051-2/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 1397,
+        "high": 1597,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 – 4 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/dynamic-mechanical-analysis-dma",
+      "provider": "measurlabs",
+      "name": "Dynamic mechanical analysis (DMA)",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/dynamic-mechanical-analysis-dma/",
+      "price": null,
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/eddy-current-testing-for-electrical-conductivity-measurement",
+      "provider": "measurlabs",
+      "name": "Electrical conductivity by eddy current",
+      "fields": [
+        "electrical properties"
+      ],
+      "source": "https://measurlabs.com/products/eddy-current-testing-for-electrical-conductivity-measurement/",
+      "price": null,
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/electrochemical-capacitance-voltage-ecv-profiling--laboratory-service",
+      "provider": "measurlabs",
+      "name": "Electrochemical capacitance voltage profiling",
+      "fields": [
+        "electrical properties"
+      ],
+      "source": "https://measurlabs.com/products/electrochemical-capacitance-voltage-ecv-profiling--laboratory-service/",
+      "price": null,
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/en-12086-water-vapor-transmission-properties-of-thermal-insulation-products",
+      "provider": "measurlabs",
+      "name": "EN 12086: Water vapor transmission properties of thermal insulation products",
+      "fields": [
+        "building materials"
+      ],
+      "source": "https://measurlabs.com/products/en-12086-water-vapor-transmission-properties-of-thermal-insulation-products/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 315,
+        "high": 690,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/en-14372-child-cutlery-feeding-utensil-physical-mechanical-properties",
+      "provider": "measurlabs",
+      "name": "Children's cutlery and feeding utensils – Physical and mechanical properties by EN 14372",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/en-14372-child-cutlery-feeding-utensil-physical-mechanical-properties/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 650,
+        "high": 650,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "6 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/en-1604-dimensional-stability-of-thermal-insulation-products",
+      "provider": "measurlabs",
+      "name": "EN 1604: Dimensional stability under specified temperature and humidity conditions",
+      "fields": [
+        "building materials"
+      ],
+      "source": "https://measurlabs.com/products/en-1604-dimensional-stability-of-thermal-insulation-products/",
+      "price": null,
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/en-16516-voc-emissions-from-construction-materials",
+      "provider": "measurlabs",
+      "name": "EN 16516: VOC emissions from construction materials",
+      "fields": [
+        "building materials"
+      ],
+      "source": "https://measurlabs.com/products/en-16516-voc-emissions-from-construction-materials/",
+      "price": null,
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/environmental-sem--esem-imaging-service",
+      "provider": "measurlabs",
+      "name": "Environmental scanning electron microscopy (ESEM) imaging",
+      "fields": [
+        "microscopy"
+      ],
+      "source": "https://measurlabs.com/products/environmental-sem--esem-imaging-service/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 625,
+        "high": 750,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/extrusion-moulded-plastics-tensile-test",
+      "provider": "measurlabs",
+      "name": "Tensile properties of rigid plastics by ISO 527-2",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/extrusion-moulded-plastics-tensile-test/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 210,
+        "high": 210,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "1 week after receiving the sample"
+    },
+    {
+      "id": "measurlabs/focused-ion-beam-fib-preparation",
+      "provider": "measurlabs",
+      "name": "Focused ion beam (FIB) preparation",
+      "fields": [
+        "microscopy"
+      ],
+      "source": "https://measurlabs.com/products/focused-ion-beam-fib-preparation/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 589,
+        "high": 1228,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/folding-endurance-paper-board",
+      "provider": "measurlabs",
+      "name": "Folding endurance of paper and board",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/folding-endurance-paper-board/",
+      "price": null,
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/freezer-safe-test",
+      "provider": "measurlabs",
+      "name": "Freezer-safe test",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/freezer-safe-test/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 158,
+        "high": 158,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/friction-coefficient-plastic-film",
+      "provider": "measurlabs",
+      "name": "Coefficient of friction of plastic films",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/friction-coefficient-plastic-film/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 503,
+        "high": 503,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/gd-oes",
+      "provider": "measurlabs",
+      "name": "GD-OES measurement",
+      "fields": [
+        "semiconductors"
+      ],
+      "source": "https://measurlabs.com/products/gd-oes/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 465,
+        "high": 721,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/gdd--gvd-analysis-for-optical-films",
+      "provider": "measurlabs",
+      "name": "Group delay dispersion (GDD) and group velocity dispersion (GVD)",
+      "fields": [
+        "semiconductors"
+      ],
+      "source": "https://measurlabs.com/products/gdd--gvd-analysis-for-optical-films/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 496,
+        "high": 1499,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "5 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/gixrd-thin-film",
+      "provider": "measurlabs",
+      "name": "GI-XRD of thin films",
+      "fields": [
+        "semiconductors"
+      ],
+      "source": "https://measurlabs.com/products/gixrd-thin-film/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 183,
+        "high": 271,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/grain-size-analysis--sieve-method",
+      "provider": "measurlabs",
+      "name": "Grain size distribution with sieve analysis",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/grain-size-analysis--sieve-method/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 89,
+        "high": 189,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/hall-effect-analysis",
+      "provider": "measurlabs",
+      "name": "Hall effect analysis",
+      "fields": [
+        "electrical properties"
+      ],
+      "source": "https://measurlabs.com/products/hall-effect-analysis/",
+      "price": null,
+      "turnaround": "5 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/hdt-heat-deflection-temperature-plastic",
+      "provider": "measurlabs",
+      "name": "Heat Deflection Temperature (HDT) of plastics",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/hdt-heat-deflection-temperature-plastic/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 275,
+        "high": 275,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/horizontal-impact-corrugated-cardboard-packaging",
+      "provider": "measurlabs",
+      "name": "Horizontal impact test for corrugated cardboard",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/horizontal-impact-corrugated-cardboard-packaging/",
+      "price": null,
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/hot-stage-microscopy",
+      "provider": "measurlabs",
+      "name": "Hot-stage microscopy (HSM)",
+      "fields": [
+        "microscopy"
+      ],
+      "source": "https://measurlabs.com/products/hot-stage-microscopy/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 510,
+        "high": 750,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/icp-ms-analysis-of-geological-samples-aqua-regia-digestion",
+      "provider": "measurlabs",
+      "name": "Elemental analysis of geological sample with ICP-MS (aqua regia digestion)",
+      "fields": [
+        "building materials",
+        "metals and minerals"
+      ],
+      "source": "https://measurlabs.com/products/icp-ms-analysis-of-geological-samples-aqua-regia-digestion/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 158,
+        "high": 158,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/icp-ms-analysis-of-geological-samples-four-acid-digestion",
+      "provider": "measurlabs",
+      "name": "Elemental analysis of geological samples with ICP-MS (four acid digestion)",
+      "fields": [
+        "building materials",
+        "metals and minerals"
+      ],
+      "source": "https://measurlabs.com/products/icp-ms-analysis-of-geological-samples-four-acid-digestion/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 95,
+        "high": 158,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/icp-oes-metals-waste-building-ag-as-ba-be-cd-co-cu-fe-hg-li-mn-mo-ni-pb-sr-tl-v-zn",
+      "provider": "measurlabs",
+      "name": "Elemental analysis of waste and construction materials with ICP-OES",
+      "fields": [
+        "building materials",
+        "metals and minerals"
+      ],
+      "source": "https://measurlabs.com/products/icp-oes-metals-waste-building-ag-as-ba-be-cd-co-cu-fe-hg-li-mn-mo-ni-pb-sr-tl-v-zn/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 121,
+        "high": 121,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/impact-strength-plastic",
+      "provider": "measurlabs",
+      "name": "Impact strength of plastics - Charpy and Izod methods",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/impact-strength-plastic/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 210,
+        "high": 210,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/internal-bond-strength-paper-board-scott",
+      "provider": "measurlabs",
+      "name": "Scott bond internal strength of paper or board",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/internal-bond-strength-paper-board-scott/",
+      "price": null,
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/iso-527-4-tensile-test-fibre-reinforced-composites",
+      "provider": "measurlabs",
+      "name": "Tensile properties of fiber reinforced composites by ISO 527-4",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/iso-527-4-tensile-test-fibre-reinforced-composites/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 315,
+        "high": 315,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/iso-5659-2-smoke-generation-optical-density-by-a-single-chamber-test",
+      "provider": "measurlabs",
+      "name": "ISO 5659-2: Smoke generation – Optical density by a single-chamber test",
+      "fields": [
+        "building materials"
+      ],
+      "source": "https://measurlabs.com/products/iso-5659-2-smoke-generation-optical-density-by-a-single-chamber-test/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 1836,
+        "high": 1836,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/iso-6270-1-condensation-test-for-paints-and-coatings",
+      "provider": "measurlabs",
+      "name": "Resistance to condensation according to ISO 6270-1",
+      "fields": [
+        "surface characterization"
+      ],
+      "source": "https://measurlabs.com/products/iso-6270-1-condensation-test-for-paints-and-coatings/",
+      "price": null,
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/kinematic-viscosity-of-oils-with-a-stabinger-viscometer",
+      "provider": "measurlabs",
+      "name": "Kinematic viscosity of oils with a Stabinger viscometer",
+      "fields": [
+        "rheology"
+      ],
+      "source": "https://measurlabs.com/products/kinematic-viscosity-of-oils-with-a-stabinger-viscometer/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 304,
+        "high": 304,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/linear-thermal-expansion-rod-dilatometer",
+      "provider": "measurlabs",
+      "name": "Linear thermal expansion of solids with a rod dilatometer",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/linear-thermal-expansion-rod-dilatometer/",
+      "price": null,
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/magnetometry",
+      "provider": "measurlabs",
+      "name": "Magnetometry with a vibrating-sample magnetometer",
+      "fields": [
+        "metals and minerals"
+      ],
+      "source": "https://measurlabs.com/products/magnetometry/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 182,
+        "high": 2160,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "4 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/measuring-the-respirable-crystalline-silica-quartz-content-of-materials",
+      "provider": "measurlabs",
+      "name": "Respirable crystalline silica (quartz) content of materials",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/measuring-the-respirable-crystalline-silica-quartz-content-of-materials/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 1200,
+        "high": 1200,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/mechanical-dishwashing-resistance-utensils",
+      "provider": "measurlabs",
+      "name": "Mechanical dishwasher resistance test",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/mechanical-dishwashing-resistance-utensils/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 350,
+        "high": 3500,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 – 8 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/mechanical-shock-testing",
+      "provider": "measurlabs",
+      "name": "Mechanical shock testing",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/mechanical-shock-testing/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 580,
+        "high": 750,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/melting-behaviour-of-fusible-materials-unece-regulation-no-118-annex-7",
+      "provider": "measurlabs",
+      "name": "Melting behavior of fusible materials according to UN/ECE Regulation No. 118, Annex 7",
+      "fields": [
+        "building materials"
+      ],
+      "source": "https://measurlabs.com/products/melting-behaviour-of-fusible-materials-unece-regulation-no-118-annex-7/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 1229,
+        "high": 1634,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/mercury-intrusion-porosimetry-measurement",
+      "provider": "measurlabs",
+      "name": "Mercury intrusion porosimetry (MIP)",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/mercury-intrusion-porosimetry-measurement/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 539,
+        "high": 679,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/metal-hardness-vicker",
+      "provider": "measurlabs",
+      "name": "Hardness testing of metals",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/metal-hardness-vicker/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 45,
+        "high": 75,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/metal-screening",
+      "provider": "measurlabs",
+      "name": "Semi-quantitative elemental screening with ICP-SFMS",
+      "fields": [
+        "metals and minerals"
+      ],
+      "source": "https://measurlabs.com/products/metal-screening/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 791,
+        "high": 791,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/microplastic-analysis-of-water-with-ted-gc-ms",
+      "provider": "measurlabs",
+      "name": "Microplastics with TED-GC-MS, wastewater and environmental/natural water samples",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/microplastic-analysis-of-water-with-ted-gc-ms/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 950,
+        "high": 950,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "5 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/microplastics-clean-water-u-raman",
+      "provider": "measurlabs",
+      "name": "Microplastics in clean water samples or bottles with µFTIR",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/microplastics-clean-water-u-raman/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 190,
+        "high": 190,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/microplastics-in-water-and-wastewater-micro-raman",
+      "provider": "measurlabs",
+      "name": "Microplastics in natural water with µFTIR",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/microplastics-in-water-and-wastewater-micro-raman/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 390,
+        "high": 390,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "4 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/microplastics-with-py-gcms-clean-water-samples",
+      "provider": "measurlabs",
+      "name": "Microplastics and -rubber particles with py-GC/MS, clean water samples (13 polymers, wide scope)",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/microplastics-with-py-gcms-clean-water-samples/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 579,
+        "high": 679,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "6 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/microplastics-with-py-gcms-typical-waste-water-samples",
+      "provider": "measurlabs",
+      "name": "Rubber particles with py-GC/MS, typical wastewater samples",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/microplastics-with-py-gcms-typical-waste-water-samples/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 871,
+        "high": 871,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "6 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/microwave-resistance-of-re-usable-food-contact-articles",
+      "provider": "measurlabs",
+      "name": "Microwave-safe test",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/microwave-resistance-of-re-usable-food-contact-articles/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 250,
+        "high": 250,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/nano-scratch-test-thin-film",
+      "provider": "measurlabs",
+      "name": "Nano scratch test",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/nano-scratch-test-thin-film/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 269,
+        "high": 438,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/nanoparticle-analysis-according-to-ec-recommendation",
+      "provider": "measurlabs",
+      "name": "Particle size distribution analysis according to EC recommendations",
+      "fields": [
+        "microscopy",
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/nanoparticle-analysis-according-to-ec-recommendation/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 2245,
+        "high": 3893,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/nanoparticle-analysis-according-to-reach-regulation",
+      "provider": "measurlabs",
+      "name": "Nanoparticle analysis according to REACH",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/nanoparticle-analysis-according-to-reach-regulation/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 2200,
+        "high": 2968,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/negative-staining-tem-or-cryo-tem-for-liposomal-powders",
+      "provider": "measurlabs",
+      "name": "Negative staining TEM or cryo-TEM for liposomal powders",
+      "fields": [
+        "microscopy"
+      ],
+      "source": "https://measurlabs.com/products/negative-staining-tem-or-cryo-tem-for-liposomal-powders/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 833,
+        "high": 1383,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/optical-particle-counting-for-wafers--thin-films",
+      "provider": "measurlabs",
+      "name": "Optical particle counting for thin films and wafers",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/optical-particle-counting-for-wafers--thin-films/",
+      "price": null,
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/oven-safe-test-of-cookware",
+      "provider": "measurlabs",
+      "name": "Oven-safe test for cookware",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/oven-safe-test-of-cookware/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 334,
+        "high": 334,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "4 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/oxidation-induction-time-oit-measurement",
+      "provider": "measurlabs",
+      "name": "Oxidation induction time (OIT) measurement",
+      "fields": [
+        "thermal analysis"
+      ],
+      "source": "https://measurlabs.com/products/oxidation-induction-time-oit-measurement/",
+      "price": null,
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/pah-polycyclic-aromatic-hydrocarbon-materials",
+      "provider": "measurlabs",
+      "name": "Polycyclic aromatic hydrocarbon (PAH) analysis of solid samples",
+      "fields": [
+        "building materials"
+      ],
+      "source": "https://measurlabs.com/products/pah-polycyclic-aromatic-hydrocarbon-materials/",
+      "price": null,
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/paper-tearing-resistance",
+      "provider": "measurlabs",
+      "name": "Tearing resistance of paper",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/paper-tearing-resistance/",
+      "price": null,
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/particle-size-analysis-sem",
+      "provider": "measurlabs",
+      "name": "Particle size distribution with SEM",
+      "fields": [
+        "microscopy",
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/particle-size-analysis-sem/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 571,
+        "high": 921,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "4 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/particle-size-distribution-dynamic-light-scattering-dls-non-glp",
+      "provider": "measurlabs",
+      "name": "Particle size distribution using dynamic light scattering (DLS)",
+      "fields": [
+        "microscopy",
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/particle-size-distribution-dynamic-light-scattering-dls-non-glp/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 87,
+        "high": 400,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/particle-size-distribution-laser-diffraction",
+      "provider": "measurlabs",
+      "name": "Particle size distribution by laser diffraction (dispersions)",
+      "fields": [
+        "microscopy",
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/particle-size-distribution-laser-diffraction/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 72,
+        "high": 450,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/particle-size-distribution-laser-diffraction-solids",
+      "provider": "measurlabs",
+      "name": "Particle size distribution by laser diffraction (dry mode analysis)",
+      "fields": [
+        "microscopy",
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/particle-size-distribution-laser-diffraction-solids/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 72,
+        "high": 287,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/particle-size-shape-image-analyzer",
+      "provider": "measurlabs",
+      "name": "Particles size and shape analysis with image analyzer",
+      "fields": [
+        "microscopy"
+      ],
+      "source": "https://measurlabs.com/products/particle-size-shape-image-analyzer/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 278,
+        "high": 399,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/pat-pin-adhesion-corrugated-cardboard",
+      "provider": "measurlabs",
+      "name": "Pin adhesion test (PAT) of corrugated cardboard",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/pat-pin-adhesion-corrugated-cardboard/",
+      "price": null,
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/plastic-hardness",
+      "provider": "measurlabs",
+      "name": "Hardness of plastics",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/plastic-hardness/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 135,
+        "high": 135,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/powder-flowability-measurement--astm-d6393",
+      "provider": "measurlabs",
+      "name": "Powder flowability characterization",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/powder-flowability-measurement--astm-d6393/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 662,
+        "high": 850,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/powder-xrd",
+      "provider": "measurlabs",
+      "name": "Powder XRD measurement - Quantitative analysis",
+      "fields": [
+        "metals and minerals"
+      ],
+      "source": "https://measurlabs.com/products/powder-xrd/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 189,
+        "high": 569,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/powder-xrd-measurement-qualitative-analysis",
+      "provider": "measurlabs",
+      "name": "Powder XRD measurement - Qualitative analysis",
+      "fields": [
+        "metals and minerals"
+      ],
+      "source": "https://measurlabs.com/products/powder-xrd-measurement-qualitative-analysis/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 97,
+        "high": 241,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/puncture-resistance-corrugated-cardboard",
+      "provider": "measurlabs",
+      "name": "Puncture resistance of corrugated cardboard",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/puncture-resistance-corrugated-cardboard/",
+      "price": null,
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/puncture-resistance-rigid-plastic",
+      "provider": "measurlabs",
+      "name": "Puncture resistance of rigid plastics by ISO 6603-2",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/puncture-resistance-rigid-plastic/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 240,
+        "high": 240,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/rbs-rutherford-backscattering-spectrometry",
+      "provider": "measurlabs",
+      "name": "RBS measurement",
+      "fields": [
+        "semiconductors"
+      ],
+      "source": "https://measurlabs.com/products/rbs-rutherford-backscattering-spectrometry/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 499,
+        "high": 569,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 4 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/rct-ring-crush-test-liner",
+      "provider": "measurlabs",
+      "name": "Ring crush test (RCT) of liners",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/rct-ring-crush-test-liner/",
+      "price": null,
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/re-usability-testing-package-for-food-packaging",
+      "provider": "measurlabs",
+      "name": "Reusability testing for food packaging according to the SUP Directive",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/re-usability-testing-package-for-food-packaging/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 2150,
+        "high": 2150,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "6 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/rubber-abrasion-resistance",
+      "provider": "measurlabs",
+      "name": "Rubber abrasion resistance by ISO 4649",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/rubber-abrasion-resistance/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 452,
+        "high": 452,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/scanning-acoustic-microscopy-c-sam",
+      "provider": "measurlabs",
+      "name": "Scanning acoustic microscopy (C-SAM)",
+      "fields": [
+        "microscopy"
+      ],
+      "source": "https://measurlabs.com/products/scanning-acoustic-microscopy-c-sam/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 186,
+        "high": 1250,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/secondary-ion-mass-spectrometry-sims",
+      "provider": "measurlabs",
+      "name": "SIMS measurement",
+      "fields": [
+        "semiconductors"
+      ],
+      "source": "https://measurlabs.com/products/secondary-ion-mass-spectrometry-sims/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 496,
+        "high": 2499,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/sem-ebic-analysis-of-semiconductors",
+      "provider": "measurlabs",
+      "name": "SEM-EBIC analysis",
+      "fields": [
+        "electrical properties"
+      ],
+      "source": "https://measurlabs.com/products/sem-ebic-analysis-of-semiconductors/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 880,
+        "high": null,
+        "kind": "starting_at",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/sem-edx-surface",
+      "provider": "measurlabs",
+      "name": "SEM-EDX imaging",
+      "fields": [
+        "metals and minerals"
+      ],
+      "source": "https://measurlabs.com/products/sem-edx-surface/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 157,
+        "high": 609,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/short-span-compression-paper-board",
+      "provider": "measurlabs",
+      "name": "Short-span compression test (SCT) for paper or board",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/short-span-compression-paper-board/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 80,
+        "high": 80,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/si-wafer-organic-contaminant-analysis-with-atd-gc-ms",
+      "provider": "measurlabs",
+      "name": "Si wafer organic contamination by ATD GC-MS",
+      "fields": [
+        "surface characterization"
+      ],
+      "source": "https://measurlabs.com/products/si-wafer-organic-contaminant-analysis-with-atd-gc-ms/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 758,
+        "high": 997,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/single-particle-optical-sensing-spos-analysis",
+      "provider": "measurlabs",
+      "name": "Particle size distribution by single particle optical sensing (SPOS)",
+      "fields": [
+        "microscopy",
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/single-particle-optical-sensing-spos-analysis/",
+      "price": null,
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/sinusoidal-vibration-testing",
+      "provider": "measurlabs",
+      "name": "Sinusoidal vibration testing",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/sinusoidal-vibration-testing/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 647,
+        "high": 847,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/solution-viscosity-capillary-viscometry",
+      "provider": "measurlabs",
+      "name": "Solution viscosity - capillary viscometry",
+      "fields": [
+        "rheology"
+      ],
+      "source": "https://measurlabs.com/products/solution-viscosity-capillary-viscometry/",
+      "price": null,
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/spark-oes-measurement",
+      "provider": "measurlabs",
+      "name": "Spark-OES analysis for metals & alloys",
+      "fields": [
+        "metals and minerals"
+      ],
+      "source": "https://measurlabs.com/products/spark-oes-measurement/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 165,
+        "high": 410,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/specific-surface-area-bet",
+      "provider": "measurlabs",
+      "name": "Specific surface area (BET theory)",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/specific-surface-area-bet/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 141,
+        "high": 243,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/spreading-resistance-profiling-srp-measurement",
+      "provider": "measurlabs",
+      "name": "Spreading resistance profiling (SRP) measurement",
+      "fields": [
+        "electrical properties"
+      ],
+      "source": "https://measurlabs.com/products/spreading-resistance-profiling-srp-measurement/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 375,
+        "high": 470,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/stable-isotope-analysis-with-irms",
+      "provider": "measurlabs",
+      "name": "CHNOS stable isotope analysis in solid samples",
+      "fields": [
+        "metals and minerals"
+      ],
+      "source": "https://measurlabs.com/products/stable-isotope-analysis-with-irms/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 20,
+        "high": 90,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/superconductor-testing",
+      "provider": "measurlabs",
+      "name": "Superconductor testing",
+      "fields": [
+        "electrical properties"
+      ],
+      "source": "https://measurlabs.com/products/superconductor-testing/",
+      "price": null,
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/surface-and-volume-resistivity-measurement-for-plastics",
+      "provider": "measurlabs",
+      "name": "Surface and volume resistivity of plastics",
+      "fields": [
+        "electrical properties"
+      ],
+      "source": "https://measurlabs.com/products/surface-and-volume-resistivity-measurement-for-plastics/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 459,
+        "high": 1159,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "4 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/synchrotron-powder-xrd-measurement-quantitative-analysis",
+      "provider": "measurlabs",
+      "name": "Synchrotron XRD measurement - Quantitative analysis",
+      "fields": [
+        "metals and minerals"
+      ],
+      "source": "https://measurlabs.com/products/synchrotron-powder-xrd-measurement-quantitative-analysis/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 179,
+        "high": 545,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 – 4 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/tem-imaging",
+      "provider": "measurlabs",
+      "name": "HR-TEM imaging",
+      "fields": [
+        "microscopy"
+      ],
+      "source": "https://measurlabs.com/products/tem-imaging/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 532,
+        "high": 1410,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/tem-imaging-edx",
+      "provider": "measurlabs",
+      "name": "STEM-EDX",
+      "fields": [
+        "metals and minerals"
+      ],
+      "source": "https://measurlabs.com/products/tem-imaging-edx/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 607,
+        "high": 1680,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/tem-particle-size-distribution",
+      "provider": "measurlabs",
+      "name": "Particle size distribution with TEM",
+      "fields": [
+        "microscopy",
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/tem-particle-size-distribution/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 1551,
+        "high": 2111,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/tensile-strength-paper-paperboard",
+      "provider": "measurlabs",
+      "name": "Tensile strength (TEA) of paper and paperboard",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/tensile-strength-paper-paperboard/",
+      "price": null,
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/tensile-test-for-plastic-films",
+      "provider": "measurlabs",
+      "name": "Tensile properties of plastic films by ISO 527-3",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/tensile-test-for-plastic-films/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 235,
+        "high": 235,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/tensile-test-metal",
+      "provider": "measurlabs",
+      "name": "Tensile testing of metals at room temperature by ISO 6892-1",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/tensile-test-metal/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 89,
+        "high": 300,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/tensile-testing-of-metals-at-elevated-temperatures",
+      "provider": "measurlabs",
+      "name": "Tensile testing of metals at elevated temperatures by ISO 6892-2",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/tensile-testing-of-metals-at-elevated-temperatures/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 129,
+        "high": 245,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/tga-of-rubber-materials-according-to-astm-d6370",
+      "provider": "measurlabs",
+      "name": "TGA of rubber materials according to ASTM D6370",
+      "fields": [
+        "thermal analysis"
+      ],
+      "source": "https://measurlabs.com/products/tga-of-rubber-materials-according-to-astm-d6370/",
+      "price": null,
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/tga-thermogravimetric-analysis",
+      "provider": "measurlabs",
+      "name": "Thermogravimetric analysis (TGA)",
+      "fields": [
+        "thermal analysis"
+      ],
+      "source": "https://measurlabs.com/products/tga-thermogravimetric-analysis/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 267,
+        "high": 267,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "1 week after receiving the sample"
+    },
+    {
+      "id": "measurlabs/thermal-conductivity-of-plastics-transient-plane-heat-source-tps-method",
+      "provider": "measurlabs",
+      "name": "Thermal conductivity of plastics - Transient plane source (TPS) method",
+      "fields": [
+        "semiconductors",
+        "thermal analysis"
+      ],
+      "source": "https://measurlabs.com/products/thermal-conductivity-of-plastics-transient-plane-heat-source-tps-method/",
+      "price": null,
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/thermal-conductivity-of-thin-films-with-tdtr",
+      "provider": "measurlabs",
+      "name": "Thermal conductivity of thin films with TDTR",
+      "fields": [
+        "semiconductors",
+        "thermal analysis"
+      ],
+      "source": "https://measurlabs.com/products/thermal-conductivity-of-thin-films-with-tdtr/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 771,
+        "high": 1436,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/thin-film-la-icp-ms-standard-elements",
+      "provider": "measurlabs",
+      "name": "LA-ICP-MS of thin film samples",
+      "fields": [
+        "semiconductors"
+      ],
+      "source": "https://measurlabs.com/products/thin-film-la-icp-ms-standard-elements/",
+      "price": null,
+      "turnaround": "4 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/thin-film-xrr",
+      "provider": "measurlabs",
+      "name": "XRR of thin films or coatings",
+      "fields": [
+        "metals and minerals"
+      ],
+      "source": "https://measurlabs.com/products/thin-film-xrr/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 183,
+        "high": 271,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/three-point-bending-iso-178",
+      "provider": "measurlabs",
+      "name": "Flexural properties of plastics - 3-point bend test by ISO 178",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/three-point-bending-iso-178/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 210,
+        "high": 210,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/tof-erda-measurement",
+      "provider": "measurlabs",
+      "name": "ToF-ERDA measurement",
+      "fields": [
+        "semiconductors"
+      ],
+      "source": "https://measurlabs.com/products/tof-erda-measurement/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 499,
+        "high": 569,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 4 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/vacuum-thermogravimetric-analysis-tga",
+      "provider": "measurlabs",
+      "name": "Thermogravimetric analysis in a vacuum",
+      "fields": [
+        "thermal analysis"
+      ],
+      "source": "https://measurlabs.com/products/vacuum-thermogravimetric-analysis-tga/",
+      "price": null,
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/vibration-testing-by-en-60068-2-64",
+      "provider": "measurlabs",
+      "name": "Vibration testing by IEC 60068-2-64",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/vibration-testing-by-en-60068-2-64/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 470,
+        "high": 3257,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "measurlabs/vicat-softening-point-plastic",
+      "provider": "measurlabs",
+      "name": "Vicat softening point of plastics",
+      "fields": [
+        "mechanical testing"
+      ],
+      "source": "https://measurlabs.com/products/vicat-softening-point-plastic/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 250,
+        "high": 250,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/viscosity-cone-plate-rheometry",
+      "provider": "measurlabs",
+      "name": "Dynamic viscosity determination – rotary rheometer",
+      "fields": [
+        "rheology"
+      ],
+      "source": "https://measurlabs.com/products/viscosity-cone-plate-rheometry/",
+      "price": null,
+      "turnaround": "4 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/viscosity-of-pyrolysis-oil--astm-d7042-or-en-iso-3104",
+      "provider": "measurlabs",
+      "name": "Viscosity according to ASTM D7042",
+      "fields": [
+        "rheology"
+      ],
+      "source": "https://measurlabs.com/products/viscosity-of-pyrolysis-oil--astm-d7042-or-en-iso-3104/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 98,
+        "high": 98,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/volume-specific-surface-area-of-nanomaterials",
+      "provider": "measurlabs",
+      "name": "Volume-specific surface area (VSSA) of powders",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/volume-specific-surface-area-of-nanomaterials/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 270,
+        "high": 717,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "4 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/vpd-icp-ms",
+      "provider": "measurlabs",
+      "name": "VPD ICP-MS",
+      "fields": [
+        "semiconductors"
+      ],
+      "source": "https://measurlabs.com/products/vpd-icp-ms/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 378,
+        "high": 870,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "1 – 2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/xps-depth-profile-hr",
+      "provider": "measurlabs",
+      "name": "X-ray photoelectron spectroscopy (XPS) depth profiling",
+      "fields": [
+        "semiconductors"
+      ],
+      "source": "https://measurlabs.com/products/xps-depth-profile-hr/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 840,
+        "high": 1538,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/xps-x-ray-photoelectron-spectroscopy",
+      "provider": "measurlabs",
+      "name": "X-ray photoelectron spectroscopy (XPS)",
+      "fields": [
+        "semiconductors"
+      ],
+      "source": "https://measurlabs.com/products/xps-x-ray-photoelectron-spectroscopy/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 438,
+        "high": 960,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "2 – 3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/xrf-metal-quantification",
+      "provider": "measurlabs",
+      "name": "Elemental analysis of solid and liquid samples with XRF",
+      "fields": [
+        "building materials",
+        "metals and minerals"
+      ],
+      "source": "https://measurlabs.com/products/xrf-metal-quantification/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 189,
+        "high": 299,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "1 – 2 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/xrr-mapping-of-full-wafers-with-thin-films",
+      "provider": "measurlabs",
+      "name": "XRR mapping of full wafers",
+      "fields": [
+        "surface characterization"
+      ],
+      "source": "https://measurlabs.com/products/xrr-mapping-of-full-wafers-with-thin-films/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 4312,
+        "high": 5880,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "measurlabs/zeta-potential",
+      "provider": "measurlabs",
+      "name": "Zeta potential measurement",
+      "fields": [
+        "particle characterization"
+      ],
+      "source": "https://measurlabs.com/products/zeta-potential/",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 210,
+        "high": 379,
+        "kind": "typical",
+        "additional_mandatory_fee": {
+          "amount": 97,
+          "unit": "order"
+        },
+        "tax": "excluded"
+      },
+      "turnaround": "3 weeks after receiving the samples"
+    },
+    {
+      "id": "mineralanalytik/qualitative",
+      "provider": "mineralanalytik",
+      "name": "Qualitative powder XRD phase identification",
+      "fields": [
+        "minerals",
+        "powder diffraction"
+      ],
+      "source": "https://mineralanalytik.de/en/xrd-powder-diffraction",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 60,
+        "high": 60,
+        "kind": "published",
+        "additional_mandatory_fee": {
+          "amount": 6.2,
+          "unit": "sample"
+        },
+        "tax": "included_for_eu_customer"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "mineralanalytik/quantitative",
+      "provider": "mineralanalytik",
+      "name": "Quantitative powder XRD phase identification with Rietveld refinement",
+      "fields": [
+        "minerals",
+        "powder diffraction"
+      ],
+      "source": "https://mineralanalytik.de/en/xrd-powder-diffraction",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 150,
+        "high": 150,
+        "kind": "published",
+        "additional_mandatory_fee": {
+          "amount": 6.2,
+          "unit": "sample"
+        },
+        "tax": "included_for_eu_customer"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "unimib/edxrf",
+      "provider": "unimib",
+      "name": "Non-invasive energy-dispersive X-ray fluorescence",
+      "fields": [
+        "materials characterization"
+      ],
+      "source": "https://www.mater.unimib.it/en/enterprise-services/consultancy-and-experimental-activity/materials-characterization",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 200,
+        "high": 200,
+        "kind": "published",
+        "additional_mandatory_fee": null,
+        "tax": "unspecified"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "unimib/esr",
+      "provider": "unimib",
+      "name": "Electron spin resonance",
+      "fields": [
+        "materials characterization"
+      ],
+      "source": "https://www.mater.unimib.it/en/enterprise-services/consultancy-and-experimental-activity/materials-characterization",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 210,
+        "high": 210,
+        "kind": "published",
+        "additional_mandatory_fee": null,
+        "tax": "unspecified"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "unimib/ftir",
+      "provider": "unimib",
+      "name": "FTIR spectroscopy",
+      "fields": [
+        "materials characterization"
+      ],
+      "source": "https://www.mater.unimib.it/en/enterprise-services/consultancy-and-experimental-activity/materials-characterization",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 141.5,
+        "high": 141.5,
+        "kind": "published",
+        "additional_mandatory_fee": null,
+        "tax": "unspecified"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "unimib/ftir-atr",
+      "provider": "unimib",
+      "name": "ATR-FTIR spectroscopy",
+      "fields": [
+        "materials characterization"
+      ],
+      "source": "https://www.mater.unimib.it/en/enterprise-services/consultancy-and-experimental-activity/materials-characterization",
+      "price": {
+        "currency": "EUR",
+        "unit": "hour",
+        "low": 148,
+        "high": 148,
+        "kind": "published",
+        "additional_mandatory_fee": null,
+        "tax": "unspecified"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "unimib/ftir-cold",
+      "provider": "unimib",
+      "name": "Low-temperature FTIR spectroscopy",
+      "fields": [
+        "materials characterization"
+      ],
+      "source": "https://www.mater.unimib.it/en/enterprise-services/consultancy-and-experimental-activity/materials-characterization",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 201,
+        "high": 201,
+        "kind": "published",
+        "additional_mandatory_fee": null,
+        "tax": "unspecified"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "unimib/nmr-solid",
+      "provider": "unimib",
+      "name": "Solid-state NMR spectroscopy",
+      "fields": [
+        "materials characterization"
+      ],
+      "source": "https://www.mater.unimib.it/en/enterprise-services/consultancy-and-experimental-activity/materials-characterization",
+      "price": {
+        "currency": "EUR",
+        "unit": "hour",
+        "low": 290,
+        "high": 290,
+        "kind": "published",
+        "additional_mandatory_fee": null,
+        "tax": "unspecified"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "unimib/polymer-dsc",
+      "provider": "unimib",
+      "name": "Polymer differential scanning calorimetry (DSC), three runs",
+      "fields": [
+        "materials characterization"
+      ],
+      "source": "https://www.mater.unimib.it/en/enterprise-services/consultancy-and-experimental-activity/materials-characterization",
+      "price": {
+        "currency": "EUR",
+        "unit": "measurement",
+        "low": 160,
+        "high": 160,
+        "kind": "published",
+        "additional_mandatory_fee": null,
+        "tax": "unspecified"
+      },
+      "turnaround": null
+    },
+    {
+      "id": "unimib/tga",
+      "provider": "unimib",
+      "name": "Thermogravimetric analysis (TGA)",
+      "fields": [
+        "materials characterization"
+      ],
+      "source": "https://www.mater.unimib.it/en/enterprise-services/consultancy-and-experimental-activity/materials-characterization",
+      "price": {
+        "currency": "EUR",
+        "unit": "sample",
+        "low": 140,
+        "high": 140,
+        "kind": "published",
+        "additional_mandatory_fee": null,
+        "tax": "unspecified"
+      },
+      "turnaround": null
+    }
+  ]
+}

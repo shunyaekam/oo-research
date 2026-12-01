@@ -24,7 +24,9 @@ async def call(db, buyer, tool, arguments):
             await session.initialize()
             tools = await session.list_tools()
             assert {t.name for t in tools.tools} == {"list_offers", "get_balance", "bid", "get_result",
-                                                   "find_labs", "get_lab", "discover_instruments",
+                                                   "find_labs", "get_lab", "discover_instruments", "search_measurements", "search_facilities", "directory_coverage",
+                                                   "plan_material_measurement", "search_reference_structures", "replay_reference_quantum",
+                                                   "upstream_connections", "upstream_material_labs", "upstream_imagery_products", "upstream_quantum_devices",
                                                    "find_evidence", "get_dataset_files", "check_window_delay", "check_water_level"}
             result = await session.call_tool(tool, arguments)
             assert not result.isError, result
@@ -40,6 +42,9 @@ async def main():
         market = Market(db, lambda: now)
         lot = offer()["lot"]
         market.offer(**dict(offer(), closes=now+600, starts=now+700, finishes=now+800))
+        prices = await call(db, "alpha", "search_measurements", dict(
+            query="qualitative powder XRD", currency="EUR", unit="sample", cheapest_first=True))
+        assert [r["listed_low_with_disclosed_fees"] for r in prices["measurements"]] == [66.2, 194]
         window = await call(db, "alpha", "check_window_delay", {})
         assert window["decision"] == "exceeds_budget"
         gauge = await call(db, "alpha", "check_water_level", dict(
