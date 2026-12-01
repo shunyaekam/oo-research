@@ -1,0 +1,28 @@
+{
+  "lead": {
+    "id": "PHYS-21473",
+    "title": "The Swampland Conjectures: A Bridge from Quantum Gravity to Particle Physics",
+    "source": "https://doi.org/10.3390/universe7080273",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/3659cd2a572de338338ebf9c51543e7b9771a236/submissions/solutions/PHYS-21473/ihatesas-spec-audit-identical-statement-group.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "The Swampland Conjectures: A Bridge from Quantum Gravity to Particle Physics",
+    "source_intake": true,
+    "upstream_revision": "3659cd2a572de338338ebf9c51543e7b9771a236"
+  },
+  "review": {
+    "statement": "Question 1 (intake numbering, from Gra\u00f1a and Herr\u00e1ez \u00a72.2.1). Must every nonsupersymmetric anti-de Sitter vacuum of a UV-complete quantum gravity theory be unstable? The review states, \u201cAny non-supersymmetric AdS vacuum in quantum gravity must be unstable.\u201d The quantifiers are \u2200 admissible quantum gravity theories T, \u2200 AdS vacua v of T with no unbroken supersymmetry, \u2203 a physical instability of v under its defining AdS boundary conditions. Admissible instabilities include growing perturbations and quantum decay. The review states the claim without a flux restriction. [Gra\u00f1a and Herr\u00e1ez, \u00a72.2.1](https://www.mdpi.com/2218-1997/7/8/273)",
+    "significance": "The conjecture underlies proposals to constrain the light particle spectrum, including neutrino masses, by compactifying the Standard Model and asking whether the resulting lower-dimensional AdS vacuum can be absolutely stable. [Gra\u00f1a and Herr\u00e1ez, \u00a73.1.1](https://www.mdpi.com/2218-1997/7/8/273)",
+    "settlement_test": "A proof must establish a physical instability for every vacuum in the stated domain. A disproof needs one explicit UV-complete nonsupersymmetric AdS vacuum with specified boundary conditions and a stability argument covering the full physical spectrum and all allowed nonperturbative decay channels. Showing a decay channel for one candidate settles that candidate.",
+    "aliases": "Non-susy Anti-de Sitter Conjecture, non-SUSY AdS conjecture, Ooguri\u2013Vafa instability conjecture. Ooguri and Vafa\u2019s original argument treats flux-supported vacua and relies on a sharpened Weak Gravity Conjecture. The review\u2019s arXiv preprint and journal version provide the source for the extracted question. [Ooguri and Vafa](https://arxiv.org/abs/1610.01533), [Review preprint](https://arxiv.org/abs/2107.00087)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://www.mdpi.com/2218-1997/7/8/273\",\"https://arxiv.org/abs/2107.00087\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/3659cd2a572de338338ebf9c51543e7b9771a236/submissions/solutions/PHYS-21473/ihatesas-spec-audit-identical-statement-group.json\",\"https://arxiv.org/abs/1610.01533\",\"https://arxiv.org/abs/1610.04564\",\"https://arxiv.org/abs/1611.08953\",\"https://arxiv.org/abs/2212.02557\",\"https://link.springer.com/article/10.1007/JHEP11%282025%29068\",\"https://arxiv.org/abs/2611.21722\",\"https://link.springer.com/content/pdf/10.1007/JHEP09%282026%29032.pdf\"]",
+    "proof_or_witness": "Small check, scoped to one scalar at leading order. In the flux-supported heterotic AdS\u2083 construction, the Breitenlohner\u2013Freedman threshold is m\u00b2L\u00b2 = \u2212(3\u22121)\u00b2/4 = \u22121. The mode in Eq. (5.65) saturates it at tree level. Subtracting the one-loop threshold from Eq. (5.66) in dimensionless units gives \u03bb(L\u00b2/\u03b1\u2032)g\u209b\u00b2 at leading order, positive in the stated weak-coupling regime. This checks the direction of the shift for one mode. The 2025 type II construction also establishes perturbative stability at the orders studied. Engelhardt and Nally\u2019s 2026 preprint proves positive mass and Penrose-inequality results under weak fake superpotential hypotheses in its effective-theory framework, with spherical symmetry assumed in the analysis. The full conjecture remains open in the sources consulted. [Heterotic calculation](https://arxiv.org/abs/2212.02557), [Type II construction](https://link.springer.com/article/10.1007/JHEP11%282025%29068), [Engelhardt and Nally](https://arxiv.org/abs/2611.21722)",
+    "remaining_obligation": "For the flux-supported heterotic candidate, determine whether a brane can nucleate and discharge the supporting flux under the same AdS boundary conditions, then account for the other admissible decay channels if that test finds stability. The merged report records a catalogue-level identical-statement group and supplies no physical resolution or canonical record for this extracted claim. The shortlist applies to the question selected from \u00a72.2.1 and carries no solution credit. [Merged catalogue audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/3659cd2a572de338338ebf9c51543e7b9771a236/submissions/solutions/PHYS-21473/ihatesas-spec-audit-identical-statement-group.json)",
+    "human_brief": "A vacuum can withstand small nudges and still decay by forming a bubble. For the heterotic candidate, check whether a bubble can lower the flux that holds the spacetime in place and grow. Even a very rare expanding bubble would show that this candidate eventually decays."
+  },
+  "completed_at": "2026-12-01T12:09:03.634941+00:00"
+}
