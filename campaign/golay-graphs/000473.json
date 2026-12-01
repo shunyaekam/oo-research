@@ -1,0 +1,46 @@
+{
+  "schema": 2,
+  "batch": 473,
+  "parent": 469,
+  "trials": 20000,
+  "cost": 44,
+  "frontier": 52,
+  "moves": [
+    [
+      "Z",
+      13,
+      17
+    ],
+    [
+      "Z",
+      17,
+      21
+    ],
+    [
+      "Z",
+      18,
+      19
+    ]
+  ],
+  "forward_stim": "H 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 19\nCX 18 19\nH 19 21\nCX 17 21\nH 21 17\nCX 13 17\nH 17\nX 4 18\nZ 20\nS 4 19 20\nH 1 2 3 4 5 8 10 11 15 17 18\nS 18\nH 4 19\nCX 4 19\nH 19 4 4\nS_DAG 16\nH 16 16\nCX 4 16\nH 16 16\nS 16\nH 4 1 21\nCX 1 21\nH 21 1 18 17\nCX 18 17\nH 17 18 5 22\nCX 5 22\nH 22 5 8 5\nCX 8 5\nH 5 8\nS_DAG 7\nH 7 20 20\nCX 7 20\nH 20 20 7\nS 7\nH 2 16\nCX 2 16\nH 16 2 20 21\nCX 20 21\nH 21 20 1 12\nCX 1 12\nH 12 1 11 11\nCX 0 11\nH 11 11 2 2\nCX 11 2\nH 2 2 8 4\nCX 8 4\nH 4 8 11 14\nCX 11 14\nH 14 11 15 15\nCX 14 15\nH 15 15 1 11\nCX 1 11\nH 11 1 3 9\nCX 3 9\nH 9 3 4 1\nCX 4 1\nH 1 4 14 14\nCX 22 14\nH 14 14 17 17\nCX 6 17\nH 17 17 10 4\nCX 10 4\nH 4 10 15 15\nCX 17 15\nH 15 15 17 12\nCX 17 12\nH 12 17 4 4\nCX 6 4\nH 4 4 5 5\nCX 9 5\nH 5 5 12 5\nCX 12 5\nH 5 12 2 20\nCX 2 20\nH 20 2 3 13\nCX 3 13\nH 13 3 16 12\nCX 16 12\nH 12 16 10 0\nCX 10 0\nH 0 10 10 10\nCX 5 10\nH 10 10 21 21\nCX 4 21\nH 21 21 6 2\nCX 6 2\nH 2 6 20 20\nCX 3 20\nH 20 20 11 11\nCX 20 11\nH 11 11 9 9\nCX 4 9\nH 9 9 22 22\nCX 21 22\nH 22 22 4 11\nCX 4 11\nH 11 4 9 16\nCX 9 16\nH 16 9 21 21\nCX 2 21\nH 21 21 3 6\nCX 3 6\nH 6 3",
+  "forward_sha256": "0191411cf1dd98fe8051e40a8cc0a56885dcbb390be7795ee46677e6627dc26d",
+  "strategies": {
+    "rewire": {
+      "frontiers": 48,
+      "trials": 7500,
+      "cost": 44
+    },
+    "regrow": {
+      "frontiers": 48,
+      "trials": 7500,
+      "cost": 45
+    },
+    "deletion": {
+      "frontiers": 32,
+      "trials": 5000,
+      "cost": 44
+    }
+  },
+  "winning_strategy": "rewire",
+  "frontiers_sha256": "7a671150d6cc7f515974dbefeea7f25ba461df4ac6b54ca7ca1c9f2822abfd8a"
+}
