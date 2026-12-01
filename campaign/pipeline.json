@@ -54,30 +54,30 @@
       "detail": "Every real relabeling is covered for the fixed square-root cost on levels 0, 9 and 25. The registered convex-power conjecture concerns q greater than one."
     }
   ],
-  "updated_at": "2026-12-01T18:48:12+00:00",
+  "updated_at": "2026-12-01T19:00:53+00:00",
   "counts": {
     "leads": 7,
     "problems": 9,
-    "attempts": 145782344233,
+    "attempts": 145782367219,
     "candidates": 0,
     "partial_results": 8,
     "solutions": 1,
     "exclusions": 3
   },
   "evaluations": {
-    "werner": 2499241,
-    "coherent-cats": 59008,
-    "coherent-bands": 19491,
-    "three-level": 39227,
+    "werner": 2501464,
+    "coherent-cats": 59136,
+    "coherent-bands": 19522,
+    "three-level": 39291,
     "agent-witnesses": 1,
     "bmv-three-level": 192,
     "transport-polygons": 1088,
     "golay-circuits": 322980,
-    "golay-graphs": 10108000,
+    "golay-graphs": 10128000,
     "golay-repairs": 269543351,
     "golay-splices": 9896375610,
     "golay-splice-tails": 135603011544,
-    "schmidt-seven-pairs": 364500
+    "schmidt-seven-pairs": 365040
   },
   "attempts_definition": "Recorded search evaluations across the listed arms. Repeated states may occur.",
   "problems": [
@@ -450,8 +450,8 @@
       "id": "schmidt-pair-search",
       "title": "Rank-seven frames in local dimension 16",
       "status": "under_investigation",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/schmidt-seven-pairs/000674.json",
-      "detail": "364,500 exact frame evaluations. Largest pair weight 2. A weight above 2 would defeat the proposed proof extension.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/schmidt-seven-pairs/000675.json",
+      "detail": "365,040 exact frame evaluations. Largest pair weight 2. A weight above 2 would defeat the proposed proof extension.",
       "problem_id": "e27-schmidt"
     },
     {
@@ -483,7 +483,7 @@
       "title": "Rebuild the Golay circuit",
       "status": "under_investigation",
       "url": "https://github.com/shunyaekam/oo-research/blob/research/discovery/golay43.md",
-      "detail": "10,108,000 graph construction trials. Best verified preparation uses 44 CNOTs.",
+      "detail": "10,128,000 graph construction trials. Best verified preparation uses 44 CNOTs.",
       "problem_id": "golay43"
     },
     {
@@ -511,28 +511,28 @@
       "problem_id": "refined-bmv"
     },
     {
-      "id": "round-628",
-      "title": "Research round 628",
+      "id": "round-629",
+      "title": "Research round 629",
       "status": "completed",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/rounds/00000628.json",
-      "detail": "8,863 Werner vectors evaluated.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/rounds/00000629.json",
+      "detail": "2,223 Werner vectors evaluated.",
       "problem_id": "werner-endpoint",
-      "updated_at": "2026-12-01T18:48:08.871282+00:00"
+      "updated_at": "2026-12-01T18:58:57.617231+00:00"
     },
     {
-      "id": "coherent-bands-00000616",
+      "id": "coherent-bands-00000617",
       "title": "Coherent-band screen",
       "status": "screen_only",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/coherent-bands/00000616.json",
-      "detail": "31 states tested on photon levels 0, 1, 2, 3, 4, 5, 6.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/coherent-bands/00000617.json",
+      "detail": "31 states tested on photon levels 2, 3, 4, 5, 6, 7.",
       "problem_id": "gagatsos-2026-c1"
     },
     {
-      "id": "three-level-batch-00000615",
+      "id": "three-level-batch-00000616",
       "title": "Three-level screen",
       "status": "screen_only",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/three-level/batch-00000615.json",
-      "detail": "64 states tested on photon levels 1, 3, 5.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/three-level/batch-00000616.json",
+      "detail": "64 states tested on photon levels 1, 4, 5.",
       "problem_id": "gagatsos-2026-c1"
     },
     {
