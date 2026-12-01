@@ -1,0 +1,86 @@
+{
+  "schema": 2,
+  "batch": 515,
+  "parent": 511,
+  "trials": 20000,
+  "cost": 44,
+  "frontier": 105,
+  "moves": [
+    [
+      "L",
+      18,
+      18
+    ],
+    [
+      "L",
+      21,
+      21
+    ],
+    [
+      "Z",
+      1,
+      11
+    ],
+    [
+      "Z",
+      3,
+      13
+    ],
+    [
+      "Z",
+      7,
+      20
+    ],
+    [
+      "Z",
+      8,
+      10
+    ],
+    [
+      "Z",
+      11,
+      12
+    ],
+    [
+      "Z",
+      11,
+      21
+    ],
+    [
+      "Z",
+      16,
+      19
+    ],
+    [
+      "Z",
+      18,
+      21
+    ],
+    [
+      "Z",
+      20,
+      21
+    ]
+  ],
+  "forward_stim": "H 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 21\nCX 20 21\nH 21 21\nCX 18 21\nH 21 19\nCX 16 19\nH 19 21\nCX 11 21\nH 21 12\nCX 11 12\nH 12 10\nCX 8 10\nH 10 20\nCX 7 20\nH 20 13\nCX 3 13\nH 13 11\nCX 1 11\nH 11\nS 20 18 11\nSQRT_X_DAG 21\nS 21 20 11\nSQRT_X_DAG 18\nX 14 22\nS 16 19 22\nH 2 4 6 10 11 13 14 16 17 19 20 21 22\nS 14 16\nS_DAG 5\nH 5 22 22\nCX 5 22\nH 22 22 5\nS 5\nH 3 9\nCX 3 9\nH 9 3 22 9\nCX 22 9\nH 9 22 2 20\nCX 2 20\nH 20 2 2 16\nCX 2 16\nH 16 2 17 17\nCX 12 17\nH 17 17 8 8\nCX 1 8\nH 8 8 17 17\nCX 0 17\nH 17 17 4 4\nCX 0 4\nH 4 4 19 8\nCX 19 8\nH 8 19 0 0\nCX 15 0\nH 0 0 14 14\nCX 0 14\nH 14 14 20 20\nCX 3 20\nH 20 20 14 22\nCX 14 22\nH 22 14 18 13\nCX 18 13\nH 13 18 12 12\nCX 5 12\nH 12 12 4 18\nCX 4 18\nH 18 4 6 4\nCX 6 4\nH 4 6 0 0\nCX 11 0\nH 0 0 4 4\nCX 10 4\nH 4 4 10 5\nCX 10 5\nH 5 10 2 2\nCX 0 2\nH 2 2 16 12\nCX 16 12\nH 12 16 10 0\nCX 10 0\nH 0 10 8 8\nCX 22 8\nH 8 8 18 19\nCX 18 19\nH 19 18 21 21\nCX 4 21\nH 21 21 6 2\nCX 6 2\nH 2 6 11 11\nCX 20 11\nH 11 11 9 9\nCX 4 9\nH 9 9 22 22\nCX 21 22\nH 22 22 4 11\nCX 4 11\nH 11 4 9 16\nCX 9 16\nH 16 9 21 21\nCX 2 21\nH 21 21 3 6\nCX 3 6\nH 6 3",
+  "forward_sha256": "df5d0aeda4fac661844a2f90d667e1ff78a8737af32fd97eda4f810229244014",
+  "strategies": {
+    "rewire": {
+      "frontiers": 48,
+      "trials": 7500,
+      "cost": 45
+    },
+    "regrow": {
+      "frontiers": 48,
+      "trials": 7500,
+      "cost": 44
+    },
+    "deletion": {
+      "frontiers": 32,
+      "trials": 5000,
+      "cost": 44
+    }
+  },
+  "winning_strategy": "regrow",
+  "frontiers_sha256": "6b828d6fa5b1239b05c1ad8a706a198161aedd62d8692260929b153d1734e2ac"
+}
