@@ -224,6 +224,9 @@ def screen(job,ask):
             "solutions. State the quantifiers and what finding would settle it. Return verdict shortlist, "
             "prior_resolution, duplicate or insufficient_evidence. Record primary_sources as a JSON list "
             "of HTTPS URLs you consulted. This is intake, with no automatic solution credit.\n"+json.dumps(context))
+    if "open_submission_search" in lead:
+        prompt += (" Read relevant open submissions before work, compare the exact subquestion, "
+                   "and credit any prior result. This title search is bounded and can lag.")
     if "candidate_note" in lead:
         fields += ("weakest_step", "remaining_obligation")
         prompt += (" Independently challenge this candidate. Read the original equations and corrections. "

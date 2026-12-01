@@ -1,5 +1,6 @@
 """Refresh a source-pinned queue for the Unsolved Science physics campaign."""
 import ast
+import json
 from hashlib import sha256
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
@@ -7,6 +8,8 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -27,6 +30,24 @@ RULES = {
     "documented_dead_end": "dead_end",
     "independent_replication": "replication",
 }
+
+
+def open_submissions(problem_id):
+    """Bounded public title search; a match is a lead to read, not a credit decision."""
+    if not re.fullmatch(r"[A-Z]+-[0-9]+", problem_id):
+        raise ValueError("Unexpected board identifier")
+    query = f'repo:Okidoki9903/unsolved-science is:pr is:open in:title "{problem_id}"'
+    args = urlencode({"q": query, "sort": "updated", "order": "desc", "per_page": 10})
+    request = Request("https://api.github.com/search/issues?" + args,
+                      headers={"User-Agent": "oo-research", "Accept": "application/vnd.github+json"})
+    try:
+        with urlopen(request, timeout=5) as response:
+            data = json.load(response)
+        return dict(matched=data["total_count"], incomplete=data["incomplete_results"],
+                    recent=[dict(title=r["title"][:240], url=r["html_url"]) for r in data["items"][:10]])
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        # A transient search failure must not look like zero prior claims.
+        return {"unavailable": type(exc).__name__}
 
 
 def scoring_rules(upstream):

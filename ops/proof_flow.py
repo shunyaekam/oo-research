@@ -12,7 +12,7 @@ import time
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from lab import load, write
-from ops.hosted import generate, HourlyLimit, PreflightUnavailable, model_for
+from ops.hosted import SERVICE, check_hour, generate, HourlyLimit, PreflightUnavailable, model_for
 from ops.method_runs import measure
 from ops.witness import contracts, fingerprint, replay
 
@@ -227,7 +227,7 @@ def tick():
             docket.append((not pending_positive, rec["status"]=="solve" and bool(rec["attempts"]),
                            rec["updated_at"],pid,path,rec))
     from ops.scout import pending, screen
-    from ops.unsolved_science import CATALOGUE
+    from ops.unsolved_science import CATALOGUE, open_submissions
     lead=pending(ROOT)
     # Keep active physics catalogue attempts moving within the shared hourly quota.
     timestamp=now()
@@ -264,6 +264,9 @@ def tick():
             if "prior_attempt" in item:
                 method = "independent-benchmark-challenge"
             if benchmark:
+                check_hour(SERVICE, time.time())
+                item = dict(item, open_submission_search=open_submissions(item["id"]))
+                lead = item, receipt
                 print(f"Unsolved Science {item['id']}: {method}", flush=True)
             stage = "solve" if method == "reviewed-section-solve" else "scout"
             model, effort = model_for(item["id"], stage)
