@@ -1,0 +1,28 @@
+{
+  "lead": {
+    "id": "PHYS-20047",
+    "title": "Some open problems and conjectures on submanifolds of finite type: recent development",
+    "source": "https://doi.org/10.5556/j.tkjm.45.2014.1564",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/682cc8a42b189077e158ea0220fd2142e595a9d3/submissions/solutions/PHYS-20047/jakeybakeypants-spec-audit-finite-type-submanifolds-misfiled.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Some open problems and conjectures on submanifolds of finite type: recent development",
+    "source_intake": true,
+    "upstream_revision": "682cc8a42b189077e158ea0220fd2142e595a9d3"
+  },
+  "review": {
+    "statement": "PHYS-20047 shortlist target: the higher-codimension part of Conjecture 3 in Bang-Yen Chen\u2019s 2014 paper, \u00a711, p. 100. Chen\u2019s exact statement is \u201cThe only biharmonic submanifolds of Euclidean spaces are the minimal ones.\u201d The remaining claim quantifies over every pair of integers m \u2265 1 and k \u2265 2 and every smooth isometric immersion x: M^m \u2192 \u211d^(m+k) with the standard positive-definite Euclidean metric. If \u0394_g\u00b2x vanishes identically, then the mean curvature vector H vanishes identically. The claim is local and imposes no completeness, compactness, or finite-type hypothesis. [Chen\u2019s published paper](https://journals.math.tku.edu.tw/index.php/TKJM/article/download/1564/873#page=1)",
+    "significance": "The catalogue title identifies a survey with several questions. The merged report correctly places the lead in differential geometry and proposes a specific codimension-one target, PHYS-20047-B1. That target already has a theorem. The shortlist retains the higher-codimension claim from the same numbered conjecture. [Merged specification audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/682cc8a42b189077e158ea0220fd2142e595a9d3/submissions/solutions/PHYS-20047/jakeybakeypants-spec-audit-finite-type-submanifolds-misfiled.json)",
+    "settlement_test": "A proof must show that \u0394_g\u00b2x \u2261 0 forces \u0394_gx \u2261 0 for every immersion in the stated scope, since \u0394_gx equals mH up to the Laplacian sign convention. A disproof needs one explicit smooth immersion on a nonempty open patch in some m and k \u2265 2. Compute the metric induced by x, verify \u0394_g\u00b2x \u2261 0 throughout the patch, and show H(p) \u2260 0 at one point.",
+    "aliases": "Chen\u2019s biharmonic conjecture, Chen\u2019s conjecture on biharmonic submanifolds, and the Euclidean biharmonic conjecture. Chen\u2019s 2013 author update appeared as Open problems and conjectures on submanifolds of finite type revisited. The 2014 journal paper also has an author preprint. [2013 update](https://arxiv.org/abs/1307.6582), [2014 preprint](https://arxiv.org/abs/1401.3793)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://journals.math.tku.edu.tw/index.php/TKJM/article/download/1564/873#page=1\",\"https://arxiv.org/abs/1307.6582\",\"https://arxiv.org/abs/1401.3793\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/682cc8a42b189077e158ea0220fd2142e595a9d3/submissions/solutions/PHYS-20047/jakeybakeypants-spec-audit-finite-type-submanifolds-misfiled.json\",\"https://arxiv.org/abs/2006.07612\",\"https://arxiv.org/html/2610.04165v2\",\"https://arxiv.org/abs/2609.17136\",\"https://arxiv.org/abs/2611.04159\",\"https://arxiv.org/html/2611.29160v1\"]",
+    "proof_or_witness": "Prior resolution of B1: Fu, Hong and Yang\u2019s October 2026 preprint, Theorem 1.1, proves that every biharmonic hypersurface in a space form of constant sectional curvature c \u2264 0 is minimal. Taking c = 0 covers every dimension proposed by B1. [Theorem 1.1](https://arxiv.org/html/2610.04165v2)\n\nSmall check, S\u00b9(r) \u00d7 \u211d in \u211d\u2074 only: for x(s,t) = (r cos(s/r), r sin(s/r), t, 0), r > 0, the induced metric is ds\u00b2 + dt\u00b2. Applying its Laplacian twice gives \u0394_g\u00b2x = r\u207b\u00b3(cos(s/r), sin(s/r), 0, 0), which is nowhere zero. The round cylinder therefore fails the biharmonic hypothesis.",
+    "remaining_obligation": "Prove the implication or exhibit an exact local counterexample in higher codimension. The November 2026 primary literature still identifies the general higher-codimension case as open. Recent rigidity results cover parallel normalized mean curvature and flat-normal-bundle surfaces in ambient dimension four. This intake supplies no new solution. [Higher-codimension rigidity](https://arxiv.org/abs/2611.04159), [November 2026 status](https://arxiv.org/html/2611.29160v1)",
+    "human_brief": "A round tube bends in a single effective normal direction even if you place it in four-dimensional space. That intuition changes the next test: look at a surface that genuinely bends in two normal directions that vary across the surface. Then check whether the curvature vector satisfies the exact equation throughout a patch."
+  },
+  "completed_at": "2026-12-01T20:08:19.464070+00:00"
+}
