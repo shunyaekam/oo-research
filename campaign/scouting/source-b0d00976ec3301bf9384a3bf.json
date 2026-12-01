@@ -1,0 +1,26 @@
+{
+  "lead": {
+    "id": "PHYS-21504",
+    "title": "Quantum corrections in 4d N = 1 infinite distance limits and the weak gravity conjecture",
+    "source": "https://doi.org/10.1007/jhep03(2021)252",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Quantum corrections in 4d N = 1 infinite distance limits and the weak gravity conjecture",
+    "source_intake": true,
+    "upstream_revision": "ec740dcf550473159c612ff741b9a7fd79a72a65"
+  },
+  "review": {
+    "statement": "PHYS-21504. Does the one-loop extremal black-hole charge-to-mass ratio obey Eq. (5.25) of Klaewer, Lee, Weigand and Wiesner? This is the open question attached to that equation in \u00a75.2. For every controlled four-dimensional N=1 F-theory compactification on an elliptically fibered Calabi\u2013Yau fourfold in the scope of \u00a75.2, take a weak-coupling trajectory with a perturbative emergent heterotic dual and a weakly coupled 7-brane U(1). For the asymptotically flat, purely electric extremal black-hole branch carrying that U(1) charge, Eq. (5.25) predicts M_Pl\u00b2 g_YM\u00b2 Q_BH\u00b2/M_BH\u00b2 = 1 \u2212 (\u0394\u2080 + \u0394\u2081)/2 through the displayed order, at leading power in the heterotic dilaton expansion. This quantifier is the intake formulation of the paper\u2019s conditional prediction. [Original paper, \u00a75.2](https://link.springer.com/content/pdf/10.1007/JHEP03%282021%29252.pdf#page=50)",
+    "significance": "The coefficient \u22121/2 tests whether the equality between the long-range force threshold and black-hole extremality survives the first heterotic loop correction. The paper derives the force threshold by imposing a condition on the tower\u2019s mass renormalization and then uses the proposed equality to predict the black-hole result. [Original paper, Eqs. (5.18)\u2013(5.25)](https://link.springer.com/content/pdf/10.1007/JHEP03%282021%29252.pdf#page=50)",
+    "settlement_test": "Independently compute the extremal ADM mass at fixed conserved electric charge and fixed asymptotic moduli, using the matched one-loop effective action in the paper\u2019s conventions. Control scalar profiles and any operators that contribute at the retained order in the large-charge regime. A derivation giving \u2212\u0394/2 throughout the stated class settles the claim positively. One controlled example with nonzero \u0394 and a different first-order correction refutes it. Agreement in one example settles only that example.",
+    "aliases": "One-loop black-hole extremality in 4d N=1 F-theory/heterotic duals. One-loop equivalence of the Repulsive Force Conjecture and the electric Weak Gravity Conjecture. The source is arXiv:2011.00024, latest listed revision v3, and JHEP 03 (2021) 252. [arXiv version history](https://arxiv.org/abs/2011.00024)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://link.springer.com/content/pdf/10.1007/JHEP03%282021%29252.pdf#page=50\",\"https://arxiv.org/abs/2011.00024\",\"https://link.springer.com/article/10.1007/JHEP08(2019)104\",\"https://link.springer.com/article/10.1007/JHEP05(2025)102\",\"https://arxiv.org/html/2603.13470\"]",
+    "proof_or_witness": "Small check, linear-order algebra only. Setting the mass correction \u03b4 to zero gives the normalized lower estimate 1 \u2212 \u0394 in Eq. (5.20). Subtracting the proposed threshold 1 \u2212 \u0394/2 gives \u2212\u0394/2. For positive \u0394, this estimate alone fails to certify a state at the tree-level tower bound. The check uses the paper\u2019s formulas and supplies no independent mass or extremality calculation. [Original paper, Eqs. (5.20) and (5.24)](https://link.springer.com/content/pdf/10.1007/JHEP03%282021%29252.pdf#page=50)",
+    "remaining_obligation": "The supplied record lists no prior reports, and the public catalogue-ID search surfaced no merged report. The 2019 F-theory work establishes an asymptotic tower under its hypotheses. Heidenreich and Lotito\u2019s later force-based theorem covers perturbative bosonic strings in D \u2265 6. The 2026 K\u00e4hler-obstruction follow-up studies the fate of classical infinite-distance limits. The consulted sources leave the four-dimensional heterotic one-loop coefficient unverified. No solution credit is claimed. [2019 F-theory result](https://link.springer.com/article/10.1007/JHEP08(2019)104), [bosonic-string theorem](https://link.springer.com/article/10.1007/JHEP05(2025)102), [K\u00e4hler-obstruction follow-up](https://arxiv.org/html/2603.13470)",
+    "human_brief": "The paper predicts how much charge an extremal black hole carries for its mass after a quantum correction. A black hole\u2019s electric field can pull on scalar fields, and their response can change its mass. That is why the first test should use a model with a nonzero correction and let those scalars respond before comparing the result with the prediction."
+  },
+  "completed_at": "2026-12-01T15:35:48.519834+00:00"
+}
