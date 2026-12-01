@@ -1,0 +1,231 @@
+{
+  "schema": 2,
+  "batch": 449,
+  "parent": 445,
+  "trials": 20000,
+  "cost": 44,
+  "frontier": 74,
+  "moves": [
+    [
+      "L",
+      15,
+      15
+    ],
+    [
+      "L",
+      19,
+      19
+    ],
+    [
+      "L",
+      0,
+      0
+    ],
+    [
+      "L",
+      15,
+      15
+    ],
+    [
+      "L",
+      15,
+      15
+    ],
+    [
+      "L",
+      14,
+      14
+    ],
+    [
+      "L",
+      1,
+      1
+    ],
+    [
+      "L",
+      19,
+      19
+    ],
+    [
+      "L",
+      21,
+      21
+    ],
+    [
+      "L",
+      1,
+      1
+    ],
+    [
+      "L",
+      7,
+      7
+    ],
+    [
+      "L",
+      22,
+      22
+    ],
+    [
+      "L",
+      1,
+      1
+    ],
+    [
+      "L",
+      14,
+      14
+    ],
+    [
+      "L",
+      1,
+      1
+    ],
+    [
+      "L",
+      2,
+      2
+    ],
+    [
+      "L",
+      22,
+      22
+    ],
+    [
+      "L",
+      0,
+      0
+    ],
+    [
+      "L",
+      15,
+      15
+    ],
+    [
+      "C",
+      19,
+      18
+    ],
+    [
+      "Z",
+      2,
+      20
+    ],
+    [
+      "C",
+      12,
+      11
+    ],
+    [
+      "Z",
+      7,
+      21
+    ],
+    [
+      "L",
+      12,
+      12
+    ],
+    [
+      "L",
+      0,
+      0
+    ],
+    [
+      "L",
+      0,
+      0
+    ],
+    [
+      "L",
+      7,
+      7
+    ],
+    [
+      "Z",
+      7,
+      12
+    ],
+    [
+      "Z",
+      0,
+      11
+    ],
+    [
+      "Z",
+      1,
+      7
+    ],
+    [
+      "C",
+      4,
+      1
+    ],
+    [
+      "Z",
+      0,
+      2
+    ],
+    [
+      "Z",
+      1,
+      8
+    ],
+    [
+      "Z",
+      1,
+      18
+    ],
+    [
+      "Z",
+      2,
+      16
+    ],
+    [
+      "Z",
+      8,
+      22
+    ],
+    [
+      "Z",
+      11,
+      15
+    ],
+    [
+      "Z",
+      14,
+      15
+    ],
+    [
+      "Z",
+      14,
+      22
+    ],
+    [
+      "Z",
+      16,
+      18
+    ]
+  ],
+  "forward_stim": "H 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 18\nCX 16 18\nH 18 22\nCX 14 22\nH 22 15\nCX 14 15\nH 15 15\nCX 11 15\nH 15 22\nCX 8 22\nH 22 16\nCX 2 16\nH 16 18\nCX 1 18\nH 18 8\nCX 1 8\nH 8 2\nCX 0 2\nH 2\nCX 4 1\nH 7\nCX 1 7\nH 7 11\nCX 0 11\nH 11 12\nCX 7 12\nH 12\nS 12 1\nSQRT_X_DAG 7\nS 11 2\nSQRT_X_DAG 0\nS 11 2\nSQRT_X_DAG 0\nS 7 1\nSQRT_X_DAG 12\nH 21\nCX 7 21\nH 21\nCX 12 11\nH 20\nCX 2 20\nH 20\nCX 19 18\nS 14 12 11\nSQRT_X_DAG 15\nS 12 11 2\nSQRT_X_DAG 0\nS 14 8\nSQRT_X_DAG 22\nS 20 16 12 11 0\nSQRT_X_DAG 2\nS 19 18 12 8\nSQRT_X_DAG 1\nS 22 15 12 11 8\nSQRT_X_DAG 14\nS 19 18 12 8\nSQRT_X_DAG 1\nS 15 14 12 11\nSQRT_X_DAG 22\nS 21 12\nSQRT_X_DAG 7\nS 19 18 12 8\nSQRT_X_DAG 1\nS 12 7\nSQRT_X_DAG 21\nS 18 16 12 8 4 1\nSQRT_X_DAG 19\nS 19 16 4\nSQRT_X_DAG 1\nS 22 8\nSQRT_X_DAG 14\nS 22 12 11 8\nSQRT_X_DAG 15\nS 22 12 11 8\nSQRT_X_DAG 15\nS 20 16 2\nSQRT_X_DAG 0\nS 18 12 8 1\nSQRT_X_DAG 19\nS 22 12 11 8\nSQRT_X_DAG 15\nX 5 7 13 14 16\nY 0 1\nZ 2 4 8 11 12 18 19 20 21 22\nS 1 5 8 12 17 18 19\nH 0 1 3 5 7 8 9 10 11 12 13 17 18 19 22\nS 13 17 18\nS_DAG 9\nH 9 9\nCX 5 9\nH 9 9\nS 9\nH 3 9\nCX 3 9\nH 9 3 13 13\nCX 17 13\nH 13 13 18 18\nCX 13 18\nH 18 18 13 7\nCX 13 7\nH 7 13 17 17\nCX 6 17\nH 17 17 10 4\nCX 10 4\nH 4 10 15 15\nCX 17 15\nH 15 15 17 12\nCX 17 12\nH 12 17 4 4\nCX 6 4\nH 4 4 5 5\nCX 22 5\nH 5 5 12 5\nCX 12 5\nH 5 12 7 20\nCX 7 20\nH 20 7 3 13\nCX 3 13\nH 13 3 16 12\nCX 16 12\nH 12 16 10 0\nCX 10 0\nH 0 10 10 10\nCX 5 10\nH 10 10 21 21\nCX 4 21\nH 21 21 6 2\nCX 6 2\nH 2 6 20 20\nCX 3 20\nH 20 20 11 11\nCX 20 11\nH 11 11 9 9\nCX 4 9\nH 9 9 22 22\nCX 21 22\nH 22 22 4 11\nCX 4 11\nH 11 4 9 16\nCX 9 16\nH 16 9 21 21\nCX 2 21\nH 21 21 3 6\nCX 3 6\nH 6 3",
+  "forward_sha256": "f822a7f1ffcaec8e77af13d30fddf882eacc76f719a48089661d2b109d877831",
+  "strategies": {
+    "rewire": {
+      "frontiers": 48,
+      "trials": 7500,
+      "cost": 44
+    },
+    "regrow": {
+      "frontiers": 48,
+      "trials": 7500,
+      "cost": 46
+    },
+    "deletion": {
+      "frontiers": 32,
+      "trials": 5000,
+      "cost": 44
+    }
+  },
+  "winning_strategy": "rewire",
+  "frontiers_sha256": "b1f3adefa9eb1c8be4b905f58435a0127d18f3393c7c1b33cd5b4d5846afd8a5"
+}
