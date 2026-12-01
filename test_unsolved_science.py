@@ -148,7 +148,47 @@ class UnsolvedScienceTests(unittest.TestCase):
         challenge, dest = pending(self.root)
         self.assertEqual(challenge["question"], "Exact finite case")
         self.assertEqual(challenge["prior_attempt"], review)
+        write(path, {"review": dict(review, evidence_kind="control_only")})
+        self.assertNotEqual(pending(self.root)[1], dest)
         self.assertNotEqual(path, dest)
+
+    def test_registered_review_feeds_one_solver_and_only_new_claims_get_challenged(self):
+        from ops.scout import benchmark_job
+
+        self.fixture()
+        queue = build_queue(self.root, "pin", self.now)
+        target = queue["targets"][0]
+        worksheet = "control.py"
+        (self.root / worksheet).write_text("print(1)")
+        section = dict(next_test="Try a new family", worksheet=worksheet, family_proof="prior.md")
+        (self.root / "prior.md").write_text("Known family")
+        target["research_section"] = section
+        self.save(QUEUE, queue)
+        lead, first = benchmark_job(self.root)
+        review = dict(verdict="shortlist", proof_or_witness="one proof", primary_sources="[]",
+                      remaining_obligation="difficult case")
+        self.save(first, {"review": review})
+        _, challenge = benchmark_job(self.root)
+        self.save(challenge, {"review": review})
+        lead, solve = benchmark_job(self.root)
+        self.assertTrue(lead["continuation"])
+        self.assertEqual(lead["basis_receipt"], challenge.name)
+        self.assertEqual(lead["remaining_obligation"], review["remaining_obligation"])
+        self.save(solve, {"review": dict(review, evidence_kind="control_only")})
+        self.assertIsNone(benchmark_job(self.root))
+        self.save(solve, {"review": dict(review, evidence_kind="new_claim")})
+        audit_job = benchmark_job(self.root)
+        self.assertEqual(audit_job[0]["basis_receipt"], solve.name)
+
+        def review_once(prompt, fields, **options):
+            self.assertNotIn("one proof", prompt)
+            self.assertEqual(options["prior_proof"], "one proof")
+            return dict({field: "value" for field in fields}, verdict="shortlist",
+                        primary_sources='["https://example.org/theorem"]', evidence_kind="new_claim")
+        screen(audit_job, review_once)
+        self.assertIsNone(benchmark_job(self.root))
+        (self.root / worksheet).write_text("print(2)")
+        self.assertNotEqual(benchmark_job(self.root)[1], solve)
 
     def test_dispatch_preserves_independent_rotation_and_decisive_reviews(self):
         independent = (True, False, "b", "golay43")
