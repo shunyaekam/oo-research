@@ -1,0 +1,28 @@
+{
+  "lead": {
+    "id": "PHYS-21392",
+    "title": "Ising Criticality on Sparse Power-Law Shortcut Networks in Three Dimensions: Crossover Analysis and Open Questions",
+    "source": "https://doi.org/10.5281/zenodo.19730581",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/3659cd2a572de338338ebf9c51543e7b9771a236/submissions/solutions/PHYS-21392/unbowedgod-spec-audit-binder-normalization.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Ising Criticality on Sparse Power-Law Shortcut Networks in Three Dimensions: Crossover Analysis and Open Questions",
+    "source_intake": true,
+    "upstream_revision": "3659cd2a572de338338ebf9c51543e7b9771a236"
+  },
+  "review": {
+    "statement": "PHYS-21392 is a paper-level lead on Ising criticality in three dimensions with sparse power-law shortcuts. The merged audit identifies \u00a76.2, equation (13), as a proposed mean-field Binder-crossing criterion and \u00a76.4 as a uniform-shortcut control. These are numbered manuscript locations reported by the audit. The original paper was inaccessible, so its exact numbered open question, graph law, parameter ranges, and order of limits remain unverified. [Merged specification audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/3659cd2a572de338338ebf9c51543e7b9771a236/submissions/solutions/PHYS-21392/unbowedgod-spec-audit-binder-normalization.json)",
+    "significance": "A finite-size Binder crossing can drift as the system grows. Using the wrong reference value can also misclassify a crossing even if its drift is small. Establishing the limiting critical behavior requires the shortcut ensemble and the disorder averaging convention.",
+    "settlement_test": "Provisional test for the Binder-crossing claim associated with \u00a76.2. For each fixed shortcut exponent, positive shortcut density, and coupling in the claimed regime, use the specified three-dimensional graph law, boundary conditions, and order of thermal and disorder averaging. For fixed size ratio s > 1, determine the limit of the L versus sL crossings as L \u2192 \u221e and check whether the limiting magnetization law and its second and fourth moments agree with the uniform-shortcut control. A proof of the claimed limits over the stated range would establish the claim. A controlled incompatible limit at one admissible parameter point would refute an all-parameter claim. These quantifiers are provisional pending the manuscript.",
+    "aliases": "Related search terms include Euclidean-network Ising model, power-law small-world network, and distance-dependent random links. Chatterjee and Sen study distance-dependent shortcut placement in one dimension. Kozma, Hastings, and Korniss study diffusion on power-law small-world networks. [Chatterjee and Sen, v2](https://arxiv.org/abs/cond-mat/0606138) [Kozma, Hastings, and Korniss, v2](https://arxiv.org/abs/0704.2564)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/3659cd2a572de338338ebf9c51543e7b9771a236/submissions/solutions/PHYS-21392/unbowedgod-spec-audit-binder-normalization.json\",\"https://arxiv.org/abs/cond-mat/0206079\",\"https://arxiv.org/abs/cond-mat/0606138\",\"https://arxiv.org/abs/0704.2564\",\"https://arxiv.org/pdf/0801.3454\",\"https://arxiv.org/abs/2404.07310\",\"https://arxiv.org/abs/2608.20410\",\"https://arxiv.org/html/2608.20410v1\",\"https://web.mit.edu/8.334/www/grades/projects/projects17/KevinZhou.pdf\"]",
+    "proof_or_witness": "Small check, scoped to Binder normalization. For every a > 0 and X with density proportional to exp(\u2212aX\u2074), integration gives E[X\u00b2] = a\u207b\u00b9\u141f\u00b2 \u0393(3/4)/\u0393(1/4) and E[X\u2074] = 1/(4a). Thus 1 \u2212 E[X\u2074]/(3E[X\u00b2]\u00b2) = 0.2705201283, differing from the 0.4705 reported for equation (13). Midpoint quadrature on [0, 2.5] at a = 1 gave 0.2705201283 with both 5,000 and 50,000 panels. This checks the quartic reference value. The graph's limiting magnetization distribution remains unverified.",
+    "remaining_obligation": "Retrieve the manuscript identified by Zenodo DOIs 19730581 and 19730582, verify its version history and the submission directory at the pinned revision, and transcribe one numbered question with its hypotheses. The supplied audit was readable. The DOI and Zenodo record endpoints did not return the paper. The related literature includes an exact one-dimensional small-world solution and a 2026 theorem whose mean-field limit assumes dense graph convergence. Neither establishes a prior resolution for this intake lead. [Ostilli](https://arxiv.org/abs/2404.07310) [Alexandrov and Medvedev, \u00a7III](https://arxiv.org/html/2608.20410v1)",
+    "human_brief": "A shortcut helps distant regions order together only if it actually reaches beyond the region that already tends to flip as a unit. Before trusting a crossing from small boxes, compare typical shortcut lengths with the size of those regions and track whether the crossing keeps moving as the boxes grow. The quartic calculation fixes a reference number, while the size dependence tests whether the network approaches that reference."
+  },
+  "completed_at": "2026-12-01T08:42:56.292362+00:00"
+}
