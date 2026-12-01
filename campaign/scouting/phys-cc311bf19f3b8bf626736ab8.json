@@ -1,0 +1,121 @@
+{
+  "lead": {
+    "id": "ARXP-30034",
+    "title": "Selected Open Problems in Continuous-Time Quantum Walks",
+    "source": "https://unsolvedscience.org/problems/#ARXP-30034",
+    "question": "For every finite primitive distance-regular graph on n vertices, must its infinite-time average mixing matrix for the adjacency quantum walk have rank n?",
+    "verification": {
+      "tier": "tier1_formal",
+      "adapter": "exact_numeric_verifier",
+      "verifier_repo": "verifiers/pending/arxp-30034",
+      "criteria": "Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.",
+      "compute_runs_on": "contributor_local"
+    },
+    "sources": [
+      {
+        "label": "arXiv (2024)",
+        "url": "http://arxiv.org/abs/2404.02236v1"
+      }
+    ],
+    "subfield": "Optics & Photonics",
+    "spec_audit": "community_audit_needed",
+    "milestones": [],
+    "dead_ends": [],
+    "prior_contributions": [
+      {
+        "kind": "solution",
+        "sha256": "adf94f9ecd19e323afd625d5b5ec18f2b5b8c2d35cf80e5f360c3cef55f91629",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Explicit infinite family of connected graphs with rank-2 average mixing matrix resolving Section 4.2 of arXiv:2404.02236",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/682cc8a42b189077e158ea0220fd2142e595a9d3/submissions/solutions/ARXP-30034/brean0-explicit-infinite-family-of-connected-gr.json"
+      },
+      {
+        "kind": "reduction",
+        "sha256": "2244ed6896e36c5f4c1c612320079c66c99791246995c9f8e7eec19ba2cb2300",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Reduce quantum average mixing rank to an exact distance test. The proof covers every primitive distance-regular graph of diameter two. An independent product construction covers non-middle Johnson slices. Two rational calculations agree for all 319 primitive parameter arrays in our 5,476-array catalogue screen. Unlisted graphs of larger diameter remain open.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/682cc8a42b189077e158ea0220fd2142e595a9d3/submissions/solutions/ARXP-30034/shunyaekam-johnson-family-reduction.json"
+      },
+      {
+        "kind": "spec_audit",
+        "sha256": "8192f428364c28733979782de134ef2e1d43f2d0f05bf6f18f9affa8f2005b11",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Give each claim a numbered target in the Coutinho\u2013Guo survey. Two July 2026 preprints report a negative answer to Problem 3.2 on the nine-cycle. Problem 4.1 asks a different, universal question about the rank of a time average. Reproducible graph controls show how dropping one hypothesis yields a false counterexample.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/682cc8a42b189077e158ea0220fd2142e595a9d3/submissions/solutions/ARXP-30034/shunyaekam-quantum-walk-scope.json"
+      }
+    ],
+    "research_section": {
+      "parent": "ARXP-30034",
+      "paper": "https://arxiv.org/abs/2404.02236",
+      "section": "4.1",
+      "question": "For every finite primitive distance-regular graph on n vertices, must its infinite-time average mixing matrix for the adjacency quantum walk have rank n?",
+      "source": "https://arxiv.org/html/2404.02236v1#S4",
+      "tracking": "https://github.com/shunyaekam/oo-research/issues/27",
+      "settlement": "Give one primitive distance-regular graph with a certified rank defect, or a proof for all such graphs. Confirm the graph and scope independently. Finite positive cases are controls.",
+      "worksheet": "checks/quantum_walk_rank.py",
+      "prior_art": [
+        "https://arxiv.org/abs/2610.10017",
+        "https://airr.science/papers/ARR-2026-0W80EN2QVQ8HDSED/versions/v1/"
+      ],
+      "excluded_sibling": {
+        "section": "3.2",
+        "reason": "Two 2026 papers report non-uniform mixing for the nine-cycle.",
+        "sources": [
+          "https://arxiv.org/abs/2607.04207",
+          "https://arxiv.org/abs/2607.28345"
+        ]
+      },
+      "family_proof": "campaign/quantum-walks/distance-rank/README.md",
+      "diameter_three": "campaign/quantum-walks/distance-rank/diameter-three.md",
+      "next_test": "Study the nontrivial order-at-least-three case in the lead-in to journal Problem 4.2. The two-vertex case is known and is outside this next test. For diameter three use the modular obstruction and the valency-512 exclusion in the supplied notes. Try to exclude the one remaining possible integer eigenvalue for all valencies, or construct a realized graph with a rank defect. The new full-rank families are controls. A failed modular test is inconclusive.",
+      "reviewed_other_solutions": [
+        {
+          "sha256": "adf94f9ecd19e323afd625d5b5ec18f2b5b8c2d35cf80e5f360c3cef55f91629",
+          "source": "https://github.com/Okidoki9903/unsolved-science/pull/1224",
+          "reason": "The contributor names arXiv v1 Problem 4.2, rank two on an infinite family of connected graphs. Our v1 Problem 4.1 quantifies over primitive distance-regular graphs. Compare problem text and version, as the journal numbering differs."
+        }
+      ],
+      "frontier_note": "campaign/quantum-walks/distance-rank/modular-rank.md",
+      "rank_checker": "campaign/quantum-walks/distance-rank/observability.py"
+    },
+    "catalogue": "Unsolved Science",
+    "listed_status": "open",
+    "upstream_revision": "682cc8a42b189077e158ea0220fd2142e595a9d3",
+    "open_submission_search": {
+      "matched": 3,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30034] Exclude quantum-walk rank defects in several infinite families and through valency 512 in diameter three",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2857"
+        },
+        {
+          "title": "[ARXP-30034] Exact uniform random-time quantum mixing on infinitely many paths",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1963"
+        },
+        {
+          "title": "[ARXP-30034] Uniform random-time mixing for odd composite prime-power paths",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2216"
+        }
+      ]
+    }
+  },
+  "review": {
+    "statement": "ARXP-30034, Coutinho\u2013Guo arXiv v1 Open Problem 4.1 and journal Open Problem 4.2. The original wording quantifies over every finite primitive distance-regular graph G on n vertices and asks whether rank(M\u0302)=n, where M\u0302 is the infinite-time Ces\u00e0ro average of the transition probabilities generated by the adjacency matrix A. Here primitive means every nonidentity distance relation is connected. The assigned next_test explicitly restricts to n\u22653 and focuses on diameter three at arbitrary adjacency valency. It asks whether the sole possible integer defect mode from the handoff can be excluded in every case, or whether a realized graph has that defect. [ArXiv v1](https://arxiv.org/html/2404.02236v1#S4) \u00b7 [Journal version](https://www.degruyterbrill.com/document/doi/10.1515/spma-2024-0025/html)",
+    "significance": "The rank measures how many independent vertex distributions survive the infinite-time averaging map. The partial result below proves full rank for every realization of a Hamming intersection array with alphabet size q\u22653, including diameter three at valencies 3(q\u22121) above 512. The proof yields an exact eigenvalue formula for the distance kernel, which determines the kernel of M\u0302.",
+    "settlement_test": "For the n\u22653 conjecture, give either a proof for every finite primitive distance-regular graph or one explicit such graph with a certified exact nullspace. Verify its distance regularity and connectedness of every distance relation independently. For the diameter-three test, exclude the integer defect mode at every valency or exhibit a realized diameter-three witness satisfying those checks. An infeasible array, a failed modular test, and finite positive screens leave the universal claim open. Under the stated primitivity convention the literal wording without the order restriction already has the known K\u2082 exception, with M\u0302=J\u2082/2.",
+    "aliases": "Full rank or nonsingularity of the Ces\u00e0ro average mixing matrix for the adjacency continuous-time quantum walk on primitive distance-regular graphs. Equivalently, nonsingularity of \u03a3\u1d62 A\u1d62/k\u1d62 for the normalized distance matrices. The journal uses Problem 4.2 for this question. ArXiv v1 Problem 4.2 instead asks about nonnegative rank, and journal Problem 4.1 asks about rank-two finiteness.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/2404.02236\",\"https://arxiv.org/html/2404.02236v1#S4\",\"https://www.degruyterbrill.com/document/doi/10.1515/spma-2024-0025/html\",\"https://arxiv.org/pdf/1103.2578\",\"https://arxiv.org/html/2610.10017v1\",\"https://airr.science/papers/ARR-2026-0W80EN2QVQ8HDSED/versions/v1/\",\"https://arxiv.org/abs/0808.2382\",\"https://www.imath.kyiv.ua/~sigma/2026/063/\",\"https://arxiv.org/abs/2607.04207\",\"https://arxiv.org/abs/2607.28345\",\"https://github.com/shunyaekam/oo-research/issues/27\",\"https://github.com/Okidoki9903/unsolved-science/pull/1185\",\"https://github.com/Okidoki9903/unsolved-science/pull/1219\",\"https://github.com/Okidoki9903/unsolved-science/pull/1224\",\"https://github.com/Okidoki9903/unsolved-science/pull/2857\",\"https://github.com/Okidoki9903/unsolved-science/pull/1963\",\"https://github.com/Okidoki9903/unsolved-science/pull/2216\"]",
+    "attempt": "The arXiv record shows v1 and the later journal text renumbers the question. I checked the local handoff and followed discovery/benchmark-methods.md. The supplied workspace contained no separate Graveyard file, and the targeted public search did not surface a relevant entry. GitHub showed #1185, #1219 and #1224 merged, and #2857, #1963 and #2216 open. Credit shunyaekam\u2019s #1219 for the distance test, primitive diameter-two proof, non-middle Johnson result and catalogue screen, and #2857 for the diameter-three integer reduction, reported exclusion through valency 512 and modular family results. Credit Brean0\u2019s #1224 for the rank-two connected-graph construction, which bears on the journal\u2019s separate rank-two finiteness problem. The two open path submissions choose a random observation-time law. The merged scope audit #1185 and both July preprints concern instantaneous mixing on C\u2089. Kang studies selectable observation laws on strongly regular graphs, and Eriksson studies Ces\u00e0ro entries and uniformization in diameter two. The Hamming literature consulted treats instantaneous uniform mixing or coined walks. The source search found no resolution of the assigned test and leaves priority for the Hamming distance-kernel formula unresolved. No registered machine verifier was established by this review. [#1185](https://github.com/Okidoki9903/unsolved-science/pull/1185) \u00b7 [#1219](https://github.com/Okidoki9903/unsolved-science/pull/1219) \u00b7 [#1224](https://github.com/Okidoki9903/unsolved-science/pull/1224) \u00b7 [#2857](https://github.com/Okidoki9903/unsolved-science/pull/2857) \u00b7 [#1963](https://github.com/Okidoki9903/unsolved-science/pull/1963) \u00b7 [#2216](https://github.com/Okidoki9903/unsolved-science/pull/2216)\n\nRan `python3 checks/quantum_walk_rank.py` using `/opt/homebrew/bin/python3`. The four-cycle gave diameter 2, imprimitive, rank 2/4. Petersen gave diameter 2, primitive, rank 10/10. The odd graph O\u2084 gave diameter 3, primitive, rank 35/35. Reusing the worksheet\u2019s graph and projector routines on graphs built from q-ary words gave K\u2082 rank 1/2, the binary 3-cube rank 4/8, H(3,3) rank 27/27 and H(3,4) rank 64/64. The exact recurrence replay below then checked 1,592 arrays. The supplied modular observability test also certified all 29 diameter-three arrays in that replay with valency above 512, namely q=172 through 200.",
+    "proof_or_witness": "Claim. For integers d\u22651 and q\u22653, every distance-regular graph with b\u1d62=(d\u2212i)(q\u22121) and c\u1d62=i has full-rank adjacency average mixing. The diameter-three case excludes a defect at any of the three nonprincipal modes for this array at arbitrary q.\n\nLet A\u1d62 be the distance-i matrix of valency k\u1d62 and E\u2c7c the adjacency projectors of ranks m\u2c7c. Godsil\u2019s proof of Theorem 8.1 gives the Koppinen identity \u03a3\u1d62A\u1d62/k\u1d62 = n \u03a3\u2c7c(E\u2c7c\u2218E\u2c7c)/m\u2c7c. Each Schur square is positive semidefinite, so weighting the squares by positive coefficients preserves their common kernel. Therefore \u03a3\u1d62A\u1d62/k\u1d62 and M\u0302=\u03a3\u2c7cE\u2c7c\u2218E\u2c7c have the same kernel. [Godsil, Theorem 8.1](https://arxiv.org/pdf/1103.2578#page=16)\n\nCompute on H(d,q), the graph on q-ary words with one-coordinate changes as edges. Counting changes gives the stated array and k\u1d62=binom(d,i)(q\u22121)^i. Every distance-i graph is connected for q\u22653. For words differing in one coordinate, choose an intermediate word using a third symbol there and changing any i\u22121 other coordinates. It is at distance i from both words, so every adjacency edge is replaced by a distance-i walk. The array determines the distance polynomials via the three-term recurrence and determines the distinct adjacency eigenvalues via the intersection matrix. Thus the eigenvalues of \u03a3\u1d62A\u1d62/k\u1d62 carry over to every realization. Connectedness of each distance relation carries over as well, since its valency occurs on the constant space alone exactly when it is connected.\n\nWrite B=J_q\u2212I_q. The matrix A\u1d62 is the coefficient of z^i in (I_q+zB) tensor-powered d times, since choosing i factors of B specifies which coordinates differ. On a tensor space with j factors perpendicular to the constant vector, the coefficient polynomial is (1+(q\u22121)z)^(d\u2212j)(1\u2212z)^j, because B acts by q\u22121 on constants and \u22121 on their orthogonal complement. In particular the adjacency eigenvalue is d(q\u22121)\u2212qj. If u\u1d62 is the eigenvalue of A\u1d62/k\u1d62 there, the identity \u222b\u2080\u00b9 t^i(1\u2212t)^(d\u2212i)dt=1/((d+1)binom(d,i)) gives\n\n\u03a3\u1d62u\u1d62 = (d+1)\u222b\u2080\u00b9 (1\u2212qt/(q\u22121))^j dt = (d+1)(q\u22121)[1\u2212(\u22121/(q\u22121))^(j+1)]/[q(j+1)].\n\nThe first equality follows by summing the coefficient polynomial with z=t/((q\u22121)(1\u2212t)) and multiplying by (1\u2212t)^d inside the integral. The expression is strictly positive for q\u22653 and 0\u2264j\u2264d. For the binary control it vanishes exactly at odd j.\n\nExact Python 3 replay. This evaluates the forward cosine recurrence independently of the tensor and integral calculation. Run from the workspace root. Expected output is `1592 29 29`.\n\n```python\nfrom fractions import Fraction as Q\nfrom runpy import run_path\n\nobserved = run_path('campaign/quantum-walks/distance-rank/observability.py')['observed_mod_prime']\nchecked = above = modular = 0\nfor d in range(1, 9):\n    for q in range(2, 201):\n        b = [(d-i)*(q-1) for i in range(d+1)]\n        k = b[0]\n        sums = []\n        for j in range(d+1):\n            x = k-q*j\n            u = [Q(0), Q(1)]  # u[-1] and u[0] in the recurrence\n            for i in range(d):\n                u.append(((x-k+b[i]+i)*u[-1]-i*u[-2])/b[i])\n            assert (x-k+d)*u[-1] == d*u[-2]\n            s = sum(u[1:])\n            assert s == Q((d+1)*(q-1), q*(j+1))*(1-Q(-1,q-1)**(j+1))\n            sums.append(s)\n        assert all(s > 0 for s in sums) == (q > 2)\n        checked += 1\n        if d == 3 and k > 512:\n            above += 1\n            modular += observed(b[:-1], [1, 2, 3])\nprint(checked, above, modular)\n```",
+    "remaining_obligation": "Exclude the integer defect mode for primitive diameter-three arrays outside the established full-rank classes, or realize a primitive diameter-three graph with an exact defect. The arbitrary-diameter n\u22653 conjecture also remains open on the evidence reviewed. An independent reviewer should check the Koppinen kernel step, transfer of distance spectra and relation connectedness through the intersection array, and the integral normalization. An exact recurrence sum of zero at any Hamming-array adjacency eigenvalue for q\u22653 would falsify the partial theorem. The finite recurrence and modular runs check instances, while the formula supplies the unbounded claim."
+  },
+  "completed_at": "2026-12-01T22:20:31.745841+00:00"
+}
