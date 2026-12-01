@@ -191,7 +191,7 @@ async def upstream_quantum_devices(
     """Read hardware inventory from IBM or Coda through the operator's provider account."""
     if provider == "coda":
         if not os.environ.get("CODA_API_TOKEN"):
-            raise ValueError("The oo operator has not connected a Coda account.")
+            raise ValueError("The toorus operator has not connected a Coda account.")
         result = await _read(provider, "qpu_devices", {})
         data = result.structuredContent
         if data is None and result.content and result.content[0].type == "text":

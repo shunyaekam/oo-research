@@ -1,0 +1,120 @@
+"""Small public solver interface. Domain operations keep their existing input validation."""
+
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import math
+import re
+from urllib.parse import urlencode
+
+import httpx
+from mcp.server.fastmcp import FastMCP
+from agent import server as operations
+
+
+BASE = "https://research.shunyaekam.com/toorus/"
+START = {
+    "toorus": BASE,
+    "default": BASE + "routes/perovskite.json",
+    "live_instrument": "latest_water_level",
+    "tasks": {
+        "existing evidence": "find_evidence",
+        "materials reference": "search_reference_structures",
+        "fresh specimen": "plan_material_measurement",
+        "lab prices": "search_measurements",
+        "prior quantum run": "replay_reference_quantum",
+    },
+    "discover": "Use list for operation names; describe with {name} for one input schema.",
+}
+compact = FastMCP("toorus", website_url=BASE)
+
+
+@operations.tool()
+async def latest_water_level(station: str = "8443970") -> dict:
+    """Read the latest NOAA coastal gauge sample. Returns metres above local MLLW, UTC, flags and source."""
+    if not re.fullmatch(r"[0-9]{7}", station):
+        raise ValueError("Use a seven-digit NOAA tide station ID.")
+    params = dict(
+        date="latest",
+        station=station,
+        product="water_level",
+        datum="MLLW",
+        time_zone="gmt",
+        units="metric",
+        format="json",
+    )
+    source = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?" + urlencode(
+        params
+    )
+    async with httpx.AsyncClient(timeout=12) as client:
+        result = await client.get(source)
+        result.raise_for_status()
+    data = result.json()
+    if data.get("metadata", {}).get("id") != station or not data.get("data"):
+        return {"status": "unavailable", "station": station, "source": source}
+    row = data["data"][-1]
+    sampled = datetime.strptime(row["t"], "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+    age = (datetime.now(timezone.utc) - sampled).total_seconds()
+    value = float(row["v"])
+    if not math.isfinite(value):
+        raise ValueError("Provider returned a nonfinite level.")
+    return dict(
+        status="observed" if -60 <= age <= 2700 else "outside_freshness_window",
+        station=station,
+        utc=sampled.isoformat(),
+        metres_MLLW=value,
+        quality=row.get("q"),
+        flags=row.get("f"),
+        product="ongoing station observation",
+        source=source,
+        raw_sha256=sha256(result.content).hexdigest(),
+    )
+
+
+@compact.tool()
+async def run(
+    action: str = "start", args: dict | None = None, select: str = ""
+) -> dict:
+    """Start, list, describe {name}, or call one operation. Optional select is a dot-separated result path."""
+    args = args or {}
+    tools = [
+        t
+        for t in await operations.list_tools()
+        if t.name not in {"list_offers", "get_balance", "bid", "get_result"}
+    ]
+    if action == "start":
+        value = START
+    elif action in ("list", "describe"):
+        if action == "list":
+            value = {"actions": [t.name for t in tools]}
+        else:
+            tool = next((t for t in tools if t.name == args.get("name")), None)
+            if tool is None:
+                raise ValueError("Unknown operation; call list.")
+            value = {
+                "name": tool.name,
+                "description": tool.description,
+                "input": tool.inputSchema,
+            }
+    else:
+        if action not in {tool.name for tool in tools}:
+            raise ValueError("Unknown public operation; call list.")
+        result = await operations.call_tool(action, args)
+        if isinstance(result, tuple):
+            value = result[1]
+        elif isinstance(result, dict):
+            value = result
+        else:
+            value = json.loads(result[0].text)
+    if select:
+        if not re.fullmatch(r"[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+){0,11}", select):
+            raise ValueError("Use a dot-separated key or list index.")
+        for key in select.split("."):
+            if isinstance(value, dict) and key in value:
+                value = value[key]
+            elif isinstance(value, list) and key.isdecimal() and int(key) < len(value):
+                value = value[int(key)]
+            else:
+                raise ValueError("Result path not found.")
+        return {"value": value}
+    return value

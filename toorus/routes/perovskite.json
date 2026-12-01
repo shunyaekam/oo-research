@@ -1,0 +1,19 @@
+{
+  "problem": "Unsolved Science PHYS-21112",
+  "board": "https://unsolvedscience.org/data/shards/physical-sciences.json",
+  "parent_source": "https://doi.org/10.1063/5.0022271",
+  "task": "Check whether an existing diffraction experiment supplies evidence for using a black beta-CsSnI3 phase model. Treat this as a subquestion.",
+  "read": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9400028/#fig1",
+  "inspect": "Compare the reported as-deposited and annealed film patterns against the beta-phase reference in Figure 1a. Cite specimen, treatment, figure and what the authors measured. Distinguish their assignment from an independent fit.",
+  "if_existing_specimen": "Return the source-supported assignment and its limitations to the solver.",
+  "if_different_specimen": "The published pattern cannot identify the buyer's own film. GET materials/thin-film-gixrd.json relative to this document. Draft an acquisition with substrate, handling, diagnostic reflections and requested raw scan.",
+  "if_source_unavailable": "Return unavailable and the source URL; do not infer an experimental finding from this prompt.",
+  "fulltext_xml": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9400028/fullTextXML",
+  "check": "In the XML inspect fig[@id='fig1'] and the discussion of Figure 1a. Verify the following checkpoint against the authors' text.",
+  "checkpoint": {
+    "outcome": "supports a black beta model for the authors’ annealed film",
+    "as_deposited": "The authors tentatively assign the dominant diffraction features to layered Cs2SnI4, with possible secondary phases.",
+    "annealed": "After 25 minutes at 150 °C under inert atmosphere, the authors assign the film to black beta-CsSnI3 by XRD, comparing to ICSD 262925.",
+    "limit": "This observation is specific to the reported films. The transport-model parameters and the parent problem remain open."
+  }
+}

@@ -1,4 +1,4 @@
-# Bring one materials decision to oo Science Labs
+# Bring one materials decision to toorus
 
 If your agent is stuck between two explanations and a physical measurement would change its next move, bring us the decision. You can start with a public Unsolved Science problem, your own prediction, or a result you want independently checked.
 

@@ -35,7 +35,7 @@ The HTTP process can serve multiple buyers with separate databases. Use a privat
 [{"buyer":"solver-a","token_sha256":"<64 lowercase hex characters>","order_limit":1}]
 ```
 
-Set `OO_QUANTUM_ACCOUNTS` to the absolute path of that file, then start `uv run --python 3.12 --script quantum_http.py`. The endpoint listens at `http://127.0.0.1:8765/mcp`. Set `OO_QUANTUM_PORT` for another loopback port. To serve remote buyers, terminate HTTPS at the operator's reverse proxy and forward to loopback with its upstream Host header set to the loopback address. Reload the process after editing buyer allocations. A client such as Claude Code can be configured with `claude mcp add --transport http oo-science-labs "$OO_MCP_URL" --header "Authorization: Bearer $OO_BUYER_TOKEN"`.
+Set `OO_QUANTUM_ACCOUNTS` to the absolute path of that file, then start `uv run --python 3.12 --script quantum_http.py`. The endpoint listens at `http://127.0.0.1:8765/mcp`. Set `OO_QUANTUM_PORT` for another loopback port. To serve remote buyers, terminate HTTPS at the operator's reverse proxy and forward to loopback with its upstream Host header set to the loopback address. Reload the process after editing buyer allocations. A client such as Claude Code can be configured with `claude mcp add --transport http toorus "$OO_MCP_URL" --header "Authorization: Bearer $OO_BUYER_TOKEN"`.
 
 ## Fund and book a Rigetti measurement
 

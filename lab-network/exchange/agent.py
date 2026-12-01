@@ -21,7 +21,7 @@ from measurement_plan import BETA_TOOLS
 
 market = Market(os.environ["OO_MARKET_DB"]) if os.environ.get("OO_MARKET_DB") else None
 buyer = os.environ.get("OO_BUYER")
-server = FastMCP("oo measurement exchange")
+server = FastMCP("toorus")
 for tool in (*UPSTREAM_TOOLS, *BETA_TOOLS):
     server.tool()(tool)
 server.tool()(search_measurements)

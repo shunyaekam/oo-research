@@ -34,7 +34,7 @@ def build_app(accounts_path):
         buyers[digest] = (str(root / (name + ".sqlite")), limit)
     if len({db for db, _ in buyers.values()}) != len(buyers):
         raise ValueError("Each buyer must have a separate database")
-    api = FastMCP("oo science labs", stateless_http=True, json_response=True)
+    api = FastMCP("toorus", stateless_http=True, json_response=True)
     for tool in [find_labs, get_lab, discover_instruments, search_measurements, search_facilities, directory_coverage,
                  quantum_offers, prepare_rigetti_order, submit_open_quantum, quantum_result, run, *WALLET_TOOLS, *UPSTREAM_TOOLS, *BETA_TOOLS]:
         api.tool()(tool)

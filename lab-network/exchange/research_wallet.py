@@ -180,7 +180,7 @@ def fund_research(funding_id: str, amount_cents: int) -> dict:
             "line_items[0][quantity]": "1",
             "line_items[0][price_data][currency]": "usd",
             "line_items[0][price_data][unit_amount]": str(amount_cents),
-            "line_items[0][price_data][product_data][name]": "oo Science Labs research credit",
+            "line_items[0][price_data][product_data][name]": "toorus research credit",
         }
         session = stripe_request("POST", "", fields, row["ref"], mode)
         if not re.fullmatch(r"cs_[A-Za-z0-9_]+", session["id"]) or session[

@@ -3,8 +3,8 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "oo-science-labs"
-version = "0.1.0b1"
+name = "toorus"
+version = "0.2.0b1"
 description = "Find scientific evidence, compare physical measurement services and replay instrument results over MCP."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -14,14 +14,18 @@ dependencies = ["mcp==1.30.0", "httpx>=0.27,<1"]
 quantum = ["qiskit==2.6.2", "qiskit-ibm-runtime==0.52.1", "quickjs==1.19.4"]
 
 [project.scripts]
-oo-science-labs = "oo_science_labs.launcher:main"
-oo-science-labs-quantum = "oo_science_labs.launcher:quantum"
+toorus = "toorus.launcher:main"
+toorus-full-mcp = "toorus.launcher:full"
+# Existing operator configs can migrate independently.
+oo-science-labs = "toorus.launcher:full"
+oo-science-labs-quantum = "toorus.launcher:quantum"
+toorus-quantum = "toorus.launcher:quantum"
 
 [tool.setuptools]
-packages = ["oo_science_labs", "oo_science_labs.exchange", "oo_science_labs.registry", "oo_science_labs.evidence"]
-package-dir = {oo_science_labs = "."}
+packages = ["toorus", "toorus.exchange", "toorus.registry", "toorus.evidence"]
+package-dir = {toorus = "."}
 include-package-data = false
 
 [tool.setuptools.package-data]
-"oo_science_labs.registry" = ["*.json"]
-"oo_science_labs.evidence" = ["*.yml", "*.json", "quantum/*.json"]
+"toorus.registry" = ["*.json"]
+"toorus.evidence" = ["*.yml", "*.json", "quantum/*.json"]

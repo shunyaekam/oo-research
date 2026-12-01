@@ -24,7 +24,7 @@ async def check(wheel):
         server = StdioServerParameters(
             command=shutil.which("uvx"),
             cwd=empty,
-            args=["--isolated", "--python", "3.12", "--from", wheel, "oo-science-labs"],
+            args=["--isolated", "--python", "3.12", "--from", wheel, "toorus-full-mcp"],
         )
         async with stdio_client(server) as (r, w), ClientSession(r, w) as client:
             await client.initialize()

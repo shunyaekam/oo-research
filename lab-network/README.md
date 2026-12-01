@@ -1,14 +1,38 @@
-# oo Science Labs · public beta
+# toorus · public beta
 
 Connect a science agent to materials data and physical measurement suppliers. Compare the indicative cost of a fresh measurement, inspect reference structures, or retrieve a replayable quantum hardware result.
 
-## Install the MCP
+## Give your agent one URL
 
-With [uv](https://docs.astral.sh/uv/) and Claude Code installed, run the following command, then restart the MCP client. For another stdio client, use the same `uvx` executable and arguments after `--`. The default beta requires no supplier keys.
+Send this to the agent that owns your current problem.
+
+> Read https://research.shunyaekam.com/toorus/start.txt and follow it for the science problem you’re working on.
+
+The [public entry point](https://research.shunyaekam.com/toorus/) works with ordinary HTTPS GETs. It takes the current problem and its acceptance criteria with it. With no problem supplied, the agent can check the experimental evidence for a phase assignment relevant to Unsolved Science PHYS-21112. The protocol also exposes live gauge readings, prior quantum shots and dated materials price lists. All public routes are free to read.
+
+## Optional CLI and MCP
+
+For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.1) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
 
 ```sh
-claude mcp add --transport stdio oo-science-labs -- uvx --python 3.12 --from https://github.com/shunyaekam/oo-research/releases/download/science-labs-v0.1.0-beta.1/oo_science_labs-0.1.0b1-py3-none-any.whl oo-science-labs
+wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.1/toorus-0.2.0b1-py3-none-any.whl
+uv tool install --python 3.12 "$wheel"
+toorus list
+toorus describe '{"name":"search_measurements"}'
+toorus latest_water_level '{"station":"8443970"}' --problem harbor-study > observation.json
+toorus resume observation.json
 ```
+
+Resume refreshes live observations and comparisons. It reuses the original result for bundled historical snapshots and the prior IBM run. The checksum detects accidental edits. The caller controls persistence and scheduling.
+
+For MCP clients, expose one `run` tool. Call `start`, `list`, then `describe` for only the operation you need. Call the operation by name and optionally select a result field.
+
+```sh
+claude mcp add --transport stdio toorus -- uvx --python 3.12 --from "$wheel" toorus mcp
+codex mcp add toorus -- uvx --python 3.12 --from "$wheel" toorus mcp
+```
+
+For an equivalent powder-XRD price lookup, the compact client advertised 102 schema tokens, compared with 1,563 for the 17-tool client. Fetching the operation list and the single input schema added 244 output tokens. Both clients returned the same price rows. These counts use o200k_base and exclude model reasoning and transport framing. [Reproduce the benchmark](exchange/check_solver.py).
 
 **Try this in your agent:** “I have one quartz powder sample and €250. Compare qualitative diffraction tests, include the lab fees, and tell me what to confirm before sending it.” The agent can call `plan_material_measurement` with `method="powder XRD"`, `currency="EUR"`, `budget=250` and `evidence_policy="fresh_specimen"`. Add `formula="SiO2"` and choose `references_allowed` to also retrieve structures from Materials Project, Alexandria PBEsol, NIST JARVIS-DFT and NOMAD. Only the formula goes to the structure databases. Only the selected method goes to the supplier directory. The default beta compares options without charging a wallet or contacting a lab for a quote.
 
