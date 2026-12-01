@@ -1,0 +1,28 @@
+{
+  "lead": {
+    "id": "PHYS-21480",
+    "title": "Negativity and steering: A stronger Peres conjecture",
+    "source": "https://doi.org/10.1103/physreva.88.032313",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/ec740dcf550473159c612ff741b9a7fd79a72a65/submissions/solutions/PHYS-21480/ihatesas-spec-audit-stronger-peres-disproved.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Negativity and steering: A stronger Peres conjecture",
+    "source_intake": true,
+    "upstream_revision": "ec740dcf550473159c612ff741b9a7fd79a72a65"
+  },
+  "review": {
+    "statement": "Question 1 (intake numbering, from Pusey 2013, Sec. V). For every finite-dimensional bipartite density operator \u03c1_AB with \u03c1_AB^{T_A} \u2265 0 and every finite family of Alice POVMs {E_{a|x}}, does the assemblage \u03c3_{a|x} = Tr_A[(E_{a|x} \u2297 I)\u03c1_AB] admit a local hidden state model? Alice's device is untrusted and Bob's tomography is trusted. The claimed model may depend on the state and measurement family. It must give \u03c3_{a|x} = \u03a3_\u03bb p(\u03bb)p(a|x,\u03bb)\u03c4_\u03bb for every a and x, with one common ensemble of Bob density operators \u03c4_\u03bb. Equivalently, does any violation of a bipartite steering inequality require strictly positive negativity N(\u03c1) = (||\u03c1^{T_A}||\u2081 \u2212 1)/2? [Pusey, published paper](https://eprints.whiterose.ac.uk/id/eprint/151710/1/PhysRevA.88.032313.pdf)",
+    "significance": "The conjecture asked whether steering can always certify positive negativity. The counterexample shows that steering can certify entanglement even when negativity vanishes. [Moroder et al., Physical Review Letters](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.050404)",
+    "settlement_test": "One normalized \u03c1_AB \u2265 0 with \u03c1_AB^{T_A} \u2265 0, one finite family of Alice POVMs, and one rigorously certified strict violation of a valid local hidden state bound refute the universal claim. A proof in the other direction would need to establish a local hidden state model for every state and measurement family in Question 1.",
+    "aliases": "Stronger Peres conjecture, strengthened Peres conjecture, and the claim that all PPT states are unsteerable. V\u00e9rtesi and Brunner later refuted the original Bell version with a PPT state that violates a Bell inequality. The multimode Gaussian version restricted to Gaussian states and Gaussian measurements is an established positive result. [Bell counterexample](https://arxiv.org/abs/1405.4502) [Gaussian theorem](https://arxiv.org/abs/1411.0437)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/1305.1767\",\"https://doi.org/10.1103/physreva.88.032313\",\"https://eprints.whiterose.ac.uk/id/eprint/151710/1/PhysRevA.88.032313.pdf\",\"https://arxiv.org/abs/1405.0262\",\"https://arxiv.org/pdf/1405.0262\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.113.050404\",\"https://arxiv.org/abs/1405.4502\",\"https://arxiv.org/abs/1411.0437\"]",
+    "proof_or_witness": "Moroder, Gittsovich, Huber and G\u00fchne proved in Phys. Rev. Lett. 113, 050404 (2014) that a PPT state on two qutrits can be steerable. In arXiv v2, Eqs. (14)\u2013(15) specify two three-outcome projective measurements for Alice, and Eqs. (16)\u2013(19) construct a state invariant under Alice's partial transpose. At witness parameter x = 0.1578 and state parameters m\u2081 = 0.2162 and m\u2082 = 0.4363, the authors report C \u2248 \u22120.0029 against the local hidden state bound C \u2265 0. They also report C \u2248 \u22120.0014 after a small identity admixture to address rounding. Small check, scoped to state normalization and positivity within the published projector construction. Substitution gives m\u2081\u00b2 + m\u2082\u00b2 + m\u2081m\u2082 = 0.33142819 and projector weights approximately (0.369364, 0.078170, 0.276233, 0.276233), all positive and summing to one within rounding. The steering score is taken from the paper. [Counterexample and rounding check](https://arxiv.org/pdf/1405.0262)",
+    "remaining_obligation": "No scientific obligation remains for Question 1. The pinned catalogue report correctly identifies the published refutation. Its proposed reproduction is a verification exercise, and its restricted Gaussian analogue was already proved. This intake record carries no automatic solution credit. [Merged catalogue report](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/ec740dcf550473159c612ff741b9a7fd79a72a65/submissions/solutions/PHYS-21480/ihatesas-spec-audit-stronger-peres-disproved.json) [Gaussian theorem](https://arxiv.org/abs/1411.0437)",
+    "human_brief": "If I were checking this in the lab, I would first ask how much noise the steering signal can tolerate. The state still has zero negativity when a little completely random noise is mixed in, and the paper reports that the steering signal survives a small amount. That makes the size of the violation the quantity to compare with measurement error. [Published noise check](https://arxiv.org/pdf/1405.0262)"
+  },
+  "completed_at": "2026-12-01T14:27:37.723470+00:00"
+}
