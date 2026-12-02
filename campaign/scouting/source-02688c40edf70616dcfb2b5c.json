@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "ARXP-30036",
+    "title": "The Hubbard Model: Some Rigorous Results and Open Problems",
+    "source": "http://arxiv.org/abs/cond-mat/9311033v2",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/3924a870f2e90afc335a10e943d37cfaca94fcdc/submissions/solutions/ARXP-30036/desenyon-spec-audit-flux-phase-solved.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "The Hubbard Model: Some Rigorous Results and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "3924a870f2e90afc335a10e943d37cfaca94fcdc",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30036] Spec audit: Lieb's Problem 5 (\u03c0-flux at half filling, square lattice, U of either sign) solved in 1994",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3179",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30036] Spec audit (arXiv:cond-mat/9311033v2): cond-mat/9311033v2, 'The Hubbard Model: Some Rigorous Results and Open Prob...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1700",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30036, Problem 5 in \u00a74 of Lieb\u2019s 1993 review, asks whether \u03c0 flux through every elementary square minimizes the ground-state energy of the spin-\u00bd Hubbard model at half filling, N = |\u039b|. For each finite real on-site coupling U, including U = 0, and each regular square-lattice cylinder covered by Lieb\u2019s theorem, fix the nearest-neighbor hopping magnitudes and vary all Hermitian bond phases. The claim is that some global minimizer has oriented phase product \u22121 around every elementary square. The original question leaves the finite-volume boundary conditions implicit. [Original Problem 5](https://arxiv.org/pdf/cond-mat/9311033v2)",
+    "significance": "The minimization allows nonuniform flux patterns. Comparing \u03c0 flux with zero flux alone cannot establish the global minimum.",
+    "settlement_test": "Prove that for every lattice and U in the stated class, a phase configuration with \u03c0 flux on all elementary squares has fixed-N ground-state energy no greater than that of every competing phase configuration. A counterexample would give a lattice and U in the class and a competitor beating the best all-\u03c0 configuration. On a cylinder, the comparison must account for the phase around the periodic direction.",
+    "aliases": "Flux-phase problem, half-filled flux-phase conjecture, optimal \u03c0 flux, and Lieb\u2019s flux-phase theorem. arXiv v2 reports a font-only change from v1. Lieb\u2019s publication list identifies revised NATO ASI and ICMP proceedings versions. [arXiv version history](https://arxiv.org/abs/cond-mat/9311033v2) \u00b7 [Lieb\u2019s publication list](https://web.math.princeton.edu/~lieb/publications.html)",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://arxiv.org/pdf/cond-mat/9311033v2\",\"https://arxiv.org/abs/cond-mat/9311033v2\",\"https://web.math.princeton.edu/~lieb/publications.html\",\"https://arxiv.org/abs/cond-mat/9209031\",\"https://arxiv.org/pdf/cond-mat/9410025#page=1\",\"https://arxiv.org/pdf/cond-mat/9604043\",\"https://github.com/Okidoki9903/unsolved-science/pull/3179\",\"https://github.com/Okidoki9903/unsolved-science/pull/1700\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/3924a870f2e90afc335a10e943d37cfaca94fcdc/submissions/solutions/ARXP-30036/desenyon-spec-audit-flux-phase-solved.json\"]",
+    "proof_or_witness": "Elliott H. Lieb proved the result in Phys. Rev. Lett. 73, 2158\u20132161 (1994). Uniform nearest-neighbor magnitudes on the square cylinder satisfy the bond-reflection hypotheses for all parallel cuts. The uniform on-site term is reflection invariant for either sign of U, and the extra intersite interactions can be set to zero. Reflection positivity gives a grand-canonical partition-function maximizer with \u03c0 flux on every square. Lieb\u2019s Remark (iii) supplies the additional step for Problem 5: a Fock-space ground state at the optimum can be chosen in the N = |\u039b| sector. Since the unrestricted minimum for any competitor is a lower bound on its fixed-N energy, this proves the canonical inequality. Lieb and Michael Loss obtained earlier partial results. Nicolas Macris and Bruno Nachtergaele gave a simplified proof in 1996. [Lieb\u2013Loss](https://arxiv.org/abs/cond-mat/9209031) \u00b7 [Lieb\u2019s theorem and Remark (iii)](https://arxiv.org/pdf/cond-mat/9410025#page=1) \u00b7 [Macris\u2013Nachtergaele](https://arxiv.org/pdf/cond-mat/9604043)\n\nExact control, one open four-site plaquette with unit hopping, U = 0 and N = 4. The replay evaluates det(xI\u2212A) at x = 0,1,2,3,4 with loop sign s. JavaScript fallback was used because system Python could not initialize its cache. `const det=a=>a.length?a[0].reduce((d,v,j)=>d+(-1)**j*v*det(a.slice(1).map(r=>r.filter((_,k)=>k!==j))),0):1; for(const s of [1,-1]) console.log([0,1,2,3,4].map(x=>det([[x,-1,0,-s],[-1,x,-1,0],[0,-1,x,-1],[-s,0,-1,x]])));` Expected and observed vectors are [0,-3,0,45,192] and [4,1,4,49,196]. These give x\u2074\u22124x\u00b2 and (x\u00b2\u22122)\u00b2, respectively. Filling the two lowest orbitals with both spins gives \u22124 and \u22124\u221a2. The \u03c0 input passes the strict comparison and the zero-flux input fails it. Inputs and results are recorded in Progress.txt.",
+    "remaining_obligation": "The exact Problem 5 resolution already appears in desenyon\u2019s merged PR #3179. The open PR #1700 identifies the paper-level cataloguing defect and does not settle a numbered question. Any follow-on claim needs its own hopping, interaction and boundary hypotheses. The 1994 theorem covers the reflection-symmetric setting specified above. [Merged Problem 5 audit](https://github.com/Okidoki9903/unsolved-science/pull/3179) \u00b7 [Open catalogue audit](https://github.com/Okidoki9903/unsolved-science/pull/1700)",
+    "human_brief": "Changing the flux moves several electron energy levels at once. At half filling, each orbital holds at most two electrons, so the next calculation should add the energies of all occupied orbitals. On one square, \u03c0 flux lowers that sum even though it raises the lowest single-electron level.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-02T08:55:55.791587+00:00"
+}
