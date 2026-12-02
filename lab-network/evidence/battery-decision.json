@@ -1,0 +1,97 @@
+{
+  "decision": {
+    "question": "On a new manufacturing lot, which of two ten-minute schedules gives longer mean cycle life?",
+    "hypothesis_a": "Practical advantage scenario: the first schedule lasts 10–30% longer on the new lot.",
+    "hypothesis_b": "Lost advantage scenario: the first schedule lasts 0–30% less on the new lot.",
+    "action_if_a": "Advance the first schedule to independent replication.",
+    "action_if_b": "Retain the comparison schedule and investigate lot dependence.",
+    "requirements": [
+      "Measured cycle life for both specified schedules under the Attia validation conditions",
+      "Traceable manufacturing lot independent of the original study",
+      "Cell-level results linked to schedule and lot"
+    ],
+    "currency": "USD",
+    "budget_minor": 0,
+    "deadline_days": 365,
+    "options": [
+      {
+        "name": "Attia validation measurements",
+        "source": "https://github.com/chueh-ermon/battery-fast-charging-optimization/tree/0068fd0136bcd65884f5cd94b2b967c1ba73a668/figures/SI/validation_plots",
+        "kind": "archive",
+        "measurement": "100 × (mean completed cycle life of schedule 5.2/5.2/4.8 divided by mean for 4.8/5.2/5.2 minus 1); schedule IDs are the C1/C2/C3 columns in Attia et al.",
+        "unit": "percent",
+        "under_a": {
+          "low": 10,
+          "high": 30
+        },
+        "under_b": {
+          "low": -30,
+          "high": 0
+        },
+        "confirmed_requirements": [
+          "Measured cycle life for both specified schedules under the Attia validation conditions"
+        ],
+        "access": "available",
+        "price_minor": 0,
+        "days": 0
+      },
+      {
+        "name": "RWTH 48-cell cycle-aging archive",
+        "source": "https://publications.rwth-aachen.de/record/818642",
+        "kind": "archive",
+        "measurement": "100 × (mean completed cycle life of schedule 5.2/5.2/4.8 divided by mean for 4.8/5.2/5.2 minus 1); schedule IDs are the C1/C2/C3 columns in Attia et al.",
+        "unit": "percent",
+        "under_a": {
+          "low": 10,
+          "high": 30
+        },
+        "under_b": {
+          "low": -30,
+          "high": 0
+        },
+        "confirmed_requirements": [],
+        "access": "available",
+        "price_minor": 0,
+        "days": 0
+      },
+      {
+        "name": "RIT Battery Development Center",
+        "source": "https://www.rit.edu/batterydevelopment/testing-pricing",
+        "kind": "new_lab_test",
+        "measurement": "100 × (mean completed cycle life of schedule 5.2/5.2/4.8 divided by mean for 4.8/5.2/5.2 minus 1); schedule IDs are the C1/C2/C3 columns in Attia et al.",
+        "unit": "percent",
+        "under_a": {
+          "low": 10,
+          "high": 30
+        },
+        "under_b": {
+          "low": -30,
+          "high": 0
+        },
+        "confirmed_requirements": [],
+        "access": "needs_confirmation",
+        "price_minor": null,
+        "days": null
+      },
+      {
+        "name": "RISE cell ageing service",
+        "source": "https://www.ri.se/en/energy-and-electrification/energy-storage/batteries/service/performance-and-aging-test-on-li-ion",
+        "kind": "new_lab_test",
+        "measurement": "100 × (mean completed cycle life of schedule 5.2/5.2/4.8 divided by mean for 4.8/5.2/5.2 minus 1); schedule IDs are the C1/C2/C3 columns in Attia et al.",
+        "unit": "percent",
+        "under_a": {
+          "low": 10,
+          "high": 30
+        },
+        "under_b": {
+          "low": -30,
+          "high": 0
+        },
+        "confirmed_requirements": [],
+        "access": "needs_confirmation",
+        "price_minor": null,
+        "days": null
+      }
+    ]
+  }
+}

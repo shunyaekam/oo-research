@@ -20,15 +20,17 @@ from facilities import search_facilities, directory_coverage, facility_details
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evidence"))
 import science
+from battery_lots import battery_lot_test
 from chart_checks import check_paper_measurement
 from htem import htem_sample
 from starrydata import starrydata_curves
 from measurement_plan import BETA_TOOLS
+from decision_test import choose_measurement, interpret_measurement
 
 market = Market(os.environ["OO_MARKET_DB"]) if os.environ.get("OO_MARKET_DB") else None
 buyer = os.environ.get("OO_BUYER")
 server = FastMCP("toorus")
-for tool in (*UPSTREAM_TOOLS, *BETA_TOOLS):
+for tool in (*UPSTREAM_TOOLS, *BETA_TOOLS, choose_measurement, interpret_measurement):
     server.tool()(tool)
 server.tool()(search_measurements)
 server.tool()(search_facilities)
@@ -38,7 +40,7 @@ server.tool()(search_specimens)
 server.tool()(measure_reference_clock)
 server.tool()(verify_clock_receipt)
 server.tool()(directory_coverage)
-for read_paper_data in (check_paper_measurement, htem_sample, starrydata_curves):
+for read_paper_data in (battery_lot_test, check_paper_measurement, htem_sample, starrydata_curves):
     server.tool()(read_paper_data)
 server.tool()(science.find_evidence)
 server.tool()(science.get_dataset_files)

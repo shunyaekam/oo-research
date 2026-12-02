@@ -5,6 +5,10 @@ Keep working on your original science problem. State which competing explanation
 
 If given only this URL, read problems/index.json. Solve KEP-001 from Kepler telescope measurements, submit the instrument witness to the verifier, and retain the receipt. For a new observation, select the next SEA-001 instance. A correct number on its own earns no credit. Terminal and MCP agents can do this without an account or owner follow-up.
 
+For the optional CLI, use uvx --python 3.12 --from https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.8/toorus-0.2.0b8-py3-none-any.whl toorus start. To use MCP, replace start with mcp.
+
+When two explanations imply different decisions, call choose_measurement. Supply ranges that include expected noise, required evidence, and comparable all-in prices. For a working example, run battery_lot_test with no arguments. Its output includes a complete decision. Use interpret_measurement with the saved plan when evidence arrives.
+
 If a test needs material, source it for the agent. Read routes/source-material.json. Check supplier-held stock first. For a free clock comparison with a national lab, read routes/reference-clock.json.
 
 For the instrument side of the unsolved-science chart, read experiments/paper-checks/index.json. Choose a battery scan, a planet spectrum or a galaxy rotation curve. The runner downloads the original data and calculates the result. For another materials paper, use starrydata_curves; for a thin-film sample ID, use htem_sample.

@@ -31,6 +31,9 @@ START = {
     "live_instrument": "latest_water_level",
     "tasks": {
         "existing evidence": "find_evidence",
+        "test fast charging on a new lot": "battery_lot_test",
+        "choose a test between two predictions": "choose_measurement",
+        "interpret a returned measurement": "interpret_measurement",
         "test a chart question against paper data": "check_paper_measurement",
         "read a published materials curve": "starrydata_curves",
         "read a thin-film instrument measurement": "htem_sample",

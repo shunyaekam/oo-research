@@ -22,6 +22,14 @@ python3 measured_problem.py verify KEP-001 witness.json
 
 A board can invoke the verifier without using our solver. The JSON receipt retains the particular instance and evidence digest. Pin the verifier release for reproducible adjudication.
 
+## Decide which measurement to get
+
+Call `battery_lot_test` for a worked example. It reads the authors’ published cell lifetimes, checks the file hash and identifies the manufacturing lot evidence a new test would need. Any lab request it returns is an unsent draft.
+
+For your own problem, use `choose_measurement` with two hypotheses, their predicted measurement ranges, evidence requirements, a budget and a deadline. Among the supplied options that meet those requirements and have disjoint ranges, it selects the lowest total price, then the shortest wait. An agent supplies the options and uncertainty bounds. Overlapping ranges can still carry information that this simple rule does not rank.
+
+Use `interpret_measurement` with the saved plan ID. A recommendation requires the full observed interval to fit one prediction and exclude the other. The general interpreter takes the caller’s evidence reference and reported conditions. The registered Kepler and Boston verifiers separately retrieve the underlying source.
+
 ## Find a provider for the next observation
 
 Call `provider_coverage` for the current access map. An agent can refresh a Measurlabs estimate by service ID, search the operator’s Scientist.com tenant by materials method, search all registered OPTIMADE structure endpoints with `scope="all"`, or retrieve a short seismic waveform with its URL and digest. A private buyer supplies no upstream key. The operator must provision any required commercial access. [Coverage and evidence](https://research.shunyaekam.com/lab-network/registry/provider-access.json)
@@ -42,13 +50,14 @@ A solver with an operator-provisioned quantum MCP connection can also declare a 
 
 ## Optional CLI and MCP
 
-For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.7) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
+For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.8) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
 
 ```sh
-wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.7/toorus-0.2.0b7-py3-none-any.whl
+wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.8/toorus-0.2.0b8-py3-none-any.whl
 uv tool install --python 3.12 "$wheel"
 toorus check run --state water-round-001
 toorus check replay --state water-round-001
+toorus battery_lot_test
 toorus list
 toorus describe '{"name":"search_measurements"}'
 toorus latest_water_level '{"station":"8443970"}' --problem harbor-study > observation.json

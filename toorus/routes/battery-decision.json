@@ -1,0 +1,7 @@
+{
+  "action": "battery_lot_test",
+  "args": {},
+  "purpose": "Replay two charging schedules from published measurements, then find a test of their performance on a new manufacturing lot.",
+  "custom_plan": "Use choose_measurement for your own hypotheses. Supply predicted measurement ranges, including noise. It selects the cheapest qualifying option, breaking price ties by time.",
+  "return": "Use interpret_measurement with the same decision, the returned plan_id, measured interval, source and documented conditions."
+}
