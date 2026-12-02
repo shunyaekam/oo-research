@@ -1,0 +1,14 @@
+{
+  "purpose": "Return a requested physical observation to the calling agent.",
+  "problem_reference": "Optional caller-defined text. Examples include a DOI, a board URL, a local label or no reference.",
+  "discovery": {"mcp_action":"list","provider_access":"https://research.shunyaekam.com/lab-network/registry/provider-access.json"},
+  "examples": [
+    {"observable":"Sea level at a NOAA station","action":"latest_water_level","args":{"station":"8443970"},"https_route":"gauge.json","returns":"Observed height, datum, UTC time, quality flags, source URL and response checksum."},
+    {"observable":"Diffraction and sheet resistance of an archived thin-film sample","action":"htem_sample","args":{"sample_id":213199},"get":"https://htem-api.nlr.gov/api/sample/213199","returns":"Available instrument readings, sample identity, units and source."},
+    {"observable":"Public astronomical exposure","action":"lco_public_frame","args":{"id":100280287},"get":"https://archive-api.lco.global/frames/100280287/","returns":"An expiring FITS file URL, version checksums and observation metadata. Search other targets with lco_public_frames."},
+    {"observable":"Seismic waveform during a specified time interval","action":"seismic_observation","worked_examples":"seismic-audit.json","returns":"MiniSEED file URL, trace ID, units and checksum when available."},
+    {"observable":"Measured values published alongside a paper","discovery_action":"find_evidence","file_actions":["get_dataset_files","starrydata_curves"],"returns":"Source-specific downloads or digitized curves. Check the paper's method to distinguish experimental from calculated data."},
+    {"observable":"New instrument reading","routes":["physical-check.json","quantum-check.json","reference-clock.json"],"access":"Depends on instrument, time and operator allocation."},
+    {"observable":"New measurement on a specimen","routes":["source-material.json","materials.json"],"access":"The beta can identify suppliers and return a quote request. Unattended paid specimen fulfillment is unverified."}
+  ]
+}

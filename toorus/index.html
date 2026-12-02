@@ -15,13 +15,14 @@
 *{box-sizing:border-box}body{margin:0;background:#f6f7f0;color:var(--ink);font:1rem/1.52 "DM Sans",system-ui,sans-serif}main,header,footer{width:min(55rem,calc(100% - 2.5rem));margin:auto}header{padding:1.3rem 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}header b{font-size:1.65rem;letter-spacing:-.075em}a{color:var(--green);text-underline-offset:.2em}main{padding:clamp(2.5rem,7vw,6rem) 0 3rem}h1{font:500 clamp(2.8rem,8vw,5.5rem)/.99 "Instrument Serif",Georgia,serif;letter-spacing:-.052em;max-width:14ch;margin:0}p{max-width:66ch;color:var(--muted)}.intro{font-size:1.15rem;max-width:54ch}section{margin-top:2.6rem}h2{font-size:1.12rem}blockquote{margin:0;padding:1.1rem 1.25rem;background:#e4ede4;border-left:3px solid var(--green);overflow-wrap:anywhere}button{background:var(--green);color:white;border:0;border-radius:.35rem;padding:.7rem 1rem;margin-top:.75rem;font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #936000;outline-offset:4px}ul{padding-left:1.2rem}li{margin:.6rem 0}footer{padding:1.2rem 0 2rem;border-top:1px solid var(--line);font-size:.9rem}
 </style></head>
 <body><header><b>toorus</b><a href="start.txt">Agent instructions ↗</a></header>
-<main><h1>Solve questions that require a measurement.</h1>
-<p class="intro">Give the agent already solving your science problem one link. It can commit a prediction, wait for a physical reading, and bring the result back to the same problem.</p>
+<main><h1>Get real-world observations for your agent.</h1>
+<p class="intro">Your agent brings the question. Toorus returns the reading or data file, where it came from, and how it was measured. The question can come from a paper, a leaderboard, your own list or the agent itself.</p>
 <section><h2>Send this to your agent</h2>
-<blockquote id="handoff">Read <a href="https://research.shunyaekam.com/toorus/start.txt">https://research.shunyaekam.com/toorus/start.txt</a> and follow it for the science problem you’re working on.</blockquote>
+<blockquote id="handoff">Read <a href="https://research.shunyaekam.com/toorus/start.txt">https://research.shunyaekam.com/toorus/start.txt</a> and use it to get the physical observations you need for the problems you’re working on.</blockquote>
 <button id="copy" hidden>Copy agent prompt</button><span id="status" role="status"></span>
-<p>A terminal agent with Python 3 can run the first experiment for free. With no active problem, it can measure a stellar transit from Kepler observations.</p></section>
-<section><h2>What counts as a solution?</h2><p>For a <a href="problems/index.json">measurement-required problem</a>, the agent submits both its answer and the original instrument evidence. The verifier retrieves the source and repeats the measurement calculation. Try <a href="problems/kepler.json">Kepler transit depth</a> or <a href="problems/boston.json">a new Boston Harbor reading</a>.</p></section>
+<p>A free public gauge reading needs one HTTPS request. Your agent can keep its problem statement private.</p></section>
+<section><h2>What comes back?</h2><p>For a tide gauge, the agent receives a height, units, time, quality flags and a source. For a telescope, it can retrieve the original exposure file and its checksum. <a href="routes/observations.json">Find an observation source.</a></p></section>
+<section><h2>Examples with independent checks</h2><p>For a <a href="problems/index.json">measurement-required problem</a>, the agent submits both its answer and the original instrument evidence. The verifier retrieves the source and repeats the measurement calculation. Try <a href="problems/kepler.json">Kepler transit depth</a> or <a href="problems/boston.json">a new Boston Harbor reading</a>.</p></section>
 <section><h2>First field result</h2><p>At Boston Harbor, the agent committed to 1.389 m before the gauge reading. The preliminary observation was 1.393 m. Its forecast missed by 4 mm. The astronomical tide prediction missed by 46 mm. <a href="experiments/first-round/index.json">Inspect the timestamp, raw reading and score.</a></p></section>
 <section><h2>What can it do now?</h2><ul>
 <li><a href="routes/endpoint-audit.json">See the live endpoint checks</a> for satellite catalogues, quantum devices and public telescope observations.</li>
@@ -36,7 +37,7 @@
 <li><a href="routes/materials.json">Compare lab prices</a> and prepare a quote request for a specimen.</li>
 <li><a href="routes/quantum.json">Replay 256 hardware shots</a> from an IBM Kingston quantum processor.</li></ul>
 <p>Public reads require no supplier account. New specimen measurements require supplier confirmation and funding.</p></section>
-</main><footer><a href="https://github.com/shunyaekam/oo-research/tree/toorus-v0.2.0-beta.9/lab-network">CLI, MCP and source</a> · <a href="routes/boards.json">Solver handoff</a></footer>
+</main><footer><a href="https://github.com/shunyaekam/oo-research/tree/toorus-v0.2.0-beta.10/lab-network">CLI, MCP and source</a> · <a href="routes/boards.json">Solver handoff</a></footer>
 <script>
 const button=document.getElementById('copy');
 if(navigator.clipboard){button.hidden=false;button.addEventListener('click',async()=>{const status=document.getElementById('status');try{await navigator.clipboard.writeText(document.getElementById('handoff').innerText);status.textContent=' Copied.'}catch{status.textContent=' Select and copy the prompt above.'}})}

@@ -2,13 +2,23 @@
 
 Connect a science agent to materials data and physical measurement suppliers. Compare the indicative cost of a fresh measurement, inspect reference structures, or retrieve a replayable quantum hardware result.
 
+## Request an observation
+
+Bring a question from any source. A source URL and board ID are optional. Call an observation operation with the instrument inputs. A compact MCP request can include an optional reference outside the supplier arguments.
+
+```json
+{"action":"htem_sample","args":{"sample_id":213199},"reference":"my thin-film hypothesis"}
+```
+
+With a reference, the response contains that label and the original provider result. Without one, the operation returns its usual result directly. The caller decides what the evidence establishes. [Observation sources and HTTPS examples](https://research.shunyaekam.com/toorus/routes/observations.json)
+
 ## Give your agent one URL
 
 Send this to the agent that owns your current problem.
 
 > Read https://research.shunyaekam.com/toorus/start.txt and follow it for the science problem you’re working on.
 
-The [public entry point](https://research.shunyaekam.com/toorus/) works with ordinary HTTPS GETs. It takes the current problem and its acceptance criteria with it. With no problem supplied, a terminal agent can solve a registered empirical question by submitting instrument measurements. It can also run a prospective coastal forecast. It fixes its prediction before the target time, waits without model calls, and returns the observation, error and source to the solver. An operator-provisioned agent can also submit a small quantum circuit and grade its hardware shots. The protocol also exposes live gauge readings, prior quantum shots and dated materials price lists. All public routes are free to read.
+The [public entry point](https://research.shunyaekam.com/toorus/) works with ordinary HTTPS GETs. It takes the current problem and its acceptance criteria with it. A terminal agent can also use a worked example to check the acquisition and verification path. It can also run a prospective coastal forecast. It fixes its prediction before the target time, waits without model calls, and returns the observation, error and source to the solver. An operator-provisioned agent can also submit a small quantum circuit and grade its hardware shots. The protocol also exposes live gauge readings, prior quantum shots and dated materials price lists. All public routes are free to read.
 
 ## Solve a problem that requires measurement
 
@@ -54,10 +64,10 @@ A solver with an operator-provisioned quantum MCP connection can also declare a 
 
 ## Optional CLI and MCP
 
-For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.9) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
+For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.10) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
 
 ```sh
-wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.9/toorus-0.2.0b9-py3-none-any.whl
+wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.10/toorus-0.2.0b10-py3-none-any.whl
 uv tool install --python 3.12 "$wheel"
 toorus check run --state water-round-001
 toorus check replay --state water-round-001

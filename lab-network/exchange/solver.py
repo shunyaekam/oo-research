@@ -20,7 +20,8 @@ from seismic import seismic_observation, seismic_registry
 BASE = "https://research.shunyaekam.com/toorus/"
 START = {
     "toorus": BASE,
-    "default": BASE + "problems/index.json",
+    "default": BASE + "routes/observations.json",
+    "purpose": "Return the requested observation to the calling agent. A problem ID is optional.",
     "providers": "provider_coverage",
     "find_problem": {"action": "measurement_problem", "args": {"operation": "list"}},
     "active_experiment": BASE + "routes/quantum-check.json",
@@ -179,9 +180,9 @@ async def latest_water_level(station: str = "8443970") -> dict:
 
 @compact.tool()
 async def run(
-    action: str = "start", args: dict | None = None, select: str = ""
+    action: str = "start", args: dict | None = None, select: str = "", reference: str | None = None
 ) -> dict:
-    """Start, list, describe {name}, or call one operation. Optional select is a dot-separated result path."""
+    """Start, list, describe {name}, or call one operation. Optional select is a result path. Optional reference is a caller label echoed with the result and never sent upstream."""
     args = args or {}
     tools = [
         t
@@ -222,5 +223,7 @@ async def run(
                 value = value[int(key)]
             else:
                 raise ValueError("Result path not found.")
-        return {"value": value}
+        value = {"value": value}
+    if reference is not None:
+        return {"reference": reference, "result": value}
     return value

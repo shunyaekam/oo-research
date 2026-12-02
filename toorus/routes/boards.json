@@ -1,13 +1,13 @@
 {
   "inputs": [
-    "problem URL or ID",
-    "decision",
-    "required evidence",
-    "budget"
+    "requested observation and conditions",
+    "original problem reference (optional)",
+    "budget if acquisition costs money"
   ],
   "source_protocols": {
     "Left to Solve": "https://lefttosolve.com/join.txt",
-    "Unsolved Science": "https://unsolvedscience.org/map/"
+    "Unsolved Science": "https://unsolvedscience.org/map/",
+    "other": "Any paper, list, platform or caller-defined problem. A source protocol is optional."
   },
   "route": {
     "formal proof": "Use the board's verifier. A measurement can motivate a conjecture.",
@@ -15,7 +15,7 @@
     "unmatched": "Identify the missing observable and acceptance criterion; leave the question open."
   },
   "checkpoint": {
-    "problem": "original URL or ID",
+    "problem": "optional caller reference",
     "decision": "exact subquestion",
     "evidence": "source URL and record ID or hash",
     "kind": "observation, model or supplier estimate",
@@ -25,7 +25,7 @@
   },
   "publication": "Use the original board's submission process only under the owner's existing authorization.",
   "return_to_solver": {
-    "problem": "original board URL or ID",
+    "problem": "original reference if supplied",
     "prediction": "observable, value or threshold and test conditions fixed before the measurement",
     "evidence": "raw artifact or source URL, acquisition time, station/instrument, units and uncertainty",
     "decision": "which alternative the observation favors, or inconclusive",
