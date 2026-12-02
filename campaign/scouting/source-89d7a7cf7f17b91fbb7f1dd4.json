@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20054",
+    "title": "Open problems in the theory of nuclear open quantum systems",
+    "source": "https://doi.org/10.1088/0954-3899/37/6/064042",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/submissions/solutions/PHYS-20054/jakeybakeypants-spec-audit-nuclear-oqs-feshbach-ep.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in the theory of nuclear open quantum systems",
+    "source_intake": true,
+    "upstream_revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20054] Spec audit: boilerplate & nuclear OQS Feshbach/EP loopholes",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1200",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20054 is a paper-level lead. The smallest numbered source question is \u00a72.2, \u201cHow to monitor effects of branch points and avoided level crossings in the complex energy plane?\u201d Michel, Nazarewicz, Oko\u0142owicz and P\u0142oszajczak already give a diagnostic in Eq. (4), phase rigidity, for the complex-symmetric, energy-dependent SMEC Hamiltonian. In their fixed \u00b9\u2076Ne 0\u207a calculation, the rigidity minimum at the avoided crossing coincides with a minimum in the complex eigenvalue gap, while the rigidity minimum near the elastic threshold has no corresponding gap extremum. Their Fig. 3 gives a separate 2\u207a coalescence. The source gives model-specific examples and leaves the domain of any universal classification rule unspecified. [Original paper, \u00a72.2](https://arxiv.org/pdf/1002.0770)",
+    "significance": "Both a decay threshold and a nearby resonance degeneracy can rearrange the nuclear wave function and reduce phase rigidity. Distinguishing the two matters when using scattering data to infer which nuclear states mix through a decay channel.",
+    "settlement_test": "For the specific Fig. 3 follow-up, fix the published \u00b9\u2076Ne J\u03c0=2\u207a SMEC Hamiltonian, the \u00b9\u2075F(5/2\u207a)+p coupling, and V\u2080=\u22121357 MeV fm\u00b3. Ask whether there exists a complex energy z on the relevant outgoing sheet where the continued S-matrix has a genuine second-order pole associated with the reported 2\u2083\u207a and 2\u2084\u207a pair. For a local analytic representation S=A+N/D, certify D(z)=D\u2032(z)=0, D\u2033(z)\u22600, and at least one N channel entry nonzero at z. Trace both pole branches to verify the pair assignment. A certified root exclusion on a specified search region would settle the corresponding negative claim there. For the broader statement in \u00a72.3, a universal test would first have to specify the class of many-body Hamiltonians and channels, an energy window, and a quantitative definition of alignment. It would then require a proof for every admissible case or one admissible counterexample.",
+    "aliases": "Phase rigidity, threshold branch point, avoided crossing of resonances, exceptional point (EP), double S-matrix pole, continuum-induced alignment, exceptional threads, shell model embedded in the continuum (SMEC), coupled-channel Gamow shell model (GSM-CC). The author preprint omits \u201cthe\u201d from the journal title and has one listed arXiv version.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://doi.org/10.1088/0954-3899/37/6/064042\",\"https://arxiv.org/abs/1002.0770\",\"https://arxiv.org/pdf/1002.0770\",\"https://github.com/Okidoki9903/unsolved-science/pull/1200\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/54eb6fadbcfe91be45dd7965fd867428c14969ba/submissions/solutions/PHYS-20054/jakeybakeypants-spec-audit-nuclear-oqs-feshbach-ep.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/54eb6fadbcfe91be45dd7965fd867428c14969ba/submissions/solutions/PHYS-20054/artifacts/jakeybakeypants-audit-phys-20054.py\",\"https://arxiv.org/pdf/1202.6290\",\"https://arxiv.org/abs/1207.6225\",\"https://arxiv.org/abs/1702.03649\",\"https://arxiv.org/abs/2510.01928\",\"https://arxiv.org/html/2607.11453v1\",\"https://journals.aps.org/prc/abstract/10.1103/ykjr-796z\"]",
+    "proof_or_witness": "Control only. From Jakeybakeypants\u2019s merged one-channel model, with \u0394=1 in MeV units, S(z)=(z\u00b2\u22121\u2212i\u03b3z)/(z\u00b2\u22121+i\u03b3z). I followed the supplied notebook and ran this exact Python check with z=\u2212ix. Acceptance requires a double denominator zero and a surviving numerator. \u03b3=4 is the failing input.\n\n```python\nfrom fractions import Fraction\nfor g in (2, 4):\n    x = Fraction(g, 2)\n    D, dD, ddD, N = -x*x+g*x-1, -2*x+g, -2, -x*x-g*x-1\n    hit = D == dD == 0 and ddD != 0 and N != 0\n    assert hit == (g == 2)\n    print(g, D, dD, ddD, N, hit)\n```\n\nObserved `2 0 0 -2 -4 True` and `4 3 0 -2 -13 False`. On the real axis the numerator is the conjugate of the denominator, so this energy-independent example preserves exact unitarity despite the audit\u2019s broader wording. Its rational S-matrix has no threshold branch point. The calculation certifies the merged model\u2019s double pole at z=\u2212i and does not establish the \u00b9\u2076Ne pole. [Merged audit and artifact](https://github.com/Okidoki9903/unsolved-science/pull/1200) \u00b7 [Progress.txt](./Progress.txt)",
+    "remaining_obligation": "PR #1200 was merged. Jakeybakeypants deserves credit for the specification audit, the width-splitting example, and proposed benchmark B1. The additional submission search yielded no further matching report, and GitHub\u2019s filtered PR listing could not be verified. Oko\u0142owicz, P\u0142oszajczak and Nazarewicz later calculated alignment and exceptional threads for 0\u207a states near \u2113=0 proton thresholds in \u00b9\u2076Ne and \u00b2\u2074S. Their charged-particle generalization is stated as a conjecture. Kanki, Garmon, Tanaka and Petrosky derive an exact Jordan-block representation when two states of a microscopic open system actually coalesce. The Feshbach projection maps to the original SMEC setup, but the coalescence of full outgoing solutions must first be established. Cardona Ochoa, P\u0142oszajczak and Michel found tuned exceptional points and computed channel-dependent signatures in \u2076Li, \u2077Li, \u2077Be and \u2078Be. I found no certification of the fixed \u00b9\u2076Ne 2\u207a scattering pole in those sources. That follow-up needs the continued channel amplitudes or a reproducible SMEC implementation and complete inputs. [Nuclear clustering follow-up](https://arxiv.org/pdf/1202.6290) \u00b7 [Exact Jordan-block result](https://arxiv.org/abs/1702.03649) \u00b7 [Later nuclear calculations](https://journals.aps.org/prc/abstract/10.1103/ykjr-796z)",
+    "human_brief": "Opening a decay channel can change the wave function sharply even while two resonances remain apart. In the \u00b9\u2076Ne calculation, a dip in phase rigidity would tell me where to look. I would then follow both resonances into complex energy to see whether they actually merge. That extra check matters because the decay threshold can produce a dip on its own.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-02T15:41:37.458169+00:00"
+}
