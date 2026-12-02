@@ -314,6 +314,32 @@
       "reviewed_on": "2026-11-30"
     },
     {
+      "id": "cropnuts",
+      "name": "Cropnuts",
+      "fields": [
+        "Kenya",
+        "soil science",
+        "wet labs (wetlabs)"
+      ],
+      "capabilities": [
+        "Soil fertility, nutrient and soil texture testing"
+      ],
+      "sample_or_input": "Soil sample meeting the provider intake terms.",
+      "routes": [
+        {
+          "channel": "Soil testing inquiry",
+          "mode": "staff_quote",
+          "requires": "Supply the test details through the provider form. Confirm sample collection and delivery.",
+          "pricing": "Confirm the price with the provider.",
+          "sources": [
+            "https://cropnuts.com/soil-testing/"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-02"
+    },
+    {
       "id": "desy",
       "name": "Deutsches Elektronen-Synchrotron",
       "fields": [
@@ -2339,6 +2365,58 @@
       "reviewed_on": "2026-12-01"
     },
     {
+      "id": "monash-petrographic",
+      "name": "Monash Petrographic Preparation Facility",
+      "fields": [
+        "Australia",
+        "petrography",
+        "earth science"
+      ],
+      "capabilities": [
+        "Petrographic sample preparation"
+      ],
+      "sample_or_input": "Rock specimen and requested preparation.",
+      "routes": [
+        {
+          "channel": "Technical officer inquiry",
+          "mode": "staff_quote",
+          "requires": "Discuss eligibility, training and costs with the facility technician.",
+          "pricing": "Confirm the price with the provider.",
+          "sources": [
+            "https://www.monash.edu/science/schools/earth-atmosphere-environment/facilities/research-laboratories/petrographic-preparation-facility"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-02"
+    },
+    {
+      "id": "ncess-hydrochemical",
+      "name": "NCESS Hydrochemical Analytical Laboratory",
+      "fields": [
+        "India",
+        "water chemistry",
+        "wet labs (wetlabs)"
+      ],
+      "capabilities": [
+        "Water analysis for nutrients, trace metals and major ions"
+      ],
+      "sample_or_input": "Water from the source of interest.",
+      "routes": [
+        {
+          "channel": "External paid analytical service",
+          "mode": "staff_quote",
+          "requires": "Private clients can request analysis. Confirm sample intake, current charges and delivery with NCESS.",
+          "pricing": "Confirm the price with the provider.",
+          "sources": [
+            "https://ncess.gov.in/hydrochemical-analytical-laboratory.php"
+          ],
+          "exchange_booking": "unconnected"
+        }
+      ],
+      "reviewed_on": "2026-12-02"
+    },
+    {
       "id": "nnci-cnf",
       "name": "Cornell Nanoscale Science and Technology Facility (CNF)",
       "fields": [
@@ -3468,7 +3546,7 @@
       "reviewed_on": "2026-11-30"
     }
   ],
-  "revision": 2026120201,
+  "revision": 2026120202,
   "rosters": {
     "nnci": {
       "source": "https://nnci.net/sites/view-all",

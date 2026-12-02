@@ -19,6 +19,7 @@ Choose a facility by the measurement you need. The access link opens the operato
 | Center for Nanoscale Systems (CNS) | shared nanotechnology facilities | [NNCI site intake](https://nnci.net/sites/cns) (facility intake) |
 | Cornell High Energy Synchrotron Source | synchrotron beamtime | [User proposal portal](https://www.aps.anl.gov/node/16421) (proposal) |
 | Cornell Nanoscale Science and Technology Facility (CNF) | shared nanotechnology facilities | [NNCI site intake](https://nnci.net/sites/cnf) (facility intake) |
+| Cropnuts | Soil fertility, nutrient and soil texture testing | [Soil testing inquiry](https://cropnuts.com/soil-testing/) (staff quote) |
 | D-Wave | quantum annealing, physical QPU | [Leap Solver API](https://docs.dwavequantum.com/en/latest/leap_sapi/sapi_rest.html) (api) |
 | Deutsches Elektronen-Synchrotron | synchrotron beamtime | [User proposal portal](https://www.aps.anl.gov/node/16421) (proposal) |
 | Diamond Light Source | I11 powder X-ray diffraction, crystal structure | [I11 Rapid Access](https://www.diamond.ac.uk/Instruments/Crystallography/I11/RapidAccess.html) (proposal) |
@@ -43,11 +44,13 @@ Choose a facility by the measurement you need. The access link opens the operato
 | Mid-Atlantic Nanotechnology Hub (MANTH) | shared nanotechnology facilities | [NNCI site intake](https://nnci.net/sites/manth) (facility intake) |
 | Midwest Nanotechnology Infrastructure Corridor (MiNIC) | shared nanotechnology facilities | [NNCI site intake](https://nnci.net/sites/minic) (facility intake) |
 | Mineralanalytik | powder X-ray diffraction | [Service request](https://mineralanalytik.de/en/xrd-powder-diffraction) (staff quote) |
+| Monash Petrographic Preparation Facility | Petrographic sample preparation | [Technical officer inquiry](https://www.monash.edu/science/schools/earth-atmosphere-environment/facilities/research-laboratories/petrographic-preparation-facility) (staff quote) |
 | Montana Nanotechnology Facility (MONT) | shared nanotechnology facilities | [NNCI site intake](https://nnci.net/sites/mont) (facility intake) |
 | nano@stanford | shared nanotechnology facilities | [NNCI site intake](https://nnci.net/sites/nanostanford) (facility intake) |
 | Nanotechnology Collaborative Infrastructure Southwest (NCI-SW) | shared nanotechnology facilities | [NNCI site intake](https://nnci.net/sites/nci-sw) (facility intake) |
 | National Synchrotron Light Source II | synchrotron beamtime | [User proposal portal](https://www.aps.anl.gov/node/16421) (proposal) |
 | National Synchrotron Radiation Research Center | synchrotron beamtime | [User proposal portal](https://www.aps.anl.gov/node/16421) (proposal) |
+| NCESS Hydrochemical Analytical Laboratory | Water analysis for nutrients, trace metals and major ions | [External paid analytical service](https://ncess.gov.in/hydrochemical-analytical-laboratory.php) (staff quote) |
 | Nebraska Nanoscale Facility (NNF) | shared nanotechnology facilities | [NNCI site intake](https://nnci.net/sites/nnf) (facility intake) |
 | Northwest Nanotechnology Infrastructure (NNI) | shared nanotechnology facilities | [NNCI site intake](https://nnci.net/sites/nni) (facility intake) |
 | Oak Ridge National Laboratory Neutron User Facilities | neutron scattering, mail-in sample measurement | [Neutron mail-in proposals](https://neutrons-user-facilities.ornl.gov/mail-in-proposals/) (proposal) |

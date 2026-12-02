@@ -16,6 +16,9 @@ class DirectoryTest(TestCase):
             for term in ('wet lab', 'wetlab', 'wetlabs'):
                 ids = {row['id'] for row in r.search(term)['labs']}
                 self.assertTrue({'scientist-com', 'science-exchange', 'emerald', 'strateos', 'litmus-science'} <= ids)
+            for term, lab_id in [('Kenya soil', 'cropnuts'), ('India water', 'ncess-hydrochemical'),
+                                 ('Australia petrography', 'monash-petrographic')]:
+                self.assertIn(lab_id, {lab['id'] for lab in r.search(term)['labs']})
             for term in ('Strateos', 'Litmus', 'core facilities'):
                 self.assertGreater(r.search(term)['count'], 0)
 
