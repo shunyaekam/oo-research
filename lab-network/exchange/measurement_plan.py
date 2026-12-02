@@ -217,6 +217,10 @@ async def plan_material_measurement(
     budget: Annotated[float, Field(ge=0, allow_inf_nan=False)] = 250,
     evidence_policy: Literal["fresh_specimen", "references_allowed"] = "fresh_specimen",
     formula: str = "",
+    material: Annotated[str, Field(max_length=200)] = "",
+    sample_origin: Literal[
+        "source_for_agent", "already_available"
+    ] = "source_for_agent",
 ) -> dict:
     """For one specimen, compare sourced per-sample prices with budget, find more suppliers, and optionally check reference structures. Budget is in major currency units."""
     if not decision.strip():
@@ -237,11 +241,64 @@ async def plan_material_measurement(
         except (TimeoutError, ValueError):
             return dict(status="unavailable", source="Physical Validation")
 
+    async def held_specimens():
+        from specimens import search_specimens
+
+        try:
+            return await asyncio.to_thread(search_specimens, material, 3)
+        except (OSError, ValueError) as exc:
+            return dict(
+                status="specimen_index_unavailable",
+                reason=type(exc).__name__,
+                results=[],
+            )
+
     want_refs = evidence_policy == "references_allowed" and bool(formula)
     jobs = [candidates(), scientist_material_suppliers(upstream_method)]
     if want_refs:
         jobs.append(search_reference_structures(formula, 1))
+    sourcing = dict(
+        mode=sample_origin,
+        owner_sample_required=False,
+        status="supplier_stock_or_procurement_unconfirmed",
+    )
+    if sample_origin == "source_for_agent":
+        if method == "powder XRD" and (
+            material.strip().casefold() in {"silicon", "silicon powder", "srm 640g"}
+            or formula == "Si"
+        ):
+            sourcing["commercial_reference_candidate"] = dict(
+                supplier="NIST",
+                product="SRM 640g silicon powder",
+                intended_use="powder diffraction calibration",
+                source="https://www.nist.gov/publications/certification-standard-reference-materialr-640g-line-position-and-line-shape-standard",
+                order_channel="https://shop.nist.gov/",
+                stock="unconfirmed",
+                purchasing_access="not_connected",
+                condition="Use only when a calibration standard satisfies the original material requirement.",
+            )
+        if material and method == "electron microscopy":
+            sourcing["optical_preview_note"] = (
+                "An optical preview cannot satisfy an electron microscopy requirement."
+            )
+        sourcing.update(
+            material=material or formula or None,
+            delivery="supplier stock or direct delivery from vendor to testing lab",
+            requirements=[
+                "material identity and lot",
+                "stock or procurement authority",
+                "quantity",
+                "testing and shipping rights",
+                "delivered cost within cap",
+            ],
+        )
+        if material:
+            jobs.append(held_specimens())
+    else:
+        sourcing["status"] = "caller_declared_sample_available"
     results = await asyncio.gather(*jobs)
+    if sample_origin == "source_for_agent" and material:
+        sourcing["collection_candidates"] = results[-1]
     suppliers, scientist = results[:2]
     refs = results[2] if want_refs else None
     listing = search_measurements(query, currency, "sample", True, limit=5)
@@ -283,6 +340,7 @@ async def plan_material_measurement(
         decision=decision,
         method=method,
         evidence_policy=evidence_policy,
+        sample_sourcing=sourcing,
         reference_structures=refs,
         currency=currency,
         budget=budget,
@@ -295,11 +353,14 @@ async def plan_material_measurement(
         quote_request=dict(
             status="draft",
             sample_count=1,
+            sample_sourcing=sourcing["mode"],
+            material=material or formula or None,
             decision=decision,
             method=method,
             maximum_delivered_price=dict(amount=budget, currency=currency),
             supplier_to_confirm=[
-                "specimen and handling requirements",
+                "specimen identity, custody and handling requirements",
+                "supply the material or accept direct shipment from an approved vendor when sourcing for the agent",
                 "fitness for the decision",
                 "raw data, units, calibration and detection limits",
                 "all-in price including preparation, tax and freight",

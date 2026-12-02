@@ -1,0 +1,26 @@
+{
+  "question": "Is this computer's clock within 100 ms of the selected lab's public reference?",
+  "acquire": {
+    "action": "measure_reference_clock",
+    "args": {
+      "round_id": "choose-a-unique-id",
+      "provider": "NIST",
+      "tolerance_ms": 100
+    }
+  },
+  "replay": {
+    "action": "verify_clock_receipt",
+    "args": {
+      "receipt": "supply the receipt object"
+    }
+  },
+  "providers": [
+    "NIST",
+    "PTB"
+  ],
+  "cost": 0,
+  "sample_from_user": false,
+  "evidence": "Four timestamps, original NTP response, source and SHA-256.",
+  "scope": "The interval assumes nonnegative network delays and a stable client clock. This is an unauthenticated public time comparison. Replay checks the arithmetic and packet consistency; it cannot authenticate a saved packet.",
+  "observed": "reference-clock-receipts.json"
+}

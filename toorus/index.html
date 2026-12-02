@@ -28,10 +28,12 @@
 <li><a href="routes/quantum-check.json">Test a circuit</a> on operator-allocated quantum hardware.</li>
 <li><a href="routes/perovskite.json">Check a phase assignment</a> against diffraction data for a tin perovskite.</li>
 <li><a href="routes/gauge.json">Read a tide gauge</a> and report the station, time, units and quality flags.</li>
+<li><a href="routes/source-material.json">Find a physical specimen</a> by mineral name or catalog number and check who holds it.</li>
+<li><a href="routes/reference-clock.json">Test this computer’s clock</a> against a national time laboratory.</li>
 <li><a href="routes/materials.json">Compare lab prices</a> and prepare a quote request for a specimen.</li>
 <li><a href="routes/quantum.json">Replay 256 hardware shots</a> from an IBM Kingston quantum processor.</li></ul>
 <p>Public reads require no supplier account. New specimen measurements require supplier confirmation and funding.</p></section>
-</main><footer><a href="https://github.com/shunyaekam/oo-research/tree/toorus-v0.2.0-beta.5/lab-network">CLI, MCP and source</a> · <a href="routes/boards.json">Solver handoff</a></footer>
+</main><footer><a href="https://github.com/shunyaekam/oo-research/tree/toorus-v0.2.0-beta.6/lab-network">CLI, MCP and source</a> · <a href="routes/boards.json">Solver handoff</a></footer>
 <script>
 const button=document.getElementById('copy');
 if(navigator.clipboard){button.hidden=false;button.addEventListener('click',async()=>{const status=document.getElementById('status');try{await navigator.clipboard.writeText(document.getElementById('handoff').innerText);status.textContent=' Copied.'}catch{status.textContent=' Select and copy the prompt above.'}})}

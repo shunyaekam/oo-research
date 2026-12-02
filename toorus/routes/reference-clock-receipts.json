@@ -1,0 +1,54 @@
+[
+  {
+    "round_id": "beta6-reference-NIST",
+    "provider": "NIST",
+    "host": "time.nist.gov",
+    "source": "https://www.nist.gov/pml/time-and-frequency-division/time-distribution/internet-time-service-its",
+    "tolerance_ms": 100,
+    "peer": "132.163.96.3",
+    "packet_hex": "1c010de300000010000000204e495354eeba0a8000000000eeba0a9c330cdc87eeba0a9c509339f7eeba0a9c5093530c",
+    "sent_ns": 1796181020199415000,
+    "received_ns": 1796181020263606000,
+    "elapsed_ns": 64191750,
+    "packet_sha256": "473fe3017bdddfd0d1ae03e0acd270f705da83369c8f1178271c55ac8faa25bd",
+    "received_utc": "2026-12-02T03:10:20.263606+00:00",
+    "status": "measured",
+    "result": {
+      "offset_ms": 83.23674451094121,
+      "interval_ms": [
+        50.53088855336606,
+        115.94260046851635
+      ],
+      "tolerance_ms": 100,
+      "verdict": "inconclusive",
+      "sign": "reference minus client",
+      "stratum": 1
+    }
+  },
+  {
+    "round_id": "beta6-reference-PTB",
+    "provider": "PTB",
+    "host": "ptbtime1.ptb.de",
+    "source": "https://www.ptb.de/cms/fileadmin/internet/fachabteilungen/abteilung_8/8.5_metrologische_informationstechnik/8.51/PTB-8.51-MB09-ZS-EN-V09.pdf",
+    "tolerance_ms": 100,
+    "peer": "192.53.103.108",
+    "packet_hex": "240100e6000000070000000150544200eeba0a98f8456c1feeba0a9c4412cf0feeba0a9c69d4938aeeba0a9c69d69d17",
+    "sent_ns": 1796181020265912000,
+    "received_ns": 1796181020431150000,
+    "elapsed_ns": 165237458,
+    "packet_sha256": "37e9c5b7847b87a34365b6f73cbc4f7e602bde890f458619da2b2a486c2a31ba",
+    "received_utc": "2026-12-02T03:10:20.431150+00:00",
+    "status": "measured",
+    "result": {
+      "offset_ms": 64.88445086870342,
+      "interval_ms": [
+        -17.78822715214324,
+        147.55712888955009
+      ],
+      "tolerance_ms": 100,
+      "verdict": "inconclusive",
+      "sign": "reference minus client",
+      "stratum": 1
+    }
+  }
+]

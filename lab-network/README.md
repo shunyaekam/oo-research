@@ -42,10 +42,10 @@ A solver with an operator-provisioned quantum MCP connection can also declare a 
 
 ## Optional CLI and MCP
 
-For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.5) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
+For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.6) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
 
 ```sh
-wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.5/toorus-0.2.0b5-py3-none-any.whl
+wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.6/toorus-0.2.0b6-py3-none-any.whl
 uv tool install --python 3.12 "$wheel"
 toorus check run --state water-round-001
 toorus check replay --state water-round-001
@@ -97,3 +97,9 @@ Before a run, the requester and lab post the dated prediction, comparison, uncer
 | Turnaround and cost | Time to first qualified match and measured result, quoted and actual expense with currency |
 
 The pilot covers quantum, condensed matter and adjacent physical measurements. A sponsor can request a quote. This public exchange currently uses manual matching. Private plant or participant records belong with their owners.
+
+### Source the specimen
+
+The default materials plan includes procurement from supplier stock or direct shipment from a vendor to the lab. Search 448,170 Smithsonian mineral catalog records with `toorus search_specimens '{"query":"quartz","limit":2}'`. The first search downloads the release database and checks its SHA-256. Later searches run locally. Institutional loans require museum review. California ELAP water-testing entries are accessible with `search_facilities` and source `elap`.
+
+A supplier can offer a mounted specimen for a free microscope capture. The agent selects the lot and receives the original JPEG. See the [stock adapter](exchange/STOCK.md). For a public instrument comparison, call `measure_reference_clock` with a fresh round ID and the desired tolerance in milliseconds. Use `verify_clock_receipt` to check its result against the saved packet and client timestamps.

@@ -13,6 +13,11 @@ def cpsc_snapshot():
     return json.loads((HERE / "cpsc.json").read_text())
 
 
+@lru_cache(maxsize=1)
+def elap_snapshot():
+    return json.loads((HERE / "elap.json").read_text())
+
+
 def directory_coverage() -> dict:
     """Count supplier directory entries, locations, scoped registrations and services separately."""
     directory, origin = catalog(int(monotonic() // 300))
@@ -22,6 +27,9 @@ def directory_coverage() -> dict:
                 directory_entries=len(directory["labs"]), access_routes=sum(len(r["routes"]) for r in directory["labs"]),
                 named_locations_by_supplier={r["id"]:len(r["locations"]) for r in directory["labs"] if r.get("locations")},
                 rosters={k:len(r["lab_ids"]) for k,r in directory.get("rosters",{}).items()},
+                elap_registrations=len(elap_snapshot()["labs"]),
+                elap_commercial=sum(r["lab_type"] == "Commercial" for r in elap_snapshot()["labs"]),
+                elap_source=elap_snapshot()["source"], elap_reviewed_on=elap_snapshot()["reviewed_on"],
                 cpsc_registrations=len(cpsc["labs"]), cpsc_source_total=cpsc["source_total"],
                 cpsc_reviewed_on=cpsc["reviewed_on"], cpsc_source=cpsc["source"],
                 cpsc_by_body=dict(Counter(r["body"] for r in cpsc["labs"])), cpsc_scopes=len(cpsc["scopes"]),
@@ -30,9 +38,9 @@ def directory_coverage() -> dict:
 
 
 def search_facilities(query: str = "", source: str = "all", offset: int = 0, limit: int = 15) -> dict:
-    """Search all directories by name, location, technique, scope or ID. Source: all, directory, element or cpsc."""
-    if source not in {"all","directory","element","cpsc"} or offset < 0 or not 1 <= limit <= 100:
-        raise ValueError("Choose all, directory, element or cpsc, a nonnegative offset and a limit of 1–100.")
+    """Search all directories by name, location, technique, scope or ID. Sources include directory, element, cpsc and elap."""
+    if source not in {"all","directory","element","cpsc","elap"} or offset < 0 or not 1 <= limit <= 100:
+        raise ValueError("Choose all, directory, element, cpsc or elap, a nonnegative offset and a limit of 1–100.")
     words = query.casefold().split()
     rows = []
 
@@ -40,7 +48,7 @@ def search_facilities(query: str = "", source: str = "all", offset: int = 0, lim
         text = " ".join(values).casefold()
         return all(word in text for word in words)
 
-    if source != "cpsc":
+    if source in {"all","directory","element"}:
         directory, _ = catalog(int(monotonic() // 300))
         for lab in directory["labs"]:
             terms = [lab["id"],lab["name"],*lab["fields"],*lab["capabilities"]]
@@ -62,11 +70,23 @@ def search_facilities(query: str = "", source: str = "all", offset: int = 0, lim
                 rows.append(dict(id=lab["id"],name=lab["name"],kind="cpsc_registration",location=lab["location"],
                                  registered_body=lab["body"],matching_scopes=len(matching),scope_examples=matching[:2],
                                  source=snapshot["source"]))
+    if source in {"all","elap"}:
+        elap = elap_snapshot()
+        for lab in elap["labs"]:
+            if matches(["water testing", *[str(v or "") for v in lab.values()]]):
+                rows.append(dict(**lab, kind="elap_registration", source=elap["source"]))
     return dict(count=len(rows),offset=offset,results=rows[offset:offset+limit],
                 next_offset=offset+limit if offset+limit<len(rows) else None,booking="discovery_only")
 
 def facility_details(lab_id):
     """Resolve every identifier returned by search_facilities."""
+    if lab_id.startswith("elap/"):
+        snapshot = elap_snapshot()
+        for lab in snapshot["labs"]:
+            if lab["id"] == lab_id:
+                return dict(lab=lab, source=snapshot["source"], reviewed_on=snapshot["reviewed_on"],
+                            scope=snapshot["basis"], booking="discovery_only")
+        raise ValueError("Unknown ELAP registration")
     if lab_id.startswith("cpsc/"):
         snapshot = cpsc_snapshot()
         for row in snapshot["labs"]:

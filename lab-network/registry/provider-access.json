@@ -1,7 +1,11 @@
 {
   "scope":"Physical-science supply and observation routes in this release. Counts refer to different, overlapping units.",
   "lab_directory":{"entries":70,"source":"https://research.shunyaekam.com/lab-network/registry/catalog.json","lookup":"find_labs / get_lab","meaning":"Operators, facilities and sourcing networks with descriptions of their access routes. Directory membership does not confer purchasing rights."},
+  "public_measurement":{"providers":["NIST","PTB"],"action":"measure_reference_clock","verification":"https://research.shunyaekam.com/toorus/routes/reference-clock-receipts.json"},
+  "specimens":{"records":448170,"action":"search_specimens","terms":"institutional_loan_review_required","source":"https://research.shunyaekam.com/lab-network/registry/minerals-index.json"},
+  "water_testing":{"registrations":459,"commercial":196,"action":"search_facilities","filter":{"source":"elap"},"source":"https://research.shunyaekam.com/lab-network/registry/elap.json"},
   "supplier_routes":[
+    {"provider":"OpenFlexure operator stock","action":"list_stocked_optics / capture_stocked_optics / read_stocked_image","status":"tested with a fixture; no public physical lot verified","requires":"operator-held mounted specimen and a dedicated grant","source":"https://openflexure.org/software/programming-clients"},
     {"provider":"Scientist.com","action":"scientist_material_suppliers","capability":"materials supplier search by method, operator tenant","status":"adapter implemented; unauthenticated service returned 403 missing_token; no authenticated result verified","requires":"authorized SCIENTIST_API_TOKEN on operator","source":"https://scientist-hq.github.io/scientist_api_docs/"},
     {"provider":"Science Exchange","capability":"enterprise procurement","status":"listed; no authorized tenant integration verified","requires":"customer Developer Portal access and authorized API scope","source":"https://www.scienceexchange.com/platform/integrations"},
     {"provider":"Measurlabs","action":"live_material_offer","capability":"refresh public service estimates by registered ID","status":"live product estimate verified for powder XRD; 143 indexed service IDs eligible for lookup","booking":"quote required","source":"https://measurlabs.com/products/powder-xrd-measurement-qualitative-analysis/"},

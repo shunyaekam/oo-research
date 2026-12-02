@@ -13,6 +13,9 @@ from upstream import UPSTREAM_TOOLS
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "registry"))
 import registry
 from measurements import search_measurements
+from stock_optics import list_stocked_optics, capture_stocked_optics, read_stocked_image
+from specimens import search_specimens
+from reference_clock import measure_reference_clock, verify_clock_receipt
 from facilities import search_facilities, directory_coverage, facility_details
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evidence"))
@@ -26,6 +29,11 @@ for tool in (*UPSTREAM_TOOLS, *BETA_TOOLS):
     server.tool()(tool)
 server.tool()(search_measurements)
 server.tool()(search_facilities)
+for stock_tool in (list_stocked_optics, capture_stocked_optics, read_stocked_image):
+    server.tool()(stock_tool)
+server.tool()(search_specimens)
+server.tool()(measure_reference_clock)
+server.tool()(verify_clock_receipt)
 server.tool()(directory_coverage)
 server.tool()(science.find_evidence)
 server.tool()(science.get_dataset_files)

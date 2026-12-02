@@ -22,5 +22,32 @@
   "query": "Filter the selected JSON collection locally where possible. For indexed search and compact result pages, use search_facilities or search_measurements via the optional CLI or MCP. Reconfirm specimen eligibility, actual price and availability with the supplier before a new acquisition.",
   "counting": "Collections overlap. An entry is a discovery route. Bookability is specific to the service and buyer.",
   "provider_access": "https://research.shunyaekam.com/lab-network/registry/provider-access.json",
-  "worked_board_problem": "cathode-sourcing.json"
+  "worked_board_problem": "cathode-sourcing.json",
+  "elap": {
+    "registrations": 459,
+    "commercial": 196,
+    "get": "https://research.shunyaekam.com/lab-network/registry/elap.json",
+    "field": "labs",
+    "meaning": "Water testing registrations. Verify the method and sample intake with the lab."
+  },
+  "material_sources": {
+    "records": 448170,
+    "route": "source-material.json",
+    "counting": "Physical collection catalog records"
+  },
+  "sqlite": {
+    "counts": {
+      "cpsc_registration": 743,
+      "elap_registration": 459,
+      "operator": 70,
+      "supplier_location": 158,
+      "service_listings": 189,
+      "capability_links": 20912
+    },
+    "sha256": "f4c43d860f5bafaa575498bc5c1f9da71d5084465db3d84a068f469394f9e938",
+    "bytes": 10424320,
+    "download": "https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.6/facilities.sqlite",
+    "example_query": "SELECT id,name,location FROM facility_search WHERE facility_search MATCH 'commercial AND water' LIMIT 5",
+    "access": "Discovery only. Look up routes in record_json, check current terms and obtain binding stock and pricing before ordering."
+  }
 }

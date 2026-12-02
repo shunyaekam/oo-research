@@ -61,6 +61,9 @@ class CoverageTest(TestCase):
                 ids = roster["lab_ids"]
                 self.assertEqual(len(ids),len(set(ids)))
                 self.assertTrue(set(ids) <= {lab["id"] for lab in DATA["labs"]})
+            water = search_facilities("commercial water", "elap", limit=2)
+            self.assertEqual(water["count"], totals["elap_commercial"])
+            self.assertEqual(facility_details(water["results"][0]["id"])["booking"], "discovery_only")
             first = search_facilities("lead XRF","cpsc",limit=1)
             self.assertGreater(first["count"],1)
             second = search_facilities("lead XRF","cpsc",offset=first["next_offset"],limit=1)
@@ -69,7 +72,7 @@ class CoverageTest(TestCase):
             sites = search_facilities("Germany calibration","element")
             self.assertGreater(sites["count"],0)
             self.assertTrue(all(s["country"]=="Germany" for s in sites["results"]))
-            self.assertEqual(search_facilities("",limit=1)["count"],len(rows)+totals["directory_entries"]+sum(totals["named_locations_by_supplier"].values()))
+            self.assertEqual(search_facilities("",limit=1)["count"],totals["elap_registrations"]+len(rows)+totals["directory_entries"]+sum(totals["named_locations_by_supplier"].values()))
 
     def test_published_snapshot_cannot_hide_newer_local_revision(self):
         older = dict(DATA)

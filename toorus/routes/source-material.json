@@ -1,0 +1,42 @@
+{
+  "goal": "Start with a research question and find the required material and instrument.",
+  "microscope": {
+    "discover": {
+      "action": "list_stocked_optics",
+      "args": {
+        "material": "quartz"
+      }
+    },
+    "order": "Use a physical lot whose specimen, technique and field of view answer the question. Call capture_stocked_optics with lot, problem, and a stable round_id. Read the original JPEG with read_stocked_image. Keep the receipt.",
+    "access": "Supplier-installed OpenFlexure v2 adapter. Check stock at runtime. The public release has no committed physical optics inventory."
+  },
+  "specimens": {
+    "search": {
+      "action": "search_specimens",
+      "args": {
+        "query": "quartz",
+        "limit": 3
+      }
+    },
+    "records": 448170,
+    "custodian": "Smithsonian National Museum of Natural History",
+    "access": "Institutional loan review and signed agreement required.",
+    "terms": "https://naturalhistory.si.edu/research/mineral-sciences/collections-access/specimen-loans",
+    "metadata": "https://research.shunyaekam.com/lab-network/registry/minerals-index.json",
+    "database": "https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.6/minerals.sqlite.gz"
+  },
+  "procurement": {
+    "action": "plan_material_measurement",
+    "args": {
+      "decision": "Check a diffraction instrument with a silicon standard",
+      "material": "silicon powder",
+      "formula": "Si",
+      "method": "powder XRD",
+      "sample_origin": "source_for_agent",
+      "budget": 250,
+      "currency": "EUR"
+    },
+    "access": "Check whether the lab can supply the material or receive it from the vendor. Bind the lot, test, rights, freight and total price. Public commercial ordering is not connected."
+  },
+  "handoff": "Return the original question, the sample catalog number or lot, access state and evidence. An unavailable route leaves the physical question open."
+}
