@@ -171,6 +171,31 @@ class UnsolvedScienceTests(unittest.TestCase):
         self.assertNotEqual(pending(self.root)[1], dest)
         self.assertNotEqual(path, dest)
 
+    def test_source_review_drives_one_bounded_solve_and_audit(self):
+        from ops.scout import benchmark_job
+        self.fixture()
+        queue = build_queue(self.root, "pin", self.now)
+        row = dict(id="PHYS-9999", title="Source problem", checker=None,
+                   route="read_primary_source", source="https://example.org/paper")
+        self.save(QUEUE, dict(queue, targets=[], screening=[row]))
+        _, source = benchmark_job(self.root)
+        review = dict(verdict="shortlist", statement="Exact question", primary_sources="[]",
+                      settlement_test="test", proof_or_witness="prior proof", remaining_obligation="gap")
+        self.save(source, {"review": review})
+        _, audit = benchmark_job(self.root)
+        self.save(audit, {"review": dict(review, next_calculation="none")})
+        self.assertIsNone(benchmark_job(self.root))
+        self.save(audit, {"review": dict(review, next_calculation="Differentiate matrix A at zero")})
+        job, solve = benchmark_job(self.root)
+        self.assertTrue(job["continuation"])
+        self.assertFalse(job["source_intake"])
+        self.assertEqual(job["remaining_obligation"], "Differentiate matrix A at zero")
+        self.save(solve, {"review": dict(review, evidence_kind="new_claim")})
+        job, replay = benchmark_job(self.root)
+        self.assertIn("prior_attempt", job)
+        self.save(replay, {"review": review})
+        self.assertIsNone(benchmark_job(self.root))
+
     def test_registered_review_feeds_one_solver_and_only_new_claims_get_challenged(self):
         from ops.scout import benchmark_job
 

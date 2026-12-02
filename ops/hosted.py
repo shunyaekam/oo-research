@@ -1,5 +1,6 @@
 """One signed-in Codex research job per rolling hour across all lab checkouts."""
 import fcntl
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -104,6 +105,10 @@ def generate(prompt, schema, *, problem_id=None, stage=None, notebook=(), source
             checkpoint_file = SERVICE / "benchmark-checkpoints" / (benchmark_receipt + ".txt")
             if checkpoint_file.is_file():
                 (notebook_dir / "Progress.txt").write_bytes(checkpoint_file.read_bytes())
+            source_files = copy_benchmark_sources(problem_id, notebook_dir)
+            if source_files:
+                prompt += (" Primary source files are available locally: " + ", ".join(source_files) +
+                           ". Search them for the needed equations and definitions.")
             prompt += (" Before a long calculation, write the exact step, inputs and last checked "
                        "result in Progress.txt. Update it after each useful check. If it exists "
                        "at startup, treat it as unverified scratch work and check it before reuse.")
@@ -205,3 +210,21 @@ def save_benchmark_progress(source, destination):
         tmp.write(data)
     Path(tmp.name).replace(destination)
     return True
+
+
+def copy_benchmark_sources(problem_id, notebook_dir):
+    manifest = ROOT / "discovery/benchmark-source-files.json"
+    if not manifest.is_file():
+        return []
+    entry = json.loads(manifest.read_text()).get(problem_id, {})
+    copied = []
+    for name, digest in entry.get("files", {}).items():
+        if Path(name).name != name or Path(problem_id).name != problem_id:
+            raise ValueError("Invalid benchmark source filename")
+        source = SERVICE / "benchmark-sources" / problem_id / name
+        if source.is_file():
+            data = source.read_bytes()
+            if sha256(data).hexdigest() == digest:
+                (notebook_dir / name).write_bytes(data)
+                copied.append(name)
+    return copied
