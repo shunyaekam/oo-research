@@ -1,0 +1,54 @@
+[
+  {
+    "round_id": "toorus-dec2-verification-071011-NIST",
+    "provider": "NIST",
+    "host": "time.nist.gov",
+    "source": "https://www.nist.gov/pml/time-and-frequency-division/time-distribution/internet-time-service-its",
+    "tolerance_ms": 100,
+    "peer": "132.163.97.1",
+    "packet_hex": "1c010de300000010000000204e495354eeba428000000000eeba42d3f4f54d1eeeba42d425e64f8ceeba42d425e6730c",
+    "sent_ns": 1796195411956868000,
+    "received_ns": 1796195412018404000,
+    "elapsed_ns": 61542208,
+    "packet_sha256": "20570e48bcd84aab05e9136b15846ff9a82d3c6a80e7d9b42d476567fe33ccc9",
+    "received_utc": "2026-12-02T07:10:12.018404+00:00",
+    "status": "measured",
+    "result": {
+      "offset_ms": 160.41057091206312,
+      "interval_ms": [
+        129.02706741425823,
+        191.79407440986802
+      ],
+      "tolerance_ms": 100,
+      "verdict": "outside",
+      "sign": "reference minus client",
+      "stratum": 1
+    }
+  },
+  {
+    "round_id": "toorus-dec2-verification-071011-PTB",
+    "provider": "PTB",
+    "host": "ptbtime1.ptb.de",
+    "source": "https://www.ptb.de/cms/fileadmin/internet/fachabteilungen/abteilung_8/8.5_metrologische_informationstechnik/8.51/PTB-8.51-MB09-ZS-EN-V09.pdf",
+    "tolerance_ms": 100,
+    "peer": "192.53.103.108",
+    "packet_hex": "240100e6000000070000000150544200eeba42d27d6b7692eeba42d3ef6c9c0aeeba42d42b7d7298eeba42d42b816655",
+    "sent_ns": 1796195411935251000,
+    "received_ns": 1796195412070818000,
+    "elapsed_ns": 135571958,
+    "packet_sha256": "308f29549d29e7221a172e51dacbd0890f8333cc347fe7c7ef11747e18bfa904",
+    "received_utc": "2026-12-02T07:10:12.070818+00:00",
+    "status": "measured",
+    "result": {
+      "offset_ms": 166.87858127988875,
+      "interval_ms": [
+        99.05159602690172,
+        234.70556653287576
+      ],
+      "tolerance_ms": 100,
+      "verdict": "inconclusive",
+      "sign": "reference minus client",
+      "stratum": 1
+    }
+  }
+]

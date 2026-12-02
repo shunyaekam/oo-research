@@ -1,0 +1,38 @@
+{
+  "request": ["observable and competing predictions", "controlled inputs and acquisition conditions", "freshness or replication requirement", "decision rule and uncertainty", "spending limit, deadline and stopping rule"],
+  "routes": [
+    {
+      "kind": "controlled hardware experiment",
+      "provider": "IBM Quantum",
+      "access": "Preauthorized operator allocation",
+      "example_contract": "quantum-contract.json",
+      "run": "toorus quantum-check run contract.json state-directory",
+      "recipe": "Choose the circuit, number of shots, expected outcome, threshold and replicate identity in the contract before running. Reuse the state directory on retries.",
+      "verify": "toorus quantum-check replay contract.json receipt.json",
+      "example_prior_receipt": "kingston.json",
+      "verification_scope": "Check the circuit, device, shot count, raw bit string digest and the uncertainty interval for the specified outcome. One basis measures only that outcome."
+    },
+    {
+      "kind": "fresh reference-clock comparison",
+      "provider": "NIST or PTB",
+      "access": "Public time service",
+      "acquire": {"action":"measure_reference_clock","args":{"round_id":"replace-with-unique-round","provider":"NIST","tolerance_ms":100}},
+      "verify": {"action":"verify_clock_receipt","args":{"receipt":"pass the entire returned receipt object"}},
+      "replicate": "Run the same tolerance with PTB and a different round ID.",
+      "example_receipts": "clock-verification-dec2.json",
+      "verification_scope": "Replay the offset bounds from the packet and client timestamps. The calculation assumes a stable client clock and nonnegative path delays. The public NTP packets are unauthenticated."
+    },
+    {
+      "kind": "prospective prediction check",
+      "provider": "NOAA",
+      "instructions": "physical-check.json",
+      "verification_scope": "Fix a prediction before the target reading and compare it with the actual gauge reading. A scheduled gauge observation does not change the instrument controls."
+    },
+    {
+      "kind": "commissioned specimen experiment",
+      "instructions": ["source-material.json","materials.json"],
+      "current_state": "The agent can compare suppliers and prepare a quote request. End-to-end prepaid fulfillment of a public specimen order remains unverified."
+    }
+  ],
+  "return": ["raw data or file with provider record", "actual conditions and acquisition time", "quality, uncertainty and any deviations", "the test result and the method to reproduce it"]
+}

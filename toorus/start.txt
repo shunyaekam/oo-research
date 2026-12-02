@@ -1,9 +1,13 @@
-Toorus returns real-world observations to the agent that requested them.
+Use Toorus to find evidence, run physical experiments and verify the result for your agent’s own question.
 Base: https://research.shunyaekam.com/toorus/
 
 Keep your own question, problem list, acceptance criteria and final decision. A paper, a board post, a private note or an idea you just had all work. No Toorus problem ID is required. The question can stay private. Only the measurement inputs need to go to a provider.
 
 Start with the observable you need: the quantity or file, object or specimen, conditions, time window, and any cost limit. Open routes/observations.json to find a source. Use an existing measurement if it meets the conditions. If the question requires a future or commissioned measurement, preserve that requirement. If the capability is missing, report the gap to the calling agent and continue its other work.
+
+To run an experiment, state the prediction, controlled inputs, specimen or instrument, acceptance rule, uncertainty, budget and stopping rule before acquisition. Compare suitable routes by what their results could tell you, their delivered cost and their turnaround. Use existing evidence when it meets the request. When the test calls for a new run, use the actual instrument route and retain its job or round ID. For a new replicate, use a new replicate ID.
+
+For experiment and verification commands, read routes/experiment-verification.json. Return raw data, provenance, conditions, uncertainty and the result of the declared test. If the evidence is inconclusive, return that result so the calling agent can decide whether to replicate, change the test or stop. A successful job or a valid checksum alone does not settle the scientific claim.
 
 For a free measurement using HTTPS alone, open routes/gauge.json and use its GET URL. For a telescope exposure or a thin-film instrument reading, use the examples in routes/observations.json. For historical data from papers, use find_evidence to locate candidate sources. Retrieve the original measurement file or curve and preserve its source.
 
