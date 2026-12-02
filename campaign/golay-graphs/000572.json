@@ -1,0 +1,76 @@
+{
+  "schema": 2,
+  "batch": 572,
+  "parent": 568,
+  "trials": 20000,
+  "cost": 44,
+  "frontier": 74,
+  "moves": [
+    [
+      "L",
+      13,
+      13
+    ],
+    [
+      "L",
+      13,
+      13
+    ],
+    [
+      "L",
+      18,
+      18
+    ],
+    [
+      "C",
+      21,
+      20
+    ],
+    [
+      "Z",
+      1,
+      12
+    ],
+    [
+      "Z",
+      13,
+      20
+    ],
+    [
+      "Z",
+      14,
+      15
+    ],
+    [
+      "Z",
+      15,
+      22
+    ],
+    [
+      "Z",
+      18,
+      20
+    ]
+  ],
+  "forward_stim": "H 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 20\nCX 18 20\nH 20 22\nCX 15 22\nH 22 15\nCX 14 15\nH 15 20\nCX 13 20\nH 20 12\nCX 1 12\nH 12\nCX 21 20\nS 21 20\nSQRT_X_DAG 18\nS 21 20\nSQRT_X_DAG 13\nS 21 20\nSQRT_X_DAG 13\nX 17 20 21\nZ 13 18\nS 18 19 21\nH 0 2 3 4 5 10 12 15 16 17 18 19 21\nS 17 18 19 21\nH 17 17\nCX 6 17\nH 17 17 5 22\nCX 5 22\nH 22 5 5 9\nCX 5 9\nH 9 5 3 13\nCX 3 13\nH 13 3 3 9\nCX 3 9\nH 9 3 1 21\nCX 1 21\nH 21 1 6 12\nCX 6 12\nH 12 6 1 11\nCX 1 11\nH 11 1 0 15\nCX 0 15\nH 15 0 0 11\nCX 0 11\nH 11 0 15 15\nCX 6 15\nH 15 15 16 22\nCX 16 22\nH 22 16 16 16\nCX 8 16\nH 16 16 4 16\nCX 4 16\nH 16 4 16 19\nCX 16 19\nH 19 16\nS_DAG 7\nH 7 20 20\nCX 7 20\nH 20 20 7\nS 7\nH 10 5\nCX 10 5\nH 5 10 4 1\nCX 4 1\nH 1 4 10 4\nCX 10 4\nH 4 10 6 6\nCX 18 6\nH 6 6 2 0\nCX 2 0\nH 0 2 18 18\nCX 19 18\nH 18 18 4 6\nCX 4 6\nH 6 4 12 5\nCX 12 5\nH 5 12 2 16\nCX 2 16\nH 16 2 16 12\nCX 16 12\nH 12 16 2 20\nCX 2 20\nH 20 2 10 10\nCX 0 10\nH 10 10 21 21\nCX 4 21\nH 21 21 6 2\nCX 6 2\nH 2 6 20 20\nCX 3 20\nH 20 20 11 11\nCX 20 11\nH 11 11 9 9\nCX 4 9\nH 9 9 22 22\nCX 21 22\nH 22 22 4 11\nCX 4 11\nH 11 4 9 16\nCX 9 16\nH 16 9 21 21\nCX 2 21\nH 21 21 3 6\nCX 3 6\nH 6 3",
+  "forward_sha256": "14fbbd1550dcf5600795986226427feb42f8b0987fde6fdf4e82c01997640950",
+  "strategies": {
+    "rewire": {
+      "frontiers": 48,
+      "trials": 7500,
+      "cost": 44
+    },
+    "regrow": {
+      "frontiers": 48,
+      "trials": 7500,
+      "cost": 44
+    },
+    "deletion": {
+      "frontiers": 32,
+      "trials": 5000,
+      "cost": 44
+    }
+  },
+  "winning_strategy": "rewire",
+  "frontiers_sha256": "de3e11dafcbddb71d8024d5ca24ff605cc15e70ad365415ea12f6b360cac43ac"
+}
