@@ -24,8 +24,9 @@ def read(url):
 
 
 def records(kind, query, limit):
-    if kind == "paper":
-        url = "https://api.crossref.org/works?" + urlencode({
+    if kind in ("paper", "science_journal"):
+        endpoint = "https://api.crossref.org/journals/0036-8075/works?" if kind == "science_journal" else "https://api.crossref.org/works?"
+        url = endpoint + urlencode({
             "query.bibliographic": query, "filter": "type:journal-article",
             "rows": limit, "select": "DOI,title,published"})
     else:
@@ -35,7 +36,7 @@ def records(kind, query, limit):
     result = {"kind": kind, "source": url, "records": []}
     try:
         doc = json.loads(read(url))
-        if kind == "paper":
+        if kind in ("paper", "science_journal"):
             rows = [(r["DOI"], next(iter(r.get("title", [])), None),
                      r.get("published", {}).get("date-parts", [[None]])[0][0])
                     for r in doc["message"]["items"]]
@@ -53,10 +54,10 @@ def records(kind, query, limit):
 
 
 def find_evidence(query: str, kind: str = "all", limit: int = 3) -> dict:
-    """Search journal article and dataset metadata. Limit is per source. DOI links open landing pages."""
+    """Search journal article and dataset metadata. Use kind science_journal for Science (AAAS) via Crossref. Limit is per source. DOI links open landing pages."""
     query = query.strip()
-    if not re.search(r"\w", query) or not 1 <= len(query) <= 300 or kind not in {"paper", "dataset", "all"} or not 1 <= limit <= 10:
-        raise ValueError("Use 1–300 query characters, kind paper/dataset/all and limit 1–10")
+    if not re.search(r"\w", query) or not 1 <= len(query) <= 300 or kind not in {"paper", "dataset", "science_journal", "all"} or not 1 <= limit <= 10:
+        raise ValueError("Use 1–300 query characters, kind paper/dataset/science_journal/all and limit 1–10")
     kinds = ["paper", "dataset"] if kind == "all" else [kind]
     with ThreadPoolExecutor(max_workers=len(kinds)) as pool:
         sources = list(pool.map(lambda k: records(k, query, limit), kinds))

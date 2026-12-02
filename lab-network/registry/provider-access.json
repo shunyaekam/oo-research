@@ -1,0 +1,22 @@
+{
+  "scope":"Physical-science supply and observation routes in this release. Counts refer to different, overlapping units.",
+  "lab_directory":{"entries":70,"source":"https://research.shunyaekam.com/lab-network/registry/catalog.json","lookup":"find_labs / get_lab","meaning":"Operators, facilities and sourcing networks with descriptions of their access routes. Directory membership does not confer purchasing rights."},
+  "supplier_routes":[
+    {"provider":"Scientist.com","action":"scientist_material_suppliers","capability":"materials supplier search by method, operator tenant","status":"adapter implemented; unauthenticated service returned 403 missing_token; no authenticated result verified","requires":"authorized SCIENTIST_API_TOKEN on operator","source":"https://scientist-hq.github.io/scientist_api_docs/"},
+    {"provider":"Science Exchange","capability":"enterprise procurement","status":"listed; no authorized tenant integration verified","requires":"customer Developer Portal access and authorized API scope","source":"https://www.scienceexchange.com/platform/integrations"},
+    {"provider":"Measurlabs","action":"live_material_offer","capability":"refresh public service estimates by registered ID","status":"live product estimate verified for powder XRD; 143 indexed service IDs eligible for lookup","booking":"quote required","source":"https://measurlabs.com/products/powder-xrd-measurement-qualitative-analysis/"},
+    {"provider":"Physical Validation","action":"upstream_material_labs","capability":"search materials lab profiles","status":"public catalogue adapter; runtime availability varies","source":"https://physicalvalidation.com/docs/mcp"},
+    {"provider":"SkyWatch","action":"upstream_imagery_products","capability":"public imagery offering lookup","status":"public catalogue adapter; paid orders require account integration","source":"https://docs.skywatch.com/docs/mcp/setup-guide/"},
+    {"provider":"IBM Quantum","action":"upstream_quantum_devices / toorus quantum-check","capability":"inventory, preauthorized hardware circuit, raw shots","status":"operator allocation exercised on physical hardware","source":"https://research.shunyaekam.com/toorus/routes/quantum.json"},
+    {"provider":"Amazon Braket / Rigetti","action":"prepare_rigetti_order (operator MCP)","capability":"device and tariff check; pilot paid ledger","status":"live quote exercised; paid fulfillment tested with fixtures","source":"https://github.com/shunyaekam/oo-research/blob/toorus-v0.2.0-beta.5/lab-network/exchange/QUANTUM.md"},
+    {"provider":"Coda","action":"upstream_quantum_devices","capability":"operator quantum inventory","status":"adapter implemented; authenticated device list unverified","requires":"operator account and token","source":"https://pypi.org/project/coda-mcp/"},
+    {"provider":"SkyFi","status":"listed; operator OAuth integration required","source":"https://skyfi.com/en/mcp"},
+    {"provider":"Kipu Quantum Hub","status":"listed; operator OAuth integration required","source":"https://docs.hub.kipu-quantum.com/agentic/mcp-server"}
+  ],
+  "measurement_data":[
+    {"provider":"OPTIMADE federation","action":"search_reference_structures","source":"https://research.shunyaekam.com/lab-network/registry/optimade.json","audit":"https://research.shunyaekam.com/toorus/routes/materials-federation-audit.json","meaning":"Released inventory distinguishes providers, child databases, successful source records, valid empty searches and unavailable endpoints. Check each source's experimental or computational origin."},
+    {"provider":"FDSN federation","action":"seismic_observation","source":"https://research.shunyaekam.com/lab-network/registry/fdsn.json","audit":"https://research.shunyaekam.com/toorus/routes/seismic-audit.json","meaning":"Select a listed center and repository for station metadata or a short waveform. A waveform carries a raw download URL, byte count and SHA-256; conversion to physical units requires calibration."},
+    {"provider":"Kepler / STScI MAST and NOAA CO-OPS","action":"measurement_problem","source":"https://research.shunyaekam.com/toorus/problems/index.json","meaning":"Two registered measurement-required problem families with independent source checks."},
+    {"provider":"Science (AAAS), via Crossref","action":"find_evidence with kind=science_journal","source":"https://api.crossref.org/journals/0036-8075/works","meaning":"Published article metadata and DOI links. Full text and experimental verification require their own sources."}
+  ]
+}

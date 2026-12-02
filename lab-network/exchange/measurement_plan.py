@@ -4,7 +4,7 @@ import asyncio
 from collections import Counter
 from datetime import datetime, timezone
 from decimal import Decimal
-from functools import reduce
+from functools import lru_cache, reduce
 from hashlib import sha256
 import json
 from math import gcd
@@ -17,6 +17,7 @@ import httpx
 from pydantic import Field
 from measurements import search_measurements
 from upstream import upstream_material_labs
+from supplier_access import scientist_material_suppliers
 
 DATABASES = {
     "Materials Project": (
@@ -86,14 +87,47 @@ def reduced_formula(value):
     )
 
 
+@lru_cache(maxsize=1)
+def optimade_registry():
+    return json.loads(
+        (
+            Path(__file__).resolve().parents[1] / "registry" / "optimade.json"
+        ).read_bytes()
+    )
+
+
 async def search_reference_structures(
-    formula: str, limit: Annotated[int, Field(ge=1, le=5)] = 2
+    formula: str,
+    limit: Annotated[int, Field(ge=1, le=5)] = 2,
+    scope: str = "auto",
 ) -> dict:
-    """Find reference structures by exact reduced formula across four public OPTIMADE sources. Links give full records."""
+    """Look up an exact reduced formula. auto tries four core sources, then the federation on a miss. all searches every routable database; a registry provider ID scopes the search."""
     normalized = reduced_formula(formula)
+    providers = optimade_registry()["providers"]
+    if scope not in ("core", "auto", "all") and scope not in {
+        p["id"] for p in providers
+    }:
+        raise ValueError(
+            "Unknown scope. Use core, auto, all, or a provider ID from provider_coverage."
+        )
+    by_url = {url: (name, kind) for name, (url, kind) in DATABASES.items()}
+    extra = {}
+    for provider in providers:
+        if scope not in ("auto", "all") and scope != provider["id"]:
+            continue
+        for db in provider["databases"]:
+            url = db["structures"]
+            extra[url] = by_url.get(
+                url,
+                (
+                    provider["id"] + "/" + db["id"],
+                    "reference record; check original method and provenance",
+                ),
+            )
+    semaphore = asyncio.Semaphore(8)
     async with httpx.AsyncClient(timeout=8, follow_redirects=True) as client:
 
-        async def read(name, url, kind):
+        async def fetch(name, url, kind):
             try:
                 params = {
                     "filter": f'chemical_formula_reduced="{normalized}"',
@@ -111,7 +145,12 @@ async def search_reference_structures(
                         if len(payload) > 4_000_000:
                             raise ValueError("Response too large")
                 records = []
-                for item in json.loads(payload)["data"][:limit]:
+                document = json.loads(payload)
+                if not isinstance(document["data"], list) or not document.get(
+                    "meta", {}
+                ).get("api_version"):
+                    raise ValueError("Expected an OPTIMADE structures response")
+                for item in document["data"][:limit]:
                     attrs = item["attributes"]
                     if (
                         item["type"] != "structures"
@@ -129,6 +168,7 @@ async def search_reference_structures(
                 return dict(provider=name, status="ok", evidence=kind, records=records)
             except (
                 httpx.HTTPError,
+                AttributeError,
                 TimeoutError,
                 ValueError,
                 KeyError,
@@ -141,11 +181,30 @@ async def search_reference_structures(
                     records=[],
                 )
 
-        sources = await asyncio.gather(
-            *(read(name, *params) for name, params in DATABASES.items())
-        )
+        async def read(url, label):
+            async with semaphore:
+                result = await fetch(label[0], url, label[1])
+                return {**result, "endpoint": url}
+
+        sources = []
+        if scope in ("auto", "core"):
+            sources = list(
+                await asyncio.gather(*(read(u, l) for u, l in by_url.items()))
+            )
+        if (
+            scope == "all"
+            or scope not in ("auto", "core")
+            or (scope == "auto" and not any(s["records"] for s in sources))
+        ):
+            done = {s["endpoint"] for s in sources}
+            sources.extend(
+                await asyncio.gather(
+                    *(read(u, l) for u, l in extra.items() if u not in done)
+                )
+            )
     return dict(
         formula=normalized,
+        scope=scope,
         sources=sources,
         checked_at=datetime.now(timezone.utc).isoformat(),
     )
@@ -179,12 +238,12 @@ async def plan_material_measurement(
             return dict(status="unavailable", source="Physical Validation")
 
     want_refs = evidence_policy == "references_allowed" and bool(formula)
+    jobs = [candidates(), scientist_material_suppliers(upstream_method)]
     if want_refs:
-        suppliers, refs = await asyncio.gather(
-            candidates(), search_reference_structures(formula, 1)
-        )
-    else:
-        suppliers, refs = await candidates(), None
+        jobs.append(search_reference_structures(formula, 1))
+    results = await asyncio.gather(*jobs)
+    suppliers, scientist = results[:2]
+    refs = results[2] if want_refs else None
     listing = search_measurements(query, currency, "sample", True, limit=5)
     choices = []
     for r in listing["measurements"]:
@@ -230,6 +289,7 @@ async def plan_material_measurement(
         indicative_prices=choices,
         price_basis=listing["pricing_basis"],
         additional_supplier_search=suppliers,
+        scientist_marketplace=scientist,
         next_step=next_step,
         spent=0,
         quote_request=dict(

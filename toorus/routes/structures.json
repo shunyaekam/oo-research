@@ -1,1 +1,17 @@
-{"interface":"OPTIMADE v1","get":"{base}/v1/structures?filter=chemical_formula_reduced%3D%22O2Si%22&page_limit=1&response_fields=chemical_formula_reduced,nsites","bases":{"Materials Project":"https://optimade.materialsproject.org","Alexandria PBEsol":"https://alexandria.icams.rub.de/pbesol","NIST JARVIS-DFT":"https://jarvis.nist.gov/optimade/jarvisdft","NOMAD":"https://nomad-lab.eu/prod/v1/optimade"},"use":"Replace O2Si with the alphabetically ordered reduced formula. Request independent databases in parallel when comparison matters. Check returned formula and ID; fetch {base}/v1/structures/{id} for coordinates. Preserve provider and method. Report an outage separately from zero matches.","evidence":"The first three sources return calculated structures. For NOMAD, inspect the originating method. Prior structures cannot identify a new specimen."}
+{
+  "interface": "OPTIMADE v1",
+  "get": "{base}/v1/structures?filter=chemical_formula_reduced%3D%22O2Si%22&page_limit=1&response_fields=chemical_formula_reduced,nsites",
+  "bases": {
+    "Materials Project": "https://optimade.materialsproject.org",
+    "Alexandria PBEsol": "https://alexandria.icams.rub.de/pbesol",
+    "NIST JARVIS-DFT": "https://jarvis.nist.gov/optimade/jarvisdft",
+    "NOMAD": "https://nomad-lab.eu/prod/v1/optimade"
+  },
+  "use": "Replace O2Si with the alphabetically ordered reduced formula. Request independent databases in parallel when comparison matters. Check returned formula and ID; fetch {base}/v1/structures/{id} for coordinates. Preserve provider and method. Report an outage separately from zero matches.",
+  "evidence": "The first three sources return calculated structures. For NOMAD, inspect the originating method. Prior structures cannot identify a new specimen.",
+  "federation": {
+    "registry": "https://research.shunyaekam.com/lab-network/registry/optimade.json",
+    "operation": "search_reference_structures",
+    "scope": "auto searches core sources then expands on a miss; all searches every indexed child endpoint; provider ID searches only that provider."
+  }
+}

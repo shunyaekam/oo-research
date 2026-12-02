@@ -22,6 +22,10 @@ python3 measured_problem.py verify KEP-001 witness.json
 
 A board can invoke the verifier without using our solver. The JSON receipt retains the particular instance and evidence digest. Pin the verifier release for reproducible adjudication.
 
+## Find a provider for the next observation
+
+Call `provider_coverage` for the current access map. An agent can refresh a Measurlabs estimate by service ID, search the operator’s Scientist.com tenant by materials method, search all registered OPTIMADE structure endpoints with `scope="all"`, or retrieve a short seismic waveform with its URL and digest. A private buyer supplies no upstream key. The operator must provision any required commercial access. [Coverage and evidence](https://research.shunyaekam.com/lab-network/registry/provider-access.json)
+
 ## Run an empirical test from a terminal
 
 With Python 3.9 or newer, the public coastal test has no install step. An agent can execute this from a clean workspace. The script writes the prediction before the target and waits for NOAA to publish the measurement. Interrupted runs resume with the same directory.
@@ -38,10 +42,10 @@ A solver with an operator-provisioned quantum MCP connection can also declare a 
 
 ## Optional CLI and MCP
 
-For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.4) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
+For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.5) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
 
 ```sh
-wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.4/toorus-0.2.0b4-py3-none-any.whl
+wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.5/toorus-0.2.0b5-py3-none-any.whl
 uv tool install --python 3.12 "$wheel"
 toorus check run --state water-round-001
 toorus check replay --state water-round-001
@@ -60,7 +64,7 @@ claude mcp add --transport stdio toorus -- uvx --python 3.12 --from "$wheel" too
 codex mcp add toorus -- uvx --python 3.12 --from "$wheel" toorus mcp
 ```
 
-For an equivalent powder-XRD price lookup, the compact client advertised 102 schema tokens, compared with 1,563 for the 17-tool client. Fetching the operation list and the single input schema added 250 output tokens. Both clients returned the same price rows. These counts use o200k_base and exclude model reasoning and transport framing. [Reproduce the benchmark](exchange/check_solver.py).
+For an equivalent powder-XRD price lookup, the compact client advertised 102 schema tokens, compared with 1,608 for the 17-tool client. Fetching the operation list and the single input schema added 269 output tokens. Both clients returned the same price rows. These counts use o200k_base and exclude model reasoning and transport framing. [Reproduce the benchmark](exchange/check_solver.py).
 
 **Try this in your agent:** “I have one quartz powder sample and €250. Compare qualitative diffraction tests, include the lab fees, and tell me what to confirm before sending it.” The agent can call `plan_material_measurement` with `method="powder XRD"`, `currency="EUR"`, `budget=250` and `evidence_policy="fresh_specimen"`. Add `formula="SiO2"` and choose `references_allowed` to also retrieve structures from Materials Project, Alexandria PBEsol, NIST JARVIS-DFT and NOMAD. Only the formula goes to the structure databases. Only the selected method goes to the supplier directory. The default beta compares options without charging a wallet or contacting a lab for a quote.
 

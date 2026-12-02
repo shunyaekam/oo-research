@@ -13,12 +13,15 @@ from urllib.parse import urlencode
 import httpx
 from mcp.server.fastmcp import FastMCP
 from agent import server as operations
+from supplier_access import live_material_offer, scientist_material_suppliers
+from seismic import seismic_observation, seismic_registry
 
 
 BASE = "https://research.shunyaekam.com/toorus/"
 START = {
     "toorus": BASE,
     "default": BASE + "problems/index.json",
+    "providers": "provider_coverage",
     "find_problem": {"action": "measurement_problem", "args": {"operation": "list"}},
     "active_experiment": BASE + "routes/quantum-check.json",
     "start_test": {
@@ -36,6 +39,33 @@ START = {
     "discover": "Use list for operation names; describe with {name} for one input schema.",
 }
 compact = FastMCP("toorus", website_url=BASE)
+
+
+operations.tool()(seismic_observation)
+operations.tool()(live_material_offer)
+operations.tool()(scientist_material_suppliers)
+
+
+@operations.tool()
+def provider_coverage() -> dict:
+    """List supplier access routes and every materials federation provider, including current blockers."""
+    from measurement_plan import optimade_registry
+
+    coverage = json.loads(
+        (
+            Path(__file__).resolve().parents[1] / "registry" / "provider-access.json"
+        ).read_bytes()
+    )
+    return {
+        **coverage,
+        "seismic_data_centers": {
+            k: list(v["repositories"]) for k, v in seismic_registry()["centers"].items()
+        },
+        "materials_federation": [
+            {"id": p["id"], "status": p["status"], "databases": len(p["databases"])}
+            for p in optimade_registry()["providers"]
+        ],
+    }
 
 
 @operations.tool()

@@ -1,0 +1,412 @@
+{
+  "source": "https://providers.optimade.org/v1/links",
+  "checked_utc": "2026-12-02T02:19:23.862978+00:00",
+  "providers": [
+    {
+      "id": "aiida",
+      "name": "AiiDA",
+      "index": null,
+      "databases": [],
+      "status": "no_index"
+    },
+    {
+      "id": "aflow",
+      "name": "AFLOW",
+      "index": "https://providers.optimade.org/index-metadbs/aflow",
+      "databases": [
+        {
+          "id": "aflow",
+          "name": "AFLOW",
+          "structures": "https://aflow.org/API/optimade/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "alexandria",
+      "name": "Alexandria",
+      "index": "https://providers.optimade.org/index-metadbs/alexandria",
+      "databases": [
+        {
+          "id": "alexandria-pbesol",
+          "name": "alexandria",
+          "structures": "https://alexandria.icams.rub.de/pbesol/v1/structures"
+        },
+        {
+          "id": "alexandria-pbe",
+          "name": "alexandria",
+          "structures": "https://alexandria.icams.rub.de/pbe/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "ccdc",
+      "name": "Cambridge Crystallographic Data Centre",
+      "index": null,
+      "databases": [],
+      "status": "no_index"
+    },
+    {
+      "id": "cod",
+      "name": "Crystallography Open Database",
+      "index": "https://providers.optimade.org/index-metadbs/cod",
+      "databases": [
+        {
+          "id": "cod",
+          "name": "Crystallography Open Database",
+          "structures": "https://www.crystallography.net/cod/optimade/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "ccpnc",
+      "name": "CCP-NC Database",
+      "index": null,
+      "databases": [],
+      "status": "no_index"
+    },
+    {
+      "id": "cmr",
+      "name": "Computational materials repository (CMR)",
+      "index": "https://providers.optimade.org/index-metadbs/cmr",
+      "databases": [
+        {
+          "id": "cmr",
+          "name": "Computational materials repository (CMR)",
+          "structures": "https://cmr-optimade.fysik.dtu.dk/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "exmpl",
+      "name": "Example provider",
+      "index": "https://providers.optimade.org/index-metadbs/exmpl",
+      "databases": [],
+      "status": "example"
+    },
+    {
+      "id": "httk",
+      "name": "The High-Throughput Toolkit",
+      "index": null,
+      "databases": [],
+      "status": "no_index"
+    },
+    {
+      "id": "matcloud",
+      "name": "MatCloud",
+      "index": "https://providers.optimade.org/index-metadbs/matcloud",
+      "databases": [],
+      "status": "no_usable_children"
+    },
+    {
+      "id": "mcloud",
+      "name": "Materials Cloud",
+      "index": "https://www.materialscloud.org/optimade/main",
+      "databases": [],
+      "status": "index_unavailable",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "mcloudarchive",
+      "name": "Materials Cloud Archive",
+      "index": "https://www.materialscloud.org/optimade/archive",
+      "databases": [],
+      "status": "index_unavailable",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "mp",
+      "name": "The Materials Project",
+      "index": "https://providers.optimade.org/index-metadbs/mp",
+      "databases": [
+        {
+          "id": "mp",
+          "name": "The Materials Project",
+          "structures": "https://optimade.materialsproject.org/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "mpdd",
+      "name": "Material-Property-Descriptor Database",
+      "index": "https://providers.optimade.org/index-metadbs/mpdd",
+      "databases": [
+        {
+          "id": "mpdd",
+          "name": "Material-Property-Descriptor Database",
+          "structures": "https://mpddoptimade.phaseslab.org/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "mpds",
+      "name": "Materials Platform for Data Science",
+      "index": "https://providers.optimade.org/index-metadbs/mpds",
+      "databases": [
+        {
+          "id": "mpds",
+          "name": "Materials Platform for Data Science",
+          "structures": "https://api.mpds.io/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "matterverse",
+      "name": "Matterverse",
+      "index": "https://providers.optimade.org/index-metadbs/matterverse",
+      "databases": [
+        {
+          "id": "matterverse",
+          "name": "Matterverse",
+          "structures": "https://optimade.matterverse.ai/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "mpod",
+      "name": "Material Properties Open Database (MPOD)",
+      "index": "https://providers.optimade.org/index-metadbs/mpod",
+      "databases": [
+        {
+          "id": "mpod",
+          "name": "Material Properties Open Database (MPOD)",
+          "structures": "https://mpod_optimade.cimav.edu.mx/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "optimake",
+      "name": "optimake",
+      "index": null,
+      "databases": [],
+      "status": "no_index"
+    },
+    {
+      "id": "nmd",
+      "name": "novel materials discovery (NOMAD)",
+      "index": "https://providers.optimade.org/index-metadbs/nmd",
+      "databases": [
+        {
+          "id": "nmd",
+          "name": "novel materials discovery (NOMAD)",
+          "structures": "https://nomad-lab.eu/prod/v1/optimade/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "odbx",
+      "name": "open database of xtals",
+      "index": "https://optimade-index.odbx.science",
+      "databases": [
+        {
+          "id": "odbx_main",
+          "name": "odbx",
+          "structures": "https://optimade.odbx.science/v1/structures"
+        },
+        {
+          "id": "odbx_misc",
+          "name": "Miscellaneous Materials Discovery Data",
+          "structures": "https://optimade-misc.odbx.science/v1/structures"
+        },
+        {
+          "id": "gnome",
+          "name": "Google DeepMind's Gnome Dataset",
+          "structures": "https://optimade-gnome.odbx.science/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "omdb",
+      "name": "Open Materials Database",
+      "index": "https://optimade-index.openmaterialsdb.se",
+      "databases": [
+        {
+          "id": "omdb_production",
+          "name": "Open Materials Database (omdb) production database",
+          "structures": "https://optimade.openmaterialsdb.se/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "optimade",
+      "name": "OPTIMADE implementations and libraries",
+      "index": null,
+      "databases": [],
+      "status": "no_index"
+    },
+    {
+      "id": "oqmd",
+      "name": "The Open Quantum Materials Database (OQMD)",
+      "index": "https://providers.optimade.org/index-metadbs/oqmd",
+      "databases": [
+        {
+          "id": "oqmd",
+          "name": "The OQMD",
+          "structures": "https://oqmd.org/optimade/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "jarvis",
+      "name": "Joint Automated Repository for Various Integrated Simulations (JARVIS)",
+      "index": "https://providers.optimade.org/index-metadbs/jarvis",
+      "databases": [
+        {
+          "id": "jarvis",
+          "name": "JARVIS-DFT",
+          "structures": "https://jarvis.nist.gov/optimade/jarvisdft/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "pcod",
+      "name": "Predicted Crystallography Open Database",
+      "index": null,
+      "databases": [],
+      "status": "no_index"
+    },
+    {
+      "id": "psdi",
+      "name": "Physical Sciences Data Infrastructure (PSDI)",
+      "index": "https://metadata.psdi.ac.uk/optimade-index-metadb",
+      "databases": [
+        {
+          "id": "ai-ready-datasets",
+          "name": "AI Ready Datasets",
+          "structures": "https://index.psdi.ac.uk/optimade/ai-ready-datasets/v1/structures"
+        },
+        {
+          "id": "afmdb",
+          "name": "Atomic Force Microscopy Database",
+          "structures": "https://index.psdi.ac.uk/optimade/afmdb/v1/structures"
+        },
+        {
+          "id": "benchmarkset1500",
+          "name": "BenchmarkSet1500",
+          "structures": "https://index.psdi.ac.uk/optimade/benchmarkset1500/v1/structures"
+        },
+        {
+          "id": "biosimdb",
+          "name": "Biomolecular Simulations Database",
+          "structures": "https://index.psdi.ac.uk/optimade/biosimdb/v1/structures"
+        },
+        {
+          "id": "cathub-datasets",
+          "name": "Catalysis Data Infrastructure (CDI) Data Objects",
+          "structures": "https://index.psdi.ac.uk/optimade/cathub-datasets/v1/structures"
+        },
+        {
+          "id": "cathub-publications",
+          "name": "Catalysis Data Infrastructure (CDI) Publications",
+          "structures": "https://index.psdi.ac.uk/optimade/cathub-publications/v1/structures"
+        },
+        {
+          "id": "chemotion",
+          "name": "Chemotion Repository",
+          "structures": "https://index.psdi.ac.uk/optimade/chemotion/v1/structures"
+        },
+        {
+          "id": "data-to-knowledge",
+          "name": "Data to Knowledge Community Data Collections",
+          "structures": "https://index.psdi.ac.uk/optimade/data-to-knowledge/v1/structures"
+        },
+        {
+          "id": "flow-battery",
+          "name": "Flow Battery Experimental Metadata Repository",
+          "structures": "https://index.psdi.ac.uk/optimade/flow-battery/v1/structures"
+        },
+        {
+          "id": "orkim",
+          "name": "ORKiM: An Open Repository for Kinetic Mechanisms of Reacting Systems",
+          "structures": "https://index.psdi.ac.uk/optimade/orkim/v1/structures"
+        },
+        {
+          "id": "pchprop",
+          "name": "Physical Chemistry Properties Data Collection",
+          "structures": "https://index.psdi.ac.uk/optimade/pchprop/v1/structures"
+        },
+        {
+          "id": "project-m",
+          "name": "Project M: Calcium Carbonate Diffraction Datasets With Fit and Parameter Data",
+          "structures": "https://index.psdi.ac.uk/optimade/project-m/v1/structures"
+        },
+        {
+          "id": "simpnmr-db",
+          "name": "Curated Database of SimpNMR Inputs",
+          "structures": "https://index.psdi.ac.uk/optimade/simpnmr-db/v1/structures"
+        },
+        {
+          "id": "stfc-open",
+          "name": "STFC Open Data",
+          "structures": "https://index.psdi.ac.uk/optimade/stfc-open/v1/structures"
+        },
+        {
+          "id": "tem-particlesdb",
+          "name": "TEM-ParticlesDB: Next-Generation Transmission Electron Microscopy (TEM) images",
+          "structures": "https://index.psdi.ac.uk/optimade/tem-particlesdb/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "tcod",
+      "name": "Theoretical Crystallography Open Database",
+      "index": "https://providers.optimade.org/index-metadbs/tcod",
+      "databases": [
+        {
+          "id": "tcod",
+          "name": "Theoretical Crystallography Open Database",
+          "structures": "https://www.crystallography.net/tcod/optimade/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "twodmatpedia",
+      "name": "2DMatpedia",
+      "index": "https://providers.optimade.org/index-metadbs/twodmatpedia",
+      "databases": [
+        {
+          "id": "twodmatpedia",
+          "name": "2DMatpedia",
+          "structures": "https://optimade.2dmatpedia.org/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    },
+    {
+      "id": "atomgpt",
+      "name": "AtomGPT.org",
+      "index": "https://atomgpt.org/index/optimade",
+      "databases": [],
+      "status": "index_unavailable",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "anyterial",
+      "name": "Anyterial",
+      "index": "https://optimade-index.anyterial.se",
+      "databases": [
+        {
+          "id": "amdb",
+          "name": "Anyterial Altermagnets Database (amdb)",
+          "structures": "https://altermagnets.anyterial.se/optimade/amdb/v1/structures"
+        }
+      ],
+      "status": "indexed"
+    }
+  ]
+}

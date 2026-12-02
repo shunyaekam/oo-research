@@ -1,0 +1,75 @@
+{
+  "checked_utc": "2026-12-02T02:16:08.981865+00:00",
+  "probes": [
+    {
+      "center": "GEOFON",
+      "repository": "archive",
+      "source": "https://geofon.gfz.de/fdsnws/dataselect/1/query?network=GE&station=MORC&channel=BHZ&location=--&starttime=2024-01-01T00%3A00%3A00&endtime=2024-01-01T00%3A00%3A30",
+      "status": "ok",
+      "kind": "MiniSEED 2 waveform",
+      "first_trace": [
+        "GE",
+        "MORC",
+        "",
+        "BHZ"
+      ],
+      "bytes": 512,
+      "sha256": "ca696d590c1bd159c83acac967426a25c2c082dddd72cdb70e09b4b2282f79d8",
+      "units": "instrument counts; obtain response metadata before physical calibration"
+    },
+    {
+      "center": "GeoNet",
+      "repository": "ARCHIVE",
+      "source": "https://service-nrt.geonet.org.nz/fdsnws/dataselect/1/query?network=NZ&station=WEL&channel=HHZ&location=10&starttime=2024-01-01T00%3A00%3A00&endtime=2024-01-01T00%3A00%3A30",
+      "status": "no_data"
+    },
+    {
+      "center": "SCEDC",
+      "repository": "archive",
+      "source": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?network=CI&station=PASC&channel=BHZ&location=00&starttime=2024-01-01T00%3A00%3A00&endtime=2024-01-01T00%3A00%3A30",
+      "status": "ok",
+      "kind": "MiniSEED 2 waveform",
+      "first_trace": [
+        "CI",
+        "PASC",
+        "00",
+        "BHZ"
+      ],
+      "bytes": 4096,
+      "sha256": "351f850f94264d553e229f9a17af796f976faae52211525f1d374a34028f6267",
+      "units": "instrument counts; obtain response metadata before physical calibration"
+    },
+    {
+      "center": "EarthScope",
+      "repository": "PRIMARY",
+      "source": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=IU&station=ANMO&channel=BHZ&location=00&starttime=2024-01-01T00%3A00%3A00&endtime=2024-01-01T00%3A00%3A30",
+      "status": "ok",
+      "kind": "MiniSEED 2 waveform",
+      "first_trace": [
+        "IU",
+        "ANMO",
+        "00",
+        "BHZ"
+      ],
+      "bytes": 2048,
+      "sha256": "38d35fc335f82851b667a30ebfe0d7a24457456039f571a0dbce34ab79f62ce5",
+      "units": "instrument counts; obtain response metadata before physical calibration"
+    },
+    {
+      "center": "ETH",
+      "repository": "archive",
+      "source": "https://eida.ethz.ch/fdsnws/dataselect/1/query?network=CH&station=DAVOX&channel=HHZ&location=--&starttime=2024-01-01T00%3A00%3A00&endtime=2024-01-01T00%3A00%3A30",
+      "status": "ok",
+      "kind": "MiniSEED 2 waveform",
+      "first_trace": [
+        "CH",
+        "DAVOX",
+        "",
+        "HHZ"
+      ],
+      "bytes": 5120,
+      "sha256": "a2cf3c7f88ca269ea9537d99af55e267dfccd9d56bdb16bad16477d263b6c249",
+      "units": "instrument counts; obtain response metadata before physical calibration"
+    }
+  ]
+}
