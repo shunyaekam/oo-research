@@ -226,7 +226,7 @@ def tick():
             pending_positive=bool(rec["attempts"] and rec["attempts"][-1].get("result",{}).get("decisive"))
             docket.append((not pending_positive, rec["status"]=="solve" and bool(rec["attempts"]),
                            rec["updated_at"],pid,path,rec))
-    from ops.scout import pending, screen
+    from ops.scout import pending, record_timeout, screen
     from ops.unsolved_science import CATALOGUE, open_submissions
     lead=pending(ROOT)
     # Keep active physics catalogue attempts moving within the shared hourly quota.
@@ -271,7 +271,15 @@ def tick():
             stage = "solve" if method == "reviewed-section-solve" else "scout"
             model, effort = model_for(item["id"], stage)
             with measure(ROOT, item["id"], stage, method, model=model, reasoning_effort=effort) as run:
-                screen(lead, partial(answer, problem_id=item["id"], stage=stage, metrics=run))
+                options = {}
+                if benchmark:
+                    options["benchmark_receipt"] = receipt.stem
+                try:
+                    screen(lead, partial(answer, problem_id=item["id"], stage=stage, metrics=run, **options))
+                except TimeoutError:
+                    if benchmark and run.get("hosted_invoked"):
+                        record_timeout(receipt, now())
+                    raise
                 run["evidence"] = str(receipt.relative_to(ROOT))
                 review = load(receipt)["review"]
                 run["outcome"] = review["verdict"]

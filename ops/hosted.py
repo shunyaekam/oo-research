@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import shutil
 import signal
+import stat
 import subprocess
 import tempfile
 import time
@@ -66,7 +67,7 @@ def reserve(service, now):
         write(service / "hosted-hour.json", {"started_at": now})
 
 
-def generate(prompt, schema, *, problem_id=None, stage=None, notebook=(), sources=False, metrics=None, prior_proof=None):
+def generate(prompt, schema, *, problem_id=None, stage=None, notebook=(), sources=False, metrics=None, prior_proof=None, benchmark_receipt=None):
     """Give solvers a disposable workspace; final verification runs separately."""
     model, effort = model_for(problem_id, stage)
     settings = json.loads((SERVICE / "settings.json").read_text())
@@ -96,6 +97,16 @@ def generate(prompt, schema, *, problem_id=None, stage=None, notebook=(), source
             shutil.copyfile(source,dest)
         if prior_proof:
             (notebook_dir/"PreviousAttempt.txt").write_text(prior_proof)
+        checkpoint_file = None
+        if benchmark_receipt and notebook:
+            if Path(benchmark_receipt).name != benchmark_receipt or benchmark_receipt in (".", ".."):
+                raise ValueError("Invalid benchmark receipt")
+            checkpoint_file = SERVICE / "benchmark-checkpoints" / (benchmark_receipt + ".txt")
+            if checkpoint_file.is_file():
+                (notebook_dir / "Progress.txt").write_bytes(checkpoint_file.read_bytes())
+            prompt += (" Before a long calculation, write the exact step, inputs and last checked "
+                       "result in Progress.txt. Update it after each useful check. If it exists "
+                       "at startup, treat it as unverified scratch work and check it before reuse.")
         (root / "schema.json").write_text(json.dumps(schema))
         # Keep private home directories, credentials, other scratch data, and the
         # output/schema paths outside the model-controlled shell's access.
@@ -152,6 +163,10 @@ def generate(prompt, schema, *, problem_id=None, stage=None, notebook=(), source
             except subprocess.TimeoutExpired:
                 os.killpg(proc.pid, signal.SIGKILL)
                 proc.communicate()
+                if checkpoint_file is not None:
+                    saved = save_benchmark_progress(notebook_dir / "Progress.txt", checkpoint_file)
+                    if metrics is not None:
+                        metrics["scratch_checkpoint_saved"] = saved
                 raise TimeoutError("Hosted Codex timed out")
             finally:
                 if status:
@@ -170,3 +185,23 @@ def generate(prompt, schema, *, problem_id=None, stage=None, notebook=(), source
                     raise ProviderUsageLimit("Hosted Codex reached a provider usage limit")
                 raise RuntimeError(f"Hosted Codex exited with status {proc.returncode}")
         return json.loads((root / "answer.json").read_text())
+
+
+def save_benchmark_progress(source, destination):
+    """Store a bounded regular file outside the checkout. Never follow notebook links."""
+    try:
+        fd = os.open(source, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except OSError:
+        return False
+    if not stat.S_ISREG(os.fstat(fd).st_mode):
+        os.close(fd)
+        return False
+    with os.fdopen(fd, "rb") as handle:
+        data = handle.read(8193)
+    if not data.strip() or len(data) > 8192:
+        return False
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False) as tmp:
+        tmp.write(data)
+    Path(tmp.name).replace(destination)
+    return True

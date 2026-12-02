@@ -11,6 +11,19 @@ from ops.hosted import HourlyLimit, reserve
 
 
 class HostedQuotaTest(unittest.TestCase):
+    def test_timeout_checkpoint_only_copies_bounded_regular_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target, scratch = root/"saved"/"task.txt", root/"Progress.txt"
+            scratch.write_text("Checked base case n=3")
+            self.assertTrue(hosted.save_benchmark_progress(scratch, target))
+            scratch.write_bytes(b"x" * 8193)
+            self.assertFalse(hosted.save_benchmark_progress(scratch, target))
+            scratch.unlink()
+            scratch.symlink_to(target)
+            self.assertFalse(hosted.save_benchmark_progress(scratch, target))
+            self.assertEqual(target.read_text(), "Checked base case n=3")
+
     def test_one_concurrent_start_and_rolling_hour(self):
         with tempfile.TemporaryDirectory() as directory:
             service = Path(directory)

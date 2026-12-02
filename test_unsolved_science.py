@@ -102,6 +102,25 @@ class UnsolvedScienceTests(unittest.TestCase):
         self.save(QUEUE, queue)
         self.assertIsNone(pending(self.root))
 
+    def test_timeout_retry_rotates_and_returns_to_exact_task(self):
+        from ops.scout import benchmark_job, record_timeout
+        self.fixture()
+        queue = build_queue(self.root, "test-pin", self.now)
+        first = queue["targets"][0]
+        other = dict(first, id="PHYS-0010")
+        self.save(QUEUE, dict(queue, targets=[first, other]))
+        _, receipt = benchmark_job(self.root)
+        record_timeout(receipt, self.now.isoformat())
+        item, retry = benchmark_job(self.root)
+        self.assertEqual((retry, item["previous_timeouts"]), (receipt, 1))
+        record_timeout(receipt, self.now.isoformat())
+        self.assertEqual(benchmark_job(self.root)[0]["id"], other["id"])
+        self.save(QUEUE, dict(queue, targets=[first]))
+        self.assertEqual(benchmark_job(self.root)[1], receipt)
+        self.save(QUEUE, dict(queue, targets=[first, other]))
+        record_timeout(receipt, (self.now - timedelta(hours=3)).isoformat())
+        self.assertEqual(benchmark_job(self.root)[1], receipt)
+
     def test_ranked_paper_section_and_pending_independent_review(self):
         self.fixture()
         shard = self.root / "web/data/shards/physical-sciences.json"
@@ -181,6 +200,8 @@ class UnsolvedScienceTests(unittest.TestCase):
         self.assertEqual(audit_job[0]["basis_receipt"], solve.name)
 
         def review_once(prompt, fields, **options):
+            self.assertIn("one critical step", prompt)
+            self.assertNotIn("then attempt a distinct", prompt)
             self.assertNotIn("one proof", prompt)
             self.assertEqual(options["prior_proof"], "one proof")
             return dict({field: "value" for field in fields}, verdict="shortlist",

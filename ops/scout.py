@@ -1,5 +1,5 @@
 """Screen one external intake lead against primary sources within the shared model quota."""
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
 import re
@@ -120,6 +120,40 @@ def benchmark_job(root):
     queue = load(queue_path)
     if not unsolved_science.fresh(queue, datetime.now(timezone.utc)):
         return None
+    now = datetime.now(timezone.utc)
+    skipped = set()
+    fallback = None
+    while True:
+        job = pick_benchmark(root, queue, skipped)
+        if not job:
+            return fallback
+        lead, path = job
+        state_path = retry_state_path(path)
+        if not state_path.exists():
+            return job
+        state = load(state_path)
+        job = dict(lead, previous_timeouts=state["timeouts"]), path
+        if state["timeouts"] < 2 or now >= datetime.fromisoformat(state["last_timeout"]) + timedelta(hours=2):
+            return job
+        # Prefer a different eligible problem for one hourly slot. Keep the
+        # original job available when it is the only real work in the queue.
+        if fallback is None:
+            fallback = job
+        skipped.add(lead["id"])
+
+
+def retry_state_path(receipt):
+    return receipt.parent / "timeouts" / receipt.name
+
+
+def record_timeout(receipt, now):
+    path = retry_state_path(receipt)
+    count = load(path)["timeouts"] if path.exists() else 0
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write(path, dict(timeouts=count + 1, last_timeout=now))
+
+
+def pick_benchmark(root, queue, skipped):
     handoff = root / "discovery/unsolved-science-inflight.json"
     in_flight = load(handoff) if handoff.is_file() else {}
     next_attempt = None
@@ -129,6 +163,8 @@ def benchmark_job(root):
     ready = {r["id"] for r in screened if r["checker"]}
     targets = sorted(queue["targets"], key=lambda item: ("research_section" not in item, item["id"] not in ready))
     for target in targets:
+        if target["id"] in skipped:
+            continue
         # Refreshes and new reports supply context. Only a changed benchmark contract
         # opens a fresh attempt for a previously researched statement.
         contract = [target["id"], target["question"], target["verification"], target["milestones"]]
@@ -161,7 +197,7 @@ def benchmark_job(root):
         return next_attempt
     next_source = None
     for row in screened:
-        if row["route"] != "read_primary_source":
+        if row["id"] in skipped or row["route"] != "read_primary_source":
             continue
         key = fingerprint([row["id"], row["source"], row["title"]])[:24]
         path = root / "campaign/scouting" / ("source-" + key + ".json")
@@ -224,6 +260,10 @@ def screen(job,ask):
             "solutions. State the quantifiers and what finding would settle it. Return verdict shortlist, "
             "prior_resolution, duplicate or insufficient_evidence. Record primary_sources as a JSON list "
             "of HTTPS URLs you consulted. This is intake, with no automatic solution credit.\n"+json.dumps(context))
+    if lead.get("previous_timeouts"):
+        prompt += (" A previous session on this exact task hit its time limit. Pick one decisive "
+                   "check. Give its inputs, result and remaining gap in the final response. "
+                   "Finish after that check. State explicitly which obligations are still open.")
     if "open_submission_search" in lead:
         prompt += (" Read relevant open submissions before work, compare the exact subquestion, "
                    "and credit any prior result. This title search is bounded and can lag.")
@@ -248,7 +288,7 @@ def screen(job,ask):
         fields += ("attempt", "proof_or_witness", "remaining_obligation")
         prompt += (
             "\nWork the current PHYS specification. Compare the original sources, prior merged "
-            "contributions, any local handoff and Graveyard entries before attempting a distinct result. "
+            "contributions, any local handoff and Graveyard entries relevant to the assigned step. "
             "Verify the current status of citations to pull requests before claiming credit or reuse. A catalogue "
             "label or the existence of a verifier description alone does not establish that a "
             "machine verifier is available, and a code-validity check may cover only part of a "
@@ -276,7 +316,12 @@ def screen(job,ask):
             files.append(section["worksheet"])
             files.extend(section[key] for key in ("family_proof", "diameter_three", "frontier_note", "rank_checker")
                          if section.get(key))
-            prompt += (" Work only the numbered research section. Run its supplied worksheet as a "
+            if prior:
+                prompt += (" Use the supplied worksheet and source as controls for one critical "
+                           "step of the prior proof. Give a witness that breaks the step, or its "
+                           "derivation under explicit assumptions. Name any untested steps.")
+            else:
+                prompt += (" Work only the numbered research section. Run its supplied worksheet as a "
                        "control, then attempt a distinct exact witness or a proof beyond the controls. "
                        "State the original quantifiers and the narrower next_test separately. "
                        "Grade prior_resolution against the assigned test: a known boundary case "
