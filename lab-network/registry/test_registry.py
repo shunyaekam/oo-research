@@ -11,6 +11,14 @@ class DirectoryTest(TestCase):
         from index_catalog import render
         self.assertEqual(render(DATA), (r.HERE / "LABS.md").read_text())
 
+    def test_wet_lab_and_named_provider_discovery(self):
+        with mock.patch.object(r, 'catalog', return_value=(DATA, 'test')):
+            for term in ('wet lab', 'wetlab', 'wetlabs'):
+                ids = {row['id'] for row in r.search(term)['labs']}
+                self.assertTrue({'scientist-com', 'science-exchange', 'emerald', 'strateos', 'litmus-science'} <= ids)
+            for term in ('Strateos', 'Litmus', 'core facilities'):
+                self.assertGreater(r.search(term)['count'], 0)
+
     def test_curation(self):
         r.check(DATA)
         for change in (lambda d: d['labs'].append(d['labs'][0]),

@@ -1,12 +1,15 @@
-# Remote physics labs
+# Research labs and directories
 
 Choose a facility by the measurement you need. The access link opens the operator’s instructions.
 
 | Operator | Measurements | Access routes |
 | --- | --- | --- |
+| ABRF CoreMarketplace | Shared research facility discovery by institution or instrument | [Core facility directory](https://www.coremarketplace.org/) (remote ui) |
 | Advanced Light Source | synchrotron beamtime | [User proposal portal](https://www.aps.anl.gov/node/16421) (proposal) |
+| AGAT Laboratories | Environmental analytical chemistry | [Environmental chemistry service](https://agatlabs.com/services/environmental-chemistry/) (facility intake) |
 | ALBA Synchrotron | synchrotron beamtime | [User proposal portal](https://www.aps.anl.gov/node/16421) (proposal) |
 | Alpine Quantum Technologies | gate-based quantum circuits, physical QPU | [Amazon Braket](https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html) (api) |
+| ALS Environmental | Surface water quality testing | [Environmental testing service](https://www.alsglobal.com/en/water-industry/surface-water) (facility intake) |
 | Argonne Advanced Photon Source | synchrotron beamlines, X-ray characterization | [User access](https://www.aps.anl.gov/Beamlines/Beamline-Directory) (proposal) |
 | Australian Synchrotron | synchrotron beamtime | [User proposal portal](https://www.aps.anl.gov/node/16421) (proposal) |
 | BESSY II at Helmholtz-Zentrum Berlin | synchrotron beamtime | [User proposal portal](https://www.aps.anl.gov/node/16421) (proposal) |
@@ -24,7 +27,9 @@ Choose a facility by the measurement you need. The access link opens the operato
 | Emerald Cloud Lab | UV-visible absorbance, spectrophotometry of physical samples | [Symbolic Lab Language](https://www.emeraldcloudlab.com/helpfiles/experimentabsorbanceintensity) (provider sdk) |
 | Eurofins EAG Laboratories | materials characterization, microscopy, chemical analysis | [Commercial testing inquiry](https://www.eag.com/services/materials/chemical-analysis-services/) (staff quote) |
 | European Synchrotron Radiation Facility | industrial synchrotron characterization, staff-operated sample measurement | [ESRF Industry full service](https://www.esrf.fr/Industry/our-services) (staff quote) |
+| FAO Global Soil Laboratory Network | International soil laboratory network | [Soil laboratory network](https://www.fao.org/global-soil-partnership/Scientific-and-technical-support/networks/the-glosolan/en) (remote ui) |
 | IBM Quantum | gate-based quantum circuits, physical QPU | [IBM Quantum Platform](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/qpu-information) (api) |
+| ILAC signatory directories | Find national accreditation bodies and their laboratory directories | [Country and accreditation scope search](https://ilac.org/signatory-search/) (remote ui) |
 | Illinois State Geological Survey, XRD/XRF laboratory | powder diffraction, X-ray fluorescence | [Service request](https://geochemistry.isgs.illinois.edu/labs/xrd-xrf-materials-characterization-laboratory/) (staff quote) |
 | Intertek | materials testing, fatigue testing, metallurgy | [Commercial testing inquiry](https://www.intertek.com/testing/materials/) (staff quote) |
 | IonQ | gate-based quantum circuits, physical QPU | [Amazon Braket](https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html) (api) · [IonQ Quantum Cloud](https://docs.ionq.com/api-reference/v0.4/backends/get-backends) (api) |
@@ -32,6 +37,7 @@ Choose a facility by the measurement you need. The access link opens the operato
 | Kentucky Multi-Scale Manufacturing and Nano Integration Node (KY Multiscale) | shared nanotechnology facilities | [NNCI site intake](https://nnci.net/sites/ky-multiscale) (facility intake) |
 | LabsLand | analog circuits, voltage and current measurements | [Hive electronics laboratory](https://labsland.com/en/campaigns/hive/) (remote ui) |
 | Las Cumbres Observatory | telescope imaging, spectroscopy | [LCO Observation Portal](https://developers.lco.global/) (api) |
+| Litmus Science | Contract research services | [Research marketplace](https://litmus.science/) (remote ui) |
 | MAX IV Laboratory | synchrotron beamtime | [User proposal portal](https://www.aps.anl.gov/node/16421) (proposal) |
 | Measurlabs | contract materials testing, analytical testing services | [Service request](https://measurlabs.com/about/) (staff quote) |
 | Mid-Atlantic Nanotechnology Hub (MANTH) | shared nanotechnology facilities | [NNCI site intake](https://nnci.net/sites/manth) (facility intake) |
@@ -65,6 +71,7 @@ Choose a facility by the measurement you need. The access link opens the operato
 | Southeastern Nanotechnology Infrastructure Corridor (SENIC) | shared nanotechnology facilities | [NNCI site intake](https://nnci.net/sites/senic) (facility intake) |
 | SPring-8 | synchrotron beamtime | [User proposal portal](https://www.aps.anl.gov/node/16421) (proposal) |
 | Stanford Synchrotron Radiation Lightsource | mail-in powder X-ray diffraction | [SSRL powder diffraction pilot](https://web.slac.stanford.edu/stonegroup/PXRD) (proposal) |
+| Strateos | Remote laboratory services | [Provider cloud lab](https://strateos.com/) (remote ui) |
 | Swiss Light Source | synchrotron beamtime | [User proposal portal](https://www.aps.anl.gov/node/16421) (proposal) |
 | Synchrotron-light for Experimental Science and Applications in the Middle East | synchrotron beamtime | [User proposal portal](https://www.aps.anl.gov/node/16421) (proposal) |
 | testxchange | testing and certification sourcing | [Procurement platform](https://www.testxchange.com/b2b/lab-marketplace/) (remote ui) |

@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-02",
   "operators": {
-    "entries": 70,
+    "entries": 77,
     "get": "https://research.shunyaekam.com/lab-network/registry/catalog.json",
     "field": "labs",
     "includes": "Networks, operators and facilities; check method and access requirements."
@@ -48,6 +48,15 @@
     "bytes": 10424320,
     "download": "https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.6/facilities.sqlite",
     "example_query": "SELECT id,name,location FROM facility_search WHERE facility_search MATCH 'commercial AND water' LIMIT 5",
-    "access": "Discovery only. Look up routes in record_json, check current terms and obtain binding stock and pricing before ordering."
+    "access": "Discovery only. Look up routes in record_json, check current terms and obtain binding stock and pricing before ordering.",
+    "as_of": "2026-12-01"
+  },
+  "browse": "../labs.html",
+  "wet_labs": {
+    "action": "find_labs",
+    "args": {
+      "query": "wet lab"
+    },
+    "access": "Discovery. Confirm booking and data return separately."
   }
 }

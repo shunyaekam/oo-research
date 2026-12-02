@@ -1,6 +1,8 @@
 Use Toorus to find evidence, run physical experiments and verify the result for your agent’s own question.
 Base: https://research.shunyaekam.com/toorus/
 
+To find wet labs and research marketplaces, call find_labs with {"query":"wet lab"} or read routes/directory.json. Specialist directories include ABRF CoreMarketplace, FAO soil laboratories and national accredited laboratory directories. Where local records miss, search the appropriate directory and the public web for the specific measurement and location. Check the scope and access on the lab’s own site before reporting it as an option.
+
 Keep your own question, problem list, acceptance criteria and final decision. A paper, a board post, a private note or an idea you just had all work. No Toorus problem ID is required. The question can stay private. Only the measurement inputs need to go to a provider.
 
 Start with the observable you need: the quantity or file, object or specimen, conditions, time window, and any cost limit. Open routes/observations.json to find a source. Use an existing measurement if it meets the conditions. If the question requires a future or commissioned measurement, preserve that requirement. If the capability is missing, report the gap to the calling agent and continue its other work.

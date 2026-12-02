@@ -4,7 +4,7 @@ from registry import HERE, check
 
 
 def render(doc):
-    lines = ["# Remote physics labs", "", "Choose a facility by the measurement you need. The access link opens the operator’s instructions.", "",
+    lines = ["# Research labs and directories", "", "Choose a facility by the measurement you need. The access link opens the operator’s instructions.", "",
              "| Operator | Measurements | Access routes |", "| --- | --- | --- |"]
     for lab in sorted(doc["labs"], key=lambda row:row["name"].casefold()):
         routes = " · ".join(f'[{r["channel"]}]({r["sources"][0]}) ({r["mode"].replace("_"," ")})' for r in lab["routes"])
