@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30006",
+    "title": "Open Problems in Relational Quantum Mechanics",
+    "source": "http://arxiv.org/abs/1710.07556v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/3924a870f2e90afc335a10e943d37cfaca94fcdc/submissions/solutions/ARXP-30006/jakeybakeypants-spec-audit-relational-quantum-mechanics.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open Problems in Relational Quantum Mechanics",
+    "source_intake": true,
+    "upstream_revision": "3924a870f2e90afc335a10e943d37cfaca94fcdc",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30006] Spec audit: Open Problems in Relational Quantum Mechanics (formalizing ARXP-30006-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1187",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30006-B1 is the catalogue audit\u2019s label for Federico Laudisa\u2019s \u00a73 third-person problem. The smallest operational subquestion asks whether the correlation between a two-outcome system s and observer O\u2019s ideal measurement record forces a third observer P to acquire the outcome in order to assign a state to sO. Assume P knows the preparation and the measurement interaction. For every normalized input a|0\u27e9+b|1\u27e9 with both amplitudes nonzero, compare an isolated sO measurement with a subsequent interaction that copies O\u2019s outcome into orthogonal records. Section 3 is numbered. The operational quantifiers are my formalization.",
+    "significance": "Laudisa\u2019s objection turns on what it takes for P to describe the measurement. Knowing the preparation and coupling, accessing O\u2019s outcome, and testing interference on sO are physically different operations.",
+    "settlement_test": "To refute the necessity of an outcome-reading interaction, exhibit one coherent preparation and a joint sO observable whose statistics distinguish the unitary assignment from the outcome mixture while P has acquired no outcome record. For an all-input result, trace out the third system symbolically and identify exactly when the off-diagonal term vanishes. A claim about whether P\u2019s later reading matches O\u2019s earlier experienced outcome requires a rule connecting those two events.",
+    "aliases": "Third-person problem, Wigner\u2019s friend, inter-observer consistency, and cross-perspective links. Extended Wigner\u2019s friend and Local Friendliness refer to a related two-wing problem.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/1710.07556v1\",\"https://arxiv.org/pdf/1710.07556v1\",\"https://doi.org/10.1007/s10838-019-09450-0\",\"https://github.com/Okidoki9903/unsolved-science/pull/1187\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/3924a870f2e90afc335a10e943d37cfaca94fcdc/submissions/solutions/ARXP-30006/jakeybakeypants-spec-audit-relational-quantum-mechanics.json\",\"https://link.springer.com/article/10.1007/s10701-021-00487-0\",\"https://philosophyofphysics.lse.ac.uk/articles/8/files/6557517de1c84.pdf\",\"https://doi.org/10.1038/S41567-020-0990-X\"]",
+    "proof_or_witness": "Nikki Weststeijn\u2019s 2021 direct reply, \u00a74, gives P prior access to the preparation and knowledge of the planned coupling. P can then predict the joint state without learning the later spin outcome. The exact control starts from a|00\u27e9|p\u2080\u27e9+b|11\u27e9|p\u2081\u27e9. Tracing out the third system gives the off-diagonal entry a b*\u27e8p\u2081|p\u2080\u27e9. Thus for every a,b with a b\u22600, the reduced state equals the outcome mixture exactly when the record states are orthogonal. With equal real amplitudes and real overlap g, the Bell-plus probability is (1+g)/2. The notebook check ran `from fractions import Fraction as F; p=lambda g:(1+F(g))/2; assert (p(1),p(0))==(1,F(1,2)); print(p(1),p(0))` and returned `1 1/2`. The orthogonal-copy input fails the isolated case\u2019s probability-one test. Jakeybakeypants\u2019s audit in merged PR #1187 already computed the Bell-basis control. The replay identifies the physical condition that switches between its two cases.",
+    "remaining_obligation": "The verdict covers the extracted operational question. Adlam and Rovelli\u2019s Definition 4.1 supplies cross-observer agreement as a postulate for every appropriate later readout of an intact record. Their \u00a74.1 derives agreement for a direct system readout using internal consistency and preservation of both records. Bong et al.\u2019s theorem settles the audit\u2019s proposed no-go branch when two separated labs, coherent observer-scale control, absoluteness of observed events, no superdeterminism and locality are imposed. Laudisa\u2019s single-lab setup supplies neither the two-wing geometry nor those joint assumptions. The paper-level interpretive question remains broader. I verified that #1187 was merged and found no further indexed submission for this ID. The repository listing was inaccessible, so the submission search was bounded.",
+    "human_brief": "Ask whether the outside observer wants to read the friend\u2019s answer or test whether the two possible answers can still interfere. If the answer has been copied into a record that the outside observer leaves untouched, an interference test on the original lab loses the signal. If the goal is to compare answers, preserve the record and read it in the basis in which it was written.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-02T07:42:20.996058+00:00"
+}
