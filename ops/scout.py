@@ -100,8 +100,12 @@ def reviewed_section_job(root, lead, challenge):
                  if section.get(key)]
     digests = [sha256((root / name).read_bytes()).hexdigest() for name in materials]
     key = fingerprint([challenge.stem, review["remaining_obligation"], section["next_test"], digests])[:24]
+    return followup_job(lead, challenge, key, review["remaining_obligation"])
+
+
+def followup_job(lead, challenge, key, next_test):
     attempt = challenge.with_name("continue-" + key + ".json")
-    job = dict(lead, continuation=True, remaining_obligation=review["remaining_obligation"],
+    job = dict(lead, continuation=True, remaining_obligation=next_test,
                basis_receipt=challenge.name)
     if not attempt.exists():
         return job, attempt
@@ -196,6 +200,9 @@ def pick_benchmark(root, queue, skipped):
     if next_attempt and (not screened or next_attempt[0]["id"] in ready or "research_section" in next_attempt[0]):
         return next_attempt
     next_source = None
+    followup = None
+    followup_file = root / "discovery/benchmark-followups.json"
+    registered = load(followup_file) if followup_file.exists() else {}
     for row in screened:
         if row["id"] in skipped or row["route"] != "read_primary_source":
             continue
@@ -215,6 +222,17 @@ def pick_benchmark(root, queue, skipped):
                 lead[field] = review[field]
             lead.update(question=review["statement"], source_intake=False, prior_attempt=review)
             return lead, challenge
+        if followup is None and challenge.is_file():
+            checked = load(challenge)["review"]
+            next_test = registered.get(challenge.name) or checked.get("next_calculation")
+            if checked["verdict"] == "shortlist" and next_test and next_test.strip().lower() != "none":
+                key = fingerprint([challenge.name, checked, next_test])[:24]
+                work = dict(lead, source_intake=False, question=review["statement"],
+                            reviewed_evidence=checked["proof_or_witness"],
+                            primary_sources=checked["primary_sources"])
+                followup = followup_job(work, challenge, key, next_test)
+    if followup:
+        return followup
     if next_source:
         return next_source
     return next_attempt
@@ -310,6 +328,12 @@ def screen(job,ask):
                 "already published or merged. State the unresolved obligation and the limits of "
                 "any local checks."
             )
+        if prior and not lead.get("continuation") and path.name.startswith("source-"):
+            fields += ("next_calculation",)
+            prompt += (" For next_calculation give one inexpensive decisive computation only if "
+                       "you can name the inputs, primary source, output and a check that could "
+                       "refute it. Use none for an open-ended obligation, a repeated control, "
+                       "or a step already covered by an existing submission.")
         files = ["discovery/benchmark-methods.md"]
         section = lead.get("research_section")
         if section:

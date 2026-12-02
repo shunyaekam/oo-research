@@ -29,6 +29,7 @@ TASKS = {
 
 TITLES = {
     "ARXP-30034": "Quantum-walk rank",
+    "PHYS-21473": "Quantum gravity: check the scalar mass correction",
     "PHYS-20227": "Quantum zero-return cycles",
     "PHYS-0001": "Quantum error correction",
     "golay43": "Golay circuit search",
