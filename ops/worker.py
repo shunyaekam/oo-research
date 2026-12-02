@@ -93,6 +93,7 @@ def run():
         call([sys.executable, "ops/benchmark_standing.py"], timeout=25, check=False)
     except (OSError, subprocess.TimeoutExpired) as err:
         print("Leaderboard refresh deferred:", err, flush=True)
+    call([sys.executable, "ops/board_sprint.py"], timeout=30, check=False)
     from ops.yang_mills import notify_release
     try:
         notify_release(RUNTIME, SERVICE)

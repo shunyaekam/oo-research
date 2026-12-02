@@ -295,10 +295,12 @@ def tick():
             pending_positive=bool(rec["attempts"] and rec["attempts"][-1].get("result",{}).get("decisive"))
             docket.append((not pending_positive, rec["status"]=="solve" and bool(rec["attempts"]),
                            rec["updated_at"],pid,path,rec))
-    from ops.scout import pending
+    from ops.scout import benchmark_job, pending
+    from ops import board_sprint
     from ops.unsolved_science import CATALOGUE
-    lead=pending(ROOT)
     timestamp=now()
+    sprint = board_sprint.live(ROOT, datetime.fromisoformat(timestamp))
+    lead = (benchmark_job(ROOT) if sprint else None) or pending(ROOT)
     benchmark = bool(lead and lead[0].get("catalogue") == CATALOGUE)
     if lead and "candidate_note" in lead[0]:
         window="challenge-"+lead[1].stem+"-"+timestamp[:10]
@@ -310,7 +312,7 @@ def tick():
     history=ROOT/"campaign/agent-dispatch.json"
     previous=load(history).get("lane") if history.exists() else None
     lane,job=dispatch(docket,lead is not None and (benchmark or not marker.exists() or not docket),previous,benchmark=benchmark)
-    if benchmark and lane == "rotation" and (lead[0].get("continuation") or "prior_attempt" in lead[0]):
+    if benchmark and lane == "rotation" and (sprint or lead[0].get("continuation") or "prior_attempt" in lead[0]):
         lane = "benchmark_first"
     from ops import yang_mills
     day = timestamp[:10]
