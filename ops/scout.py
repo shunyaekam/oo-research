@@ -340,7 +340,11 @@ def screen(job,ask):
                    "explain one place physical intuition would change the next step in plain language.")
         fields += ("evidence_kind",)
         prompt += evidence_instruction()
-        result = ask(prompt, fields, sources=True)
+        if lead.get("intake_variant") == "compute":
+            prompt += " Use the supplied computation notebook for one decisive check, if the source supports it."
+            result = ask(prompt, fields, sources=True, notebook=("discovery/solver-methods/intake-notebook.md",))
+        else:
+            result = ask(prompt, fields, sources=True)
     elif lead.get("catalogue") == unsolved_science.CATALOGUE:
         fields += ("attempt", "proof_or_witness", "remaining_obligation")
         prompt += (

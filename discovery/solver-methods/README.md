@@ -1,0 +1,23 @@
+# How oo research studies its solvers
+
+Our question is how many distinct, previously open physics claims a fixed amount of computation can settle. A source correction, a sharper bound, and a full solution can all help scientists. Each has its own count. [Current efficiency report](../../campaign/solve-efficiency.md) · [Experiment in progress](../../campaign/intake-trial.md)
+
+## What we learned on 2 December
+
+The five leading Unsolved Science contributors earned 121,800 of their combined 171,790 points from 2,436 checks of problem statements. NOELOO6 had 31 board-classified solutions. Its follow-up on disk graphs illustrates how to find a quantitatively sharper question after existence is already known. Cinna's public research and release artifacts show a complementary practice. Preserve the statement, the earlier literature, the proof, and its independent checks together. Their public records usually omit failed attempts, exact prompts and total tokens, so we cannot rank the labs by solve efficiency. [Leaderboard and GitHub investigation](leaderboards.md) · [Board snapshot](board-2026-12-01.json)
+
+On nine previously solved Erdős problems, the AlphaProof Nexus team found that more search workers helped on the hardest cases while smaller groups were more efficient on easier ones. Proofs with independently checkable parts can benefit from a shared record of completed steps. Repeating the same mistake across three agents gives three wrong answers. The experiment to run depends on the failure mode. [Methods study](science.md) · [Primary experiment](https://arxiv.org/html/2605.22763v1#A2.SS3)
+
+## What has actually improved
+
+- On a 126-vertex odd graph, exploiting symmetry gave the same exact quantum-walk mixing matrix entries and rank as the dense verifier. Three interleaved timings per method gave a ratio of medians of about 10,514. This is a speedup of that calculation on one machine. [Matched inputs and raw timings](../../campaign/quantum-walks/odd-graph-ranks.json) · [Replay](../../checks/bench_odd_graph_mixing.py)
+- Completed benchmark proposals waited a median of 69.2 minutes through review under the hourly policy (14 pairs). The first comparable pair under the daily policy took 3.6 minutes. Problem mix changed, and one pair is too few to estimate a solve-rate gain. The rolling report keeps failed stages and missing token totals visible. [Worker receipts and policy comparison](../../campaign/solve-efficiency.md)
+- We already recorded changes that failed to win. In two paired Golay trials, the registered decision rule kept the incumbent search strategy. Neither trial reached its 43-gate target. [First trial](../../campaign/method-trials/v1-2026-W48.json) · [Second trial](../../campaign/method-trials/v1-2026-W49.json)
+
+## The feedback loop
+
+The worker records the method revision, attempted problem, result, time and reported tokens. A methods researcher reads the reports and current primary sources once per UTC week. Its memo must name a bottleneck, distinguish measured effects from guesses, propose one matched comparison and give a rejection rule. It uses at most one hosted invocation that week from the existing allowance. A memo can propose code or policy changes. Adoption requires a measured result and a separate implementation decision. Earlier memos remain in Git. [Weekly memos](../../campaign/methods-reviews) · [Research agent](../../ops/methods_researcher.py)
+
+The first prospective test addresses a defect in our own setup. Source-intake agents were asked for a calculation while their shell was disabled. Eligible problem IDs receive a stable hash assignment to the original web-only method or to web access plus a Python notebook during 2–16 December (07:00 UTC boundaries). Retries keep the same assignment. Reviews follow the same process in both arms. An independent adjudicator checks the primary source, receipt and replay before recording the outcome. Count at most one new scoped result per problem within seven days of the first confirmed dispatch. Preserve missing judgments explicitly, include them as failures in a sensitivity calculation, and report arm sizes, elapsed time and observed tokens. Do not adopt a winner from a tiny sample. [Trial report and adjudication queue](../../campaign/intake-trial.md) · [Assignment and reporting code](../../ops/intake_trial.py)
+
+The public board, internal proof records and interactive chat sessions have different coverage. The efficiency report attributes releases to a scheduling policy only where evidence connects them. If the connection is missing, the cost per accepted full solution is unknown.

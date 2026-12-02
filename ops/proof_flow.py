@@ -228,6 +228,13 @@ def run_scout(lead, marker, benchmark):
         model, effort = model_for(item["id"], stage)
         with measure(ROOT, item["id"], stage, method, model=model, reasoning_effort=effort) as run:
             options = {}
+            if benchmark and item.get("source_intake"):
+                from ops.intake_trial import NAME, assignment
+                trial_arm = assignment(item["id"], datetime.fromisoformat(run["started_at"]))
+                if trial_arm:
+                    run.update(trial=NAME, trial_arm=trial_arm, planned_receipt=receipt.name)
+                    item = dict(item, intake_variant=trial_arm)
+                    lead = item, receipt
             if benchmark:
                 options.update(benchmark_receipt=receipt.stem, task_title=item["title"])
             try:

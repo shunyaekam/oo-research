@@ -156,6 +156,7 @@ def run():
         call([sys.executable, "ops/unsolved_science.py"], timeout=90, check=False)
     except (OSError, subprocess.TimeoutExpired) as exc:
         print(f"PHYS queue refresh deferred: {exc}", flush=True)
+    call([sys.executable,"ops/methods_researcher.py"], timeout=None, check=False)
     try:
         call([sys.executable,"ops/proof_flow.py"],timeout=None,check=False)
     except subprocess.TimeoutExpired:
@@ -163,6 +164,8 @@ def run():
     call([sys.executable,"ops/method_trial.py"],timeout=120)
     call([sys.executable,"ops/method_report.py"])
     call([sys.executable,"ops/pipeline_feed.py"])
+    call([sys.executable,"ops/solve_efficiency.py"])
+    call([sys.executable,"ops/intake_trial.py"])
     git("add", "--", "campaign", "papers")
     if git("diff","--cached","--quiet",check=False).returncode==1:
         git("commit","-qm","Advance audited physics search and update working papers")
@@ -174,12 +177,15 @@ def run():
         merge = git("merge","--no-edit","origin/research",check=False)
         if merge.returncode:
             conflicts = git("diff","--name-only","--diff-filter=U").stdout.splitlines()
-            derived = {"campaign/pipeline.json","campaign/research-methods.md","campaign/method-summary.json"}
+            derived = {"campaign/pipeline.json","campaign/research-methods.md","campaign/method-summary.json",
+                       "campaign/solve-efficiency.json","campaign/solve-efficiency.md","campaign/intake-trial.md"}
             if not conflicts or not set(conflicts) <= derived:
                 git("merge","--abort",check=False)
                 raise RuntimeError("Research branch conflict; both histories preserved")
             call([sys.executable,"ops/pipeline_feed.py"])
             call([sys.executable,"ops/method_report.py"])
+            call([sys.executable,"ops/solve_efficiency.py"])
+            call([sys.executable,"ops/intake_trial.py"])
             git("add","--",*sorted(derived))
             git("commit","--no-edit")
         git("push","-u","origin","HEAD:research")
