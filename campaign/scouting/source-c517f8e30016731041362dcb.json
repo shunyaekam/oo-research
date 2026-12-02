@@ -1,0 +1,40 @@
+{
+  "lead": {
+    "id": "PHYS-20195",
+    "title": "Answers to two open problems of Li, Gupta and Ganesh on multi-qubit contextuality degrees",
+    "source": "https://doi.org/10.5281/zenodo.23518322",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/3924a870f2e90afc335a10e943d37cfaca94fcdc/submissions/solutions/PHYS-20195/unbowedgod-spec-audit-contextuality-degrees-prior-certificates.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Answers to two open problems of Li, Gupta and Ganesh on multi-qubit contextuality degrees",
+    "source_intake": true,
+    "upstream_revision": "3924a870f2e90afc335a10e943d37cfaca94fcdc",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 15 cross-domain source-verified spec audits (FORM-21914..21921 & PHYS-20195..20245)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/779",
+          "state": "closed"
+        }
+      ]
+    }
+  },
+  "review": {
+    "statement": "PHYS-20195 covers Questions 1 and 2 in \u00a711 of Li, Gupta and Ganesh. Question 1 asks for d(Q\u207b(7,2)) and d(W(7,2)) on four qubits. Question 2 asks whether d(Q\u207a(9,2)) = 4743 on five qubits. The contexts are all lines of the indicated geometry. For each quadric of the specified type, assign one value in {\u22121,+1} to each point, shared across every line containing it. A line is violated when the product of the assigned values differs from the sign of the product of its commuting Pauli representatives. The degree is the minimum violation count over all assignments. [Original paper, \u00a711](https://arxiv.org/html/2610.26465v1#S11)",
+    "significance": "The degree gives the exact minimum number of Pauli product rules a context-independent assignment must break. The four-qubit elliptic result supplies the lower bound for both the full four-qubit space and the five-qubit hyperbolic quadric.",
+    "settlement_test": "For the smallest case, Q\u207b(7,2), generate its 119 points and 1,071 signed lines. Exhibit an assignment with 315 violations and certify that the Boolean parity system with at most 314 violated lines is unsatisfiable. For Question 2 as posed, a proof that every assignment violates at least 4744 lines suffices for a negative answer. The exact degree additionally requires an assignment attaining the certified lower bound.",
+    "aliases": "Four-qubit elliptic Pauli quadric Q\u207b(7,2), full four-qubit binary symplectic polar space W(7,2), five-qubit hyperbolic Pauli quadric Q\u207a(9,2), and minimum Hamming distance from the Pauli line-sign vector to the image of the binary line\u2013point incidence matrix.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/html/2610.26465v1\", \"https://arxiv.org/abs/2610.26465\", \"https://arxiv.org/abs/2105.13798\", \"https://arxiv.org/abs/2407.02928\", \"https://github.com/Okidoki9903/unsolved-science/pull/779\", \"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/3924a870f2e90afc335a10e943d37cfaca94fcdc/submissions/solutions/PHYS-20195/unbowedgod-spec-audit-contextuality-degrees-prior-certificates.json\", \"https://aixiv.online/abs/2610.02183\"]",
+    "proof_or_witness": "The merged unbowedgod audit identifies Brent Jonah\u2019s v0.6 Theorem 1 as proving d(Q\u207b(7,2)) = 315 and d(W(7,2)) = 1575, and Theorem 3 as proving d(Q\u207a(9,2)) = 6975. Jonah\u2019s companion preprint abstract reports the same exact values. Muller, Saniga, Giorgetti, Holweck and Kelleher previously found assignments attaining those counts. For the transfer, any global assignment restricts to a valid assignment on each elliptic copy, with the same Pauli line signs. In W(7,2), each line belongs to 24 of the 120 elliptic quadrics, giving 120 \u00d7 315 / 24 = 1575. In Q\u207a(9,2), take the orbit of an eight-dimensional elliptic subspace in the ten-dimensional hyperbolic quadratic space. Such a subspace exists because the orthogonal sum of an elliptic eight-space and an elliptic plane is hyperbolic. Line transitivity gives uniform coverage, so the lower bound is 23715 \u00d7 315 / 1071 = 6975. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/779), [Jonah\u2019s companion preprint abstract](https://aixiv.online/abs/2610.02183), [Muller et al.](https://arxiv.org/abs/2407.02928)\n\nScoped computation, one assignment on one elliptic representative. I enumerated nonzero binary pairs (x,z) with x\u00b7z + x\u2081 + z\u2081 = 0, then counted each triple a < b < c = a+b once with all three points in the quadric. With P(x,z) = i^{wt(x\u2227z)} X^x Z^z, the all-+1 assignment violates 384 of 1,071 lines on 119 points. To replay the count, for a=(x,z) and b=(u,v), count the triples where wt(x\u2227z) + wt(u\u2227v) \u2212 wt((x+u)\u2227(z+v)) + 2 wt(z\u2227u) is 2 modulo 4. This is a control for line generation and signs.",
+    "remaining_obligation": "Independent certificate replay remains. The Zenodo records were inaccessible during intake. The merged audit supplies the v0.6 theorem numbering and reports that key level-2 LRAT files are outside the public deposit. I checked the transfer arithmetic and ran the all-+1 control. The 315-violation assignment and the lower-bound certificates still need independent replay. The verdict records the prior computer-assisted resolution reported by Jonah.",
+    "human_brief": "A commuting triple has a product sign fixed by the Pauli operators, regardless of the quantum state. That makes the next check a finite sign-counting problem. Verify the four-qubit elliptic certificate first, because the same forced failures constrain the larger five-qubit geometry when its overlapping four-qubit copies are counted together.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-02T06:39:34.038016+00:00"
+}
