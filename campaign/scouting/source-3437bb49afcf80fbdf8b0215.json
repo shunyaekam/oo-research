@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "ARXP-30045",
+    "title": "Quantum Knowledge Distillation: State-of-the-art, Applications and Open Problems",
+    "source": "http://arxiv.org/abs/2611.08461v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Quantum Knowledge Distillation: State-of-the-art, Applications and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "3924a870f2e90afc335a10e943d37cfaca94fcdc",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30045] Spec audit (arXiv:2611.08461v1): 2611.08461v1, 'Quantum Knowledge Distillation: State-of-the-art, Applicatio...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1704",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30045 is a paper-level lead. Section VII of Al-Sulaiti et al. v1 lists unnumbered research directions. Its first item, Output Mismatch, concerns converting quantum outputs into class probabilities for distillation. I tested a narrower question based on numbered Eqs. (15) and (16): does there exist a single readout f such that, for every two-qubit state \u03c1, f(\u27e8Z\u2297I\u27e9\u03c1, \u27e8I\u2297Z\u27e9\u03c1) equals the exact joint computational-basis distribution? The hypotheses are noiseless expectations, a fixed readout that receives only those two means, and four classes labeled 00, 01, 10, 11. [Original paper](https://arxiv.org/html/2611.08461v1)",
+    "significance": "Each mean determines its own binary marginal under Eq. (15). Two students can therefore agree on both marginal soft targets while assigning probability to entirely different joint outcomes.",
+    "settlement_test": "For the derived question, a pair of allowed states with identical inputs to f and different joint distributions disproves universal recovery. A positive result would require showing that the target distribution is constant on every set of states with the same two means. Section VII supplies no comparable quantifiers or acceptance criterion for Output Mismatch as a whole.",
+    "aliases": "Output Mismatch, response-based quantum knowledge distillation, quantum soft-target construction, joint readout from local Pauli expectations. Related literature uses Pauli measurement settings and quantum state tomography.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://arxiv.org/abs/2611.08461v1\",\"https://arxiv.org/abs/2611.08461\",\"https://arxiv.org/html/2611.08461v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/1704\",\"https://github.com/Okidoki9903/unsolved-science/pull/1704/files\",\"https://arxiv.org/pdf/quant-ph/0103121\",\"https://arxiv.org/abs/2603.14898\",\"https://arxiv.org/abs/2611.23827\"]",
+    "proof_or_witness": "The Bell states (|00\u27e9+|11\u27e9)/\u221a2 and (|01\u27e9+|10\u27e9)/\u221a2 yield the same two local means (0,0) and joint distributions at total variation distance 1. The state |00\u27e9 gives (1,1) and fails the equal-means test. The missing statistic is \u27e8Z\u2297Z\u27e9. If m1, m2, and c are the two local means and this correlation, the joint probability is p(a,b) = [1 + (\u22121)^a m1 + (\u22121)^b m2 + (\u22121)^(a+b)c]/4. This is the diagonal two-qubit case of the Pauli expansion used by James, Kwiat, Munro, and White. The later work of Chandramouli, Siekierski, Bakalov, and Baron explains why the same joint Z-basis records supply all three statistics. [Two-qubit tomography](https://arxiv.org/pdf/quant-ph/0103121), [Later Pauli measurement paper](https://arxiv.org/abs/2611.23827)\n\nReplay of the exact integer check, using doubled probabilities. Expected output is [[0,0],[0,0],[1,1]] and 1.\n\n```js\nconst h = [[1,0,0,1],[0,1,1,0],[2,0,0,0]];\nconst means = h.map(p => [1,0].map(b => p.reduce((s,v,i) => s + v*(1-2*((i>>b)&1)),0)/2));\nconst tv = h[0].reduce((s,v,i) => s + Math.abs(v-h[1][i]),0)/4;\nconsole.log(JSON.stringify(means), tv);\n```",
+    "remaining_obligation": "A shortlist entry would require a source-backed question with a specified task, readout, allowed resources, and success criterion. The arXiv history lists v1 only. Phase-shift-lab\u2019s open PR #1704 documents the specification gap and proposes extracting a precise question. Searches by catalog and arXiv ID surfaced that audit, while GitHub\u2019s closed and merged views were inaccessible, leaving submission coverage incomplete. Chen et al.\u2019s photonic study concerns shot-limited features in a specific training pipeline. The later Pauli measurement paper concerns measurement coverage and estimation. Neither supplies a general distillation result for Section VII. [Catalog audit](https://github.com/Okidoki9903/unsolved-science/pull/1704), [Version history](https://arxiv.org/abs/2611.08461), [Photonic distillation study](https://arxiv.org/abs/2603.14898), [Later Pauli measurement paper](https://arxiv.org/abs/2611.23827)",
+    "human_brief": "Each qubit can look like a fair coin on its own even when the two outcomes always agree or always disagree. If the class depends on that distinction, keep the paired outcomes from each shot before tuning the readout or spending more shots on separate averages. I ran the notebook\u2019s check with exact integer arithmetic in JavaScript after the Python launcher hit a sandbox cache restriction. Inputs and results are in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpu467z4q5/work/Progress.txt).",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-02T09:57:09.702125+00:00"
+}
