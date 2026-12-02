@@ -43,7 +43,7 @@ else:
                 with measure(root, "p", "solve", "notebook", model=hosted.MODEL) as run:
                     self.assertEqual(hosted.generate("task", {}, metrics=run), {"reply": "done"})
                     run["outcome"] = "bounded_result"
-                with self.assertRaises(hosted.HourlyLimit), measure(root, "p", "solve", "notebook", model=hosted.MODEL) as other:
+                with self.assertRaises(hosted.ResearchLimit), measure(root, "p", "solve", "notebook", model=hosted.MODEL) as other:
                     hosted.generate("task", {}, metrics=other)
             receipt, = (root / "campaign/method-runs").glob("*.json")
             self.assertNotIn("transcript sentinel", receipt.read_text())

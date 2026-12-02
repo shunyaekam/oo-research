@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from lab import load, write
 from ops import yang_mills as ym
-from ops.hosted import HourlyLimit
+from ops.hosted import ResearchLimit
 
 
 class YangMillsCampaign(unittest.TestCase):
@@ -26,7 +26,7 @@ class YangMillsCampaign(unittest.TestCase):
                 self.assertFalse(ym.due(root, "2026-11-30"))
                 self.assertTrue(ym.run(root, ask, "2026-12-01"))
                 def denied(*args, **kwargs):
-                    raise HourlyLimit
+                    raise ResearchLimit
                 self.assertFalse(ym.run(root, denied, "2026-12-02"))
                 self.assertTrue(ym.due(root, "2026-12-02"))
             self.assertEqual(stages, ["solve", "math_review"])

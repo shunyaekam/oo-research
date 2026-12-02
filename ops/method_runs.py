@@ -51,7 +51,7 @@ def revision(root):
 @contextmanager
 def measure(root, problem_id, stage, method, *, model=None, reasoning_effort=None, contract_hash=None):
     """Persist a start before the job, and atomically replace it with the terminal receipt."""
-    from ops.hosted import HourlyLimit
+    from ops.hosted import ResearchLimit
     started = time.monotonic()
     identifier = uuid4().hex
     directory = root / "campaign/method-runs"
@@ -67,7 +67,7 @@ def measure(root, problem_id, stage, method, *, model=None, reasoning_effort=Non
     write(path, row)
     try:
         yield row
-    except HourlyLimit:
+    except ResearchLimit:
         # A quota check is not an attempt. No hosted invocation was issued.
         path.unlink()
         raise

@@ -139,7 +139,7 @@ def benchmark_job(root):
         job = dict(lead, previous_timeouts=state["timeouts"]), path
         if state["timeouts"] < 2 or now >= datetime.fromisoformat(state["last_timeout"]) + timedelta(hours=2):
             return job
-        # Prefer a different eligible problem for one hourly slot. Keep the
+        # Prefer a different eligible problem during the cooldown. Keep the
         # original job available when it is the only real work in the queue.
         if fallback is None:
             fallback = job

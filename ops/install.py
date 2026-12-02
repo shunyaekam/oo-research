@@ -25,16 +25,16 @@ else:
         raise SystemExit("Dedicated checkout remote differs from this project.")
 parser=argparse.ArgumentParser(description=__doc__)
 mode=parser.add_mutually_exclusive_group()
-mode.add_argument("--hosted-hourly",action="store_true",help="Use one signed-in hosted Codex request per hour")
+mode.add_argument("--hosted", "--hosted-hourly", dest="hosted", action="store_true", help="Use signed-in Codex within the rolling daily research allowance")
 mode.add_argument("--checks-only",action="store_true",help="Disable scheduled model requests")
 args=parser.parse_args()
 settings_path=SERVICE/"settings.json"
 settings=json.loads(settings_path.read_text()) if settings_path.exists() else {}
 settings["editable"]=str(ROOT)
-if args.hosted_hourly:
+if args.hosted:
     executable=shutil.which("codex")
     if not executable:
-        raise SystemExit("Codex CLI is required for hosted hourly research")
+        raise SystemExit("Codex CLI is required for hosted research")
     settings["hosted_codex"]=executable
 elif args.checks_only:
     settings.pop("hosted_codex",None)

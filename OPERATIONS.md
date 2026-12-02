@@ -14,7 +14,7 @@ Every independently certified dimension/copy maximum updates the data table in t
 
 ## Hosted reasoning
 
-From the editable checkout, `python3 ops/install.py --hosted-hourly` enables signed-in Codex for the research worker. Each eligible tick can start one hosted research request after 60 minutes have elapsed since the previous start. Errors and timeouts consume the slot. The next stage runs on a later eligible tick while the Mac is awake. Use `--checks-only` to turn off scheduled inference. Source intake, numerical searches and proof replay run independently.
+From the editable checkout, `python3 ops/install.py --hosted` enables signed-in Codex. The worker can start 24 requests and use 96 active model minutes per rolling day. Each request can use up to 20 minutes of the remaining time. Independent review can start as soon as a proposal is ready. Use `--checks-only` to turn off scheduled inference.
 
 ## Locations
 
@@ -59,12 +59,12 @@ The [public board](https://shunyaekam.github.io/oo-research/pipeline/) reads cam
 
 The [research protocol](discovery/proof-system.md) describes admission, sandbox experiments, exact replay, separate source and mathematics reviews, and publication from a clean checkout. Active attempts are in `campaign/proof-flow`. Historical pilot transcripts remain in `campaign/agent-lanes`.
 
-Run `python3 ops/proof_flow.py` to advance an eligible research stage using the shared hourly quota. Run `python3 ops/witness.py PROBLEM witness.json` to replay a supplied object without using a model. The dedicated checkout runs `ops/publish_checked.py` after synchronizing research; it needs the existing repository credentials, GitHub CLI and Pages for publication and issue closure.
+Run `python3 ops/proof_flow.py` to advance an eligible research stage using the shared rolling daily allowance (24 starts and 96 active model minutes). A completed benchmark proposal can pass straight to its independent review. Run `python3 ops/witness.py PROBLEM witness.json` to replay a supplied object without using a model. The dedicated checkout runs `ops/publish_checked.py` after synchronizing research; it needs the existing repository credentials, GitHub CLI and Pages for publication and issue closure.
 
 ## Hosted model assignment
 
-The hourly research worker uses GPT-6.2 Sol at low reasoning by default, including for new catalogue problems, scouting and prior-art checks. The major-problem list in [ops/hosted.py](ops/hosted.py) assigns GPT-6.2 Astra at medium reasoning to solving and mathematical review of the full refined BMV trace conjecture. Finite cases and numerical screens have their own targets and use Sol. Both models share one hourly allowance.
+The research worker uses GPT-6.2 Sol at low reasoning by default, including for new catalogue problems, scouting and prior-art checks. The major-problem list in [ops/hosted.py](ops/hosted.py) assigns GPT-6.2 Astra at medium reasoning to solving and mathematical review of the full refined BMV trace conjecture. Finite cases and numerical screens have their own targets and use Sol. Both models share one hourly allowance.
 
 ## Human input on a foundations question
 
-Independent scouting briefs in `campaign/scouting/` include a short explanation, toy example, and open decision. To test an idea on a shortlisted question, save the suggestion in `discovery/human-feedback/<brief ID>.md` on the research branch, using the original 24-character receipt name. Only include material intended for the public repository. The next available independent scouting slot tests it against the same question. Each distinct reply runs once and the resulting receipt records the prior brief, idea and outcome. Board scouting keeps its turn and the hourly quota still applies.
+Independent scouting briefs in `campaign/scouting/` include a short explanation, toy example, and open decision. To test an idea on a shortlisted question, save the suggestion in `discovery/human-feedback/<brief ID>.md` on the research branch, using the original 24-character receipt name. Only include material intended for the public repository. The next available independent scouting slot tests it against the same question. Each distinct reply runs once and the resulting receipt records the prior brief, idea and outcome. Board scouting keeps its turn and the daily allowance still applies.
