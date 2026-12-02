@@ -6,6 +6,8 @@ Our active physics benchmark is [Unsolved Science](https://research.shunyaekam.c
 
 [Research map](https://shunyaekam.github.io/oo-research/catalogue.html) · [What counts as a solution](discovery/proof-system.md) · [Full machine-checked results](https://shunyaekam.github.io/oo-research/pipeline/#certified)
 
+[Solver methods](https://github.com/shunyaekam/oo-research/blob/research/discovery/solver-methods/README.md) · [Measured solve efficiency](https://github.com/shunyaekam/oo-research/blob/research/campaign/solve-efficiency.md)
+
 oo research is an open mathematical physics lab. Project initiated and directed by [Aryan Singh](https://www.researchgate.net/profile/Aryan-Singh-101). Each working paper describes the agents’ documented contributions and the checks behind its conclusions.
 
 [Read the scientific audit](discovery/scientific-audit.md) for the claim, strongest objection, verification coverage and remaining uncertainty for each of the nine manuscripts.
