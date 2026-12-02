@@ -12,7 +12,7 @@ import time
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from lab import load, write
-from ops.hosted import SERVICE, check_hour, generate, HourlyLimit, PreflightUnavailable, model_for
+from ops.hosted import SERVICE, check_budget, generate, ResearchLimit, PreflightUnavailable, model_for
 from ops.method_runs import measure
 from ops.witness import contracts, fingerprint, replay
 
@@ -204,7 +204,7 @@ def dispatch(docket, scout_due, previous, benchmark=False):
     return "idle", None
 
 
-def tick():
+def tick(expected_review=None):
     OUT.mkdir(exist_ok=True,parents=True)
     cards={c["id"]:c for c in load(ROOT/"discovery/targets.json")}
     docket=[]
@@ -229,19 +229,24 @@ def tick():
     from ops.scout import pending, record_timeout, screen
     from ops.unsolved_science import CATALOGUE, open_submissions
     lead=pending(ROOT)
-    # Keep active physics catalogue attempts moving within the shared hourly quota.
+    if expected_review and (not lead or lead[1] != expected_review or "prior_attempt" not in lead[0]):
+        return
     timestamp=now()
     benchmark = bool(lead and lead[0].get("catalogue") == CATALOGUE)
     if lead and "candidate_note" in lead[0]:
         window="challenge-"+lead[1].stem+"-"+timestamp[:10]
     elif benchmark:
-        window = "phys-hour-" + timestamp[:13]
+        window = "phys-dispatch-" + lead[1].stem
     else:
         window="day-"+timestamp[:10]
     marker=ROOT/"campaign/scouting"/(window+".json")
     history=ROOT/"campaign/agent-dispatch.json"
     previous=load(history).get("lane") if history.exists() else None
-    lane,job=dispatch(docket,lead is not None and (not marker.exists() or not docket),previous,benchmark=benchmark)
+    lane,job=dispatch(docket,lead is not None and (benchmark or not marker.exists() or not docket),previous,benchmark=benchmark)
+    if benchmark and lane == "rotation" and (expected_review or lead[0].get("continuation")):
+        lane = "benchmark_first"
+    if expected_review and lane not in {"benchmark_first", "benchmark_second"}:
+        return
     from ops import yang_mills
     day = timestamp[:10]
     if lane in {"rotation", "idle"} and yang_mills.due(ROOT, day):
@@ -264,7 +269,7 @@ def tick():
             if "prior_attempt" in item:
                 method = "independent-benchmark-challenge"
             if benchmark:
-                check_hour(SERVICE, time.time())
+                check_budget(SERVICE, time.time())
                 item = dict(item, open_submission_search=open_submissions(item["id"]))
                 lead = item, receipt
                 print(f"Unsolved Science {item['id']}: {method}", flush=True)
@@ -286,13 +291,15 @@ def tick():
                 if "evidence_kind" in review:
                     run["evidence_kind"] = review["evidence_kind"]
             write(marker,{"lead":lead[0]["source"]})
-        except (HourlyLimit, PreflightUnavailable) as exc:
+        except (ResearchLimit, PreflightUnavailable) as exc:
             print(exc)
             return
         except (ValueError, OSError, RuntimeError) as exc:
             marker.parent.mkdir(exist_ok=True)
             write(marker,{"lead":lead[0]["source"],"error":str(exc)})
         write(history,{"lane":lane,"source":lead[0]["source"],"at":now()})
+        if benchmark and "prior_attempt" not in item and receipt.is_file():
+            return receipt.with_name(receipt.stem + "-challenge.json")
         return
     if job is None:
         print("All registered attempts completed or parked")
@@ -318,7 +325,7 @@ def tick():
             run["witness_hash"] = last.get("witness_hash")
             run["evidence"] = str(path.relative_to(ROOT))
             write(path, rec)
-    except (HourlyLimit, PreflightUnavailable) as err:
+    except (ResearchLimit, PreflightUnavailable) as err:
         print(err)
         return
     except (OSError,ValueError,RuntimeError) as err:
@@ -332,4 +339,6 @@ if __name__=="__main__":
     OUT.mkdir(exist_ok=True,parents=True)
     with (OUT/".lock-coordinator").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
-        tick()
+        review = tick()
+        if review:
+            tick(expected_review=review)

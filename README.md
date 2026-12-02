@@ -53,7 +53,7 @@ A run processes each registered case once per round. Controls run first in full 
 
 ## Research briefs
 
-The Mac runs numerical searches and proof checks. For model reasoning, the installed research worker can use signed-in hosted Codex at most once per hour. Each attempt reserves its hourly slot before contacting the service. See [operations](OPERATIONS.md).
+The Mac runs numerical searches and proof checks. For model reasoning, the installed research worker can use signed-in hosted Codex with up to 24 starts and 96 active model minutes per rolling day. A ready proposal can go straight to independent review. See [operations](OPERATIONS.md).
 
 Run `python3 research.py --only sphere-11 werner-4 --packet` to export the source questions and replayed evidence for a hosted or human reviewer.
 

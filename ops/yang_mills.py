@@ -6,7 +6,7 @@ import subprocess
 from urllib.parse import urlsplit
 
 from lab import load, write
-from ops.hosted import HourlyLimit, model_for
+from ops.hosted import ResearchLimit, model_for
 from ops.method_runs import measure
 
 TARGET = "yang-mills-mass-gap"
@@ -61,7 +61,7 @@ def run(root, ask, day):
             write(path, dict(completed_at=datetime.now(timezone.utc).isoformat(), stage=stage,
                              previous=history[-1].name if history else None, result=result))
             metrics.update(outcome="unverified_" + result["scope"], evidence=str(path.relative_to(root)))
-    except HourlyLimit:
+    except ResearchLimit:
         return False
     return True
 

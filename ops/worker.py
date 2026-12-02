@@ -157,7 +157,7 @@ def run():
     except (OSError, subprocess.TimeoutExpired) as exc:
         print(f"PHYS queue refresh deferred: {exc}", flush=True)
     try:
-        call([sys.executable,"ops/proof_flow.py"],timeout=360,check=False)
+        call([sys.executable,"ops/proof_flow.py"],timeout=None,check=False)
     except subprocess.TimeoutExpired:
         print("Agent campaign timed out; completed research receipts will still synchronize.",flush=True)
     call([sys.executable,"ops/method_trial.py"],timeout=120)

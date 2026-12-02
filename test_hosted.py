@@ -1,13 +1,12 @@
 import json
 import tempfile
 import unittest
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from unittest.mock import patch
 
 from ops import hosted
-from ops.hosted import HourlyLimit, reserve
+from ops.hosted import ResearchLimit, reservation
 
 
 class HostedQuotaTest(unittest.TestCase):
@@ -24,24 +23,48 @@ class HostedQuotaTest(unittest.TestCase):
             self.assertFalse(hosted.save_benchmark_progress(scratch, target))
             self.assertEqual(target.read_text(), "Checked base case n=3")
 
-    def test_one_concurrent_start_and_rolling_hour(self):
+    def test_serial_execution_burst_and_rolling_limit(self):
         with tempfile.TemporaryDirectory() as directory:
             service = Path(directory)
+            with reservation(service) as allowance:
+                self.assertEqual(allowance, 1200)
+                with self.assertRaises(ResearchLimit), reservation(service):
+                    pass
+            for _ in range(23):
+                with reservation(service):
+                    pass
+            with self.assertRaises(ResearchLimit), reservation(service):
+                pass
+            self.assertEqual(hosted.check_budget(service, hosted.time.time() + 86401), 1200)
 
-            def start(_):
-                try:
-                    reserve(service, 10000)
-                except HourlyLimit:
-                    return False
-                return True
+    def test_migrates_recent_usage_and_enforces_remaining_minutes(self):
+        from datetime import datetime, timezone
+        with tempfile.TemporaryDirectory() as directory:
+            service = Path(directory)
+            receipts = service / "checkout/campaign/method-runs"
+            receipts.mkdir(parents=True)
+            now = hosted.time.time()
+            date = datetime.fromtimestamp(now - 20, timezone.utc).isoformat()
+            (receipts/"a.json").write_text(json.dumps(dict(started_at=date,
+                hosted_invoked=True, hosted_elapsed_seconds=95)))
+            (service/"hosted-hour.json").write_text(json.dumps({"started_at":now-19}))
+            self.assertEqual(len(hosted.budget(service,now)["runs"]),1)
+            ledger = {"runs":[[now, 5670]], "retry_after":0}
+            (service/"hosted-budget.json").write_text(json.dumps(ledger))
+            with reservation(service) as allowance:
+                self.assertEqual(allowance, 90)
+            ledger["runs"][0][1] = 5710
+            (service/"hosted-budget.json").write_text(json.dumps(ledger))
+            with self.assertRaises(ResearchLimit), reservation(service):
+                pass
 
-            with ThreadPoolExecutor(4) as pool:
-                self.assertEqual(sum(pool.map(start, range(8))), 1)
-            with self.assertRaises(HourlyLimit):
-                reserve(service, 13599.99)
-            reserve(service, 13600)
-            with self.assertRaises(HourlyLimit):
-                reserve(service, 9999)
+    def test_provider_cooldown(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with self.assertRaises(hosted.ProviderUsageLimit), reservation(root):
+                raise hosted.ProviderUsageLimit()
+            with self.assertRaises(ResearchLimit), reservation(root):
+                pass
 
 
 class HostedRoutingTest(unittest.TestCase):
@@ -55,8 +78,8 @@ class HostedRoutingTest(unittest.TestCase):
                 with self.assertRaises(hosted.PreflightUnavailable):
                     hosted.generate("test", {})
                 self.assertFalse((root / "hosted-hour.json").exists())
-                reserve(root, hosted.time.time())
-                with self.assertRaises(HourlyLimit):
+                (root/"hosted-budget.json").write_text(json.dumps({"runs": [[hosted.time.time(), 240]] * 24, "retry_after": 0}))
+                with self.assertRaises(ResearchLimit):
                     hosted.generate("test", {})
                 run.assert_called_once()
 
