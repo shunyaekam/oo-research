@@ -2,8 +2,8 @@
   "schema_version": 1,
   "sources": {
     "receipts": "campaign/method-runs/*.json",
-    "receipt_count": 5805,
-    "receipt_fingerprint_sha256": "f291de420e6bb3e3ed44ab1c6d24d3de430d2bfebb970e7f92535d6f4b969cc5"
+    "receipt_count": 5815,
+    "receipt_fingerprint_sha256": "8cbeaa1955c42ad3dd34556bdef3c48b4b5bb1e0806b4dc9ba07446fc1b9edce"
   },
   "boundaries": {
     "daily_serial": "71dfc852a5dd8a6e3bf800037ba2ef46e7e0291d",
@@ -1081,36 +1081,36 @@
     },
     "daily_parallel": {
       "all_runs": {
-        "runs": 68,
+        "runs": 78,
         "distinct_problems": 12,
         "status": {
-          "completed": 68
+          "completed": 78
         },
         "outcomes": {
-          "bound_checked": 6,
-          "bounded_result": 17,
-          "no_new_receipt": 19,
+          "bound_checked": 7,
+          "bounded_result": 19,
+          "no_new_receipt": 22,
           "prior_resolution": 2,
-          "search_receipt": 24
+          "search_receipt": 28
         },
         "evidence_kinds": {
           "control_only": 2
         },
         "stage_seconds": {
-          "seconds": 291.059279,
-          "covered": 68,
-          "runs": 68
+          "seconds": 311.77736,
+          "covered": 78,
+          "runs": 78
         },
         "wall": {
           "first_start_utc": "2026-12-02T06:37:34.270000+00:00",
-          "last_observation_utc": "2026-12-02T07:42:21.172754+00:00",
-          "started_span_seconds": 3816.239,
-          "wall_span_seconds": 3886.902754,
-          "occupied_wall_seconds": 290.410936,
+          "last_observation_utc": "2026-12-02T07:54:28.856379+00:00",
+          "started_span_seconds": 4614.395,
+          "wall_span_seconds": 4614.586379,
+          "occupied_wall_seconds": 311.025768,
           "peak_overlapping_intervals": 2,
-          "starts_with_timestamp": 68,
-          "runs_with_full_interval": 68,
-          "runs": 68
+          "starts_with_timestamp": 78,
+          "runs_with_full_interval": 78,
+          "runs": 78
         },
         "hosted_intended": 2,
         "hosted_confirmed": 2,
@@ -1299,33 +1299,33 @@
           }
         },
         "search": {
-          "runs": 66,
+          "runs": 76,
           "distinct_problems": 10,
           "status": {
-            "completed": 66
+            "completed": 76
           },
           "outcomes": {
-            "bound_checked": 6,
-            "bounded_result": 17,
-            "no_new_receipt": 19,
-            "search_receipt": 24
+            "bound_checked": 7,
+            "bounded_result": 19,
+            "no_new_receipt": 22,
+            "search_receipt": 28
           },
           "evidence_kinds": {},
           "stage_seconds": {
-            "seconds": 139.103495,
-            "covered": 66,
-            "runs": 66
+            "seconds": 159.821576,
+            "covered": 76,
+            "runs": 76
           },
           "wall": {
             "first_start_utc": "2026-12-02T06:37:34.270000+00:00",
-            "last_observation_utc": "2026-12-02T07:40:09.989208+00:00",
-            "started_span_seconds": 3755.543,
-            "wall_span_seconds": 3755.719208,
-            "occupied_wall_seconds": 138.455152,
+            "last_observation_utc": "2026-12-02T07:54:28.856379+00:00",
+            "started_span_seconds": 4614.395,
+            "wall_span_seconds": 4614.586379,
+            "occupied_wall_seconds": 159.069984,
             "peak_overlapping_intervals": 2,
-            "starts_with_timestamp": 66,
-            "runs_with_full_interval": 66,
-            "runs": 66
+            "starts_with_timestamp": 76,
+            "runs_with_full_interval": 76,
+            "runs": 76
           },
           "hosted_intended": 0,
           "hosted_confirmed": 0,
@@ -1613,7 +1613,7 @@
   ],
   "publication_and_board": {
     "publication_ref": "origin/main",
-    "publication_revision": "37adc76e302907fa7096b4d4e886f14218fd426a",
+    "publication_revision": "8768f352a680adf2401a62ca9c0b86093f620deb",
     "release_certificates": [
       {
         "problem": "wei-10-2-4",
