@@ -2,11 +2,14 @@
 
 import asyncio
 from contextlib import AsyncExitStack
+from functools import lru_cache
 import json
+from pathlib import Path
 import os
 import shutil
 from typing import Annotated, Literal
 
+from jsonschema import Draft202012Validator
 import httpx
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
@@ -69,6 +72,10 @@ def upstream_connections() -> dict:
                 "source": "coda-mcp==0.2.2",
             },
         ],
+        "read_catalogue": {
+            "action": "upstream_read",
+            "providers": list(read_catalogue()),
+        },
         "billing": "catalogue reads only",
         "status_basis": "configuration; call an operation for live data",
     }
@@ -237,7 +244,61 @@ async def upstream_quantum_devices(
     return dict(provider="ibm-quantum", devices=devices, acquisition="inventory_only")
 
 
+@lru_cache(maxsize=1)
+def read_catalogue():
+    path = Path(__file__).resolve().parents[1] / "registry" / "upstream-reads.json"
+    return json.loads(path.read_text())
+
+
+async def upstream_read(
+    provider: Literal["skywatch", "ibm-quantum"],
+    operation: str = "",
+    arguments: dict | None = None,
+) -> dict:
+    """List vetted supplier reads with provider alone. Add operation for its input schema. Pass arguments ({} for no inputs) to execute. SkyWatch returns supplier catalogue text; IBM returns device data under an operator allocation."""
+    catalogue = read_catalogue()[provider]
+    if not operation:
+        if arguments is not None:
+            raise ValueError("Choose the supplier operation before supplying arguments")
+        return {"provider": provider, "operations": list(catalogue)}
+    if operation not in catalogue:
+        raise ValueError("Unknown read operation for this provider")
+    schema = catalogue[operation]
+    if arguments is None:
+        return {"provider": provider, "operation": operation, "input": schema}
+    if len(json.dumps(arguments, allow_nan=False).encode()) > 16384:
+        raise ValueError("Supplier read arguments exceed 16 KiB")
+    error = next(Draft202012Validator(schema).iter_errors(arguments), None)
+    if error:
+        raise ValueError(error.message)
+    result = await _read(provider, operation, arguments)
+    data = result.structuredContent
+    if data is None:
+        data = "\n".join(block.text for block in result.content if block.type == "text")
+        if provider == "ibm-quantum":
+            data = json.loads(data)
+    if not data or (
+        provider == "ibm-quantum"
+        and (
+            not isinstance(data, dict)
+            or "error" in data
+            or data.get("status") == "error"
+        )
+    ):
+        raise ValueError("Supplier did not return the requested data")
+    return {
+        "provider": provider,
+        "operation": operation,
+        "data": data,
+        "source": ENDPOINTS.get(provider, f"{IBM_PACKAGE}=={IBM_VERSION}"),
+        "scope": "catalogue or estimate"
+        if provider == "skywatch"
+        else "backend telemetry or calibration-based calculation",
+    }
+
+
 UPSTREAM_TOOLS = (
+    upstream_read,
     upstream_connections,
     upstream_material_labs,
     upstream_imagery_products,

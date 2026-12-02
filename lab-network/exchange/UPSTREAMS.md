@@ -24,3 +24,20 @@ Run `uv run --python 3.12 --script check_upstreams.py --ibm` from this directory
 ## From reads to paid fulfillment
 
 The operator needs a provider account entitled to purchase on behalf of customers. Where required, negotiate partner or reseller access. For each orderable product, bind the supplier quote, currency, expiry and delivery terms to the buyer's authorization. Reserve the wallet amount, submit once with a durable reference, reconcile unknown outcomes, and capture the agreed charge against delivery. Keep result access scoped to the buyer. The existing Rigetti pilot exercises that ledger separately. None of these new catalogue operations sends an order, shares an enquiry or settles funds. [Wallet and booking implementation](QUANTUM.md)
+
+## December 2 endpoint audit
+
+Use `upstream_read` with a provider to list the supported reads. Add an operation to see its schema. Add the arguments to execute it. An empty object executes a zero-argument operation. The one-tool MCP interface still advertises a single top-level tool.
+
+| Upstream inventory | Enumerated | Exercised Toorus coverage | Scope |
+| --- | ---: | --- | --- |
+| SkyWatch guest MCP | 4 | All 4 public tools | Archive search, pricing estimate, satellite list and catalogue. A catalogue hit provides discovery metadata. Orders use the separately authenticated service. |
+| IBM Runtime MCP 0.6.2 | 20 | All 7 hardware discovery, calibration and selection reads | The other 13 cover accounts, private jobs, usage or job submission. IBM access depends on the host account. |
+| Coda MCP 0.2.2 | 8 | Hardware inventory has an adapter. No authenticated result verified. | Five local computation tools, two operator job operations and one inventory read. |
+| SkyFi and Kipu | Unknown | Both anonymous MCP initializations returned HTTP 401. | Inventory requires authorized access. |
+| Physical Validation | Live count unavailable | Company search previously exercised. The new inspection failed during TLS negotiation. | Catalogue and intake are separate operations. |
+| Las Cumbres Observatory Archive REST | 6 documented operations | All 5 public science reads | Search, detail, FITS headers, related frames and thumbnails. The sixth is a profile read. New observing time is separately allocated. |
+
+[SkyWatch guest MCP](https://docs.skywatch.com/docs/mcp/mcp-server/) · [IBM Qiskit MCP](https://quantum.cloud.ibm.com/docs/en/guides/qiskit-mcp-servers) · [Coda package](https://pypi.org/project/coda-mcp/0.2.2/) · [LCO archive and observing API](https://developers.lco.global/)
+
+For a physical observation, call `lco_public_frames` with an exact astronomical target such as `M 31`. Use a returned ID with `lco_public_frame` for its time, filter, headers, file versions and temporary FITS link. Use `lco_public_related_frames` and `lco_public_thumbnails` for related records. Save the version identifier and validate the FITS bytes against its supplied checksum when using them as evidence.

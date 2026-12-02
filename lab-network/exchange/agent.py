@@ -23,6 +23,7 @@ import science
 from battery_lots import battery_lot_test
 from chart_checks import check_paper_measurement
 from htem import htem_sample
+from lco import lco_public_frames, lco_public_frame, lco_public_related_frames, lco_public_thumbnails
 from starrydata import starrydata_curves
 from measurement_plan import BETA_TOOLS
 from decision_test import choose_measurement, interpret_measurement
@@ -42,6 +43,8 @@ server.tool()(verify_clock_receipt)
 server.tool()(directory_coverage)
 for read_paper_data in (battery_lot_test, check_paper_measurement, htem_sample, starrydata_curves):
     server.tool()(read_paper_data)
+for archive_read in (lco_public_frames, lco_public_frame, lco_public_related_frames, lco_public_thumbnails):
+    server.tool()(archive_read)
 server.tool()(science.find_evidence)
 server.tool()(science.get_dataset_files)
 server.tool()(science.check_window_delay)

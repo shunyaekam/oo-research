@@ -1,0 +1,454 @@
+{
+  "skywatch": {
+    "search_archive_imagery": {
+      "type": "object",
+      "properties": {
+        "location_query": {
+          "type": "string",
+          "description": "Natural language location (e.g., \"San Francisco\", \"downtown Toronto\")"
+        },
+        "radius_km": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1000,
+          "default": 10,
+          "description": "Search radius in km. Default 10km. Use 25-100km for geographic features."
+        },
+        "coordinates": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "radius_km": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000,
+              "default": 10
+            }
+          },
+          "required": [
+            "lat",
+            "lon"
+          ]
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Bounding box [west, south, east, north]"
+        },
+        "geojson": {
+          "type": "object",
+          "description": "GeoJSON geometry for search area",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "Polygon",
+                "Point"
+              ]
+            },
+            "coordinates": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "type",
+            "coordinates"
+          ]
+        },
+        "start_date": {
+          "type": "string",
+          "description": "Start date (ISO 8601 or natural language like \"6 months ago\"). Defaults to 6 months ago."
+        },
+        "end_date": {
+          "type": "string",
+          "description": "End date (ISO 8601 or natural language like \"today\"). Defaults to today."
+        },
+        "max_cloud_cover": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 50,
+          "description": "Maximum cloud cover %. Default 50%. Use 20% for clear-sky, 100% to see everything."
+        },
+        "min_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Minimum area coverage percentage required."
+        },
+        "resolution_preference": {
+          "type": "string",
+          "enum": [
+            "any",
+            "low",
+            "medium",
+            "high",
+            "very_high"
+          ],
+          "description": "Resolution tier: low (8-30m), medium (1.26-8m), high (0.5-1.25m), very_high (<0.5m)"
+        },
+        "data_type": {
+          "type": "string",
+          "enum": [
+            "all",
+            "satellite",
+            "optical",
+            "aerial",
+            "elevation",
+            "sar",
+            "basemaps"
+          ],
+          "default": "all",
+          "description": "Data type filter"
+        },
+        "order_by": {
+          "type": "string",
+          "enum": [
+            "date",
+            "resolution",
+            "coverage",
+            "cost"
+          ],
+          "default": "date",
+          "description": "Sort results by field"
+        },
+        "limit": {
+          "type": "integer",
+          "default": 15,
+          "maximum": 50,
+          "description": "Maximum number of results to return",
+          "minimum": 1
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "search",
+            "time_series",
+            "compare_providers",
+            "budget"
+          ],
+          "default": "search",
+          "description": "Search mode. \"search\" = standard results. \"time_series\" = one best image per time period. \"compare_providers\" = best per provider. \"budget\" = free and cheapest options."
+        },
+        "interval": {
+          "type": "string",
+          "enum": [
+            "yearly",
+            "quarterly",
+            "monthly"
+          ],
+          "default": "yearly",
+          "description": "Time interval for time_series mode. \"yearly\", \"quarterly\", or \"monthly\"."
+        }
+      },
+      "additionalProperties": false
+    },
+    "calculate_pricing": {
+      "type": "object",
+      "properties": {
+        "location_query": {
+          "type": "string",
+          "description": "Natural language location"
+        },
+        "coordinates": {
+          "type": "object",
+          "properties": {
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "radius_km": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 100,
+              "default": 5
+            }
+          },
+          "required": [
+            "lat",
+            "lon"
+          ]
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Bounding box [west, south, east, north]"
+        },
+        "start_date": {
+          "type": "string",
+          "description": "Start date"
+        },
+        "end_date": {
+          "type": "string",
+          "description": "End date"
+        },
+        "resolution": {
+          "type": "string",
+          "enum": [
+            "very_high",
+            "high",
+            "medium",
+            "low"
+          ],
+          "default": "high",
+          "description": "Resolution tier"
+        },
+        "tasking": {
+          "type": "boolean",
+          "default": false,
+          "description": "New tasking (true) or archive (false)"
+        },
+        "interval": {
+          "type": "string",
+          "description": "Capture interval for tasking (e.g., \"7d\", \"30d\")"
+        }
+      },
+      "additionalProperties": false
+    },
+    "get_satellites": {
+      "type": "object",
+      "properties": {
+        "filter_by_resolution": {
+          "type": "string",
+          "enum": [
+            "very_high",
+            "high",
+            "medium",
+            "low",
+            "all"
+          ],
+          "default": "all",
+          "description": "Filter by resolution tier"
+        },
+        "filter_by_type": {
+          "type": "string",
+          "enum": [
+            "optical",
+            "sar",
+            "elevation",
+            "all"
+          ],
+          "default": "all",
+          "description": "Filter by sensor type"
+        },
+        "include_details": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include detailed specs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "get_offerings": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "archive",
+            "tasking",
+            "all"
+          ],
+          "default": "all",
+          "description": "Filter by category"
+        },
+        "partner_filter": {
+          "type": "string",
+          "description": "Filter by provider name"
+        },
+        "product_name": {
+          "type": "string",
+          "description": "Filter by product name"
+        },
+        "limit": {
+          "type": "integer",
+          "default": 20,
+          "maximum": 100,
+          "description": "Maximum number of products",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "ibm-quantum": {
+    "list_backends_tool": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "least_busy_backend_tool": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "get_backend_properties_tool": {
+      "additionalProperties": false,
+      "properties": {
+        "backend_name": {
+          "type": "string",
+          "description": "Name of the backend (e.g., 'ibm_brisbane')",
+          "pattern": "^ibm_[a-zA-Z0-9_]{1,64}$"
+        }
+      },
+      "required": [
+        "backend_name"
+      ],
+      "type": "object"
+    },
+    "get_backend_calibration_tool": {
+      "additionalProperties": false,
+      "properties": {
+        "backend_name": {
+          "type": "string",
+          "description": "Name of the backend (e.g., 'ibm_brisbane')",
+          "pattern": "^ibm_[a-zA-Z0-9_]{1,64}$"
+        },
+        "qubit_indices": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000
+              },
+              "type": "array",
+              "maxItems": 32
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional list of specific qubit indices to get data for.\n          If not provided, returns data for the first 10 qubits."
+        }
+      },
+      "required": [
+        "backend_name"
+      ],
+      "type": "object"
+    },
+    "get_coupling_map_tool": {
+      "additionalProperties": false,
+      "properties": {
+        "backend_name": {
+          "type": "string",
+          "description": "Name of the backend. Examples:\n- Real backends: 'ibm_brisbane', 'ibm_fez' (requires credentials)\n- Fake backends: 'fake_brisbane', 'fake_sherbrooke' (no credentials needed)",
+          "pattern": "^ibm_[a-zA-Z0-9_]{1,64}$"
+        }
+      },
+      "required": [
+        "backend_name"
+      ],
+      "type": "object"
+    },
+    "find_optimal_qubit_chains_tool": {
+      "additionalProperties": false,
+      "properties": {
+        "backend_name": {
+          "type": "string",
+          "description": "Name of the backend (e.g., 'ibm_brisbane')",
+          "pattern": "^ibm_[a-zA-Z0-9_]{1,64}$"
+        },
+        "chain_length": {
+          "default": 5,
+          "type": "integer",
+          "description": "Number of qubits in the chain (default: 5, range: 2-20)",
+          "minimum": 2,
+          "maximum": 20
+        },
+        "num_results": {
+          "default": 5,
+          "type": "integer",
+          "description": "Number of top chains to return (default: 5, max: 20)",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "metric": {
+          "default": "two_qubit_error",
+          "enum": [
+            "two_qubit_error",
+            "readout_error",
+            "combined"
+          ],
+          "type": "string",
+          "description": "Scoring metric to optimize:\n- \"two_qubit_error\": Minimize sum of CX/ECR gate errors (default)\n- \"readout_error\": Minimize sum of measurement errors\n- \"combined\": Weighted combination of gate errors, readout, and coherence"
+        }
+      },
+      "required": [
+        "backend_name"
+      ],
+      "type": "object"
+    },
+    "find_optimal_qv_qubits_tool": {
+      "additionalProperties": false,
+      "properties": {
+        "backend_name": {
+          "type": "string",
+          "description": "Name of the backend (e.g., 'ibm_brisbane')",
+          "pattern": "^ibm_[a-zA-Z0-9_]{1,64}$"
+        },
+        "num_qubits": {
+          "default": 5,
+          "type": "integer",
+          "description": "Number of qubits in the subgraph (default: 5, range: 2-10)",
+          "minimum": 2,
+          "maximum": 10
+        },
+        "num_results": {
+          "default": 5,
+          "type": "integer",
+          "description": "Number of top subgraphs to return (default: 5, max: 20)",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "metric": {
+          "default": "qv_optimized",
+          "enum": [
+            "qv_optimized",
+            "connectivity",
+            "gate_error"
+          ],
+          "type": "string",
+          "description": "Scoring metric to optimize:\n- \"qv_optimized\": Balanced scoring for QV (connectivity + errors + coherence)\n- \"connectivity\": Maximize internal edges and minimize path lengths\n- \"gate_error\": Minimize total two-qubit gate errors on internal edges"
+        }
+      },
+      "required": [
+        "backend_name"
+      ],
+      "type": "object"
+    }
+  }
+}

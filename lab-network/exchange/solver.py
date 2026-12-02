@@ -30,6 +30,8 @@ START = {
     },
     "live_instrument": "latest_water_level",
     "tasks": {
+        "public telescope frames": "lco_public_frames",
+        "supplier read schemas and calls": "upstream_read",
         "existing evidence": "find_evidence",
         "test fast charging on a new lot": "battery_lot_test",
         "choose a test between two predictions": "choose_measurement",

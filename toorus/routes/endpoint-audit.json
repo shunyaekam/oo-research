@@ -1,0 +1,130 @@
+{
+  "checked_utc_date": "2026-12-02",
+  "scope": "Two enumerated MCP servers and one astronomical archive, plus access probes. Counts are operations in the specified interfaces.",
+  "inventory": [
+    {
+      "provider": "SkyWatch guest MCP",
+      "listed": 4,
+      "live_read_operations": 4,
+      "previous_release_routes": 1,
+      "source": "https://docs.skywatch.com/docs/mcp/mcp-server/"
+    },
+    {
+      "provider": "IBM Runtime MCP 0.6.2",
+      "listed": 20,
+      "hardware_discovery_calibration_selection": 7,
+      "live_read_operations_in_that_subset": 7,
+      "previous_release_inventory_routes": 1,
+      "operator_account_required": true,
+      "source": "https://quantum.cloud.ibm.com/docs/en/guides/qiskit-mcp-servers"
+    },
+    {
+      "provider": "Coda MCP 0.2.2",
+      "listed": 8,
+      "inventory_anonymous": "401",
+      "local_transformations": 5,
+      "job_operations": 2,
+      "inventory_operations": 1,
+      "source": "https://pypi.org/project/coda-mcp/0.2.2/"
+    },
+    {
+      "provider": "Las Cumbres Observatory Archive REST",
+      "documented": 6,
+      "public_science_reads": 5,
+      "verified_public_science_reads": 5,
+      "other": "account profile",
+      "source": "https://developers.lco.global/#archive-api"
+    },
+    {
+      "provider": "Kipu MCP",
+      "listed": null,
+      "anonymous_initialize": "401",
+      "source": "https://docs.hub.kipu-quantum.com/agentic/mcp-server"
+    },
+    {
+      "provider": "SkyFi MCP",
+      "listed": null,
+      "anonymous_initialize": "401",
+      "source": "https://skyfi.com/en/mcp"
+    },
+    {
+      "provider": "Physical Validation MCP",
+      "listed": null,
+      "inspection": "TLS negotiation failed on this host. The earlier company search remains integrated.",
+      "source": "https://physicalvalidation.com/docs/mcp"
+    }
+  ],
+  "through_compact_mcp": [
+    {
+      "provider": "skywatch",
+      "tool": "get_offerings",
+      "verified_field": "Product"
+    },
+    {
+      "provider": "skywatch",
+      "tool": "get_satellites",
+      "verified_field": "Satellite"
+    },
+    {
+      "provider": "skywatch",
+      "tool": "calculate_pricing",
+      "verified_field": "Pricing Estimate"
+    },
+    {
+      "provider": "skywatch",
+      "tool": "search_archive_imagery",
+      "verified_field": "Results Found"
+    },
+    {
+      "provider": "lco",
+      "matched_frames": 492,
+      "fits_bytes": 1327680,
+      "fits_md5": "db3020ab43eef0966412cc13e48879db",
+      "related_records": 2,
+      "thumbnails": 1
+    },
+    {
+      "provider": "ibm-quantum",
+      "tool": "list_backends_tool",
+      "verified_field": "backends"
+    },
+    {
+      "provider": "ibm-quantum",
+      "tool": "least_busy_backend_tool",
+      "verified_field": "backend_name"
+    },
+    {
+      "provider": "ibm-quantum",
+      "tool": "get_backend_properties_tool",
+      "verified_field": "basis_gates"
+    },
+    {
+      "provider": "ibm-quantum",
+      "tool": "get_backend_calibration_tool",
+      "verified_field": "qubit_calibration"
+    },
+    {
+      "provider": "ibm-quantum",
+      "tool": "get_coupling_map_tool",
+      "verified_field": "edges"
+    },
+    {
+      "provider": "ibm-quantum",
+      "tool": "find_optimal_qubit_chains_tool",
+      "verified_field": "chains"
+    },
+    {
+      "provider": "ibm-quantum",
+      "tool": "find_optimal_qv_qubits_tool",
+      "verified_field": "subgraphs"
+    }
+  ],
+  "mission_measure": {
+    "unit": "One externally supplied science question, counted once, including failures.",
+    "pass": "An agent obtains data meeting the question’s evidence contract, returns a source-checkable result within the fixed cost and time, and requires zero human actions after the prompt.",
+    "benchmark_design": "Freeze questions, costs, deadlines and checkers before testing. Use 25 questions in each of archived measurements, live readings, future observations and commissioned tests with provider-sourced specimens. Reserve a separate test set after tuning. Record the pass rate in each group.",
+    "target": "At least 20 of 25 in each group. This is a product acceptance target on a fixed benchmark. Estimate population success on a representative independent sample with uncertainty.",
+    "representative_benchmark_pass_rate": null,
+    "verified_public_paid_specimen_fulfillments": 0
+  }
+}
