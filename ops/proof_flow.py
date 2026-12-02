@@ -1,4 +1,5 @@
 """Persist one executable attempt, independent reviews, and the next scientific decision."""
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import fcntl
 from functools import partial
@@ -12,7 +13,7 @@ import time
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from lab import load, write
-from ops.hosted import SERVICE, check_budget, generate, ResearchLimit, PreflightUnavailable, model_for
+from ops.hosted import SERVICE, capacity, check_budget, generate, ResearchLimit, PreflightUnavailable, model_for
 from ops.method_runs import measure
 from ops.witness import contracts, fingerprint, replay
 
@@ -204,7 +205,68 @@ def dispatch(docket, scout_due, previous, benchmark=False):
     return "idle", None
 
 
-def tick(expected_review=None):
+def run_scout(lead, marker, benchmark):
+    from ops.scout import record_timeout, screen
+    from ops.unsolved_science import prior_submissions
+    try:
+        item, receipt = lead
+        method = "benchmark-physics-notebook" if benchmark else "source-screen"
+        if item.get("source_intake"):
+            method = "benchmark-paper-intake"
+        if item.get("continuation"):
+            method = "reviewed-section-solve"
+        if "candidate_note" in item:
+            method = "independent-candidate-challenge"
+        if "prior_attempt" in item:
+            method = "independent-benchmark-challenge"
+        if benchmark:
+            check_budget(SERVICE, time.time())
+            item = dict(item, submission_search=prior_submissions(item["id"]))
+            lead = item, receipt
+            print(f"Unsolved Science {item['id']}: {method}", flush=True)
+        stage = "solve" if method == "reviewed-section-solve" else "scout"
+        model, effort = model_for(item["id"], stage)
+        with measure(ROOT, item["id"], stage, method, model=model, reasoning_effort=effort) as run:
+            options = {}
+            if benchmark:
+                options.update(benchmark_receipt=receipt.stem, task_title=item["title"])
+            try:
+                screen(lead, partial(answer, problem_id=item["id"], stage=stage, metrics=run, **options))
+            except TimeoutError:
+                if benchmark and run.get("hosted_invoked"):
+                    record_timeout(receipt, now())
+                raise
+            run["evidence"] = str(receipt.relative_to(ROOT))
+            review = load(receipt)["review"]
+            run["outcome"] = review["verdict"]
+            if "evidence_kind" in review:
+                run["evidence_kind"] = review["evidence_kind"]
+        write(marker,{"lead":lead[0]["source"]})
+    except (ResearchLimit, PreflightUnavailable) as exc:
+        print(exc)
+        return
+    except (ValueError, OSError, RuntimeError) as exc:
+        marker.parent.mkdir(exist_ok=True)
+        write(marker,{"lead":lead[0]["source"],"error":str(exc)})
+    return True
+
+
+def run_benchmark(lead):
+    from ops.scout import benchmark_job
+    item, receipt = lead
+    def run(job):
+        marker = job[1].with_name("phys-dispatch-" + job[1].stem + ".json")
+        return run_scout(job, marker, True)
+    if not run(lead):
+        return False
+    if receipt.is_file() and "prior_attempt" not in item:
+        review = benchmark_job(ROOT, only=item["id"])
+        if review and review[1] == receipt.with_name(receipt.stem + "-challenge.json") and "prior_attempt" in review[0]:
+            run(review)
+    return True
+
+
+def tick():
     OUT.mkdir(exist_ok=True,parents=True)
     cards={c["id"]:c for c in load(ROOT/"discovery/targets.json")}
     docket=[]
@@ -226,11 +288,9 @@ def tick(expected_review=None):
             pending_positive=bool(rec["attempts"] and rec["attempts"][-1].get("result",{}).get("decisive"))
             docket.append((not pending_positive, rec["status"]=="solve" and bool(rec["attempts"]),
                            rec["updated_at"],pid,path,rec))
-    from ops.scout import pending, record_timeout, screen
-    from ops.unsolved_science import CATALOGUE, open_submissions
+    from ops.scout import pending
+    from ops.unsolved_science import CATALOGUE
     lead=pending(ROOT)
-    if expected_review and (not lead or lead[1] != expected_review or "prior_attempt" not in lead[0]):
-        return
     timestamp=now()
     benchmark = bool(lead and lead[0].get("catalogue") == CATALOGUE)
     if lead and "candidate_note" in lead[0]:
@@ -243,10 +303,8 @@ def tick(expected_review=None):
     history=ROOT/"campaign/agent-dispatch.json"
     previous=load(history).get("lane") if history.exists() else None
     lane,job=dispatch(docket,lead is not None and (benchmark or not marker.exists() or not docket),previous,benchmark=benchmark)
-    if benchmark and lane == "rotation" and (expected_review or lead[0].get("continuation")):
+    if benchmark and lane == "rotation" and (lead[0].get("continuation") or "prior_attempt" in lead[0]):
         lane = "benchmark_first"
-    if expected_review and lane not in {"benchmark_first", "benchmark_second"}:
-        return
     from ops import yang_mills
     day = timestamp[:10]
     if lane in {"rotation", "idle"} and yang_mills.due(ROOT, day):
@@ -257,49 +315,19 @@ def tick(expected_review=None):
             print("Yang–Mills assignment deferred:", err, flush=True)
         return
     if lane in {"benchmark_first", "benchmark_second", "scout"}:
-        try:
-            item, receipt = lead
-            method = "benchmark-physics-notebook" if benchmark else "source-screen"
-            if item.get("source_intake"):
-                method = "benchmark-paper-intake"
-            if item.get("continuation"):
-                method = "reviewed-section-solve"
-            if "candidate_note" in item:
-                method = "independent-candidate-challenge"
-            if "prior_attempt" in item:
-                method = "independent-benchmark-challenge"
-            if benchmark:
-                check_budget(SERVICE, time.time())
-                item = dict(item, open_submission_search=open_submissions(item["id"]))
-                lead = item, receipt
-                print(f"Unsolved Science {item['id']}: {method}", flush=True)
-            stage = "solve" if method == "reviewed-section-solve" else "scout"
-            model, effort = model_for(item["id"], stage)
-            with measure(ROOT, item["id"], stage, method, model=model, reasoning_effort=effort) as run:
-                options = {}
-                if benchmark:
-                    options["benchmark_receipt"] = receipt.stem
-                try:
-                    screen(lead, partial(answer, problem_id=item["id"], stage=stage, metrics=run, **options))
-                except TimeoutError:
-                    if benchmark and run.get("hosted_invoked"):
-                        record_timeout(receipt, now())
-                    raise
-                run["evidence"] = str(receipt.relative_to(ROOT))
-                review = load(receipt)["review"]
-                run["outcome"] = review["verdict"]
-                if "evidence_kind" in review:
-                    run["evidence_kind"] = review["evidence_kind"]
-            write(marker,{"lead":lead[0]["source"]})
-        except (ResearchLimit, PreflightUnavailable) as exc:
-            print(exc)
+        if benchmark:
+            from ops.scout import benchmark_wave
+            jobs = benchmark_wave(ROOT, lead, capacity(SERVICE, time.time()))
+            if not jobs:
+                print("Daily research allowance or all agent slots are in use.")
+                return
+            with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
+                outcomes = list(pool.map(run_benchmark, jobs))
+            if not any(outcomes):
+                return
+        elif not run_scout(lead, marker, False):
             return
-        except (ValueError, OSError, RuntimeError) as exc:
-            marker.parent.mkdir(exist_ok=True)
-            write(marker,{"lead":lead[0]["source"],"error":str(exc)})
-        write(history,{"lane":lane,"source":lead[0]["source"],"at":now()})
-        if benchmark and "prior_attempt" not in item and receipt.is_file():
-            return receipt.with_name(receipt.stem + "-challenge.json")
+        write(history, {"lane":lane, "source":lead[0]["source"], "at":now()})
         return
     if job is None:
         print("All registered attempts completed or parked")
@@ -339,6 +367,4 @@ if __name__=="__main__":
     OUT.mkdir(exist_ok=True,parents=True)
     with (OUT/".lock-coordinator").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
-        review = tick()
-        if review:
-            tick(expected_review=review)
+        tick()

@@ -1,4 +1,6 @@
 import json
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier, Event
 import tempfile
 import unittest
 from pathlib import Path
@@ -23,19 +25,67 @@ class HostedQuotaTest(unittest.TestCase):
             self.assertFalse(hosted.save_benchmark_progress(scratch, target))
             self.assertEqual(target.read_text(), "Checked base case n=3")
 
-    def test_serial_execution_burst_and_rolling_limit(self):
+    def test_parallel_reservations_share_caps_and_reconcile_latest_ledger(self):
         with tempfile.TemporaryDirectory() as directory:
             service = Path(directory)
-            with reservation(service) as allowance:
-                self.assertEqual(allowance, 1200)
-                with self.assertRaises(ResearchLimit), reservation(service):
-                    pass
-            for _ in range(23):
+            ready = Barrier(4)
+            finish = Event()
+
+            def job():
+                with reservation(service) as allowance:
+                    ready.wait(timeout=5)
+                    if not finish.wait(timeout=5):
+                        raise TimeoutError("Test did not release reservation")
+                    return allowance
+
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                jobs = [pool.submit(job) for _ in range(3)]
+                try:
+                    ready.wait(timeout=5)
+                    now = hosted.time.time()
+                    self.assertEqual(hosted.capacity(service, now), 0)
+                    active = hosted.budget(service, now)
+                    self.assertEqual(len(active["pending"]), 3)
+                    self.assertEqual([seconds for _, seconds in active["runs"]], [1200] * 3)
+                    with self.assertRaises(ResearchLimit), reservation(service):
+                        pass
+                finally:
+                    finish.set()
+                self.assertEqual([job.result(timeout=5) for job in jobs], [1200] * 3)
+            reconciled = hosted.budget(service, hosted.time.time())
+            self.assertEqual([start for start, _ in reconciled["runs"]], [start for start, _ in active["runs"]])
+            self.assertEqual(reconciled["pending"], {})
+            self.assertTrue(all(seconds < 1200 for _, seconds in reconciled["runs"]))
+            for _ in range(21):
                 with reservation(service):
                     pass
             with self.assertRaises(ResearchLimit), reservation(service):
                 pass
             self.assertEqual(hosted.check_budget(service, hosted.time.time() + 86401), 1200)
+
+    def test_scarce_budget_is_split_into_useful_slots(self):
+        with tempfile.TemporaryDirectory() as directory:
+            service = Path(directory)
+            now = hosted.time.time()
+            (service/"hosted-budget.json").write_text(json.dumps(
+                {"runs": [[now, hosted.ACTIVE_SECONDS - 1000]], "retry_after": 0}))
+            self.assertEqual(hosted.capacity(service, now), 3)
+            with reservation(service) as first, reservation(service) as second, reservation(service) as third:
+                self.assertEqual((first, second, third), (333, 333, 334))
+                self.assertEqual(hosted.capacity(service, hosted.time.time()), 0)
+
+    def test_expired_reservation_retains_full_charge(self):
+        with tempfile.TemporaryDirectory() as directory:
+            service = Path(directory)
+            now = hosted.time.time()
+            ledger = {"runs": [[now, 1200]] * 3, "retry_after": 0,
+                      "pending": {str(i): {"start": now, "expires_at": now + 1230} for i in range(3)}}
+            (service/"hosted-budget.json").write_text(json.dumps(ledger))
+            self.assertEqual(hosted.capacity(service, now), 0)
+            state = hosted.budget(service, now + 1231)
+            self.assertEqual(state["pending"], {})
+            self.assertEqual(hosted.remaining_seconds(state), hosted.ACTIVE_SECONDS - 3600)
+            self.assertEqual(hosted.capacity(service, now + 1231), 3)
 
     def test_migrates_recent_usage_and_enforces_remaining_minutes(self):
         from datetime import datetime, timezone
@@ -61,8 +111,15 @@ class HostedQuotaTest(unittest.TestCase):
     def test_provider_cooldown(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            with self.assertRaises(hosted.ProviderUsageLimit), reservation(root):
-                raise hosted.ProviderUsageLimit()
+            with reservation(root):
+                with self.assertRaises(hosted.ProviderUsageLimit), reservation(root):
+                    raise hosted.ProviderUsageLimit()
+                retry_after = hosted.budget(root, hosted.time.time())["retry_after"]
+            state = hosted.budget(root, hosted.time.time())
+            self.assertEqual(state["retry_after"], retry_after)
+            self.assertEqual(len(state["runs"]), 2)
+            self.assertEqual(state["pending"], {})
+            self.assertEqual(hosted.capacity(root, hosted.time.time()), 0)
             with self.assertRaises(ResearchLimit), reservation(root):
                 pass
 

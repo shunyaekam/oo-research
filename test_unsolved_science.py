@@ -102,6 +102,25 @@ class UnsolvedScienceTests(unittest.TestCase):
         self.save(QUEUE, queue)
         self.assertIsNone(pending(self.root))
 
+    def test_parallel_wave_keeps_distinct_quantum_problems_and_sources(self):
+        from ops.scout import benchmark_job, benchmark_wave
+        self.fixture()
+        q = build_queue(self.root, "pin", self.now)
+        rows = [dict(id=pid, title=title, checker=False, source=source, route="read_primary_source")
+                for pid, title, source in [
+                    ("PHYS-Q1", "Finite quantum channel", "https://arxiv.org/abs/2000.01234v1"),
+                    ("PHYS-Q2", "Quantum version two", "https://arxiv.org/pdf/2000.01234v2"),
+                    ("PHYS-Q3", "Qubit experiment", "https://example.org/q3"),
+                    ("PHYS-Q4", "Open qubit question", "https://example.org/q4"),
+                    ("PHYS-C5", "Classical relativity", "https://example.org/c5")]]
+        self.save(QUEUE, dict(q, targets=[], screening=rows))
+        primary = benchmark_job(self.root)
+        self.assertEqual(benchmark_wave(self.root, primary, 0), [])
+        wave = benchmark_wave(self.root, primary, 3)
+        self.assertEqual([j[0]["id"] for j in wave], ["PHYS-Q1", "PHYS-Q3", "PHYS-Q4"])
+        self.assertTrue(all(x[1] != y[1] for i,x in enumerate(wave) for y in wave[i+1:]))
+        self.assertEqual(benchmark_job(self.root, only="PHYS-Q4")[0]["id"], "PHYS-Q4")
+
     def test_timeout_retry_rotates_and_returns_to_exact_task(self):
         from ops.scout import benchmark_job, record_timeout
         self.fixture()

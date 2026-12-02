@@ -32,11 +32,11 @@ RULES = {
 }
 
 
-def open_submissions(problem_id):
-    """Bounded public title search; a match is a lead to read, not a credit decision."""
+def prior_submissions(problem_id):
+    """Bounded public PR title/body search; a match is a lead to read, not a credit decision."""
     if not re.fullmatch(r"[A-Z]+-[0-9]+", problem_id):
         raise ValueError("Unexpected board identifier")
-    query = f'repo:Okidoki9903/unsolved-science is:pr is:open in:title "{problem_id}"'
+    query = f'repo:Okidoki9903/unsolved-science is:pr in:title,body "{problem_id}"'
     args = urlencode({"q": query, "sort": "updated", "order": "desc", "per_page": 10})
     request = Request("https://api.github.com/search/issues?" + args,
                       headers={"User-Agent": "oo-research", "Accept": "application/vnd.github+json"})
@@ -44,7 +44,7 @@ def open_submissions(problem_id):
         with urlopen(request, timeout=5) as response:
             data = json.load(response)
         return dict(matched=data["total_count"], incomplete=data["incomplete_results"],
-                    recent=[dict(title=r["title"][:240], url=r["html_url"]) for r in data["items"][:10]])
+                    recent=[dict(title=r["title"][:240], url=r["html_url"], state=r["state"]) for r in data["items"][:10]])
     except (OSError, ValueError, KeyError, TypeError) as exc:
         # A transient search failure must not look like zero prior claims.
         return {"unavailable": type(exc).__name__}

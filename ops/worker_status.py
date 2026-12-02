@@ -5,10 +5,12 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import time
 from threading import Event, Thread
 
 ENDPOINT = "repos/shunyaekam/oo-research/contents/worker.json"
 BRANCH = "worker-status"
+LEGACY_STATUS_LIFETIME = 21 * 60
 TASKS = {
     "mean_check.py": ("Checking the 54-touch quantum-code bound", "codes"),
     "golay43.py": ("Searching for a 43-gate Golay circuit", "codes"),
@@ -47,7 +49,7 @@ STAGES = {
 
 
 def title(problem, fallback=None):
-    return TITLES.get(problem) or fallback or problem
+    return TITLES.get(problem) or fallback or (problem if problem.isupper() else problem.replace("-", " ").capitalize())
 
 
 def next_benchmark(root):
@@ -83,6 +85,37 @@ def last_hosted(root):
     return latest[1] if latest else None
 
 
+def active_hosted(legacy):
+    """Read per-process status, including the legacy single-job status during upgrades."""
+    active = []
+    now = time.time()
+    paths = [legacy, *legacy.parent.glob(f"{legacy.stem}-*{legacy.suffix}")]
+    for path in paths:
+        try:
+            host = json.loads(path.read_text())
+            expires = host.get("expires_at")
+            if expires is None:
+                expires = path.stat().st_mtime + LEGACY_STATUS_LIFETIME
+            started = host.get("started_at", 0)
+            if expires <= now or type(started) not in (int, float):
+                continue
+            pid = host["pid"]
+            if type(pid) is not int or pid <= 0:
+                continue
+            owner = host.get("owner_pid", pid)
+            if type(owner) is not int or owner <= 0:
+                continue
+            os.kill(pid, 0)
+            if owner != pid:
+                os.kill(owner, 0)
+            stage = STAGES.get(host.get("method")) or STAGES.get(host.get("stage"), "Research")
+            entry = dict(title=title(host["problem"], host.get("title")), stage=stage, model=host["model"])
+            active.append((started, pid, entry))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return [entry for _, _, entry in sorted(active, key=lambda item: item[:2])]
+
+
 class Heartbeat:
     def __init__(self, service):
         self.service = service
@@ -95,7 +128,6 @@ class Heartbeat:
         self.hosted = service/"active-hosted.json"
 
     def start(self):
-        self.hosted.unlink(missing_ok=True)
         os.environ["OO_WORKER_HOSTED_STATUS"] = str(self.hosted)
         self.thread.start()
 
@@ -117,15 +149,11 @@ class Heartbeat:
             data["focus"] = dict(last=self.last, next=next_benchmark(root))
         except (OSError, ValueError, TypeError, KeyError):
             data["focus"] = dict(last=self.last, next=None)
-        if state == "running" and self.hosted.exists():
-            try:
-                host = json.loads(self.hosted.read_text())
-                os.kill(host["pid"], 0)
-                stage = STAGES.get(host.get("method")) or STAGES.get(host.get("stage"), "Research")
-                data.update(task=title(host["problem"]) + " · " + stage, hosted=True,
-                            model=host["model"])
-            except (OSError, ValueError, KeyError):
-                pass
+        active = active_hosted(self.hosted) if state == "running" else []
+        data["focus"]["active"] = active
+        if active:
+            data.update(task=" | ".join(f"{job['title']} · {job['stage']}" for job in active),
+                        hosted=True, model=active[0]["model"])
         try:
             if self.sha is None:
                 existing = subprocess.run(["gh","api",ENDPOINT+"?ref="+BRANCH,"--jq",".sha"],

@@ -117,7 +117,7 @@ def followup_job(lead, challenge, key, next_test):
     return None
 
 
-def benchmark_job(root):
+def benchmark_job(root, *, exclude=(), only=None, quantum_only=False):
     queue_path = root / unsolved_science.QUEUE
     if not queue_path.is_file():
         return None
@@ -125,7 +125,13 @@ def benchmark_job(root):
     if not unsolved_science.fresh(queue, datetime.now(timezone.utc)):
         return None
     now = datetime.now(timezone.utc)
-    skipped = set()
+    skipped = set(exclude)
+    rows = queue.get("screening", []) + queue["targets"]
+    if only is not None:
+        skipped.update(row["id"] for row in rows if row["id"] != only)
+    if quantum_only:
+        ids = {row["id"] for row in rows if quantum_topic(row)}
+        skipped.update(row["id"] for row in rows if row["id"] not in ids)
     fallback = None
     while True:
         job = pick_benchmark(root, queue, skipped)
@@ -144,6 +150,31 @@ def benchmark_job(root):
         if fallback is None:
             fallback = job
         skipped.add(lead["id"])
+
+
+def quantum_topic(row):
+    return re.search(r"quantum|qubit|entangl|lindblad|stabilizer|ising|spin chain|hubbard",
+                     row["title"] + " " + row.get("subfield", ""), re.I) is not None
+
+
+def benchmark_wave(root, primary, slots):
+    """Keep the lead assignment, then select other quantum questions with distinct sources."""
+    if not slots:
+        return []
+    jobs = [primary]
+    ids = {primary[0]["id"]}
+    sources = {source_key(primary[0]["source"])}
+    while len(jobs) < slots:
+        job = benchmark_job(root, exclude=ids, quantum_only=True)
+        if job is None:
+            break
+        item, _ = job
+        ids.add(item["id"])
+        source = source_key(item["source"])
+        if source not in sources:
+            jobs.append(job)
+            sources.add(source)
+    return jobs
 
 
 def retry_state_path(receipt):
@@ -203,13 +234,21 @@ def pick_benchmark(root, queue, skipped):
     followup = None
     followup_file = root / "discovery/benchmark-followups.json"
     registered = load(followup_file) if followup_file.exists() else {}
-    for row in screened:
+    def source_priority(row):
+        subject = row["title"].lower()
+        bounded = any(word in subject for word in ("qubit", "finite", "channel", "circuit", "query complexity",
+                                                    "quantum control", "quantum walk", "contextuality"))
+        return (row["id"] in in_flight, not quantum_topic(row), not bounded)
+
+    for row in sorted(screened, key=source_priority):
         if row["id"] in skipped or row["route"] != "read_primary_source":
             continue
         key = fingerprint([row["id"], row["source"], row["title"]])[:24]
         path = root / "campaign/scouting" / ("source-" + key + ".json")
         lead = dict(row, catalogue=unsolved_science.CATALOGUE, question=row["title"],
                     source_intake=True, upstream_revision=queue["upstream_revision"])
+        if row["id"] in in_flight:
+            lead["local_handoff"] = in_flight[row["id"]]
         if not path.exists():
             if next_source is None:
                 next_source = lead, path
@@ -282,9 +321,9 @@ def screen(job,ask):
         prompt += (" A previous session on this exact task hit its time limit. Pick one decisive "
                    "check. Give its inputs, result and remaining gap in the final response. "
                    "Finish after that check. State explicitly which obligations are still open.")
-    if "open_submission_search" in lead:
-        prompt += (" Read relevant open submissions before work, compare the exact subquestion, "
-                   "and credit any prior result. This title search is bounded and can lag.")
+    if "submission_search" in lead or "open_submission_search" in lead:
+        prompt += (" Read relevant submissions, including closed and merged work, compare the exact subquestion, "
+                   "and credit any prior result. The supplied search is bounded and can lag.")
     if "candidate_note" in lead:
         fields += ("weakest_step", "remaining_obligation")
         prompt += (" Independently challenge this candidate. Read the original equations and corrections. "
@@ -297,7 +336,7 @@ def screen(job,ask):
         prompt += (" This is a paper-level intake lead. Read the original paper and merged reports, "
                    "then later primary papers. Name a numbered question, its hypotheses and a decisive "
                    "test. If already answered give the theorem and source. Shortlist only with a "
-                   "precise unresolved claim. Try one small check and label its scope. In human_brief "
+                   "precise unresolved claim. Try to settle the smallest numbered claim that permits an exact computation or counterexample. Record the witness and label its scope. If a later theorem settles it, map its hypotheses to the original question and credit its authors. In human_brief "
                    "explain one place physical intuition would change the next step in plain language.")
         fields += ("evidence_kind",)
         prompt += evidence_instruction()

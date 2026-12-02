@@ -1,4 +1,4 @@
-"""Serialize signed-in research and share a rolling daily budget across lab checkouts."""
+"""Share hosted research slots and a rolling daily budget across lab checkouts."""
 import fcntl
 from contextlib import contextmanager
 from datetime import datetime
@@ -13,6 +13,7 @@ import stat
 import subprocess
 import tempfile
 import time
+from uuid import uuid4
 
 from lab import ROOT, write
 from ops.method_runs import codex_usage
@@ -62,6 +63,10 @@ DAY = 24 * 3600
 MAX_STARTS = 24
 ACTIVE_SECONDS = 24 * 240
 MAX_RUN_SECONDS = 20 * 60
+MAX_PARALLEL = 3
+MIN_RUN_SECONDS = 60
+PARALLEL_RUN_SECONDS = 240
+RESERVATION_GRACE = 30
 
 
 def budget(service, now):
@@ -87,17 +92,38 @@ def budget(service, now):
                 runs.append([latest, 240])
         state = dict(runs=runs, retry_after=0)
     state["runs"] = [row for row in state["runs"] if row[0] > now - DAY]
+    state["pending"] = {key: entry for key, entry in state.get("pending", {}).items()
+                        if entry["expires_at"] > now}
     return state
 
 
+def remaining_seconds(state):
+    return ACTIVE_SECONDS - sum(seconds for _, seconds in state["runs"])
+
+
+def available_slots(state, now):
+    remaining = remaining_seconds(state)
+    if now < state["retry_after"] or remaining < MIN_RUN_SECONDS:
+        return 0
+    return max(0, min(MAX_PARALLEL - len(state["pending"]),
+                      MAX_STARTS - len(state["runs"]),
+                      max(1, remaining // PARALLEL_RUN_SECONDS)))
+
+
+def capacity(service, now):
+    """Return the number of starts currently supported by the slots and budget."""
+    return available_slots(budget(service, now), now)
+
+
 def available_seconds(state, now):
-    runs = state["runs"]
-    remaining = ACTIVE_SECONDS - sum(seconds for _, seconds in runs)
     if now < state["retry_after"]:
         raise ResearchLimit("Hosted provider cooldown is active.")
-    if len(runs) >= MAX_STARTS or remaining < 60:
+    slots = available_slots(state, now)
+    if not slots:
+        if len(state["pending"]) >= MAX_PARALLEL:
+            raise ResearchLimit("All hosted research slots are in use.")
         raise ResearchLimit("Rolling daily research allowance is in use.")
-    return min(remaining, MAX_RUN_SECONDS)
+    return min(MAX_RUN_SECONDS, remaining_seconds(state) // slots)
 
 
 def check_budget(service, now):
@@ -105,32 +131,54 @@ def check_budget(service, now):
 
 
 @contextmanager
-def reservation(service):
+def budget_lock(service):
     with (service / "hosted-hour.lock").open("a") as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError as exc:
-            raise ResearchLimit("A hosted research job is already running.") from exc
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
+@contextmanager
+def reservation(service):
+    path = service / "hosted-budget.json"
+    key = uuid4().hex
+    with budget_lock(service):
         now = time.time()
         state = budget(service, now)
         allowance = available_seconds(state, now)
-        row = [now, allowance]
-        state["runs"].append(row)
-        path = service / "hosted-budget.json"
+        start = now
+        starts = {row[0] for row in state["runs"]}
+        while start in starts:
+            start = math.nextafter(start, math.inf)
+        # Keep legacy two-value rows fully charged while their reservations are open.
+        # An expired lease frees the slot, with its full charge retained for the day.
+        state["runs"].append([start, allowance])
+        state["pending"][key] = dict(start=start, expires_at=now + allowance + RESERVATION_GRACE)
         write(path, state)
         write(service / "hosted-hour.json", {"started_at": now})
-        started = time.monotonic()
-        try:
-            yield allowance
-        except ProviderUsageLimit:
-            state["retry_after"] = time.time() + 3600
-            raise
-        finally:
-            row[1] = min(allowance, math.ceil(time.monotonic() - started))
+
+    started = time.monotonic()
+    cooldown = 0
+    try:
+        yield allowance
+    except ProviderUsageLimit:
+        cooldown = time.time() + 3600
+        raise
+    finally:
+        elapsed = min(allowance, math.ceil(time.monotonic() - started))
+        with budget_lock(service):
+            state = budget(service, time.time())
+            entry = state["pending"].pop(key, None)
+            if entry:
+                for row in state["runs"]:
+                    if row[0] == entry["start"]:
+                        row[1] = elapsed
+                        break
+            state["retry_after"] = max(state["retry_after"], cooldown)
             write(path, state)
 
 
-def generate(prompt, schema, *, problem_id=None, stage=None, notebook=(), sources=False, metrics=None, prior_proof=None, benchmark_receipt=None):
+def generate(prompt, schema, *, problem_id=None, stage=None, notebook=(), sources=False, metrics=None,
+             prior_proof=None, benchmark_receipt=None, task_title=None):
     """Give solvers a disposable workspace; final verification runs separately."""
     model, effort = model_for(problem_id, stage)
     settings = json.loads((SERVICE / "settings.json").read_text())
@@ -218,9 +266,15 @@ def generate(prompt, schema, *, problem_id=None, stage=None, notebook=(), source
                 command, cwd=notebook_dir, env=env, stdin=subprocess.PIPE,
                 stdout=events, stderr=subprocess.PIPE, text=True, start_new_session=True) as proc:
             status = os.environ.get("OO_WORKER_HOSTED_STATUS")
+            status_path = None
             if status:
-                write(Path(status), {"pid":proc.pid, "model":model, "problem":problem_id or "research",
-                                     "stage":stage, "method":(metrics or {}).get("method")})
+                legacy = Path(status)
+                status_path = legacy.with_name(f"{legacy.stem}-{proc.pid}{legacy.suffix}")
+                launched_at = time.time()
+                write(status_path, {"pid": proc.pid, "owner_pid": os.getpid(), "model": model,
+                                    "problem": problem_id or "research", "title": task_title, "stage": stage,
+                                    "method": (metrics or {}).get("method"), "started_at": launched_at,
+                                    "expires_at": launched_at + allowance + RESERVATION_GRACE})
             if metrics is not None:
                 metrics["hosted_invoked"] = True
             try:
@@ -235,8 +289,8 @@ def generate(prompt, schema, *, problem_id=None, stage=None, notebook=(), source
                         metrics["scratch_checkpoint_saved"] = saved
                 raise TimeoutError(f"Hosted research reached its {allowance}-second allowance")
             finally:
-                if status:
-                    Path(status).unlink(missing_ok=True)
+                if status_path is not None:
+                    status_path.unlink(missing_ok=True)
                 if local_lean:
                     saved = lean_loop.save_progress(candidate,original,checkpoint)
                     if metrics is not None:

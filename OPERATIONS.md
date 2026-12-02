@@ -14,7 +14,7 @@ Every independently certified dimension/copy maximum updates the data table in t
 
 ## Hosted reasoning
 
-From the editable checkout, `python3 ops/install.py --hosted` enables signed-in Codex. The worker can start 24 requests and use 96 active model minutes per rolling day. Each request can use up to 20 minutes of the remaining time. Independent review can start as soon as a proposal is ready. Use `--checks-only` to turn off scheduled inference.
+From the editable checkout, `python3 ops/install.py --hosted` enables signed-in Codex. The worker can assign up to three different benchmark problems at once. It can start 24 requests and use 96 active model minutes per rolling day. Each request can use up to 20 minutes of the remaining time. Independent review can start as soon as a proposal is ready. Use `--checks-only` to turn off scheduled inference.
 
 ## Locations
 
