@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20202",
+    "title": "Emergence of Quantum Theories from Classical Probability: Historical Origins, Developments, and Open Problems",
+    "source": "https://doi.org/10.31390/josa.1.4.09",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Emergence of Quantum Theories from Classical Probability: Historical Origins, Developments, and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "35e2bd18ee96d18121ed6dbf0ebf54ab15b26f20",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20097, PHYS-20098, PHYS-20123, PHYS-20125, PHYS-20129 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3543",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Accardi and Lu\u2019s \u00a72.2 asks for a class of probability measures that cannot be made product measures by an invertible linear change of coordinates and that permit explicit calculation of important statistics. The section defines product structure by moment independence and leaves the target statistics unspecified. I tested the following precise reading. There exists a class of laws on \u211d\u00b2 with moments of every order such that, for every law in the class and every A \u2208 GL\u2082(\u211d), the coordinates after applying A are not moment-independent, and for every pair of nonnegative integer exponents the mixed moment has a closed formula. [Original paper, \u00a72.2](https://www.academia.edu/67048144/Emergence_of_Quantum_Theories_from_Classical_Probability_Historical_Origins_Developments_and_Open_Problems)",
+    "significance": "The fourth-moment test distinguishes a rotationally invariant law with independent-looking covariance from a genuine product law. This is the distinction that matters when using \u00a72.2 to look for dependence across degrees of freedom in the associated operator algebra.",
+    "settlement_test": "For the mixed-moment reading, exhibit a class with an all-orders formula and prove failure of moment factorization in every invertible linear basis. Uniform measures on circles of every radius r > 0 provide such a class. To assess the broader source question, first specify which additional statistics or operator quantities must be computed and any required restrictions on the class of laws.",
+    "aliases": "Linear equivalence to a product measure, moment independence in a linear basis, spherical mixed moments, Pizzetti\u2019s formula. The 2021 generalized Jacobi three-diagonal paper and the 2023 fermionic construction are related works. The material inspected did not establish a resolution of \u00a72.2 with a specified stronger tractability requirement. [2021 paper](https://repository.lsu.edu/josa/vol2/iss1/4/) [2023 paper](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=9389&wshow=paper)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://repository.lsu.edu/josa/vol1/iss4/9/\",\"https://www.academia.edu/67048144/Emergence_of_Quantum_Theories_from_Classical_Probability_Historical_Origins_Developments_and_Open_Problems\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/508d6e5/submissions/solutions/PHYS-20202/jakeybakeypants-spec-audit-phys-20202-no-claim-exact-verifier-mismatch.json\",\"https://www.researchgate.net/publication/264496828_On_the_Distributions_of_Norms_of_Spherical_Distributions\",\"https://repository.lsu.edu/josa/vol2/iss1/4/\",\"https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=9389&wshow=paper\"]",
+    "proof_or_witness": "Let (X,Y) be uniform on the unit circle. Odd exponents give zero by reflection. For a,b \u2265 0, the beta integral gives m(a,b) = E[X^(2a)Y^(2b)] = (2a)!(2b)!/[4^(a+b)a!b!(a+b)!]. This is the two-coordinate specialization of the uniform-sphere product-moment formula given by Joarder, Al-Sabah and Omar in \u00a73. The covariance is I/2. If an invertible linear image had moment-independent coordinates, its two rows u,v would be orthogonal by covariance. Rotational invariance then gives a mixed fourth-moment factorization gap of \u2212\u2016u\u2016\u00b2\u2016v\u2016\u00b2/8, which is nonzero. Scaling by r multiplies a moment of total degree k by r^k. Replay the exact check in Python:\n\nfrom fractions import Fraction as F\nfrom math import factorial as f\ndef m(a, b):\n    return F(f(2*a)*f(2*b), 4**(a+b)*f(a)*f(b)*f(a+b))\nprint(m(1,1)-m(1,0)*m(0,1), F(1,4)-F(1,2)**2)\n\nObserved output: `-1/8 0`. The second input is a pair of independent symmetric signs scaled by 1/\u221a2, which has the same covariance and fails the non-product test. The rotation argument supplies the quantifier over all invertible changes of basis. This is a control for the mixed-moment reading. [Published moment formula](https://www.researchgate.net/publication/264496828_On_the_Distributions_of_Norms_of_Spherical_Distributions)",
+    "remaining_obligation": "The paper-level entry needs a specified tractability requirement before a stronger resolution or shortlist is justified. Credit Jakeybakeypants\u2019s open PR #3543 for identifying the catalogue\u2019s missing acceptance predicate. Its examples test the catalogue specification. I could not verify closed or merged work because the repository history queries were inaccessible, so the submission check is incomplete. The computation and its scope are recorded in Progress.txt. [PR #3543](https://github.com/Okidoki9903/unsolved-science/pull/3543)",
+    "human_brief": "Think of a point constrained to move around a ring. Knowing one coordinate\u2019s magnitude fixes the other\u2019s magnitude, even though their covariance vanishes. That suggests testing squared coordinates first. If the intended physics concerns how an interacting system evolves, the next test should specify an operator quantity such as an evolution matrix element that the model must let us calculate.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-02T19:16:31.308563+00:00"
+}
