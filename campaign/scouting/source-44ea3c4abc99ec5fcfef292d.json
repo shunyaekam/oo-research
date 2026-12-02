@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30057",
+    "title": "Multiparty Quantum Key Agreement: Architectures, State-of-the-art, and Open Problems",
+    "source": "http://arxiv.org/abs/2603.03225v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/submissions/solutions/ARXP-30057/phase-shift-lab-spec-audit-arxp-30057.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Multiparty Quantum Key Agreement: Architectures, State-of-the-art, and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30057] Spec audit (arXiv:2603.03225v1): 2603.03225v1, 'Multiparty Quantum Key Agreement: Architectures, State-of-th...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1236",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30057, \u00a7IX-D (Dicke states for MQKA). Mouaji and Al-Kuwari ask for a Dicke-state multiparty quantum key agreement protocol with security and fairness comparable to GHZ- and Bell-based schemes. The review leaves the benchmark and adversary model open. The intake claim fixes a four-user, device-dependent star with a trusted source distributing one qubit of |D\u2084\u00b2\u27e9 to each user per round, authenticated public classical communication, and no auxiliary secret setup beyond authentication. Does there exist a family of protocols with positive asymptotic key rate per distributed state, vanishing honest abort and disagreement probabilities, external secrecy, and equal influence of the four users\u2019 private contributions, while resisting key forcing by any one malicious user? In the honest execution, equal influence means that flipping a contribution bit flips the corresponding agreed key bit for fixed resource-derived mask and other contributions.",
+    "significance": "Balanced Dicke states now have a positive device-independent conference-key result. The unresolved part of this intake claim is whether the resource can also support symmetric contributions and provable resistance to a malicious participant who tries to steer the accepted key.",
+    "settlement_test": "Exhibit a protocol family with \u2113(m) output bits from m distributed states and liminf \u2113(m)/m > 0. Prove honest correctness and vanishing honest abort, the stated contribution rule, and vanishing trace distance from a uniform key independent of the public transcript and an external quantum adversary on honest-user acceptance. For every choice of one corrupted user, every strategy allowed by the trusted-device model, and every target k fixed before the run, prove Pr[all honest users accept and output k] \u2264 2^\u2212\u2113(m) + \u03b5(m), with \u03b5(m) \u2192 0, and bound the probability of inconsistent honest outputs. This test permits abort and measures key forcing per execution. An impossibility proof over the specified protocol class would also settle the claim.",
+    "aliases": "Multipartite or multi-party quantum key agreement, contributory quantum group key agreement, and Dicke-state MQKA. Related literature uses quantum conference key agreement (QCKA or CKA), device-independent conference key agreement (DI-CKA), and multipartite DI-QKD for the shared-secret primitive.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/html/2603.03225v1\",\"https://arxiv.org/abs/2603.03225\",\"https://www.sciencedirect.com/science/article/pii/S1574013726001553\",\"https://github.com/Okidoki9903/unsolved-science/pull/1236\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/54eb6fadbcfe91be45dd7965fd867428c14969ba/submissions/solutions/ARXP-30057/phase-shift-lab-spec-audit-arxp-30057.json\",\"https://arxiv.org/html/2610.41712\",\"https://arxiv.org/abs/2603.00937\",\"https://link.springer.com/article/10.1140/epjqt/s40507-026-00510-1\"]",
+    "proof_or_witness": "Exact four-user control. Expand |D\u2084\u00b2\u27e9 as the six weight-two strings with equal amplitudes. X\u2297X on a chosen pair maps four strings back into the weight-two subspace and maps the other two out. Thus \u27e8X\u1d62X\u2c7c\u27e9 = 4/6 and Pr[X\u1d62 \u2260 X\u2c7c] = (1 \u2212 4/6)/2 = 1/6 for every pair. This falsifies perfect raw agreement from one unreconciled all-X round, even with an ideal source. It reproduces the N = 4 case of Ishihara and Takeoka\u2019s Eq. (3). They prove that for every even N \u2265 4, balanced Dicke states and two-body Bell tests certify an ideal asymptotic DI-CKA rate approaching 1 \u2212 h((N\u22122)/(4(N\u22121))) in their i.i.d. analysis. N = 4 matches the chosen resource. Their entropy bound protects Alice\u2019s raw bit from Eve, and reconciliation aligns the other users with Alice. Their theorem supplies external secrecy and a positive conference-key rate under its hypotheses. The symmetric contribution rule and malicious-participant bound require a further proof. [Ishihara and Takeoka](https://arxiv.org/html/2610.41712)",
+    "remaining_obligation": "Prove the four-user construction or an impossibility bound. The one-round calculation leaves reconciliation and multi-round protocols available. The April 2026 GHZ paper provides a separate fairness construction with a commitment layer and a different entangled resource. Phase-shift-lab\u2019s merged PR #1236 correctly identified the catalogue\u2019s truncated abstract, missing problem specification, and misclassification. Its proposed fix was to extract a self-contained question. It supplied no Dicke-state result. The arXiv record lists only v1, and a Computer Science Review version is indexed. Only the publisher\u2019s indexed abstract was accessible. The direct GitHub directory and PR search were inaccessible, so the catalogue comparison is bounded to the merged report and results discoverable through public indexing. [GHZ construction](https://link.springer.com/article/10.1140/epjqt/s40507-026-00510-1) \u00b7 [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1236) \u00b7 [arXiv history](https://arxiv.org/abs/2603.03225) \u00b7 [Journal record](https://www.sciencedirect.com/science/article/pii/S1574013726001553)",
+    "human_brief": "Even with perfect equipment, two users measuring a four-qubit Dicke state in the same X basis disagree one time in six. That comes from the state itself. Before improving the optics, check how the protocol corrects those disagreements and whether the correction gives one user extra control over the final key.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-02T14:31:07.689452+00:00"
+}
