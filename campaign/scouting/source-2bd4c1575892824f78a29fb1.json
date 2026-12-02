@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20260",
+    "title": "Quantum Phenomena in the Absolute Medium: Interpretations, Derivations, and Open Problem",
+    "source": "https://doi.org/10.5281/zenodo.23286757",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/a8349ec1fdc3ea5bc6c2aee73d6256feadf63ba9/submissions/solutions/PHYS-20260/unbowedgod-spec-audit-screening-high-density-limit.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Quantum Phenomena in the Absolute Medium: Interpretations, Derivations, and Open Problem",
+    "source_intake": true,
+    "upstream_revision": "a8349ec1fdc3ea5bc6c2aee73d6256feadf63ba9",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-20246..PHYS-20276)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/809",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20260, \u00a731(3) of Sreeman Mishu Barua\u2019s accessible author manuscript, asks for a screening profile derived from the interaction between the Absolute Medium topological sector and a matter lattice. Section 21, Eqs. (59)\u2013(60), proposes S(\u03c1) = (a\u2080/\u03bb_cutoff)tanh(\u03c1/\u03c1_crit) and \u03c3_eff = \u03c3\u2080(1\u2212S), with zero screening in vacuum and complete screening at high density. For the algebraic check, take every fixed triple of positive finite scales a\u2080, \u03bb_cutoff, and \u03c1_crit, with \u03c1 \u2265 0 and \u03c3\u2080 > 0. Then S(0) = 0 and the limit as \u03c1/\u03c1_crit \u2192 \u221e is 1 if and only if a\u2080 = \u03bb_cutoff. The derivation request leaves the admissible matter lattices and their coupling unspecified. [Author manuscript](https://www.academia.edu/178695468/Quantum_Phenomena_in_the_Absolute_Medium_Interpretations_Derivations_and_Open_Problems)",
+    "significance": "The high-density normalization determines whether the proposed response cancels the baseline tension, leaves residual tension, or reverses its sign.",
+    "settlement_test": "Specify the topological-sector equations, the matter-lattice coupling, the admissible configurations, and the rule for extracting effective tension. For every density in a declared domain and every configuration in the claimed class, derive the response and establish whether it is a function of density alone. If complete screening is claimed, prove the high-density limit and derive a\u2080 = \u03bb_cutoff if retaining Eq. (60). Two admissible configurations at the same density with different effective tensions would refute a universal density-only law under those hypotheses.",
+    "aliases": "Local density-dependent screening function, AM screening function S(\u03c1), and The Screening Function in \u00a728.1 of Barua\u2019s November 2026 companion. Barua\u2019s earlier nonlinear elastic screening modifier is expressed in terms of dissociative pressure \u03b5 and supplies no verified mapping to this matter-density response. [November companion](https://www.academia.edu/180784273/Quantum_Phenomena_in_the_Absolute_Medium_A_Companion_to_the_GR_vs_AM_Comparison_Elastic_Net_Derivations_the_Emergent_Quantum_of_Action_and_Open_Questions) \u00b7 [Earlier axioms paper](https://www.academia.edu/167835184/The_Irreducible_Eight_Axiom_Core_as_a_Universal_Necessary_and_Sufficient_Axiomatic_Set_The_Foundations_of_Absolute_Medium_Mechanics)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.academia.edu/178695468/Quantum_Phenomena_in_the_Absolute_Medium_Interpretations_Derivations_and_Open_Problems\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/a8349ec1fdc3ea5bc6c2aee73d6256feadf63ba9/submissions/solutions/PHYS-20260/unbowedgod-spec-audit-screening-high-density-limit.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/809\",\"https://www.academia.edu/180784273/Quantum_Phenomena_in_the_Absolute_Medium_A_Companion_to_the_GR_vs_AM_Comparison_Elastic_Net_Derivations_the_Emergent_Quantum_of_Action_and_Open_Questions\",\"https://www.academia.edu/167835184/The_Irreducible_Eight_Axiom_Core_as_a_Universal_Necessary_and_Sufficient_Axiomatic_Set_The_Foundations_of_Absolute_Medium_Mechanics\"]",
+    "proof_or_witness": "Credit unbowedgod\u2019s specification audit, merged in PR #809 on November 30, 2026, for the high-density discrepancy. Write x = \u03c1/\u03c1_crit. Since tanh x = (1\u2212e^(\u22122x))/(1+e^(\u22122x)), the limit of S is a\u2080/\u03bb_cutoff. For an exact finite-density witness, choose a\u2080 = 2\u03bb_cutoff and \u03c1 = \u03c1_crit log 2. Then tanh(log 2) = 3/5, S = 6/5, and \u03c3_eff = \u2212\u03c3\u2080/5. This reproduces the audit\u2019s sign reversal within the proposed formula. Its scope is the ansatz with freely chosen positive scales. [Prior audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/a8349ec1fdc3ea5bc6c2aee73d6256feadf63ba9/submissions/solutions/PHYS-20260/unbowedgod-spec-audit-screening-high-density-limit.json) \u00b7 [Merged PR](https://github.com/Okidoki9903/unsolved-science/pull/809)",
+    "remaining_obligation": "The intake DOI 10.5281/zenodo.23286757 could not be opened directly. The readable author copy identifies itself as 10.5281/zenodo.23287567, and the merged audit cites both records. The exact wording of the intake version remains unverified, and GitHub\u2019s broader submission search was inaccessible. Barua\u2019s November companion \u00a728.1 repeats the ansatz and explicitly leaves the same lattice derivation open. The derivation still needs a specified coupling and response observable before it can be evaluated as a precise mathematical claim. [November companion](https://www.academia.edu/180784273/Quantum_Phenomena_in_the_Absolute_Medium_A_Companion_to_the_GR_vs_AM_Comparison_Elastic_Net_Derivations_the_Emergent_Quantum_of_Action_and_Open_Questions)",
+    "human_brief": "Compare two lattices with the same average density and different arrangements. If the medium\u2019s tension depends on how the matter is packed, density alone cannot predict screening. That would make lattice geometry part of the model before there is any point in fitting a tanh curve.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-02T22:22:59.746726+00:00"
+}
