@@ -1,0 +1,32 @@
+{
+  "lead": {
+    "id": "PHYS-20131",
+    "title": "Open problems in the theory of finite-dimensional integrable systems and related fields",
+    "source": "https://doi.org/10.1016/j.geomphys.2014.07.016",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in the theory of finite-dimensional integrable systems and related fields",
+    "source_intake": true,
+    "upstream_revision": "3924a870f2e90afc335a10e943d37cfaca94fcdc",
+    "open_submission_search": {
+      "matched": 0,
+      "incomplete": false,
+      "recent": []
+    }
+  },
+  "review": {
+    "statement": "Bolsinov, Matveev, Miranda and Tabachnikov, Problem 2.7 (attributed to \u00c1lvaro Pelayo), asks to extend semitoric classification to systems with nondegenerate hyperbolic blocks. The quantifier is over all integrable pairs F=(J,H) on connected symplectic four-manifolds for which J is proper and generates a Hamiltonian circle action, J and H Poisson commute and are generically independent, and all singularities are nondegenerate, with hyperbolic blocks allowed. The survey explicitly points to versions of this question in Rosemann and Sch\u00f6bel. [Problem 2.7](https://arxiv.org/pdf/1804.03737)",
+    "significance": "A classification would determine when two such systems have the same singular Hamiltonian foliation up to symplectic isomorphism preserving the circle momentum. A saddle can split or join connected components of a joint level set, so a classification must account for how those components fit together.",
+    "settlement_test": "Specify admissible invariant data and prove a bijection between those data and the isomorphism classes in the stated category. In particular, prove for every pair of systems that equality of the data is equivalent to a symplectomorphism intertwining J and identifying the foliations up to an admissible reparametrization of H. A pair with identical proposed data and inequivalent foliations would refute that candidate's completeness.",
+    "aliases": "Semitoric classification with hyperbolic blocks, hyperbolic extension of semitoric classification, and the closely related symplectic classification of hypersemitoric systems. Hypersemitoric systems can also have parabolic degeneracies, so the last label covers a broader class.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.sciencedirect.com/science/article/pii/S0393044014001570\",\"https://arxiv.org/pdf/1804.03737\",\"https://arxiv.org/abs/1503.01534\",\"https://arxiv.org/abs/2105.00523\",\"https://arxiv.org/abs/2411.17509\",\"https://github.com/Okidoki9903/unsolved-science/pulls\"]",
+    "proof_or_witness": "Local control only. For J=I and H=xy with symplectic form d\u03b8\u2227dI+dx\u2227dy, the functions commute and the transverse Hamiltonian equations are x\u0307=x and \u1e8f=\u2212y under the convention \u03b9_X\u03c9=dH. The linearization has eigenvalues +1 and \u22121, and the critical level xy=0 consists locally of two crossing axes. This checks the rank-one hyperbolic model. Dullin and Pelayo construct examples with transversally hyperbolic singularities. Hohloch and Palmer prove that every compact connected Hamiltonian circle space in dimension four admits a hypersemitoric extension, allowing parabolic points. Efstathiou, Hohloch and Santos construct an affine invariant for simple hypersemitoric systems in their April 2026 revision. These results establish construction, existence and invariance, respectively. [Dullin\u2013Pelayo](https://arxiv.org/abs/1503.01534) \u00b7 [Hohloch\u2013Palmer](https://arxiv.org/abs/2105.00523) \u00b7 [Efstathiou\u2013Hohloch\u2013Santos](https://arxiv.org/abs/2411.17509)",
+    "remaining_obligation": "The original publisher page exposed the abstract, but full-text access returned HTTP 403. I verified the numbering in the later survey only. The public pull-request index was accessible, while filtered searches and the PHYS-20131 merged-report paths were unavailable. The supplied bounded search had zero matches. The exact original wording and submission overlap therefore remain unverified, and the primary papers consulted establish no complete classification for the stated class.",
+    "human_brief": "Think of a pendulum near its upright position. On one side of the critical energy it swings back and forth, and on the other it can rotate all the way around. That makes the saddle a useful place to start comparing systems. Follow which families of motions meet there and how they reconnect across the critical energy, then check whether the proposed invariant records those connections.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-02T06:27:17.530538+00:00"
+}
