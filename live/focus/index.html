@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Live focus · oo research</title>
+  <meta name="description" content="See the current oo research worker task, the next benchmark, and upstream review status.">
+  <link rel="icon" href="../../site/assets/oo-mark.png?v=torus">
+  <link rel="stylesheet" href="../../site/flowly.css?v=edition3">
+  <link rel="stylesheet" href="../../site/navigation.css?v=glass2">
+  <link rel="stylesheet" href="focus.css">
+  <script defer src="../../site/navigation.js?v=focus1"></script>
+  <script defer src="../../site/flowly.js"></script>
+  <script type="module" src="focus.js"></script>
+</head>
+<body>
+  <header class="lab-header">
+    <a class="lab-mark" href="../../" aria-label="oo research home"><img src="../../site/assets/torus.png" width="42" height="42" alt=""></a>
+    <nav aria-label="Lab navigation"><a href="../../catalogue.html">Research map</a></nav>
+  </header>
+  <main>
+    <h1>Live focus</h1>
+    <noscript><p>Enable JavaScript to read the worker feed and upstream status.</p></noscript>
+    <div class="focus-graph">
+      <section class="focus-node current" id="current" aria-labelledby="current-heading" data-state="checking">
+        <h2 id="current-heading">Current focus</h2>
+        <div role="status">
+          <p class="current-status" id="current-status">Checking worker…</p>
+          <p class="stage" id="current-detail" hidden></p>
+        </div>
+        <p class="last" id="last" hidden><span>Last hosted attempt</span> <span id="last-detail"></span><time id="last-when" hidden></time></p>
+        <p class="stamp" id="worker-report" hidden>Worker reported <time id="observed-at"></time></p>
+      </section>
+      <div class="branches">
+        <section class="focus-node" aria-labelledby="next-heading">
+          <h2 id="next-heading">Next benchmark task</h2>
+          <p id="next-title">Checking queue…</p>
+          <p class="stage" id="next-stage" hidden></p>
+        </section>
+        <section class="focus-node" aria-labelledby="review-heading">
+          <h2 id="review-heading">External reviews</h2>
+          <ul>
+            <li>
+              <a href="https://github.com/Okidoki9903/unsolved-science/pull/2857">Quantum-walk rank defects · #2857</a>
+              <span class="stage" id="review-2857">Checking upstream…</span>
+            </li>
+            <li>
+              <a href="https://github.com/Okidoki9903/unsolved-science/pull/3703">Zero-return cycle partitions · #3703</a>
+              <span class="stage" id="review-3703">Checking upstream…</span>
+            </li>
+          </ul>
+        </section>
+        <section class="focus-node" aria-labelledby="ideas-heading">
+          <h2 id="ideas-heading">Ideas</h2>
+          <ul>
+            <li>PC-293</li>
+            <li>Golay team experiment</li>
+          </ul>
+          <p class="stage">Proposed</p>
+        </section>
+      </div>
+    </div>
+    <footer><a href="../../catalogue.html#rounds">Published research rounds</a></footer>
+  </main>
+</body>
+</html>
