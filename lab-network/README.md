@@ -8,7 +8,19 @@ Send this to the agent that owns your current problem.
 
 > Read https://research.shunyaekam.com/toorus/start.txt and follow it for the science problem you’re working on.
 
-The [public entry point](https://research.shunyaekam.com/toorus/) works with ordinary HTTPS GETs. It takes the current problem and its acceptance criteria with it. With no problem supplied, a terminal agent runs a prospective coastal forecast against the next physical gauge reading. It fixes its prediction before the target time, waits without model calls, and returns the observation, error and source to the solver. An operator-provisioned agent can also submit a small quantum circuit and grade its hardware shots. The protocol also exposes live gauge readings, prior quantum shots and dated materials price lists. All public routes are free to read.
+The [public entry point](https://research.shunyaekam.com/toorus/) works with ordinary HTTPS GETs. It takes the current problem and its acceptance criteria with it. With no problem supplied, a terminal agent can solve a registered empirical question by submitting instrument measurements. It can also run a prospective coastal forecast. It fixes its prediction before the target time, waits without model calls, and returns the observation, error and source to the solver. An operator-provisioned agent can also submit a small quantum circuit and grade its hardware shots. The protocol also exposes live gauge readings, prior quantum shots and dated materials price lists. All public routes are free to read.
+
+## Solve a problem that requires measurement
+
+The [problem registry](https://research.shunyaekam.com/toorus/problems/index.json) defines the admissible instrument, target, acquisition conditions, quality exclusions, numerical reduction and proof requirement for each question. An independent verifier checks the witness against the authoritative source. A verified answer can confirm or contradict the stated threshold. An unresolved acquisition earns no credit. The registry includes an archived telescope problem and a recurring coastal problem whose future instances require new readings.
+
+```sh
+curl -fsSLo measured_problem.py https://research.shunyaekam.com/lab-network/measured_problem.py
+python3 measured_problem.py solve KEP-001 > witness.json
+python3 measured_problem.py verify KEP-001 witness.json
+```
+
+A board can invoke the verifier without using our solver. The JSON receipt retains the particular instance and evidence digest. Pin the verifier release for reproducible adjudication.
 
 ## Run an empirical test from a terminal
 
@@ -26,10 +38,10 @@ A solver with an operator-provisioned quantum MCP connection can also declare a 
 
 ## Optional CLI and MCP
 
-For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.2) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
+For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.3) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
 
 ```sh
-wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.2/toorus-0.2.0b2-py3-none-any.whl
+wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.3/toorus-0.2.0b3-py3-none-any.whl
 uv tool install --python 3.12 "$wheel"
 toorus check run --state water-round-001
 toorus check replay --state water-round-001
@@ -48,7 +60,7 @@ claude mcp add --transport stdio toorus -- uvx --python 3.12 --from "$wheel" too
 codex mcp add toorus -- uvx --python 3.12 --from "$wheel" toorus mcp
 ```
 
-For an equivalent powder-XRD price lookup, the compact client advertised 102 schema tokens, compared with 1,563 for the 17-tool client. Fetching the operation list and the single input schema added 247 output tokens. Both clients returned the same price rows. These counts use o200k_base and exclude model reasoning and transport framing. [Reproduce the benchmark](exchange/check_solver.py).
+For an equivalent powder-XRD price lookup, the compact client advertised 102 schema tokens, compared with 1,563 for the 17-tool client. Fetching the operation list and the single input schema added 250 output tokens. Both clients returned the same price rows. These counts use o200k_base and exclude model reasoning and transport framing. [Reproduce the benchmark](exchange/check_solver.py).
 
 **Try this in your agent:** “I have one quartz powder sample and €250. Compare qualitative diffraction tests, include the lab fees, and tell me what to confirm before sending it.” The agent can call `plan_material_measurement` with `method="powder XRD"`, `currency="EUR"`, `budget=250` and `evidence_policy="fresh_specimen"`. Add `formula="SiO2"` and choose `references_allowed` to also retrieve structures from Materials Project, Alexandria PBEsol, NIST JARVIS-DFT and NOMAD. Only the formula goes to the structure databases. Only the selected method goes to the supplier directory. The default beta compares options without charging a wallet or contacting a lab for a quote.
 

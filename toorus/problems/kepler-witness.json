@@ -1,0 +1,148 @@
+{
+  "version": "toorus-measurement/1",
+  "problem": "KEP-001",
+  "answer": {
+    "median_depth_ppm": 13057.0,
+    "exceeded_one_percent": true
+  },
+  "evidence": {
+    "kind": "archived_telescope_photometry",
+    "instrument": "Kepler",
+    "target": "KIC 11446443",
+    "quarter": 1,
+    "source": "https://archive.stsci.edu/missions/kepler/lightcurves/0114/011446443/kplr011446443-2009166043257_llc.fits",
+    "file_sha256": "10bfca91bdd928deda2e638de7a27cdc940b879452408a96b5be6146944639e9",
+    "events": [
+      {
+        "cycle": 4,
+        "counts": [
+          3,
+          2,
+          3
+        ],
+        "depth_ppm": 13405
+      },
+      {
+        "cycle": 5,
+        "counts": [
+          2,
+          2,
+          3
+        ],
+        "depth_ppm": 13341
+      },
+      {
+        "cycle": 6,
+        "counts": [
+          3,
+          2,
+          3
+        ],
+        "depth_ppm": 13069
+      },
+      {
+        "cycle": 7,
+        "counts": [
+          4,
+          3,
+          3
+        ],
+        "depth_ppm": 11380
+      },
+      {
+        "cycle": 8,
+        "counts": [
+          3,
+          3,
+          2
+        ],
+        "depth_ppm": 10543
+      },
+      {
+        "cycle": 9,
+        "counts": [
+          3,
+          3,
+          3
+        ],
+        "depth_ppm": 9566
+      },
+      {
+        "cycle": 10,
+        "counts": [
+          3,
+          3,
+          2
+        ],
+        "depth_ppm": 10594
+      },
+      {
+        "cycle": 11,
+        "counts": [
+          3,
+          3,
+          3
+        ],
+        "depth_ppm": 11421
+      },
+      {
+        "cycle": 12,
+        "counts": [
+          2,
+          2,
+          4
+        ],
+        "depth_ppm": 13045
+      },
+      {
+        "cycle": 13,
+        "counts": [
+          2,
+          2,
+          3
+        ],
+        "depth_ppm": 13219
+      },
+      {
+        "cycle": 14,
+        "counts": [
+          3,
+          2,
+          3
+        ],
+        "depth_ppm": 13309
+      },
+      {
+        "cycle": 15,
+        "counts": [
+          3,
+          2,
+          3
+        ],
+        "depth_ppm": 13326
+      },
+      {
+        "cycle": 16,
+        "counts": [
+          2,
+          2,
+          3
+        ],
+        "depth_ppm": 13148
+      },
+      {
+        "cycle": 17,
+        "counts": [
+          3,
+          2,
+          2
+        ],
+        "depth_ppm": 12871
+      }
+    ],
+    "event_range_ppm": [
+      9566,
+      13405
+    ]
+  }
+}

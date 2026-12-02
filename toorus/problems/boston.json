@@ -1,0 +1,9 @@
+{
+  "family":"SEA-001","version":"toorus-measurement/1","question":"At the registered Boston Harbor station and instant, what was the reported water-level departure from the astronomical tide prediction in millimetres, and did it reach +100 mm?",
+  "tracking":"https://github.com/shunyaekam/oo-research/issues/32","instance":"SEA-001@YYYYMMDDTHHMMZ","grid":"Every six minutes beginning 2026-12-02 01:54 UTC. Each future instance requires its own new reading; a completed instance can subsequently be replayed.",
+  "admissible_evidence":{"mode":"time-specific physical measurement","instrument":"NOAA CO-OPS station 8443970","provider":"https://api.tidesandcurrents.noaa.gov/api/prod/","products":["water_level","predictions with six-minute interval"],"units":"metric; datum MLLW; GMT","quality":"Require exact target instant, correct station, preliminary or verified quality (p or v) and four zero instrument flags."},
+  "reduction":"Convert both levels from metres to integer mm. Report the signed difference observed minus predicted. The threshold is inclusive. A below-threshold measurement can be a verified solution.",
+  "witness":"Submit both source URLs, the original JSON rows and SHA-256 of each canonical row (sorted keys, compact JSON, UTF-8), plus station, time, units, answer and classification. The verifier builds the URLs itself and re-fetches both products.",
+  "availability":"Before sampling, pending. After sampling, missing or flagged records remain unresolved. A revision to preliminary data requires a new verification; prior results identify the exact rows they used.",
+  "scope":"This is the reported station departure at one instant. Its threshold classifies the stated reading and does not establish a sustained flood event."
+}

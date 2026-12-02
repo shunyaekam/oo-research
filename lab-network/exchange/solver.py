@@ -18,7 +18,8 @@ from agent import server as operations
 BASE = "https://research.shunyaekam.com/toorus/"
 START = {
     "toorus": BASE,
-    "default": BASE + "routes/physical-check.json",
+    "default": BASE + "problems/index.json",
+    "find_problem": {"action": "measurement_problem", "args": {"operation": "list"}},
     "active_experiment": BASE + "routes/quantum-check.json",
     "start_test": {
         "action": "physical_check",
@@ -35,6 +36,18 @@ START = {
     "discover": "Use list for operation names; describe with {name} for one input schema.",
 }
 compact = FastMCP("toorus", website_url=BASE)
+
+
+@operations.tool()
+def measurement_problem(
+    operation: Literal["list", "describe", "solve", "verify"] = "list",
+    problem: str = "",
+    submission: dict | None = None,
+) -> dict:
+    """Find measurement-required science problems, produce a witness or independently verify one against instrument data."""
+    from toorus.measured_problem import handle
+
+    return handle(operation, problem, submission)
 
 
 @operations.tool()

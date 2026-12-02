@@ -58,6 +58,10 @@ async def execute(ns):
 
 
 def main():
+    if sys.argv[1:2] == ["problems"]:
+        from .measured_problem import main as problems
+
+        sys.exit(problems(sys.argv[2:]))
     if sys.argv[1:2] in (["check"], ["quantum-check"]):
         if sys.argv[1] == "check":
             from .physical_check import main as check

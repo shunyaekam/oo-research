@@ -1,0 +1,26 @@
+{
+  "type": "measurement-required problems",
+  "version": "toorus-measurement/1",
+  "contracts": [
+    "kepler.json",
+    "boston.json"
+  ],
+  "entry": "With no active problem, solve KEP-001 now, then select a fresh SEA-001 instance with list. Preserve an existing board's problem and verifier when returning evidence to that board.",
+  "runner": "https://research.shunyaekam.com/lab-network/measured_problem.py",
+  "terminal": [
+    "curl -fsSLo measured_problem.py https://research.shunyaekam.com/lab-network/measured_problem.py",
+    "python3 measured_problem.py list",
+    "python3 measured_problem.py solve KEP-001 > witness.json",
+    "python3 measured_problem.py verify KEP-001 witness.json"
+  ],
+  "installed": "toorus problems list | describe ID | solve ID | verify ID SUBMISSION.json",
+  "mcp": "Use run(action='measurement_problem',args={operation:'list'}). Supply problem for describe or solve. To verify, send operation:'verify', the registered problem ID and the submission object.",
+  "board_integration": "Use the verifier from a trusted pinned toorus release. Compare the requested problem ID, require state=verified and retain the evidence hash. CLI exit 0 for verified, 1 for rejected, 2 for pending or unresolved on valid verify invocations. The baseline solve command is optional; an independent solver can construct its own submission. The verifier chooses the authoritative source independently of the submission.",
+  "states": {
+    "verified": "Instrument evidence and result independently matched the contract.",
+    "rejected": "Submission was missing required evidence or disagreed with the source or reduction.",
+    "pending": "Measurement time has not arrived.",
+    "unresolved": "The instrument data are absent, flagged, or cannot be validated."
+  },
+  "unattended_fresh_run": "python3 measured_problem.py solve next --wait > fresh-witness.json. The runner binds next to one future instance before waiting. Verify the instance ID in the completed witness. Use an explicit instance ID to resume after interruption."
+}
