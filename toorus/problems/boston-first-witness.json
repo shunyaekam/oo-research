@@ -1,0 +1,33 @@
+{
+  "version": "toorus-measurement/1",
+  "problem": "SEA-001@20261202T0154Z",
+  "answer": {
+    "departure_mm": 80,
+    "reached_plus_100_mm": false
+  },
+  "evidence": {
+    "kind": "slot_specific_gauge_observation",
+    "instrument": "NOAA 8443970",
+    "target_utc": "2026-12-02T01:54:00+00:00",
+    "unit": "mm above local MLLW",
+    "measurement": {
+      "source": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8443970&product=water_level&datum=MLLW&units=metric&time_zone=gmt&format=json&begin_date=20261202+01%3A54&end_date=20261202+01%3A54",
+      "row": {
+        "t": "2026-12-02 01:54",
+        "v": "1.077",
+        "s": "0.016",
+        "f": "0,0,0,0",
+        "q": "p"
+      },
+      "row_sha256": "81359f5bcd4d081d3c5731033200dfd6851323039985fa034a57a4d3bf384761"
+    },
+    "astronomical_reference": {
+      "source": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8443970&product=predictions&datum=MLLW&units=metric&time_zone=gmt&format=json&begin_date=20261202+01%3A48&end_date=20261202+02%3A00&interval=6",
+      "row": {
+        "t": "2026-12-02 01:54",
+        "v": "0.997"
+      },
+      "row_sha256": "a436614af57d01920505f96329b984d71b22f2d8c937a3460c4c3bc37e50d6ef"
+    }
+  }
+}

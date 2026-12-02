@@ -22,5 +22,13 @@
     "pending": "Measurement time has not arrived.",
     "unresolved": "The instrument data are absent, flagged, or cannot be validated."
   },
-  "unattended_fresh_run": "python3 measured_problem.py solve next --wait > fresh-witness.json. The runner binds next to one future instance before waiting. Verify the instance ID in the completed witness. Use an explicit instance ID to resume after interruption."
+  "unattended_fresh_run": "python3 measured_problem.py solve next --wait > fresh-witness.json. The runner binds next to one future instance before waiting. Verify the instance ID in the completed witness. Use an explicit instance ID to resume after interruption.",
+  "reference_submissions": {
+    "KEP-001": "kepler-witness.json",
+    "SEA-001@20261202T0154Z": "boston-first-witness.json"
+  },
+  "verification_receipts": {
+    "KEP-001": "kepler-verification.json",
+    "SEA-001@20261202T0154Z": "boston-first-verification.json"
+  }
 }

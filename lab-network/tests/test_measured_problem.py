@@ -20,6 +20,7 @@ class MeasurementContractTest(unittest.TestCase):
         assert url.startswith(m.COOPS) and query["station"] == ["8443970"]
         row = {"t": "2026-12-02 01:54", "v": "1.000"}
         if query["product"] == ["predictions"]:
+            assert query["begin_date"] < query["end_date"]
             return m.encoded({"predictions": [row]})
         return m.encoded(
             {

@@ -23,7 +23,7 @@ FIRST = datetime(2026, 12, 2, 1, 54, tzinfo=timezone.utc)
 FORMAT = "%Y%m%dT%H%MZ"
 VERSION = "toorus-measurement/1"
 BASE = "https://research.shunyaekam.com/toorus/problems/"
-VERIFIER = "https://github.com/shunyaekam/oo-research/blob/toorus-v0.2.0-beta.3/lab-network/measured_problem.py"
+VERIFIER = "https://github.com/shunyaekam/oo-research/blob/toorus-v0.2.0-beta.4/lab-network/measured_problem.py"
 KEPLER = "KEP-001"
 SEA = "SEA-001"
 
@@ -127,7 +127,10 @@ def noaa_row(load, product, t):
         end_date=date,
     )
     if product == "predictions":
+        # NOAA predictions return no rows for a zero-duration minute window.
         query["interval"] = "6"
+        query["begin_date"] = (t - timedelta(minutes=6)).strftime("%Y%m%d %H:%M")
+        query["end_date"] = (t + timedelta(minutes=6)).strftime("%Y%m%d %H:%M")
     source = COOPS + urlencode(query)
     doc = json.loads(load(source))
     obs = product == "water_level"
