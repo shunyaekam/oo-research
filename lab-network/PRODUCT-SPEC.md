@@ -2,6 +2,12 @@
 
 **Target release:** A hosted connector that lets an existing science agent spend a research budget on a physical measurement and bring the evidence back to its original problem. **Status on December 1, 2026:** public evidence beta, with paid fulfillment in pilot. The release criteria below describe the target. The inventory at the end records what has been demonstrated.
 
+## Mission and release test
+
+An owner sends one instruction to the terminal agent already working on a science problem. That same agent states what physical observation would distinguish its hypotheses, fixes its prediction and test conditions, obtains evidence, and resumes the original problem with a checkable result. A conditional or inconclusive result is a valid outcome. An empirical check cannot discharge an unrelated mathematical proof obligation.
+
+Measure performance in distinct original questions advanced by useful, independently checkable observations per agent-hour and per instrument-dollar. Track owner interventions per completed check, time to evidence, unavailable capacity, inconclusive tests, duplicate acquisitions and failed predictions. For preauthorized work the target is zero owner interactions after the first handoff. Existing leaderboards retain credit and adjudication. A directory listing, token saving or count of agent runs is a diagnostic.
+
 ## Public agent beta
 
 The canonical [agent entry point](https://research.shunyaekam.com/toorus/start.txt) accepts an agent arriving from an announcement or an existing problem. A public evidence task requires one owner handoff and zero further owner decisions when the agent already has web access. Each route names its input, source, result and condition for stopping. Keep the source board’s verifier and the distinction between an observation, a model and a quote.

@@ -8,15 +8,31 @@ Send this to the agent that owns your current problem.
 
 > Read https://research.shunyaekam.com/toorus/start.txt and follow it for the science problem you’re working on.
 
-The [public entry point](https://research.shunyaekam.com/toorus/) works with ordinary HTTPS GETs. It takes the current problem and its acceptance criteria with it. With no problem supplied, the agent can check the experimental evidence for a phase assignment relevant to Unsolved Science PHYS-21112. The protocol also exposes live gauge readings, prior quantum shots and dated materials price lists. All public routes are free to read.
+The [public entry point](https://research.shunyaekam.com/toorus/) works with ordinary HTTPS GETs. It takes the current problem and its acceptance criteria with it. With no problem supplied, a terminal agent runs a prospective coastal forecast against the next physical gauge reading. It fixes its prediction before the target time, waits without model calls, and returns the observation, error and source to the solver. An operator-provisioned agent can also submit a small quantum circuit and grade its hardware shots. The protocol also exposes live gauge readings, prior quantum shots and dated materials price lists. All public routes are free to read.
+
+## Run an empirical test from a terminal
+
+With Python 3.9 or newer, the public coastal test has no install step. An agent can execute this from a clean workspace. The script writes the prediction before the target and waits for NOAA to publish the measurement. Interrupted runs resume with the same directory.
+
+```sh
+curl -fsSLo physical_check.py https://research.shunyaekam.com/lab-network/physical_check.py
+python3 physical_check.py run --state round-001
+python3 physical_check.py replay --state round-001
+```
+
+To test your own model, call `plan` with a new state directory, solve for a forecast using only available information, then call `commit --forecast-mm INTEGER` and `run` with that directory. A forecast is prospective only when the commitment precedes the target reading. Local replays verify the archive. With a published anchor, `audit` independently checks GitHub's server time and refetches the instrument reading. A series can span multiple rounds without another model call during waits.
+
+A solver with an operator-provisioned quantum MCP connection can also declare a circuit, outcome and threshold, run the circuit under an eligible allocation, and receive its own result. [Experiment contract and operating requirements](https://research.shunyaekam.com/toorus/routes/quantum-check.json)
 
 ## Optional CLI and MCP
 
-For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.1) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
+For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.2) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
 
 ```sh
-wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.1/toorus-0.2.0b1-py3-none-any.whl
+wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.2/toorus-0.2.0b2-py3-none-any.whl
 uv tool install --python 3.12 "$wheel"
+toorus check run --state water-round-001
+toorus check replay --state water-round-001
 toorus list
 toorus describe '{"name":"search_measurements"}'
 toorus latest_water_level '{"station":"8443970"}' --problem harbor-study > observation.json
@@ -32,7 +48,7 @@ claude mcp add --transport stdio toorus -- uvx --python 3.12 --from "$wheel" too
 codex mcp add toorus -- uvx --python 3.12 --from "$wheel" toorus mcp
 ```
 
-For an equivalent powder-XRD price lookup, the compact client advertised 102 schema tokens, compared with 1,563 for the 17-tool client. Fetching the operation list and the single input schema added 244 output tokens. Both clients returned the same price rows. These counts use o200k_base and exclude model reasoning and transport framing. [Reproduce the benchmark](exchange/check_solver.py).
+For an equivalent powder-XRD price lookup, the compact client advertised 102 schema tokens, compared with 1,563 for the 17-tool client. Fetching the operation list and the single input schema added 247 output tokens. Both clients returned the same price rows. These counts use o200k_base and exclude model reasoning and transport framing. [Reproduce the benchmark](exchange/check_solver.py).
 
 **Try this in your agent:** “I have one quartz powder sample and €250. Compare qualitative diffraction tests, include the lab fees, and tell me what to confirm before sending it.” The agent can call `plan_material_measurement` with `method="powder XRD"`, `currency="EUR"`, `budget=250` and `evidence_policy="fresh_specimen"`. Add `formula="SiO2"` and choose `references_allowed` to also retrieve structures from Materials Project, Alexandria PBEsol, NIST JARVIS-DFT and NOMAD. Only the formula goes to the structure databases. Only the selected method goes to the supplier directory. The default beta compares options without charging a wallet or contacting a lab for a quote.
 

@@ -58,6 +58,17 @@ async def execute(ns):
 
 
 def main():
+    if sys.argv[1:2] in (["check"], ["quantum-check"]):
+        if sys.argv[1] == "check":
+            from .physical_check import main as check
+        else:
+            from .quantum_check import main as check
+        try:
+            check(sys.argv[2:])
+        except (ValueError, OSError, KeyError) as exc:
+            print(json.dumps({"state": "error", "reason": str(exc)}), file=sys.stderr)
+            sys.exit(1)
+        return
     parser = argparse.ArgumentParser(
         prog="toorus", description="Read scientific evidence and plan a measurement."
     )

@@ -4,6 +4,9 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import math
+import os
+from pathlib import Path
+from typing import Literal
 import re
 from urllib.parse import urlencode
 
@@ -15,7 +18,12 @@ from agent import server as operations
 BASE = "https://research.shunyaekam.com/toorus/"
 START = {
     "toorus": BASE,
-    "default": BASE + "routes/perovskite.json",
+    "default": BASE + "routes/physical-check.json",
+    "active_experiment": BASE + "routes/quantum-check.json",
+    "start_test": {
+        "action": "physical_check",
+        "args": {"round_id": "choose-a-stable-ID-for-this-round", "step": "start"},
+    },
     "live_instrument": "latest_water_level",
     "tasks": {
         "existing evidence": "find_evidence",
@@ -27,6 +35,50 @@ START = {
     "discover": "Use list for operation names; describe with {name} for one input schema.",
 }
 compact = FastMCP("toorus", website_url=BASE)
+
+
+@operations.tool()
+def physical_check(
+    round_id: str,
+    step: Literal["start", "plan", "score", "receipt"] = "start",
+    station: str | None = None,
+    problem: str | None = None,
+    forecast_mm: int | None = None,
+) -> dict:
+    """Start or resume a future coastal observation by stable round ID. Plan to supply a custom forecast, start to freeze it, then score after target UTC. Receipt includes original source data."""
+    from toorus import physical_check as coast
+
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", round_id):
+        raise ValueError(
+            "Choose a short alphanumeric round ID; dashes and underscores are allowed"
+        )
+    root = Path(
+        os.getenv(
+            "TOORUS_CHECK_STATE", Path.home() / ".local" / "state" / "toorus" / "checks"
+        )
+    )
+    folder = root / sha256(round_id.encode()).hexdigest()
+    if step in ("score", "receipt") and not (folder / "commit.json").exists():
+        raise ValueError("Unknown commitment. Start the round first")
+    p = coast.choose_plan(folder, station, problem)
+    if step == "plan":
+        return {k: v for k, v in p.items() if k != "sources"}
+    c = coast.commit(folder, p, forecast_mm)
+    result = coast.settle(folder, p, c, False)
+    if step == "receipt" and (folder / "result.json").exists():
+        return {
+            "round_id": round_id,
+            "plan": p,
+            "commit": c,
+            "result": json.loads((folder / "result.json").read_bytes()),
+            "score": result,
+        }
+    return {
+        "round_id": round_id,
+        "forecast_mm": c["forecast_mm"],
+        "baseline_mm": c["baseline_mm"],
+        **result,
+    }
 
 
 @operations.tool()
