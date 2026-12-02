@@ -42,10 +42,10 @@ A solver with an operator-provisioned quantum MCP connection can also declare a 
 
 ## Optional CLI and MCP
 
-For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.6) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
+For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.7) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
 
 ```sh
-wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.6/toorus-0.2.0b6-py3-none-any.whl
+wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.7/toorus-0.2.0b7-py3-none-any.whl
 uv tool install --python 3.12 "$wheel"
 toorus check run --state water-round-001
 toorus check replay --state water-round-001

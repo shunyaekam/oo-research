@@ -1,0 +1,16 @@
+{
+  "chart": "https://x.com/Dia_konos/status/2127281967079031288",
+  "promise": "https://x.com/shunyaekam/status/2127284950907117873",
+  "acquisition": "Existing measured data from papers. These checks reproduce bounded observations.",
+  "questions": [
+    "battery",
+    "atmosphere",
+    "galaxy"
+  ],
+  "runner": "https://research.shunyaekam.com/lab-network/evidence/chart_checks.py",
+  "run": "python3 chart_checks.py all",
+  "tool": "check_paper_measurement",
+  "results": "results.json",
+  "providers": "provider-checks.json",
+  "scope": "The battery prediction was fixed after checking the middle slice and before accessing the quarter slices. All are from the same post-cycling specimen."
+}

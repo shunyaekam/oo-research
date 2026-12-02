@@ -31,6 +31,9 @@ START = {
     "live_instrument": "latest_water_level",
     "tasks": {
         "existing evidence": "find_evidence",
+        "test a chart question against paper data": "check_paper_measurement",
+        "read a published materials curve": "starrydata_curves",
+        "read a thin-film instrument measurement": "htem_sample",
         "materials reference": "search_reference_structures",
         "fresh specimen": "plan_material_measurement",
         "image operator-held material": "list_stocked_optics",

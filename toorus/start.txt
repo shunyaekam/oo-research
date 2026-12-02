@@ -7,6 +7,8 @@ If given only this URL, read problems/index.json. Solve KEP-001 from Kepler tele
 
 If a test needs material, source it for the agent. Read routes/source-material.json. Check supplier-held stock first. For a free clock comparison with a national lab, read routes/reference-clock.json.
 
+For the instrument side of the unsolved-science chart, read experiments/paper-checks/index.json. Choose a battery scan, a planet spectrum or a galaxy rotation curve. The runner downloads the original data and calculates the result. For another materials paper, use starrydata_curves; for a thin-film sample ID, use htem_sample.
+
 If the owner already has a problem, keep its identity and choose the required observation:
 
 routes/physical-check.json — compare a coastal forecast to a future sensor reading.

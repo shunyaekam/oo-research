@@ -1,0 +1,189 @@
+{
+  "battery": {
+    "question": "What fraction of the middle X-ray slice did the authors label as dendrites or other lithium deposits?",
+    "dataset": "https://doi.org/10.6078/D1FM8J",
+    "paper": "https://doi.org/10.3390/jimaging9060111",
+    "slice_index_zero_based": 1924,
+    "pixels": 704140,
+    "mask_values": [
+      0,
+      1
+    ],
+    "labelled_pixels": 22157,
+    "labelled_percent": 3.1467,
+    "mean_grayscale_inside": 204.57,
+    "mean_grayscale_outside": 122.93,
+    "files": [
+      {
+        "file": "vol_8_bit_240_gray_scale_RoI.tif",
+        "source": "https://zenodo.org/records/7775918/files/vol_8_bit_240_gray_scale_RoI.tif",
+        "byte_range": [
+          1354765664,
+          1355469803
+        ],
+        "slice_sha256": "db321514d667a5697b38654575163669b53192b83ba9125b884ba88f98323b3c"
+      },
+      {
+        "file": "pred_vol_tnet_more_data_240_dend_only.tif",
+        "source": "https://zenodo.org/records/7775918/files/pred_vol_tnet_more_data_240_dend_only.tif",
+        "byte_range": [
+          1354765664,
+          1355469803
+        ],
+        "slice_sha256": "7ed64035c2b71fc4d4ed97e897ccb7ebd9689033fa5e3f9cc84a4b4351f0f188"
+      }
+    ],
+    "held_out_prediction": "Both quarter slices are within one percentage point of the middle slice",
+    "held_out": [
+      {
+        "index": 962,
+        "labelled_pixels": 22441,
+        "labelled_percent": 3.187,
+        "within_one_percentage_point": true,
+        "evidence": {
+          "file": "pred_vol_tnet_more_data_240_dend_only.tif",
+          "source": "https://zenodo.org/records/7775918/files/pred_vol_tnet_more_data_240_dend_only.tif",
+          "byte_range": [
+            677382984,
+            678087123
+          ],
+          "slice_sha256": "3d8c7a6cb195f541d7c477bd683fdd3fc4f7241a4c45676f92de7f757bc9814e"
+        }
+      },
+      {
+        "index": 2886,
+        "labelled_pixels": 22871,
+        "labelled_percent": 3.2481,
+        "within_one_percentage_point": true,
+        "evidence": {
+          "file": "pred_vol_tnet_more_data_240_dend_only.tif",
+          "source": "https://zenodo.org/records/7775918/files/pred_vol_tnet_more_data_240_dend_only.tif",
+          "byte_range": [
+            2032148344,
+            2032852483
+          ],
+          "slice_sha256": "fef2a2febf5c6e4f0bab462e282548d0bfe29923ffa0a3c9df7a4989594b9044"
+        }
+      }
+    ],
+    "prediction_matched": true,
+    "scope": "Three slices of one post-cycling cell. The central image is measured; the deposit mask is a model prediction. This cannot separate dendrites from other deposits or estimate growth rate."
+  },
+  "atmosphere": {
+    "question": "Does WASP-39b block more light around 4.3 micrometres than in the two flanking windows?",
+    "paper": "https://doi.org/10.1038/s41586-022-05269-w",
+    "archive": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-022-05269-w/MediaObjects/41586_2022_5269_MOESM1_ESM.zip",
+    "sha256": "a79be00b58e4fb04fc309375e64a9e065bb7ba9d12591b60177e8cbcccdccc1f",
+    "windows_micrometres": [
+      [
+        4.2,
+        4.45
+      ],
+      [
+        3.95,
+        4.1
+      ],
+      [
+        4.55,
+        4.7
+      ]
+    ],
+    "reductions": {
+      "FIREFLY": {
+        "excess_ppm": 1009.6,
+        "nominal_error_ppm": 57.9,
+        "bins": [
+          9,
+          8,
+          6
+        ]
+      },
+      "EUREKA": {
+        "excess_ppm": 983.5,
+        "nominal_error_ppm": 56.5,
+        "bins": [
+          10,
+          6,
+          6
+        ]
+      },
+      "TSHIRT": {
+        "excess_ppm": 925.0,
+        "nominal_error_ppm": 65.0,
+        "bins": [
+          7,
+          4,
+          5
+        ]
+      },
+      "TIBERIUS": {
+        "excess_ppm": 964.9,
+        "nominal_error_ppm": 70.9,
+        "bins": [
+          23,
+          15,
+          12
+        ]
+      }
+    },
+    "model_window_contrasts_ppm": {
+      "ScCHIMERA_MODEL": 924.6,
+      "ScCHIMERA_MODEL_noCO2": -6.1
+    },
+    "scope": "Four reductions of one transit. Published model contrasts use their native grids. This descriptive comparison is not an independent detection significance or abundance estimate."
+  },
+  "galaxy": {
+    "question": "Can the published gas and stellar mass model reproduce the outer rotation of NGC 3198?",
+    "paper": "https://doi.org/10.3847/0004-6256/152/6/157",
+    "archive": "https://astroweb.case.edu/SPARC/Rotmod_LTG.zip",
+    "sha256": "0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588",
+    "outer_radius_rule": "r >= 0.75 times maximum tabulated radius",
+    "model": "Newtonian circular speeds, 3.6-micron disk M/L 0.5 and bulge M/L 0.7 in solar units",
+    "points": [
+      {
+        "radius_kpc": 34.06,
+        "observed_km_s": 148.0,
+        "reported_error_km_s": 2.0,
+        "baryonic_km_s": 67.25,
+        "gap_km_s": 80.75
+      },
+      {
+        "radius_kpc": 36.12,
+        "observed_km_s": 148.0,
+        "reported_error_km_s": 2.0,
+        "baryonic_km_s": 66.79,
+        "gap_km_s": 81.21
+      },
+      {
+        "radius_kpc": 38.19,
+        "observed_km_s": 149.0,
+        "reported_error_km_s": 2.0,
+        "baryonic_km_s": 66.35,
+        "gap_km_s": 82.65
+      },
+      {
+        "radius_kpc": 40.1,
+        "observed_km_s": 150.0,
+        "reported_error_km_s": 2.0,
+        "baryonic_km_s": 66.0,
+        "gap_km_s": 84.0
+      },
+      {
+        "radius_kpc": 42.17,
+        "observed_km_s": 150.0,
+        "reported_error_km_s": 3.0,
+        "baryonic_km_s": 66.22,
+        "gap_km_s": 83.78
+      },
+      {
+        "radius_kpc": 44.08,
+        "observed_km_s": 149.0,
+        "reported_error_km_s": 3.0,
+        "baryonic_km_s": 64.71,
+        "gap_km_s": 84.29
+      }
+    ],
+    "median_gap_km_s": 83.2,
+    "scope": "Test of these fixed baryonic mass, distance and inclination assumptions. Velocity errors alone omit mass-model uncertainty and cannot identify a dark matter particle."
+  }
+}

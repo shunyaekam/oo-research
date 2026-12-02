@@ -1,0 +1,164 @@
+{
+  "starrydata": {
+    "HighThermalConductivityMaterials": {
+      "snapshot": "2026-12-01 02:00:01 UTC+0900 (JST)",
+      "papers": 351,
+      "curves": 2638,
+      "query": {
+        "composition": "Si",
+        "property_name": "thermal conductivity"
+      },
+      "paper": "https://doi.org/10.1016/0022-3697%2873%2990092-9",
+      "figure": "3",
+      "unit": "W*m^(-1)*K^(-1)",
+      "sample_data_type": null,
+      "points": 17,
+      "files": {
+        "papers": {
+          "filename": "HighThermalConductivityMaterials_papers.csv.gz",
+          "rows": 351,
+          "bytes": 59406,
+          "sha256": "aa26d48fbca52aa1baf30f8fbf93c5a81588709d23faddf57ae63a704db0ea7b",
+          "url": "https://github.com/starrydata/starrydata_datasets/releases/latest/download/HighThermalConductivityMaterials_papers.csv.gz"
+        },
+        "samples": {
+          "filename": "HighThermalConductivityMaterials_samples.csv.gz",
+          "rows": 1737,
+          "bytes": 49567,
+          "sha256": "2a5de94ac9fc513e2913c1c8810bf33bcca7ca651bbcfa54a9e0aa60f5216bb2",
+          "url": "https://github.com/starrydata/starrydata_datasets/releases/latest/download/HighThermalConductivityMaterials_samples.csv.gz"
+        },
+        "curves": {
+          "filename": "HighThermalConductivityMaterials_curves.csv.gz",
+          "rows": 2638,
+          "bytes": 454876,
+          "sha256": "f1e7fc38dc1eb195ba038a2be7ff923b73bb26e033e7ef345533e968465993d4",
+          "url": "https://github.com/starrydata/starrydata_datasets/releases/latest/download/HighThermalConductivityMaterials_curves.csv.gz"
+        }
+      }
+    },
+    "AirBatteryMaterials": {
+      "snapshot": "2026-12-01 02:00:01 UTC+0900 (JST)",
+      "papers": 45,
+      "curves": 1176,
+      "query": {
+        "composition": "LAB",
+        "property_name": "Voltage"
+      },
+      "paper": "https://doi.org/10.5796/electrochemistry.24-69015",
+      "figure": "2a_charge",
+      "unit": "V",
+      "sample_data_type": null,
+      "points": 19,
+      "files": {
+        "papers": {
+          "filename": "AirBatteryMaterials_papers.csv.gz",
+          "rows": 45,
+          "bytes": 13496,
+          "sha256": "f789179a79a657c499632cea02348a819491edaa7f8c06597112ec9cf622102e",
+          "url": "https://github.com/starrydata/starrydata_datasets/releases/latest/download/AirBatteryMaterials_papers.csv.gz"
+        },
+        "samples": {
+          "filename": "AirBatteryMaterials_samples.csv.gz",
+          "rows": 529,
+          "bytes": 37243,
+          "sha256": "84ace41fde44f0efda8212af595ac0ac4f5fcf50d7a91d20ecb88601c7a8d4fb",
+          "url": "https://github.com/starrydata/starrydata_datasets/releases/latest/download/AirBatteryMaterials_samples.csv.gz"
+        },
+        "curves": {
+          "filename": "AirBatteryMaterials_curves.csv.gz",
+          "rows": 1176,
+          "bytes": 225578,
+          "sha256": "4da0defb696832bf979e298afee7a30d084cc046403abc45cc0cc0a4be8d7556",
+          "url": "https://github.com/starrydata/starrydata_datasets/releases/latest/download/AirBatteryMaterials_curves.csv.gz"
+        }
+      }
+    },
+    "SolidStateBatteryMaterials": {
+      "snapshot": "2026-12-01 02:00:01 UTC+0900 (JST)",
+      "papers": 109,
+      "curves": 2002,
+      "query": {
+        "composition": "ASSLSB",
+        "property_name": "Voltage"
+      },
+      "paper": "https://doi.org/10.1039/c7ta01147d",
+      "figure": "6a_charge",
+      "unit": "V",
+      "sample_data_type": null,
+      "points": 14,
+      "files": {
+        "papers": {
+          "filename": "SolidStateBatteryMaterials_papers.csv.gz",
+          "rows": 109,
+          "bytes": 27255,
+          "sha256": "8e158073640656c62edb49b07510c687021c1f723865c124bfce23a7f18881d9",
+          "url": "https://github.com/starrydata/starrydata_datasets/releases/latest/download/SolidStateBatteryMaterials_papers.csv.gz"
+        },
+        "samples": {
+          "filename": "SolidStateBatteryMaterials_samples.csv.gz",
+          "rows": 967,
+          "bytes": 20716,
+          "sha256": "c3650274136f500b27cf7998ae0c6b1bfdc9c47fd2a3a54089fee478dc5b9712",
+          "url": "https://github.com/starrydata/starrydata_datasets/releases/latest/download/SolidStateBatteryMaterials_samples.csv.gz"
+        },
+        "curves": {
+          "filename": "SolidStateBatteryMaterials_curves.csv.gz",
+          "rows": 2002,
+          "bytes": 395228,
+          "sha256": "206a7e74354b8bb68f4a6fa15149a191dbb29a9a3447e3df4e22554aafdf4720",
+          "url": "https://github.com/starrydata/starrydata_datasets/releases/latest/download/SolidStateBatteryMaterials_curves.csv.gz"
+        }
+      }
+    },
+    "BatteryMaterials": {
+      "snapshot": "2026-12-01 02:00:01 UTC+0900 (JST)",
+      "papers": 1689,
+      "curves": 32586,
+      "query": {
+        "composition": "Li|S",
+        "property_name": "Voltage"
+      },
+      "paper": "https://doi.org/10.3390/ma12010064",
+      "figure": "4c_charge",
+      "unit": "V",
+      "sample_data_type": null,
+      "points": 55,
+      "files": {
+        "papers": {
+          "filename": "BatteryMaterials_papers.csv.gz",
+          "rows": 1689,
+          "bytes": 440521,
+          "sha256": "884304eba97e4afdb234fa4bae8ea09ad88e4fdf1648860fc3af74560b65106b",
+          "url": "https://github.com/starrydata/starrydata_datasets/releases/latest/download/BatteryMaterials_papers.csv.gz"
+        },
+        "samples": {
+          "filename": "BatteryMaterials_samples.csv.gz",
+          "rows": 14087,
+          "bytes": 1016412,
+          "sha256": "be07eb682247098694f55436dd0eba5300017509bedda2f3febdeaaf6f8c13f8",
+          "url": "https://github.com/starrydata/starrydata_datasets/releases/latest/download/BatteryMaterials_samples.csv.gz"
+        },
+        "curves": {
+          "filename": "BatteryMaterials_curves.csv.gz",
+          "rows": 32586,
+          "bytes": 6703253,
+          "sha256": "9c5b967c98d7380e57cd234ad545edb1b15829e10ef9630573b11f17c6c2c397",
+          "url": "https://github.com/starrydata/starrydata_datasets/releases/latest/download/BatteryMaterials_curves.csv.gz"
+        }
+      }
+    }
+  },
+  "htem": {
+    "sample_id": 213199,
+    "library": "https://htem-api.nlr.gov/api/sample_library/6856",
+    "source": "https://htem-api.nlr.gov/api/sample/213199",
+    "paper": "https://doi.org/10.1038/sdata.2018.53",
+    "sha256": "5c73ade5e38295d03955acd8c8a65d47067aaa17d88422b9329f7c039114aad6",
+    "xrd_pairs": 661,
+    "sheet_resistance": {
+      "sheet_resistance": 1206,
+      "unit": "ohm per square"
+    }
+  }
+}
