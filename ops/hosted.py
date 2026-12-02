@@ -142,7 +142,8 @@ def generate(prompt, schema, *, problem_id=None, stage=None, notebook=(), source
                 stdout=events, stderr=subprocess.PIPE, text=True, start_new_session=True) as proc:
             status = os.environ.get("OO_WORKER_HOSTED_STATUS")
             if status:
-                write(Path(status), {"pid":proc.pid, "model":model, "problem":problem_id or "research"})
+                write(Path(status), {"pid":proc.pid, "model":model, "problem":problem_id or "research",
+                                     "stage":stage, "method":(metrics or {}).get("method")})
             if metrics is not None:
                 metrics["hosted_invoked"] = True
             try:
