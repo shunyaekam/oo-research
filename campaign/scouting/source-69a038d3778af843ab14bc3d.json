@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "ARXP-30054",
+    "title": "Quantum Communication: From Fundamentals to Recent Trends, Challenges and Open Problems",
+    "source": "http://arxiv.org/abs/2406.04492v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/54eb6fadbcfe91be45dd7965fd867428c14969ba/submissions/solutions/ARXP-30054/phase-shift-lab-spec-audit-arxp-30054.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Quantum Communication: From Fundamentals to Recent Trends, Challenges and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "54eb6fadbcfe91be45dd7965fd867428c14969ba",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 9 verified code-backed audits (ARXC-30066, ARXC-30137, ARXP-30046, ARXP-30054, MATH-10188 +4 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3594",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30054] Spec audit (arXiv:2406.04492v1): 2406.04492v1, 'Quantum Communication: From Fundamentals to Recent Trends, C...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1599",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30054 points to a survey. The selected subquestion is Section IX.B, transport-layer item 2 of Dutta and Bhuyan\u2019s arXiv:2406.04492v1. It asks for more efficient and reliable quantum retransmission, citing a recursive quantum secret-sharing protocol that needs two successful share deliveries even on the loss-free path. The narrow claim tested here is whether there exists a single-batch scheme that, for every unknown logical qubit including one entangled with a reference, gives exact recovery for every pattern of at most one flagged carrier erasure. The model allows three qutrit carriers in one batch, ideal local operations, and no preshared entanglement.",
+    "significance": "Two successful share deliveries are necessary for the cited threshold protocol when each transmission carries one share. Sending the shares together can eliminate the second sequential delivery step at the cost of three carriers per batch. The survey gives no resource budget or latency metric for comparing those choices.",
+    "settlement_test": "For the scoped claim, specify an encoder and a decoder for each allowed erasure pattern. Apply each resulting channel to half of a Bell pair and require the output to equal that Bell pair exactly. For the broader item, a decisive comparison would fix the packet boundary, loss process, carrier and memory budgets, and latency metric, then prove a strict improvement over the recursive protocol at the same delivery reliability.",
+    "aliases": "Quantum retransmission, quantum automatic repeat request (QARQ), recursive quantum secret-sharing retransmission, ((2,3)) threshold quantum secret sharing, and flagged quantum erasure correction.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/2406.04492\",\"https://arxiv.org/pdf/2406.04492v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/1599\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/54eb6fadbcfe91be45dd7965fd867428c14969ba/submissions/solutions/ARXP-30054/phase-shift-lab-spec-audit-arxp-30054.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/3594/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796148919-9/submissions/solutions/ARXP-30054/jakeybakeypants-spec-audit-arxp-30054-unspecified-baseline-no-bound.json\",\"https://arxiv.org/pdf/1903.10685\",\"https://arxiv.org/pdf/quant-ph/9901025\",\"https://people.ac.upc.edu/lvelasco/docs/research/2022_ONDM.pdf#page=1\",\"https://www.sciencedirect.com/science/article/pii/S138912862400567X\",\"https://www.nature.com/articles/s42005-025-02222-x\"]",
+    "proof_or_witness": "Cleve, Gottesman and Lo\u2019s 1999 three-qutrit ((2,3)) threshold construction already supplies the witness. Encode |s\u27e9 as 3^(-1/2) \u03a3\u1d63 |r,r+s,r+2s\u27e9 for s=0,1, padding the logical qubit into a qutrit, with all arithmetic modulo 3. Write the two surviving symbols in positional order as x,y. If positions 1,2 survive, the decoder maps (x,y) to (y\u2212x,2y\u2212x). If 1,3 survive, it maps to (2(y\u2212x),2y\u2212x modulo 3 with the second coordinate replaced by 2(x+y)). If 2,3 survive, it maps to (y\u2212x,2x\u2212y). In each case the first output equals s and the second equals the missing symbol. Each map is a reversible linear permutation. Thus for each logical basis state the decoded joint state factors into |s\u27e9 and the same maximally entangled state of the decoder\u2019s second register and the erased carrier. Linearity proves recovery with an arbitrary reference. With no loss, discard any one carrier before decoding. Scope is one forward batch with independently identifiable carrier erasures. Loss of the entire batch falls outside this witness. [Cleve, Gottesman and Lo](https://arxiv.org/pdf/quant-ph/9901025) and [recursive Protocol 3](https://arxiv.org/pdf/1903.10685).",
+    "remaining_obligation": "The prior-resolution verdict applies to the scoped single-batch claim. The arXiv history lists only v1. The live record shows phase-shift-lab\u2019s #1599 as merged, and its report credits catalogue truncation and the missing acceptance criterion. Jakeybakeypants\u2019 open #3594 illustrates how seed selection can manufacture an apparent improvement under an unspecified baseline. Both submissions concern specification and neither evaluates transport item 2 under the batch-erasure model. Later work by Li Calsi, Kohl, Choi and N\u00f6tzel studies loss and teleportation mitigations in cryptographic protocols. Mantri, Goodenough and Towsley compare one-way and two-way repeaters under specified resource models. A resource-matched theorem for the survey\u2019s broader transport objective remains unverified. [arXiv history](https://arxiv.org/abs/2406.04492), [merged #1599](https://github.com/Okidoki9903/unsolved-science/pull/1599), [open #3594](https://github.com/Okidoki9903/unsolved-science/pull/3594/files), [Li Calsi et al.](https://www.sciencedirect.com/science/article/pii/S138912862400567X), [Mantri et al.](https://www.nature.com/articles/s42005-025-02222-x).",
+    "human_brief": "Find out whether the hardware usually loses one carrier at a time or drops the whole packet together. Three carriers sent together can tolerate one missing carrier. If they tend to disappear together, the next comparison should test whether spacing the shares apart is worth the extra waiting time.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-02T13:34:17.710050+00:00"
+}
