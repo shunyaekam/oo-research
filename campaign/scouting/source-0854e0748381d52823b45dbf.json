@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20275",
+    "title": "The Asymptotic Safety Program for Quantum Gravity: Conceptual Foundations, Mathematical Structure, and a Critical Assessment of Open Problems A Review Article",
+    "source": "https://doi.org/10.13140/rg.2.2.13579.45606",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/a8349ec1fdc3ea5bc6c2aee73d6256feadf63ba9/submissions/solutions/PHYS-20275/unbowedgod-spec-audit-gravity-fixed-point-truncation.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "The Asymptotic Safety Program for Quantum Gravity: Conceptual Foundations, Mathematical Structure, and a Critical Assessment of Open Problems A Review Article",
+    "source_intake": true,
+    "upstream_revision": "a8349ec1fdc3ea5bc6c2aee73d6256feadf63ba9",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 18 source-verified spec audits (FORM-20699..SOC-20152)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1222",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20275. The public abstract of P. P. Afxenti\u2019s August 2026 presentation describes Weinberg\u2019s conjecture that the gravitational renormalization group has an interacting ultraviolet fixed point. It identifies truncation dependence, background independence, Euclidean-to-Lorentzian reconstruction, and unitarity as open issues. The matching deposit offers the full text by author request. No numbered question, exact hypotheses, or later version of the presentation was verified.",
+    "significance": "A finite-dimensional ultraviolet critical surface would make the ultraviolet completion predictive with finitely many free parameters. Establishing that finiteness requires controlling the perturbations omitted from any given truncation.",
+    "settlement_test": "For the fixed-point issue suggested by the abstract, the quantifiers would be: there exists an interacting admissible effective action \u0393* such that the exact dimensionless flow vanishes in every independent operator direction, and the essential trajectories approaching \u0393* in the ultraviolet form a finite-dimensional critical surface. A construction must control the full flow and the relevant and marginal perturbations. A negative result would have to exclude every admissible candidate under the same hypotheses. If the source instead specifies a finite truncation, one admissible common zero of every specified beta function settles existence in that truncation. A pole, a nonzero residual, or a Gaussian point fails that test.",
+    "aliases": "Weinberg\u2019s asymptotic safety scenario. Reuter fixed point, non-Gaussian ultraviolet fixed point, and interacting gravitational fixed point refer to the candidate fixed point.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.researchgate.net/publication/413661635_The_Asymptotic_Safety_Program_for_Quantum_Gravity_Conceptual_Foundations_Mathematical_Structure_and_a_Critical_Assessment_of_Open_Problems_A_Review_Article\",\"https://github.com/Okidoki9903/unsolved-science/blob/a8349ec1fdc3ea5bc6c2aee73d6256feadf63ba9/submissions/solutions/PHYS-20275/unbowedgod-spec-audit-gravity-fixed-point-truncation.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/1222\",\"https://arxiv.org/abs/hep-th/9605030\",\"https://academic.oup.com/ptp/article/102/1/181/1841289\",\"https://journals.aps.org/prd/abstract/10.1103/PhysRevD.65.025013\",\"https://arxiv.org/html/2609.07829v1\",\"https://arxiv.org/abs/2611.07002\"]",
+    "proof_or_witness": "Unbowedgod\u2019s merged PR #1222 already identified the missing specification and the distinction between a finite projected zero and an exact fixed point. Souma and Lauscher\u2013Reuter previously found non-Gaussian fixed points in Einstein\u2013Hilbert truncations. Ihssen, Knorr, Mezger, Pawlowski, and Sprenger later reported a leading-order diffeomorphism-invariant Einstein\u2013Hilbert calculation. One row of their Table 3 gives (\u03bb*, g*) \u2248 (\u22120.142, 1.830) with critical exponents 3.86 and 1.95. Its scope is that two-coupling approximation. Del Porro, Ferrarin, and Platania studied SU(2) and SU(3) chiral models with quartic-derivative truncations, so their result concerns different theories. Neither later paper establishes the full gravitational critical surface. No source-matched notebook computation was possible with the accessible material.",
+    "remaining_obligation": "Obtain the presentation text or an author-confirmed version. Identify the smallest numbered question and recover its domain and exact equations before running the notebook check. The source-access result and proposed test are recorded in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpd981t9cx/work/Progress.txt).",
+    "human_brief": "A calculation can make Newton\u2019s constant and the cosmological constant stop running while an extra curvature term still changes with scale. That is why the next check, once the source fixes the equations, should examine the first omitted curvature term before refining the digits of the two-coupling result.",
+    "evidence_kind": "no_claim"
+  },
+  "completed_at": "2026-12-03T00:45:35.859493+00:00"
+}
