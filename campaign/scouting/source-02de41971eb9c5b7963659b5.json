@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20290",
+    "title": "The finite-region thermal modular Hamiltonian as the missing tool: an open problem for the independent relative-entropy source near a Schwarzschild horizon",
+    "source": "https://doi.org/10.5281/zenodo.20870916",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20290/unbowedgod-spec-audit-schwarzschild-modular-operator-scope.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "The finite-region thermal modular Hamiltonian as the missing tool: an open problem for the independent relative-entropy source near a Schwarzschild horizon",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-20277..PHYS-20304)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/804",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20290. The merged audit identifies \u00a74.2 as asking for the modular Hamiltonian of the Hartle\u2013Hawking KMS state restricted to a finite Schwarzschild exterior ball, or its first-order deformation away from the conformal near-horizon limit. I use Q1 as an intake label for the perturbative branch. For a fixed field theory, a specified one-parameter family of exterior regions and local algebras approaching the conformal limit, and an identification of their observables, determine the first variation of the modular generator on every observable in a specified common core. The original manuscript was inaccessible, so the section attribution comes from the audit and the quantifiers are a proposed specification. [Merged audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20290/unbowedgod-spec-audit-schwarzschild-modular-operator-scope.json)",
+    "significance": "The generator determines how the restricted equilibrium state acts on local observables. Knowing that action would supply an input for testing whether the relative-entropy source contains information beyond a local stress-tensor term.",
+    "settlement_test": "For one fully specified deformation family, give a kernel or an equivalent infinitesimal modular-flow action on a common core. Verify that the flow is the modular flow of the restricted Hartle\u2013Hawking state, recover the conformal thermal-interval action in the stated limit, and establish an o(\u03b5) remainder in a specified topology for every core test vector or matrix element. To falsify a proposed first-order formula, exhibit one admissible matrix element with a different first-order coefficient.",
+    "aliases": "Finite-region Hartle\u2013Hawking modular generator, thermal entanglement Hamiltonian of an exterior ball, finite-radius deformation of near-horizon modular flow. The flat thermal interval and thermal causal diamond are names for related control problems.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://github.com/Okidoki9903/unsolved-science/pull/804\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20290/unbowedgod-spec-audit-schwarzschild-modular-operator-scope.json\",\"https://arxiv.org/pdf/1608.01283\",\"https://arxiv.org/pdf/2209.00035\",\"https://arxiv.org/html/2605.27198v1\",\"https://arxiv.org/html/2611.11920v1\"]",
+    "proof_or_witness": "Exact control. In Cardy and Tonni\u2019s \u00a73.2, Eq. (32), take the interval (\u2212R,R) on the infinite line at inverse temperature \u03b2. In the convention \u2212log \u03c1 = 2\u03c0K_A + constant, the coefficient of T\u2080\u2080 at x=0 is 2\u03b2 sinh\u00b2(\u03c0R/\u03b2)/sinh(2\u03c0R/\u03b2) = \u03b2 tanh(\u03c0R/\u03b2). For every finite R>0 and \u03b2>0 this is strictly below the full-line Gibbs coefficient \u03b2, which it approaches as R\u2192\u221e. This checks the effect of finite endpoints in the flat 1+1-dimensional CFT. Garbarz and Palau independently give the flat thermal massless-boson diamond generator on initial data in Eq. (98), and the coherent-state relative entropy in Eq. (99). [Cardy and Tonni](https://arxiv.org/pdf/1608.01283), [Garbarz and Palau](https://arxiv.org/pdf/2209.00035)",
+    "remaining_obligation": "PR #804 was merged. Credit unbowedgod with identifying the finite-radius operator requirement and proposing the perturbative milestone. The report supplies a scope audit. Chialastri, Minz, and Sanders give relative modular bounds, including Theorem 4.5 for massless coherent excitations on a Minkowski double cone with a vacuum reference. The QNEC paper arXiv:2611.11920 proves relative-entropy convexity for nested horizon cuts using half-sided modular inclusions. Those hypotheses concern a different reference state or a different algebra from Q1. Both supplied Zenodo DOI routes and the versioned record failed to yield the manuscript, and the repository-wide PR query was inaccessible. The exact numbered wording, hypotheses, version history, and any additional submission therefore remain unverified. [Merged PR](https://github.com/Okidoki9903/unsolved-science/pull/804), [Relative modular bounds](https://arxiv.org/html/2605.27198v1), [Horizon-cut QNEC](https://arxiv.org/html/2611.11920v1)",
+    "human_brief": "Even at the center of a finite interval, the boundaries change how strongly the thermal state weights energy. Near a black hole, the first correction should be tested on field data placed at different positions in the region. A single entropy number could miss how the boundaries and curvature change the flow.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T22:29:32.582040+00:00"
+}
