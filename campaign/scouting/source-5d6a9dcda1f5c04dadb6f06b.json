@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20806",
+    "title": "Matvei Bronstein and quantum gravity: 70th anniversary of the unsolved problem",
+    "source": "https://doi.org/10.1070/pu2005v048n10abeh005820",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Matvei Bronstein and quantum gravity: 70th anniversary of the unsolved problem",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Spec audit] PHYS-20806 lacks a verifiable target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3176",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20806 is a paper-level lead. Gorelik\u2019s 2005 article discusses the broad problem of unifying general relativity and quantum theory. The nearest numbered technical target is Bronstein\u2019s 1936 \u00a74, Eq. (12), discussed in Gorelik\u2019s \u00a76. Intake question 1, formulated here as a control, asks whether the two \u00a74 error estimates imply a positive uncertainty floor at fixed averaging volume V > 0 and duration T > 0 for every allowed test-body density 0 < \u03c1 \u2264 c\u00b2/(GV^(2/3)). The estimates concern a spacetime average of the connection component [00,1] in a specified frame, using a test body and a linearized recoil calculation. The density cap is imported from gravitational compactness.",
+    "significance": "The conditional calculation isolates the role of the apparatus\u2019s own gravity in Bronstein\u2019s measurability argument. The paper leaves the broader physical question open at the level of a research program, with no specified observable, protocol class, or error criterion for a general theorem.",
+    "settlement_test": "For question 1, fix any V,T > 0 and compute the infimum over all allowed \u03c1 of the maximum of the two lower-bound expressions. For a universal physical claim, first specify a frame-independent observable, the admissible measurement protocols, and their error metric. A proof must give a positive lower bound on that error for every admissible protocol at fixed V and T. A counterexample to the existence of a positive floor would be a family of admissible protocols whose error tends to zero at those same fixed V and T.",
+    "aliases": "Bronstein\u2019s gravitational-field measurability problem, the gravitational analogue of the Bohr\u2013Rosenfeld measurability analysis, and the cGh problem for the broader unification program. Bronstein\u2019s German paper is titled Quantentheorie schwacher Gravitationsfelder. The 2012 English republication is Quantum theory of weak gravitational fields. Gorelik\u2019s \u00a76 also quotes the more detailed Russian paper, which explicitly gives the capped scaling.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://ufn.ru/ufn05/ufn05_10/ufn0510d.pdf\",\"https://www.cpt.univ-mrs.fr/~rovelli/Bronstein.pdf\",\"https://github.com/Okidoki9903/unsolved-science/pull/3176\",\"https://github.com/Okidoki9903/unsolved-science/blob/a9760eb0b7129805cc53b0d8a660ae089b6441da/submissions/solutions/PHYS-21473/ihatesas-spec-audit-identical-statement-group.json\",\"https://arxiv.org/abs/gr-qc/9603014\",\"https://www.bu.edu/cphs/files/2015/09/Quantum-Gravity-SHPMS.pdf\"]",
+    "proof_or_witness": "Known-case control. Treat the displayed scaling expressions and the weak density cap as exact model inputs. Both h/(\u03c1TV^(4/3)) and h^(2/3)G^(1/3)/(c^(1/3)\u03c1^(1/3)V^(2/3) decrease strictly with \u03c1. Their maximum is minimized at \u03c1 = c\u00b2/(GV^(2/3)), where it equals max{hG/(c\u00b2TV^(2/3)), (hG)^(2/3)/(cTV^(4/9))}. This is the exact infimum of the modeled lower bound. The second term reproduces the scaling Bronstein already gave in his Russian paper, quoted by Gorelik in \u00a76. The endpoint is a witness for the algebraic optimization only. The weak-field apparatus calculation loses validity near that compactness, and the calculation establishes no attainable measurement error there.",
+    "remaining_obligation": "PR #3176 credits yaboinana\u2019s specification audit and already identifies the capped-density calculation as a candidate milestone. The linked PHYS-21473 report concerns repeated catalogue statements. Public exact-ID and title searches surfaced no additional matching submission, and GitHub\u2019s filtered closed and merged results were inaccessible, so coverage of that history remains incomplete. Amelino-Camelia\u2019s later result bounds spacetime-distance measurements under semiclassical assumptions, which changes the observable. Stachel and Bradonji\u0107 analyze the dependence of Bronstein\u2019s connection measurement on a reference frame and propose other geometric observables. Neither result supplies a theorem with the hypotheses and observable of a precisely specified universal extension of \u00a74.",
+    "human_brief": "A heavier probe reduces the uncertainty in Bronstein\u2019s calculation, but it also warps the spacetime it is supposed to measure. That changes the next calculation: use two freely falling probes and define what their changing separation measures before testing whether extra probe mass improves the precision.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T06:51:31.871034+00:00"
+}
