@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21046",
+    "title": "The big unsolved problem quantum gravity",
+    "source": "https://doi.org/10.1016/s0262-4079(10)61581-3",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "The big unsolved problem quantum gravity",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (FORM-20090, FORM-20162, FORM-20353, FORM-20376, FORM-20539 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3576",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit(PHYS-21046): quantum-gravity overview graded as formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2274",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21046 comes from Pedro G. Ferreira\u2019s 2010 New Scientist overview, page viii. Its stated challenge is to combine general relativity and quantum mechanics into one theory that can address the early universe and black-hole interiors. The page gives no numbered question, formal hypotheses, or explicit quantifiers. An intake paraphrase is existential: does there exist a quantum theory of gravity with the appropriate general-relativistic limit and testable predictions in regimes where quantum and gravitational effects both matter? [Publisher\u2019s full text](https://images.newscientist.com/wp-content/uploads/2010/10/instant_expert_1_-_general_relativity.pdf#page=8)",
+    "significance": "Donoghue\u2019s low-energy effective field theory already computes leading long-distance quantum corrections for two heavy masses. Penington\u2019s revised paper derives a Page curve for an evaporating AdS black hole with absorbing boundary conditions. Almheiri, Mahajan, Maldacena, and Zhao independently obtain Page-curve behavior in a semiclassical setup with holographic matter. These results cover specific regimes and observables. The Page curve concerns radiation entropy, while Ferreira\u2019s black-hole example concerns physics near the central singularity. [Donoghue](https://arxiv.org/abs/gr-qc/9405057), [Penington v3](https://arxiv.org/abs/1905.08255), [Almheiri et al. v2](https://arxiv.org/abs/1908.10996)",
+    "settlement_test": "At the programme level, an affirmative result would require a specified quantum dynamics, a derivation of general relativity in a declared classical regime, and a prediction that can be tested against competing descriptions. A no-go theorem would require a defined class of theories and a proof that every member fails a stated requirement. For the audit control alone, fix the Newtonian time component of a static isotropic weak-field metric. For every real spatial-curvature parameter gamma, the leading coefficient pair is (1, 2(1+gamma)), with bending measured in units of GM/(bc\u00b2). Exact recovery of both GR coefficients is equivalent to gamma = 1.",
+    "aliases": "Quantum gravity and unification of general relativity with quantum mechanics describe the source\u2019s programme. Ultraviolet completion of gravity is a narrower formulation. The black-hole information problem and recovery of the weak-field limit are related subproblems. I found no numbered later version of Ferreira\u2019s overview.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://images.newscientist.com/wp-content/uploads/2010/10/instant_expert_1_-_general_relativity.pdf#page=8\",\"https://github.com/Okidoki9903/unsolved-science/pull/2274\",\"https://github.com/Okidoki9903/unsolved-science/pull/3576\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796147339-50/submissions/solutions/PHYS-21046/jakeybakeypants-spec-audit-phys-21046-unbound-weak-field-target.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796147339-50/submissions/solutions/PHYS-21046/artifacts/jakeybakeypants-spec-audit-phys-21046-unbound-weak-field-target/verify_phys_21046.py\",\"https://arxiv.org/abs/gr-qc/9405057\",\"https://arxiv.org/abs/1905.08255\",\"https://arxiv.org/abs/1908.10996\"]",
+    "proof_or_witness": "Jakeybakeypants\u2019s closed PR #2274 documents the missing formal target with synthetic verifier fixtures. Their open PR #3576 supplies the physical control, which I replayed using the notebook\u2019s exact-arithmetic method. The runnable check is `from fractions import Fraction as F`, followed by `pairs = [(F(1), 2*(1+F(g))) for g in (0,1)]` and `assert pairs == [(1,2),(1,4)]`. Gamma = 0 passes the acceleration check and fails the joint check. Gamma = 1 passes both. Subtracting 2 and dividing by 2 in the bending equality proves the stated equivalence for all real gamma. The witness applies to the leading weak-field coefficients with the Newtonian component held fixed. [Closed audit](https://github.com/Okidoki9903/unsolved-science/pull/2274), [Open audit](https://github.com/Okidoki9903/unsolved-science/pull/3576), [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmp6m9ji_a1/work/Progress.txt)",
+    "remaining_obligation": "A precise shortlist entry needs a source that states a numbered proposition and fixes its model, hypotheses, and observable. The two identifiable submissions are specification audits. Repository-wide pull-request search and the main-branch submission directory were inaccessible, so any additional merged report remains unverified.",
+    "human_brief": "Two models can make a slow object fall at the same rate and still bend a passing light ray by different amounts. If the next task is to test whether a candidate recovers Einstein\u2019s gravity, check both falling matter and light before treating the weak-field limit as recovered.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T13:42:37.295538+00:00"
+}

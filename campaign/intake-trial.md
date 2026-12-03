@@ -5,7 +5,7 @@ Enrollment runs from 2 December at 07:00 UTC through 16 December at 07:00 UTC (e
 | Arm | Distinct problems | Starts | Finished | Timed out | Median finished seconds | Fully metered starts | Measured input + output tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | web-only | 11 | 13 | 11 | 0 | 76.1 | 11 | 3,258,720 |
-| compute | 12 | 14 | 12 | 0 | 102.7 | 12 | 5,052,894 |
+| compute | 13 | 15 | 13 | 0 | 103.1 | 13 | 5,504,110 |
 
 ## Seven-day outcomes
 
@@ -14,7 +14,7 @@ Grade one outcome per problem, including failed starts. The primary endpoint is 
 | Arm | Still within seven days | Mature, awaiting judgment | Reproduced | Judged without reproduction | Mature yield if all missing fail |
 |---|---:|---:|---:|---:|---:|
 | web-only | 11 | 0 | 0 | 0 | — |
-| compute | 12 | 0 | 0 | 0 | — |
+| compute | 13 | 0 | 0 | 0 | — |
 
 ### Adjudication queue
 
@@ -41,5 +41,6 @@ Grade one outcome per problem, including failed starts. The primary endpoint is 
 - PHYS-20333 · compute · [completed](method-runs/53d132b604e740d7814100b20664f4a7.json)
 - PHYS-20799 · compute · [completed](method-runs/390ce76161db43ce87ca90ad732b74b3.json)
 - PHYS-20906 · compute · [completed](method-runs/86067184e6f74dbab3380d1ea9be67c8.json)
+- PHYS-21046 · compute · [completed](method-runs/7174931e3cf646f2856b7721f2358900.json)
 
 Compare arms after the last follow-up on 23 December. Give absolute differences, sample size, missing judgments, token coverage, and the result with every missing judgment counted as a failure. The same problem appearing on different source lists can correlate observations. Small samples cannot establish a speedup.
