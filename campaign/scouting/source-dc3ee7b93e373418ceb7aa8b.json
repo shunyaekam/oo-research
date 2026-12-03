@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21355",
+    "title": "Quantum Phenomena in the Absolute Medium (A Companion to the GR-vs-AM Comparison): Elastic-Net Derivations, the Emergent Quantum of Action, and Open Questions",
+    "source": "https://doi.org/10.5281/zenodo.24150918",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21355/unbowedgod-spec-audit-action-coefficient.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Quantum Phenomena in the Absolute Medium (A Companion to the GR-vs-AM Comparison): Elastic-Net Derivations, the Emergent Quantum of Action, and Open Questions",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-21354..PHYS-21397)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/850",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21355, Open Problem 27.3. In Sreeman Mishu Barua\u2019s Absolute Medium model, does the lattice topology fix the dimensionless coefficient \u03b7_geom in Eq. (39), \u210f_AM = \u03b7_geom W_sat L_core\u2077/(c L_net\u00b3), through the spherical-harmonic content of the lowest-energy saturated vortex mode? The paper gives \u22480.65 as the calibrated target. To make the quantifiers explicit, fix the mature model, lattice, vortex sector, boundary data, normalization, and coefficient functional. At least one admissible global energy minimizer must exist. Every minimizing mode must give the same coefficient, or the model must supply an independent rule selecting one mode. [Barua, \u00a7\u00a716\u201320 and 27.3](https://www.academia.edu/180784273/Quantum_Phenomena_in_the_Absolute_Medium_A_Companion_to_the_GR_vs_AM_Comparison_Elastic_Net_Derivations_the_Emergent_Quantum_of_Action_and_Open_Questions)",
+    "significance": "An independent vortex calculation would test whether the model predicts the normalization of its action scale. The companion uses the proton\u2019s reduced Compton length as an input and fixes \u03b7_geom by matching the observed \u210f. The coefficient calculation and the quantization map in \u00a727.4 are separate questions.",
+    "settlement_test": "Specify the lattice and energy functional, the admissible saturated vortex class, the boundary and normalization conditions, and the map from the harmonic coefficients to \u03b7_geom. Derive a minimizing mode and compute \u03b7_geom with a reproducible error bound using inputs fixed independently of the target. Prove that any degeneracy leaves the result unchanged or apply a selection rule already supplied by the model. Two equally minimizing admissible modes with distinct coefficients under the same fixed data would disprove uniqueness. A certified coefficient outside a prespecified comparison tolerance would disprove the numerical target under those hypotheses.",
+    "aliases": "Computation of \u03b7_geom (\u00a727.3), geometric coefficient of the emergent quantum of action, and Appendix A.11 item 1 under the alternate title Quantum Phenomena in the Absolute Medium: Interpretations, Derivations, and Open Problems.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.academia.edu/180784273/Quantum_Phenomena_in_the_Absolute_Medium_A_Companion_to_the_GR_vs_AM_Comparison_Elastic_Net_Derivations_the_Emergent_Quantum_of_Action_and_Open_Questions\",\"https://www.academia.edu/178695468/Quantum_Phenomena_in_the_Absolute_Medium_Interpretations_Derivations_and_Open_Problems\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21355/unbowedgod-spec-audit-action-coefficient.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/850\",\"https://github.com/Okidoki9903/unsolved-science/pull/850/files\",\"https://www.academia.edu/169859417/A_Mechanical_Foundation_for_Quantum_Kinematics_Spin_and_Probability_in_the_Absolute_Medium\",\"https://www.academia.edu/181009427/The_3_34_nm_Grain_Scale_and_the_97_6_m_n_Threshold_Velocity_Ceilings_Motion_Categories_and_Four_Domain_Bounds_in_the_Absolute_Medium\",\"https://www.academia.edu/181291044/Nested_Flow_Cells_Entrainment_Kinematics_and_Precision_Tests_A_companion_to_The_Essential_Physics_of_the_Absolute_Medium\"]",
+    "proof_or_witness": "Calibration control. Substituting W_sat = 10\u2075\u2079 J/m\u00b3, L_core = 0.21 \u00d7 10\u207b\u00b9\u2075 m, L_net = 3.34 \u00d7 10\u207b\u2079 m, and c = 2.998 \u00d7 10\u2078 m/s gives W_sat L_core\u2077/(c L_net\u00b3) = 1.61237 \u00d7 10\u207b\u00b3\u2074 J\u00b7s. Dividing the paper\u2019s observed \u210f, 1.055 \u00d7 10\u207b\u00b3\u2074 J\u00b7s, by that value gives \u03b7_geom \u2248 0.6543. The scope is the arithmetic of Eq. (44). Credit unbowedgod\u2019s audit in closed PR #850 for identifying this exact calibration issue and specifying the missing vortex inputs. [Audit at the pinned revision](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21355/unbowedgod-spec-audit-action-coefficient.json)",
+    "remaining_obligation": "The author\u2019s companion and alternate text both leave the vortex calculation open. Barua\u2019s earlier quantum-kinematics paper uses a different action-scale formula with an order-one geometric factor. The later grain-scale and nested-flow papers yielded no theorem with hypotheses that determine the \u00a727.3 coefficient. The Zenodo DOI endpoints and broader GitHub PR query were inaccessible. The intake rests on the author-posted text, the closed PR diff, and the audit present at the pinned revision. A versioned vortex boundary-value problem and an explicit coefficient functional are still needed for a shortlist entry.",
+    "human_brief": "A vortex can keep the same winding while the flow spreads through its core in different ways. Those flows can store different amounts of energy. That makes the rule for choosing the lowest-energy flow the next thing to pin down before calculating a number from the vortex shape.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T16:57:09.484751+00:00"
+}
