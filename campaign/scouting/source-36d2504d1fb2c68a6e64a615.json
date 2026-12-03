@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21290",
+    "title": "Surface X-Ray Diffraction Results on the III-V Droplet Heteroepitaxy Growth Process for Quantum Dots: Recent Understanding and Open Questions",
+    "source": "https://doi.org/10.3390/s111110624",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Surface X-Ray Diffraction Results on the III-V Droplet Heteroepitaxy Growth Process for Quantum Dots: Recent Understanding and Open Questions",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21290] Add a homometric control to diffraction recovery benchmarks",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2957",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Shortlist Cohen et al. (2011), \u00a73.2, question (1), p. 10634, restricted to the In/GaSb specimen discussed with Fig. 2(g\u2013h). For liquid In deposited on As-prepared GaSb(001) under the reported MOVPE conditions, before the intentional group-V crystallization dose, does the first epitaxially registered reaction layer incorporate preparation-derived As, substrate-derived Sb, or both? If it incorporates Sb from GaSb, where does the Ga released from the reacted substrate go? The quantifier is over the interfacial material formed under that specified recipe and growth interval. The first subclaim asks whether there is measurable incorporation from each reservoir, and the second asks for the partition of displaced Ga under the same conditions. [Cohen et al., original paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC3274305/pdf/#page=11)",
+    "significance": "The source reports ordered material extending about 5 nm above the nominal interface in the interrupted sample. Identifying its anions and accounting for displaced Ga would test whether the initial layer forms by reaction with the prepared surface, dissolution of GaSb, or a combination of both. [Cohen et al., Fig. 2 discussion](https://pmc.ncbi.nlm.nih.gov/articles/PMC3274305/pdf/#page=8)",
+    "settlement_test": "Repeat the reported recipe and arrest replicate samples at several times during and immediately after In deposition, all before the intentional group-V dose. Measure the As and Sb inventories of the starting surface and map In, Ga, As, and Sb in the first registered layer and surrounding material. Use matched preparation and reactor-background controls to attribute As to the preparation step and Sb to GaSb. Set detection limits in advance and report incorporation or upper bounds for each reservoir. If GaSb is consumed, account for the displaced Ga across the reacted layer, droplet, and nearby substrate, with bounds on any unaccounted fraction. The original paper proposes Ga- and As-edge diffraction for chemical contrast. Independent local composition measurements would also cover material that lacks registry with the substrate. [Cohen et al., Fig. 2 discussion](https://pmc.ncbi.nlm.nih.gov/articles/PMC3274305/pdf/#page=8)",
+    "aliases": "III\u2013V droplet heteroepitaxy, droplet epitaxy, early-stage In/GaSb interfacial reaction, pre-arsenization intermixing, substrate meltback, nano liquid-phase epitaxy, and coherent Bragg rod analysis (COBRA).",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274305/pdf/#page=11\",\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3274305/pdf/#page=8\",\"https://github.com/Okidoki9903/unsolved-science/pull/2957\",\"https://github.com/Okidoki9903/unsolved-science/pull/2957/files\",\"https://www.sciencedirect.com/science/article/pii/0097316577900139\",\"https://api.research-repository.uwa.edu.au/ws/portalfiles/portal/5186444/1.4859915.pdf#page=1\",\"https://www.sciencedirect.com/science/article/abs/pii/S002202481830188X\",\"https://www.avsconferences.org/PCSI2026/Sessions/SupplementalDocumentDownload/86650?sessionId=86975#page=1\"]",
+    "proof_or_witness": "I read the conversation and artifact for Jakeybakeypants\u2019s closed PR #2957 and independently replayed its exact control, credited to Gary S. Bloom (1977). The supports {0,1,4,10,12,17} and {0,1,8,11,13,17} each have the 15 positive pair differences 1 through 13, 16, and 17, each once. Adding the negatives and six zeros gives identical signed-difference multisets, hence identical squared Fourier amplitudes at every real frequency. The common endpoints fix any translation and force any reflection to be x \u21a6 17\u2212x, which sends the first support to {0,5,7,13,16,17}. This proves nonuniqueness for the one-dimensional equal-scatterer intensity model. Its scope is a diffraction benchmark control. Question (1) asks for chemical provenance and Ga partition in a substrate-referenced, element-sensitive experiment. [Bloom (1977)](https://www.sciencedirect.com/science/article/pii/0097316577900139) [PR #2957 artifact](https://github.com/Okidoki9903/unsolved-science/pull/2957/files)",
+    "remaining_obligation": "The exact As-prepared MOVPE In/GaSb experiment still needs source-resolved composition and a Ga balance. Chen et al. (2014) measured pre-dose In(Ga)As crystallization and Ga incorporation on GaAs at 500 \u00b0C and identified the substrate as the likely principal As source. Their GaAs substrate lacks the competing Sb reservoir. Dahiya et al. (2018) studied InAs ring formation on GaSb by MBE. Park et al. (PCSI 2026) attributed early InSb formation to residual Sb on an Sb-reconstructed GaSb surface under MBE. These are related recipes with different surface preparation or growth conditions. I found no later version or exact resolution in the sources consulted. The repository-wide PR query and the main-branch submission directory were inaccessible, so I could verify the closed report and its files but could not establish whether a merged report exists. [Chen et al.](https://api.research-repository.uwa.edu.au/ws/portalfiles/portal/5186444/1.4859915.pdf#page=1) [Dahiya et al.](https://www.sciencedirect.com/science/article/abs/pii/S002202481830188X) [Park et al.](https://www.avsconferences.org/PCSI2026/Sessions/SupplementalDocumentDownload/86650?sessionId=86975#page=1)",
+    "human_brief": "Surface preparation can supply some of the atoms that end up in the first crystal. Measure how much arsenic is actually on the surface before indium arrives, then inspect the first layer before the later arsenic dose. If the early crystal contains antimony, look for displaced gallium around and beneath the droplet as well as inside it.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T14:42:10.856585+00:00"
+}
