@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20935",
+    "title": "Unsolved problems in quantum optics (several short notes)",
+    "source": "https://doi.org/10.1007/bf01135868",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Unsolved problems in quantum optics (several short notes)",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20875, PHYS-20877, PHYS-20879, PHYS-20881, PHYS-20882 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3557",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20935 identifies V. B. Braginsky\u2019s 1995 paper in Applied Physics B, volume 60, pages 239\u2013241. The publisher exposes the abstract and references, and its PDF endpoint returned the same subscription preview. The accessible text leaves the number, wording, hypotheses, and quantifiers of the original subquestions unverified.",
+    "significance": "The paper covers several prospects for improving measurement resolution and sensitivity in quantum optics and applying those methods to fundamental physics. A result about one observable or apparatus can settle only a subquestion whose physical assumptions it meets.",
+    "settlement_test": "Recover one numbered question and fix its observable, admissible physical systems, and success criterion. An existence claim is settled by one qualifying construction or experiment. A universal bound requires a proof across the stated class and can be refuted by one admissible counterexample.",
+    "aliases": "Quantum nondemolition measurement, QND photon counting, and repeated nondestructive photon-number readout are search terms for a related line of work. Braginsky and Khalili\u2019s 1996 paper is a related follow-up. Its status as a later version of a numbered 1995 question remains unverified.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://link.springer.com/article/10.1007/BF01135868\",\"https://github.com/Okidoki9903/unsolved-science/pull/3557\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/354e0a44d4e6652da7dca3a84e547d0286c66c15/submissions/solutions/PHYS-20935/jakeybakeypants-spec-audit-phys-20935-fixed-seed-replay-gap.json\",\"https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.68.1\",\"https://arxiv.org/abs/quant-ph/0612031\"]",
+    "proof_or_witness": "Known control, scoped to the catalogue benchmark. In Jakeybakeypants\u2019s open PR #3557, a lookup table exactly reproduces the 4,096 public Mach\u2013Zehnder cases. For a fresh uniform phase \u03b8, write the ideal port probability as p(\u03b8) = (1 + cos \u03b8)/2. The table\u2019s zero fallback has mean squared error E[p\u00b2] = 3/8, and the constant-1/2 baseline has E[(p \u2212 1/2)\u00b2] = 1/8. This verifies the audit\u2019s population calculation. In related experimental work, Gleyzes and colleagues repeatedly detected individual microwave photons in a superconducting cavity with nonabsorbing atomic probes. The match to Braginsky\u2019s original hypotheses remains unverified. [Catalogue audit](https://github.com/Okidoki9903/unsolved-science/pull/3557) [Gleyzes et al.](https://arxiv.org/abs/quant-ph/0612031)",
+    "remaining_obligation": "Obtain the three-page original and verify the relevant closed and merged catalogue records. The closed-PR query and main-branch submission path were inaccessible. With the original wording in hand, compare its physical regime and success criterion against the later results before assigning prior-resolution or duplicate credit.",
+    "human_brief": "If the original question is about seeing the same photon twice, the first thing to check is how long the apparatus can keep that photon around compared with how long a readout takes. That timing tells you whether the cavity experiment is a plausible match for the question.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T10:01:43.441872+00:00"
+}
