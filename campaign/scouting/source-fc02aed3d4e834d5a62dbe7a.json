@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21380",
+    "title": "21st Century Consciousness Science: 27 Open Questions \u2014 A Research Program Centered on Quantum Geometry",
+    "source": "https://doi.org/10.5281/zenodo.21701281",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21380/unbowedgod-spec-audit-consciousness-question-bundle.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "21st Century Consciousness Science: 27 Open Questions \u2014 A Research Program Centered on Quantum Geometry",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (HUM-20007..PHYS-21380)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1065",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21380 is a paper-level entry covering 27 questions. The merged audit identifies Question 16 as asking about integrated information in inorganic systems. The exact wording and hypotheses remain unverified because the Zenodo manuscript was inaccessible. A precise computational reading is: does there exist a finite inorganic circuit model and a state for which IIT 4.0 system integrated information \u03c6_s is positive? Under the hypotheses below, the answer to that reading is yes.",
+    "significance": "Question 16 can yield a reproducible finite-circuit benchmark once the measure, system boundary, and update rule are fixed. Connecting its output to conscious experience requires an independently testable physical prediction.",
+    "settlement_test": "For the computational reading, quantify existentially over finite, synchronously updated inorganic Boolean circuit models and their states, with IIT 4.0 \u03c6_s evaluated on the whole circuit. One positive exact evaluation suffices. A negative answer would require proving \u03c6_s = 0 for every model and state in that class. For a physical claim about consciousness, the source's assumptions and quantifiers must first be recovered, and a decisive experiment would require a specified observable with different predictions for the competing physical explanations.",
+    "aliases": "Question 16, integrated information in inorganic systems, system integrated information \u03c6_s, IIT 4.0. The control circuit is also called the cross-coupled COPY pair, Boolean SWAP, or the photodiode model.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://github.com/Okidoki9903/unsolved-science/pull/1065\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21380/unbowedgod-spec-audit-consciousness-question-bundle.json\",\"https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1011465\",\"https://academic.oup.com/nc/article/2023/1/niad014/7238704\",\"https://arxiv.org/abs/2301.02244\",\"https://www.mdpi.com/1099-4300/25/3/449\",\"https://pubmed.ncbi.nlm.nih.gov/37895563/\"]",
+    "proof_or_witness": "Known circuit control. In state order 00, 01, 10, 11, use the deterministic transition map 00\u219200, 01\u219210, 10\u219201, 11\u219211. At each of the four current states the selected predecessor and successor are unique and have intact probability 1. Replacing one cut input with an independent fair bit reduces both selected-state probabilities to 1/2. Cutting both directions reduces them to 1/4. IIT 4.0 therefore assigns partition losses of 1, 1, and 2 ibits. The normalizers count the cut connections and are 1, 1, and 2, respectively. All three normalized losses tie, and the published tie rule selects the largest unnormalized loss, giving \u03c6_s = 2 ibits in every state of this ideal circuit. Credit Albantakis et al. for the IIT 4.0 definition and tie rule. The published non-uniqueness study analyzes the same COPY pair under an earlier IIT formulation. Albantakis, Prentner, and Durham also provide prior computations for quantum mechanisms. Their arXiv preprint, journal version, and follow-up reply address the quantum formalism. The classical witness applies to the specified Boolean transition model.",
+    "remaining_obligation": "Recover the manuscript at the supplied DOI or the version record 21701282 cited by unbowedgod. Verify the wording and assumptions of Question 16 and check the manuscript's version history. Exact-title and DOI searches did not surface an accessible copy or a confirmed later version. PR #1065 was closed by merge and credits unbowedgod with identifying the specification gap and proposing a finite-circuit benchmark. No verified later theorem could be matched to the exact source question.",
+    "human_brief": "Two electronic gates copying each other can score positively because interrupting either wire makes the next state harder to predict. If the hardware has appreciable delays or noise, measure how it responds when each input is set independently at the proposed sampling interval. Those measurements tell you whether the ideal two-bit model describes the device closely enough for the calculation to apply.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T18:10:35.335188+00:00"
+}
