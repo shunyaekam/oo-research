@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20271",
+    "title": "The Yang\u2013Mills Mass Gap in the Spacetime-Quantum Framework: Confinement Mechanism, Scale Estimates, and Open Problems",
+    "source": "https://doi.org/10.5281/zenodo.22643911",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/a8349ec1fdc3ea5bc6c2aee73d6256feadf63ba9/submissions/solutions/PHYS-20271/unbowedgod-spec-audit-substrate-gap-conditional-scale.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "The Yang\u2013Mills Mass Gap in the Spacetime-Quantum Framework: Confinement Mechanism, Scale Estimates, and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "a8349ec1fdc3ea5bc6c2aee73d6256feadf63ba9",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-20246..PHYS-20276)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/809",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20271, \u00a7VI OP4 as reconstructed from unbowedgod\u2019s merged audit of the English v2 manuscript. For the spacetime-quantum framework, assume OP2 supplies the gauge-invariant physical Hilbert space and Hamiltonian and OP3 supplies reflection positivity for a Euclidean construction. In the resulting continuum, infinite-volume theory with a unique vacuum \u03a9 and vacuum energy set to zero, does there exist \u0394 > 0 such that every unit vector \u03c8 in the form domain of H orthogonal to \u03a9 has \u2016H\u00b9\u141f\u00b2\u03c8\u2016\u00b2 \u2265 \u0394? The manuscript was inaccessible through both cited DOIs and the Zenodo endpoints, so the exact wording and gauge-group quantifiers remain unverified.",
+    "significance": "A positive answer would establish a lower bound across the entire physical excitation spectrum. The merged audit credits Eq. (9) with estimating \u210fc/L\u209b from an assumed L\u209b = 1 fm and identifies Eq. (10)\u2019s coefficient near 8.7 as calibrated using a lattice glueball mass. The audit identifies independent derivation of the length and coefficient as OP1 and OP5.",
+    "settlement_test": "Construct and identify the physical Hamiltonian, then prove the stated bound in its vacuum-orthogonal sector. A regulator-based proof could obtain one \u0394 > 0 in physical units for all sufficiently fine cutoffs and large volumes along the specified limiting construction, then prove that the estimate passes to the reconstructed theory. A normalized sequence in the same limiting form domain orthogonal to \u03a9 with energies tending to zero would disprove the bound for that Hamiltonian.",
+    "aliases": "Spacetime-quantum substrate spectral gap, OP4, and physical Hamiltonian gap above the vacuum. The related Jaffe\u2013Witten Yang\u2013Mills existence and mass gap problem explicitly quantifies over every compact simple gauge group on \u211d\u2074. Equivalence to OP4 could not be verified.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://github.com/Okidoki9903/unsolved-science/pull/809\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/a8349ec1fdc3ea5bc6c2aee73d6256feadf63ba9/submissions/solutions/PHYS-20271/unbowedgod-spec-audit-substrate-gap-conditional-scale.json\",\"https://www.claymath.org/millennium/yang-mills-the-maths-gap/\",\"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf?trk=public_post_comment-text#page=6\",\"https://hexagonmath.org/pdf/2611.00492v1#page=2\"]",
+    "proof_or_witness": "PR #809 was merged. Credit unbowedgod for the specification audit distinguishing the scale calibration from OP4\u2019s spectral obligation. Chunping Zeng\u2019s Proposition 10.22 gives a gap criterion in terms of a uniform exponential clustering rate in a reconstructed theory. His Proposition 10.34 provides an infrared route to a gap in the Wilson-lattice construction given a volume-uniform and label-uniform rate. Applying that route to OP4 would require identifying the substrate correlation functions with the theorem\u2019s inputs and establishing the required rate. Neither step was verified. The notebook\u2019s decision-changing check requires an exact source claim and admissible inputs. The available record supplies neither a source-defined operator nor an admissible test family, so no decisive computation was run.",
+    "remaining_obligation": "Recover the manuscript and version history, verify \u00a7VI OP4\u2019s exact hypotheses and group scope, and identify the gauge-invariant dynamics on which a proof or counterexample can be tested. Searches by DOI, title, and catalog ID did not establish a later version or a prior resolution of OP4. The repository-wide submission query was inaccessible, so coverage beyond the merged report is incomplete.",
+    "human_brief": "A measured glueball mass tells you where one excitation sits. A gap depends on whether any physical excitation can have arbitrarily little energy. That changes the next check from reproducing the glueball number to looking for slow-decaying gauge-invariant correlations as the box grows.",
+    "evidence_kind": "no_claim"
+  },
+  "completed_at": "2026-12-03T00:01:49.135449+00:00"
+}
