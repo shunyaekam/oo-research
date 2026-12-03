@@ -1,0 +1,33 @@
+{
+  "lead": {
+    "id": "PHYS-20830",
+    "title": "Quantum Chemical Descriptions of FOOF: The Unsolved Problem of Predicting Its Equilibrium Geometry",
+    "source": "https://doi.org/10.1021/jp002852r",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Quantum Chemical Descriptions of FOOF: The Unsolved Problem of Predicting Its Equilibrium Geometry",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 0,
+      "incomplete": false,
+      "recent": []
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Question 1 (numbered for this intake). For neutral, gas-phase dioxygen difluoride in its electronic ground state and skew C\u2082 molecular well, does there exist an electronic-structure calculation using a standard basis with no molecule-specific tuning that predicts both ground-vibrational-state bond distances inferred from microwave spectroscopy to within 0.010 \u00c5 after anharmonic vibrational averaging? The 2001 paper framed the problem as predicting the equilibrium geometry r\u2091. This intake question isolates its bond-length comparison using the spectroscopic quantity r\u2080. [Kraka, He and Cremer, 2001](https://pubs.acs.org/doi/abs/10.1021/jp002852r)",
+    "significance": "FOOF has a shallow, coupled stretching potential. Zero-point motion shifts the O\u2013O and O\u2013F distances in opposite directions by enough to affect the comparison with experiment. Agreement with measured r\u2080 therefore tests the electronic potential together with the vibrational calculation. [Ferchichi et al., Tables 1\u20132 and Fig. 3](https://theses.fr/2020REIMS017.pdf#page=91)",
+    "settlement_test": "One untuned protocol suffices. Locate the skew minimum, calculate the anharmonic ground-state vibrational averages, and check that the absolute residual is at most 0.010 \u00c5 for each of the two published microwave central values, 1.217 \u00c5 for O\u2013O and 1.575 \u00c5 for O\u2013F. The cutoff comes from the 2018 paper. Its Table 2 gives experimental uncertainties of 0.003 \u00c5, so agreement within those uncertainties would be a stricter test. [Ferchichi et al., Table 2](https://theses.fr/2020REIMS017.pdf#page=91)",
+    "aliases": "FOOF, F\u2082O\u2082, O\u2082F\u2082, dioxygen difluoride, dioxygen fluoride, difluorine peroxide, difluoroperoxide, fluorine peroxide, perfluoroperoxide, difluorodioxidane.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://pubs.acs.org/doi/abs/10.1021/jp002852r\",\"https://theses.fr/2020REIMS017.pdf#page=91\",\"https://pubs.acs.org/doi/10.1021/jp030267v\",\"https://pubs.acs.org/doi/10.1021/jp908128g\",\"https://jupiter.chem.uoa.gr/thanost/papers/papers4/TCA_75%281989%2981.pdf#page=7\",\"https://www.sciencedirect.com/science/article/abs/pii/S0022286001005609\",\"https://github.com/Okidoki9903/unsolved-science\"]",
+    "proof_or_witness": "Olfa Ferchichi, Alexander Alijah, Thibaud Cours, Nejm-Eddine Jaidane and Najoua Derbel answered Question 1 computationally in 2018 in Accurate theoretical characterization of dioxygen difluoride: a problem resolved (DOI 10.1039/C7CP08659H). In O\u2013O, O\u2013F order, their CCSD(T)-F12/VTZ-F12 minimum gives r\u2091 = (1.229, 1.535) \u00c5. Their VMP2 vibrational averages give r\u2080 = (1.209, 1.566) \u00c5. Subtraction from the microwave central values gives absolute residuals of 0.008 and 0.009 \u00c5, versus 0.012 and 0.040 \u00c5 for the unaveraged minimum. This published numerical witness settles the two-bond test at the stated tolerance. [Ferchichi et al., Tables 1\u20132](https://theses.fr/2020REIMS017.pdf#page=91). Earlier coupled-cluster studies also reported improved equilibrium structures. [2003 study](https://pubs.acs.org/doi/10.1021/jp030267v) and [2010 study](https://pubs.acs.org/doi/10.1021/jp908128g)",
+    "remaining_obligation": "The verdict is limited to the practical bond-length benchmark. A certified r\u2091 for a specified electronic Hamiltonian would require independent error bounds on the minimum's coordinates, especially along the shallow coupled stretching direction. The publisher exposed only the abstract of the 2001 paper, so Question 1 is an intake formulation and the original numbering could not be verified. Public searches by ID, DOI, title and molecule found no matching submission. GitHub's filtered pull-request and issue-search endpoints were inaccessible, leaving closed and merged submission coverage unverified. [Original paper](https://pubs.acs.org/doi/abs/10.1021/jp002852r) and [catalogue repository](https://github.com/Okidoki9903/unsolved-science)",
+    "human_brief": "Even in its lowest vibrational state, the molecule samples a broad range of bond lengths. That changes the next check: use the calculated motion to predict what the microwave experiment sees before deciding whether a bond length at the energy minimum is wrong. [Ferchichi et al., Figs. 1\u20133 and Table 2](https://theses.fr/2020REIMS017.pdf#page=91)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T07:50:03.176663+00:00"
+}
