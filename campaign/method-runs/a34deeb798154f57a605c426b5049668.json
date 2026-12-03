@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "a34deeb798154f57a605c426b5049668",
+  "problem_id": "PHYS-21404",
+  "stage": "scout",
+  "method": "benchmark-paper-intake",
+  "model": "gpt-6.2-sol",
+  "contract_hash": null,
+  "revision": "59a8d0af572386c5a9b70f778d917943940cc7c8",
+  "started_at": "2026-12-03T20:10:18.969+00:00",
+  "elapsed_seconds": 99.979322,
+  "status": "completed",
+  "outcome": "insufficient_evidence",
+  "evidence": "campaign/scouting/source-1e4f6bd880ab146b3db817ef.json",
+  "usage": {
+    "input_tokens": 386525,
+    "cached_input_tokens": 336768,
+    "output_tokens": 2792
+  },
+  "usage_complete": true,
+  "hosted_invoked": true,
+  "reasoning_effort": "low",
+  "trial": "intake-computation-v1",
+  "trial_arm": "compute",
+  "planned_receipt": "source-1e4f6bd880ab146b3db817ef.json",
+  "hosted_elapsed_seconds": 98.974189,
+  "evidence_kind": "control_only"
+}

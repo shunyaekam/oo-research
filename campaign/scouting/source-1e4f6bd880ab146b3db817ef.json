@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21404",
+    "title": "The $E_8$ Modular Theory of Quantum Gravity: A Unified Framework for the 100 Open Questions in String Theory",
+    "source": "https://doi.org/10.5281/zenodo.17937731",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21404/unbowedgod-spec-audit-moonshine-lattice-construction.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "The $E_8$ Modular Theory of Quantum Gravity: A Unified Framework for the 100 Open Questions in String Theory",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-21398..SOC-20761)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/854",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21404. The smallest identifiable claim is \u00a78.2.1, equation (8.1), which the merged audit reports as \u039bLeech \u2245 E\u2088\u00b3/(\u2124/3\u2124), with no specified action, gluing rule, or inner product. Under the cyclic-permutation interpretation, the exact question is whether E\u2088\u00b3/(1\u2212P)E\u2088\u00b3, where P cycles the three unscaled E\u2088 summands, admits an integral pairing making it isometric to the Leech lattice. The audit separately identifies Conjecture 8.3 in \u00a78.2.2 as an umbral moonshine claim. The original manuscript was inaccessible, so the equation and numbering are attributed to the audit.",
+    "significance": "The equation proposes a construction of the rank-24 Leech lattice. Its first test is whether the specified operation retains 24 independent lattice directions. The equivariant K3 claim requires a separate test involving symmetries and graded traces.",
+    "settlement_test": "For a specified lattice construction, exhibit a rank-24 Gram matrix that is positive definite, integral, even, and has determinant one. Verify that every nonzero lattice vector has squared norm at least four. A rank mismatch or a single norm-two vector defeats the proposed construction. For Conjecture 8.3, recover the quantifiers from the manuscript and specify the K3 models, the acting group and its action, and the target series. With those hypotheses fixed, one coefficient mismatch for an eligible symmetry refutes the equality. A proof must establish equality for every symmetry and degree in the stated domain.",
+    "aliases": "Related names used in the search include the Lepowsky\u2013Meurman three-E\u2088 construction, the \u221a2E\u2088 discriminant-form gluing construction, and Wilson\u2019s octonionic Leech sublattice. These supply comparison constructions for equation (8.1). K3 twining genera and umbral moonshine are search terms for the separate Conjecture 8.3.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://github.com/Okidoki9903/unsolved-science/pull/854\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21404/unbowedgod-spec-audit-moonshine-lattice-construction.json\",\"https://arxiv.org/pdf/1009.4752#page=17\",\"https://arxiv.org/pdf/2611.28058\",\"https://arxiv.org/abs/1307.5793\",\"https://arxiv.org/abs/1406.0619\",\"https://arxiv.org/abs/1503.01472\",\"https://arxiv.org/abs/1709.01952\"]",
+    "proof_or_witness": "For cyclic P, the block-sum map (x,y,z) \u21a6 x+y+z has kernel (1\u2212P)E\u2088\u00b3. Thus the coinvariant lattice has underlying group E\u2088 of rank 8. The supplied notebook\u2019s exact check ran in Python with the three-block matrix for P\u2212I. Replay with `a=[[-1,0,1],[1,-1,0],[0,1,-1]]; assert all(sum(c)==0 for c in zip(*a)); assert a[0][0]*a[1][1]-a[0][1]*a[1][0]==1; print(24-8*2,24-8*0)`. Output was `8 24`. Zero column sums and a unit minor certify block rank two. The identity action is a rank-only control and leaves the norm-two roots. Scope is the cyclic-permutation interpretation only. For the general existence of a construction from three scaled E\u2088 factors, credit Lepowsky and Meurman, Corollary 2.3. Shimakura\u2019s Corollary 3.14 gives the precise comparison: for L=\u221a2E\u2088 and every maximal totally singular subspace of (L*/L)\u00b3 satisfying condition (2.2), the inverse image in (L*)\u00b3 is the Leech lattice. K\u00f6plinger\u2019s later Theorem 1.1 proves closure under a \u2124\u2083-symmetric octonionic product on Wilson\u2019s already constructed lattice. Duncan, Griffin and Ono, completing Gannon\u2019s Mathieu case, establish the existence of the prescribed graded umbral modules. Applying that theorem to Conjecture 8.3 would require identifying the manuscript\u2019s physical action and traces with those modules and their graded characters.",
+    "remaining_obligation": "The Zenodo DOI and the record cited by the merged report were inaccessible. The exact wording, version history, and hypotheses of Conjecture 8.3 therefore remain unverified. Recover the manuscript and determine whether equation (8.1) specifies a construction beyond ordinary cyclic coinvariants. Credit unbowedgod\u2019s merged PR #854 for identifying the missing specification and the determinant obstruction to an inherited index-three sublattice. The targeted submission search surfaced that audit. Progress.txt records the computation and its scope.",
+    "human_brief": "First count the independent momentum directions. Simply identifying three identical blocks leaves one block\u2019s worth. If the paper intends a physical orbifold, its twisted sectors can contribute states, so the next calculation should start from the specified action and sector spectrum before comparing an elliptic genus.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T20:11:58.861764+00:00"
+}
