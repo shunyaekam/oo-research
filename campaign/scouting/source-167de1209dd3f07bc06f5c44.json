@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20686",
+    "title": "Grand challenges in quantum\u2010classical modeling of molecule\u2013surface interactions",
+    "source": "https://doi.org/10.1002/jcc.23247",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/2868b42970cf13ff8a02806eee85bef682693eff/submissions/solutions/PHYS-20686/phase-shift-lab-spec-audit-phys-20686.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Grand challenges in quantum\u2010classical modeling of molecule\u2013surface interactions",
+    "source_intake": true,
+    "upstream_revision": "2868b42970cf13ff8a02806eee85bef682693eff",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20686] Spec audit: the entry wraps Herbers-Li-van der Vegt's review of quantum-classical modeling of...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2068",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20686 is a paper-level lead. Herbers, Li, and van der Vegt ask how much quantum-chemical information is needed for a reliable interfacial force field and how accurate that information must be. The review leaves the system, model class, validation domain, and tolerance open. Intake Q1, numbered here, isolates the smallest check from the review\u2019s Table 2. For the two intact phenol structures A and B on Si(001)-(2\u00d71) at 0.5 monolayer coverage, does every electronic-structure method in Johnston et al.\u2019s Table I give the same strict ordering of their reported adsorption energies?",
+    "significance": "A force field fitted to quantum reference energies can inherit the reference method\u2019s preference between competing adsorption geometries. Agreement across several methods can miss a reversal when dispersion is included.",
+    "settlement_test": "Fix structures A and B, the surface reconstruction, coverage, and adsorption-energy convention used in Johnston et al.\u2019s Table I. For each method listed there, compute the sign of the reported difference Eads(B) \u2212 Eads(A). A common nonzero sign across all methods establishes the finite claim. One pair of methods with opposite signs refutes it.",
+    "aliases": "The submitted version appears as chapter 1 of Herbers\u2019s dissertation under \u201cGrand challenges in atomistic modelling of molecule-surface interactions.\u201d Relevant terms are dual-scale modeling, interfacial force-field representability, and quantum-classical fitting of adsorption energy landscapes.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://onlinelibrary.wiley.com/doi/abs/10.1002/jcc.23247\",\"https://www.academia.edu/80485434/Grand_challenges_in_quantum_classical_modeling_of_molecule_surface_interactions\",\"https://tuprints.ulb.tu-darmstadt.de/3221/1/Dissertation_Herbers.pdf#page=16\",\"https://github.com/Okidoki9903/unsolved-science/pull/2068\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/2868b42970cf13ff8a02806eee85bef682693eff/submissions/solutions/PHYS-20686/phase-shift-lab-spec-audit-phys-20686.json\",\"https://arxiv.org/abs/1006.4230\",\"https://acris.aalto.fi/ws/portalfiles/portal/14725231/PhysRevB.81.235428.pdf#page=3\",\"https://pure.strath.ac.uk/ws/portalfiles/portal/168710547/Johnston_etal_JPCC_2012_Development_of_classical_molecule_surface.pdf#page=1\",\"https://strathprints.strath.ac.uk/47281/1/Johnston_SS_2014_A_van_der_Waals_density_functional_study_of_the_adsorption.pdf#page=8\"]",
+    "proof_or_witness": "Q1 has a prior computational resolution. Subtract the printed entries in Table I of Johnston, Gulans, Verho, and Puska (2010). PW91 gives 1.27 \u2212 1.06 = +0.21 eV, while vdW-DF gives 1.23 \u2212 1.26 = \u22120.03 eV. The authors already discuss this reversal. The witness is exact arithmetic on reported values for these two structures and establishes method dependence within this benchmark. The review\u2019s Table 2 reproduces the five comparison columns that favor B and omits the vdW-DF column. [Primary calculation, Table I and \u00a7III.2](https://acris.aalto.fi/ws/portalfiles/portal/14725231/PhysRevB.81.235428.pdf#page=3) [2013 review, Table 2](https://www.academia.edu/80485434/Grand_challenges_in_quantum_classical_modeling_of_molecule_surface_interactions)",
+    "remaining_obligation": "Credit phase-shift-lab for the specification audit. GitHub records PR #2068 as merged into main at ddd14ed despite the supplied closed label. The audit identified the missing scientific specification. Repository-wide submission coverage could not be confirmed. For a separate intake, the 2012 ethanol\u2013alumina force-field study already compares lateral scans and height scans, and Johnston\u2019s later DFT study reports a small ordering reversal for ethanol structures C and G when dispersion is included. That later benchmark uses a different adsorbate and surface from Q1. The sources checked leave no precise unresolved claim to shortlist under PHYS-20686. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/2068) [2012 force-field study](https://pure.strath.ac.uk/ws/portalfiles/portal/168710547/Johnston_etal_JPCC_2012_Development_of_classical_molecule_surface.pdf#page=1) [Later ethanol DFT study](https://strathprints.strath.ac.uk/47281/1/Johnston_SS_2014_A_van_der_Waals_density_functional_study_of_the_adsorption.pdf#page=8)",
+    "human_brief": "When two poses bind almost equally strongly, weak attractions between the ring and the surface can tip the balance. Before tuning a classical model to prefer either pose, check whether a quantum method that includes those attractions gives the same ordering.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T05:48:36.602212+00:00"
+}

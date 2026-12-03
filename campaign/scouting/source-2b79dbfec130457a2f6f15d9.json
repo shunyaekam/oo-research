@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20798",
+    "title": "Quantum Models for Psychological Measurements: An Unsolved Problem",
+    "source": "https://doi.org/10.1371/journal.pone.0110909",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Quantum Models for Psychological Measurements: An Unsolved Problem",
+    "source_intake": true,
+    "upstream_revision": "2868b42970cf13ff8a02806eee85bef682693eff",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20737, PHYS-20738, PHYS-20739, PHYS-20740, PHYS-20741 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3554",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20798. The original paper labels its targets Properties 1\u20133. The numbered question selected here is whether Property 3 can coexist with Property 2, assuming Property 1, when the square-root L\u00fcders update in Section 5 is generalized to a quantum instrument. Precisely, do there exist two fixed binary instruments on a finite-dimensional Hilbert space, with identity evolution between questions, such that for every initial density operator the first and last answers agree with probability one in AA, BB, ABA and BAB, while for at least one common initial state and one matched outcome pair (a,b), p_AB(a,b) differs from p_BA(b,a)?",
+    "significance": "The 2014 paper's Propositions 1\u20134 exclude this coexistence under its stability and L\u00fcders-update hypotheses. Remark 5 asks whether a more general measurement rule changes the result. Ozawa and Khrennikov show that commuting sharp effects can coexist with order-sensitive state updates. [Original paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC4208824/) \u00b7 [Ozawa and Khrennikov, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7516459/pdf/#page=9)",
+    "settlement_test": "For one fixed pair of instruments, verify that each outcome map is completely positive and that the sum for each question is trace preserving. Compute sequential probabilities by composing the outcome maps and taking the trace. Require every mismatch probability in AA, BB, ABA and BAB to vanish for every initial state. Then exhibit one state and one outcome pair with a nonzero AB versus BA difference after matching outcomes by question.",
+    "aliases": "Question order effect (QOE) with response replicability effect (RRE). Also called order effect with adjacent and separated sequential reproducibility. The QQ-equality version adds invariance of the total probability of disagreement across question orders.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://pmc.ncbi.nlm.nih.gov/articles/PMC4208824/\",\"https://arxiv.org/abs/1403.3654\",\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7516459/pdf/#page=8\",\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7516459/pdf/#page=9\",\"https://arxiv.org/abs/2010.10444\",\"https://arxiv.org/abs/2208.12946\",\"https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0187733\",\"https://github.com/Okidoki9903/unsolved-science/pull/3554\",\"https://github.com/Okidoki9903/unsolved-science/pull/3554/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145752-50/submissions/solutions/PHYS-20798/jakeybakeypants-spec-audit-phys-20798-unidentifiable-exact-verifier.json\"]",
+    "proof_or_witness": "Ozawa and Khrennikov's 2020 Theorems 1 and 2 settle the instrument existence question. To replay their four-dimensional example, use the basis |ij\u27e9 for i,j in {0,1}. Instrument A reads the first bit and prepares |a,1\u2212a\u27e9 after outcome a. Instrument B reads the second bit and prepares |1\u2212b,b\u27e9 after outcome b. Each outcome map is \u03c1 \u21a6 Tr(P\u03c1)|v\u27e9\u27e8v| with the corresponding bit projector P and prepared vector v. The two projectors for each question sum to identity. After the first measurement, either instrument preserves the prepared complementary bit pair, so every required repetition succeeds for every input state, including every pure state in the original stability neighborhood. From |00\u27e9, AB gives (A=0,B=1) with probability 1 and BA gives that same matched pair with probability 0. The strict difference persists in a neighborhood by continuity. The update is measure-and-prepare, so the 2014 L\u00fcders no-go still applies within its own hypotheses. This is an exact replay of the published existence witness. [Ozawa and Khrennikov, Theorems 1\u20132](https://pmc.ncbi.nlm.nih.gov/articles/PMC7516459/pdf/#page=9)",
+    "remaining_obligation": "The existence claim is settled. The later 2021 paper also constructs instruments satisfying QQ equality and fits Clinton\u2013Gore order statistics. Whether a particular respondent population exhibits exact repeatability and an order effect in the same protocol is a separate empirical question. The accessible catalogue submission, open PR #3554, is Jakeybakeypants's audit of an under-specified verifier. Its target differs from the instrument existence theorem. GitHub's closed and merged searches and the main-branch submission directory were inaccessible, so catalogue coverage remains incomplete. [2021 paper](https://arxiv.org/abs/2010.10444) \u00b7 [Catalogue audit](https://github.com/Okidoki9903/unsolved-science/pull/3554)",
+    "human_brief": "A measurement can leave its own answer intact while changing what the next question will return. In the published example, asking either question first fixes both answers for the rest of the sequence. To test that prediction in a poll, randomize which question comes first and include both three-question repeat sequences. That lets you check whether order changes answers and whether people still repeat their original answer.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T05:48:41.205730+00:00"
+}
