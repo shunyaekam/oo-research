@@ -1,0 +1,33 @@
+{
+  "lead": {
+    "id": "PHYS-20799",
+    "title": "Solved and unsolved problems in relativistic quantum chemistry",
+    "source": "https://doi.org/10.1016/j.chemphys.2011.06.001",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Solved and unsolved problems in relativistic quantum chemistry",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 0,
+      "incomplete": false,
+      "recent": []
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20799, Kutzelnigg\u2019s introduction, numbered item (4), asks whether the effects of retardation and quantization of the electromagnetic field can be incorporated into a Hamiltonian. The preceding step in his hierarchy uses Coulomb-gauge QED with transverse photons omitted, leaving instantaneous electrostatic interactions. The publisher preview does not specify a spectral interval, a matching order, or whether an energy-dependent operator qualifies. [Kutzelnigg, Chemical Physics (2012)](https://www.sciencedirect.com/science/article/abs/pii/S0301010411002394)",
+    "significance": "An energy-independent Hamiltonian on the electronic space would put transverse-photon corrections into a single eigenvalue problem that could be used for multiple bound states.",
+    "settlement_test": "One precise reading to verify against the full paper is this. For each admissible external field and fixed electron number, does there exist one energy-independent self-adjoint operator on a specified electronic space that reproduces every bound-state energy, with multiplicity, in a specified window of Coulomb-gauge QED? A construction with a proof of spectral matching, or an impossibility theorem under the same hypotheses, would settle that reading. If the paper intends perturbative matching, the order and remainder must be specified. Energy dependence of the direct projected kernel settles only whether that particular kernel is constant.",
+    "aliases": "Transverse-photon retardation and radiative corrections in bound-state QED. Related formulations include the equal-time Bethe\u2013Salpeter or Salpeter\u2013Sucher equation and Feshbach projection. The no-pair Dirac\u2013Coulomb\u2013Breit Hamiltonian is a reference model.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.sciencedirect.com/science/article/abs/pii/S0301010411002394\",\"https://coulson.chem.elte.hu/istcp8/abstract/WernerKutzelnigg_395.pdf\",\"https://arxiv.org/html/2312.13887v3\",\"https://arxiv.org/html/2510.04571v2\",\"https://doi.org/10.1016%2F0003-4916%2858%29900007-1\"]",
+    "proof_or_witness": "Marg\u00f3csy and M\u00e1tyus derive energy-dependent corrections for two spin-\u00bd fermions in the equal-time formalism, including single transverse-photon exchange and one-loop self-energy. Jeszenszki and M\u00e1tyus, Eq. (1), retain an energy-dependent term in the formal equation and compute the separate instantaneous double-pair correction. These results cover specific terms in item (4). [Marg\u00f3csy and M\u00e1tyus, \u00a7\u00a7 II.3\u2013III](https://arxiv.org/html/2312.13887v3) [Jeszenszki and M\u00e1tyus, \u00a7 II](https://arxiv.org/html/2510.04571v2)\n\nExact finite-model control using the notebook procedure. For H = [[0,g],[g,1]], keep the first coordinate and eliminate the second. Feshbach projection gives K(E) = g\u00b2/(E\u22121). The two-energy test accepts a constant kernel only if the values agree. The coupled input g=1 fails and the decoupled control g=0 passes. Executed Python and recorded the result in Progress.txt:\n```python\nfrom fractions import Fraction as F\nfor g in (1, 0):\n    a, b = (F(g*g, e-1) for e in (0, 2))\n    print(a, b, a == b)\n```\nOutput: `-1 1 False` and `0 0 True`. Scope is direct projection in this finite model. The calculation leaves the existence of other effective Hamiltonians open. [Feshbach (1958)](https://doi.org/10.1016%2F0003-4916%2858%29900007-1)",
+    "remaining_obligation": "The original full text was inaccessible beyond the publisher preview. The repository\u2019s all-state pull-request search and API search were inaccessible, and indexed searches surfaced no matching report. Closed and merged work therefore remains unverified. The full paper and submission history are needed to confirm the intended operator class and any prior resolution before shortlisting.",
+    "human_brief": "A virtual photon can carry energy while it is in flight. A correction fitted at one electronic level can hide that dependence, so the next physical check would compare the same correction at two energies below a specified threshold.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T06:34:40.931328+00:00"
+}
