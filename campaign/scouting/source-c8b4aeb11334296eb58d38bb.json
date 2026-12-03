@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-20996",
+    "title": "Remarkable aspects and and unsolved problems in quantum gravity theory",
+    "source": "https://doi.org/10.20935/al927",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Remarkable aspects and and unsolved problems in quantum gravity theory",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (FORM-20090, FORM-20162, FORM-20353, FORM-20376, FORM-20539 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3576",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit(PHYS-20996): quantum-gravity overview graded as formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2277",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20996 is a paper-level lead. I designate the fourth bullet on p. 2 as Q4 because the authors give their scientific questions as unnumbered bullets. Its wording is \u201cCan one regularize any classical singular black hole (BH) solution by means of quantum theory?\u201d I read \u201cany\u201d universally. For every singular classical black-hole solution in a specified class, does one fixed, manifestly covariant quantum theory yield a regular counterpart with the correct classical limit? The smallest numbered follow-up claim I could test exactly is the Schwarzschild limit of Tessarotto and Cremaschini\u2019s 2023 model, using Eqs. (44) and (50) and the limit asserted in \u00a75.2. [Original letter](https://www.academia.edu/75184301/Remarkable_aspects_and_and_unsolved_problems_in_quantum_gravity_theory) \u00b7 [2023 follow-up](https://inspirehep.net/files/e90433acb2857d9d86fa0d06d06b4602)",
+    "significance": "A regularized geometry must preserve the physical identity of its classical counterpart. In the static, asymptotically flat Schwarzschild case, that includes recovering the input mass from the coefficient of 1/r in the metric. This gives an exact test before any global analysis of singularity resolution.",
+    "settlement_test": "For the numbered subclaim, fix any input Schwarzschild radius r_S > 0 and any areal radius r > 0. Use the published \u03b2 = 0 Gaussian prescription, cutoff r_0 > 0 and boundary condition \u03c6(r_0) = 1. Test whether \u03c6(r) tends to 1 \u2212 r_S/r as r_0 tends to zero. A single mismatch refutes that limit as parameterized. For Q4 as a whole, specify the class of classical solutions and the admissible quantum dynamics. An affirmative result would construct a counterpart for every member, recover the corresponding classical geometry in the appropriate limit, and show that causal geodesics reaching the old singular region can continue through a regular extension or have infinite affine or proper length there. A negative result would exhibit a class member and rule out every admissible counterpart under those dynamics.",
+    "aliases": "Quantum regularization of singular black holes, black-hole singularity resolution, stochastic regularization in covariant quantum gravity (CQG), Schwarzschild or Kruskal singularity resolution. Kottler is Schwarzschild\u2013de Sitter and is a distinct case from asymptotically flat Schwarzschild.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.academia.edu/75184301/Remarkable_aspects_and_and_unsolved_problems_in_quantum_gravity_theory\",\"https://github.com/Okidoki9903/unsolved-science/pull/2277\",\"https://github.com/Okidoki9903/unsolved-science/pull/3576\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3576/head/submissions/solutions/PHYS-20996/jakeybakeypants-spec-audit-phys-20996-exact-check-misses-dynamics.json\",\"https://inspirehep.net/files/0aa2b49d7f327928e1312f56b3b0c712\",\"https://inspirehep.net/files/e90433acb2857d9d86fa0d06d06b4602\",\"https://arxiv.org/abs/1806.02406\"]",
+    "proof_or_witness": "Equation (44) sets \u03c6 = 1 \u2212 I/r, where I is the truncated source integral. Equation (50) sets I = r_S[erf(r/r_0) \u2212 erf(1)]. At any fixed r > 0, taking r_0 \u2192 0 gives \u03c6 \u2192 1 \u2212 r_S erfc(1)/r. Since 0 < erfc(1) < 1, the recovered mass is erfc(1) times the input mass. This contradicts same-mass Schwarzschild recovery for the published normalization and boundary data. Its scope is the classical limit of that specific truncated stochastic construction. Prior model-specific results include Ashtekar, Olmedo and Singh\u2019s 2018 effective loop-quantum extension of macroscopic Kruskal, with bounded curvature scalars, and Tessarotto and Cremaschini\u2019s March 2021 CQG conformal construction with nonzero quantum cosmological constant. The latter establishes the reported trajectory-wise component limit in \u00a75.1 for the Kottler, Reissner\u2013Nordstr\u00f6m\u2013de Sitter and FLRW\u2013Schwarzschild\u2013de Sitter cases under its stated assumptions. These results cover particular families and use different regularity criteria. [2023 equations](https://inspirehep.net/files/e90433acb2857d9d86fa0d06d06b4602) \u00b7 [2018 Kruskal construction](https://arxiv.org/abs/1806.02406) \u00b7 [March 2021 CQG construction](https://inspirehep.net/files/0aa2b49d7f327928e1312f56b3b0c712)",
+    "remaining_obligation": "The universal Q4 still needs a specified domain of classical solutions and a common invariant regularity criterion. Jakeybakeypants\u2019s closed PR #2277 identifies the missing formal target. The open bundle #3576 gives a different witness, using two FLRW models with the same initial Friedmann constraint and opposite accelerations. Neither audit tests the Schwarzschild mass limit. GitHub\u2019s merged search and main-branch submission history were inaccessible, so I could not establish whether a separate merged report covers this exact subclaim. [Closed audit](https://github.com/Okidoki9903/unsolved-science/pull/2277) \u00b7 [Open bundle](https://github.com/Okidoki9903/unsolved-science/pull/3576)",
+    "human_brief": "If quantum effects only smooth the center, an observer far away should still weigh the same black hole. Here the cutoff discards a fixed fraction of the Gaussian source even as the cutoff shrinks, so the exterior mass comes out too small. That makes mass matching the next check before tracing an infalling observer through the proposed geometry.",
+    "evidence_kind": "new_claim"
+  },
+  "completed_at": "2026-12-03T12:24:40.828085+00:00"
+}
