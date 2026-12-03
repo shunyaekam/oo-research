@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20306",
+    "title": "The Neutrino as a Spinning Soliton in a Discrete Field-Quantum Network: Numerical Evidence in 3D, a Geometric Picture for Beta Decay, and Open Problems",
+    "source": "https://doi.org/10.5281/zenodo.20017980",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/15fea1dffa8e5c59a7a0bb4833ca6b31857cce81/submissions/solutions/PHYS-20306/unbowedgod-spec-audit-neutral-soliton-spin-and-stability.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "The Neutrino as a Spinning Soliton in a Discrete Field-Quantum Network: Numerical Evidence in 3D, a Geometric Picture for Beta Decay, and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "15fea1dffa8e5c59a7a0bb4833ca6b31857cce81",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-20305..PHYS-20331)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/807",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20306. The merged audit identifies the neutral-soliton spin question in \u00a7\u00a7 XIX and XXII. A provisional formulation is whether there exists a localized finite-energy configuration in the discrete model with Hopf number H = 0 whose quantized state acquires a factor of \u22121 under a full spatial rotation. The Zenodo manuscript was inaccessible, so the exact question number, boundary conditions, symmetry quotient, and quantization hypotheses remain unverified.",
+    "significance": "The rotation sign tests half-integer spin. A classically spinning ring can carry angular momentum while its quantum state returns with sign +1 after a full turn. Identifying spin 1/2 specifically would also require determining the angular-momentum representation.",
+    "settlement_test": "Fix the model version, the admissible configuration space and vacuum boundary conditions, the gauge identifications, the physical rotation action, and the quantization rule. For an affirmative result, exhibit one admissible neutral soliton and derive the sign \u22121 along its actual 2\u03c0 rotation. To rule out the mechanism, prove that every admissible neutral soliton gives +1 under that rule. For Finkelstein\u2013Rubinstein quantization, an allowed contraction of the rotation loop suffices to force +1.",
+    "aliases": "Neutral H = 0 spinning soliton, zero-Hopf-charge vortex ring, and the 2\u03c0 spatial rotation sign in Finkelstein\u2013Rubinstein quantization. These are search terms for the candidate subquestion.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://github.com/Okidoki9903/unsolved-science/pull/807\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/15fea1dffa8e5c59a7a0bb4833ca6b31857cce81/submissions/solutions/PHYS-20306/unbowedgod-spec-audit-neutral-soliton-spin-and-stability.json\",\"https://arxiv.org/pdf/hep-th/0503067\",\"https://www.preprints.org/manuscript/202609.1437\"]",
+    "proof_or_witness": "Krusch and Speight, \u00a74, Eq. (4.5), give the continuum result for based maps S\u00b3 \u2192 S\u00b2 with fixed vacuum at infinity. A pure 2\u03c0 rotation has loop parity H\u00b2 mod 2. With the odd Finkelstein\u2013Rubinstein character, the sign is (\u22121)^(H\u00b2). Replay with `node -e 'for (const h of [0,1]) console.log(h, (-1)**(h*h))'`. The checked output was `0 1` and `1 -1`. The H = 0 input fails the spinorial criterion and the H = 1 input passes. The Python launcher hit a sandbox cache error, so I ran the exact integer check in Node and recorded it in Progress.txt. This witness applies to the continuum control. Applying the result to the discrete model requires a rotation-compatible map of configuration spaces that preserves the relevant loop class and quantization sign. [Krusch and Speight](https://arxiv.org/pdf/hep-th/0503067)",
+    "remaining_obligation": "Retrieve the intake DOI and the audit\u2019s v38 DOI, 10.5281/zenodo.20061085, to verify the precise numbered question and version history. The closed PR #807 was merged and credits unbowedgod for distinguishing neutral spin from unrestricted 3D stability. Its report specifies tests for both. The accessible Haizhong An companion preprint refers the H = 0 sector to separate work. The broader catalogue search was incomplete because the live GitHub search and submission-directory lookups were inaccessible. No exact prior resolution was verified. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/807) [Companion preprint](https://www.preprints.org/manuscript/202609.1437)",
+    "human_brief": "First check whether the full model lets the field amplitude drop to zero in the ring\u2019s core. At zero amplitude the field has no direction, so a twist that looks trapped when the amplitude is fixed may unwind. That would change which rotation paths to test for a quantum sign.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T02:52:56.524089+00:00"
+}
