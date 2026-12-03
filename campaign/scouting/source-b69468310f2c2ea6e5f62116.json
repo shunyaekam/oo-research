@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20941",
+    "title": "The Ratio at the Root: How S = C/V Dissolves the Five Unsolved Problems of Quantum Foundations",
+    "source": "https://doi.org/10.2139/ssrn.6526378",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20941/unbowedgod-spec-audit-coordination-ratio-prediction.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "The Ratio at the Root: How S = C/V Dissolves the Five Unsolved Problems of Quantum Foundations",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (FORM-20348..PHYS-21401)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1220",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20941, question 1 in the order of the SSRN abstract, concerns the quantum measurement problem. Palmer describes collapse as contact between systems with asymmetric constraint and variance. The smallest operational question I could extract is whether one fixed, independently defined C/V rule can recover the labelled outcome probabilities for every qubit preparation and every two-outcome rank-one projective measurement. This is an intake formulation. The abstract gives no such quantifiers or operational hypotheses, and the manuscript body was inaccessible. [Palmer\u2019s original SSRN record](https://papers.ssrn.com/sol3/Delivery.cfm/6526378.pdf?abstractid=6526378&mirid=1)",
+    "significance": "A rule that predicts the frequencies of labelled outcomes would give the measurement proposal a quantitative test. Recovering those frequencies would address the probability part of question 1. Explaining how a single record forms in each run is a further part of the measurement problem.",
+    "settlement_test": "For the proposed probability subquestion, require one rule fixed before testing. For every qubit density operator \u03c1 and every labelled rank-one projector P, specify C and V from the preparation and apparatus before readout, including a prescription for V=0. Derive the probability of the P outcome and show that it equals Tr(\u03c1P) throughout that domain. One admissible pair of inputs with the same S and distinct Born probabilities refutes a universal probability law p=F(S) under the stated definitions. Any claimed departure from the Born rule would require a fixed numerical prediction and a measurement that can distinguish it.",
+    "aliases": "Coordination Invariant S=C/V, constraint\u2013variance ratio, C/V contact, measurement as constraint, observer problem, quantum measurement problem. Palmer\u2019s February paper is a precursor. Her later Boundary Principle abstract uses the same ratio as an analogy. The title and alias searches surfaced no verified revised edition or operational qubit rule. [Measurement as Constraint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6213298) \u00b7 [The Boundary Principle](https://papers.ssrn.com/sol3/Delivery.cfm/7059518.pdf?abstractid=7059518&mirid=1&type=2)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://papers.ssrn.com/sol3/Delivery.cfm/6526378.pdf?abstractid=6526378&mirid=1\",\"https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6213298\",\"https://papers.ssrn.com/sol3/Delivery.cfm/7059518.pdf?abstractid=7059518&mirid=1&type=2\",\"https://github.com/Okidoki9903/unsolved-science/pull/1220\",\"https://github.com/Okidoki9903/unsolved-science/pull/1220/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20941/unbowedgod-spec-audit-coordination-ratio-prediction.json\",\"https://arxiv.org/abs/quant-ph/9909073\",\"https://arxiv.org/abs/2611.26889\"]",
+    "proof_or_witness": "Illustrative counterexample under two extra hypotheses. Hold the Z apparatus fixed so that C is constant across preparations, and take V to be Var\u03c1(Z). Compare |\u03c8\u2081\u27e9=(\u221a3|0\u27e9+|1\u27e9)/2 with |\u03c8\u2082\u27e9=(|0\u27e9+\u221a3|1\u27e9)/2. Their Z expectations are +1/2 and \u22121/2. Since Z\u00b2=I, both have V=3/4 and the same S. Their probabilities of the same labelled +1 result are 3/4 and 1/4, so no single-valued F(S) recovers both. The scope is this particular choice of C and V and a scalar-only predictor. For prior results, Paul Busch\u2019s generalized Gleason theorem gives Tr(\u03c1E) for a normalized probability assignment on effects that is additive across outcomes of a POVM, including in dimension two. The available Palmer abstract supplies no mapping from C/V to such an assignment. Benjamin Krawciw and James P. Crutchfield later implemented Born frequencies in an analog qubit model using a uniformly distributed hidden variable, a separate construction. [Busch\u2019s theorem](https://arxiv.org/abs/quant-ph/9909073) \u00b7 [Krawciw and Crutchfield\u2019s model](https://arxiv.org/abs/2611.26889)",
+    "remaining_obligation": "Obtain the manuscript body and verify its actual section numbering, definitions, and any prediction for question 1. Unbowedgod\u2019s merged PR #1220 already identified the same specification gap and proposed an outcome-independent measurement test. The exact overlap is the audit finding. The report supplies no C/V measurement law or solution. [Merged PR #1220](https://github.com/Okidoki9903/unsolved-science/pull/1220) \u00b7 [PHYS-20941 specification audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20941/unbowedgod-spec-audit-coordination-ratio-prediction.json)",
+    "human_brief": "Two spin preparations can have the same spread while favoring opposite detector clicks. That makes a simple first check possible. Keep the detector fixed, swap which click is favored, and ask whether the proposed ratio changes before either click is recorded.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T11:23:10.056231+00:00"
+}
