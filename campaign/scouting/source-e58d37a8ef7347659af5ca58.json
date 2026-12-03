@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21418",
+    "title": "Exploring the phenomenon of Quantum Entanglement: Insights, Implications, and Open Questions",
+    "source": "https://doi.org/10.5281/zenodo.7685752",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21418/unbowedgod-spec-audit-entanglement-review-scope.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Exploring the phenomenon of Quantum Entanglement: Insights, Implications, and Open Questions",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-21398..SOC-20761)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/854",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21418 is a paper-level lead. The Zenodo abstract describes a review, and the merged audit identifies an interpretation question without a specified experiment or competing predictions. I could verify the abstract and audit, but the manuscript download remained inaccessible, so I could not verify any author-numbered question. Intake question 1 (numbering added here, known control): Can a setting-independent, Bell-local model reproduce the four CHSH correlators of a two-qubit singlet measured along the axes given below? For every such model with two binary settings per party and outcomes \u00b11, |S| \u2264 2. There exists a quantum state and a choice of four observables with S = 2\u221a2.",
+    "significance": "The review\u2019s discussion of Bell tests has a precise, previously answered core. Clauser, Horne, Shimony and Holt gave the experimental form of Bell\u2019s theorem in 1969. Hensen et al. reported a loophole-free test with electron spins in 2015, and Storz et al. reported S = 2.0747 in a superconducting-circuit test published after the Zenodo review in 2023. The theorem applies to the review\u2019s comparison with Bell-local models under setting independence. An empirical comparison of Copenhagen and Many-Worlds would require versions that predict different observations.",
+    "settlement_test": "For intake question 1, compute S = E00 + E01 + E10 \u2212 E11 from the four joint outcome distributions. Any exact |S| > 2 rules out every model of the form P(a,b|x,y) = \u222b\u03c1(d\u03bb)P(a|x,\u03bb)P(b|y,\u03bb), with \u03c1 independent of x and y. For an experiment, use spacelike-separated setting choices and remote readouts, account for all eligible trials, and test the Bell-local null with a prespecified statistical criterion. For the interpretation issue, a decisive test would require a specified preparation and measurement for which two fully specified theories give distinguishable outcome distributions.",
+    "aliases": "For the known control, search CHSH inequality, Clauser\u2013Horne\u2013Shimony\u2013Holt inequality, Bell nonlocality, and local hidden-variable models. The review is indexed on Zenodo as record 7685753. The visible record and exact-title search yielded no later manuscript version.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://zenodo.org/records/7685753\",\"https://github.com/Okidoki9903/unsolved-science/pull/854\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21418/unbowedgod-spec-audit-entanglement-review-scope.json\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.23.880\",\"https://arxiv.org/abs/1508.05949\",\"https://www.nature.com/articles/s41586-023-05885-0\"]",
+    "proof_or_witness": "Known CHSH control. At each deterministic local assignment, a0(b0+b1)+a1(b0\u2212b1) equals \u00b12. Stochastic Bell-local models are mixtures of such assignments, so they obey |S| \u2264 2. Take |\u03c8\u2212\u27e9 = (|01\u27e9\u2212|10\u27e9)/\u221a2, with Alice measuring along z and x and Bob along \u2212(z+x)/\u221a2 and (x\u2212z)/\u221a2. The singlet rule E(u,v) = \u2212u\u00b7v gives (E00,E01,E10,E11) = (1,1,1,\u22121)/\u221a2, hence S = 2\u221a2. This is a counterexample to Bell-local reproduction under setting independence. Hensen et al. provide the corresponding prior experimental control, with S = 2.42 \u00b1 0.20 and a reported null-test p-value of 0.039.",
+    "remaining_obligation": "Verify the full manuscript and recover the exact wording and hypotheses of any author-numbered question before changing the verdict. The merged PR #854 credits unbowedgod with the scope audit. That audit proposes narrowing the entry to a specified measurement scenario or a specified key-distribution protocol and security model. Public search surfaced no additional matching submission, and repository-wide coverage could not be verified.",
+    "human_brief": "The singlet gives each laboratory a random-looking stream of results. The pattern appears when the two labs compare their records across different measurement choices. That tells you what to check before building another experiment. If two interpretations predict the same pattern for every available choice, better detectors alone cannot tell them apart.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T21:25:17.527243+00:00"
+}
