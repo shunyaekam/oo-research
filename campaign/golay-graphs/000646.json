@@ -1,0 +1,131 @@
+{
+  "schema": 2,
+  "batch": 646,
+  "parent": 642,
+  "trials": 20000,
+  "cost": 44,
+  "frontier": 106,
+  "moves": [
+    [
+      "L",
+      12,
+      12
+    ],
+    [
+      "L",
+      8,
+      8
+    ],
+    [
+      "C",
+      21,
+      20
+    ],
+    [
+      "C",
+      1,
+      8
+    ],
+    [
+      "L",
+      20,
+      20
+    ],
+    [
+      "L",
+      10,
+      10
+    ],
+    [
+      "L",
+      20,
+      20
+    ],
+    [
+      "L",
+      20,
+      20
+    ],
+    [
+      "L",
+      20,
+      20
+    ],
+    [
+      "L",
+      10,
+      10
+    ],
+    [
+      "Z",
+      15,
+      18
+    ],
+    [
+      "C",
+      5,
+      12
+    ],
+    [
+      "Z",
+      1,
+      20
+    ],
+    [
+      "Z",
+      4,
+      8
+    ],
+    [
+      "Z",
+      5,
+      10
+    ],
+    [
+      "Z",
+      8,
+      10
+    ],
+    [
+      "Z",
+      11,
+      20
+    ],
+    [
+      "Z",
+      12,
+      17
+    ],
+    [
+      "Z",
+      12,
+      20
+    ],
+    [
+      "Z",
+      17,
+      18
+    ]
+  ],
+  "forward_stim": "H 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 18\nCX 17 18\nH 18 20\nCX 12 20\nH 20 17\nCX 12 17\nH 17 20\nCX 11 20\nH 20 10\nCX 8 10\nH 10 10\nCX 5 10\nH 10 8\nCX 4 8\nH 8 20\nCX 1 20\nH 20\nCX 5 12\nH 18\nCX 15 18\nH 18\nS 8 5\nSQRT_X_DAG 10\nS 12 11 5 1\nSQRT_X_DAG 20\nS 12 11 5 1\nSQRT_X_DAG 20\nS 12 11 5 1\nSQRT_X_DAG 20\nS 8 5\nSQRT_X_DAG 10\nS 12 11 5 1\nSQRT_X_DAG 20\nCX 1 8 21 20\nS 10 4\nSQRT_X_DAG 8\nS 21 20 17\nSQRT_X_DAG 12\nX 12 18 20\nY 8 10\nZ 1 13 14 17 21 22\nS 4 5 7 8 10 12 14 17 18 21\nH 2 3 4 7 8 9 10 12 13 15 17 18 19 21\nS 7 8 12 13 18 21\nH 2 12\nCX 2 12\nH 12 2\nS_DAG 6\nH 6 18 18\nCX 6 18\nH 18 18 6\nS 6\nH 2 16\nCX 2 16\nH 16 2 3 5\nCX 3 5\nH 5 3 13\nS_DAG 20\nH 20 20\nCX 13 20\nH 20 20\nS 20\nH 13 19 19\nCX 8 19\nH 19 19 13 18\nCX 13 18\nH 18 13 19 2\nCX 19 2\nH 2 19\nS_DAG 7\nH 7 20 20\nCX 7 20\nH 20 20 7\nS 7\nH 14\nS_DAG 0\nH 0 0\nCX 14 0\nH 0 0\nS 0\nH 14\nS_DAG 3\nH 3 3\nCX 22 3\nH 3 3\nS 3\nH 4 6\nCX 4 6\nH 6 4 15 15\nCX 0 15\nH 15 15 18 18\nCX 19 18\nH 18 18 0 0\nCX 11 0\nH 0 0 14 22\nCX 14 22\nH 22 14\nS_DAG 9\nH 9 9\nCX 3 9\nH 9 9\nS 9\nH 2 20\nCX 2 20\nH 20 2 2 2\nCX 0 2\nH 2 2 3 13\nCX 3 13\nH 13 3 10 0\nCX 10 0\nH 0 10 8 8\nCX 22 8\nH 8 8 21 21\nCX 4 21\nH 21 21 6 2\nCX 6 2\nH 2 6 20 20\nCX 3 20\nH 20 20 11 11\nCX 20 11\nH 11 11 9 9\nCX 4 9\nH 9 9 22 22\nCX 21 22\nH 22 22 4 11\nCX 4 11\nH 11 4 9 16\nCX 9 16\nH 16 9 21 21\nCX 2 21\nH 21 21 3 6\nCX 3 6\nH 6 3",
+  "forward_sha256": "5aa5adb11e730b46268c3c0c55804962de705e2e696b729c38ff9b3f34d29229",
+  "strategies": {
+    "rewire": {
+      "frontiers": 48,
+      "trials": 7500,
+      "cost": 45
+    },
+    "regrow": {
+      "frontiers": 48,
+      "trials": 7500,
+      "cost": 44
+    },
+    "deletion": {
+      "frontiers": 32,
+      "trials": 5000,
+      "cost": 44
+    }
+  },
+  "winning_strategy": "regrow",
+  "frontiers_sha256": "081f9e4efd37b56c2829f1286447e1a57dc3a104f3562e8dd3a2a13af575748c"
+}
