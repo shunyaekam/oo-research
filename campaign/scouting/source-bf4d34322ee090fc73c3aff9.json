@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20906",
+    "title": "Some Selected Unsolved Problems in Classical and Quantum Electromagnetics",
+    "source": "https://doi.org/10.2528/pier24072910",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Some Selected Unsolved Problems in Classical and Quantum Electromagnetics",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20875, PHYS-20877, PHYS-20879, PHYS-20881, PHYS-20882 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3557",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20906, Section 5, asks whether there is a simpler way to construct diagonal discrete Hodge stars than the Hodge-optimized triangulations of Mullen, Memari, de Goes, and Desbrun. The paper leaves the mesh class, accuracy requirement, and meaning of simpler open. I tested the exact interpretation of Eq. (32): for every nondegenerate tetrahedron T and every constant scalar permittivity \u03b5 > 0, does there exist a diagonal matrix D in the original Whitney edge basis such that u\u1d40Dv = u\u1d40M\u03b5v for every pair of edge cochains u and v? The answer to this interpretation is no. [Original paper, Section 5](https://www.jpier.org/ac_api/download.php?id=24072910)",
+    "significance": "A diagonal Hodge star can be inverted entry by entry. The exact check shows that preserving all electric-energy pairings in the original edge coordinates rules out this shortcut even on one tetrahedron with uniform material.",
+    "settlement_test": "For the exact interpretation, one admissible tetrahedron and one nonzero mixed entry of M\u03b5 suffice to refute the universal claim. For the broader Section 5 question, first fix admissible mesh families, material coefficients, a target convergence rate or error bound, and a measurable criterion for simplicity relative to HOT. Settlement would require a construction meeting those conditions uniformly, or an impossibility proof covering the stipulated class of constructions.",
+    "aliases": "Diagonal discrete Hodge star; Whitney 1-form mass matrix; Galerkin Hodge star; mass lumping; circumcentric or Delaunay Hodge star; Hodge-optimized triangulations (HOT).",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.jpier.org/ac_api/download.php?id=24072910\",\"https://github.com/Okidoki9903/unsolved-science/pull/3557\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3557/head/submissions/solutions/PHYS-20906/jakeybakeypants-spec-audit-phys-20906-exact-verifier-no-target-statement.json\",\"https://geometry.caltech.edu/pubs/MMdGD11.pdf\",\"https://arxiv.org/html/1204.0747\",\"https://arxiv.org/abs/2505.08934\"]",
+    "proof_or_witness": "Known-case control. Let T = conv(0,e\u2081,e\u2082,e\u2083), \u03b5 = 1, and orient edges 01 and 02 outward from vertex 0. For barycentric coordinates \u03bb, the Whitney fields are w\u1d62\u2c7c = \u03bb\u1d62\u2207\u03bb\u2c7c \u2212 \u03bb\u2c7c\u2207\u03bb\u1d62. Their dot product is \u03bb\u2080\u03bb\u2081 + \u03bb\u2080\u03bb\u2082 + 3\u03bb\u2081\u03bb\u2082. Each mixed moment integrates to 1/120 on T by the simplex monomial formula, giving M\u2080\u2081,\u2080\u2082 = 1/24. Every diagonal candidate gives zero for that pair. The notebook check ran in Python and printed `1/24 False`.\n\n```python\nfrom fractions import Fraction as F\nfrom math import factorial\nm = F(1, factorial(5))\nexact = m + m + 3*m\nassert exact == F(1, 24) and exact != 0\nprint(exact, exact == 0)\n```\n\nThis reproduces the Galerkin non-diagonality that Chew, Zhang, and Zhu already describe. Its scope is exact equality on the original edge cochains.",
+    "remaining_obligation": "Mullen, Memari, de Goes, and Desbrun already give diagonal stars using weighted orthogonal primal-dual meshes and optimize bounds on their discretization error. Hirani, Kalyanaraman, and VanderZee prove positivity of signed circumcentric dual volumes on pairwise Delaunay meshes with boundary conditions. Their Theorem 5 gives positive dual areas for internal edges of tetrahedral Delaunay meshes, hence positive diagonal edge entries from the dual-to-primal measure ratio. These are geometric constructions with mesh hypotheses. Guzm\u00e1n and Potu\u2019s 2026 revision proves convergence rates for the Hodge\u2013Laplacian on well-centered meshes, so its theorem covers that PDE and mesh class. The original paper\u2019s April 2025 erratum adds funding information. The broader Section 5 question still needs a measurable comparison. [HOT](https://geometry.caltech.edu/pubs/MMdGD11.pdf) [Delaunay Hodge Star](https://arxiv.org/html/1204.0747) [Guzm\u00e1n and Potu, revised preprint](https://arxiv.org/abs/2505.08934) [Original paper and erratum](https://www.jpier.org/ac_api/download.php?id=24072910)\n\nJakeybakeypants\u2019s open PR #3557 demonstrates that the catalogue\u2019s generic exact-arithmetic criteria lack a scientific target. Its polynomial example concerns the verifier, while Section 5 concerns a discrete constitutive operator. GitHub\u2019s closed and merged searches and default-branch submission lookup were inaccessible, so merged-report coverage remains unverified. [PR #3557](https://github.com/Okidoki9903/unsolved-science/pull/3557) [Submitted audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3557/head/submissions/solutions/PHYS-20906/jakeybakeypants-spec-audit-phys-20906-exact-verifier-no-target-statement.json)",
+    "human_brief": "Two edge fields overlap inside the same tetrahedron, so the energy of their sum depends on how they line up. A diagonal matrix drops that interaction. If the practical goal is a faster Maxwell solver, that points to a different test: measure how much dropping the interaction changes wave speed as the mesh is refined.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T09:13:43.010086+00:00"
+}
