@@ -2,8 +2,8 @@
   "schema_version": 1,
   "sources": {
     "receipts": "campaign/method-runs/*.json",
-    "receipt_count": 7375,
-    "receipt_fingerprint_sha256": "c3c785243e2726773d3b4983493fc37e1c25f744c7713227b11a86567605acb5"
+    "receipt_count": 7386,
+    "receipt_fingerprint_sha256": "fff121f5e109d0a6b0e9e3150945136c276f7451d7c71f27f76d95f6e22abb6f"
   },
   "boundaries": {
     "daily_serial": "71dfc852a5dd8a6e3bf800037ba2ef46e7e0291d",
@@ -1081,21 +1081,21 @@
     },
     "daily_parallel": {
       "all_runs": {
-        "runs": 1638,
+        "runs": 1649,
         "distinct_problems": 42,
         "status": {
-          "completed": 1623,
+          "completed": 1634,
           "failed": 6,
           "timeout": 9
         },
         "outcomes": {
-          "bound_checked": 147,
-          "bounded_result": 404,
+          "bound_checked": 148,
+          "bounded_result": 407,
           "duplicate": 4,
           "insufficient_evidence": 21,
-          "no_new_receipt": 460,
+          "no_new_receipt": 463,
           "prior_resolution": 5,
-          "search_receipt": 579,
+          "search_receipt": 583,
           "shortlist": 3,
           "unreported": 15
         },
@@ -1105,20 +1105,20 @@
           "no_claim": 3
         },
         "stage_seconds": {
-          "seconds": 16062.141281,
-          "covered": 1638,
-          "runs": 1638
+          "seconds": 16093.361075,
+          "covered": 1649,
+          "runs": 1649
         },
         "wall": {
           "first_start_utc": "2026-12-02T06:37:34.270000+00:00",
-          "last_observation_utc": "2026-12-03T20:55:50.585783+00:00",
-          "started_span_seconds": 137889.222,
-          "wall_span_seconds": 137896.315783,
-          "occupied_wall_seconds": 15922.845077,
+          "last_observation_utc": "2026-12-03T21:09:15.178600+00:00",
+          "started_span_seconds": 138700.205,
+          "wall_span_seconds": 138700.9086,
+          "occupied_wall_seconds": 15953.970879,
           "peak_overlapping_intervals": 2,
-          "starts_with_timestamp": 1638,
-          "runs_with_full_interval": 1638,
-          "runs": 1638
+          "starts_with_timestamp": 1649,
+          "runs_with_full_interval": 1649,
+          "runs": 1649
         },
         "hosted_intended": 39,
         "hosted_confirmed": 37,
@@ -1462,35 +1462,35 @@
           }
         },
         "search": {
-          "runs": 1599,
+          "runs": 1610,
           "distinct_problems": 10,
           "status": {
-            "completed": 1590,
+            "completed": 1601,
             "timeout": 9
           },
           "outcomes": {
-            "bound_checked": 147,
-            "bounded_result": 404,
-            "no_new_receipt": 460,
-            "search_receipt": 579,
+            "bound_checked": 148,
+            "bounded_result": 407,
+            "no_new_receipt": 463,
+            "search_receipt": 583,
             "unreported": 9
           },
           "evidence_kinds": {},
           "stage_seconds": {
-            "seconds": 12615.37378,
-            "covered": 1599,
-            "runs": 1599
+            "seconds": 12646.593574,
+            "covered": 1610,
+            "runs": 1610
           },
           "wall": {
             "first_start_utc": "2026-12-02T06:37:34.270000+00:00",
-            "last_observation_utc": "2026-12-03T20:55:50.585783+00:00",
-            "started_span_seconds": 137889.222,
-            "wall_span_seconds": 137896.315783,
-            "occupied_wall_seconds": 12548.292245,
+            "last_observation_utc": "2026-12-03T21:09:15.178600+00:00",
+            "started_span_seconds": 138700.205,
+            "wall_span_seconds": 138700.9086,
+            "occupied_wall_seconds": 12579.418047,
             "peak_overlapping_intervals": 2,
-            "starts_with_timestamp": 1599,
-            "runs_with_full_interval": 1599,
-            "runs": 1599
+            "starts_with_timestamp": 1610,
+            "runs_with_full_interval": 1610,
+            "runs": 1610
           },
           "hosted_intended": 0,
           "hosted_confirmed": 0,
