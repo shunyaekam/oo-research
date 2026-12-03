@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21388",
+    "title": "THE SCRETCHING QUANTUM CHAIN AND YANG-MILLS THEORY: A Proposed Spectroscopic Framework for Non-Abelian Gauge Theories, Applications to QCD Electromagnetic Observables, and Open Questions",
+    "source": "https://doi.org/10.5281/zenodo.19983975",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21388/unbowedgod-spec-audit-nonnegative-is-not-gapped.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "THE SCRETCHING QUANTUM CHAIN AND YANG-MILLS THEORY: A Proposed Spectroscopic Framework for Non-Abelian Gauge Theories, Applications to QCD Electromagnetic Observables, and Open Questions",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-21354..PHYS-21397)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/850",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21388 is a paper-level lead. The merged audit identifies \u00a7\u00a72.5, 2.7 and 3.5 and Table 3.1, but both the supplied DOI and the version DOI cited in the audit were inaccessible. I could not verify an original numbered question or its hypotheses. The audit identifies a candidate question: can the Scretching Quantum Chain (SQC) closure deformation yield a strictly positive gap for four-dimensional pure continuum Yang\u2013Mills after the deformation is removed? In the related Jaffe\u2013Witten formulation, for every compact simple gauge group G there must exist a nontrivial quantum Yang\u2013Mills theory on \u211d\u2074 with a gap \u0394_G > 0. For its vacuum-subtracted physical Hamiltonian H_G, every spectral value outside zero must be at least \u0394_G. The original manuscript\u2019s gauge-group quantifier remains unverified.",
+    "significance": "A gap for the deformed theory could disappear as the deformation is removed. The merged audit also identifies an independent reproduction target in Table 3.1, where the relevant evidence is the meson inputs and the paper\u2019s spectroscopic formulas. [Merged audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/main/submissions/solutions/PHYS-21388/unbowedgod-spec-audit-nonnegative-is-not-gapped.json)",
+    "settlement_test": "For a specified G, define the gauge-invariant deformation and show that the regulated theories reconstruct the pure continuum theory as the cutoff and deformation are removed and the volume grows. Prove a common strictly positive lower bound in physical units on vacuum-orthogonal energies along those limits, with convergence sufficient to pass the bound to the physical Hamiltonian. In an already reconstructed theory, normalized vacuum-orthogonal states with energy expectations tending to zero would refute the positive-gap assertion for that theory. For the Table 3.1 reproduction, recompute a specified row from the cited inputs using the manuscript\u2019s conventions.",
+    "aliases": "Scretching Quantum Chain (SQC), SQC closure deformation, Yang\u2013Mills existence and mass gap, pure Yang\u2013Mills spectral gap. Scretching\u2019s later Scretching\u2013Planck ground-state density formulation is a related finite-lattice approach whose equivalence to the original closure proposal remains unverified.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://github.com/Okidoki9903/unsolved-science/pull/850\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21388/unbowedgod-spec-audit-nonnegative-is-not-gapped.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/main/submissions/solutions/PHYS-21388/unbowedgod-spec-audit-nonnegative-is-not-gapped.json\",\"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf\",\"https://www.academia.edu/179501572/Paper_Mass_Gap_from_SP_Density_zenodo\",\"https://hexagonmath.org/pdf/2610.00341v7#page=1\",\"https://alexisdpc.github.io/yang-mills/references/assessment-1-2026-11-10.pdf#page=3\"]",
+    "proof_or_witness": "Known finite-lattice control. In Problem 1 of Scretching\u2019s later ground-state-density paper, drop the plaquette potential and act with H = \u2212(g\u00b2/2)\u0394 on SU(2) class functions for one plaquette. The characters \u03c7_j with j = 0, 1/2, 1, \u2026 have eigenvalues 2g\u00b2j(j+1), since \u2212\u0394\u03c7_j = 4j(j+1)\u03c7_j in the paper\u2019s normalization. The constant character is the vacuum and j = 1/2 gives the exact gap 3g\u00b2/2, or 24 at g = 4, for the potential-free operator. Separately, the prior audit\u2019s positivity objection can be replayed on \u2113\u00b2({0,1,\u2026}) with H e\u2080 = 0, H e\u2099 = e\u2099/n for n \u2265 1, and Q = I \u2212 |e\u2080\u27e9\u27e8e\u2080|. Then H + \u03b7Q has gap \u03b7 for every \u03b7 > 0, while H has vacuum-orthogonal energies accumulating at zero. This operator example tests the inference under deformation removal only. [Scretching\u2019s numbered benchmark](https://www.academia.edu/179501572/Paper_Mass_Gap_from_SP_Density_zenodo) [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/850)",
+    "remaining_obligation": "Recover the original versioned manuscript at DOI 10.5281/zenodo.19983976 or an author copy, then verify the question number, the definition of Q_SQC, the gauge group, the limiting procedure and the inputs for Table 3.1. Credit unbowedgod\u2019s merged PR #850 for identifying the positivity and limit-transfer issues. Bhattacharjee, Bhattacharya, Lockwood and Romanov give a strong-coupling lattice result and a conditional continuum gap criterion whose required cube estimate along the full continuum tuning remains open in their paper. The November assessment of OpenAI\u2019s construction covers Wilson-lattice scaling and reconstruction for closed matrix groups with nonabelian simple Lie algebra, and records the mass gap as undetermined. Neither establishes the proposed SQC transfer. [One Cube Estimate](https://hexagonmath.org/pdf/2610.00341v7#page=1) [Construction assessment](https://alexisdpc.github.io/yang-mills/references/assessment-1-2026-11-10.pdf#page=3)",
+    "human_brief": "A small box can make the lowest excitation look heavier than it will in open space. For the gap question, the useful next comparison is how the lowest gauge-invariant excitation changes in larger boxes and on finer lattices, with energies measured in the same physical units. The one-plaquette calculation gives an exact check on the method before making that comparison.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T19:25:10.267075+00:00"
+}
