@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20333",
+    "title": "Panvitalistic Theory vs. Quantum Chromodynamics (QCD): Mathematical Comparison and Potential for Resolving Open Problems",
+    "source": "https://doi.org/10.5281/zenodo.18497092",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/2868b42970cf13ff8a02806eee85bef682693eff/submissions/solutions/PHYS-20333/unbowedgod-spec-audit-color-singlet-criterion.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Panvitalistic Theory vs. Quantum Chromodynamics (QCD): Mathematical Comparison and Potential for Resolving Open Problems",
+    "source_intake": true,
+    "upstream_revision": "2868b42970cf13ff8a02806eee85bef682693eff",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-20333..PHYS-21351)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/853",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20333, smallest checkable subquestion reconstructed from \u00a7\u00a72.2\u20132.3 of the merged audit. Let V = \u2102\u00b3 carry the fundamental SU(3) representation and identify the phase labels 0\u00b0, 120\u00b0, and 240\u00b0 bijectively with an orthonormal color basis. For every ordered triple of these labels, allowing repetitions, does a phase sum of 360\u00b0 imply a nonzero projection of the corresponding product tensor onto the SU(3)-invariant line in V\u2297\u00b3? The audit supplies the section numbers and phase rule. The original manuscript was inaccessible, so its exact wording, numbering of questions, and any restriction excluding repeated phases could not be verified.",
+    "significance": "The check tests whether the proposed phase rule can identify which three-quark basis configurations contribute to a color singlet. Confinement would require a separate claim about gauge dynamics.",
+    "settlement_test": "Under the stated basis identification, one admissible triple with sum 360\u00b0 and zero singlet projection refutes the universal implication. To verify a revised rule on this domain, compare it with the antisymmetric projector on all 27 ordered triples.",
+    "aliases": "Panvitalistic Theory (PVT) versus quantum chromodynamics (QCD), phase-sum color-neutrality criterion, three-quark SU(3) color singlet, antisymmetric baryon color tensor.",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://github.com/Okidoki9903/unsolved-science/pull/853\", \"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/2868b42970cf13ff8a02806eee85bef682693eff/submissions/solutions/PHYS-20333/unbowedgod-spec-audit-color-singlet-criterion.json\", \"https://arxiv.org/pdf/0911.3541\"]",
+    "proof_or_witness": "Unbowedgod gave the same counterexample in the audit merged in PR #853. Brambilla, Ghiglieri, and Vairo give the QCD color decomposition 3\u22973\u22973 = 1\u22958\u22958\u229510, with the singlet represented by \u03b5\u1d62\u2c7c\u2096/\u221a6. With the basis identification above, the squared singlet projection is 1/6 for three distinct labels and zero for repeated labels. The notebook check used exact Python arithmetic:\n\nfrom fractions import Fraction\nfor t in [(0,120,240),(120,120,120)]:\n    print(t, sum(t)==360, Fraction(int(len(set(t))==3),6))\n\nVerified output was `(0, 120, 240) True 1/6` and `(120, 120, 120) True 0`. The repeated triple passes the phase rule and fails the singlet test. This witness applies to the reconstructed basis-triple criterion. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/853) \u00b7 [QCD calculation](https://arxiv.org/pdf/0911.3541)",
+    "remaining_obligation": "The duplicate verdict covers the phase-sum subquestion documented in the merged audit. The DOI and Zenodo record were inaccessible, and the searches did not verify a later version or a theorem settling a broader PVT\u2013QCD claim. The wider closed-PR search could not be verified independently. The inputs and exact outputs are recorded in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpcritu0lj/work/Progress.txt).",
+    "human_brief": "Adding the angles loses information about which colors are present. The QCD singlet changes sign when two color slots are exchanged, so repeating a color makes its contribution vanish. That suggests testing how the proposed correspondence handles exchanges before using it to predict how quarks behave as they are pulled apart.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T05:25:21.822241+00:00"
+}
