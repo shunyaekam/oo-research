@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20304",
+    "title": "Addendum XVI \u2014 Why Quantum Coherence Survives Inside the Neuron: A Calculable Answer to the Central Open Problem of Orch-OR.",
+    "source": "https://doi.org/10.5281/zenodo.20396214",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/15fea1dffa8e5c59a7a0bb4833ca6b31857cce81/submissions/solutions/PHYS-20304/unbowedgod-spec-audit-orch-or-decoherence-observable.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Addendum XVI \u2014 Why Quantum Coherence Survives Inside the Neuron: A Calculable Answer to the Central Open Problem of Orch-OR.",
+    "source_intake": true,
+    "upstream_revision": "15fea1dffa8e5c59a7a0bb4833ca6b31857cce81",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-20277..PHYS-20304)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/804",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20304, reconstructed question 1 (Addendum XVI \u00a7\u00a74.2 and 5, as reported by the merged audit): For each of the two fixed parameter pairs, cytoplasm (\u03c3_S = 0.85, \u0394\u03b5_J = 4.3 \u00d7 10\u207b\u00b2\u00b9 J) and microtubule interior (\u03c3_S = 0.13, \u0394\u03b5_J = 3 \u00d7 10\u207b\u00b2\u00b2 J), what decoherence time follows from \u03c4_dec = \u210f/(\u03c3_S \u0394\u03b5_J)? In particular, does the interior pair yield the reported order of 10\u207b\u2076 s? This numbering is for intake. The original paper was inaccessible, so I could not verify its wording, numbering, or version history.",
+    "significance": "The interior lifetime is a quantitative premise of the addendum\u2019s proposed protection mechanism. Its consistency with the stated inputs is directly testable. Whether the proposed tubulin conformational superposition actually survives inside a neuron is a separate empirical question.",
+    "settlement_test": "For the two fixed parameter pairs, evaluate the equation in SI units. A single discrepant pair refutes agreement across both rows. For the physical claim, specify the two conformations, preparation, physiological conditions, and coherence threshold, then measure or tightly bound the decay of their off-diagonal density-matrix element in those conditions. A bound entirely above or below the claimed lifetime would decide the threshold claim for that preparation.",
+    "aliases": "Orchestrated objective reduction (Orch OR or Orch-OR), neuronal microtubule decoherence, tubulin conformational coherence, and the Tegmark\u2013Hagan decoherence dispute. UV tryptophan superradiance is a related optical phenomenon.",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://github.com/Okidoki9903/unsolved-science/pull/804\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/15fea1dffa8e5c59a7a0bb4833ca6b31857cce81/submissions/solutions/PHYS-20304/unbowedgod-spec-audit-orch-or-decoherence-observable.json\",\"https://arxiv.org/abs/quant-ph/9907009\",\"https://arxiv.org/abs/quant-ph/0005025\",\"https://pubs.acs.org/doi/10.1021/acs.jpcb.3c07936\",\"https://www.sciencedirect.com/science/article/pii/S0303264726000444?dgcid=rss_sd_all\"]",
+    "proof_or_witness": "The arithmetic duplicates unbowedgod\u2019s audit, merged in PR #804 as dd6bbd2. With \u210f \u2248 1.05457 \u00d7 10\u207b\u00b3\u2074 J\u00b7s, the denominators are 3.655 \u00d7 10\u207b\u00b2\u00b9 J and 3.9 \u00d7 10\u207b\u00b2\u00b3 J, yielding 2.89 \u00d7 10\u207b\u00b9\u2074 s and 2.70 \u00d7 10\u207b\u00b9\u00b2 s, respectively. The interior result is about 3.7 \u00d7 10\u2075 times shorter than 1 \u03bcs. This witness applies to the equation and numerical inputs transcribed in the audit. Tegmark modeled a different superposition. Hagan, Hameroff, and Tuszy\u0144ski obtained 10\u207b\u2075\u201310\u207b\u2074 s under their own assumptions about separation, dipole coupling, and dielectric response. Babcock et al. measured UV fluorescence quantum yield. Choi\u2019s 2026 analysis introduces a hypothesized surface code. These results supply neither a matching theorem for the stated rate formula nor a measurement of the specified conformational coherence.",
+    "remaining_obligation": "The supplied Zenodo DOI and the alternate DOI cited by the audit, 10.5281/zenodo.20396215, were inaccessible. The original equations, any erratum or later version, and the exact scope of the in-neuron hypothesis remain unverified. The duplicate verdict applies only to the arithmetic claim. The biological question remains unsettled.",
+    "human_brief": "A microtubule can glow more efficiently under UV while the two proposed tubulin shapes lose their shared quantum phase very quickly. That changes what to measure next. Track how long the phase between those shapes survives under neuronal conditions.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-03T02:05:54.596204+00:00"
+}

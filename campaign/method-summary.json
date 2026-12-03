@@ -218,12 +218,12 @@
     },
     {
       "problem": "PHYS-20304",
-      "runs": 1,
-      "seconds": "15.3",
-      "tokens": "\u2014",
-      "coverage": "\u2014",
+      "runs": 2,
+      "seconds": "82.6",
+      "tokens": "201,595 / 1,690",
+      "coverage": "1/1",
       "stage": "scout",
-      "outcome": "failed"
+      "outcome": "duplicate"
     },
     {
       "problem": "PHYS-21392",
@@ -290,8 +290,8 @@
     },
     {
       "problem": "e27-schmidt",
-      "runs": 654,
-      "seconds": "1,312.3",
+      "runs": 655,
+      "seconds": "1,319.5",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -299,8 +299,8 @@
     },
     {
       "problem": "gagatsos-2026-c1",
-      "runs": 2000,
-      "seconds": "5,557.4",
+      "runs": 2004,
+      "seconds": "5,630.2",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -308,12 +308,12 @@
     },
     {
       "problem": "golay43",
-      "runs": 1309,
-      "seconds": "10,925.8",
+      "runs": 1311,
+      "seconds": "11,012.1",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
-      "outcome": "timeout"
+      "outcome": "search_receipt"
     },
     {
       "problem": "lts-Arxiv.2607.27197.maxwell_conjecture.variants.three_charges.R1.H1",
@@ -461,8 +461,8 @@
     },
     {
       "problem": "refined-bmv",
-      "runs": 664,
-      "seconds": "722.5",
+      "runs": 665,
+      "seconds": "723.4",
       "tokens": "727,597 / 9,879",
       "coverage": "7/10",
       "stage": "search",
@@ -479,8 +479,8 @@
     },
     {
       "problem": "thomson-10",
-      "runs": 133,
-      "seconds": "51.4",
+      "runs": 134,
+      "seconds": "52.8",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -515,8 +515,8 @@
     },
     {
       "problem": "werner-endpoint",
-      "runs": 1067,
-      "seconds": "1,313.2",
+      "runs": 1069,
+      "seconds": "1,315.7",
       "tokens": "67,096 / 624",
       "coverage": "1/1",
       "stage": "search",
@@ -805,6 +805,11 @@
       "output_tokens": 2350,
       "hosted_seconds": 77.590069
     },
+    "PHYS-20304": {
+      "samples": 1,
+      "output_tokens": 1690,
+      "hosted_seconds": 66.65984
+    },
     "PHYS-21392": {
       "samples": 1,
       "output_tokens": 2283,
@@ -921,5 +926,5 @@
       "hosted_seconds": 25.834953
     }
   },
-  "hosted_rates_updated_at": "2026-12-03T01:45:31.758+00:00"
+  "hosted_rates_updated_at": "2026-12-03T02:04:47.352+00:00"
 }
