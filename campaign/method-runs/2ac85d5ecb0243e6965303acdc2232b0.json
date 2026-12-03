@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "run_id": "2ac85d5ecb0243e6965303acdc2232b0",
+  "problem_id": "golay43",
+  "stage": "search",
+  "method": "checks/golay/advance.py",
+  "model": null,
+  "contract_hash": null,
+  "revision": "955328fbb30c2379ae4b0fd9d7b59b8aeec76b72",
+  "started_at": "2026-12-03T03:10:48.459+00:00",
+  "elapsed_seconds": 150.823435,
+  "status": "timeout",
+  "outcome": null,
+  "evidence": "campaign/golay-graphs/000627.json",
+  "usage": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0
+  },
+  "usage_complete": true,
+  "evidence_paths": [
+    "campaign/golay-graphs/000627.json",
+    "campaign/golay-splices/000627.json"
+  ],
+  "error_type": "TimeoutExpired"
+}
