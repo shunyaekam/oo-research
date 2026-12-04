@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21315",
+    "title": "Kirk Axial Pinch (KAP) Theory: Circuit Closure and Current-Rope Tests \u2014 Open Questions",
+    "source": "https://doi.org/10.5281/zenodo.24574768",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21315/unbowedgod-spec-audit-circuit-distance-version.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Kirk Axial Pinch (KAP) Theory: Circuit Closure and Current-Rope Tests \u2014 Open Questions",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-20333..PHYS-21351)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/853",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21315 concerns the Kirk Axial Pinch (KAP) circuit-closure and current-rope tests. The original and revised Zenodo manuscripts were inaccessible, so the exact numbered question and its hypotheses could not be verified. The narrow question recoverable from the merged audit is whether there exists a physical return path for the axial current inferred for NGC 4217 under the corrected configuration-P fit. This is an intake reconstruction of the existential question.",
+    "significance": "The return path is an independent physical prediction. The merged audit reports that the distance correction changes the inferred currents and matching lengths for all six fitted galaxies while leaving the rotation fits and \u03c7\u00b2 fixed. For NGC 4217, it changes the matching length\u2019s ordering relative to the two projected neighbour distances. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/853/files)",
+    "settlement_test": "First verify the numbered question, allowed return geometries, and tolerances in the versioned manuscript. For the reconstructed NGC 4217 question, a positive result would exhibit at least one allowed three-dimensional current path with a return current equal and opposite to the corrected axial current within the stated uncertainties. A negative result would exclude every allowed path at the stated sensitivity. As a separate arithmetic check, recompute the v2 matching length from the tabulated distances and verify that it lies strictly between the two projected separations.",
+    "aliases": "Kirk Axial Pinch, KAP, KAP circuit note, configuration P, galactic axial-current closure, and current-rope tests. The last two are search terms. The CHANG-ES papers use X-shaped halo magnetic field, off-center superbubble, and radio bubble for related observations.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21315/unbowedgod-spec-audit-circuit-distance-version.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/853\",\"https://github.com/Okidoki9903/unsolved-science/pull/853/files\",\"https://arxiv.org/abs/2007.03002\",\"https://arxiv.org/abs/2409.15449\"]",
+    "proof_or_witness": "Exact magnetostatic control. Take a cylindrical axial conductor of radius a carrying current I and a coaxial return shell of radius b > a carrying \u2212I, with axisymmetry and translation invariance. Amp\u00e8re\u2019s law gives B\u03c6(r) = \u03bc\u2080I/(2\u03c0r) for every a < r < b and B\u03c6(r) = 0 for every r > b. Thus measurements confined to the inner annulus give identical B\u03c6 for every return radius outside the measured range. The control establishes this ambiguity in the ideal coaxial geometry only. Credit unbowedgod\u2019s merged PR #853 for the prior distance-version result. It reports I\u2082/I\u2081 = s and L\u2082/L\u2081 = s\u00b2 with s = D_fit/D_SPARC, and identifies the NGC 4217 ordering change. [Merged submission](https://github.com/Okidoki9903/unsolved-science/pull/853/files)",
+    "remaining_obligation": "The concept DOI and the reported v1 and v2 records, Zenodo 24574769 and 24621760, were inaccessible through the available web tool. The question number, exact hypotheses, and numerical NGC 4217 table entries therefore remain unverified. The merged audit is verified, but the catalogue-wide search for further closed submissions was inconclusive. Stein et al. (2020) and Heesen et al. (2024) provide direct observations of NGC 4217\u2019s halo and bubble structures. I found no verified later theorem or observation that settles the reconstructed return-path question. [Stein et al.](https://arxiv.org/abs/2007.03002) [Heesen et al.](https://arxiv.org/abs/2409.15449)",
+    "human_brief": "A nearby galaxy can look close on the sky while lying much farther away in space. The corrected distance comparison helps prioritize candidates. To test whether one actually carries the return current, look for a connected magnetic signature across the proposed route and check whether a galactic wind could produce the same pattern.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T05:26:18.915548+00:00"
+}
