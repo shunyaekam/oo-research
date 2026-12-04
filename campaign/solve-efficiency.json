@@ -2,8 +2,8 @@
   "schema_version": 1,
   "sources": {
     "receipts": "campaign/method-runs/*.json",
-    "receipt_count": 8673,
-    "receipt_fingerprint_sha256": "c23b3915380069726524f292ad98881a6138f59d2efb48017ba757fd1fd6c85f"
+    "receipt_count": 8684,
+    "receipt_fingerprint_sha256": "18f8a3f28bc928ff10d8a99aa59a3d7c33c0633dcd690749a4d0ed0ed5e68a84"
   },
   "boundaries": {
     "daily_serial": "71dfc852a5dd8a6e3bf800037ba2ef46e7e0291d",
@@ -1081,21 +1081,21 @@
     },
     "daily_parallel": {
       "all_runs": {
-        "runs": 2936,
+        "runs": 2947,
         "distinct_problems": 65,
         "status": {
-          "completed": 2919,
+          "completed": 2930,
           "failed": 8,
           "timeout": 9
         },
         "outcomes": {
-          "bound_checked": 264,
-          "bounded_result": 726,
+          "bound_checked": 265,
+          "bounded_result": 729,
           "duplicate": 6,
           "insufficient_evidence": 27,
-          "no_new_receipt": 825,
+          "no_new_receipt": 828,
           "prior_resolution": 14,
-          "search_receipt": 1047,
+          "search_receipt": 1051,
           "shortlist": 10,
           "unreported": 17
         },
@@ -1105,20 +1105,20 @@
           "no_claim": 3
         },
         "stage_seconds": {
-          "seconds": 23913.045415,
-          "covered": 2936,
-          "runs": 2936
+          "seconds": 23978.871355,
+          "covered": 2947,
+          "runs": 2947
         },
         "wall": {
           "first_start_utc": "2026-12-02T06:37:34.270000+00:00",
-          "last_observation_utc": "2026-12-04T23:09:11.520078+00:00",
-          "started_span_seconds": 232297.033,
-          "wall_span_seconds": 232297.250078,
-          "occupied_wall_seconds": 23664.417022,
+          "last_observation_utc": "2026-12-04T23:21:50.758354+00:00",
+          "started_span_seconds": 233056.317,
+          "wall_span_seconds": 233056.488354,
+          "occupied_wall_seconds": 23730.051735,
           "peak_overlapping_intervals": 2,
-          "starts_with_timestamp": 2936,
-          "runs_with_full_interval": 2936,
-          "runs": 2936
+          "starts_with_timestamp": 2947,
+          "runs_with_full_interval": 2947,
+          "runs": 2947
         },
         "hosted_intended": 65,
         "hosted_confirmed": 63,
@@ -1466,35 +1466,35 @@
           }
         },
         "search": {
-          "runs": 2871,
+          "runs": 2882,
           "distinct_problems": 10,
           "status": {
-            "completed": 2862,
+            "completed": 2873,
             "timeout": 9
           },
           "outcomes": {
-            "bound_checked": 264,
-            "bounded_result": 726,
-            "no_new_receipt": 825,
-            "search_receipt": 1047,
+            "bound_checked": 265,
+            "bounded_result": 729,
+            "no_new_receipt": 828,
+            "search_receipt": 1051,
             "unreported": 9
           },
           "evidence_kinds": {},
           "stage_seconds": {
-            "seconds": 17938.356376,
-            "covered": 2871,
-            "runs": 2871
+            "seconds": 18004.182316,
+            "covered": 2882,
+            "runs": 2882
           },
           "wall": {
             "first_start_utc": "2026-12-02T06:37:34.270000+00:00",
-            "last_observation_utc": "2026-12-04T23:09:11.520078+00:00",
-            "started_span_seconds": 232297.033,
-            "wall_span_seconds": 232297.250078,
-            "occupied_wall_seconds": 17846.398952,
+            "last_observation_utc": "2026-12-04T23:21:50.758354+00:00",
+            "started_span_seconds": 233056.317,
+            "wall_span_seconds": 233056.488354,
+            "occupied_wall_seconds": 17912.033665,
             "peak_overlapping_intervals": 2,
-            "starts_with_timestamp": 2871,
-            "runs_with_full_interval": 2871,
-            "runs": 2871
+            "starts_with_timestamp": 2882,
+            "runs_with_full_interval": 2882,
+            "runs": 2882
           },
           "hosted_intended": 0,
           "hosted_confirmed": 0,
@@ -1798,7 +1798,7 @@
   ],
   "publication_and_board": {
     "publication_ref": "origin/main",
-    "publication_revision": "98a8e141df320a951bdebcbdfcd954272d04fc23",
+    "publication_revision": "72425fb3ecc37cd990e363ecd127a394aa3a2526",
     "release_certificates": [
       {
         "problem": "wei-10-2-4",
