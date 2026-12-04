@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30041",
+    "title": "Progresses on some open problems related to infinitely many symmetries",
+    "source": "http://arxiv.org/abs/2406.00208v2",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30041/jakeybakeypants-spec-audit-toda-exact-conservation.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Progresses on some open problems related to infinitely many symmetries",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30041] Spec audit: exact conservation-law verifier for integrable flows",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/522",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30041, Open Problem 4 in S. Y. Lou\u2019s paper, asks about missing orders of generalized symmetries. The smallest KdV case has a negative answer in the autonomous local differential-polynomial class. For every real polynomial Q(u,u_x,u_xx) with constant coefficients and \u2202Q/\u2202u_xx not identically zero, Q fails the determining equation for u_t = u_xxx + 6uu_x on the full equation jet space. This is the exact-order-two slice of the question. [Lou, arXiv v2](https://arxiv.org/html/2406.00208v2) \u00b7 [Journal version](https://www.mdpi.com/2227-7390/12/20/3224)",
+    "significance": "A second-order flow can commute with KdV through quadratic amplitude and still fail for the full nonlinear equation. John M. Verosky\u2019s Theorem 1 proves commutation of the even and odd sequences modulo cubic differential polynomials. Under the change of field v = 6u from Lou\u2019s normalization to Verosky\u2019s, Verosky\u2019s second-order generator v_xx + v\u00b2/3 becomes u_xx + 2u\u00b2 after division by 6. The cubic residual is precisely where this candidate fails. [Verosky, \u00a72](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/83283B6719375978D99F6C7539D1DDE0/S001309150001823Xa.pdf/differential_algebra_of_the_even_order_kortewegde_vries_equations.pdf)",
+    "settlement_test": "Set F = u_xxx + 6uu_x. A positive answer in this class requires one Q with genuine u_xx dependence such that Q_*F \u2212 F_*Q vanishes identically, where * denotes the Fr\u00e9chet derivative and the spatial jets are independent. A negative answer requires showing that this identity forces \u2202Q/\u2202u_xx = 0 for every candidate. The coefficient test below does so.",
+    "aliases": "Missing orders of generalized symmetries, even-order KdV flows, local evolutionary symmetries, Lie\u2013B\u00e4cklund symmetries, and square roots of the KdV recursion operator. The original preprint ends at v2 and has a later journal version under the same title. [arXiv version history](https://arxiv.org/abs/2406.00208) \u00b7 [Journal version](https://www.mdpi.com/2227-7390/12/20/3224)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/2406.00208\",\"https://arxiv.org/html/2406.00208v2\",\"https://www.mdpi.com/2227-7390/12/20/3224\",\"https://github.com/Okidoki9903/unsolved-science/pull/522\",\"https://github.com/Okidoki9903/unsolved-science/pull/522/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30041/jakeybakeypants-spec-audit-toda-exact-conservation.json\",\"https://www.cambridge.org/core/services/aop-cambridge-core/content/view/83283B6719375978D99F6C7539D1DDE0/S001309150001823Xa.pdf/differential_algebra_of_the_even_order_kortewegde_vries_equations.pdf\",\"https://www.mathnet.ru/php/getFT.phtml?jrnid=dan&option_lang=eng&paperid=42245&what=fullt\",\"https://arxiv.org/html/2108.01550\",\"https://arxiv.org/abs/2501.02912\",\"https://ctp.itp.ac.cn/EN/10.1088/1572-9494/addccb\"]",
+    "proof_or_witness": "Write u_j = \u2202_x^j u. In Q_*F \u2212 F_*Q, the coefficient of u_4 is \u22123D_x(Q_{u_2}), so Q_{u_2} must be a constant a. Give u_j weight j+2. The determining operator raises weight by three, so its weight-seven equation involves only the weight-four component a u_2 + b u\u00b2. Direct differentiation gives (12a \u2212 6b)u_1u_2 \u2212 6b u\u00b2u_1. The coefficients force b = a = 0. For the normalized quadratic candidate a = 1, b = 2, evaluating at u = u_1 = 1 gives the exact residual \u221212. Scope is the full scalar KdV equation and autonomous local differential polynomials of exact order two. Verosky had already exhibited the cubic obstruction in his normalization. Ibragimov and Shabat\u2019s 1979 \u00a72 gives a related even-order exclusion for autonomous rational characteristics of potential KdV independent of the potential itself. Their hypotheses concern the potential determining equation, while the calculation here works directly on Lou\u2019s scalar KdV. [Verosky](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/83283B6719375978D99F6C7539D1DDE0/S001309150001823Xa.pdf/differential_algebra_of_the_even_order_kortewegde_vries_equations.pdf) \u00b7 [Ibragimov and Shabat, \u00a72](https://www.mathnet.ru/php/getFT.phtml?jrnid=dan&option_lang=eng&paperid=42245&what=fullt)",
+    "remaining_obligation": "The verdict covers this order-two slice. Higher even orders, explicit x or t dependence, nonlocal and fractional orders, and the SK and KK cases require their own hypotheses and tests. The later papers by Xiazhi Hao and S. Y. Lou on mKdV and by Man Jia and S. Y. Lou on sine-Gordon extend the wave-parameter interpretation in other equations. The catalogue search located merged PR #522. Broader GitHub searches could not establish exhaustive coverage of closed submissions. [Hao and Lou](https://arxiv.org/abs/2501.02912) \u00b7 [Jia and Lou](https://ctp.itp.ac.cn/EN/10.1088/1572-9494/addccb) \u00b7 [PR #522](https://github.com/Okidoki9903/unsolved-science/pull/522)",
+    "human_brief": "If a proposed symmetry looks right on a small wave, test a wave with a nonzero height and slope and keep the cubic amplitude terms. Those terms are where the order-two candidate fails. Jakeybakeypants\u2019s merged PR #522 independently supplied an exact-arithmetic periodic Toda conservation check with a perturbed control. That benchmarks trace conservation on a lattice and tests a different identity from the KdV symmetry equation. [Merged submission](https://github.com/Okidoki9903/unsolved-science/pull/522)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T03:08:55.792968+00:00"
+}
