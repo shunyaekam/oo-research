@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20842",
+    "title": "Unsolved problems: Mesoscale polar cap flow channels' structure, propagation, and effects on space weather disturbances",
+    "source": "https://doi.org/10.1002/2016ja022437",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Unsolved problems: Mesoscale polar cap flow channels' structure, propagation, and effects on space weather disturbances",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20811, PHYS-20813, PHYS-20815, PHYS-20816, PHYS-20817 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3555",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20842. The 2016 paper poses a broad observational problem about mesoscale polar cap flow channels. Its same-title 2023 follow-up numbers the questions. Section 4, Question 9 asks how generally nightside disturbances are related to incoming polar cap flow channels. The shortlisted subquestion is the PBI-only association: among all independently identified northern nightside poleward boundary intensification (PBI) onsets in a prespecified population with adequate paired radar and optical coverage, what fraction have a directly tracked incoming mesoscale channel reaching the local open\u2013closed field-line boundary within a prespecified time and magnetic-local-time window before onset? The universal special case is that every eligible onset has such a precursor. The population, coverage requirement and matching rule are intake choices.",
+    "significance": "The fraction measures how reliable channel arrival is as a precursor to auroral brightening. The 2016 paper distinguishes rapid changes in large-scale convection from slower channel traversal and notes that the plasma sheet can change substantially before a channel arrives. [Lyons, Nishimura and Zou, 2016](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2016JA022437)",
+    "settlement_test": "Select PBIs from optical data independently of channel detections. Before matching, fix the sampling frame, radar sensitivity and coverage criteria, mesoscale velocity and width criteria, boundary uncertainty, and the allowed time and longitude offsets. Count every eligible onset and quantify missed detections. One onset with adequate sensitivity throughout the matching window and a robustly absent channel rejects the universal precursor claim for that population. A representative coverage-qualified census or sample with uncertainty bounds answers the prevalence question. Estimating a causal effect additionally requires a design that addresses shared upstream driving and the state of the plasma sheet.",
+    "aliases": "Localized polar cap flow enhancements, mesoscale convection enhancements, fast polar cap flow channels, and lobe flow channels for the mapped magnetospheric counterpart. Polar cap airglow patches and arcs can trace channels. PBIs are the auroral outcome.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2016JA022437\",\"https://www.frontiersin.org/journals/astronomy-and-space-sciences/articles/10.3389/fspas.2023.1147531/full\",\"https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2013JA019269\",\"https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2015JA022128\",\"https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025GL120760\",\"https://www.frontiersin.org/journals/astronomy-and-space-sciences/articles/10.3389/fspas.2026.1725682/full\",\"https://github.com/Okidoki9903/unsolved-science/pull/3555\",\"https://github.com/Okidoki9903/unsolved-science/pull/3555/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145867-50/submissions/solutions/PHYS-20842/jakeybakeypants-spec-audit-phys-20842-exact-fit-reverses-effect.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145867-50/submissions/solutions/PHYS-20842/artifacts/jakeybakeypants-spec-audit-phys-20842-exact-fit-reverses-effect/verify_phys_20842.py\"]",
+    "proof_or_witness": "Zou et al. (2014) found enhanced flows associated with about 90% of 49 isolated intense PBIs, with 26 one-to-one matches. Their reverse sample included one clear case of PBI detection before flow detection. Limited radar coverage and line-of-sight sensitivity bound the scope of that timing result. Nishimura and Lyons (2016) showed a possible causal sequence in global MHD under an imposed IMF turning. Davidson et al. (2026) resolved two-dimensional flow evolution in three PBI cases. The 2026 study of 1,225 PBIs selected patch-associated events, so its sample does not give the all-PBI fraction.\n\nExact control replay of Jakeybakeypants\u2019s open PR #3555. With equally likely hidden states, both synthetic models fit joint cells (3,1,1,3)/8 in order 00,01,10,11, yet their intervention risk differences are +1/2 and \u22121/16. The altered input fails the exact-fit test. This reproduces the prior specification audit and establishes nonidentification within its binary model class. It supplies no measured plasma event or population estimate.\n\n```python\nfrom fractions import Fraction as F\n\ndef check(q, r):\n    j = [sum((q[u] if x else 1-q[u]) * (r[u][x] if y else 1-r[u][x])\n             for u in (0, 1))/2\n         for x, y in ((0, 0), (0, 1), (1, 0), (1, 1))]\n    return j == [F(n, 8) for n in (3, 1, 1, 3)], sum(b-a for a, b in r)/2\n\nq = (F(1, 8), F(7, 8))\na = check((F(1, 2),)*2, ((F(1, 4), F(3, 4)),)*2)\nb, c = [check(q, ((F(5, 32), F(3, 32)), (F(29, 32), F(n, 32))))\n        for n in (27, 28)]\nassert (a, b, c) == ((True, F(1, 2)), (True, -F(1, 16)), (False, -F(3, 64)))\n```",
+    "remaining_obligation": "The prevalence question needs an independently selected PBI sample with enough radar coverage to distinguish absent channels from missed channels. No consulted paper settles that claim. GitHub\u2019s closed and merged searches and the main-branch submission lookup were inaccessible, so submission coverage remains incomplete. The exact replay and source checks are recorded in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmp6sf0y71y/work/Progress.txt).",
+    "human_brief": "The plasma sheet can change while a channel is still crossing the cap. Compare arrivals during similar stages of substorm development. The same incoming flow may produce a brightening when the tail is primed and little visible response when it is quiet.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T04:20:51.748037+00:00"
+}
