@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21465",
+    "title": "Sharpening the weak gravity conjecture with dimensional reduction",
+    "source": "https://doi.org/10.1007/jhep02(2016)140",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Sharpening the weak gravity conjecture with dimensional reduction",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (FORM-20090, FORM-20162, FORM-20353, FORM-20376, FORM-20539 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3576",
+          "state": "open"
+        },
+        {
+          "title": "spec audit: certify a missing KK charge direction (PHYS-21465)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2187",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21465, intake question 1, anchored to \u00a73.3, Eqs. (81)\u2013(83) and Fig. 4. Does a single superextremal parent particle guarantee the daughter convex hull condition at every circle radius and Wilson line in the two-derivative Einstein\u2013Maxwell\u2013dilaton model with an unstabilized radion? The daughter spectrum in this test consists of the particle\u2019s entire integer Kaluza\u2013Klein tower, its antiparticles, and the pure KK poles. The answer is no. The paper\u2019s broader \u00a74 conjecture asks whether, in every admissible quantum-gravity theory, every nonzero charge-lattice site Q has a particle at that exact charge at least as charge-efficient as a large nonrotating extremal black hole with charge parallel to Q. That universal claim also has a published counterexample. [Original paper](https://link.springer.com/content/pdf/10.1007%2FJHEP02%282016%29140.pdf#page=1)",
+    "significance": "Circle reduction gives black holes a second charge. A particle can meet the extremality bound in its own direction while the entire spectrum leaves some mixed-charge black holes without a kinematically allowed discharge channel. The stronger lattice proposal was meant to fill those gaps.",
+    "settlement_test": "At fixed radius and Wilson line, let S be the full normalized spectrum in question 1. Coverage holds exactly when sup over z in S of u\u00b7z is at least ||u|| for every nonzero planar normal u. A single exact separating normal and a bound valid for every integer KK mode refute coverage. For the \u00a74 statement, one admissible vacuum and one realized lattice charge for which all candidate particles exceed the semiclassical extremality mass suffice to refute the universal quantifier.",
+    "aliases": "Convex Hull Condition (CHC), circle-reduction WGC, Kaluza\u2013Klein WGC, and Lattice Weak Gravity Conjecture (LWGC). The later Sublattice Weak Gravity Conjecture (sLWGC) asks for the existence of a finite-index sublattice in each theory, with a superextremal particle at every nonzero site of that sublattice. The Tower WGC asks for a superextremal multiple along each charge ray.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://link.springer.com/content/pdf/10.1007%2FJHEP02%282016%29140.pdf#page=1\",\"https://arxiv.org/abs/1509.06374\",\"https://github.com/Okidoki9903/unsolved-science/pull/2187\",\"https://github.com/Okidoki9903/unsolved-science/pull/2187/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/3576\",\"https://github.com/Okidoki9903/unsolved-science/pull/3576/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/e5ce656/submissions/solutions/PHYS-21465/jakeybakeypants-spec-audit-phys-21465-charge-norm-hull-gap.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/e5ce656/submissions/solutions/PHYS-21465/artifacts/jakeybakeypants-spec-audit-phys-21465-charge-norm-hull-gap/verify_phys_21465.py\",\"https://link.springer.com/content/pdf/10.1007%2FJHEP08%282017%29025.pdf#page=1\",\"https://arxiv.org/abs/1606.08437\",\"https://link.springer.com/article/10.1007/JHEP05(2025)102\",\"https://arxiv.org/abs/2605.03525\"]",
+    "proof_or_witness": "Heidenreich, Reece and Rudelius already gave the exact one-tower coverage threshold in Eq. (83). At zero Wilson line and parent ratio Z\u2080=21/20 it requires (m\u2080R)\u00b2\u226540000/18081, so m\u2080R=1 fails. Jakeybakeypants independently supplied the exact regression in closed PR #2187. For z\u2099=(21/20,n)/\u221a(1+n\u00b2), every tower vector has squared norm greater than one. The squared absolute projection onto u=(2,1) is at most 961/200 for every integer n, with equality at n=1. Clearing denominators reduces the bound to (n\u22121)(761n\u221279)\u22650, and the pure KK poles have absolute projection 1. The point (19/20,3/10) has squared norm 397/400 and projection 11/5, whose square exceeds 961/200. Scope is the complete specified synthetic tower. Open PR #3576 credits the same contributor for a distinct finite-spectrum audit. Both examples pass coordinate-axis and state-norm checks, while their squared inradii are 9/8 and 9/20. [2016 result](https://link.springer.com/content/pdf/10.1007%2FJHEP02%282016%29140.pdf#page=1) [Whole-tower audit](https://github.com/Okidoki9903/unsolved-science/pull/2187/files) [Finite-spectrum audit](https://github.com/Okidoki9903/unsolved-science/pull/3576/files)\n\nFor the actual \u00a74 universal conjecture, Heidenreich, Reece and Rudelius gave a four-dimensional type II compactification on a freely acting T\u2076/(\u2124\u2082\u00d7\u2124\u2082\u2032) orbifold with sixteen supercharges in 2017, \u00a73.2, Eqs. (3.19)\u2013(3.20). Take the realized pure KK charge n\u2085=1 with all winding and other gauge charges zero. The projection forces odd n\u2084, so the lightest untwisted modes have m\u00b2\u22651/R\u2085\u00b2+1/R\u2084\u00b2>1/R\u2085\u00b2, the extremal mass squared for that pure charge. Relevant twisted sectors carry extra fractional winding and therefore fail the original exact-charge requirement. This supplies the admissible vacuum and missing site. Heidenreich and Lotito proved the strict finite-index version for perturbative bosonic strings in spacetime dimension D\u22656 in 2025. Their hypotheses restrict the vacuum class and their conclusion quantifies over a sublattice. Lotito\u2019s May 2026 note describes the superstring extension as forthcoming. [2017 counterexample](https://link.springer.com/content/pdf/10.1007%2FJHEP08%282017%29025.pdf#page=1) [2025 theorem](https://link.springer.com/article/10.1007/JHEP05(2025)102) [2026 follow-up](https://arxiv.org/abs/2605.03525)",
+    "remaining_obligation": "Neither selected claim needs a new solution. The general sublattice conjecture is a separate question beyond the cited theorem\u2019s perturbative bosonic D\u22656 scope. I verified that #2187 was closed for rebundling and #3576 was open, and read their relevant artifacts. The merged-PR search and pinned catalogue tree were inaccessible, so I could not independently verify additional merged reports.",
+    "human_brief": "A black hole can carry ordinary electric charge and extra-dimensional momentum in any proportion. That makes the gaps between particle charge directions the place to look. In a real string compactification, first check whether a heavier state fills the gap while carrying exactly the same charges. In the published orbifold, the candidate states carry extra winding, so they cannot fill that lattice site.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T12:33:34.366955+00:00"
+}
