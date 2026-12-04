@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21468",
+    "title": "Constraints on axion inflation from the weak gravity conjecture",
+    "source": "https://doi.org/10.1088/1475-7516/2015/09/020",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Constraints on axion inflation from the weak gravity conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21468] Spec audit",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3737",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit(PHYS-21468): axion-inflation-weak-gravity paper graded as unpinned formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2506",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Does the D7-brane construction in Rudelius \u00a75 admit two independent effective divisor classes A and B satisfying Eq. (32) of arXiv v2, Eq. (34) of v1? The equation requires A\u00b2\u00b7D\u1d62 = A\u00b7B\u00b7D\u1d62 = B\u00b2\u00b7D\u1d62 = 0 for every class in a basis of the orientifold-even real (1,1) space. For every smooth compact K\u00e4hler Calabi\u2013Yau threefold in this setup, at any h\u208a\u00b9\u00b9, the answer is no. The same result holds on the full real (1,1) space without the orientifold projection. [Rudelius v2, \u00a75](https://arxiv.org/html/1503.00795#S5)",
+    "significance": "The obstruction rules out the particular nonintersecting D7-brane construction when both self-intersections and the mutual intersection must vanish as in Eq. (32). It applies independently of the axionic weak gravity conjecture.",
+    "settlement_test": "An existence witness would require a smooth compact K\u00e4hler threefold, two independent even divisor classes, and exact vanishing of all three sets of triple intersections. A universal obstruction follows by evaluating the equations on a K\u00e4hler class in the space spanned by the test classes. The resulting pairing cannot vanish on a two-dimensional subspace.",
+    "aliases": "KNP alignment, Kim\u2013Nilles\u2013Peloso alignment, aligned natural inflation, C\u2084 axion decay-constant alignment, and D7 gaugino-condensation alignment. The mathematical test is the Hodge index form, the classical degree-(1,1) Hodge\u2013Riemann pairing.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/html/1503.00795\",\"https://arxiv.org/html/1503.00795v1\",\"https://arxiv.org/pdf/math/0501449\",\"https://arxiv.org/abs/1404.7852\",\"https://arxiv.org/abs/1506.03447\",\"https://link.springer.com/article/10.1007/JHEP01(2016)091\",\"https://link.springer.com/article/10.1007/JHEP11(2017)036\",\"https://arxiv.org/abs/1910.14053\",\"https://github.com/Okidoki9903/unsolved-science/pull/3737\",\"https://github.com/Okidoki9903/unsolved-science/pull/3737/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/2506\",\"https://github.com/Okidoki9903/unsolved-science/pull/2506/files\"]",
+    "proof_or_witness": "Take a K\u00e4hler class J, averaging it with its pullback under the holomorphic orientifold involution so it is even. Define q(U,V)=\u222b\u2093 U\u2227V\u2227J. Equation (32) gives q(A,A)=q(A,B)=q(B,B)=0 because J lies in the span of the tested classes. Set P=q(B,J)A\u2212q(A,J)B. Both coefficients are positive in magnitude by positivity of K\u00e4hler volume on nonzero effective divisors, and independence implies P\u22600. Then q(P,J)=0, so P is primitive, while q(P,P)=0 by the three vanishing equations. Hodge\u2019s classical Hodge\u2013Riemann relations give q(P,P)<0 for every nonzero real primitive (1,1) class. This is an exact obstruction at every rank. The theorem predates Rudelius and is stated as Theorem 1.1 in Dinh and Nguy\u00ean, whose mixed generalization appears as Theorem A. Here n=3, p=q=1 and both K\u00e4hler forms are J. [Dinh and Nguy\u00ean, \u00a71](https://arxiv.org/pdf/math/0501449#page=2)",
+    "remaining_obligation": "The verdict covers the numbered geometric subquestion selected for intake. Long, McAllister and McGuirk proposed the D7 mechanism. Later work on aligned axions and instanton resummation addresses other hypotheses, including effective theories subject to a sublattice WGC, and leaves this exact divisor test to the Hodge\u2013Riemann argument. Both linked submissions are specification audits. PR #3737 is open, and PR #2506 was closed without merging. Neither addresses Eq. (32). GitHub\u2019s merged-only search and the main-branch report directory could not be retrieved, so the merged submission history remains unverified. [Original D7 proposal](https://arxiv.org/abs/1404.7852) [Later instanton analysis](https://arxiv.org/abs/1910.14053) [PR #3737](https://github.com/Okidoki9903/unsolved-science/pull/3737) [PR #2506](https://github.com/Okidoki9903/unsolved-science/pull/2506)",
+    "human_brief": "If two D7 stacks must avoid every intersection in Eq. (32), check the geometry before calculating the inflationary potential. Weighting the intersections by the K\u00e4hler class exposes a simple obstruction. Two independent wrapping classes would produce a nonzero combination with zero weighted self-intersection where the intersection form is strictly negative.",
+    "evidence_kind": "new_claim"
+  },
+  "completed_at": "2026-12-04T15:44:11.537882+00:00"
+}
