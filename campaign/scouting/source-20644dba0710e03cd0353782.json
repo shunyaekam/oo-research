@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21474",
+    "title": "Algorithms for finding hidden oscillations in nonlinear systems. The Aizerman and Kalman conjectures and Chua\u2019s circuits",
+    "source": "https://doi.org/10.1134/s106423071104006x",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21474/jakeybakeypants-spec-audit-gain-grid.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Algorithms for finding hidden oscillations in nonlinear systems. The Aizerman and Kalman conjectures and Chua\u2019s circuits",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21474] Check continuous stability beyond a finite gain grid",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1016",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21474. I selected Conjecture 1 in the 2019 follow-up, which explicitly numbers the continuous-time Kalman problem discussed by Bragin, Vagaitsev, Kuznetsov and Leonov in 2011. For every finite dimension n, real matrix A, real columns b and c, open gain interval (k\u2081,k\u2082), and smooth scalar \u03c6 with \u03c6(0)=0, suppose k\u2081<\u03c6\u2032(\u03c3)<k\u2082 for every real \u03c3 and A+kbc\u1d40 is Hurwitz for every k in (k\u2081,k\u2082). Must the origin of \u1e8b=Ax+b\u03c6(c\u1d40x) be globally asymptotically stable, with every initial state converging to zero? [2011 publisher record](https://link.springer.com/article/10.1134/S106423071104006X) \u00b7 [2019 Conjecture 1](https://jyx.jyu.fi/bitstreams/cb25b82d-aff1-488f-88c0-f20442deaf6c/download#page=3)",
+    "significance": "The conjecture asks whether stability for every constant feedback gain implies global stability when the effective gain varies with the state. Jakeybakeypants\u2019s merged audit independently shows why checking a finite grid cannot establish the constant-gain hypothesis. Its rank-one cubic becomes unstable between grid points. The quartic checked here is the published 2019 nonlinear example and satisfies the all-gains prerequisite. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1016) \u00b7 [2019 example](https://jyx.jyu.fi/bitstreams/cb25b82d-aff1-488f-88c0-f20442deaf6c/download#page=3)",
+    "settlement_test": "To refute the implication, exhibit one admissible smooth \u03c6 and one finite-dimensional system, certify the derivative bound for all real \u03c3 and Hurwitz stability for every gain in the specified interval, and prove that at least one trajectory fails to converge to zero. A certified nonconstant periodic orbit suffices. An additional claim that the orbit is a hidden attractor requires attraction and a basin disjoint from some neighborhood of each equilibrium.",
+    "aliases": "Kalman conjecture, Kalman problem, continuous-time slope-restricted Lur\u2019e absolute stability. The related Aizerman conjecture uses the sector of \u03c6(\u03c3)/\u03c3 for \u03c3\u22600. The discrete-time Kalman conjecture has a separate dimension threshold. [2019 formulation and comparison](https://jyx.jyu.fi/bitstreams/cb25b82d-aff1-488f-88c0-f20442deaf6c/download#page=3)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://link.springer.com/article/10.1134/S106423071104006X\",\"https://math.spbu.ru/user/nk/PDF/2010_DAN_Absolute_Stability_Harmonic_Balance_Aizerman_Kalman_Problem.pdf#page=1\",\"https://link.springer.com/article/10.1007/BF00969640\",\"https://www.mathnet.ru/eng/smj7432\",\"https://www.sciencedirect.com/science/article/pii/S2405896318336504\",\"https://jyx.jyu.fi/bitstreams/cb25b82d-aff1-488f-88c0-f20442deaf6c/download#page=3\",\"https://github.com/Okidoki9903/unsolved-science/pull/1016\",\"https://github.com/Okidoki9903/unsolved-science/pull/1016/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21474/jakeybakeypants-spec-audit-gain-grid.json\"]",
+    "proof_or_witness": "N. E. Barabanov\u2019s 1988 result gives the continuous-time Kalman implication in dimension three and a counterexample in dimension four. The dimension-four result refutes the universal statement. The 2018 and 2019 follow-ups provide smooth fourth-order examples. I checked the linear prerequisite of the 2019 example exactly. In equation (3), b=e\u2084 and c=\u2212e\u2083, so the frozen polynomial is s\u2074+a\u2083s\u00b3+(a\u2082+k)s\u00b2+a\u2081s+a\u2080. With \u03c6(\u03c3)=tanh(100\u03c3), its derivative lies in (0,100], so (0,+\u221e) is an admissible open interval. The quartic Routh\u2013Hurwitz criterion with positive coefficients reduces to D(k)>0, where D(k)=a\u2083a\u2081(a\u2082+k)\u2212a\u2081\u00b2\u2212a\u2083\u00b2a\u2080. Runnable notebook check:\n\n```python\nfrom fractions import Fraction as F\nb, u, v = F(3,100), F(9,10), F(11,10)\na0 = (u*u+b*b)*(v*v+b*b)\na1 = 2*b*(u*u+v*v+2*b*b)\na2 = u*u+v*v+6*b*b\na3 = 4*b\nD = lambda k: a3*a1*(a2+k)-a1*a1-a3*a3*a0\nassert min(a0,a1,a2,a3,D(0),a3*a1) > 0\nassert D(-1) < 0\nprint(D(0), a3*a1, D(-1))\n```\n\nObserved output `9818829/1250000000` would be incorrect. The executed output was `9818829/15625000000 90981/6250000 -134991/31250000`. Scope is the frozen linear family only. [Barabanov (1988)](https://link.springer.com/article/10.1007/BF00969640) \u00b7 [2018 smooth examples](https://www.sciencedirect.com/science/article/pii/S2405896318336504) \u00b7 [2019 equation (3)](https://jyx.jyu.fi/bitstreams/cb25b82d-aff1-488f-88c0-f20442deaf6c/download#page=3)",
+    "remaining_obligation": "The verdict applies to the selected Kalman question. The 2011 publisher page supplied the abstract and references, and full-text retrieval failed, so I used the verified numbering from 2019. The merged catalogue audit received credit for its finite-grid counterexample. The 2019 paper reports three cycles numerically, and this intake certifies only the linear prerequisite for that specific example. A rigorous count for that example would require validated return-map fixed points and a separate exclusion argument for any additional cycles.",
+    "human_brief": "A circuit can return to rest after a small tap and keep oscillating after a stronger shove. Once the gain check passes, that intuition changes where to look for the next piece of evidence. Start trajectories near the paper\u2019s finite-amplitude orbit and check whether they return to the same point on a cross-section. [2019 example and initial states](https://jyx.jyu.fi/bitstreams/cb25b82d-aff1-488f-88c0-f20442deaf6c/download#page=3)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T02:11:17.003824+00:00"
+}
