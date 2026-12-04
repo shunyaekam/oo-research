@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21475",
+    "title": "Positivity of Amplitudes, Weak Gravity Conjecture, and Modified Gravity",
+    "source": "https://doi.org/10.1103/physrevlett.123.251103",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Positivity of Amplitudes, Weak Gravity Conjecture, and Modified Gravity",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21475] Spec audit",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3725",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit(PHYS-21475): positivity-amplitudes paper graded as unpinned formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2544",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21475, selected subquestion. Does the circle-compactified dispersion argument establish PRL Eq. (23), arXiv:1902.03250v4 Eq. (25)? For every parity-preserving four-dimensional Einstein\u2013Maxwell EFT admitting the proposed circle regulator and a weakly coupled UV completion with a unitary, analytic, crossing-symmetric amplitude and the assumed forward Froissart-like falloff, and for every pair of real linear photon polarization angles \u03b8\u2081 and \u03b8\u2082, is the leading four-derivative coefficient E = \u03b1\u2083(cos 2\u03b8\u2081 + cos 2\u03b8\u2082) + 4\u03b1\u2081 cos\u00b2(\u03b8\u2081 + \u03b8\u2082) + 4\u03b1\u2082 sin\u00b2(\u03b8\u2081 + \u03b8\u2082) strictly positive when the subtracted channel has nonzero spectral weight? The \u03b1\u1d62 are Wilson coefficients in the paper\u2019s basis. The authors explicitly deferred the compactified check in v4. [PRL Eq. (23)](https://scoap3-prod-backend.s3.cern.ch/media/files/51620/10.1103/PhysRevLett.123.251103.pdf#page=4) \u00b7 [arXiv v4](https://arxiv.org/html/1902.03250v4)",
+    "significance": "The arbitrary-polarization bound excludes coefficient triples allowed by all three basis-polarization bounds. The paper\u2019s mild weak gravity result already follows conditionally from PRL Eqs. (17) and (24). At leading order for black holes within the EFT regime, the shift in extremal charge-to-mass ratio is a positive prefactor times 2\u03b1\u2081\u2212\u03b1\u2083. Credit Bellazzini, Lewandowski, and Serra for that result. [Published paper](https://doi.org/10.1103/PhysRevLett.123.251103)",
+    "settlement_test": "Derive a sum rule for the same coefficient E for arbitrary real product polarizations in the same subtraction convention. Control the forward and decompactification limits, the gravitational zero and Kaluza\u2013Klein modes, and any boundary contribution. A nonnegative spectral measure with nonzero weight would establish the strict bound. A single UV-complete amplitude meeting the stated hypotheses and giving E\u22640 in that convention would refute it.",
+    "aliases": "Amplitudes\u2019 Positivity, Weak Gravity Conjecture, and Modified Gravity is the arXiv title. Positivity of Amplitudes, Weak Gravity Conjecture, and Modified Gravity is the PRL title. The selected claim is the compactified arbitrary-linear-polarization four-photon bound, Eq. (23) in PRL and Eq. (25) in arXiv v4. [arXiv version history](https://arxiv.org/abs/1902.03250v1)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://doi.org/10.1103/PhysRevLett.123.251103\",\"https://scoap3-prod-backend.s3.cern.ch/media/files/51620/10.1103/PhysRevLett.123.251103.pdf#page=4\",\"https://arxiv.org/abs/1902.03250v1\",\"https://arxiv.org/html/1902.03250v4\",\"https://github.com/Okidoki9903/unsolved-science/pull/2544\",\"https://github.com/Okidoki9903/unsolved-science/pull/2544/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/3725\",\"https://github.com/Okidoki9903/unsolved-science/pull/3725/files\",\"https://arxiv.org/html/2007.12667\",\"https://arxiv.org/abs/2007.15009\",\"https://arxiv.org/html/2404.07254\",\"https://link.springer.com/article/10.1007/JHEP11(2024)055\",\"https://link.springer.com/article/10.1007/JHEP07(2026)235\"]",
+    "proof_or_witness": "Exact coefficient-space witness. Put \u03a3=\u03b8\u2081+\u03b8\u2082 and \u0394=\u03b8\u2081\u2212\u03b8\u2082. The cosine sum equals 2 cos \u03a3 cos \u0394. For \u03b1=(1,1/16,1), choose cos \u03a3=1/4 and \u0394=\u03c0. The basis quantities (2\u03b1\u2081\u2212\u03b1\u2083,2\u03b1\u2081+\u03b1\u2083,\u03b1\u2082) are (1,3,1/16), while E=\u22121/64. The executed Python check used `from fractions import Fraction as F; x=F(1,4); E=lambda a,b,c: 4*a*x*x+4*b*(1-x*x)-2*c*x; assert min(2-1,2+1,F(1,16))>0 and E(1,F(1,16),1)==-F(1,64) and E(1,1,1)==F(7,2)`. The second triple is a positive control. The witness disproves implication from the three basis bounds on real Wilson coefficients. Its scope is algebraic, with UV realizability unresolved. Inputs and verified outputs are recorded in Progress.txt.",
+    "remaining_obligation": "The open #3725 and closed #2544 submissions audit the catalogue specification. The latter\u2019s exact fixtures concern verifier specifications, so neither supplies a four-photon result. I found no merged report and could not verify the complete merged history because the repository-wide query and directory lookup were inaccessible. [Open audit](https://github.com/Okidoki9903/unsolved-science/pull/3725/files) \u00b7 [Closed audit](https://github.com/Okidoki9903/unsolved-science/pull/2544/files)\n\nAlberte, de Rham, Jaitly, and Tolley show in \u00a76 that removing the forward distribution in the compactified gravity setup can sacrifice spectral positivity. Tokuda, Aoki, and Hirano instead assume Regge behavior and obtain a finite UV contribution when the graviton pole cancels. These results identify concrete steps the proposed proof must justify. Bittar, Fichet, and de Souza apply simpler four-photon bounds. The later string-loop calculation and infrared-safe dressed amplitudes use other prescriptions. An equality between any of these prescriptions and the coefficient in Eq. (23) for all real polarizations remains to be established. [Compactified gravity obstruction](https://arxiv.org/html/2007.12667) \u00b7 [Regge sum rule](https://arxiv.org/abs/2007.15009) \u00b7 [Four-photon bounds](https://arxiv.org/html/2404.07254) \u00b7 [String loops](https://link.springer.com/article/10.1007/JHEP11(2024)055) \u00b7 [Dressed amplitudes](https://link.springer.com/article/10.1007/JHEP07(2026)235)",
+    "human_brief": "Rotating the photons lets the four-photon interaction and the curvature interaction interfere. The exact check shows that three individually positive axis choices can miss a negative rotated direction. That makes the next calculation concrete. Track what the long-range gravitational field contributes for a rotated pair before taking the forward limit.",
+    "evidence_kind": "new_claim"
+  },
+  "completed_at": "2026-12-04T19:31:55.882221+00:00"
+}
