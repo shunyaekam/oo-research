@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21463",
+    "title": "Wormholes, emergent gauge fields, and the weak gravity conjecture",
+    "source": "https://doi.org/10.1007/jhep01(2016)122",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Wormholes, emergent gauge fields, and the weak gravity conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (FORM-20090, FORM-20162, FORM-20353, FORM-20376, FORM-20539 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3576",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit(PHYS-21463): weak-gravity-wormholes paper graded as unpinned formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2465",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21463 is a paper-level lead. I selected the charge-completeness question in Harlow\u2019s \u00a74, numbered Conjecture 2 in Harlow and Ooguri\u2019s follow-up. For every AdS/CFT theory with a compact long-range bulk U(1), a two-sided AdS\u2013Schwarzschild realization with the corresponding Wilson lines, and the tensor product of the two boundary CFTs, does every integer n occur as the charge of a physical state in the Hilbert space of one boundary CFT on the sphere, in units of the fundamental charge q? Harlow\u2019s separate Eq. (6.1) asks for a particle of fundamental charge with m \u2264 q/\u221aG, with a convention-dependent extremality factor suppressed in the paper. [Original paper](https://doi.org/10.1007/JHEP01%282016%29122) [Conjecture 2 and \u00a75](https://arxiv.org/html/1810.05338)",
+    "significance": "Charge completeness turns a constraint on a Wilson line through a two-sided wormhole into a statement about the spectrum of a single CFT. The weak gravity bound additionally constrains the mass of a particle in the fundamental charge sector.",
+    "settlement_test": "For completeness, prove that every integer charge sector has a nonzero state under the stated hypotheses, or exhibit a theory satisfying those hypotheses with a missing sector. For Eq. (6.1), first fix the theory and its extremality convention. A qualifying unit-charge particle settles the test in that theory. A counterexample to a universal formulation requires a theory satisfying its hypotheses and a lower bound placing every admissible unit-charge particle above extremality.",
+    "aliases": "Selected claim: principle of completeness, charge completeness, completeness of gauge representations, Conjecture 2. Eq. (6.1): fundamental-charge or minimal-charge weak gravity conjecture. The ordinary existential WGC allows a witness at any nonzero charge. The sublattice WGC requires witnesses throughout a finite-index sublattice. The original arXiv posting was revised to v2 before journal publication. [Version history](https://arxiv.org/abs/1510.07911v1) [Sublattice WGC](https://arxiv.org/abs/1606.08437)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://doi.org/10.1007/JHEP01%282016%29122\",\"https://scoap3-prod-backend.s3.cern.ch/media/files/13517/10.1007/JHEP01%282016%29122_a.pdf\",\"https://arxiv.org/abs/1510.07911v1\",\"https://arxiv.org/html/1810.05338\",\"https://arxiv.org/abs/1606.08437\",\"https://link.springer.com/content/pdf/10.1007%2FJHEP08%282017%29025.pdf\",\"https://github.com/Okidoki9903/unsolved-science/pull/2465\",\"https://github.com/Okidoki9903/unsolved-science/pull/3576\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796147339-50/submissions/solutions/PHYS-21463/jakeybakeypants-spec-audit-phys-21463-exact-charge-cutoff-blindness.json\"]",
+    "proof_or_witness": "Daniel Harlow and Hirosi Ooguri prove the holographic completeness result in \u00a75. The original setup supplies the two-sided geometry, the factorized boundary Hilbert space, and the long-range U(1). Their Eq. (196) gives U_R(\u03b8)\u2020 W_n U_R(\u03b8) W_n\u2020 = exp(in\u03b8) for a Wilson line of integer charge n. Apply W_n to the product of the two neutral boundary vacua. The result is nonzero by unitarity and has right charge \u2212n in this convention. Projecting the right factor onto that charge therefore gives a nonzero sector. Varying n gives every integer. This replays the U(1) case of the published proof. A second check comes from Heidenreich, Reece, and Rudelius, \u00a73.2, Eq. (3.20). In their weakly coupled type-II toroidal orbifold, the primitive charge vector with n\u2085 = 1 and all other charges zero requires odd n\u2084. Its lightest mass squared is R\u2085\u207b\u00b2 + R\u2084\u207b\u00b2, strictly above the extremal value R\u2085\u207b\u00b2. The twisted states that could evade the mass shift carry additional winding charge. This is a published counterexample to primitive-charge superextremality in that charge direction of a multi-U(1) compactification. [Completeness proof](https://arxiv.org/html/1810.05338) [Orbifold spectrum](https://link.springer.com/content/pdf/10.1007%2FJHEP08%282017%29025.pdf)",
+    "remaining_obligation": "The verdict covers holographic charge completeness. The mass inequality in the original single-U(1) factorization setting remains a separate target. Harlow\u2019s large-N CP^{N\u22121} calculation in Eqs. (5.13) and (6.2)\u2013(6.3) gives a parametric model check, and Harlow and Ooguri\u2019s \u00a79 extends the emergence argument to a convex-hull condition. The orbifold witness has multiple U(1)s and does not establish the hypotheses of a single-U(1) factorizing AdS/CFT counterexample. In the repository, Jakeybakeypants\u2019s closed, unmerged #2465 identifies an unspecified formal target. The open #3576 audit shows that exact finite charge tables can agree while an existential predicate over all charges differs. That witness concerns a synthetic spectrum. No merged report for this ID was independently verified. [Closed audit](https://github.com/Okidoki9903/unsolved-science/pull/2465) [Open audit](https://github.com/Okidoki9903/unsolved-science/pull/3576)",
+    "human_brief": "A Wilson line through the wormhole tells you that one side can carry a unit of charge. It gives no weight for the lightest particle carrying that charge. To test the mass conjecture, look for a model where a particle must carry extra momentum that adds mass without adding the charge being tested. The orbifold gives a concrete example of that effect.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T10:13:49.524785+00:00"
+}
