@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "PHYS-21470",
+    "title": "Tensionless strings and the weak gravity conjecture",
+    "source": "https://doi.org/10.1007/jhep10(2018)164",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21470/davegoldblatt-charge-sublattice-excitation-level.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Tensionless strings and the weak gravity conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21470] Spec audit",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3693",
+          "state": "open"
+        },
+        {
+          "title": "15 humanities and physical-science contributions (PHYS-21470 through GEO-10003)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1948",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Q1 (intake formulation of \u00a72.5, item 3, and \u00a72.6). In the paper\u2019s six-dimensional F-theory compactifications on elliptic Calabi\u2013Yau threefolds, take the weak-coupling limit of a single U(1) at fixed six-dimensional Planck mass. The D3-brane on the shrinking rational curve C\u2080 with C\u2080\u00b2 = 0 gives a critical heterotic string. For each such model in the perturbative-string regime with positive integral Jacobi index m = C\u2080\u00b7b/2, and for every nonzero integer k, does the string have a state of charge Q = 2mk at excitation level n = mk\u00b2 that is superextremal in the weak-coupling asymptotics? [Original paper, \u00a7\u00a72.5\u20132.6 and \u00a73.4](https://arxiv.org/pdf/1808.05958#page=20)",
+    "significance": "The claim gives a charged state at each nonzero site of a finite-index sublattice. The excitation formula fixes the masses through the heterotic mass relation, so the claim tests whether the tower can discharge extremal black holes in the stated regime. [Original paper, \u00a72.6](https://arxiv.org/pdf/1808.05958#page=21)",
+    "settlement_test": "Use the Jacobi elliptic transformation to propagate a nonzero neutral leading coefficient to every signed pair (n,Q) = (mk\u00b2,2mk), with n measured after removing the vacuum pole. Then compare Q\u00b2 with the scalar-corrected threshold 4m(n\u22121). A model satisfying the hypotheses in which a required state is absent, or in which the physical asymptotic bound fails for all states at a required pair, would refute Q1. A vanishing index coefficient alone would leave state existence undecided.",
+    "aliases": "Sublattice Weak Gravity Conjecture (sLWGC, called SWGC in the source). The companion paper tests its scalar-corrected form under the title A Stringy Test of the Scalar Weak Gravity Conjecture. Heidenreich, Reece and Rudelius gave the earlier modular-invariance argument for perturbative strings. The original preprint revised its WGC discussion in v2 and reached v3 in October 2018. The later Emergent String Conjecture concerns the broader classification of infinite-distance limits. [Earlier perturbative result](https://arxiv.org/abs/1606.08437) [Revision history](https://arxiv.org/abs/1808.05958v2) [Emergent Strings](https://arxiv.org/abs/1910.01135)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/pdf/1808.05958\",\"https://arxiv.org/abs/1808.05958v2\",\"https://arxiv.org/pdf/1810.05169\",\"https://arxiv.org/abs/1606.08437\",\"https://arxiv.org/abs/1910.01135\",\"https://github.com/Okidoki9903/unsolved-science/pull/1948\",\"https://github.com/Okidoki9903/unsolved-science/pull/3693\",\"https://github.com/Okidoki9903/unsolved-science/pull/3693/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21470/davegoldblatt-charge-sublattice-excitation-level.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21470/artifacts/davegoldblatt-charge-sublattice-excitation-level/evidence.md\"]",
+    "proof_or_witness": "Lee, Lerche and Weigand derive the tower from the neutral theta component in Eqs. (3.50)\u2013(3.54). In their follow-up, Eqs. (3.35)\u2013(3.43) apply the perturbative mass law of the same wrapped-string tower and the six-dimensional weak-coupling dilaton action to obtain \u03bc = 3/4 + 1/4 = 1. In the single-U(1) specialization Q\u00b2 = 4mn, the normalized surplus over the resulting bound is 4m. The merged davegoldblatt report already checked the signed levels of the m = 4 model in Appendix E.3. The open StartupBros audit identifies the title-only catalogue specification and acknowledges that report. Python replay of the known case:\n\n```python\ndef check(Q, n):\n    return Q*Q - 16*n, Q*Q - 16*(n-1)\nrows = [check(8*k, 4*k*k) for k in (-2, -1, 1, 2)]\nbad = check(16, 8)\nassert rows == [(0, 16)]*4 and bad == (128, 144)\nprint(rows, bad)\n```\n\nThe output was `[(0, 16), (0, 16), (0, 16), (0, 16)] (128, 144)`. The first component must vanish for the guaranteed tower and the second gives its positive extremality surplus. The proposed linear assignment Q = 16, n = 8 fails the tower test despite passing the inequality. This is an asymptotic control for the Appendix E.3 model. [Original derivation](https://arxiv.org/pdf/1808.05958#page=40) [Scalar-bound derivation](https://arxiv.org/pdf/1810.05169#page=17) [Merged report](https://github.com/Okidoki9903/unsolved-science/pull/1948) [Open audit](https://github.com/Okidoki9903/unsolved-science/pull/3693/files)",
+    "remaining_obligation": "Q1 is resolved at the stated asymptotic scope. A claim of superextremality at one finite coupling uniformly over the whole tower would require bounds on mass and extremality corrections uniform in k. The repository-wide PR query was inaccessible, so submission coverage rests on the retrieved merged and open records and the indexed search.",
+    "human_brief": "At high charge the string beats the black-hole threshold by a shrinking fraction, 1/n of its squared-charge term. To extend the result to finite coupling, first check whether corrections grow with excitation level. A correction that is small for the first few states could matter far up the tower. [Asymptotic mass and extremality comparison](https://arxiv.org/pdf/1810.05169#page=17)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T17:05:56.741378+00:00"
+}
