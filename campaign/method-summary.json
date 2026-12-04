@@ -406,6 +406,15 @@
       "outcome": "insufficient_evidence"
     },
     {
+      "problem": "PHYS-21390",
+      "runs": 1,
+      "seconds": "100.0",
+      "tokens": "197,936 / 1,915",
+      "coverage": "1/1",
+      "stage": "scout",
+      "outcome": "insufficient_evidence"
+    },
+    {
       "problem": "PHYS-21392",
       "runs": 1,
       "seconds": "70.5",
@@ -488,8 +497,8 @@
     },
     {
       "problem": "e27-schmidt",
-      "runs": 738,
-      "seconds": "1,912.5",
+      "runs": 739,
+      "seconds": "1,916.7",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -497,8 +506,8 @@
     },
     {
       "problem": "gagatsos-2026-c1",
-      "runs": 2315,
-      "seconds": "8,042.8",
+      "runs": 2319,
+      "seconds": "8,058.7",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -506,8 +515,8 @@
     },
     {
       "problem": "golay43",
-      "runs": 1477,
-      "seconds": "15,799.1",
+      "runs": 1479,
+      "seconds": "15,849.0",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -659,8 +668,8 @@
     },
     {
       "problem": "refined-bmv",
-      "runs": 748,
-      "seconds": "843.3",
+      "runs": 749,
+      "seconds": "844.0",
       "tokens": "727,597 / 9,879",
       "coverage": "7/10",
       "stage": "search",
@@ -677,8 +686,8 @@
     },
     {
       "problem": "thomson-10",
-      "runs": 154,
-      "seconds": "69.1",
+      "runs": 155,
+      "seconds": "69.6",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -713,8 +722,8 @@
     },
     {
       "problem": "werner-endpoint",
-      "runs": 1235,
-      "seconds": "1,499.5",
+      "runs": 1237,
+      "seconds": "1,500.4",
       "tokens": "67,096 / 624",
       "coverage": "1/1",
       "stage": "search",
@@ -1108,6 +1117,11 @@
       "output_tokens": 2541,
       "hosted_seconds": 86.168863
     },
+    "PHYS-21390": {
+      "samples": 1,
+      "output_tokens": 1915,
+      "hosted_seconds": 92.298912
+    },
     "PHYS-21392": {
       "samples": 1,
       "output_tokens": 2283,
@@ -1234,5 +1248,5 @@
       "hosted_seconds": 25.834953
     }
   },
-  "hosted_rates_updated_at": "2026-12-04T00:39:43.526+00:00"
+  "hosted_rates_updated_at": "2026-12-04T00:54:11.368+00:00"
 }

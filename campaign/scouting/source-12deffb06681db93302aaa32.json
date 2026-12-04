@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21390",
+    "title": "Essential Explanation of Open Questions About the Sun and Black Holes \u2014\u2014Based on the Theory of Infinite Microscopic Hierarchies and Virtual-Real Mass",
+    "source": "https://doi.org/10.5281/zenodo.19813969",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21390/unbowedgod-spec-audit-accretion-reflection-claim.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Essential Explanation of Open Questions About the Sun and Black Holes \u2014\u2014Based on the Theory of Infinite Microscopic Hierarchies and Virtual-Real Mass",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-21354..PHYS-21397)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/850",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21390, numbered item 10, as paraphrased by the merged audit, asks why black-hole accretion disks shine. The audit reports that Geng attributes the brightness to reflected external starlight and excludes frictional heating. A testable universal reading is that for every bright black-hole disk in the intended class, passive reflection of external stellar photons accounts for the disk luminosity. The original text was inaccessible, so the class, quantifier, and any exceptions remain unverified. [Merged audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21390/unbowedgod-spec-audit-accretion-reflection-claim.json)",
+    "significance": "The claim concerns what powers the disk. Passive reflection is limited by the stellar power the disk intercepts. Internal stresses can convert orbital binding energy into heat and thereby power intrinsic emission.",
+    "settlement_test": "For a universal passive-reflection claim, one system suffices to falsify it. Use the same time interval and energy convention to compare a lower bound on the disk's escaping bolometric luminosity with an upper bound on the stellar power intercepted by the disk. Choose a steady system or account for stored radiation. Even unit bolometric albedo cannot explain a luminosity above that upper bound. To test the mechanism in a system that passes the energy bound, specify the irradiation geometry and transfer law and compare the predicted spectrum with a fixed multiband dataset and a dissipative baseline.",
+    "aliases": "External-starlight reflection, passive stellar reprocessing, and the origin of black-hole accretion-disk luminosity. Intrinsic thin-disk emission and the Novikov\u2013Thorne or Page\u2013Thorne disk are names for the comparison model.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://github.com/Okidoki9903/unsolved-science/pull/850\",\"https://github.com/Okidoki9903/unsolved-science/pull/850/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21390/unbowedgod-spec-audit-accretion-reflection-claim.json\",\"https://www.academia.edu/168971107/The_Theory_of_Infinite_Microscopic_Hierarchies_and_Virtual_Real_Mass\",\"https://files.core.ac.uk/download/pdf/11815728.pdf#page=18\",\"https://arxiv.org/abs/0808.3140\"]",
+    "proof_or_witness": "Known-model control. Take the Newtonian limit of a steady, Keplerian thin disk with positive accretion rate \u1e40, zero torque at its inner radius R_in, local radiation of dissipated heat, and zero external illumination. The flux per face is F(r) = 3GM\u1e40[1 \u2212 \u221a(R_in/r)]/(8\u03c0r\u00b3). Integrating 4\u03c0rF(r) from R_in to infinity gives GM\u1e40/(2R_in) > 0, while passive reflection gives exactly zero. Page and Thorne's relativistic flux derivation applies under a stationary, axisymmetric exterior, nearly circular equatorial motion, a thin disk, and negligible radial heat transport. Those assumptions give a counterexample within standard thin-disk theory to the assertion that accretion requires external light to shine. The calculation supplies no measured system or verified mapping to Geng's hypotheses. Noble, Krolik, and Hawley subsequently computed intrinsic radiative cooling associated with accretion stresses in a GRMHD simulation. [Page and Thorne](https://files.core.ac.uk/download/pdf/11815728.pdf#page=18) [Noble, Krolik, and Hawley](https://arxiv.org/abs/0808.3140)",
+    "remaining_obligation": "The catalogue DOI ending in 19813969 and the audit DOI ending in 19813970 both failed to load. Geng's accessible foundational manuscript cites the catalogue DOI, but the original numbered wording and version history could not be verified. No later version or exact-scope resolution surfaced in the searches. Credit unbowedgod's merged PR #850 with identifying item 10 and specifying the missing illumination, transfer, energy-budget, and spectral inputs. The merged contribution is a specification audit. The outstanding evidence is the versioned item text and, if its claim is empirical, a disk with a measured luminosity and a defensible upper bound on intercepted starlight. [Geng's foundational manuscript](https://www.academia.edu/168971107/The_Theory_of_Infinite_Microscopic_Hierarchies_and_Virtual_Real_Mass) [Merged PR #850](https://github.com/Okidoki9903/unsolved-science/pull/850)",
+    "human_brief": "A mirror can redirect only the light that reaches it. That points to a simple first check for a real disk. Estimate the most starlight it could intercept before fitting its spectrum. If it shines more brightly than that, some of its power has to come from another source.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T00:55:51.300683+00:00"
+}
