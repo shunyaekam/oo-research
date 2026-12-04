@@ -12,5 +12,11 @@
   "tool": "check_paper_measurement",
   "results": "results.json",
   "providers": "provider-checks.json",
-  "scope": "The battery prediction was fixed after checking the middle slice and before accessing the quarter slices. All are from the same post-cycling specimen."
+  "scope": "The battery prediction was fixed after checking the middle slice and before accessing the quarter slices. All are from the same post-cycling specimen.",
+  "battery_follow_up": {
+    "runner": "https://research.shunyaekam.com/lab-network/evidence/battery_replication.py",
+    "run": "uv run battery_replication.py",
+    "results": "battery-replication.json",
+    "scope": "Two archived ESRF cells with different image regions and labeling conventions."
+  }
 }

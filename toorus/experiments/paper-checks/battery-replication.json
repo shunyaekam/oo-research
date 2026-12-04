@@ -1,0 +1,78 @@
+{
+  "source": "https://zenodo.org/api/records/21820984/files/SegmentedTomographyData.zip/content",
+  "sha256": "ab2ffe1d625b6cdefea075743f63fe2a4254817887bf11f293a6c78653ec25e4",
+  "publication": "https://doi.org/10.1038/s41467-026-78182-9",
+  "acquisition": "Archived ESRF scans after 60 minutes of deposition.",
+  "scope": "Descriptive test of class 1 over all pixels of each published frame. The fields of view and mask classes differ. Equivalence to the original deposit mask and physical slice orientation is unverified.",
+  "stacks": {
+    "cell6_region2": {
+      "stack_length": 898,
+      "slices": [
+        {
+          "file": "SegmentedTomographyData/HighResolution_Holotomography/60minDep/cell6_li_li_60mindep_region2_ht_50nm_ManualBulkLiMasked_ErDil_bin2_8bitFull_Simple Segmentation_224.tif",
+          "sha256": "efa1f7aa3f11b39de581c9e61050859eedc8c507a3ad595576bd3552add37151",
+          "label_counts": {
+            "1": 4794,
+            "2": 818677,
+            "3": 225105
+          },
+          "class_1_percent_of_frame": 0.4572
+        },
+        {
+          "file": "SegmentedTomographyData/HighResolution_Holotomography/60minDep/cell6_li_li_60mindep_region2_ht_50nm_ManualBulkLiMasked_ErDil_bin2_8bitFull_Simple Segmentation_449.tif",
+          "sha256": "0d877f721c975208197ea4714ac9c23f97f4aff3edfc7e2ac0df01887e2835b1",
+          "label_counts": {
+            "1": 29055,
+            "2": 794416,
+            "3": 225105
+          },
+          "class_1_percent_of_frame": 2.7709
+        },
+        {
+          "file": "SegmentedTomographyData/HighResolution_Holotomography/60minDep/cell6_li_li_60mindep_region2_ht_50nm_ManualBulkLiMasked_ErDil_bin2_8bitFull_Simple Segmentation_673.tif",
+          "sha256": "0e92a9ab38ce5b98bd1d7ed9192d9013a6f0e5081f3b49fbd2e37a355da68bcc",
+          "label_counts": {
+            "1": 30912,
+            "2": 792565,
+            "3": 225099
+          },
+          "class_1_percent_of_frame": 2.948
+        }
+      ],
+      "both_quarters_within_one_percentage_point_of_middle": false
+    },
+    "cell5_edge": {
+      "stack_length": 450,
+      "slices": [
+        {
+          "file": "SegmentedTomographyData/HighResolution_Holotomography/60minDep_Cell2/cell5_Li_Li_60mindep_edge_ht_50nm_FacetedWhisker-data_Simple Segmentation_112.tif",
+          "sha256": "1fe4c4104e3f443262302fd9bd0c5d90aa3e1e2cdef570a16b7c60a3b6e6f129",
+          "label_counts": {
+            "1": 10403,
+            "2": 365613
+          },
+          "class_1_percent_of_frame": 2.7666
+        },
+        {
+          "file": "SegmentedTomographyData/HighResolution_Holotomography/60minDep_Cell2/cell5_Li_Li_60mindep_edge_ht_50nm_FacetedWhisker-data_Simple Segmentation_225.tif",
+          "sha256": "f173af46571c215ca1b2841100a75a078dd171068d043bbc4028804f9ebf4071",
+          "label_counts": {
+            "1": 6581,
+            "2": 369435
+          },
+          "class_1_percent_of_frame": 1.7502
+        },
+        {
+          "file": "SegmentedTomographyData/HighResolution_Holotomography/60minDep_Cell2/cell5_Li_Li_60mindep_edge_ht_50nm_FacetedWhisker-data_Simple Segmentation_337.tif",
+          "sha256": "46b83a92959891ee60250d4c2e7147d65230e45eeac7fa54cba19ef92a5de945",
+          "label_counts": {
+            "1": 14294,
+            "2": 361722
+          },
+          "class_1_percent_of_frame": 3.8014
+        }
+      ],
+      "both_quarters_within_one_percentage_point_of_middle": false
+    }
+  }
+}
