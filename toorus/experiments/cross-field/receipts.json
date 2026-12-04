@@ -1,0 +1,86 @@
+{
+  "checked_utc": "2026-12-04T23:13:38.378575+00:00",
+  "counts": {
+    "checked": 4,
+    "unresolved": 0,
+    "requires_acquisition": 0
+  },
+  "scope": "Comparison of the reported number using the caller's unit and selection. Scientific significance and measurement uncertainty need a separate test.",
+  "receipts": [
+    {
+      "question": "Was the reviewed Pazarcik earthquake magnitude above 7.5?",
+      "source": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&eventid=us6000jllz",
+      "origin": "public_source",
+      "sha256": "5f1d2a4a7217fd29b75e3e7e27fec229fbc9688a004d8e272140b4754c4d4a13",
+      "bytes": 371,
+      "match": {
+        "id": "us6000jllz",
+        "status": "reviewed",
+        "magType": "mww"
+      },
+      "column": "mag",
+      "unit": "moment magnitude",
+      "op": "gt",
+      "threshold": "7.5",
+      "status": "checked",
+      "recorded_value": "7.8",
+      "comparison_holds": true
+    },
+    {
+      "question": "Was the Boston Harbor hourly level above 3 m at 16:00 UTC on 12 January 2024?",
+      "source": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20240112&end_date=20240112&station=8443970&product=hourly_height&datum=MLLW&time_zone=gmt&units=metric&format=csv",
+      "origin": "public_source",
+      "sha256": "8fcb8844c3c4d899a1ac008fee4a7171f072653d09f67f5a779e9bef8726bcf8",
+      "bytes": 830,
+      "match": {
+        "Date Time": "2024-01-12 16:00",
+        "I": "0",
+        "L": "0"
+      },
+      "column": "Water Level",
+      "unit": "m above MLLW",
+      "op": "gt",
+      "threshold": "3",
+      "status": "checked",
+      "recorded_value": "3.667",
+      "comparison_holds": true
+    },
+    {
+      "question": "Does the archive report an orbital period below four days for WASP-39 b?",
+      "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Cpl_orbper%2Cpl_orbpererr1%2Cpl_orbpererr2+from+pscomppars+where+pl_name%3D%27WASP-39+b%27&format=csv",
+      "origin": "public_source",
+      "sha256": "7f5761c7d06d0fb90ea06fb4e36f65930fffb31c3e5e3dd6d40755a101c72f35",
+      "bytes": 101,
+      "match": {
+        "pl_name": "WASP-39 b"
+      },
+      "column": "pl_orbper",
+      "unit": "days",
+      "op": "lt",
+      "threshold": "4",
+      "status": "checked",
+      "recorded_value": "4.05529410000",
+      "comparison_holds": false
+    },
+    {
+      "question": "Did the recorded mass of adult Ad\u00e9lie penguin N1A1 at Torgersen in study PAL0708 exceed 3500 g?",
+      "source": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins_raw.csv",
+      "origin": "public_source",
+      "sha256": "144f623143c9360fd77322a4f86acb06dc198814dbd2669724c63e6457b907bd",
+      "bytes": 53098,
+      "match": {
+        "studyName": "PAL0708",
+        "Individual ID": "N1A1",
+        "Species": "Adelie Penguin (Pygoscelis adeliae)",
+        "Island": "Torgersen"
+      },
+      "column": "Body Mass (g)",
+      "unit": "g",
+      "op": "gt",
+      "threshold": "3500",
+      "status": "checked",
+      "recorded_value": "3750",
+      "comparison_holds": true
+    }
+  ]
+}

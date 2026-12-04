@@ -29,6 +29,7 @@ START = {
         "action": "physical_check",
         "args": {"round_id": "choose-a-stable-ID-for-this-round", "step": "start"},
     },
+    "question_list": {"action": "check_questions", "example": BASE + "experiments/cross-field/questions.json"},
     "live_instrument": "latest_water_level",
     "tasks": {
         "public telescope frames": "lco_public_frames",

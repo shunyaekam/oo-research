@@ -13,15 +13,19 @@
 <style>
 :root{color-scheme:light;--ink:#172620;--muted:#465c52;--green:#12543a;--line:#bacac1}
 *{box-sizing:border-box}body{margin:0;background:#f6f7f0;color:var(--ink);font:1rem/1.52 "DM Sans",system-ui,sans-serif}main,header,footer{width:min(55rem,calc(100% - 2.5rem));margin:auto}header{padding:1.3rem 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}header b{font-size:1.65rem;letter-spacing:-.075em}a{color:var(--green);text-underline-offset:.2em}main{padding:clamp(2.5rem,7vw,6rem) 0 3rem}h1{font:500 clamp(2.8rem,8vw,5.5rem)/.99 "Instrument Serif",Georgia,serif;letter-spacing:-.052em;max-width:14ch;margin:0}p{max-width:66ch;color:var(--muted)}.intro{font-size:1.15rem;max-width:54ch}section{margin-top:2.6rem}h2{font-size:1.12rem}blockquote{margin:0;padding:1.1rem 1.25rem;background:#e4ede4;border-left:3px solid var(--green);overflow-wrap:anywhere}button{background:var(--green);color:white;border:0;border-radius:.35rem;padding:.7rem 1rem;margin-top:.75rem;font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #936000;outline-offset:4px}ul{padding-left:1.2rem}li{margin:.6rem 0}footer{padding:1.2rem 0 2rem;border-top:1px solid var(--line);font-size:.9rem}
-details{margin:2rem 0}summary{cursor:pointer;color:var(--green)}section{margin-top:1.5rem}h1{max-width:16ch}button{font-weight:600}#handoff{font-size:.95rem;overflow-wrap:anywhere}</style></head>
+details{margin:2rem 0}summary{cursor:pointer;color:var(--green)}section{margin-top:1.5rem}h1{max-width:16ch}button{font-weight:600}#handoff{font-size:.95rem;overflow-wrap:anywhere}#receipts{margin:1rem 0}#receipts details{border-top:1px solid var(--line);margin:0;padding:.7rem 0}#receipts summary{font-weight:600}#receipts p{margin-bottom:.35rem}</style></head>
 <body><header><b>toorus</b><a href="labs.html">Browse labs</a></header>
-<main><h1>Get real lab results.</h1>
-<p class="intro">Give your agent this link and your questions. It can find measurements, run supported experiments and check the results for you.</p>
+<main><h1>Give your agent real measurements.</h1>
+<p class="intro">Send your agent one link and your questions. Get back the measured values, the sources and what each result tells you.</p>
 <button id="copy" hidden>Copy agent link</button> <span id="status" role="status"></span>
 <p id="handoff"><a href="https://research.shunyaekam.com/toorus/start.txt">https://research.shunyaekam.com/toorus/start.txt</a></p>
-<p>Public data is free. Paid tests on physical samples still need a supplier quote.</p>
+<p>Start free with public data. New experiments on physical samples are at the quote stage.</p>
+<section aria-labelledby="examples"><h2 id="examples">What comes back?</h2>
+<p>Four questions from one agent run. Open a result to see the question and its source.</p>
+<div id="receipts"></div><a href="experiments/cross-field/receipts.json">Read the four evidence records</a>
+</section>
 <section><h2>Looking for a wet lab?</h2><p>Find Scientist.com, Science Exchange, Emerald Cloud Lab and other providers. <a href="labs.html?q=wet+lab">Browse wet labs</a></p></section>
-<details><summary>See experiments and evidence</summary><section><h2>What comes back?</h2><p>For a tide gauge, the agent receives a height, units, time, quality flags and a source. For a telescope, it can retrieve the original exposure file and its checksum. <a href="routes/observations.json">Find an observation source.</a> <a href="routes/experiment-verification.json">Run and verify an experiment.</a></p></section>
+<details><summary>See experiments and evidence</summary><section><h2>Instrument data</h2><p>For a tide gauge, the agent receives a height, units, time, quality flags and a source. For a telescope, it can retrieve the original exposure file and its checksum. <a href="routes/observations.json">Find an observation source.</a> <a href="routes/experiment-verification.json">Run and verify an experiment.</a></p></section>
 <section><h2>Examples with independent checks</h2><p>For a <a href="problems/index.json">measurement-required problem</a>, the agent submits both its answer and the original instrument evidence. The verifier retrieves the source and repeats the measurement calculation. Try <a href="problems/kepler.json">Kepler transit depth</a> or <a href="problems/boston.json">a new Boston Harbor reading</a>.</p></section>
 <section><h2>First field result</h2><p>At Boston Harbor, the agent committed to 1.389 m before the gauge reading. The preliminary observation was 1.393 m. Its forecast missed by 4 mm. The astronomical tide prediction missed by 46 mm. <a href="experiments/first-round/index.json">Inspect the timestamp, raw reading and score.</a></p></section>
 <section><h2>What can it do now?</h2><ul>
@@ -38,8 +42,8 @@ details{margin:2rem 0}summary{cursor:pointer;color:var(--green)}section{margin-t
 <li><a href="routes/quantum.json">Replay 256 hardware shots</a> from an IBM Kingston quantum processor.</li></ul>
 <p>Public reads require no supplier account. New specimen measurements require supplier confirmation and funding.</p></section>
 </details>
-</main><footer><a href="https://github.com/shunyaekam/oo-research/tree/toorus-v0.2.0-beta.10/lab-network">CLI, MCP and source</a></footer>
+</main><footer><a href="https://github.com/shunyaekam/oo-research/tree/toorus-v0.2.0-beta.11/lab-network">CLI, MCP and source</a></footer>
 <script>
 const button=document.getElementById('copy');
 if(navigator.clipboard){button.hidden=false;button.addEventListener('click',async()=>{const status=document.getElementById('status');try{await navigator.clipboard.writeText(document.querySelector('#handoff a').href);status.textContent='Link copied. Paste it into your agent.'}catch{status.textContent='Copy the link below.'}})}
-</script></body></html>
+</script><script src="examples.js" defer></script></body></html>

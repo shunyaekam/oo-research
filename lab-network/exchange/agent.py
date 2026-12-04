@@ -10,6 +10,9 @@ from mcp.server.fastmcp import FastMCP
 from market import Market
 from upstream import UPSTREAM_TOOLS
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from field_checks import check_questions
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "registry"))
 import registry
 from measurements import search_measurements
@@ -33,6 +36,7 @@ buyer = os.environ.get("OO_BUYER")
 server = FastMCP("toorus")
 for tool in (*UPSTREAM_TOOLS, *BETA_TOOLS, choose_measurement, interpret_measurement):
     server.tool()(tool)
+server.tool()(check_questions)
 server.tool()(search_measurements)
 server.tool()(search_facilities)
 for stock_tool in (list_stocked_optics, capture_stocked_optics, read_stocked_image):

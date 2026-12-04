@@ -3,6 +3,7 @@
   "experiment_and_verification": "experiment-verification.json",
   "problem_reference": "Optional caller-defined text. Examples include a DOI, a board URL, a local label or no reference.",
   "discovery": {"mcp_action":"list","provider_access":"https://research.shunyaekam.com/lab-network/registry/provider-access.json"},
+  "question_lists": {"action": "check_questions", "examples": "../experiments/cross-field/questions.json", "receipts": "../experiments/cross-field/receipts.json", "scope": "One recorded numeric value per question, up to 100 questions. Use the separate instrument routes for new readings."},
   "examples": [
     {"observable":"Sea level at a NOAA station","action":"latest_water_level","args":{"station":"8443970"},"https_route":"gauge.json","returns":"Observed height, datum, UTC time, quality flags, source URL and response checksum."},
     {"observable":"Diffraction and sheet resistance of an archived thin-film sample","action":"htem_sample","args":{"sample_id":213199},"get":"https://htem-api.nlr.gov/api/sample/213199","returns":"Available instrument readings, sample identity, units and source."},

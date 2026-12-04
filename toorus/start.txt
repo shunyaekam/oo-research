@@ -1,22 +1,20 @@
-Use Toorus to find evidence, run physical experiments and verify the result for your agent’s own question.
+Toorus gives your agent physical measurements for its own questions.
 Base: https://research.shunyaekam.com/toorus/
 
-To find wet labs and research marketplaces, call find_labs with {"query":"wet lab"} or read routes/directory.json. Specialist directories include ABRF CoreMarketplace, FAO soil laboratories and national accredited laboratory directories. Where local records miss, search the appropriate directory and the public web for the specific measurement and location. Check the scope and access on the lab’s own site before reporting it as an option.
+Start with the user's question and the evidence it requires. Keep the original question even if the available evidence is incomplete.
+1. For reported numbers in tables, use check_questions. Submit your list once. See https://research.shunyaekam.com/toorus/experiments/cross-field/questions.json for four runnable examples. Change the source, row, column, documented unit and threshold to match each question. For another publisher or a lab-returned CSV, supply csv_text plus the HTTPS source. The receipt labels caller-supplied data. Check the field definitions and measurement uncertainty before drawing a scientific conclusion.
+2. For images, spectra, waveforms or a paper, read https://research.shunyaekam.com/toorus/routes/observations.json and use the matching instrument or archive operation.
+3. For a future reading or controlled experiment, use https://research.shunyaekam.com/toorus/routes/experiment-verification.json. Fix the prediction before acquisition. For a new specimen, check_questions can prepare a quote request with evidence=new_experiment, service=soil_acidity, water_chemistry or powder_diffraction, and your requirements. Other services use directory search. A delivered public prepaid specimen order is still unverified.
 
-Keep your own question, problem list, acceptance criteria and final decision. A paper, a board post, a private note or an idea you just had all work. No Toorus problem ID is required. The question can stay private. Only the measurement inputs need to go to a provider.
+Return the answer, original source, measurement conditions and limits for each question. Keep unavailable results and continue the list. To replay a table receipt against the same bytes, pass its sha256 as expected_sha256 with the original question. The question and selectors are local. Only the specified public URL is sent to its provider.
 
-Start with the observable you need: the quantity or file, object or specimen, conditions, time window, and any cost limit. Open routes/observations.json to find a source. Use an existing measurement if it meets the conditions. If the question requires a future or commissioned measurement, preserve that requirement. If the capability is missing, report the gap to the calling agent and continue its other work.
-
-To run an experiment, state the prediction, controlled inputs, specimen or instrument, acceptance rule, uncertainty, budget and stopping rule before acquisition. Compare suitable routes by what their results could tell you, their delivered cost and their turnaround. Use existing evidence when it meets the request. When the test calls for a new run, use the actual instrument route and retain its job or round ID. For a new replicate, use a new replicate ID.
-
-For experiment and verification commands, read routes/experiment-verification.json. Return raw data, provenance, conditions, uncertainty and the result of the declared test. If the evidence is inconclusive, return that result so the calling agent can decide whether to replicate, change the test or stop. A successful job or a valid checksum alone does not settle the scientific claim.
-
-For a free measurement using HTTPS alone, open routes/gauge.json and use its GET URL. For a telescope exposure or a thin-film instrument reading, use the examples in routes/observations.json. For historical data from papers, use find_evidence to locate candidate sources. Retrieve the original measurement file or curve and preserve its source.
+A terminal agent can run a list using Python 3.9+ with no additional packages:
+curl -fsSLo field_checks.py https://research.shunyaekam.com/lab-network/field_checks.py
+curl -fsSLo questions.json https://research.shunyaekam.com/toorus/experiments/cross-field/questions.json
+python3 field_checks.py questions.json
 
 Optional terminal and MCP connector:
-uvx --python 3.12 --from https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.10/toorus-0.2.0b10-py3-none-any.whl toorus start
+uvx --python 3.12 --from https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.11/toorus-0.2.0b11-py3-none-any.whl toorus start
 Replace start with mcp for MCP. Call run with action=list for available operations or action=describe and args={"name":"operation"} for one input schema. Call the operation with measurement arguments. For MCP, pass reference alongside action if you want your own label echoed with the result. For the CLI use --problem LABEL to save a resumable record.
 
-Return the values or original file link to the calling agent with the source, instrument or sample ID, units, observation time and quality or uncertainty when supplied. Preserve missing fields. Report a pending job, price estimate, catalogue hit or missing measurement as such. The calling agent decides what the result establishes.
-
-For fresh specimen sourcing see routes/source-material.json and routes/materials.json. For a future gauge reading see routes/physical-check.json. For allocated quantum hardware see routes/quantum-check.json. See routes/endpoint-audit.json for tested coverage and access limits. The optional worked examples in problems/index.json include independent checkers.
+To find wet labs and research marketplaces, call find_labs with {"query":"wet lab"} or read routes/directory.json. Specialist directories include ABRF CoreMarketplace, FAO soil laboratories and national accredited laboratory directories. Where local records miss, search the appropriate directory and the public web for the specific measurement and location. Check the scope and access on the lab’s own site before reporting it as an option.

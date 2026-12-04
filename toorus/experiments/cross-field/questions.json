@@ -1,0 +1,59 @@
+{
+  "questions": [
+    {
+      "question": "Was the reviewed Pazarcik earthquake magnitude above 7.5?",
+      "evidence": "recorded_value",
+      "source": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&eventid=us6000jllz",
+      "match": {
+        "id": "us6000jllz",
+        "status": "reviewed",
+        "magType": "mww"
+      },
+      "column": "mag",
+      "unit": "moment magnitude",
+      "op": "gt",
+      "threshold": "7.5"
+    },
+    {
+      "question": "Was the Boston Harbor hourly level above 3 m at 16:00 UTC on 12 January 2024?",
+      "evidence": "recorded_value",
+      "source": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20240112&end_date=20240112&station=8443970&product=hourly_height&datum=MLLW&time_zone=gmt&units=metric&format=csv",
+      "match": {
+        "Date Time": "2024-01-12 16:00",
+        "I": "0",
+        "L": "0"
+      },
+      "column": "Water Level",
+      "unit": "m above MLLW",
+      "op": "gt",
+      "threshold": "3"
+    },
+    {
+      "question": "Does the archive report an orbital period below four days for WASP-39 b?",
+      "evidence": "recorded_value",
+      "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Cpl_orbper%2Cpl_orbpererr1%2Cpl_orbpererr2+from+pscomppars+where+pl_name%3D%27WASP-39+b%27&format=csv",
+      "match": {
+        "pl_name": "WASP-39 b"
+      },
+      "column": "pl_orbper",
+      "unit": "days",
+      "op": "lt",
+      "threshold": "4"
+    },
+    {
+      "question": "Did the recorded mass of adult Adélie penguin N1A1 at Torgersen in study PAL0708 exceed 3500 g?",
+      "evidence": "recorded_value",
+      "source": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins_raw.csv",
+      "match": {
+        "studyName": "PAL0708",
+        "Individual ID": "N1A1",
+        "Species": "Adelie Penguin (Pygoscelis adeliae)",
+        "Island": "Torgersen"
+      },
+      "column": "Body Mass (g)",
+      "unit": "g",
+      "op": "gt",
+      "threshold": "3500"
+    }
+  ]
+}

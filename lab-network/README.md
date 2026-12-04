@@ -1,6 +1,9 @@
 # toorus · public beta
 
-Connect a science agent to materials data and physical measurement suppliers. Compare the indicative cost of a fresh measurement, inspect reference structures, or retrieve a replayable quantum hardware result.
+Give an agent a list of questions. Toorus can check reported values against source tables, acquire supported instrument readings and find labs for new measurements. A public prepaid specimen order still needs a verified supplier route.
+
+## Check a list of questions
+Send `check_questions` the contents of the [example list](https://research.shunyaekam.com/toorus/experiments/cross-field/questions.json) through the CLI or MCP. The four examples cover earthquakes, tides, exoplanets and field ecology. The action accepts public API queries on the documented routes and inline CSV from other sources. It returns one receipt per question. See the [agent instructions](https://research.shunyaekam.com/toorus/start.txt) for how to replay a receipt or request a new measurement.
 
 ## Request an observation
 
@@ -64,10 +67,10 @@ A solver with an operator-provisioned quantum MCP connection can also declare a 
 
 ## Optional CLI and MCP
 
-For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.10) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
+For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.11) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
 
 ```sh
-wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.10/toorus-0.2.0b10-py3-none-any.whl
+wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.11/toorus-0.2.0b11-py3-none-any.whl
 uv tool install --python 3.12 "$wheel"
 toorus check run --state water-round-001
 toorus check replay --state water-round-001
