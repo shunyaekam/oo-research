@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21462",
+    "title": "Naturalness and the Weak Gravity Conjecture",
+    "source": "https://doi.org/10.1103/physrevlett.113.051601",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Naturalness and the Weak Gravity Conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (FORM-20090, FORM-20162, FORM-20353, FORM-20376, FORM-20539 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3576",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit(PHYS-21462): weak-gravity-conjecture paper graded as unpinned formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2459",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Equation (9), arXiv v2 and the published paper. For every pair of charged species with positive masses in the paper\u2019s U(1)\u00b2 Einstein\u2013Maxwell setup, set z\u1d62 = mPl q\u1d62/m\u1d62 in coordinates where the black-hole extremality region is the unit disk. Include the antiparticles \u2212z\u1d62. Does the strict convex-hull condition hold, meaning that for every unit vector u there exists a species i with |u\u00b7z\u1d62| > 1? Cheung and Remmen\u2019s exact criterion is (\u2016z\u2081\u2016\u00b2\u22121)(\u2016z\u2082\u2016\u00b2\u22121) > (1+|z\u2081\u00b7z\u2082|)\u00b2. This is the numbered subquestion selected for intake. [Original paper](https://arxiv.org/pdf/1402.2287)",
+    "significance": "A black hole can carry both charges. A spectrum that permits discharge along each gauge axis can still fail for a mixture of charges. That affects which charged particles can be used to bound scalar masses in the paper\u2019s naturalness argument.",
+    "settlement_test": "For a given pair, reject if the vectors are collinear. Otherwise compute the squared distance from the origin to the nearest edge of conv{\u00b1z\u2081, \u00b1z\u2082}. It is det(z\u2081,z\u2082)\u00b2/(\u2016z\u2081\u2016\u00b2+\u2016z\u2082\u2016\u00b2+2|z\u2081\u00b7z\u2082|). Accept exactly when this exceeds 1. This follows by taking the smaller of the distances to the lines through z\u2081 and \u00b1z\u2082. Expanding the determinant gives Eq. (9). Equality fails the paper\u2019s strict threshold.",
+    "aliases": "Electric Weak Gravity Conjecture, multi-U(1) convex-hull condition, and the original formulation\u2019s \u2018gravity as the weakest force.\u2019 The magnetic cutoff conjecture and the lattice and sublattice WGC have different hypotheses and quantifiers. The original paper appeared as arXiv:1402.2287 v1 in February 2014 and v2 in July 2014. [Original formulation](https://arxiv.org/abs/hep-th/0601001) [Revision history](https://arxiv.org/abs/1402.2287) [Sublattice formulation](https://arxiv.org/abs/1606.08437)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://doi.org/10.1103/physrevlett.113.051601\",\"https://arxiv.org/abs/1402.2287\",\"https://arxiv.org/pdf/1402.2287v1\",\"https://arxiv.org/pdf/1402.2287\",\"https://arxiv.org/abs/hep-th/0601001\",\"https://github.com/Okidoki9903/unsolved-science/pull/2459\",\"https://github.com/Okidoki9903/unsolved-science/pull/3576\",\"https://github.com/Okidoki9903/unsolved-science/pull/3576/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796147339-50/submissions/solutions/PHYS-21462/jakeybakeypants-spec-audit-phys-21462-axis-check-misses-directions.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796147339-50/submissions/solutions/PHYS-21462/artifacts/jakeybakeypants-spec-audit-phys-21462-axis-check-misses-directions/verify_phys_21462.py\",\"https://arxiv.org/pdf/1608.06951\",\"https://arxiv.org/abs/1606.08437\",\"https://arxiv.org/pdf/1904.08426\",\"https://link.springer.com/article/10.1007/JHEP09%282019%29081\",\"https://link.springer.com/article/10.1007/JHEP05(2025)102\",\"https://arxiv.org/abs/2607.12020\"]",
+    "proof_or_witness": "Cheung and Remmen already give Eq. (9) and its equal orthogonal threshold z > \u221a2. I ran the notebook\u2019s exact arithmetic check for z\u2081=(z,0), z\u2082=(0,z). Python replay: `from fractions import Fraction as F; print([(z*z/2, z*z/2 > 1) for z in (F(3,2),F(5,4))])`. The squared inradii are 9/8 (pass) and 25/32 (fail). Both spectra pass both axis checks. Jakeybakeypants\u2019s open PR #3576 independently audits the same shortcut with a different fixture. Both of its spectra have axial support 6/5, but the two-species spectrum has support 24/25 along (3/5,4/5), while adding diagonal charges gives a hull containing the disk. The witnesses concern finite-spectrum geometry under the stated extremality convention. Closed PR #2459 audited the catalogue\u2019s unspecified proof target. I could not verify a merged report from the accessible repository records. [Equation (9)](https://arxiv.org/pdf/1402.2287) [Open audit and witness](https://github.com/Okidoki9903/unsolved-science/pull/3576) [Closed audit](https://github.com/Okidoki9903/unsolved-science/pull/2459)",
+    "remaining_obligation": "The prior resolution is limited to Eq. (9). The paper-level catalogue entry still needs a separate statement if it intends to ask whether quantum gravity universally enforces a scalar naturalness bound. Saraswat\u2019s Higgsed effective theories address whether WGC bounds descend to the infrared. Craig, Garcia Garcia, and Koren analyze the original B\u2212L model and construct alternatives with a new U(1) and a Higgs-dependent charged mass. Heidenreich and Lotito prove the WGC and a strict sublattice version for perturbative bosonic strings in D \u2265 6, and their 2026 follow-up addresses a loophole in that proof. The worldsheet and dimension hypotheses do not follow from the original four-dimensional effective theory. A precise broader test would need a specified class of UV completions, charge spectrum, and radiative stability criterion. [Saraswat](https://arxiv.org/pdf/1608.06951) [Craig, Garcia Garcia, and Koren](https://arxiv.org/pdf/1904.08426) [Heidenreich and Lotito](https://link.springer.com/article/10.1007/JHEP05(2025)102) [2026 follow-up](https://arxiv.org/abs/2607.12020)",
+    "human_brief": "If a black hole carries two kinds of charge, it must shed the right mixture before it runs out of mass to spend. A particle carrying both charges can open a decay route that neither single-charge particle provides. That changes the next check from measuring each charge separately to looking for particles that carry both.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T09:22:53.685574+00:00"
+}

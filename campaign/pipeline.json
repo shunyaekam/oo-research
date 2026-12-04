@@ -54,30 +54,30 @@
       "detail": "Every real relabeling is covered for the fixed square-root cost on levels 0, 9 and 25. The registered convex-power conjecture concerns q greater than one."
     }
   ],
-  "updated_at": "2026-12-04T09:08:54+00:00",
+  "updated_at": "2026-12-04T09:22:58+00:00",
   "counts": {
     "leads": 7,
     "problems": 9,
-    "attempts": 191560243893,
+    "attempts": 191744088847,
     "candidates": 0,
     "partial_results": 8,
     "solutions": 1,
     "exclusions": 3
   },
   "evaluations": {
-    "werner": 3478313,
-    "coherent-cats": 83328,
-    "coherent-bands": 27501,
-    "three-level": 55355,
+    "werner": 3480513,
+    "coherent-cats": 83456,
+    "coherent-bands": 27533,
+    "three-level": 55419,
     "agent-witnesses": 1,
     "bmv-three-level": 192,
     "transport-polygons": 1088,
     "golay-circuits": 322980,
-    "golay-graphs": 15168000,
+    "golay-graphs": 15188000,
     "golay-repairs": 269543351,
-    "golay-splices": 13004981748,
-    "golay-splice-tails": 178266080916,
-    "schmidt-seven-pairs": 501120
+    "golay-splices": 13017466110,
+    "golay-splice-tails": 178437418544,
+    "schmidt-seven-pairs": 501660
   },
   "attempts_definition": "Recorded search evaluations across the listed arms. Repeated states may occur.",
   "problems": [
@@ -450,8 +450,8 @@
       "id": "schmidt-pair-search",
       "title": "Rank-seven frames in local dimension 16",
       "status": "under_investigation",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/schmidt-seven-pairs/000927.json",
-      "detail": "501,120 exact frame evaluations. Largest pair weight 2. A weight above 2 would defeat the proposed proof extension.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/schmidt-seven-pairs/000928.json",
+      "detail": "501,660 exact frame evaluations. Largest pair weight 2. A weight above 2 would defeat the proposed proof extension.",
       "problem_id": "e27-schmidt"
     },
     {
@@ -459,7 +459,7 @@
       "title": "Replace three Golay gates with two",
       "status": "exact_search",
       "url": "https://github.com/shunyaekam/oo-research/blob/research/discovery/golay43.md",
-      "detail": "178,266,080,916 edits with one insertion anywhere and one optional inverse-end gate across 742 records. No circuit reached the 43-gate target in these edits.",
+      "detail": "178,437,418,544 edits with one insertion anywhere and one optional inverse-end gate across 743 records. No circuit reached the 43-gate target in these edits.",
       "problem_id": "golay43"
     },
     {
@@ -467,7 +467,7 @@
       "title": "Replace two Golay gates with one",
       "status": "exact_search",
       "url": "https://github.com/shunyaekam/oo-research/blob/research/discovery/golay43.md",
-      "detail": "13,004,981,748 edits across 742 records. No circuit reached the 43-gate target in these edits.",
+      "detail": "13,017,466,110 edits across 743 records. No circuit reached the 43-gate target in these edits.",
       "problem_id": "golay43"
     },
     {
@@ -483,7 +483,7 @@
       "title": "Rebuild the Golay circuit",
       "status": "under_investigation",
       "url": "https://github.com/shunyaekam/oo-research/blob/research/discovery/golay43.md",
-      "detail": "15,168,000 graph construction trials. Best verified preparation uses 44 CNOTs.",
+      "detail": "15,188,000 graph construction trials. Best verified preparation uses 44 CNOTs.",
       "problem_id": "golay43"
     },
     {
@@ -511,28 +511,28 @@
       "problem_id": "refined-bmv"
     },
     {
-      "id": "round-881",
-      "title": "Research round 881",
+      "id": "round-882",
+      "title": "Research round 882",
       "status": "completed",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/rounds/00000881.json",
-      "detail": "2,216 Werner vectors evaluated.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/rounds/00000882.json",
+      "detail": "2,200 Werner vectors evaluated.",
       "problem_id": "werner-endpoint",
-      "updated_at": "2026-12-04T09:08:45.212921+00:00"
+      "updated_at": "2026-12-04T09:20:59.607203+00:00"
     },
     {
-      "id": "coherent-bands-00000869",
+      "id": "coherent-bands-00000870",
       "title": "Coherent-band screen",
       "status": "screen_only",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/coherent-bands/00000869.json",
-      "detail": "32 states tested on photon levels 5, 6, 7, 8, 9, 10, 11.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/coherent-bands/00000870.json",
+      "detail": "32 states tested on photon levels 0, 2, 4, 8, 16, 24.",
       "problem_id": "gagatsos-2026-c1"
     },
     {
-      "id": "three-level-batch-00000868",
+      "id": "three-level-batch-00000869",
       "title": "Three-level screen",
       "status": "screen_only",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/three-level/batch-00000868.json",
-      "detail": "64 states tested on photon levels 0, 3, 4.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/three-level/batch-00000869.json",
+      "detail": "64 states tested on photon levels 0, 3, 5.",
       "problem_id": "gagatsos-2026-c1"
     },
     {
