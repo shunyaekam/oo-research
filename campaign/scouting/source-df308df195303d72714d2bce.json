@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20263",
+    "title": "The Chiral Topological Mass Conjecture I \u2014 Programme: Axioms and the Placement of Open Problems",
+    "source": "https://doi.org/10.5281/zenodo.22922551",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20263/unbowedgod-spec-audit-gauge-subgroup-versus-product.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "The Chiral Topological Mass Conjecture I \u2014 Programme: Axioms and the Placement of Open Problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-20246..PHYS-20276)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/809",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20263 is a paper-level lead for Part I of the Chiral Topological Mass Conjecture. The merged audit identifies \u00a73\u2019s Standard Model gauge-group entry and \u00a72\u2019s static projection tower U(1) \u2282 SU(2) \u2282 SU(3) in the English v3 preprint. The paper\u2019s numbered question, eight axioms, and quantifiers remain unverified. The audit supports a narrower, exact statement. For every real Lie-algebra homomorphism from su(3) \u2295 su(2) \u2295 u(1) to a single su(3) value algebra, the kernel has dimension at least four. [Merged audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20263/unbowedgod-spec-audit-gauge-subgroup-versus-product.json)",
+    "significance": "The obstruction rules out obtaining twelve independent gauge generators inside one eight-dimensional value algebra. It leaves open what transformations a theory with additional field degrees of freedom might admit.",
+    "settlement_test": "For the restricted claim, rank\u2013nullity settles the existence question for every proposed embedding. For the candidate question about an effective gauge algebra, first recover the paper\u2019s numbered statement and pin down its admissible fields and local transformations. A positive witness would be one admissible faithful local realization with commuting color, weak-isospin and hypercharge sectors, their specified action on matter, and an identification of electromagnetic U(1). A negative witness would be a proof that every realization allowed by the verified hypotheses fails one of those requirements. These are proposed tests based on the audit.",
+    "aliases": "CTMC Part I, CTMC projection tower, and the subgroup-versus-product gauge-algebra question. The last is the audit\u2019s description of the issue.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20263/unbowedgod-spec-audit-gauge-subgroup-versus-product.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/809\"]",
+    "proof_or_witness": "Credit unbowedgod\u2019s merged PR #809 for the dimension obstruction. A real Lie-algebra homomorphism is linear. Its domain has dimension (3\u00b2\u22121) + (2\u00b2\u22121) + 1 = 12, and its image has dimension at most 8. Thus its kernel has dimension at least 4. Following the notebook\u2019s exact-test format, I checked the necessary acceptance condition 12 \u2264 8 and the identity inclusion control 8 \u2264 8. Exact shell arithmetic returned false and true, respectively, after the Python launcher failed to create its temporary cache. Replay in Python with `d = lambda n: n*n - 1; print(d(3) + d(2) + 1 <= d(3), d(3) <= d(3))`. Expected output is `False True`. Scope is a single su(3) value algebra. [Merged PR](https://github.com/Okidoki9903/unsolved-science/pull/809)",
+    "remaining_obligation": "Recover the original paper and the version cited by the audit to identify the exact numbered question and its hypotheses. Both DOI paths, 10.5281/zenodo.22922551 and 10.5281/zenodo.23319701, were inaccessible through the endpoints tried. Searches by title, acronym and DOI yielded no later primary theorem that could be matched to the question. The accessible GitHub record confirms PR #809 was merged. The live submission directory and PR search were inaccessible, so coverage of other closed or merged submissions is unverified.",
+    "human_brief": "Ask whether you can change a particle\u2019s weak-isospin state while leaving its color alone, and vice versa. That physical independence tells you to examine how the proposed transformations act on matter. Three group names appearing in the same projection tower cannot establish that independence.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T05:52:11.327732+00:00"
+}

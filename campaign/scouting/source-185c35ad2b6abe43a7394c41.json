@@ -1,0 +1,59 @@
+{
+  "lead": {
+    "id": "ARXP-30023",
+    "title": "Open Problems Related to Quantum Query Complexity",
+    "source": "http://arxiv.org/abs/2109.06917v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30023/desenyon-spec-audit-problem10-lower-bound.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open Problems Related to Quantum Query Complexity",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "local_handoff": [
+      {
+        "kind": "spec_audit",
+        "source": "https://github.com/Okidoki9903/unsolved-science/pull/3884",
+        "scope": "Problem 1 is resolved by Bostanci, Haferkamp, Nirkhe and Zhandry's classical-oracle separation theorem. Our contribution checks and corrects its catalogue status.",
+        "next_open_questions": "Select another numbered problem and check its current status before assigning work; Problem 10 is already addressed in #3290."
+      }
+    ],
+    "submission_search": {
+      "matched": 3,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30023] Update Problems 1, 2 and 11 with oracle separations",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3884",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30023] Spec audit: Problem 10 (glued-trees path finding) answered by an exponential quantum lower bound (2026)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3290",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30023] Spec audit: 2109.06917v1, 'Open Problems Related to Quantum Query Complexity'): the catalog... (arXiv:2109.06917v1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1737",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30023, Aaronson\u2019s Problem 3, collision decision at logarithmic space. Does there exist a bounded-error quantum query algorithm family and constants C, D > 0 and k \u2265 0 such that, for every sufficiently large even n and every oracle f:[n]\u2192[n] promised to be injective or exactly two-to-one, the algorithm identifies the case with probability at least 2/3 using at most C n^(1/3)(log n)^k standard XOR queries and D log n total writable bits and qubits? Count query registers and retained classical outcomes toward the budget. This is the square-range, low-memory endpoint of the survey\u2019s broader question, which allows m \u2265 n and also asks about element distinctness. [Aaronson, \u00a73](https://arxiv.org/pdf/2109.06917v1)",
+    "significance": "Brassard, H\u00f8yer and Tapp achieve O(n^(1/3)) queries with a stored sample table, and the Aaronson\u2013Shi lower bound fixes the optimal query exponent with unrestricted memory. With logarithmic total workspace, Grover search gives O(\u221an) queries by fixing one index and searching for its partner. The shortlisted endpoint asks whether the optimal query exponent, up to polylogarithmic factors, survives at logarithmic space. [Brassard\u2013H\u00f8yer\u2013Tapp](https://arxiv.org/abs/quant-ph/9705002) \u00b7 [Aaronson\u2013Shi](https://arxiv.org/abs/quant-ph/0112086) \u00b7 [Aaronson, \u00a73](https://arxiv.org/pdf/2109.06917v1)",
+    "settlement_test": "A positive settlement gives one algorithm family with fixed constants and proves the resource and error bounds on every promised input. A negative settlement proves that for every fixed workspace constant D and exponent k, no family achieves O(n^(1/3)(log n)^k) worst-case queries and error at most 1/3 for all sufficiently large even n. A bound of \u03a9(n^(1/3+\u03b5)) for some fixed \u03b5 > 0 at logarithmic total workspace would suffice. The proof must cover adaptive decision algorithms, including intermediate measurements and retained classical state within the budget.",
+    "aliases": "Collision decision problem, one-to-one versus two-to-one testing, k-to-one testing at k=2, quantum query\u2013space tradeoff for collision. Collision finding and element distinctness are related problems with different guarantees.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/2109.06917v1\",\"https://arxiv.org/abs/2109.06917\",\"https://arxiv.org/pdf/2109.06917v1\",\"https://doi.org/10.1145/3488559\",\"https://github.com/Okidoki9903/unsolved-science/pull/1737\",\"https://github.com/Okidoki9903/unsolved-science/pull/3290\",\"https://github.com/Okidoki9903/unsolved-science/pull/3884\",\"https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30023/desenyon-spec-audit-problem10-lower-bound.json\",\"https://arxiv.org/html/2511.09551v2\",\"https://arxiv.org/html/2610.06760v2\",\"https://arxiv.org/abs/2609.26712\",\"https://arxiv.org/abs/quant-ph/9705002\",\"https://arxiv.org/abs/quant-ph/0112086\",\"https://arxiv.org/abs/2002.08944\",\"https://arxiv.org/abs/2609.10808\",\"https://arxiv.org/html/2609.10808v1\",\"https://arxiv.org/html/2609.10808v2\",\"https://arxiv.org/abs/2611.01767\"]",
+    "proof_or_witness": "Exact finite control at n=m=4. Fix anchor 0. Read f(0), mark j\u22600 with f(j)=f(0) using a query and unquery, apply one Grover diffusion step, then measure and verify with a final query. After phase marking the amplitudes are a[j]/2 with a[j] \u2208 {\u22121,1}. After diffusion they are (sum(a)\u22122a[j])/4. The following Python replay computes the verified collision probability numerator over 16.\n\nfrom itertools import product\n\ndef numerator(f):\n    marked = [j for j in range(1, 4) if f[j] == f[0]]\n    a = [-1 if j in marked else 1 for j in range(4)]\n    return sum((sum(a) - 2*a[j])**2 for j in marked)\n\ncounts = [0, 0, 0]\nfor f in product(range(4), repeat=4):\n    sizes = sorted(f.count(x) for x in set(f))\n    case = 0 if sizes == [1, 1, 1, 1] else 1 if sizes == [2, 2] else 2\n    counts[case] += 1\n    if case < 2:\n        assert numerator(f) == 16*case\nassert counts == [24, 36, 196]\nassert numerator((0, 0, 0, 1)) == 8\n\nThe exhaustive integer run verified probability 0 on all 24 injections and 1 on all 36 two-to-one maps. The off-promise negative control gives 1/2. A uniform random function also lands outside the promise on 196 of the 256 inputs in this test, illustrating why a random-function finding theorem requires a separate transfer argument. The sandbox\u2019s Python launcher failed to initialize, so I ran the same enumeration in JavaScript and recorded the result in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpi9ptflpc/work/Progress.txt). The witness establishes only the finite control.",
+    "remaining_obligation": "Prove a space-sensitive lower bound for adaptive decision under the exact promise, or construct the logarithmic-workspace algorithm. Magniez and Zur\u2019s v2 Theorem 4.19 proves T\u00b2S=\u03a9(N log N) for label-symmetric collision finding on uniformly random functions. Applying it here requires a transfer that preserves the workspace budget, handles the promised input distribution, and turns a decision bit into a collision pair. Hamoudi and Magniez\u2019s T\u00b3S bound concerns finding multiple pairs. Peng and Wu obtain an adaptive finding bound and a separate \u03a9(\u221an) one-round decision bound at k=2. The catalogue\u2019s #1737 is a survey-level audit, merged #3290 covers independently matched welded trees in Problem 10, and #3884 covers Problems 1, 2 and 11. None addresses this endpoint. [Magniez\u2013Zur, v2](https://arxiv.org/html/2609.10808v2) \u00b7 [Hamoudi\u2013Magniez](https://arxiv.org/abs/2002.08944) \u00b7 [Peng\u2013Wu](https://arxiv.org/abs/2611.01767) \u00b7 [#1737](https://github.com/Okidoki9903/unsolved-science/pull/1737) \u00b7 [#3290](https://github.com/Okidoki9903/unsolved-science/pull/3290) \u00b7 [#3884](https://github.com/Okidoki9903/unsolved-science/pull/3884)",
+    "human_brief": "A quantum computer can make many possible partners for one stored value interfere, which is why a tiny workspace still supports Grover search. To test whether that workspace can support a faster algorithm, look at what information must survive between queries. In particular, if an argument treats output labels as interchangeable by secretly storing a random relabelling table, count the table. It can cost more memory than the algorithm is allowed. [Magniez\u2013Zur, \u00a71.4](https://arxiv.org/html/2609.10808v2)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T05:52:46.152746+00:00"
+}

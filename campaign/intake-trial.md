@@ -5,7 +5,7 @@ Enrollment runs from 2 December at 07:00 UTC through 16 December at 07:00 UTC (e
 | Arm | Distinct problems | Starts | Finished | Timed out | Median finished seconds | Fully metered starts | Measured input + output tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | web-only | 20 | 22 | 20 | 0 | 80.3 | 20 | 5,978,937 |
-| compute | 18 | 20 | 18 | 0 | 106.0 | 18 | 7,895,974 |
+| compute | 20 | 22 | 20 | 0 | 106.0 | 20 | 8,521,421 |
 
 ## Seven-day outcomes
 
@@ -14,7 +14,7 @@ Grade one outcome per problem, including failed starts. The primary endpoint is 
 | Arm | Still within seven days | Mature, awaiting judgment | Reproduced | Judged without reproduction | Mature yield if all missing fail |
 |---|---:|---:|---:|---:|---:|
 | web-only | 20 | 0 | 0 | 0 | — |
-| compute | 18 | 0 | 0 | 0 | — |
+| compute | 20 | 0 | 0 | 0 | — |
 
 ### Adjudication queue
 
@@ -39,10 +39,12 @@ Grade one outcome per problem, including failed starts. The primary endpoint is 
 - PHYS-21390 · web-only · [completed](method-runs/cddd7f0654fd47de84f760739351f62a.json)
 - PHYS-21418 · web-only · [completed](method-runs/d446300171234bd7b34e328e766078d3.json)
 - ARXP-30006 · compute · [completed](method-runs/a75a86cf959b4d1a9934c6a6e10843c6.json)
+- ARXP-30023 · compute · [completed](method-runs/e7e404d43fa9444ea070ab53e60b94ff.json)
 - ARXP-30036 · compute · [completed](method-runs/c9246e5b7fa3445ab12fa8aae4a94938.json)
 - ARXP-30045 · compute · [completed](method-runs/b1eb57ab58e7453f97e751a4a1dfb5a5.json)
 - PHYS-20054 · compute · [completed](method-runs/f2a01fe102e6487a8b66ecf919df6151.json)
 - PHYS-20202 · compute · [failed](method-runs/9cff4e0aa17b4cfa94933d01100c61bf.json), [failed](method-runs/c8d9f695c4c34fcb896317bf3cd9ebcd.json), [completed](method-runs/77c1bf24bdaf4e5aab6440da263321ef.json)
+- PHYS-20263 · compute · [completed](method-runs/4454edef64f84f5da15d23d55c551bf9.json)
 - PHYS-20271 · compute · [completed](method-runs/daeb7f8d2dc044a88aace69de5056a92.json)
 - PHYS-20275 · compute · [completed](method-runs/d1a88d36679e43da9a6b98a8bd1b0710.json)
 - PHYS-20306 · compute · [completed](method-runs/be37844ef7304a999eee6eaba28a2cc9.json)
