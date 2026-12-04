@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21466",
+    "title": "The weak gravity conjecture and scalar fields",
+    "source": "https://doi.org/10.1007/jhep08(2017)034",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "The weak gravity conjecture and scalar fields",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (FORM-20163, FORM-20394, FORM-20707, FORM-20978, FORM-21168 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3577",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit(PHYS-21466): weak-gravity-scalar-fields paper graded as unpinned formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2479",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21466. Does Palti\u2019s Eq. (2.19), with scalar couplings given by Eq. (2.20), hold at every regular moduli point of every four-dimensional asymptotically flat quantum gravity with one massless U(1), neutral massless moduli, and a massive charged spectrum? For each theory and each such point t, there must exist a charged particle p with \u0394\u209a(t) = Q\u209a\u00b2(t) \u2212 m\u209a\u00b2(t) \u2212 g\u2071\u02b2(t)\u2202\u1d62m\u209a(t)\u2202\u2c7cm\u209a(t) \u2265 0 in Palti\u2019s normalization. The particle may change with t. Equality counts. This intake uses the single-U(1) case and the pointwise quantifier stated in \u00a72.2. [Palti, arXiv v3](https://arxiv.org/pdf/1705.04328)",
+    "significance": "\u0394 is the leading long-range force coefficient between two copies of a charged particle. Gauge exchange repels, while graviton and scalar exchange attract. The conjecture requires a particle whose gauge repulsion can balance both attractions.",
+    "settlement_test": "A proof must establish existence for every theory and moduli point in scope. A counterexample must exhibit one UV-complete theory and one admissible point where every eligible charged particle has \u0394 < 0, with spectrum coverage sufficient to exclude unexamined towers and charged bound states. Specify the treatment of long-lived resonances when certifying that coverage. A negative margin for one particle settles only that particle\u2019s eligibility.",
+    "aliases": "Weak Gravity Conjecture in the presence of scalar fields. Heidenreich, Reece and Rudelius identify Palti\u2019s proposal as the precursor of their Repulsive Force Conjecture (RFC). Palti separately uses Scalar WGC for the proposals around Eqs. (4.2)\u2013(4.5). [Original paper](https://arxiv.org/pdf/1705.04328) \u00b7 [2019 RFC formulation](https://arxiv.org/pdf/1906.02206)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1705.04328v1\",\"https://arxiv.org/abs/1705.04328\",\"https://arxiv.org/pdf/1705.04328\",\"https://github.com/Okidoki9903/unsolved-science/pull/2479\",\"https://github.com/Okidoki9903/unsolved-science/pull/2479/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/3577\",\"https://github.com/Okidoki9903/unsolved-science/pull/3577/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796147456-50/submissions/solutions/PHYS-21466/jakeybakeypants-spec-audit-phys-21466-scalar-charge-blind-check.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796147456-50/submissions/solutions/PHYS-21466/artifacts/jakeybakeypants-spec-audit-phys-21466-scalar-charge-blind-check/verify_phys_21466.py\",\"https://arxiv.org/pdf/1906.02206\",\"https://arxiv.org/pdf/2401.14449\",\"https://arxiv.org/abs/2605.03525\",\"https://arxiv.org/abs/2607.12020\",\"https://journals.aps.org/prd/abstract/10.1103/86hv-m36b\"]",
+    "proof_or_witness": "The notebook check reproduced the known circle-reduction result of Heidenreich, Reece and Rudelius, \u00a77.1.1. Reduce five-dimensional Einstein gravity on a circle. With unit KK momentum, reference radius and background modulus x set to 1, and \u03ba\u2084\u00b2=2 so the Newton term is m\u00b2, the unit mode has m=x^(-3/4), m\u2032(1)=\u22123/4, inverse scalar metric 16/3 and gauge-force coefficient Q\u00b2=4. The exact margin is zero. Lowering Q\u00b2 to 3 gives a synthetic failing input with margin \u22121 even though Q\u00b2\u2265m\u00b2. Executed Python: `from fractions import Fraction as F\nprint([q2 - 1 - F(16,3)*F(3,4)**2 for q2 in (4,3)])` gives `[Fraction(0, 1), Fraction(-1, 1)]`. Scope is a published four-dimensional control and a synthetic negative control. The run is recorded in Progress.txt. [Circle-reduction calculation](https://arxiv.org/pdf/1906.02206)",
+    "remaining_obligation": "The universal four-dimensional existence claim remains open in the sources reviewed. Heidenreich and Lotito prove the perturbative bosonic-string WGC for D\u22656 and establish tree-level self-repulsion for spectral-flow towers on a finite-index electric NS\u2013NS charge sublattice. Their Eq. (3.79) has the same gauge-minus-gravity-minus-scalar structure as Palti\u2019s Eq. (2.19), with the dimension-dependent Newton coefficient. Their proof supplies witnesses in its perturbative string setting. The 2026 follow-up closes a strong-coupling loophole in the electrically charged black-hole step of that proof. Tokareva and Xu obtain a cutoff-to-Planck-scale bound from scattering, a different observable. [Bosonic-string proof](https://arxiv.org/pdf/2401.14449) \u00b7 [2026 follow-up](https://arxiv.org/abs/2607.12020) \u00b7 [Full-unitarity bound](https://journals.aps.org/prd/abstract/10.1103/86hv-m36b)\n\nJakeybakeypants\u2019s closed PR #2479 identified the missing formal target. Their open PR #3577 already demonstrated with exact synthetic margins +16 and \u22129 that an identical charge\u2013mass certificate can hide opposite force verdicts. Both are specification audits. The upstream history and main-branch submission path were inaccessible, so merged-work coverage could not be verified. [Closed audit](https://github.com/Okidoki9903/unsolved-science/pull/2479) \u00b7 [Bundled audit](https://github.com/Okidoki9903/unsolved-science/pull/3577)",
+    "human_brief": "A particle\u2019s mass can change as the vacuum changes. A steep change means a stronger scalar pull between two copies of that particle. That makes the next calculation clear in a candidate vacuum. Compute how each promising charged particle\u2019s mass changes with the moduli before deciding from its charge and mass whether the two copies repel.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T13:50:19.055787+00:00"
+}
