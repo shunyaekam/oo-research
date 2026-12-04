@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21467",
+    "title": "Evidence for a sublattice weak gravity conjecture",
+    "source": "https://doi.org/10.1007/jhep08(2017)025",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Evidence for a sublattice weak gravity conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (FORM-20090, FORM-20162, FORM-20353, FORM-20376, FORM-20539 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3576",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit(PHYS-21467): sublattice-weak-gravity paper graded as unpinned formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2502",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21467, \u00a72.2, Eq. (2.9). For pure gravity with zero cosmological constant compactified on the freely acting T\u00b3/(\u2124\u2082\u00d7\u2124\u2082\u2032) orbifold of Eq. (2.7), with finite positive radii, does the tree-level Kaluza\u2013Klein spectrum contain a mode saturating the black-hole extremality bound at a given nonzero charge (n_y,n_z)\u2208\u2124\u00b2? For every such charge, the answer is yes if and only if n_y is even. The extremal charges form 2\u2124\u00d7\u2124, of index and coarseness 2. The broader conjecture asks whether, for every admissible theory, there exists one integer N\u22651 such that every nonzero q\u2208N\u0393 has a possibly unstable particle of exactly charge q with mass at or below the large-black-hole extremality bound.",
+    "significance": "Heidenreich, Reece and Rudelius settled the orbifold question in the original paper. The same spectrum satisfies the sublattice conjecture and violates the full-lattice conjecture. Etheredge, Heidenreich, Pittman, Rauch, Reece and Rudelius revisit the identical quotient in \u00a73.5, Eqs. (46)\u2013(49), where the reflection becomes a Wilson line exchanging two cycles.",
+    "settlement_test": "For \u00a72.2, derive the mass excess m\u00b2\u2212m_ext\u00b2=n_w\u00b2/R_w\u00b2 and exhaust the four charge parity classes using both projections at n_w=0. The acceptance condition is that an invariant n_w=0 mode exists exactly when n_y is even. The negative control is (1,0). For the broader conjecture, a proof must cover every nonzero charge in a finite-index sublattice for every admissible theory. A counterexample must give one admissible theory in which every candidate N has a nonzero charge in N\u0393 with no qualifying particle.",
+    "aliases": "Sublattice Weak Gravity Conjecture, sLWGC, sublattice WGC. The arXiv preprint retains the title Evidence for a Lattice Weak Gravity Conjecture through v3. The full Lattice Weak Gravity Conjecture, or LWGC, requires coverage at every charge and corresponds to N=1.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://link.springer.com/content/pdf/10.1007%2FJHEP08%282017%29025.pdf#page=1\",\"https://arxiv.org/abs/1606.08437v1\",\"https://arxiv.org/abs/1606.08437v3\",\"https://github.com/Okidoki9903/unsolved-science/pull/2502\",\"https://github.com/Okidoki9903/unsolved-science/pull/3576/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796147339-50/submissions/solutions/PHYS-21467/jakeybakeypants-spec-audit-phys-21467-finite-spectrum-sublattice-ambiguit.json\",\"https://arxiv.org/abs/1606.08438\",\"https://arxiv.org/abs/1810.05169\",\"https://arxiv.org/html/2401.14449v2\",\"https://arxiv.org/html/2502.14951\",\"https://arxiv.org/abs/2603.04494\",\"https://arxiv.org/abs/2605.03525\",\"https://arxiv.org/abs/2607.12020\"]",
+    "proof_or_witness": "At n_w=0, Eq. (2.9) requires even n_y and reflection sign \u03c3=(\u22121)^n_z. The graviton supplies \u03c3=+1 and the massive W\u03bc modes supply \u03c3=\u22121. Odd n_y forces odd n_w, adding at least 1/R_w\u00b2 to m\u00b2. Hence the four parity classes exhaust the infinite lattice. The notebook check ran in Python and returned [True, True, False, False] in order (0,0), (0,1), (1,0), (1,1). Replay:\n\n```python\nfrom itertools import product\nprint([any(y % 2 == 0 and (-1)**z * s == 1 for s in (1, -1))\n       for y, z in product(range(2), repeat=2)])\n```\n\nScope is the published tree-level KK spectrum. Jakeybakeypants\u2019s closed PR #2502 identifies an unspecified catalogue proof target. Open PR #3576 demonstrates bounded-test ambiguity using two abstract spectra that agree through charge radius 100. Its finite-cutoff result explains why a charge scan cannot substitute for the exact parity reduction here. GitHub\u2019s merged-search and main-directory views were inaccessible, so merged coverage remains unverified. The replay is recorded in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmppkkkeept/work/Progress.txt).",
+    "remaining_obligation": "The verdict applies to \u00a72.2. For the broader conjecture, Heidenreich and Lotito establish the strict sublattice inequality for the tree-level electric spectrum of perturbative closed bosonic strings in D\u22656 by relating worldsheet long-range forces to the large-black-hole bound. Their 2026 follow-up addresses a weak-coupling black-hole loophole for that proof. These hypotheses cover a restricted part of the broader claim. Montero, Shiu and Soler give a related AdS\u2083/CFT\u2082 result, and Lee, Lerche and Weigand establish a sublattice result in a six-dimensional supersymmetric F-theory weak-coupling regime. The later nonabelian work tests a related monopole-confinement proposal in heterotic toroidal orbifolds. The exact finite-coupling question in the original \u00a73.2, item 1, asks whether the four-dimensional type II orbifold has a BPS black hole with odd n\u2085 and every other U(1) charge zero. A protected construction of such a state or an exclusion theorem in that charge sector would decide it. The parity replay concerns a different model and regime.",
+    "human_brief": "In the orbifold calculation, an odd visible charge forces momentum around a hidden circle. That extra momentum makes the particle too heavy to meet the black-hole bound. At finite string coupling, a black hole can enter the spectrum beyond the range where the tree-level particle calculation works. To decide whether the odd-charge gap survives there, look for a protected count of states in that charge sector. Scanning more tree-level charges would test the same parity rule again.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T14:54:56.299974+00:00"
+}
