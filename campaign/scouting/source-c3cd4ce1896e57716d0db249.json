@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21457",
+    "title": "Distance and de Sitter conjectures on the Swampland",
+    "source": "https://doi.org/10.1016/j.physletb.2018.11.018",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Distance and de Sitter conjectures on the Swampland",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit(PHYS-21457): Swampland conjectures graded as formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2294",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21457. Does the positive-critical-point restriction of the refined de Sitter conjecture, from Eqs. (2)\u2013(3) of Ooguri, Palti, Shiu and Vafa, hold in four dimensions? Is there a single positive order-one constant c\u2032 such that, for every scalar EFT of a consistent quantum gravity and every point with V>0 and \u2207V=0, the smallest eigenvalue of the covariant Hessian in an orthonormal frame is at most \u2212c\u2032V/M\u209a\u00b2? The paper numbers the inequalities. This intake selects their critical-point restriction because Eq. (2) fails identically there.",
+    "significance": "A uniform bound would require every positive stationary point to have a tachyon with squared mass at most \u22123c\u2032H\u00b2, using V=3M\u209a\u00b2H\u00b2. This would exclude metastable de Sitter vacua and also constrain unstable ones.",
+    "settlement_test": "Prove a uniform positive order-one lower bound on \u2212M\u209a\u00b2\u03bb_min/V across the stated domain. A controlled quantum-gravity example with V>0, \u2207V=0 and a positive definite full scalar Hessian would refute every positive c\u2032. A controlled sequence of positive stationary points with \u2212M\u209a\u00b2\u03bb_min/V tending to zero would also refute uniformity. A single shallow saddle can rule out a specified numerical cutoff, while the paper leaves the numerical value of c\u2032 open.",
+    "aliases": "Refined de Sitter swampland conjecture, refined dS conjecture, and its Hessian or tachyon branch. Obied, Ooguri, Spodyneiko and Vafa proposed the earlier gradient-only condition. Andriot and Roupec later proposed a combined gradient\u2013Hessian inequality under the title Further Refining the de Sitter Swampland Conjecture. The Swampland Distance Conjecture is a separate input to the original paper\u2019s asymptotic entropy argument.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://scoap3-prod-backend.s3.cern.ch/media/files/43427/10.1016/j.physletb.2018.11.018.pdf#page=1\",\"https://arxiv.org/abs/1810.05506v1\",\"https://arxiv.org/html/1810.05506\",\"https://arxiv.org/abs/1806.08362\",\"https://arxiv.org/abs/1811.08889\",\"https://github.com/Okidoki9903/unsolved-science/pull/2294\",\"https://github.com/Okidoki9903/unsolved-science/pull/2294/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3569/head/submissions/solutions/PHYS-21457/jakeybakeypants-spec-audit-phys-21457-field-metric-normalization-gap.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3569/head/submissions/solutions/PHYS-21457/artifacts/jakeybakeypants-spec-audit-phys-21457-field-metric-normalization-gap/verify_phys_21457.py\",\"https://link.springer.com/article/10.1007/JHEP06(2020)009\",\"https://doi.org/10.1103/PhysRevD.111.086015\",\"https://arxiv.org/html/2609.16169\",\"https://arxiv.org/abs/2611.10116\"]",
+    "proof_or_witness": "Known-case check. Aparici, Valeixo Bento and Montero report a positive stationary point in M-theory on T\u2077/\u2124\u2088 with a canonically normalized geometric-moduli eigenvalue of about \u2212323H\u00b2 in Eq. (3.46). Dividing by V/M\u209a\u00b2=3H\u00b2 gives about \u2212323/3, so the geometric sector already supplies a negative direction strong enough for Eq. (3) at c\u2032=1 at the reported order. Scope is one perturbatively constructed saddle. McAllister, Moritz, Nally and Schachner supply the opposite leading-order test with KKLT candidate minima. At any positive strict minimum with a positive definite Hessian, Eq. (2) fails because the gradient vanishes and Eq. (3) fails by sign for every c\u2032>0. Their published candidates establish this test at leading order. [M-theory saddle](https://arxiv.org/html/2609.16169), [Candidate de Sitter vacua](https://doi.org/10.1103/PhysRevD.111.086015)",
+    "remaining_obligation": "Grimm, Li and Valenzuela exclude positive critical points at parametric control for their classified F-theory Calabi\u2013Yau fourfold flux potentials with two large complex-structure moduli. Their hypotheses select a subclass of the original domain, on which the critical-point statement holds vacuously. The later Scale-separated quasi-dS paper addresses specified M-theory compactifications with Casimir energy. The universal bound or a controlled counterexample remains the obligation. Jakeybakeypants\u2019s closed PR #2294 identified the missing catalogue target with synthetic threshold tests. Open PR #3569 showed exactly that identical coordinate slopes can give invariant rates of 2 and 1/2 under two kinetic metrics. Both results concern verification specifications. The main-branch submission directory and repository-wide PR search were inaccessible, so merged-report coverage could not be verified. [F-theory no-go](https://link.springer.com/article/10.1007/JHEP06(2020)009), [M-theory no-go](https://arxiv.org/abs/2611.10116), [Closed audit](https://github.com/Okidoki9903/unsolved-science/pull/2294), [Open audit](https://github.com/Okidoki9903/unsolved-science/pull/3569)",
+    "human_brief": "At a candidate minimum, the easiest direction to destabilize is the one with the smallest scalar mass. Compare the corrections to that mass and track the shift of the stationary point. Even a correction that barely changes the vacuum energy can flip the sign of this lightest mode.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T06:43:15.150323+00:00"
+}
