@@ -31,4 +31,6 @@ Score observed 2026-12-04T06:53:49.709977+00:00. Open submissions at listed base
 | [#3923 ARXP-30064](https://github.com/Okidoki9903/unsolved-science/pull/3923) | spec_audit | 50 | OPEN |
 | [#3924 ARXP-30031](https://github.com/Okidoki9903/unsolved-science/pull/3924) | reduction | 40 | OPEN |
 
+Sprint closed. Final score shown is the last official observation within the window.
+
 [Official leaderboard](https://unsolvedscience.org/data/leaderboard.json) · [Scoring rules](https://github.com/Okidoki9903/unsolved-science/blob/main/CONTRIBUTING.md)
