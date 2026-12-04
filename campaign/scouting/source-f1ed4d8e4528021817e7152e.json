@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21458",
+    "title": "Towards the fast scrambling conjecture",
+    "source": "https://doi.org/10.1007/jhep04(2013)022",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21458/davegoldblatt-half-system-signalling-bound.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Towards the fast scrambling conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "15 humanities and physical-science contributions (PHYS-21170 through ASTR-10057)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1915",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21458, \u00a75.2, Eq. (5.14), a subquestion of Sekino and Susskind\u2019s fast-scrambler conjecture (1). Does the direct Lieb\u2013Robinson estimate alone give an \u03a9(log n) lower bound when the receiver is the complement of a scrambled subsystem? Fix c > 0 and 0 < \u03ba < 1/2 independently of n. For each n \u2265 2, take a complete interaction graph with D = n\u22121 and two-site terms satisfying \u2016H_xy\u2016 \u2264 c/D. The paper\u2019s pure-state scrambling criterion compares the evolved marginals of every pair of pure product inputs on every S with |S| < \u03ban. The signalling reduction uses a singleton sender in S and receiver A = S\u1d9c. Equation (5.14) applies to unit-norm observables and a fixed attainable commutator threshold \u03b4 > 0.",
+    "significance": "The receiver in the scrambling argument contains a macroscopic fraction of the system. Its size cancels the factor of D that gives a logarithmic estimate for a fixed-size receiver. The same paper proves a logarithmic lower bound for the complete-graph pure-product setting by the controlled mean-field argument in \u00a75.4. [Lashkari et al., \u00a7\u00a75.1\u20135.4](https://d-nb.info/1216580464/34#page=1)",
+    "settlement_test": "Evaluate the logarithm\u2019s argument D\u03b4/(4|A|) uniformly in n over the receiver sizes and attainable thresholds. A bound from this expression of at least a log n for any fixed a > 0 would require the argument to grow as a positive power of n. An upper bound below 1 for every n settles the inference in the negative.",
+    "aliases": "Fast-scrambler conjecture, fast scrambling conjecture, scrambling-implies-signalling reduction, half-system signalling bound. The intake paper is arXiv:1111.6580, revised in v2 with a typo correction and published as JHEP 04 (2013) 022. [Sekino and Susskind](https://arxiv.org/abs/0808.2096), [Lashkari et al., v2](https://arxiv.org/abs/1111.6580v2)",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://d-nb.info/1216580464/34#page=1\",\"https://arxiv.org/abs/1111.6580v2\",\"https://arxiv.org/abs/0808.2096\",\"https://github.com/Okidoki9903/unsolved-science/pull/1915\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21458/davegoldblatt-half-system-signalling-bound.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21458/artifacts/davegoldblatt-half-system-signalling-bound/evidence.md\",\"https://pmc.ncbi.nlm.nih.gov/articles/PMC6452717/\",\"https://arxiv.org/abs/2509.26310\"]",
+    "proof_or_witness": "Unit-norm observables satisfy \u2016[O_A(t),O_B]\u2016 \u2264 2, so every attainable threshold has \u03b4 \u2264 2. For every n \u2265 2 and |A| \u2265 n/2, D\u03b4/(4|A|) \u2264 (n\u22121)/n < 1. Thus Eq. (5.14) gives a negative lower-bound expression at every finite n in this regime. This is the exact calculation in davegoldblatt\u2019s merged PR #1915. Lashkari et al. identify the same obstruction immediately after Eq. (5.14). The witness concerns the estimate, and its value leaves the true signalling time undetermined. [Merged PR](https://github.com/Okidoki9903/unsolved-science/pull/1915), [submitted calculation](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21458/artifacts/davegoldblatt-half-system-signalling-bound/evidence.md), [original paper](https://d-nb.info/1216580464/34#page=1)",
+    "remaining_obligation": "The Eq. (5.14) subquestion is settled. This verdict is scoped to that inference. Bentsen, Gu and Lucas bound averaged single-site commutators under bounded degree relative to their interaction normalization. A joint measurement on S\u1d9c falls outside that commutator bound\u2019s observable class. Schuster, Ma, Lombardi, Brand\u00e3o and Huang construct strong random unitaries at logarithmic circuit depth, an existence result under circuit dynamics. The submission check covered the merged PR, its pinned artifact and public search results. [Bentsen, Gu and Lucas, Eq. (20)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6452717/), [Schuster et al.](https://arxiv.org/abs/2509.26310)",
+    "human_brief": "A weak signal at each individual site can still leave a measurable trace in correlations across many sites. That is why the next step for a scrambling lower bound is to examine what a joint measurement can recover, or to follow the original paper\u2019s mean-field argument and ask how long one site stays nearly pure.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T06:57:22.185915+00:00"
+}
