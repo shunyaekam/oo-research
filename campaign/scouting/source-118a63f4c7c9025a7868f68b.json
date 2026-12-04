@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21472",
+    "title": "Weak Gravity Conjecture from Unitarity and Causality",
+    "source": "https://doi.org/10.1103/physrevlett.123.051601",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21472/davegoldblatt-extremality-coefficient-sign.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Weak Gravity Conjecture from Unitarity and Causality",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "15 humanities and physical-science contributions (PHYS-21170 through ASTR-10057)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1915",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Q1 (intake numbering, anchored to Eqs. (2), (5), and (10) of Hamada, Noumi, and Shiu). For every real Wilson-coefficient triple in the paper\u2019s four-dimensional Einstein\u2013Maxwell basis, does \u03b1\u2081>0 and \u03b1\u2082>0 imply K=2\u03b1\u2081\u2212\u03b1\u2083\u22650? This tests the leading local four-derivative shift for a large, electrically charged, nonrotating extremal black hole. The stronger physical question restricts the quantifier to triples matched from unitary, causal, weakly coupled UV completions with a photon and graviton controlling the infrared black-hole dynamics. The original paper establishes the sign in two regimes where positive contributions to \u03b1\u2081 dominate the curvature\u2013photon term. [Original paper, arXiv v2](https://arxiv.org/html/1810.03637)",
+    "significance": "K is the sign of the leading shift of the normalized extremal charge-to-mass ratio away from the Reissner\u2013Nordstr\u00f6m value. K>0 gives a superextremal black hole at this order. K=0 leaves the sign of the first nonzero correction to higher orders or loops. The conjecture in its mild form asks for the existence of at least one sufficiently charged state. [Original paper](https://arxiv.org/html/1810.03637)",
+    "settlement_test": "One exact real triple with \u03b1\u2081, \u03b1\u2082>0 and K<0 refutes Q1. The physical extension would be settled by a universal sign bound over the specified UV completions, or by one explicit completion satisfying those hypotheses whose matching gives K<0 in a controlled black-hole regime where the four-derivative contribution dominates.",
+    "aliases": "Black-hole weak gravity conjecture, mild or mildest WGC, electric extremality shift, four-derivative Einstein\u2013Maxwell extremality bound. The source first appeared as arXiv:1810.03637v1 in October 2018 and was revised as v2 in January 2019 before publication in Physical Review Letters. [v1](https://arxiv.org/abs/1810.03637v1) [v2](https://arxiv.org/abs/1810.03637)",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://arxiv.org/abs/1810.03637v1\",\"https://arxiv.org/abs/1810.03637\",\"https://arxiv.org/html/1810.03637\",\"https://github.com/Okidoki9903/unsolved-science/pull/1915\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21472/davegoldblatt-extremality-coefficient-sign.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21472/artifacts/davegoldblatt-extremality-coefficient-sign/evidence.md\",\"https://arxiv.org/abs/1801.08546\",\"https://arxiv.org/html/1902.03250\",\"https://scoap3-prod-backend.s3.cern.ch/media/files/51620/10.1103/PhysRevLett.123.251103.pdf\",\"https://arxiv.org/html/2109.13937\",\"https://arxiv.org/html/2203.08164\",\"https://arxiv.org/abs/2611.17408\"]",
+    "proof_or_witness": "Dave Goldblatt\u2019s merged PR #1915 already contains the exact witness. I replayed it in Python using the supplied notebook\u2019s acceptance test. With \u03b1\u2081=\u03b1\u2082=1, run `print([(2-a3, 2-a3 >= 0) for a3 in (1, 2, 3)])`. The output was `[(1, True), (0, True), (-1, False)]`. The third tuple refutes Q1. The witness has coefficient-level scope, with UV admissibility unverified. The replay is recorded in `Progress.txt`. [Merged PR](https://github.com/Okidoki9903/unsolved-science/pull/1915) [Prior witness](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21472/artifacts/davegoldblatt-extremality-coefficient-sign/evidence.md)",
+    "remaining_obligation": "The duplicate verdict applies to Q1. For the physical extension, Cheung, Liu, and Remmen obtained a positive extremality shift when tree-level QFT dynamics dominate the corrections to thermodynamically stable black holes. Bellazzini, Lewandowski, and Serra derived K>0 directly for the same four-dimensional Einstein\u2013Maxwell operators in published Eq. (17). Their dispersion argument uses circle compactification, gravitational-mode subtractions, and Froissart-like high-energy falloff for the regulated forward amplitudes. Arkani-Hamed, Huang, Liu, and Remmen obtained an asymptotic result from one-loop running for minimally coupled theories and flat-space supersymmetric theories. That result concerns sufficiently large holes and can accommodate either sign of the matching correction. Henriksson, McPeak, Russo, and Vichi obtained gravitational dispersion bounds that allow some negativity and depend on an infrared regulator. Those bounds leave open whether an admissible UV completion realizes K<0 with a dominant four-derivative shift. The broader closed-PR query was inaccessible, so repository coverage was limited to the verified merged submission and its linked evidence. [Entropy proof](https://arxiv.org/abs/1801.08546) [Compactified dispersion proof](https://arxiv.org/html/1902.03250) [One-loop running](https://arxiv.org/html/2109.13937) [Gravitational bounds](https://arxiv.org/html/2203.08164)",
+    "human_brief": "Two positive photon self-interaction coefficients still leave room for the photon\u2019s coupling to spacetime curvature to reverse the shift. A light neutral field can make the first effect much larger. In a model without that hierarchy, the next useful calculation is to match both effects from the same high-energy theory and see which one wins.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T18:18:48.628602+00:00"
+}
