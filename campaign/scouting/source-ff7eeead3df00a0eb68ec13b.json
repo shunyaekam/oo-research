@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20331",
+    "title": "The Cosmological-Constant Hierarchy in Mittermeier Attractor Theory: Exact Finite-Boundary Matching and the Open Problem of Radiative Stability",
+    "source": "https://doi.org/10.5281/zenodo.18531752",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20331/unbowedgod-spec-audit-radiative-stability-additive-loop-gap.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "The Cosmological-Constant Hierarchy in Mittermeier Attractor Theory: Exact Finite-Boundary Matching and the Open Problem of Radiative Stability",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-20305..PHYS-20331)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/807",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20331, MAT v3 \u00a78.2, as identified by the merged audit, asks about the form and effect of radiative corrections to finite-boundary vacuum matching. The intake formulation is existential over covariant completions that recover the declared MAT flow and fix the matching data independently of the loop calculation. Within such a completion, at every perturbative order claimed, the allowed matter and graviton corrections must cancel or leave a residual small enough to preserve the deep branch and its vacuum hierarchy without refitting the boundary data. The exact source wording and quantifiers could not be verified. [Merged specification audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20331/unbowedgod-spec-audit-radiative-stability-additive-loop-gap.json)",
+    "significance": "Finite-boundary matching selects a small vacuum scale for the declared flow. Radiative stability determines whether that scale survives quantum corrections with the same boundary data.",
+    "settlement_test": "Specify the covariant action, field content, symmetries, renormalization prescription, and independent boundary or flux datum. Match the vacuum term after integrating out matter and including virtual gravitons. A cancellation theorem or a uniform bound within the branch-preserving window would establish stability at the claimed orders. One allowed additive correction that eliminates the deep branch or overwhelms the selected vacuum scale would refute stability of that completion.",
+    "aliases": "MAT, Mittermeier RG attractor, Mittermeier two-threshold normal form, cosmology anchor, vacuum catastrophe, and radiative stability of vacuum energy. Vacuum energy sequestering is a related mechanism.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://zenodo.org/records/18531753\",\"https://zenodo.org/records/21427928\",\"https://zenodo.org/records/21709256\",\"https://zenodo.org/records/21758267\",\"https://github.com/Okidoki9903/unsolved-science/pull/807\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20331/unbowedgod-spec-audit-radiative-stability-additive-loop-gap.json\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.051302\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.118.061303\"]",
+    "proof_or_witness": "The merged unbowedgod audit credits Mittermeier\u2019s v3 Proposition 5.7 with a positive additive cutoff of about 0.0013554 \u039b\u2080 inside the matching equation, and Proposition 5.9 with constant matter-term cancellation conditional on the sequestering equations and a matched flux. The notebook-guided Python check used `from fractions import Fraction as F; print([F(x) <= F('0.0013554') for x in (0, 1)])` and returned `[True, False]`. A zero shift is below the reported cutoff and an illustrative positive shift of \u039b\u2080 is above it. The control assumes the audit\u2019s rounded cutoff and supplies no MAT-derived loop correction. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/807)\n\nKaloper, Padilla, Stefanyszyn, and Zahariade establish matter-loop cancellation for their local sequestering action. Kaloper and Padilla extend the mechanism to virtual graviton contributions. Applying either result to \u00a78.2 requires deriving the corresponding action and constraints from MAT and establishing the flux match. The later MAT records consulted describe finite-cell vacuum closure and gravitational response, with no verified mapping to those sequestering hypotheses. [Local sequestering](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.051302), [graviton-loop extension](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.118.061303), [later MAT record](https://zenodo.org/records/21758267)",
+    "remaining_obligation": "Obtain the full original and v3 texts to verify \u00a78.2 and Propositions 5.7 and 5.9 directly. The original concept DOI led to a discoverable early version record, but its PDF and the audit\u2019s v3 DOI were inaccessible during this check. The merged audit establishes the scope of the existing submission. The remaining scientific obligation is a MAT-specific derivation of the correction and flux matching with fixed boundary data.",
+    "human_brief": "A heavy particle can add a fresh contribution to the energy of empty space. That contribution can matter even when the original flow reliably produces a tiny number. The next calculation should follow one heavy-particle threshold and check whether its contribution still curves spacetime when the boundary data are held fixed.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T00:04:13.523387+00:00"
+}
