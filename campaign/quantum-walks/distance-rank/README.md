@@ -86,3 +86,5 @@ Each file comes from the corresponding link in Brouwer's catalogue. To reload th
     done
 
 Eriksson gives formulas for the Cesàro mixing entries and studies uniformization of strongly regular graphs. Kang's work derives the same normalized restricted projector entries used in our diameter-two argument and recalls the cocktail-party classification for strongly cospectral vertex pairs. The rank statement here classifies the entire kernel. Our checks of these sources found related formulas and classifications. They leave broader literature priority unresolved. [Eriksson, v1](https://airr.science/papers/ARR-2026-0W80EN2QVQ8HDSED/versions/v1/), [Kang, On Entries of Spectral Decompositions and Applications](https://arxiv.org/html/2610.27498v1#S5), [Kang, Moment Methods for Uniform Average Mixing on Strongly Regular Graphs](https://arxiv.org/html/2610.10017v1).
+
+The [cube-family spectra](cube-spectra.md) give exact ranks at arbitrary dimension and show how a single directional change in an odd folded cube halves the number of independent long-time signals.
