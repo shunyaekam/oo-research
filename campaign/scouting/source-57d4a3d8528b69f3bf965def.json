@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21464",
+    "title": "Weak gravity conjecture",
+    "source": "https://doi.org/10.1103/revmodphys.95.035003",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Weak gravity conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (FORM-20163, FORM-20394, FORM-20707, FORM-20978, FORM-21168 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3577",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit(PHYS-21464): weak-gravity review graded as unpinned formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2470",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21464. Shortlist the universal coarseness question in Harlow, Heidenreich, Reece and Rudelius, \u00a78 of arXiv:2201.08380v2, using the sublattice WGC defined in \u00a73.5. The review poses this question in prose. Precisely, is there a finite integer N such that for every asymptotically flat UV-complete quantum-gravity vacuum with a nontrivial massless Abelian gauge sector and electric charge lattice \u0393, there is an integer 1 \u2264 n \u2264 N such that for every nonzero q \u2208 \u0393 there is a particle of charge nq with mass at or below the large-black-hole extremality threshold at that charge? Use the extremality bound of the same vacuum, including its massless scalars. The smallest numbered historical claim checked is Arkani-Hamed, Motl, Nicolis and Vafa \u00a73, conjecture (I), which requires the minimal-charge state to meet the extremality bound. The original authors already gave counterexamples to (I). [Review](https://www.osti.gov/servlets/purl/2420216) [Original paper](https://arxiv.org/html/hep-th/0601001)",
+    "significance": "A uniform bound would limit how far one has to go along any electric charge direction to find a superextremal particle. Coarseness measures the least integer multiplier that works in all directions. The index of a sublattice measures the number of cosets and can grow with the rank even at fixed coarseness.",
+    "settlement_test": "Prove a single N works over the stated theory class, or construct a family of UV-complete vacua with unbounded minimal coarseness. For each claimed lower bound, exhibit a failing charge for every smaller n and exclude every qualifying particle at that charge using the full relevant spectrum and the corresponding large-black-hole threshold. One UV-complete vacuum in which every n fails would also settle the question negatively. An exact periodic spectrum can reduce the charge test to finite residue arithmetic once the physical spectrum and extremality comparison are established.",
+    "aliases": "Weak Gravity Conjecture (WGC), gravity as the weakest force, electric WGC, sublattice WGC (sLWGC), and universal coarseness bound. The lattice WGC sets n=1. The tower WGC allows the multiplier to depend on the charge direction. The convex-hull condition tests coverage of the black-hole extremality region in charge-to-mass space. Ben Heidenreich's 2025 theorem establishes strict sublattice WGC for perturbative bosonic strings in D\u22656, with narrower hypotheses than the shortlist and no universal coarseness bound over the stated class. Etheredge and colleagues' 2025 paper relates missing electric charge classes to confined fractional monopoles in its examples. Reece and Rudelius's 2026 paper extends that line to non-Abelian gauge groups. [Bosonic-string theorem](https://link.springer.com/article/10.1007/JHEP05%282025%29102) [Confinement examples](https://arxiv.org/html/2502.14951) [Non-Abelian extension](https://arxiv.org/abs/2603.04494)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.95.035003\",\"https://www.osti.gov/servlets/purl/2420216\",\"https://arxiv.org/html/hep-th/0601001\",\"https://link.springer.com/article/10.1007/JHEP08%282017%29025\",\"https://link.springer.com/article/10.1007/JHEP05%282025%29102\",\"https://arxiv.org/html/2502.14951\",\"https://arxiv.org/abs/2603.04494\",\"https://github.com/Okidoki9903/unsolved-science/pull/2470\",\"https://github.com/Okidoki9903/unsolved-science/pull/3577/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/c0cb20f/submissions/solutions/PHYS-21464/jakeybakeypants-spec-audit-phys-21464-missing-charge-direction-quantifier.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/c0cb20f/submissions/solutions/PHYS-21464/artifacts/jakeybakeypants-spec-audit-phys-21464-missing-charge-direction-quantifier/verify_phys_21464.py\"]",
+    "proof_or_witness": "The notebook's exact Python check replayed the tree-level type II orbifold of Heidenreich, Reece and Rudelius, summarized in review \u00a74.3.3, Eq. (4.30) and Table 1. Every nonzero charge with even n\u2085 has a saturating particle. Odd n\u2085 forces odd internal momentum n\u2084 in the KK sector, increasing the squared mass at (1,0) by at least 1/R\u2084\u00b2. The published spectrum excludes superextremal particles in that class. Python replay:\n\n```python\nfrom itertools import product\nprint([all((n*x) % 2 == 0 for x, y in product(range(2), repeat=2))\n       for n in (1, 2)])\n```\n\nObserved `[False, True]`. The failing input is n=1, q=(1,0). The passing n=2 covers all residue classes and gives minimal coarseness 2 in this tree-level model. In the review's regime R\u2084\u226bR\u2085>R\u2086, with all radii large in string units, the same model also supplies the published counterexample to AMNV conjecture (II), the lightest charged particle version. A second Python replay of Etheredge et al. \u00a77.3.1 returned `[21]` from `[n for n in range(1,22) if all((n*k)%21 not in {3,7,8,13,14,18} for k in range(21))]`. The multiplier 3 fails at k=1. This checks their reported residue spectrum, whose explicit F-theory realization the authors left open. Both replays are controls. [Original orbifold result](https://link.springer.com/article/10.1007/JHEP08%282017%29025) [Coarseness-21 construction](https://arxiv.org/html/2502.14951#S7.SS3.SSS1)",
+    "remaining_obligation": "Establish a uniform bound or a UV-complete family with unbounded minimal coarseness. Closed PR #2470 identifies the catalog's unspecified proof target. Open PR #3577 gives two synthetic spectra with identical axis support 6/5, one with support 24/25 in direction (3/5,4/5) and one whose hull contains the disk. Credit that exact witness to Jakeybakeypants. It addresses the convex-hull verifier, a different predicate from uniform coarseness. The broader GitHub query and main-branch submission directory were inaccessible, so merged coverage remains unverified. I selected the \u00a78 coarseness question because the catalog title names the whole conjecture family. Inputs and outputs are recorded in Progress.txt. [Closed audit](https://github.com/Okidoki9903/unsolved-science/pull/2470) [Open audit](https://github.com/Okidoki9903/unsolved-science/pull/3577/files)",
+    "human_brief": "A state can carry an allowed charge and still be too heavy to meet the black-hole threshold. Before testing larger charge spacings, check whether the compactification itself creates a lighter state in a supposedly missing charge class. A single such state can invalidate the proposed obstruction for that class.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T11:30:01.274197+00:00"
+}
