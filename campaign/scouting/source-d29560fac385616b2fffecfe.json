@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21461",
+    "title": "Membranes and the Origin of Life: A Century of Conjecture",
+    "source": "https://doi.org/10.1007/s00239-016-9770-8",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21461/ihatesas-spec-audit-provenance-statement.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Membranes and the Origin of Life: A Century of Conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21461] Spec audit: PHYS-21461's statement is not a problem statement: it reads 'Peer-reviewed open fr...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/219",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Q1, numbered for this intake from Deamer\u2019s unnumbered question in the 2016 review: Does there exist an amphiphilic organic fraction extracted from a Murchison carbonaceous chondrite sample and an aqueous condition under which that fraction self-assembles into closed membrane vesicles? The input is a meteorite-derived extract. The outcome is a membrane enclosing an aqueous interior. One qualifying preparation suffices. [Deamer 2016, Fig. 6 and surrounding text](https://uniclanet.unicla.edu.mx/assets/contenidos/311920240104010403.pdf#page=1)",
+    "significance": "Q1 tests whether meteorite-derived organics can supply material for a primitive compartment. The review\u2019s broader question asks whether life could begin without a membrane. That question requires a criterion for incipient life and a class of admissible prebiotic environments. [Deamer 2016](https://doi.org/10.1007/s00239-016-9770-8)",
+    "settlement_test": "A positive witness is one aqueous preparation in which a Murchison extract produces closed compartments, with structural evidence for a membrane and evidence of an enclosed aqueous interior. A matched blank should fail the same test. One failed preparation would exclude only that preparation. A negative answer would have to exclude every qualifying fraction and aqueous condition in the stated domain.",
+    "aliases": "Murchison amphiphile self-assembly, meteoritic membrane formation, and boundary structures from carbonaceous-chondrite organics refer to Q1. Membrane-free protocells and coacervate compartmentalization are search terms for the broader question.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://doi.org/10.1007/s00239-016-9770-8\",\"https://uniclanet.unicla.edu.mx/assets/contenidos/311920240104010403.pdf#page=1\",\"https://github.com/Okidoki9903/unsolved-science/pull/219\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21461/ihatesas-spec-audit-provenance-statement.json\",\"https://www.nature.com/articles/317792a0\",\"https://ntrs.nasa.gov/citations/19890064689\",\"https://hero.epa.gov/reference/7641834/\",\"https://pmc.ncbi.nlm.nih.gov/articles/PMC6128941/\",\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8755537/\",\"https://doi.org/10.1007/s00239-024-10197-6\"]",
+    "proof_or_witness": "Deamer reported the experimental witness in 1985, and the 2016 review reproduces it in Fig. 6. Amphiphilic material extracted from Murchison formed membrane vesicles in water. Deamer and Pashley\u2019s 1989 follow-up characterized a small membrane-forming fraction. This is a published experimental existence result for Q1. The merged contribution by ihateSAS, PR #219, established that the catalogue entry supplied provenance in place of a testable statement. Its finding concerns the catalogue specification. [Deamer 1985](https://www.nature.com/articles/317792a0) [Deamer and Pashley 1989](https://ntrs.nasa.gov/citations/19890064689) [Merged PR #219](https://github.com/Okidoki9903/unsolved-science/pull/219)",
+    "remaining_obligation": "The verdict applies to Q1 only. Drobot et al. demonstrated compartmentalized RNA catalysis without membranes, and the later rock-pore experiments demonstrated droplet fission and selection. These results establish individual functions. Settling the broader possibility question would require an agreed criterion for incipient life and one membrane-free system that meets it under admissible conditions. Deamer\u2019s 2024 perspective explicitly includes membranes in its definition of minimal life and asks, in its numbered question 2, how nutrient-selective pores became incorporated into protocell membranes. That question has a different scope from Q1. GitHub\u2019s live search and directory endpoints were unavailable, so submission coverage rests on the pinned report, merged PR, and public index. The notebook supplied no computation that could decide the experimental claim. The checks are recorded in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmphw7eg36q/work/Progress.txt). [Drobot et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6128941/) [Rock-pore experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC8755537/) [Deamer 2024](https://doi.org/10.1007/s00239-024-10197-6)",
+    "human_brief": "A round object in a micrograph can be a droplet or a hollow vesicle. That distinction changes the decisive measurement. Look for a thin enclosing layer and check whether it traps a water-soluble marker inside.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-04T07:56:17.173304+00:00"
+}
