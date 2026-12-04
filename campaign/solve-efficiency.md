@@ -1,6 +1,6 @@
 # Worker solve efficiency
 
-Compared 7,631 method-run receipts. Worker revisions are classified by Git ancestry.
+Compared 7,642 method-run receipts. Worker revisions are classified by Git ancestry.
 [Daily serial began at `71dfc852`](https://github.com/shunyaekam/oo-research/commit/71dfc852a5dd8a6e3bf800037ba2ef46e7e0291d). [Daily parallel began at `965c4aa1`](https://github.com/shunyaekam/oo-research/commit/965c4aa18053a69ad981cf367a287d0f14488384).
 Hourly covers ancestors of the serial change. Daily serial runs descend from the serial change and predate the parallel change in ancestry. Daily parallel runs descend from the parallel change. Each change itself belongs to its new cohort.
 — indicates unavailable, unattributed, or insufficient observations. An empty cohort has zero recorded runs.
@@ -65,11 +65,11 @@ The phase follows the recorded stage, with method-specific labels for intake, ex
 | Daily serial | intake | 3 | completed 1, failed 2 | 141.6 (3/3) | 1/3 | 1/1 |
 | Daily serial | search | 43 | completed 43 | 135.2 (43/43) | 0/0 | 0/0 |
 | Daily serial | solve | 1 | completed 1 | 390.5 (1/1) | 1/1 | 1/1 |
-| Daily parallel | All phases | 1,894 | completed 1,879, failed 6, timeout 9 | 18,743.6 (1894/1894) | 43/45 | 39/43 |
+| Daily parallel | All phases | 1,905 | completed 1,890, failed 6, timeout 9 | 18,833.8 (1905/1905) | 43/45 | 39/43 |
 | Daily parallel | exploratory notebook | 1 | completed 1 | 168.9 (1/1) | 1/1 | 1/1 |
 | Daily parallel | independent review | 1 | completed 1 | 180.2 (1/1) | 1/1 | 1/1 |
 | Daily parallel | intake | 43 | completed 37, failed 6 | 3,761.3 (43/43) | 41/43 | 37/41 |
-| Daily parallel | search | 1,849 | completed 1,840, timeout 9 | 14,633.2 (1849/1849) | 0/0 | 0/0 |
+| Daily parallel | search | 1,860 | completed 1,851, timeout 9 | 14,723.4 (1860/1860) | 0/0 | 0/0 |
 | Unclassified | All phases | 0 | — | — (0/0) | 0/0 | 0/0 |
 
 ## Scientific outputs and acceptance
