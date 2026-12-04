@@ -196,7 +196,7 @@ def pick_benchmark(root, queue, skipped):
     # A source-checked numbered question with a runnable control precedes an open-ended survey.
     screened = queue.get("screening", [])
     ready = {r["id"] for r in screened if r["checker"]}
-    targets = sorted(queue["targets"], key=lambda item: ("research_section" not in item, item["id"] not in ready))
+    targets = sorted(queue["targets"], key=lambda item: ("frontier" not in item, "research_section" not in item, item["id"] not in ready))
     for target in targets:
         if target["id"] in skipped:
             continue
@@ -206,6 +206,11 @@ def pick_benchmark(root, queue, skipped):
         section = target.get("research_section", {})
         if section.get("next_test"):
             contract.append([section["family_proof"], section["next_test"]])
+        if "frontier" in target:
+            # Editorial dates and neighboring milestone updates do not reopen a finished record attempt.
+            record = target["frontier"]
+            contract = [target["id"], "board-record", target["question"], target["verification"],
+                        {key: record.get(key) for key in ("quantity", "direction", "best_known", "bounds", "checker")}]
         key = fingerprint(contract)[:24]
         path = root / "campaign/scouting" / ("phys-" + key + ".json")
         lead = dict(target, catalogue=unsolved_science.CATALOGUE, listed_status="open",
@@ -228,7 +233,7 @@ def pick_benchmark(root, queue, skipped):
     if continuation:
         return continuation
     # Complete reviews and work on an actual checker or registered subsection first.
-    if next_attempt and (not screened or next_attempt[0]["id"] in ready or "research_section" in next_attempt[0]):
+    if next_attempt and (not screened or next_attempt[0]["id"] in ready or "research_section" in next_attempt[0] or "frontier" in next_attempt[0]):
         return next_attempt
     next_source = None
     followup = None
@@ -361,6 +366,12 @@ def screen(job,ask):
             "Return a research draft only. Never submit, contact maintainers, or claim points."
         )
         options = {}
+        if "frontier" in lead:
+            prompt += (" Work the specified board record. Identify a published baseline for each size/rate regime "
+                       "in beat_this. Test a distinct candidate against all applicable constraints. Record dimensions, "
+                       "exact bounds, input and checker output. A distance upper bound below target can reject a code; "
+                       "an upper bound above target cannot certify one. A finite record and the parent family "
+                       "question have separate acceptance tests. Check newer primary sources before claiming an improvement.")
         if "prior_attempt" in lead:
             prior = lead["prior_attempt"]
             options["prior_proof"] = prior["proof_or_witness"]
@@ -378,6 +389,8 @@ def screen(job,ask):
                        "refute it. Use none for an open-ended obligation, a repeated control, "
                        "or a step already covered by an existing submission.")
         files = ["discovery/benchmark-methods.md"]
+        if lead.get("frontier") and lead["id"] == "PHYS-0001":
+            files.extend(("campaign/qec/bb72-edit/README.md", "campaign/qec/weight-six-basis/README.md"))
         section = lead.get("research_section")
         if section:
             files.append(section["worksheet"])

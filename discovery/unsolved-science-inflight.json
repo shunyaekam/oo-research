@@ -2,10 +2,17 @@
   "PHYS-0001": [
     {
       "kind": "dead_end",
-      "state_at_review": "open pull request",
+      "state_at_review": "merged",
       "source": "https://github.com/Okidoki9903/unsolved-science/pull/636",
       "scope": "Finite exclusion for the regular abelian weight-six 3+3 bicycle presentations through 144 qubits at encoding rate at least 0.15. None of the connected rate-qualified presentations reaches distance seven.",
       "next_open_questions": "M2 circuit-level family threshold and M3 asymptotic distance scaling. Repeating the BB72 baseline or the finite search exclusion would reproduce existing work."
+    },
+    {
+      "kind": "dead_end",
+      "state_at_review": "open pull request",
+      "source": "https://github.com/Okidoki9903/unsolved-science/pull/4559",
+      "scope": "BB72 conjugation needs at least 18 CNOTs in a CNOT-only circuit, or 9 two-qubit gates with arbitrary local rotations. The QEC Challenge 74-entry corpus has zero nontrivial checks of weight at most six within the selected stabilizer groups. A dihedral screen matched existing connected-code evidence.",
+      "next_open_questions": "Find a distinct connected construction beyond the tested groups, or a sparse change to the BB72 code space satisfying both 18-site hitting conditions. Preserve or recertify all weight-six checks. Test cheap logical witnesses first; a surviving candidate still needs exact distance certification."
     }
   ],
   "ARXP-30023": [
@@ -188,6 +195,15 @@
       "source": "https://github.com/Okidoki9903/unsolved-science/pull/2857",
       "scope": "[ARXP-30034] Exclude quantum-walk rank defects in several infinite families and through valency 512 in diameter three",
       "next_open_questions": "Compare the precise claim in this existing submission before taking up a different subquestion."
+    }
+  ],
+  "PHYS-21475": [
+    {
+      "kind": "dead_end",
+      "state_at_review": "open pull request",
+      "source": "https://github.com/Okidoki9903/unsolved-science/pull/4556",
+      "scope": "The three basis-polarization inequalities permit an all-angle minimum of -1/60. This is a coefficient-space obstacle.",
+      "next_open_questions": "Determine which additional mixed-polarization constraints follow from a justified dispersion relation."
     }
   ]
 }

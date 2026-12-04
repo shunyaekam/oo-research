@@ -70,6 +70,34 @@ class UnsolvedScienceTests(unittest.TestCase):
         queue = build_queue(self.root, "test-pin", self.now)
         self.assertTrue(queue["targets"][0]["milestones"][0]["already_claimed"])
 
+    def test_record_has_a_separate_stable_solver_assignment(self):
+        from lab import load
+        from ops.scout import pick_benchmark
+        self.fixture()
+        record = dict(quantity="exact distance at fixed rate", direction="max", best_known=6,
+                      beat_this="At least seven at the stated rate", as_of="2026-12-02")
+        self.save("seed/frontier_targets.json", {"targets": [
+            {"problem_id": "PHYS-0001", "frontier": record}]})
+        queue = build_queue(self.root, "pin", self.now)
+        lead, path = pick_benchmark(self.root, queue, set())
+        self.assertEqual(lead["frontier"], record)
+        self.assertEqual(lead["question"], record["beat_this"])
+        self.assertEqual(lead["parent_question"], self.problem["statement"])
+        self.assertTrue(any(t["question"] == self.problem["statement"] for t in queue["targets"]))
+        self.save(path, {"review": {"verdict": "insufficient_evidence"}})
+        shard = "web/data/shards/physical-sciences.json"
+        rows = load(self.root / shard)
+        rows[0]["frontier"] = dict(record, as_of="2026-12-03")
+        self.save(shard, rows)
+        queue = build_queue(self.root, "next-pin", self.now)
+        self.assertNotIn("frontier", pick_benchmark(self.root, queue, set())[0])
+        rows[0]["frontier"]["best_known"] = 8
+        self.save(shard, rows)
+        queue = build_queue(self.root, "next-pin", self.now)
+        new_lead, new_path = pick_benchmark(self.root, queue, set())
+        self.assertEqual(new_lead["frontier"]["best_known"], 8)
+        self.assertNotEqual(new_path, path)
+
     def test_benchmark_attempt_and_independent_challenge_keep_archives_inactive(self):
         self.fixture()
         queue = build_queue(self.root, "test-pin", self.now)

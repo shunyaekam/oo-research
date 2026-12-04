@@ -121,6 +121,18 @@ def build_queue(upstream, revision, now):
     selected = {pid: row for pid, row in physics.items() if row["source_type"] == "curated_flagship"}
     if not selected:
         raise ValueError("No curated PHYS physics problems in the upstream shard")
+    # The board lists some records in the shard and others in an optional seed file.
+    seed_path = upstream / "seed/frontier_targets.json"
+    seed = load(seed_path) if seed_path.is_file() else []
+    seed_rows = seed.get("targets", []) if isinstance(seed, dict) else seed
+    seed_records = {r["problem_id"]: r["frontier"] for r in seed_rows
+                    if isinstance(r, dict) and r.get("problem_id") and isinstance(r.get("frontier"), dict)}
+    records = {}
+    for pid, row in physics.items():
+        record = row.get("frontier") if isinstance(row.get("frontier"), dict) else seed_records.get(pid)
+        if record and record.get("beat_this") and record.get("direction") in {"min", "max"} and record.get("best_known") is not None:
+            records[pid] = record
+            selected[pid] = row
     sections = load(ROOT / "discovery/benchmark-sections.json")
     by_id = {row["id"]: row for row in rows}
     linked_sections = defaultdict(list)
@@ -164,8 +176,6 @@ def build_queue(upstream, revision, now):
                             if item["kind"] == "solution" and not item["replication_of"]}
         sections_for_target = [section for section in linked_sections.get(pid, [])
                                if solution_digests <= {r["sha256"] for r in section.get("reviewed_other_solutions", [])}]
-        if solution_digests and not sections_for_target:
-            continue
         # The milestone catalogue can still say "open" after its first accepted claim.
         credited_milestones = {item["milestone_id"] for item in previous
                                if item["kind"] == "milestone" and not item["replication_of"]}
@@ -177,7 +187,10 @@ def build_queue(upstream, revision, now):
                         for item in milestones[pid]],
             dead_ends=dead_ends[pid], prior_contributions=previous,
         )
-        if pid not in linked_sections:
+        if pid in records:
+            targets.append(dict(target, frontier=records[pid], parent_question=row["statement"],
+                                question=records[pid]["beat_this"], published_controls=row.get("do_not", [])))
+        if not solution_digests and pid not in linked_sections:
             targets.append(target)
         for section in sections_for_target:
             targets.append(dict(target, question=section["question"], research_section=section))
