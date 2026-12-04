@@ -1,0 +1,151 @@
+{
+  "schema": 2,
+  "batch": 728,
+  "parent": 724,
+  "trials": 20000,
+  "cost": 44,
+  "frontier": 107,
+  "moves": [
+    [
+      "L",
+      15,
+      15
+    ],
+    [
+      "L",
+      15,
+      15
+    ],
+    [
+      "L",
+      10,
+      10
+    ],
+    [
+      "L",
+      11,
+      11
+    ],
+    [
+      "L",
+      7,
+      7
+    ],
+    [
+      "L",
+      6,
+      6
+    ],
+    [
+      "C",
+      1,
+      11
+    ],
+    [
+      "Z",
+      10,
+      15
+    ],
+    [
+      "Z",
+      1,
+      4
+    ],
+    [
+      "C",
+      6,
+      11
+    ],
+    [
+      "Z",
+      11,
+      21
+    ],
+    [
+      "Z",
+      6,
+      12
+    ],
+    [
+      "Z",
+      10,
+      14
+    ],
+    [
+      "C",
+      18,
+      13
+    ],
+    [
+      "Z",
+      2,
+      7
+    ],
+    [
+      "Z",
+      2,
+      20
+    ],
+    [
+      "Z",
+      3,
+      13
+    ],
+    [
+      "Z",
+      3,
+      20
+    ],
+    [
+      "Z",
+      5,
+      9
+    ],
+    [
+      "Z",
+      5,
+      13
+    ],
+    [
+      "Z",
+      7,
+      11
+    ],
+    [
+      "Z",
+      8,
+      16
+    ],
+    [
+      "Z",
+      11,
+      18
+    ],
+    [
+      "Z",
+      16,
+      19
+    ]
+  ],
+  "forward_stim": "H 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 19\nCX 16 19\nH 19 18\nCX 11 18\nH 18 16\nCX 8 16\nH 16 11\nCX 7 11\nH 11 13\nCX 5 13\nH 13 9\nCX 5 9\nH 9 20\nCX 3 20\nH 20 13\nCX 3 13\nH 13 20\nCX 2 20\nH 20 7\nCX 2 7\nH 7\nCX 18 13\nH 14\nCX 10 14\nH 14 12\nCX 6 12\nH 12 21\nCX 11 21\nH 21\nCX 6 11\nH 4\nCX 1 4\nH 4 15\nCX 10 15\nH 15\nCX 1 11\nS 21 18 12 7\nSQRT_X_DAG 6\nS 21 18 12 11 6 2 1\nSQRT_X_DAG 7\nS 12 7 6 2 1\nSQRT_X_DAG 11\nS 15 14\nSQRT_X_DAG 10\nS 14 10\nSQRT_X_DAG 15\nS 14 10\nSQRT_X_DAG 15\nX 6\nY 10 12 15\nZ 4\nS 10 11 12 14 15 16\nH 0 4 6 9 10 11 12 13 14 15 16 18 20 21\nS 10 12\nH 6\nS_DAG 17\nH 17 17\nCX 6 17\nH 17 17\nS 17\nH 6\nS_DAG 8\nH 8 4 4\nCX 8 4\nH 4 4 8\nS 8\nS_DAG 22\nH 22 8 8\nCX 22 8\nH 8 8 22\nS 22\nH 15 15\nCX 6 15\nH 15 15 14 22\nCX 14 22\nH 22 14 5 22\nCX 5 22\nH 22 5 10 11\nCX 10 11\nH 11 10 0 10\nCX 0 10\nH 10 0 10 4\nCX 10 4\nH 4 10 6 6\nCX 18 6\nH 6 6 2 0\nCX 2 0\nH 0 2 18 18\nCX 19 18\nH 18 18 4 6\nCX 4 6\nH 6 4 12 5\nCX 12 5\nH 5 12 2 16\nCX 2 16\nH 16 2 16 12\nCX 16 12\nH 12 16 10 10\nCX 5 10\nH 10 10 21 21\nCX 4 21\nH 21 21 6 2\nCX 6 2\nH 2 6 11 11\nCX 20 11\nH 11 11 9 9\nCX 4 9\nH 9 9 22 22\nCX 21 22\nH 22 22 4 11\nCX 4 11\nH 11 4 9 16\nCX 9 16\nH 16 9 21 21\nCX 2 21\nH 21 21 3 6\nCX 3 6\nH 6 3",
+  "forward_sha256": "be2aafaad109ff0a6e993c6df0188524167e39ea4fbf975ca0a22e98355cd35f",
+  "strategies": {
+    "rewire": {
+      "frontiers": 48,
+      "trials": 7500,
+      "cost": 45
+    },
+    "regrow": {
+      "frontiers": 48,
+      "trials": 7500,
+      "cost": 44
+    },
+    "deletion": {
+      "frontiers": 32,
+      "trials": 5000,
+      "cost": 44
+    }
+  },
+  "winning_strategy": "regrow",
+  "frontiers_sha256": "bdf669fc47da493c7a0393cd854f3a3f2ec09004d5ed2858b3c737f9b0bc350d"
+}
