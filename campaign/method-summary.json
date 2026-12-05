@@ -118,6 +118,15 @@
       "outcome": "shortlist"
     },
     {
+      "problem": "ARXP-30064",
+      "runs": 2,
+      "seconds": "278.6",
+      "tokens": "1,102,243 / 8,987",
+      "coverage": "2/2",
+      "stage": "scout",
+      "outcome": "shortlist"
+    },
+    {
       "problem": "PHYS-0001",
       "runs": 8,
       "seconds": "1,397.6",
@@ -757,6 +766,15 @@
       "outcome": "prior_resolution"
     },
     {
+      "problem": "PHYS-21487",
+      "runs": 1,
+      "seconds": "120.1",
+      "tokens": "560,857 / 3,216",
+      "coverage": "1/1",
+      "stage": "scout",
+      "outcome": "prior_resolution"
+    },
+    {
       "problem": "PHYS-21504",
       "runs": 2,
       "seconds": "148.2",
@@ -776,8 +794,8 @@
     },
     {
       "problem": "e27-schmidt",
-      "runs": 916,
-      "seconds": "2,527.6",
+      "runs": 917,
+      "seconds": "2,533.5",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -785,17 +803,17 @@
     },
     {
       "problem": "gagatsos-2026-c1",
-      "runs": 2982,
-      "seconds": "9,635.4",
+      "runs": 2986,
+      "seconds": "9,658.7",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
-      "outcome": "search_receipt"
+      "outcome": "bounded_result"
     },
     {
       "problem": "golay43",
-      "runs": 1833,
-      "seconds": "18,931.6",
+      "runs": 1835,
+      "seconds": "18,956.7",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -947,8 +965,8 @@
     },
     {
       "problem": "refined-bmv",
-      "runs": 926,
-      "seconds": "920.9",
+      "runs": 927,
+      "seconds": "923.0",
       "tokens": "727,597 / 9,879",
       "coverage": "7/10",
       "stage": "search",
@@ -974,8 +992,8 @@
     },
     {
       "problem": "thomson-11",
-      "runs": 198,
-      "seconds": "83.6",
+      "runs": 199,
+      "seconds": "84.1",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1001,8 +1019,8 @@
     },
     {
       "problem": "werner-endpoint",
-      "runs": 1591,
-      "seconds": "1,832.2",
+      "runs": 1593,
+      "seconds": "1,834.1",
       "tokens": "67,096 / 624",
       "coverage": "1/1",
       "stage": "search",
@@ -1240,6 +1258,11 @@
       "samples": 1,
       "output_tokens": 2236,
       "hosted_seconds": 64.158962
+    },
+    "ARXP-30064": {
+      "samples": 2,
+      "output_tokens": 8987,
+      "hosted_seconds": 275.176641
     },
     "PHYS-0001": {
       "samples": 8,
@@ -1591,6 +1614,11 @@
       "output_tokens": 3440,
       "hosted_seconds": 176.232256
     },
+    "PHYS-21487": {
+      "samples": 1,
+      "output_tokens": 3216,
+      "hosted_seconds": 118.925769
+    },
     "PHYS-21504": {
       "samples": 2,
       "output_tokens": 5035,
@@ -1682,5 +1710,5 @@
       "hosted_seconds": 25.834953
     }
   },
-  "hosted_rates_updated_at": "2026-12-05T22:56:25.478+00:00"
+  "hosted_rates_updated_at": "2026-12-05T23:15:54.180+00:00"
 }

@@ -1,0 +1,52 @@
+{
+  "lead": {
+    "id": "ARXP-30064",
+    "title": "Revisiting the foundations of the quantum theory of atoms in molecules: Some open problems",
+    "source": "http://arxiv.org/abs/1706.02288v4",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Revisiting the foundations of the quantum theory of atoms in molecules: Some open problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "local_handoff": [
+      {
+        "kind": "spec_audit",
+        "source": "https://github.com/Okidoki9903/unsolved-science/pull/3923",
+        "scope": "[ARXP-30064] Test local versus integrated QTAIM zero flux",
+        "next_open_questions": "Compare the precise claim in this existing submission before taking up a different subquestion."
+      }
+    ],
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30064] Test local versus integrated QTAIM zero flux",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3923",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30064] Spec audit (arXiv:1706.02288v4): 1706.02288v4, 'Revisiting the foundations of the quantum theory of atoms in...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1705",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Shortlist the one-electron, two-proton case of Shahbazian\u2019s \u00a72.1 conjecture. In atomic units, let \u03c1_R=|\u03c8_R|\u00b2 for the normalized ground state of H_R=\u2212\u00bd\u0394\u22121/|x\u2212(R/2)e_z|\u22121/|x+(R/2)e_z|. Does there exist a finite R_c>0 such that for every R>R_c the only local maxima of \u03c1_R are the two proton positions, and both are strict maxima? The paper states this threshold question for N electrons and q clamped Coulomb nuclei. This intake fixes the ground state and treats the nuclear cusps as local maxima. [arXiv v4](https://arxiv.org/pdf/1706.02288v4), [journal version](https://onlinelibrary.wiley.com/doi/full/10.1002/qua.25637)",
+    "significance": "This tests whether widely separated nuclei each acquire a QTAIM density attractor and whether a spurious additional basin can persist at arbitrarily large separation. The paper\u2019s separate assertion about equilibrium separations in \u201cmost\u201d molecules would require a defined population.",
+    "settlement_test": "Prove strict local maximality at both Coulomb cusps and exclude every off-nuclear local maximum uniformly for all R above a finite bound. To refute the threshold, certify failures at a sequence R_k\u2192\u221e. A single certified failure only rules out thresholds below that separation.",
+    "aliases": "Origin or naturalness of the topological atom, Bader basin, density attractor, non-nuclear attractor or non-nuclear maximum, critical internuclear separation. The adjacent calculation concerns the local versus net or integrated zero-flux criterion and quantum divided basins.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1706.02288v4\",\"https://arxiv.org/pdf/1706.02288v4\",\"https://onlinelibrary.wiley.com/doi/full/10.1002/qua.25637\",\"https://github.com/Okidoki9903/unsolved-science/pull/3923\",\"https://github.com/Okidoki9903/unsolved-science/pull/3923/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/1705\",\"https://onlinelibrary.wiley.com/doi/abs/10.1002/qua.22629\",\"https://onlinelibrary.wiley.com/doi/10.1002/qua.21864\",\"https://arxiv.org/pdf/2109.15008\"]",
+    "proof_or_witness": "Exact result for the adjacent stationary Coulomb flux question. For the hydrogen 1s density \u03c1=e^(\u22122r)/\u03c0, there exists a smooth bounded ball B on whose boundary \u222b\u2202B \u2207\u03c1\u00b7n dS=0 while \u2207\u03c1\u00b7n is strictly negative at its far pole. Center B at 2e_z and vary its radius R. At R=1/2 the ball has r\u22653/2, so \u0394\u03c1=4\u03c1(1\u22121/r)>0 and the divergence theorem gives positive flux. At the R\u21922 left limit, x\u00b7n=2(1+n_z)>0 except at the tangent point. Since \u2207\u03c1=\u22122\u03c1x/r and is bounded away from the undefined value at the origin, dominated convergence gives a strictly negative limiting flux. Continuity gives a zero at some R\u2208(1/2,2), whose far pole has x\u00b7n=2+R>0. A centered unit sphere fails the zero-net-flux test since its flux is \u22128e^(\u22122). The notebook\u2019s exact sign check ran in Python. Replay `from fractions import Fraction as Q; d,a=Q(2),Q(1,2); print(d-a>1,d,d+a,-2)` and expect `True 2 5/2 -2`. [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmp4fmrhcov/work/Progress.txt)",
+    "remaining_obligation": "The witness settles the one-center stationary implication on arbitrary bounded balls. The two-center attractor threshold still requires a uniform proof or counterexample. Shahbazian credits Bader and Beddall for the general flux distinction, and Heidarzadeh and Shahbazian developed quantum divided basins and reported molecular examples. PR #3923 gives a smooth trial-density witness and explicitly excludes stationary Coulomb states from its scope. PR #1705 audits the catalog description and classification. The later MC-QTAIM treatment uses local zero flux and supplies no threshold theorem for this Hamiltonian. The public searches surfaced the two open PRs, and the closed and merged listings were inaccessible, so that part of the submission history remains unverified. The filesystem also blocked access to the web-access skill file. [Original \u00a72.1](https://arxiv.org/pdf/1706.02288v4), [quantum divided basins](https://onlinelibrary.wiley.com/doi/abs/10.1002/qua.22629), [PR #3923](https://github.com/Okidoki9903/unsolved-science/pull/3923/files), [PR #1705](https://github.com/Okidoki9903/unsolved-science/pull/1705), [later MC-QTAIM treatment](https://arxiv.org/pdf/2109.15008)",
+    "human_brief": "When the protons are far apart, each should have a sharp density peak nearby. The harder place to check is between them, where two tiny density tails overlap. A plot can hide a weak peak there, so the next calculation needs bounds on how the density changes between the nuclei as their separation grows.",
+    "evidence_kind": "new_claim"
+  },
+  "completed_at": "2026-12-05T23:15:53.608898+00:00"
+}

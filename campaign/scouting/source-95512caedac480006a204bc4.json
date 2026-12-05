@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21487",
+    "title": "Planckian axions and the Weak Gravity Conjecture",
+    "source": "https://doi.org/10.1007/jhep01(2016)091",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Planckian axions and the Weak Gravity Conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit(PHYS-21487): Weak-Gravity paper graded as unpinned formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2669",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21487, narrowed for intake to published \u00a72.2, using Eqs. (2.7)\u2013(2.9). For every N \u2265 2, every positive-definite kinetic matrix K expressed in a Minkowski-reduced basis of the full charge lattice, and every rank-N set of P \u2265 N leading integral instanton charges, does f_N < M_pl imply D < \u221aN M_pl? Here f_N\u00b2 is the largest eigenvalue of K, and D is the longest straight-line distance in the leading-cosine polytope, measured with K and with no monodromy. The implication is false, as is the bound D < M_pl under the same hypotheses.",
+    "significance": "A bound on the kinetic eigenvalues alone cannot bound the straight-line field range when the leading charges can be nearly parallel. This settles the geometric implication used in the field-range argument.",
+    "settlement_test": "One admissible charge set and metric with f_N < M_pl and D \u2265 \u221aN M_pl refutes the universal implication. In the square, full-rank case P=N, change variables to \u03c6=Q\u03b8. The polytope is [-\u03c0,\u03c0]^N and the transformed metric is Q\u207b\u1d40KQ\u207b\u00b9. Central symmetry and convexity reduce the diameter calculation to opposite vertices. The identity charge matrix with the same K provides a control that must fail the counterexample test.",
+    "aliases": "Geometric axion field-range bound, invariant diameter of the leading-instanton polytope, and lattice or charge alignment. The 2015 preprint arXiv:1503.07853 and the 2016 JHEP article are versions of the same work.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/pdf/1503.07853\",\"https://arxiv.org/abs/1503.07853\",\"https://link.springer.com/article/10.1007/JHEP01%282016%29091\",\"https://s3.cern.ch/inspire-prod-files-3/3cf0e57e1d1c0bab244a73ee821a90eb\",\"https://arxiv.org/abs/1412.1093\",\"https://github.com/Okidoki9903/unsolved-science/pull/2669\",\"https://github.com/Okidoki9903/unsolved-science/pull/2669/files\",\"https://arxiv.org/abs/1504.00659\",\"https://arxiv.org/abs/1607.06814\",\"https://link.springer.com/article/10.1007/JHEP11(2020)166\"]",
+    "proof_or_witness": "Bachlechner, Long and McAllister already give the negative answer in published \u00a72.2 and credit their earlier Planckian Axions in String Theory for examples with D scaling as N f_N. The intake computation independently reproduces the known geometric conclusion. In units M_pl=1, take N=P=2, K=I/100 and Q=((1,t),(0,1)) with t=10. Q is unimodular, so the full charge lattice is Z\u00b2, whose coordinate basis is Minkowski-reduced for the inverse kinetic metric 100I. Thus f_N=1/10. For \u03c6=\u03c0(x,y), x,y\u2208{\u22121,1}, the squared opposite-vertex distance divided by \u03c0\u00b2 is ((x\u2212ty)\u00b2+y\u00b2)/25. The replay below prints `10 122/25 True` and `0 2/25 False`. The rational bounds 3<\u03c0<22/7 certify both comparisons. This witness concerns the stipulated leading-cosine geometry.\n\n```python\nfrom fractions import Fraction as F\nfor t in (10, 0):\n    a = max(F((x-t*y)**2+y*y, 25) for x in (-1, 1) for y in (-1, 1))\n    if t == 0:\n        assert F(22, 7)**2*a < 2\n    print(t, a, 9*a > 2)\n```",
+    "remaining_obligation": "The verdict applies to the selected \u00a72.2 subquestion. The paper-level catalogue entry still needs a separate statement if it is intended to test a WGC claim. Brown, Cottrell, Shiu and Soler considered bounds on the diameter itself. Hebecker, Mangat, Theisen and Witkowski examined semiclassical control with stabilized moduli and a Kaluza\u2013Klein scale. Heidenreich, Long, McAllister, Rudelius and Stout derived a conditional volume constraint for the sublattice WGC and exhibited effective-theory regimes that evade it. Those results address additional spectral and dynamical hypotheses. Closed PR #2669 used synthetic fixtures to audit the catalogue rubric. No merged report on the selected subquestion was located, and GitHub's repository-wide search and submission-directory lookup could not be verified.",
+    "human_brief": "Nearly parallel charge vectors can leave a long path between the potential barriers even when both kinetic scales are small. For a physical model, the next calculation is to find the largest omitted harmonic that varies along that path. If its contribution matters, its charge adds another boundary and may shorten the path. The exact geometry check and its control are recorded in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmp1f1clriu/work/Progress.txt).",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-05T23:15:08.513862+00:00"
+}
