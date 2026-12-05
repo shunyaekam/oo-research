@@ -10,6 +10,15 @@
       "outcome": "prior_resolution"
     },
     {
+      "problem": "ARXP-30014",
+      "runs": 1,
+      "seconds": "74.0",
+      "tokens": "309,983 / 2,699",
+      "coverage": "1/1",
+      "stage": "scout",
+      "outcome": "duplicate"
+    },
+    {
       "problem": "ARXP-30023",
       "runs": 1,
       "seconds": "119.5",
@@ -658,6 +667,15 @@
       "outcome": "shortlist"
     },
     {
+      "problem": "PHYS-21478",
+      "runs": 1,
+      "seconds": "105.0",
+      "tokens": "576,117 / 4,177",
+      "coverage": "1/1",
+      "stage": "scout",
+      "outcome": "shortlist"
+    },
+    {
       "problem": "PHYS-21480",
       "runs": 1,
       "seconds": "86.6",
@@ -686,8 +704,8 @@
     },
     {
       "problem": "e27-schmidt",
-      "runs": 873,
-      "seconds": "2,474.3",
+      "runs": 874,
+      "seconds": "2,474.7",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -695,8 +713,8 @@
     },
     {
       "problem": "gagatsos-2026-c1",
-      "runs": 2821,
-      "seconds": "9,384.7",
+      "runs": 2825,
+      "seconds": "9,390.9",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -704,8 +722,8 @@
     },
     {
       "problem": "golay43",
-      "runs": 1747,
-      "seconds": "18,348.0",
+      "runs": 1749,
+      "seconds": "18,357.1",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -857,8 +875,8 @@
     },
     {
       "problem": "refined-bmv",
-      "runs": 883,
-      "seconds": "910.4",
+      "runs": 884,
+      "seconds": "910.5",
       "tokens": "727,597 / 9,879",
       "coverage": "7/10",
       "stage": "search",
@@ -893,8 +911,8 @@
     },
     {
       "problem": "thomson-13",
-      "runs": 188,
-      "seconds": "87.0",
+      "runs": 189,
+      "seconds": "87.1",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -911,8 +929,8 @@
     },
     {
       "problem": "werner-endpoint",
-      "runs": 1505,
-      "seconds": "1,757.9",
+      "runs": 1507,
+      "seconds": "1,758.6",
       "tokens": "67,096 / 624",
       "coverage": "1/1",
       "stage": "search",
@@ -1090,6 +1108,11 @@
       "samples": 1,
       "output_tokens": 2208,
       "hosted_seconds": 69.617238
+    },
+    "ARXP-30014": {
+      "samples": 1,
+      "output_tokens": 2699,
+      "hosted_seconds": 73.604727
     },
     "ARXP-30023": {
       "samples": 1,
@@ -1446,6 +1469,11 @@
       "output_tokens": 3350,
       "hosted_seconds": 92.494841
     },
+    "PHYS-21478": {
+      "samples": 1,
+      "output_tokens": 4177,
+      "hosted_seconds": 104.736908
+    },
     "PHYS-21480": {
       "samples": 1,
       "output_tokens": 1933,
@@ -1542,5 +1570,5 @@
       "hosted_seconds": 25.834953
     }
   },
-  "hosted_rates_updated_at": "2026-12-05T05:49:35.681+00:00"
+  "hosted_rates_updated_at": "2026-12-05T06:01:08.267+00:00"
 }

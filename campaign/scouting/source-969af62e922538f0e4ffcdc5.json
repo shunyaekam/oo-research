@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21478",
+    "title": "A stringy test of the Scalar Weak Gravity Conjecture",
+    "source": "https://doi.org/10.1016/j.nuclphysb.2018.11.001",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "A stringy test of the Scalar Weak Gravity Conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 44 verified code-backed audits (CS-10024, FORM-20500, FORM-20528, FORM-20571, FORM-20603 +39 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3590",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit(PHYS-21478): Scalar-WGC stringy-test paper graded as unpinned formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2571",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21478, \u00a74.2, Eqs. (4.29)\u2013(4.43). Fix the paper\u2019s flat toric elliptic Calabi\u2013Yau threefold over Hirzebruch F\u2081 with rank-two Mordell\u2013Weil group, \u03b1 = 2h + 3f, \u03b2 = f, C\u2080 = f, and Jacobi index 2I\u2082. Does its geometrically defined genus-zero series have numerator \u03a6geom = \u2212\u03b7\u00b2\u2074 F\u207d\u2070\u207eC\u2080/q equal to the weight-10, index-2I\u2082 weak Jacobi form reconstructed from the exact n = 0, 1 data in Eq. (4.38), with equality for every n \u2265 0 and every charge pair in \u2124\u00b2? This pins down the intended all-degree question independently of the literal printed expression. The printed Eq. (4.43) already fails at n = 0.",
+    "significance": "The all-degree identity would determine the charge-resolved genus-zero invariants in the fixed base class C\u2080. Lee, Lerche and Weigand already proved the asymptotic scalar-corrected sublattice Weak Gravity Conjecture in the six-dimensional weak-coupling setup. Their proof uses the theta-sector relation n = Q\u1d40m\u207b\u00b9Q/4 for Q in 2m\u2124\u02b3 and the scalar-corrected bound in \u00a73.3. It does not require the explicit two-charge formula. [Original paper](https://cds.cern.ch/record/2645300/files/scoap3-fulltext.pdf#page=1)",
+    "settlement_test": "For the literal Eq. (4.43), a single exact Fourier mismatch settles the question. For the reconstructed version, compute a weight-10, index-2I\u2082 weak Jacobi form on SL\u2082(\u2124) matching the full n = 0, 1 polynomials after multiplying Eq. (4.38) by \u2212\u03b7\u00b2\u2074/q, and establish that the geometric numerator belongs to that Jacobi space. Those steps give all-degree equality by the uniqueness argument below. Incompatible low-degree data or an independently computed geometric coefficient differing from the reconstructed form would refute this version.",
+    "aliases": "Scalar Weak Gravity Conjecture, scalar-corrected sublattice WGC, and the long-range force formulation, called the Repulsive Force Conjecture by Heidenreich, Reece and Rudelius. The focused intake target is the rank-two lattice Jacobi numerator of the heterotic elliptic genus, or equivalently the C\u2080 genus-zero series. The later Repulsive Force Conjecture paper distinguishes the force and black-hole extremality formulations in general. [Heidenreich, Reece and Rudelius](https://link.springer.com/article/10.1007/JHEP10%282019%29055)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1810.05169\",\"https://arxiv.org/pdf/1810.05169#page=1\",\"https://cds.cern.ch/record/2645300/files/scoap3-fulltext.pdf#page=1\",\"https://github.com/Okidoki9903/unsolved-science/pull/2571\",\"https://github.com/Okidoki9903/unsolved-science/pull/3590\",\"https://github.com/Okidoki9903/unsolved-science/pull/3590/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3590/head/submissions/solutions/PHYS-21478/jakeybakeypants-spec-audit-phys-21478-exact-samples-hide-violations.json\",\"https://link.springer.com/article/10.1007/JHEP08%282017%29025\",\"https://link.springer.com/article/10.1007/JHEP10%282019%29055\",\"https://arxiv.org/abs/1901.08065\",\"https://link.springer.com/article/10.1007/JHEP01%282021%29162\",\"https://msp.org/gt/2019/23-3/gt-v23-n3-p06-s.pdf#page=1\"]",
+    "proof_or_witness": "Exact counterexample to the journal printing. In Eq. (4.43), set z\u00b9 = z\u00b2 = 0. All terms containing \u03c6\u208b\u2082,\u2081 vanish, and the sole surviving term is E\u2084E\u2086\u00b712\u2074/10368 = 2E\u2084E\u2086. The displayed arXiv text and the journal PDF differ in some \u03c6 factors, so I also checked the journal expression directly at q\u2070 with both fugacities retained. Substitute E\u2084 = E\u2086 = 1, \u03c6\u208b\u2082,\u2081(y) = y + y\u207b\u00b9 \u2212 2 and \u03c6\u2080,\u2081(y) = y + y\u207b\u00b9 + 10 at q\u2070. The coefficient of q\u2070(\u03be\u00b9)\u2070(\u03be\u00b2)\u2070 in the printed \u03a6 is 633744/248832 = 163/64. The factor \u2212q/\u03b7\u00b2\u2074 has constant term \u22121, so the printed formula predicts \u2212163/64 where Eq. (4.38) gives \u22122. Scope is the literal journal formula. For the reconstruction, let D be the difference of two candidate weak Jacobi forms matching through q\u00b9. In the rank-two theta decomposition each charge class modulo 4\u2124\u00b2 has a representative with |r\u1d62| \u2264 2, so every theta coefficient of D starts at exponent at least 2 \u2212 (r\u2081\u00b2 + r\u2082\u00b2)/8 \u2265 1. The coefficient vector has weight 9 and finite-image Weil multiplier. Dividing by \u03b7\u00b2\u2074 gives a holomorphic vector-valued modular form of weight \u22123, hence zero componentwise on a finite-index kernel. Thus the reconstructed form, if it exists, is unique. [Journal Eqs. (4.38)\u2013(4.44)](https://cds.cern.ch/record/2645300/files/scoap3-fulltext.pdf#page=1)",
+    "remaining_obligation": "Recover and verify a corrected numerator and establish its identification with the geometric series under the stated hypotheses. No later theorem covering that exact identification was located. Oberdieck and Pixton prove related results for rational elliptic surfaces and the Schoen threefold. The later papers on four-dimensional flux compactifications address different geometries. Jakeybakeypants\u2019s closed PR #2571 flags the unpinned formal target, and open PR #3590 gives an exact polynomial example showing that sampled force inequalities can miss an interval violation. Neither audit treats \u00a74.2. GitHub\u2019s PR search and the main-branch submission directory were inaccessible through the available web tool, so merged-report coverage could not be verified. [Oberdieck\u2013Pixton](https://msp.org/gt/2019/23-3/gt-v23-n3-p06-s.pdf#page=1), [Four-dimensional quasi-Jacobi genera](https://link.springer.com/article/10.1007/JHEP01%282021%29162), [PR #2571](https://github.com/Okidoki9903/unsolved-science/pull/2571), [PR #3590](https://github.com/Okidoki9903/unsolved-science/pull/3590)",
+    "human_brief": "Turning off both charge-tracking variables mixes all the charge sectors. The printed formula passes that aggregate check at the lowest level while giving the wrong answer for neutral states alone. The next calculation should keep both charges visible and check the full lowest-level polynomial before spending effort on higher string excitations.",
+    "evidence_kind": "new_claim"
+  },
+  "completed_at": "2026-12-05T06:02:53.203616+00:00"
+}

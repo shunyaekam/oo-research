@@ -1,0 +1,59 @@
+{
+  "lead": {
+    "id": "ARXP-30014",
+    "title": "Five open problems in quantum information",
+    "source": "http://arxiv.org/abs/2002.03233v2",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30014/desenyon-spec-audit-problem3-resolved.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Five open problems in quantum information",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "local_handoff": [
+      {
+        "kind": "spec_audit",
+        "source": "https://github.com/Okidoki9903/unsolved-science/pull/3903",
+        "scope": "[ARXP-30014] Update Problem 5 for two copies of the specified Werner state",
+        "next_open_questions": "Compare the precise claim in this existing submission before taking up a different subquestion."
+      }
+    ],
+    "submission_search": {
+      "matched": 3,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30014] Update Problem 5 for two copies of the specified Werner state",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3903",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30014] Spec audit: Problem 3 (AME(4,6) / quantum Latin squares of order 6) is solved",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2428",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30014] Spec audit: 2002.03233v2, 'Five open problems in quantum information'): the catalog statement... (arXiv:2002.03233v2)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1693",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Problem 5 of Horodecki, Rudnicki and \u017byczkowski fixes the local dimension d = 4, Werner parameter \u03b1 = \u22121/2, and copy count n = 2. It asks whether \u03c1 = (I \u2212 F/2)/14, with F the swap on \u2102\u2074 \u2297 \u2102\u2074, is two-copy undistillable. The claim quantifies over every unit vector \u03c8 of Schmidt rank at most two across A\u2081A\u2082 | B\u2081B\u2082 and requires \u27e8\u03c8|(\u03c1^{T_B})^{\u22972}|\u03c8\u27e9 \u2265 0. [Original Problem 5 and Eq. (5)](https://arxiv.org/html/2002.03233v2)",
+    "significance": "This is the first test of whether a joint local operation on two copies can unlock distillation at the one-copy threshold. For this state the partial transpose already has a negative eigenvalue, so the restriction to Schmidt rank at most two is essential. [Fu, Gao and Park, Theorem 1.1](https://arxiv.org/html/2607.21367v3)",
+    "settlement_test": "For every complex 16 \u00d7 16 matrix C acting on \u2102\u2074 \u2297 \u2102\u2074 with rank at most two, test Q(C) = \u2016C\u2016\u00b2_F \u2212 (\u2016Tr\u2081C\u2016\u00b2_F + \u2016Tr\u2082C\u2016\u00b2_F)/2 + |Tr C|\u00b2/4. Here \u2016\u00b7\u2016_F is the Frobenius norm. A universal proof of Q(C) \u2265 0 establishes undistillability. One exact rank-at-most-two C with Q(C) < 0 would establish distillability. [Costa Rico, Theorem 1](https://link.springer.com/article/10.1007/s11005-025-01935-y)",
+    "aliases": "Two-copy Werner-state undistillability at the endpoint \u03b1 = \u22121/2, the rank-two partial-trace inequality for d = 4, and equality of the B\u2081 and B\u2082 thresholds in Fig. 5 of the original paper.",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://arxiv.org/abs/2002.03233v1\",\"https://arxiv.org/abs/2002.03233v2\",\"https://arxiv.org/html/2002.03233v2\",\"https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.3.010101\",\"https://github.com/Okidoki9903/unsolved-science/pull/3903\",\"https://github.com/Okidoki9903/unsolved-science/pull/3903/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/2428\",\"https://github.com/Okidoki9903/unsolved-science/pull/1693\",\"https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30014/desenyon-spec-audit-problem3-resolved.json\",\"https://arxiv.org/abs/2104.05122\",\"https://arxiv.org/abs/2607.21367\",\"https://arxiv.org/html/2607.21367v3\",\"https://arxiv.org/abs/2607.24309\",\"https://arxiv.org/html/2607.24309\",\"https://arxiv.org/abs/2607.23416\",\"https://arxiv.org/abs/2607.24479\",\"https://link.springer.com/article/10.1007/s11005-025-01935-y\"]",
+    "proof_or_witness": "Fu, Gao and Park\u2019s Theorem 1.1, checked in v3, gives two-copy undistillability for every d \u2265 2 exactly when \u22121/2 \u2264 \u03b1 \u2264 1. The original d = 4 and \u03b1 = \u22121/2 satisfy both hypotheses. Independently, Fraser, Huber, Pozsgay and Vona\u2019s Theorem A with d\u2081 = d\u2082 = 4 and r = 2 bounds the sum of the two squared partial-trace norms by 2\u2016C\u2016\u00b2_F + |Tr C|\u00b2/2. Substitution gives Q(C) \u2265 0 and their Corollary B explicitly answers Problem 5. Song and Chen and Bharti, Gajjala and Haug also give independent preprint proofs. As an exact equality control, take C = diag(1,1,0,0) \u2297 diag(1,0,0,0). Its rank is two, \u2016C\u2016\u00b2_F = 2, the squared partial-trace norms are 4 and 2, and |Tr C|\u00b2 = 4, so Q(C) = 2 \u2212 3 + 1 = 0. Together with the theorem, this gives an exact minimum of zero on the unit Frobenius sphere after normalizing C. [Fu, Gao and Park](https://arxiv.org/html/2607.21367v3), [Fraser et al.](https://arxiv.org/html/2607.24309), [Song and Chen](https://arxiv.org/abs/2607.23416), [Bharti, Gajjala and Haug](https://arxiv.org/abs/2607.24479)",
+    "remaining_obligation": "Problem 5 is settled by the cited preprints. The open catalogue PR #3903 already records the same state, copy count, theorem and conclusion, so this intake duplicates its scope. The merged PR #2428 and its archived report cover Problem 3, whose existence claim was settled by Rather, Burchardt, Bruzda, Rajchel-Mieldzio\u0107, Lakshminarayan and \u017byczkowski\u2019s golden AME(4,6) construction. PR #1693 covers the paper-level catalogue wording. Problem 4 asks for an NPT state undistillable at every finite copy count and requires a separate argument. [PR #3903](https://github.com/Okidoki9903/unsolved-science/pull/3903), [merged PR #2428](https://github.com/Okidoki9903/unsolved-science/pull/2428), [Rather et al.](https://arxiv.org/abs/2104.05122), [PR #1693](https://github.com/Okidoki9903/unsolved-science/pull/1693)",
+    "human_brief": "Two copies of this particular state cannot yield distillable entanglement. The physical constraint that changes the search is that Alice and Bob each have to filter their own systems down to two levels. A negative eigenvalue of the full partial transpose can point in a direction those filters cannot access. For a higher-copy test, search over vectors that obey the two-level constraint but can mix copies within each lab. The exact zero above gives a control for testing that calculation.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-05T06:02:22.074908+00:00"
+}
