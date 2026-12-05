@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21483",
+    "title": "Opinion Dynamics in Heterogeneous Networks: Convergence Conjectures and Theorems",
+    "source": "https://doi.org/10.1137/11082751x",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21483/jakeybakeypants-spec-audit-opinion-limit-and-graph.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Opinion Dynamics in Heterogeneous Networks: Convergence Conjectures and Theorems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21483] Distinguish opinion convergence from switching interaction graphs",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/961",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Mirtabatabaei and Bullo\u2019s Conjecture 2.1 asserts that for each of the SBC and SBI rules, every finite n \u2265 1, every fixed radius vector r \u2208 (0,\u221e)^n, and every initial opinion vector x(0) \u2208 \u211d^n, there exists x\u221e \u2208 \u211d^n with x(t) \u2192 x\u221e. At each integer time all agents synchronously replace their scalar opinions by the arithmetic mean of their neighbors, including themselves. The inclusive test is |x_i\u2212x_j| \u2264 r_i in SBC and |x_i\u2212x_j| \u2264 r_j in SBI. [Original paper, \u00a72](https://motion.me.ucsb.edu/pdf/2011f-mb.pdf)",
+    "significance": "The conjecture asks whether repeated local averaging guarantees an opinion limit when the interaction graph depends on the current opinions. Both update rules admit trajectories with persistent oscillations.",
+    "settlement_test": "For either rule, an admissible trajectory with two distinct subsequential limits refutes the universal assertion. A nonconstant exact periodic orbit suffices because the deterministic update repeats from the first exact return. For the six-agent replay, accept if x(10) equals x(0) and x(0) through x(9) are pairwise distinct.",
+    "aliases": "Existence of a limiting opinion vector, scalar heterogeneous Hegselmann\u2013Krause convergence, synchronized bounded confidence (SBC), synchronized bounded influence (SBI). The author preprint is arXiv:1103.2829v2 and the journal numbering is used here. [Author preprint](https://arxiv.org/abs/1103.2829)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://epubs.siam.org/doi/10.1137/11082751X\",\"https://motion.me.ucsb.edu/pdf/2011f-mb.pdf\",\"https://arxiv.org/abs/1010.2186\",\"https://arxiv.org/abs/1103.2829\",\"https://github.com/Okidoki9903/unsolved-science/pull/961\",\"https://github.com/Okidoki9903/unsolved-science/pull/961/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21483/jakeybakeypants-spec-audit-opinion-limit-and-graph.json\",\"https://arxiv.org/html/2610.03229\",\"https://arxiv.org/html/2610.20783\",\"https://arxiv.org/html/2610.37246\"]",
+    "proof_or_witness": "S. Rasoul Etesami and Behrouz Touri\u2019s Theorem 2 gives an SBC orbit of fundamental period 10. Its six scalar opinions and positive radii satisfy the original inclusive recipient-radius rule. The exact notebook replay returned `True False` for the published input and the perturbed control, respectively. [Etesami\u2013Touri, Theorem 2](https://arxiv.org/html/2610.20783#S2)\n\n```python\nfrom fractions import Fraction as Q\nr = tuple(map(Q, ('1/1000', '1/4', '59/100', '59/100', '1/4', '1/1000')))\ndef check(z):\n    x = (0, z, Q(2,5), Q(3,5), 1-z, 1)\n    seen = []\n    for _ in range(10):\n        seen.append(x)\n        rows = [[y for y in x if abs(y-a) <= b] for a, b in zip(x, r)]\n        x = tuple(sum(row, Q(0))/len(row) for row in rows)\n    return x == seen[0] and len(set(seen)) == 10\nz = Q(34576,248589)\nprint(check(z), check(z + Q(1,1000000)))\n```\n\nFor SBI, Peter Hegarty, Damiano Ognissanti, and Edvin Wedin\u2019s Theorem 2.1 gives 53 agents in five clusters with multiplicities (1,32,4,6,10), positive radii (9,5.3,3,7.2,9), and initial positions (\u22128.1,\u2212232/185,607/460,9.9,9.9). Each multiplicity counts ordinary agents sharing a position and radius, so the cluster averages implement the original inclusive sender-radius rule. The trajectory approaches a period-55 orbit, giving distinct subsequential limits. The exact replay above covers SBC. The SBI conclusion comes from the cited theorem. [Hegarty\u2013Ognissanti\u2013Wedin, Theorem 2.1](https://arxiv.org/html/2610.37246#S2)",
+    "remaining_obligation": "Conjecture 2.1 is resolved for both rules. Merged PR #961 credits Jakeybakeypants for replaying a seven-agent trajectory that converges while its graph switches forever. It audits Conjectures 2.2 and 2.3, which Hegarty, Ognissanti, and Wedin refuted for both rules. The report\u2019s open-status statement for 2.1 is superseded by the two nonconvergence preprints. Conjecture 2.4 is a separate probability comparison whose scope was outside the selected test. [Merged PR #961](https://github.com/Okidoki9903/unsolved-science/pull/961) [Graph switching and pseudostability counterexamples](https://arxiv.org/html/2610.03229)",
+    "human_brief": "Averaging keeps opinions inside their starting range, but a small move can switch whose opinions enter the next average. For this case I checked whether those switches bring the entire system back to its exact starting state. That distinguishes a repeating cycle from an oscillation that gradually dies out. The inputs and verified output are in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmp84yptvrn/work/Progress.txt). GitHub\u2019s repository-wide search was inaccessible, so submission coverage is limited to the located merged report.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-05T12:42:06.957890+00:00"
+}
