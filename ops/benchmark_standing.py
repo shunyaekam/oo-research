@@ -11,6 +11,7 @@ from lab import write
 
 URL = "https://unsolvedscience.org/data/leaderboard.json"
 HANDLE = "shunyaekam"
+POINT_TARGET = 250
 
 
 def standing(board):
@@ -33,13 +34,17 @@ def refresh(service):
     path = service / "benchmark-standing.json"
     old = json.loads(path.read_text()) if path.exists() else {}
     now = datetime.now(timezone.utc)
-    if "full_solutions" in old and old.get("cutoffs") and timedelta(0) <= now - datetime.fromisoformat(old["checked_at"]) < timedelta(hours=1):
+    if (old.get("point_target") == POINT_TARGET and "full_solutions" in old and old.get("cutoffs")
+            and timedelta(0) <= now - datetime.fromisoformat(old["checked_at"]) < timedelta(hours=1)):
         return old
     response = subprocess.check_output(["curl", "-fsSL", "--max-time", "12", URL], timeout=15)
     board = json.loads(response)
     state = standing(board)
     crossed = any((state["rank"] or 21) <= place < (old.get("rank") or 21) for place in (5, 10, 20))
-    if crossed and sys.platform == "darwin":
+    state["point_target"] = POINT_TARGET
+    state["points_remaining"] = max(POINT_TARGET - state["points"], 0)
+    reached_points = state["points"] >= POINT_TARGET and old.get("points", 0) < POINT_TARGET
+    if (crossed or reached_points) and sys.platform == "darwin":
         message = f'oo research reached #{state["rank"]} on Unsolved Science with {state["points"]} points.'
         subprocess.run(["osascript", "-e", f'display notification "{message}" with title "oo research"'],
                        check=True, timeout=5)
