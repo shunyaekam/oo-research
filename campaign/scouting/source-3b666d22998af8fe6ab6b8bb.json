@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21477",
+    "title": "The Weak Gravity Conjecture in three dimensions",
+    "source": "https://doi.org/10.1007/jhep10(2016)159",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "The Weak Gravity Conjecture in three dimensions",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (FORM-20163, FORM-20394, FORM-20707, FORM-20978, FORM-21168 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3577",
+          "state": "open"
+        },
+        {
+          "title": "spec audit: separate total charge from sector residue (PHYS-21477)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2191",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21477, Question 1, narrows the open issue at the end of \u00a76.2 of Montero, Shiu and Soler to the spinless threshold in Eq. (4.11). Fix an integer level N > 1. For every parity-symmetric, modular-invariant CFT\u2082 with a weakly coupled semiclassical AdS\u2083 dual and compact U(1) currents of level N on each side, assume the paired charge Q is integrally normalized and its residue modulo N is distinguishable by an Aharonov\u2013Bohm probe in the full bulk theory. For every total charge Q in that charge lattice with Q mod N \u2260 0, must there exist a spinless state in the paired charge sector with h = h\u0304 and h + h\u0304 \u2212 Q\u00b2/N < c/12? Here c is the central charge on each side and the weights are unshifted. The spinless restriction and strict inequality are intake choices that make the paper\u2019s open-ended question decidable. [Original paper, \u00a7\u00a74.2, 5.2 and 6.2](https://www.osti.gov/servlets/purl/1533258#page=1)",
+    "significance": "The question asks whether a BTZ black hole carrying a measurable nonzero residue has a lighter spinless state available at the same conserved charge. The vacuum spectral-flow theorem gives such states at Q = nN, all of which have zero residue. [Montero, Shiu and Soler, Eqs. (5.2)\u2013(5.3) and Appendix B](https://www.osti.gov/servlets/purl/1533258#page=1)",
+    "settlement_test": "Prove the strict bound at each specified total Q for every theory satisfying the hypotheses, or exhibit one such theory and one nonzero residue with a certified spinless reduced gap at or above c/12. A counterexample must establish both the full-theory probe phase and a lower bound over the entire exact-charge spinless spectrum. If using spectral flow to reduce the search to one representative per residue, first verify that it preserves the paired spinless sector and the reduced dimension. Use Q\u00b2/N in the comparison and use Q mod N to label the probe phase.",
+    "aliases": "AdS\u2083/CFT\u2082 Weak Gravity Conjecture, spectral-flow or sublattice WGC for the proved zero-residue case, and lattice WGC in nonzero \u2124_N sectors or discrete-charge WGC for the proposed extension.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://link.springer.com/article/10.1007/JHEP10%282016%29159\",\"https://www.osti.gov/servlets/purl/1533258#page=1\",\"https://arxiv.org/abs/1606.08438\",\"https://arxiv.org/abs/1603.09745\",\"https://link.springer.com/article/10.1007/JHEP08%282017%29025\",\"https://arxiv.org/html/1905.06956\",\"https://arxiv.org/html/1904.04833\",\"https://arxiv.org/html/2101.08343\",\"https://github.com/Okidoki9903/unsolved-science/pull/2191\",\"https://github.com/Okidoki9903/unsolved-science/pull/2191/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/3577/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/c0cb20f/submissions/solutions/PHYS-21477/jakeybakeypants-spec-audit-phys-21477-charge-sector-quantifier-gap.json\"]",
+    "proof_or_witness": "Question 2, settled control. Does compactness plus modular invariance alone force every residue to have a state below the reduced BTZ mass threshold? Montero, Shiu and Soler answer no in \u00a76.2. Their two-self-dual-boson example has c = c\u0304 = 2. Set the alignment parameter to 3, so the integer-normalized chiral level is 40. Write q = 2Q for the integer-normalized charge of Eq. (6.21). In the residue q = 5 mod 40, dist(3q/10, \u2124) = 1/2 for every lift, so Eq. (6.21) gives h \u2212 q\u00b2/80 \u2265 5/16. The right weight is nonnegative, hence the reduced sum is at least 5/16 > (c+c\u0304)/24 = 1/6. This exact replay concerns the paper\u2019s chiral lattice model. The orthogonal current cancels the bulk probe phase, which excludes this model from Question 1. Separately, the authors prove in \u00a75.2 and Appendix B that integer spectral flow of the vacuum gives paired states with Q = nN and h = h\u0304 = n\u00b2N/2 for every integer n in the parity-symmetric setup. [Original model and theorem](https://www.osti.gov/servlets/purl/1533258#page=1)",
+    "remaining_obligation": "No exact resolution of Question 1 surfaced. Benjamin, Dyer, Fitzpatrick and Kachru bound the existence of a charged operator without prescribing its residue. Heidenreich, Reece and Rudelius establish a sublattice result for perturbative string spectra, and Aalsma, Cole and Shiu relate light and heavy superextremal string states through worldsheet modular invariance. Lin and Shao derive anomaly-dependent bounds on ordinary charged dimensions and defect gaps, which supply neither the fixed-total-charge reduced BTZ inequality nor its full bulk probe hypothesis. [Charged-state bound](https://arxiv.org/abs/1603.09745), [Sublattice paper](https://link.springer.com/article/10.1007/JHEP08%282017%29025), [String modular invariance](https://arxiv.org/html/1905.06956), [Discrete-symmetry bounds](https://arxiv.org/html/1904.04833), [Later \u2124_N bounds, Appendix B](https://arxiv.org/html/2101.08343). Jakeybakeypants\u2019s closed #2191 uses synthetic records to expose errors from substituting residue for total charge. The open #3577 report uses a toy charge-to-mass spectrum to distinguish existential and primitive-charge checks. Both are specification audits. The merged-only search and direct upstream path were inaccessible, so merged coverage remains unverified. [Closed audit](https://github.com/Okidoki9903/unsolved-science/pull/2191/files), [Bundled audit report](https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/c0cb20f/submissions/solutions/PHYS-21477/jakeybakeypants-spec-audit-phys-21477-charge-sector-quantifier-gap.json)",
+    "human_brief": "Before computing the lightest charged state, ask what happens when a real probe circles the black hole. A second gauge field can cancel the phase from the first. If that happens, even an exact spectrum with a large gap misses the case where an observer can tell which discrete charge the black hole carries.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-05T05:27:03.456137+00:00"
+}
