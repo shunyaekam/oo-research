@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "PHYS-21482",
+    "title": "A Tower Weak Gravity Conjecture from Infrared Consistency",
+    "source": "https://doi.org/10.1002/prop.201800020",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21482/davegoldblatt-zero-mode-positivity-spin-threshold.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "A Tower Weak Gravity Conjecture from Infrared Consistency",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21482] Spec audit",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3651",
+          "state": "open"
+        },
+        {
+          "title": "15 humanities and physical-science contributions (PHYS-20409 through ASTR-10011)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1892",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21482. I selected the open calculation in Andriolo, Junghans, Noumi and Shiu \u00a74.2, Eq. (4.32). In their one-loop 4D Einstein\u2013Maxwell EFT with one minimally coupled charged Dirac fermion, compactified on a circle with periodic fermions and the radion and Wilson-line zero modes stabilized at zero, does the matched pure graviphoton inequality hold at leading order throughout the small-mr regime of Eq. (4.17)? Impose the paper\u2019s benchmark \u03b3\u2081=0 at the matching cutoff \u039b, retain a nonzero KK level below \u039b, and take mr log(r\u039b) \u226a 1 when r\u039b is large. The quantifier is every admissible radius and cutoff in this benchmark, with a common matching prescription. This is a question about one coefficient in the compactified EFT. [Original paper](https://arxiv.org/pdf/1802.04287#page=1)",
+    "significance": "The fermion passes the leading mixed-channel test, Eq. (4.34), and its ordinary-photon channel has a charge threshold. The pure graviphoton channel is independent of the ordinary electric charge in Eq. (4.32), so increasing that charge cannot repair a negative coefficient there. [Original paper](https://arxiv.org/abs/1802.04287)",
+    "settlement_test": "Match the contribution of the nonzero KK photon and graviton modes to the pure graviphoton four-point coefficient in Eq. (4.24), with the same regulator and local-term convention used for \u03b3\u2081. In Table 2 units the Dirac matter contribution to Eq. (4.32) is 2(\u22127/8)+59/2=111/4. The decisive leading-order comparison is whether the combined photon and graviton contribution 2(\u03bb\u0303\u2081+\u03bb\u0302\u2081)+\u03bb\u0303\u2082+\u03bb\u0302\u2082 is at least \u2212111/4. A strict sign settles the inequality in the controlled asymptotic regime. Exact cancellation calls for the first nonzero term of Eq. (4.24). [Original paper](https://arxiv.org/pdf/1802.04287#page=1)",
+    "aliases": "Tower Weak Gravity Conjecture (TWGC), infrared-consistency derivation, and KK graviphoton positivity. The convex-hull WGC and the sublattice WGC are related formulations. Cota, Mininno, Weigand and Wiesner\u2019s Minimal WGC is a later proposal about the range of valid circle reductions. The original arXiv record lists v1, alongside the journal version. [Version history](https://arxiv.org/abs/1802.04287v1) [Sublattice WGC](https://arxiv.org/abs/1606.08437) [Minimal WGC](https://link.springer.com/article/10.1007/JHEP05%282024%29285)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1802.04287\",\"https://arxiv.org/abs/1802.04287v1\",\"https://arxiv.org/pdf/1802.04287#page=1\",\"https://onlinelibrary.wiley.com/doi/full/10.1002/prop.201800020\",\"https://github.com/Okidoki9903/unsolved-science/pull/3651\",\"https://github.com/Okidoki9903/unsolved-science/pull/1892\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21482/davegoldblatt-zero-mode-positivity-spin-threshold.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21482/artifacts/davegoldblatt-zero-mode-positivity-spin-threshold/evidence.md\",\"https://arxiv.org/abs/1606.08437\",\"https://arxiv.org/abs/1902.03250\",\"https://arxiv.org/abs/2007.12667\",\"https://arxiv.org/abs/2012.05798\",\"https://link.springer.com/article/10.1007/JHEP05%282024%29285\"]",
+    "proof_or_witness": "Merged PR #1892 credits davegoldblatt with the leading zero-mode check in Eqs. (4.33)\u2013(4.35). At t=z\u2080\u2082\u00b2=1/2, the fermion polynomial 16t\u00b2\u22128t vanishes and the scalar polynomial 7t\u00b2+4t equals 15/4. Open PR #3651 flags that the catalogue entry supplies a paper title without a question. The smallest extension I could settle is the finite KK sum in Eq. (4.25) at \u03b3\u2082=0. For any retained finite spectrum containing the zero mode and at least one nonzero mode, put a\u2099=m\u00b2/(m\u00b2+n\u00b2/r\u00b2). By Eq. (4.22), z\u2099\u2082\u00b2=t a\u2099 and 1/m\u2099=a\u2099\u00b9\u141f\u00b2/m. In Table 2 units the sum is (8t/m)(2t \u03a3a\u2099\u2075\u141f\u00b2\u2212\u03a3a\u2099\u00b3\u141f\u00b2). For t>0 it is nonnegative exactly when t\u2265\u03a3a\u2099\u00b3\u141f\u00b2/(2\u03a3a\u2099\u2075\u141f\u00b2)>1/2. At t=1/2 each nonzero level contributes strictly negatively because 0<a\u2099<1. This is an exact witness for the cutoff-truncated, one-loop ordinary-photon inequality with \u03b3\u2082 fixed to zero. [Merged report](https://github.com/Okidoki9903/unsolved-science/pull/1892) [Open audit](https://github.com/Okidoki9903/unsolved-science/pull/3651) [Original paper](https://arxiv.org/pdf/1802.04287#page=1)",
+    "remaining_obligation": "Determine the matched photon-plus-graviton coefficient for Eq. (4.32). I found no later theorem that supplies it under these hypotheses. Bellazzini, Lewandowski and Serra subtract KK contributions in a dispersion relation aimed at four-dimensional Einstein\u2013Maxwell bounds and corrected black-hole extremality. Applying that result here would require matching their subtraction to \u03b3\u2081 and to the pure graviphoton observable. Alberte, de Rham, Jaitly and Tolley challenge the general pole-subtraction premise and derive a conditional QED cutoff bound. Cota, Mininno, Weigand and Wiesner give evidence that a minimum physical radius can restrict which compactifications exist. Their result bears on the allowed radii in the quantifier. [Bellazzini et al.](https://arxiv.org/abs/1902.03250) [Massless spin-2 pole](https://arxiv.org/abs/2007.12667) [QED bounds](https://arxiv.org/abs/2012.05798) [Minimal WGC](https://link.springer.com/article/10.1007/JHEP05%282024%29285)",
+    "human_brief": "Momentum around the circle acts like charge for the graviphoton. Even the photon and graviton carry that charge when they have nonzero circle momentum. That tells us where to look next. Compute those two loop contributions before scanning the fermion\u2019s ordinary charge, since that scan cannot change the leading pure graviphoton test.",
+    "evidence_kind": "new_claim"
+  },
+  "completed_at": "2026-12-05T10:19:54.475003+00:00"
+}
