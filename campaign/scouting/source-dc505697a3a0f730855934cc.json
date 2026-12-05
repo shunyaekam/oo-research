@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21479",
+    "title": "The Weak Gravity Conjecture and emergence from an ultraviolet cutoff",
+    "source": "https://doi.org/10.1140/epjc/s10052-018-5811-3",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "The Weak Gravity Conjecture and emergence from an ultraviolet cutoff",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21479] Spec audit",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3726",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit(PHYS-21479): WGC-UV-cutoff paper graded as unpinned formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2580",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21479, \u00a76.3, the question following Eq. (6.31). Can controlled Higgsing in UV-complete quantum gravity make the minimum sublattice index parametrically large? I pinned the paper\u2019s rank-two example as follows. Fix D>4 and \u03b5=1/4. Does there exist a sequence of UV-complete theories with compact U(1)\u00d7U(1), a uniformly bounded UV sublattice index, and a controlled Higgs condensate of primitive charge (1,\u2212P), with P\u2192\u221e and the broken-vector mass parametrically below the quantum-gravity cutoff, for which the surviving U(1) has finite k\u03b5\u2192\u221e? Here k\u03b5 is the least positive k such that for every nonzero integer n there is a single particle or resonance of charge nk, in primitive IR charge units, with m\u00b2\u2264(1+\u03b5\u00b2)m_ext\u00b2(nk).",
+    "significance": "The index enters the IR species-cutoff estimate in Eq. (6.30). The paper already derives an index-one cutoff estimate under additional hypotheses in Eqs. (6.36)\u2013(6.41), even when the projected tower has a large index. The selected question concerns which charges actually have near-extremal particles.",
+    "settlement_test": "An affirmative result requires an explicit controlled sequence with a finite qualifying sublattice in every member and, for every proposed bound K, members in which each k\u2264K has at least one multiple without a qualifying particle or resonance in the full spectrum. A negative result requires a uniform bound on k\u03b5 under the stated hypotheses. The test must use the post-Higgsing extremality bound and the primitive IR charge lattice.",
+    "aliases": "Higgsing and sLWGC coarseness, post-Higgsing superextremal sublattice index, and large-k sublattice Weak Gravity Conjecture. Coarseness equals index for the surviving rank-one lattice.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1712.01868v1\",\"https://arxiv.org/abs/1712.01868\",\"https://link.springer.com/article/10.1140/epjc/s10052-018-5811-3\",\"https://github.com/Okidoki9903/unsolved-science/pull/3726\",\"https://github.com/Okidoki9903/unsolved-science/pull/2580\",\"https://github.com/Okidoki9903/unsolved-science/pull/2580/files\",\"https://arxiv.org/abs/1608.06951\",\"https://link.springer.com/article/10.1007/JHEP05(2025)102\",\"https://arxiv.org/abs/2502.14951\",\"https://arxiv.org/html/2603.04494v1\"]",
+    "proof_or_witness": "Projected-tower control, credited to Heidenreich, Reece and Rudelius, \u00a76.3, Eq. (6.29). For equal couplings and \u03b5=0, the required integer is PQ/(P\u00b2+1). Coprimality gives exact tower index P\u00b2+1. At fixed \u03b5=1/4 and P\u22654, every Q\u2208P\u2124 passes with q_A=Q/P. For any integer 1\u2264k\u2264P/4, Q=k\u230aP/(2k)\u230b lies in [P/4,P/2], where the whole admissible interval lies in (0,1). Thus P/4<k\u03b5\u2264P for that tower. Notebook replay at P=8 used Q=(1,8,65,130) and \u03b5=a/8 for a=0,1. The runnable integer predicate is `lambda a,q: ((64-a)*q+519)//520 <= ((64+a)*q)//520`. The two rows are (False, False, True, True) and (False, True, True, True). Q=1 is the failing control. The calculation and its scope are recorded in Progress.txt. [Original paper](https://link.springer.com/article/10.1140/epjc/s10052-018-5811-3)",
+    "remaining_obligation": "The projected spectrum leaves open whether other states fill its missing charges in a UV completion. Craig\u2019s EFT examples establish Higgsing loopholes. Heidenreich and Lotito prove the strict sLWGC for perturbative bosonic strings in D\u22656, supplying a finite sublattice in that class while leaving its minimum index along the proposed Higgs sequence undetermined. Etheredge et al. establish finite-index violations of the full lattice condition in explicit examples, and Reece and Rudelius still ask how large coarseness can be in \u00a76. The two catalogue submissions audit the missing target at paper level. #2580 was closed without merge and #3726 was open. No matching merged scientific report could be verified because the direct merged search and repository submission directory were inaccessible. [Craig](https://arxiv.org/abs/1608.06951) [Heidenreich and Lotito](https://link.springer.com/article/10.1007/JHEP05(2025)102) [Etheredge et al.](https://arxiv.org/abs/2502.14951) [Reece and Rudelius](https://arxiv.org/html/2603.04494v1) [Closed audit](https://github.com/Okidoki9903/unsolved-science/pull/2580) [Open audit](https://github.com/Okidoki9903/unsolved-science/pull/3726)",
+    "human_brief": "A large Higgs charge can leave many charges without a light particle in the projected tower. In known string examples, gaps in the electric spectrum come with fractionally charged monopoles tied to flux tubes. That suggests looking for the flux tubes in a candidate compactification and checking whether they become light as P grows. Their appearance could change which particles and charge units belong in the low-energy calculation. [Etheredge et al.](https://arxiv.org/abs/2502.14951)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-05T07:07:30.964249+00:00"
+}
