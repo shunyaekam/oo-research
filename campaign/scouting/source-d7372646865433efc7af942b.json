@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "PHYS-21486",
+    "title": "Cobordism conjecture, anomalies, and the String Lamppost Principle",
+    "source": "https://doi.org/10.1007/jhep01(2021)063",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21486/davegoldblatt-rank-mod8-nine-dimensions-enumeration.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Cobordism conjecture, anomalies, and the String Lamppost Principle",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21486] Spec audit",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3650",
+          "state": "open"
+        },
+        {
+          "title": "15 humanities and physical-science contributions (PHYS-20409 through ASTR-10011)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1892",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21486, Question 1 (formulated for intake from Montero\u2013Vafa \u00a72.3 and Table 3). Does there exist at least one consistent string or M-theory vacuum in seven noncompact dimensions with 16 real supercharges and matter gauge rank r = 1, excluding the three graviphotons from the rank count? Table 3 marks this case as allowed by the paper\u2019s constraints with no construction listed. The catalogue gives the paper title, so the question number is assigned here. [Montero\u2013Vafa, published paper](https://inspirehep.net/files/a009d567df35ab0463ccbac2dd280e55#page=1)",
+    "significance": "Rank 1 is the smallest seven-dimensional candidate left by the odd-rank condition and the ceiling r \u2264 19. Establishing its realization fills one cell of Table 3. Exhaustiveness of the seven-dimensional string landscape is a separate question with a universal quantifier.",
+    "settlement_test": "One explicit compactification with seven noncompact dimensions, 16 real supercharges, and one matter vector at a generic point suffices for a positive answer. A negative answer would require excluding every compactification satisfying those hypotheses. For the published frozen-K3 description, check that the frozen factors remove 18 of the 19 matter ranks and that the three local discrete fluxes sum to zero modulo one.",
+    "aliases": "Seven-dimensional rank-one half-maximal vacuum, 7d N = 1 rank-one string vacuum, the order-three F-theory quotient, and the frozen 3E6 component. String universality and the String Lamppost Principle refer to the broader classification question.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://inspirehep.net/files/a009d567df35ab0463ccbac2dd280e55#page=1\",\"https://arxiv.org/pdf/2008.11729\",\"https://github.com/Okidoki9903/unsolved-science/pull/3650\",\"https://github.com/Okidoki9903/unsolved-science/pull/1892\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21486/davegoldblatt-rank-mod8-nine-dimensions-enumeration.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21486/artifacts/davegoldblatt-rank-mod8-nine-dimensions-enumeration/evidence.md\",\"https://arxiv.org/pdf/hep-th/0103170\",\"https://arxiv.org/pdf/2110.10157\",\"https://arxiv.org/pdf/2209.03451\",\"https://arxiv.org/pdf/2209.03361\",\"https://link.springer.com/content/pdf/10.1007/JHEP07%282026%29249.pdf#page=3\"]",
+    "proof_or_witness": "Credit de Boer, Dijkgraaf, Hori, Keurentjes, Morgan, Morrison, and Sethi. Their \u00a74.3 and Table 13 construct the order-three F-theory vacuum on (T\u2074 \u00d7 S\u00b9)/\u2124\u2083 in seven dimensions with 16 supercharges. Table 15 identifies the corresponding frozen-K3 description with three E\u2086 singularities. Bedroya, Hamada, Montero, and Vafa \u00a73.3, Table 6 explicitly records this construction at rank 1. Parra De Freitas \u00a73.2 revisits the frozen 3E\u2086 case and distinguishes two components at the same rank. [Triples, Fluxes, and Strings](https://arxiv.org/pdf/hep-th/0103170) \u00b7 [Compactness of Brane Moduli](https://arxiv.org/pdf/2110.10157) \u00b7 [Frozen Singularities](https://arxiv.org/pdf/2209.03451)\n\nThe notebook\u2019s exact Python check ran successfully. Replay with `from fractions import Fraction as F` followed by `print(19 - sum((6, 6, 6)), sum([F(1, 3)] * 3) % 1, sum([F(1, 3), F(1, 3), F(2, 3)]) % 1)`. Output `1 0 1/3` confirms the rank and total-flux conditions for the published witness. Changing the last flux to 2/3 fails the total-flux condition. The calculation verifies those two conditions on the construction supplied by the literature. [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpn4n3eo5d/work/Progress.txt)",
+    "remaining_obligation": "Question 1 is settled by the prior construction. A universal seven-dimensional classification would require deriving why every consistent theory falls into the allowed components. Bedroya et al. \u00a73.3 identifies the independent classification of the relevant three-dimensional N = 4 probe theories as a step toward that result. [Compactness of Brane Moduli](https://arxiv.org/pdf/2110.10157)",
+    "human_brief": "Dave Goldblatt\u2019s merged PR #1892 gets rank 1 onto the candidate list. StartupBros\u2019 open PR #3650 identifies the missing catalogue question. The physical clue is that discrete flux can freeze a singularity and remove gauge fields that the geometry alone would suggest. That points to checking the flux and counting the surviving fields in a concrete compactification. The published order-three quotient already supplies that example. The web-access skill file was inaccessible in this workspace, so I consulted the primary sources directly. [Merged report](https://github.com/Okidoki9903/unsolved-science/pull/1892) \u00b7 [Open spec audit](https://github.com/Okidoki9903/unsolved-science/pull/3650) \u00b7 [Published construction](https://arxiv.org/pdf/hep-th/0103170)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-05T22:59:23.115546+00:00"
+}

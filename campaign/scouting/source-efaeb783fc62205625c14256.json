@@ -1,0 +1,54 @@
+{
+  "lead": {
+    "id": "ARXP-30049",
+    "title": "Twin-Field Quantum Key Distribution: Protocols, Security, and Open Problems",
+    "source": "http://arxiv.org/abs/2510.26320v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30049/jakeybakeypants-spec-audit-tfqkd-plob-baseline.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Twin-Field Quantum Key Distribution: Protocols, Security, and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "local_handoff": [
+      {
+        "kind": "spec_audit",
+        "source": "https://github.com/Okidoki9903/unsolved-science/pull/3921",
+        "scope": "[ARXP-30049] Specify optical mode accounting for paired TF-QKD uses",
+        "next_open_questions": "Compare the precise claim in this existing submission before taking up a different subquestion."
+      }
+    ],
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30049] Specify optical mode accounting for paired TF-QKD uses",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3921",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30049] Spec audit: TF-QKD benchmark vs PLOB bound",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/445",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30049, \u00a7VI-B, Eq. (5). For every integer M \u2265 2, suppose Alice and Bob independently draw uniform phases on [0, 2\u03c0), retain rounds where both phases fall in the same one of M equal slices, and use an ideal balanced interferometer in the single-photon sector with equal arriving amplitudes. Is the intrinsic wrong-port probability (1 \u2212 sin \u0394/\u0394)/2, where \u0394 = 2\u03c0/M? This is a precise reading of the survey\u2019s numbered equation. Its \u00a7XII lists broader research directions. The arXiv record showed only v1. [Survey](https://arxiv.org/html/2510.26320v1) \u00b7 [Version record](https://arxiv.org/abs/2510.26320)",
+    "significance": "Phase slicing trades a higher probability of keeping a round against more interference errors. The phase distribution used to compute that error can therefore affect comparisons between slice widths.",
+    "settlement_test": "Derive the conditional distribution of the phase difference from the actual sifting rule and average the ideal wrong-port probability sin\u00b2(t/2) against it. Equality for every M would establish the formula under these hypotheses. One admissible M with strict inequality refutes it. Uniformly sampling the mismatch itself on [0, \u0394] is the equality control.",
+    "aliases": "Intrinsic QBER from phase slicing, phase-sifting error, and intrinsic phase misalignment. Phase-matching QKD (PM-QKD) uses related phase-sifting rules. Ma, Zeng and Zhou also describe offset compensation and opposite-slice acceptance with a bit flip. [PM-QKD](https://arxiv.org/pdf/1805.05538)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://arxiv.org/html/2510.26320v1\",\"https://arxiv.org/abs/2510.26320\",\"https://github.com/Okidoki9903/unsolved-science/pull/445\",\"https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30049/jakeybakeypants-spec-audit-tfqkd-plob-baseline.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/3921\",\"https://github.com/Okidoki9903/unsolved-science/pull/3921/files\",\"https://www.nature.com/articles/ncomms15043\",\"https://arxiv.org/pdf/1905.12674\",\"https://arxiv.org/pdf/1811.06826\",\"https://arxiv.org/pdf/1805.05538\",\"https://link.springer.com/article/10.1007/s44214-023-00039-9\",\"https://arxiv.org/html/2503.17744\"]",
+    "proof_or_witness": "Given a common slice, shift its lower endpoint to zero. The phases U and V are independent uniform variables on [0, \u0394]. Thus U\u2212V has density (\u0394\u2212|t|)/\u0394\u00b2 on [\u2212\u0394, \u0394], and E[cos(U\u2212V)] = |E[exp(iU)]|\u00b2 = 2(1\u2212cos \u0394)/\u0394\u00b2. The exact wrong-port probability is 1/2\u2212(1\u2212cos \u0394)/\u0394\u00b2. At M=2 it is 1/2\u22122/\u03c0\u00b2 < 36/121 < 1/2, while Eq. (5) gives 1/2. Lucamarini, Yuan, Dynes and Shields already give the printed expression in Eq. (1), by averaging over a uniform mismatch. That average is the control. The witness concerns the independent-phase, same-slice, ideal single-photon model. Reproduce the decisive inequality with `from fractions import Fraction as F; h = F(1,2); b = h - 2/F(22,7)**2; print(b, b < h, h == F(1,2))`. Expected output is `36/121 True True`. Python was unavailable in the workspace shell, so I replayed the rational comparison with JavaScript BigInt and recorded it in Progress.txt. [Original TF-QKD, Eq. (1)](https://arxiv.org/pdf/1811.06826)",
+    "remaining_obligation": "The numbered check is settled under the stated hypotheses. The paper-level lead still needs a precise unresolved claim for shortlisting. Jakeybakeypants\u2019s merged #445 defines a separate finite-key benchmark at 300, 500 and 800 km. Shunyaekam\u2019s open #3921 checks the conversion from paired rounds to transmitted modes. The direct capacity is due to Pirandola, Laurenza, Ottaviani and Banchi. Pirandola\u2019s Theorem 3 and Eq. (108) give the weaker-arm capacity for the unrestricted pure-loss chain, which supplies the upper bound used in #3921. The 1002 km finite-key experiment reports rates per pulse pair under its own conditions. Li et al.\u2019s 14.2 km terrestrial free-space experiment advances \u00a7XII-A, whose satellite\u2013ground milestone has different propagation and motion conditions. These sources supply prior results for those specific settings. [Merged #445](https://github.com/Okidoki9903/unsolved-science/pull/445) \u00b7 [Open #3921](https://github.com/Okidoki9903/unsolved-science/pull/3921/files) \u00b7 [PLOB](https://www.nature.com/articles/ncomms15043) \u00b7 [Network theorem](https://arxiv.org/pdf/1905.12674) \u00b7 [Finite-key experiment](https://link.springer.com/article/10.1007/s44214-023-00039-9) \u00b7 [Free-space experiment](https://arxiv.org/html/2503.17744)",
+    "human_brief": "Two random phases in the same slice have many ways to land close together. To land nearly a full slice apart, each has to be near a different edge. That makes large mismatches rarer. For an experimental check, use the phase differences from the rounds that actually survive sifting, since detector selection can change their distribution.",
+    "evidence_kind": "new_claim"
+  },
+  "completed_at": "2026-12-05T22:59:25.729598+00:00"
+}

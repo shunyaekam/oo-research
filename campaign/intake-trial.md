@@ -5,7 +5,7 @@ Enrollment runs from 2 December at 07:00 UTC through 16 December at 07:00 UTC (e
 | Arm | Distinct problems | Starts | Finished | Timed out | Median finished seconds | Fully metered starts | Measured input + output tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | web-only | 30 | 32 | 30 | 0 | 87.8 | 30 | 10,228,445 |
-| compute | 32 | 34 | 32 | 0 | 108.6 | 32 | 14,717,622 |
+| compute | 35 | 37 | 35 | 0 | 110.8 | 35 | 17,045,429 |
 
 ## Seven-day outcomes
 
@@ -14,7 +14,7 @@ Grade one outcome per problem, including failed starts. The primary endpoint is 
 | Arm | Still within seven days | Mature, awaiting judgment | Reproduced | Judged without reproduction | Mature yield if all missing fail |
 |---|---:|---:|---:|---:|---:|
 | web-only | 30 | 0 | 0 | 0 | — |
-| compute | 32 | 0 | 0 | 0 | — |
+| compute | 35 | 0 | 0 | 0 | — |
 
 ### Adjudication queue
 
@@ -50,8 +50,10 @@ Grade one outcome per problem, including failed starts. The primary endpoint is 
 - PHYS-21482 · web-only · [completed](method-runs/bab697f8b28d4079ad82863bc0e9e53c.json)
 - ARXP-30006 · compute · [completed](method-runs/a75a86cf959b4d1a9934c6a6e10843c6.json)
 - ARXP-30023 · compute · [completed](method-runs/e7e404d43fa9444ea070ab53e60b94ff.json)
+- ARXP-30025 · compute · [completed](method-runs/686df4de264640758156649e1d3ac3f7.json)
 - ARXP-30036 · compute · [completed](method-runs/c9246e5b7fa3445ab12fa8aae4a94938.json)
 - ARXP-30045 · compute · [completed](method-runs/b1eb57ab58e7453f97e751a4a1dfb5a5.json)
+- ARXP-30049 · compute · [completed](method-runs/59983468b0bb484cb5da7d6f72c7c1c1.json)
 - PHYS-20054 · compute · [completed](method-runs/f2a01fe102e6487a8b66ecf919df6151.json)
 - PHYS-20202 · compute · [failed](method-runs/9cff4e0aa17b4cfa94933d01100c61bf.json), [failed](method-runs/c8d9f695c4c34fcb896317bf3cd9ebcd.json), [completed](method-runs/77c1bf24bdaf4e5aab6440da263321ef.json)
 - PHYS-20263 · compute · [completed](method-runs/4454edef64f84f5da15d23d55c551bf9.json)
@@ -80,5 +82,6 @@ Grade one outcome per problem, including failed starts. The primary endpoint is 
 - PHYS-21479 · compute · [completed](method-runs/c5aa0e77546d4af7833ff9a1ee8100cc.json)
 - PHYS-21483 · compute · [completed](method-runs/1f6afb18242041f38302bcee626225f8.json)
 - PHYS-21485 · compute · [completed](method-runs/dcc87eae0f754232ad1bfae1ca973204.json)
+- PHYS-21486 · compute · [completed](method-runs/d21ad91cc345435092399b92f59863b0.json)
 
 Compare arms after the last follow-up on 23 December. Give absolute differences, sample size, missing judgments, token coverage, and the result with every missing judgment counted as a failure. The same problem appearing on different source lists can correlate observations. Small samples cannot establish a speedup.
