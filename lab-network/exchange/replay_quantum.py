@@ -6,12 +6,14 @@
 import asyncio
 import hashlib
 import json
+import os
 import secrets
 import socket
 import tempfile
 from collections import Counter
 from contextlib import closing
 from pathlib import Path
+from unittest.mock import patch
 
 import httpx
 import uvicorn
@@ -43,7 +45,8 @@ async def main():
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
             url = f"http://127.0.0.1:{sock.getsockname()[1]}/mcp"
-            host = uvicorn.Server(uvicorn.Config(build_app(path), log_level="error"))
+            with patch.dict(os.environ, {"OO_QUANTUM_PUBLIC_ORIGIN":"https://wallet.example.test:9443"}):
+                host = uvicorn.Server(uvicorn.Config(build_app(path), log_level="error"))
             task = asyncio.create_task(host.serve(sockets=[sock]))
             try:
                 while not host.started:
@@ -53,6 +56,26 @@ async def main():
                     await asyncio.sleep(.01)
                 async with httpx.AsyncClient() as anon:
                     assert (await anon.get(url)).status_code == 401
+                    origin = url.removesuffix("/mcp")
+                    portal = await anon.get(origin + "/pay")
+                    assert portal.status_code == 200 and "Research wallet" in portal.text
+                    assert portal.headers["cache-control"] == "no-store"
+                    for asset in ("wallet.js", "wallet.css"):
+                        assert (await anon.get(origin + "/" + asset)).status_code == 200
+                    assert (await anon.post(origin + "/pay")).status_code == 401
+                    headers = {"Authorization":"Bearer " + keys[0], "Host":"wallet.example.test:9443",
+                               "Origin":"https://wallet.example.test:9443", "Accept":"application/json, text/event-stream"}
+                    packet = {"jsonrpc":"2.0", "id":1, "method":"tools/call",
+                              "params":{"name":"research_balance", "arguments":{}}}
+                    with patch.dict(os.environ, {"OO_BILLING_MODE":"test","OO_BILLING_DB":str(path.parent/"wallet.sqlite")}):
+                        response = await anon.post(url, headers=headers, json=packet)
+                    assert response.status_code == 200, response.text
+                    result = response.json()["result"]
+                    assert not result.get("isError"), result
+                    balance = result.get("structuredContent") or json.loads(result["content"][0]["text"])
+                    assert balance["available_cents"] == 0 and balance["mode"] == "test"
+                    assert (await anon.post(url, headers={**headers,"Origin":"https://elsewhere.example"}, json=packet)).status_code == 403
+                    assert (await anon.post(url, headers={**headers,"Host":"elsewhere.example"}, json=packet)).status_code == 421
                 for i, key in enumerate(keys):
                     async with httpx.AsyncClient(headers={"Authorization": "Bearer " + key}) as http:
                         async with streamable_http_client(url, http_client=http) as (r, w, _), ClientSession(r,w) as client:
@@ -80,7 +103,7 @@ async def main():
             finally:
                 host.should_exit = True
                 await task
-    print("Verified all shots, receipt digest, HTTP authentication, buyer isolation and order retry.")
+    print("Verified all shots, receipt digest, HTTP authentication, buyer isolation, exact proxy origin, browser wallet assets and order retry.")
 
 
 if __name__ == "__main__":

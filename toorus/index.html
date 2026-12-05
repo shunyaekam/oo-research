@@ -3,48 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>toorus · Physical evidence for science agents</title>
-<meta name="description" content="Give your science agent one URL to retrieve physical observations, check a published experiment, or compare measurement prices.">
-<meta property="og:title" content="toorus · Physical evidence for science agents">
-<meta property="og:description" content="Read https://research.shunyaekam.com/toorus/start.txt and apply it to your current science problem.">
+<title>Toorus · Measurements for science agents</title>
+<meta name="description" content="Give your agent one link to find physical measurements, check a result and plan a new experiment within budget.">
+<meta property="og:title" content="Toorus · Give your agent real measurements">
+<meta property="og:description" content="Bring a question. Your agent returns the reading, the source and a check you can repeat.">
 <meta property="og:url" content="https://research.shunyaekam.com/toorus/">
-<meta name="twitter:card" content="summary">
 <link rel="alternate" type="text/plain" title="Agent instructions" href="start.txt">
-<style>
-:root{color-scheme:light;--ink:#172620;--muted:#465c52;--green:#12543a;--line:#bacac1}
-*{box-sizing:border-box}body{margin:0;background:#f6f7f0;color:var(--ink);font:1rem/1.52 "DM Sans",system-ui,sans-serif}main,header,footer{width:min(55rem,calc(100% - 2.5rem));margin:auto}header{padding:1.3rem 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}header b{font-size:1.65rem;letter-spacing:-.075em}a{color:var(--green);text-underline-offset:.2em}main{padding:clamp(2.5rem,7vw,6rem) 0 3rem}h1{font:500 clamp(2.8rem,8vw,5.5rem)/.99 "Instrument Serif",Georgia,serif;letter-spacing:-.052em;max-width:14ch;margin:0}p{max-width:66ch;color:var(--muted)}.intro{font-size:1.15rem;max-width:54ch}section{margin-top:2.6rem}h2{font-size:1.12rem}blockquote{margin:0;padding:1.1rem 1.25rem;background:#e4ede4;border-left:3px solid var(--green);overflow-wrap:anywhere}button{background:var(--green);color:white;border:0;border-radius:.35rem;padding:.7rem 1rem;margin-top:.75rem;font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #936000;outline-offset:4px}ul{padding-left:1.2rem}li{margin:.6rem 0}footer{padding:1.2rem 0 2rem;border-top:1px solid var(--line);font-size:.9rem}
-details{margin:2rem 0}summary{cursor:pointer;color:var(--green)}section{margin-top:1.5rem}h1{max-width:16ch}button{font-weight:600}#handoff{font-size:.95rem;overflow-wrap:anywhere}#receipts{margin:1rem 0}#receipts details{border-top:1px solid var(--line);margin:0;padding:.7rem 0}#receipts summary{font-weight:600}#receipts p{margin-bottom:.35rem}</style></head>
-<body><header><b>toorus</b><a href="labs.html">Browse labs</a></header>
-<main><h1>Give your agent real measurements.</h1>
-<p class="intro">Send your agent one link and your questions. Get back the measured values, the sources and what each result tells you.</p>
-<button id="copy" hidden>Copy agent link</button> <span id="status" role="status"></span>
-<p id="handoff"><a href="https://research.shunyaekam.com/toorus/start.txt">https://research.shunyaekam.com/toorus/start.txt</a></p>
-<p>Start free with public data. New experiments on physical samples are at the quote stage.</p>
-<section aria-labelledby="examples"><h2 id="examples">What comes back?</h2>
-<p>Four questions from one agent run. Open a result to see the question and its source.</p>
-<div id="receipts"></div><a href="experiments/cross-field/receipts.json">Read the four evidence records</a>
+<link rel="icon" href="../site/assets/oo-mark.png?v=torus">
+<link rel="stylesheet" href="../site/discoveries.css?v=white-view">
+<link rel="stylesheet" href="../site/flowly.css?v=edition3">
+<link rel="stylesheet" href="../site/navigation.css?v=glass2">
+<link rel="stylesheet" href="../site/gallery.css?v=gallery3">
+<link rel="stylesheet" href="storefront.css">
+<script defer src="../site/navigation.js?v=metrics"></script>
+<script defer src="../site/flowly.js"></script>
+<script defer src="storefront.js"></script>
+<script defer src="examples.js"></script>
+</head>
+<body class="storefront">
+<header class="lab-header">
+<a class="lab-mark" href="../" aria-label="oo research home"><img src="../site/assets/torus.png" width="42" height="42" alt=""></a>
+<nav aria-label="Toorus"><a href="coverage.html">Coverage</a><a href="pricing.html">Pricing</a></nav>
+</header>
+<main id="discoveries">
+<section class="result product-result" aria-labelledby="title">
+<div class="description">
+<p class="field">Toorus · Research tools</p>
+<h1 id="title">Give your agent real measurements.</h1>
+<p class="claim">Send your agent a question and one link. It can find a physical reading, check it against your question and return the source. Public data is free.</p>
+<div class="paper-links"><button hidden class="source" type="button" id="copy">Copy agent link</button><a class="record" href="https://research.shunyaekam.com/toorus/start.txt" id="agent-link">Open agent instructions</a></div>
+<p id="copy-status" class="feedback" role="status"></p>
+</div>
+<figure class="reading" aria-labelledby="summit-label">
+<div class="reading-caption"><p class="field" id="summit-label">Summit · Infrared surface temperature</p><output id="temperature" for="time-index">−14.06 °C</output></div>
+<canvas id="trace" width="720" height="300" role="img" aria-label="Surface temperature on June 8, 2015. The first reading was minus 14.06 degrees Celsius at 10 a.m. local time."></canvas>
+<div class="trace-controls" hidden><label for="time-index">Local time <output id="local-time" for="time-index">10:00</output></label><input aria-label="Choose a reading by local time" id="time-index" type="range" min="0" max="27" step="1" value="0"></div>
+<figcaption>June 8, 2015 <a class="record" href="experiments/data-networks/arctic-receipt.json">Check the 10:00 reading</a></figcaption>
+</figure>
 </section>
-<section><h2>Where can my agent get data?</h2><p>Search field observations, satellite collections, environmental data and files published with research papers. <a href="data.html">Browse the data sources</a> or <a href="experiments/data-networks/arctic-receipt.json">see a checked Arctic temperature reading</a>.</p></section>
-<section><h2>Looking for a wet lab?</h2><p>Find Scientist.com, Science Exchange, Emerald Cloud Lab and other providers. <a href="labs.html?q=wet+lab">Browse wet labs</a></p></section>
-<details><summary>See experiments and evidence</summary><section><h2>Instrument data</h2><p>For a tide gauge, the agent receives a height, units, time, quality flags and a source. For a telescope, it can retrieve the original exposure file and its checksum. <a href="routes/observations.json">Find an observation source.</a> <a href="routes/experiment-verification.json">Run and verify an experiment.</a></p></section>
-<section><h2>Examples with independent checks</h2><p>For a <a href="problems/index.json">measurement-required problem</a>, the agent submits both its answer and the original instrument evidence. The verifier retrieves the source and repeats the measurement calculation. Try <a href="problems/kepler.json">Kepler transit depth</a> or <a href="problems/boston.json">a new Boston Harbor reading</a>.</p></section>
-<section><h2>First field result</h2><p>At Boston Harbor, the agent committed to 1.389 m before the gauge reading. The preliminary observation was 1.393 m. Its forecast missed by 4 mm. The astronomical tide prediction missed by 46 mm. <a href="experiments/first-round/index.json">Inspect the timestamp, raw reading and score.</a></p></section>
-<section><h2>What can it do now?</h2><ul>
-<li><a href="routes/endpoint-audit.json">See the live endpoint checks</a> for satellite catalogues, quantum devices and public telescope observations.</li>
-<li><a href="routes/battery-decision.json">Compare two fast-charging schedules</a> and check what a new battery lot would need to establish.</li>
-<li><a href="experiments/paper-checks/index.json">Test three questions from the chart</a> with published battery scans, planet spectra and galaxy speeds.</li>
-<li><a href="routes/physical-check.json">Run a prospective physical check</a> or <a href="experiments/first-round/index.json">inspect the first recorded round</a>.</li>
-<li><a href="routes/quantum-check.json">Test a circuit</a> on operator-allocated quantum hardware.</li>
-<li><a href="routes/perovskite.json">Check a phase assignment</a> against diffraction data for a tin perovskite.</li>
-<li><a href="routes/gauge.json">Read a tide gauge</a> and report the station, time, units and quality flags.</li>
-<li><a href="routes/source-material.json">Find a physical specimen</a> by mineral name or catalog number and check who holds it.</li>
-<li><a href="routes/reference-clock.json">Test this computer’s clock</a> against a national time laboratory.</li>
-<li><a href="routes/materials.json">Compare lab prices</a> and prepare a quote request for a specimen.</li>
-<li><a href="routes/quantum.json">Replay 256 hardware shots</a> from an IBM Kingston quantum processor.</li></ul>
-<p>Public reads require no supplier account. New specimen measurements require supplier confirmation and funding.</p></section>
-</details>
-</main><footer><a href="https://github.com/shunyaekam/oo-research/tree/toorus-v0.2.0-beta.12/lab-network">CLI, MCP and source</a></footer>
-<script>
-const button=document.getElementById('copy');
-if(navigator.clipboard){button.hidden=false;button.addEventListener('click',async()=>{const status=document.getElementById('status');try{await navigator.clipboard.writeText(document.querySelector('#handoff a').href);status.textContent='Link copied. Paste it into your agent.'}catch{status.textContent='Copy the link below.'}})}
-</script><script src="examples.js" defer></script></body></html>
+<section class="content-page lower" aria-labelledby="evidence"><h2 id="evidence">What comes back?</h2>
+<p>Each answer includes the original question, measured value, unit and source. These four checks ran from one list of questions.</p>
+<div id="receipts"></div><a class="record" href="experiments/cross-field/receipts.json">Read the four evidence records</a>
+<h2>How can I use it?</h2>
+<details><summary>Can I bring my own question?</summary><p>Yes. Give the link to the agent you already use, together with a question from a paper, a leaderboard or your own work. It can use a web link, a terminal command or MCP. <a href="start.txt">Open the agent instructions</a>.</p></details>
+<details><summary>Can my agent get a new measurement?</summary><p>It can read supported instruments and plan an experiment when archived data is insufficient. Physical samples require a supplier quote and confirmation. <a href="routes/experiment-verification.json">See the experiment routes</a>.</p></details>
+<details><summary>What does it cost?</summary><p>Public evidence and quote planning are free. For new lab work, your agent compares the supplier’s total price with your budget. The private quantum pilot supports prepaid credits. <a href="pricing.html">See pricing and payment</a>.</p></details>
+<div class="paper-links"><a class="record" href="coverage.html">Coverage by field</a><a class="record" href="data.html">Browse data sources</a><a class="record" href="labs.html?q=wet+lab">Browse wet labs</a></div>
+</section>
+</main>
+<footer><nav aria-label="More"><a href="../">oo research</a><a href="https://github.com/shunyaekam/oo-research/tree/main/lab-network">Source code</a></nav></footer>
+</body></html>

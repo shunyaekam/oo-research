@@ -35,7 +35,7 @@ The HTTP process can serve multiple buyers with separate databases. Use a privat
 [{"buyer":"solver-a","token_sha256":"<64 lowercase hex characters>","order_limit":1}]
 ```
 
-Set `OO_QUANTUM_ACCOUNTS` to the absolute path of that file, then start `uv run --python 3.12 --script quantum_http.py`. The endpoint listens at `http://127.0.0.1:8765/mcp`. Set `OO_QUANTUM_PORT` for another loopback port. To serve remote buyers, terminate HTTPS at the operator's reverse proxy and forward to loopback with its upstream Host header set to the loopback address. Reload the process after editing buyer allocations. A client such as Claude Code can be configured with `claude mcp add --transport http toorus "$OO_MCP_URL" --header "Authorization: Bearer $OO_BUYER_TOKEN"`.
+Set `OO_QUANTUM_ACCOUNTS` to the absolute path of that file, then start `uv run --python 3.12 --script quantum_http.py`. The endpoint listens at `http://127.0.0.1:8765/mcp`. Set `OO_QUANTUM_PORT` for another loopback port. To serve remote buyers, set `OO_QUANTUM_PUBLIC_ORIGIN` to the exact operator HTTPS origin that serves the wallet and MCP. Terminate TLS at the reverse proxy. Preserve the browser Origin and forward the public Host header or use the loopback upstream Host. The public origin setting adds only this host and HTTPS origin to FastMCP’s loopback allowlists. Reload the process after editing buyer allocations. A client such as Claude Code can be configured with `claude mcp add --transport http toorus "$OO_MCP_URL" --header "Authorization: Bearer $OO_BUYER_TOKEN"`.
 
 ## Fund and book a Rigetti measurement
 
@@ -83,3 +83,18 @@ uv run --python 3.12 --script bench_efficiency.py
 ```
 
 The benchmark validates answer equivalence, then measures the median of 11 warm stdio calls per path. Token estimates use o200k_base on the request tool name/arguments and the returned text block. Model thinking, provider latency, schema delivery and client-specific serialization are excluded from the per-call count. The benchmark separately reports the added run schema.
+
+## Browser wallet
+
+Install the operator wheel with its quantum extras, then run its dedicated entry point. In the source checkout, `uv tool install './lab-network[quantum]'` installs the same CLI. For a release wheel, use `uv tool install "toorus[quantum] @ $TOORUS_WHEEL_URL"` with the release asset URL. The operator supplies the private buyer accounts file, Stripe credential and TLS endpoint.
+
+```sh
+export OO_QUANTUM_ACCOUNTS=/private/toorus/accounts.json
+export OO_QUANTUM_PUBLIC_ORIGIN="https://$WALLET_HOST"
+export OO_CHECKOUT_RETURN_URL="$OO_QUANTUM_PUBLIC_ORIGIN/pay"
+toorus-operator-wallet
+```
+
+Set `WALLET_HOST` to the operator’s DNS name before running the example. The process binds to 127.0.0.1 on `OO_QUANTUM_PORT` (default 8765). Expose it only through the operator’s TLS proxy. Without a public origin setting, the wallet serves loopback clients. The same HTTP process serves a buyer portal at `/pay`. Give each invited buyer this HTTPS URL and their buyer credential using your private channel. Forward `/pay`, `/wallet.js`, `/wallet.css` and `/mcp` through the same trusted HTTPS origin. Set `OO_CHECKOUT_RETURN_URL` to the HTTPS wallet URL on that origin. The public [pricing page](https://research.shunyaekam.com/toorus/pricing.html) also accepts a buyer's existing operator MCP address and opens the matching wallet. The GitHub Pages site serves public pricing and instructions.
+
+The buyer enters the credential only on the operator’s origin. The portal reads the mode and balance from the authenticated MCP service, creates a checkout for a selected deposit, and opens Stripe in a separate tab. The buyer returns and checks payment. The backend obtains the payment status from Stripe and updates the same ledger the agent uses. The browser retains the unfinished funding ID and amount for that account in session storage. Reloading the page requires the credential again. An agent can also confirm the ID independently. Start with Stripe test mode for a new deployment.

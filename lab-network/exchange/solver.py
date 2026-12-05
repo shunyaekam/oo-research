@@ -24,6 +24,8 @@ START = {
     "purpose": "Return the requested observation to the calling agent. A problem ID is optional.",
     "providers": "provider_coverage",
     "data_search": {"action": "search_data_networks", "args": {"query": "temperature"}},
+    "field_coverage": "science_field_coverage",
+    "pricing": BASE + "routes/payment.json",
     "source_list": "list_data_sources",
     "compare_lab_quotes": "compare_specimen_quotes",
     "shared_lab_budget": "allocate_lab_budget",

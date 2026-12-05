@@ -120,3 +120,11 @@ def quantum():
     from quantum_agent import server
 
     server.run()
+
+
+
+def operator_wallet():
+    _path()
+    from quantum_http import serve
+
+    serve()

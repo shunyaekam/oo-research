@@ -1,0 +1,15 @@
+{
+  "currency": "USD",
+  "public_evidence": {"price_cents": 0, "start": "../start.txt"},
+  "specimen_measurements": {"state": "requires_supplier_confirmation", "compare": "compare_specimen_quotes", "plan_with_shared_cap": "allocate_lab_budget", "public_checkout_available": false},
+  "quantum_pilot": {
+    "access": "operator-provisioned buyer account",
+    "purchase": "credit for an approved Rigetti task",
+    "minimum_deposit_cents": 50,
+    "maximum_deposit_cents": 1000,
+    "browser": "The operator supplies the private /pay URL and a buyer credential.",
+    "agent": "On the operator-provided authenticated MCP service, call fund_research with a stable funding_id and amount_cents. Give the account owner the returned Stripe Checkout URL. After checkout call confirm_research_funding with the same funding_id and read research_balance. Test-mode balances are sandbox balances.",
+    "fulfillment": "A live hardware job also requires a quote, operator approval and capacity. A deposit does not place an order."
+  },
+  "pricing": "../pricing.html"
+}

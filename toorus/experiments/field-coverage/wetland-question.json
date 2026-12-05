@@ -1,0 +1,22 @@
+{
+  "questions": [
+    {
+      "question": "Did the reported nitrate concentration at wetland site 1 on April 25, 2016 exceed 0.4 mg/L?",
+      "evidence": "recorded_value",
+      "repository_file": {
+        "source_id": "dataverse:borealisdata.ca",
+        "file_id": 74111,
+        "checksum_type": "MD5",
+        "checksum_value": "905656633a21850ab769d1ba510d9fd4"
+      },
+      "match": {
+        "Date": "2016-04-25",
+        "Site": "1"
+      },
+      "column": "NO3_mg L-1",
+      "unit": "mg/L",
+      "op": "gt",
+      "threshold": 0.4
+    }
+  ]
+}

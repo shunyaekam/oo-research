@@ -2,6 +2,8 @@
 
 Give an agent a list of questions. Toorus can check reported values against source tables, acquire supported instrument readings and find labs for new measurements. A public prepaid specimen order still needs a verified supplier route.
 
+[Browse coverage across 42 science fields](https://research.shunyaekam.com/toorus/coverage.html) or ask `toorus science_field_coverage '{"query":"astronomy"}'`. The result distinguishes a catalogue record, a file retrieved and a checked value. Pricing, buyer access and checkout steps are on the [payment page](https://research.shunyaekam.com/toorus/pricing.html).
+
 ## Search across data sources
 
 Run `toorus search_data_networks '{"query":"temperature","limit":2}'`. The default searches three global indexes and two Dataverse installations. Run `toorus list_data_sources '{"query":"Smithsonian"}'` to find a named source. Pass one or more source IDs to narrow a search. GBIF returns observations, NASA returns collections and granules, and DataONE and Dataverse return file records. Use the file's method, data dictionary and license when interpreting a result. [Network routes and availability](https://research.shunyaekam.com/toorus/routes/data-networks.json)
@@ -73,10 +75,10 @@ A solver with an operator-provisioned quantum MCP connection can also declare a 
 
 ## Optional CLI and MCP
 
-For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.12) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
+For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.13) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
 
 ```sh
-wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.12/toorus-0.2.0b12-py3-none-any.whl
+wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.13/toorus-0.2.0b13-py3-none-any.whl
 uv tool install --python 3.12 "$wheel"
 toorus check run --state water-round-001
 toorus check replay --state water-round-001

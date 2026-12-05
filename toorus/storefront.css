@@ -1,0 +1,47 @@
+/* Keep the lab's shared type, mark, navigation, article layout and controls. */
+body.storefront {display:block}
+.storefront .product-result {min-height:calc(85svh - 3rem);padding-block:clamp(2rem,7vh,6rem)}
+.storefront .feedback {min-height:1.2em;font-size:.83rem;color:var(--muted);margin:.55rem 0 0}
+.reading {width:min(100%,30rem);justify-self:center;justify-items:stretch}
+.reading-caption {margin-left:10%}
+.reading-caption .field {color:#3f686e;margin:0 0 .38rem}
+.reading-caption output {font-size:clamp(2rem,3.3vw,3.3rem);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.reading canvas {width:100%;height:auto;aspect-ratio:2.4;cursor:default;touch-action:auto}
+.trace-controls {display:flex;justify-content:center;align-items:center;gap:.9rem;font-size:.84rem;color:var(--muted)}
+.trace-controls input {width:min(50%,13rem);accent-color:#366875}
+.trace-controls output {font-variant-numeric:tabular-nums;color:var(--ink)}
+.reading figcaption {white-space:normal;gap:.75rem;font-size:.8rem;min-height:2rem}
+.content-page {width:min(87%,46rem);margin:clamp(2.5rem,7vh,6rem) auto;line-height:1.5}
+.lower {padding-top:clamp(2rem,5vh,4rem);border-top:1px solid var(--rule);margin-top:0}
+.content-page h1 {font-size:clamp(2.65rem,5vw,4.75rem);line-height:1.03;letter-spacing:-.055em;font-weight:400;margin:.4rem 0 1rem;text-wrap:balance}
+.content-page h2 {font-weight:400;letter-spacing:-.035em;font-size:clamp(1.45rem,2.5vw,2.1rem);margin:2.15rem 0 .55rem}
+.content-page h2:first-child {margin-top:0}
+.content-page p {max-width:60ch;color:#4f575c;margin:.55rem 0 1rem}
+.content-page a,.content-page summary {text-underline-offset:.18em}
+.content-page p a,.content-page li a {text-decoration:underline}
+.content-page details {border-top:1px solid var(--rule);padding:.8rem 0}
+.content-page summary {cursor:pointer;line-height:1.4}
+.content-page details p {font-size:.94rem;margin:.6rem 0 .3rem}
+.content-page details > a {font-size:.86rem;text-decoration:underline}
+.content-page details:last-of-type {border-bottom:1px solid var(--rule)}
+#receipts {margin-bottom:.8rem}
+.offer {border-top:1px solid var(--rule);padding:1.1rem 0}
+.offer h2 {margin:0 0 .45rem}
+.offer .price {color:#3f686e;font-size:.9rem;margin:0}
+.storefront footer {max-width:80rem}
+@media(max-width:680px) {
+  .storefront .product-result {min-height:0;padding:2.3rem 0;row-gap:1.65rem!important}
+  .reading {max-width:25rem}.reading canvas {width:100%;height:auto}
+  .content-page {width:90%}.reading-caption .field {font-size:.78rem}
+  .storefront footer {height:auto;min-height:4rem}
+}
+#open-wallet {display:grid;justify-items:start;gap:.45rem;margin-bottom:.8rem}
+#open-wallet input {padding:.55rem .7rem;border:1px solid var(--rule);border-radius:.25rem;width:min(100%,26rem);font:inherit}
+.directory label {display:block;margin:1rem 0 .3rem}
+.directory :is(input[type=search],select) {max-width:100%;border:1px solid #9faeb4;border-radius:.25rem;padding:.65rem .75rem;font:inherit;background:white}
+.directory input[type=search] {width:100%}
+.directory :is(input,select):focus-visible {outline:2px solid var(--blue);outline-offset:2px}
+.directory code {overflow-wrap:anywhere;font-size:.83rem}
+.directory nav {margin-top:.7rem;display:flex;gap:.8rem;flex-wrap:wrap}.directory nav a,.directory button {text-decoration:underline;text-underline-offset:.18em}
+.directory ul {list-style:none;padding:0}.directory li {padding:.7rem 0;border-top:1px solid var(--rule)}
+.directory li p {margin:.15rem 0;font-size:.9rem}.directory .filter {display:flex;gap:.4rem;align-items:center}

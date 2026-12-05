@@ -4,7 +4,7 @@
   if (!header || !window.HTMLDialogElement) return;
   const base = new URL('../',document.currentScript.src);
   const destinations = [
-    ['Discoveries',''], ['Research map','catalogue.html'], ['Live focus','live/focus/'], ['Research metrics','metrics/'],
+    ['Discoveries',''], ['Research map','catalogue.html'], ['Toorus','toorus/'], ['Live focus','live/focus/'], ['Research metrics','metrics/'],
     ['Unsolved Science','contributions/unsolved-science/'], ['Open problems','pipeline/indexed.html'], ['Pipeline','pipeline/'],
     ['GitHub','https://github.com/shunyaekam/oo-research']
   ];

@@ -1,0 +1,3488 @@
+{
+  "tested_utc": "2026-12-05T00:42:17.842743+00:00",
+  "release_tested": "toorus-v0.2.0-beta.12",
+  "classification": {
+    "fields": "OECD Frascati Manual, Table 2.2",
+    "fields_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2015/10/frascati-manual-2015_g1g57dcb/9789264239012-en.pdf#page=61",
+    "specialties": "Named specialties in the Czech RIS3 implementation of FORD. Some fields have no subdivision in this list.",
+    "specialties_url": "https://ris3.gov.cz/monitoring/domeny-specializace-ris3/obory-is-vavai/vedni-obory-oecd-ford"
+  },
+  "method": {
+    "unit": "Strongest documented example for each field in this audit. Fields have different scope. This does not estimate the fraction of all research questions solvable.",
+    "field_levels": {
+      "checked_value": "A Toorus receipt reports a specific value checked against the source.",
+      "verified_file": "Toorus retrieved a relevant file and matched its repository checksum. The value and scientific method still need review.",
+      "catalog_record": "A relevant published file or dataset record was found. A numerical result has yet to be verified here.",
+      "unsampled": "No representative example graded."
+    },
+    "specialties": "Called find_evidence with kind dataset and limit 8 for each named search. A match requires every substantive query word in the title of a returned DataCite record. Unusable titles are flagged. Specialty title hits indicate search performance only.",
+    "supplier_leads": "Directory identifiers. A lab must confirm the particular method, specimen, price and availability.",
+    "paid_specimen_fulfillment": "No unattended public prepaid specimen order verified in any field.",
+    "specialty_examples": "A specialty inherits a graded example only when the named test applies to that specialty. The rest have a title-search outcome only."
+  },
+  "counts": {
+    "fields": 42,
+    "by_level": {
+      "catalog_record": 15,
+      "checked_value": 6,
+      "verified_file": 17,
+      "unsampled": 4
+    },
+    "specialties": 207,
+    "specialty_states": {
+      "title_match": 192,
+      "no_title_match": 7,
+      "unsampled": 4,
+      "unreviewed_hit": 4
+    },
+    "specialties_with_graded_example": 23
+  },
+  "fields": [
+    {
+      "code": "1.1",
+      "field": "Mathematics",
+      "group": "Natural sciences",
+      "level": "catalog_record",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=graph+enumeration&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=graph+enumeration&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Prime-number dataset record. Formal proofs need a mathematical verifier.",
+      "evidence": "https://doi.org/10.13140/rg.2.2.16492.94083",
+      "specialties": [
+        {
+          "code": "10101",
+          "label": "Pure mathematics",
+          "query": "prime numbers",
+          "checked_utc": "2026-12-05T00:38:25.797280+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22prime%22+%22numbers%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Prime numbers",
+          "doi": "10.13140/rg.2.2.16492.94083",
+          "url": "https://doi.org/10.13140/rg.2.2.16492.94083"
+        },
+        {
+          "code": "10102",
+          "label": "Applied mathematics",
+          "query": "numerical integration",
+          "checked_utc": "2026-12-05T00:38:25.797451+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22numerical%22+%22integration%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Numerical-integration sensitivity and decision screening for fixed-geometry molecular energy comparisons",
+          "doi": "10.5281/zenodo.24423352",
+          "url": "https://doi.org/10.5281/zenodo.24423352"
+        },
+        {
+          "code": "10103",
+          "label": "Statistics and probability",
+          "query": "statistical inference",
+          "checked_utc": "2026-12-05T00:38:25.797502+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22statistical%22+%22inference%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Statistical Inference with Mixed-Effect Model for Covariate-Adaptive Randomized Experiments",
+          "doi": "10.6084/m9.figshare.34093637.v1",
+          "url": "https://doi.org/10.6084/m9.figshare.34093637.v1"
+        }
+      ]
+    },
+    {
+      "code": "1.2",
+      "field": "Computer and information sciences",
+      "group": "Natural sciences",
+      "level": "catalog_record",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=algorithm+benchmark&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=algorithm+benchmark&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Optimisation benchmark results",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/14400419",
+      "record": "doi:10.7910/DVN/MNGMHT",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 14400419,
+          "checksum_type": "MD5",
+          "checksum_value": "3480d6227f32f98cde1af7aa94a9cd70"
+        }
+      },
+      "read_receipt": {
+        "status": "catalog_only"
+      },
+      "specialties": [
+        {
+          "code": "10201",
+          "label": "Computer sciences, information science, bioinformatics",
+          "query": "algorithm benchmark",
+          "checked_utc": "2026-12-05T00:38:26.458452+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22algorithm%22+%22benchmark%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Clustering Algorithm Selection Benchmark: 295 Datasets, Meta-Features, and Internal Validation Metrics",
+          "doi": "10.5281/zenodo.23775099",
+          "url": "https://doi.org/10.5281/zenodo.23775099"
+        }
+      ]
+    },
+    {
+      "code": "1.3",
+      "field": "Physical sciences",
+      "group": "Natural sciences",
+      "level": "checked_value",
+      "supplier_leads": [
+        "ibm-quantum",
+        "lco"
+      ],
+      "new_observations": [
+        {
+          "kind": "controlled_run",
+          "label": "256 shots on IBM Kingston through an operator allocation",
+          "href": "kingston.json"
+        },
+        {
+          "kind": "live_read",
+          "label": "Metrology clock comparison",
+          "href": "clock-verification-dec2.json"
+        }
+      ],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=exoplanet&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=exoplanet&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "WASP-39 b has a reported orbital period of 4.0552941 days.",
+      "evidence": "../experiments/cross-field/receipts.json",
+      "specialties": [
+        {
+          "code": "10301",
+          "label": "Atomic, molecular and chemical physics",
+          "query": "atomic spectra",
+          "checked_utc": "2026-12-05T00:38:26.483928+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22atomic%22+%22spectra%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Dataset & Trained Checkpoints: Physics-Informed Convolutional Neural Networks for Atomic Emission Spectra Prediction and Higher-Order Element Extrapolation",
+          "doi": "10.5281/zenodo.24683901",
+          "url": "https://doi.org/10.5281/zenodo.24683901"
+        },
+        {
+          "code": "10302",
+          "label": "Condensed matter physics",
+          "query": "condensed matter",
+          "checked_utc": "2026-12-05T00:38:26.509841+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22condensed%22+%22matter%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Quantum computing at the MegaQuOp scale: lattice surgery resource estimates for a condensed matter application",
+          "doi": "10.5281/zenodo.24536355",
+          "url": "https://doi.org/10.5281/zenodo.24536355"
+        },
+        {
+          "code": "10303",
+          "label": "Particles and field physics",
+          "query": "particle physics",
+          "checked_utc": "2026-12-05T00:38:27.056587+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22particle%22+%22physics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "\"Axion Like Particle (ALP)\" of \"A search for new physics in low-energy electron recoils from the first LZ exposure\"",
+          "doi": "10.17182/hepdata.144761.v1/t6",
+          "url": "https://doi.org/10.17182/hepdata.144761.v1/t6"
+        },
+        {
+          "code": "10304",
+          "label": "Nuclear physics",
+          "query": "nuclear physics",
+          "checked_utc": "2026-12-05T00:38:27.168762+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22nuclear%22+%22physics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Nuclear Physics - Temporal Congestion Mechanics",
+          "doi": "10.5281/zenodo.24323940",
+          "url": "https://doi.org/10.5281/zenodo.24323940"
+        },
+        {
+          "code": "10305",
+          "label": "Fluids and plasma physics",
+          "query": "fluid dynamics",
+          "checked_utc": "2026-12-05T00:38:27.275385+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22fluid%22+%22dynamics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Datasets for Modeling Fluid Dynamics with Physics Pre-trained Operator Learning",
+          "doi": "10.5281/zenodo.24710634",
+          "url": "https://doi.org/10.5281/zenodo.24710634"
+        },
+        {
+          "code": "10306",
+          "label": "Optics",
+          "query": "Optics",
+          "checked_utc": "2026-12-05T00:38:27.711988+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Optics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "CATNIP: An Open-Source wave-optics simulation framework for multimodal X-ray imaging",
+          "doi": "10.17632/5z546k95v6.1",
+          "url": "https://doi.org/10.17632/5z546k95v6.1"
+        },
+        {
+          "code": "10307",
+          "label": "Acoustics",
+          "query": "Acoustics",
+          "checked_utc": "2026-12-05T00:38:27.758619+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Acoustics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Characterization of sound scattering layers in the Bay of Biscay using broadband acoustics, nets and video acoustics and biological data",
+          "doi": "10.15468/mxh8e5",
+          "url": "https://doi.org/10.15468/mxh8e5"
+        },
+        {
+          "code": "10308",
+          "label": "Astronomy and astrophysics",
+          "query": "Astronomy",
+          "checked_utc": "2026-12-05T00:38:27.951733+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Astronomy%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Kerala Historical Ephemeris: Daily calendar elements and planetary positions from traditional Indian and modern astronomy, 500–2025 CE",
+          "doi": "10.5281/zenodo.24264111",
+          "url": "https://doi.org/10.5281/zenodo.24264111",
+          "graded_example": {
+            "level": "checked_value",
+            "example": "WASP-39 b has a reported orbital period of 4.0552941 days.",
+            "evidence": "../experiments/cross-field/receipts.json"
+          }
+        }
+      ]
+    },
+    {
+      "code": "1.4",
+      "field": "Chemical sciences",
+      "group": "Natural sciences",
+      "level": "verified_file",
+      "supplier_leads": [
+        "emerald",
+        "measurlabs"
+      ],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=diffraction&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=diffraction&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Powder diffraction of perovskite nanocrystals",
+      "evidence": "https://borealisdata.ca/api/access/datafile/927453",
+      "record": "doi:10.5683/SP3/IZT0N6",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:borealisdata.ca",
+          "file_id": 927453,
+          "checksum_type": "MD5",
+          "checksum_value": "387b2abf78223374005cb2f26e4a33bb"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:borealisdata.ca",
+        "file_id": 927453,
+        "url": "https://borealisdata.ca/api/access/datafile/927453?format=original",
+        "status": "verified_bytes",
+        "bytes": 109851,
+        "sha256": "bc844bef5ac9d4b72fae284fd0180766b14d24b692bbba465552f9983c5288e3",
+        "content_type": "text/csv"
+      },
+      "specialties": [
+        {
+          "code": "10401",
+          "label": "Organic chemistry",
+          "query": "Organic chemistry",
+          "checked_utc": "2026-12-05T00:38:28.309037+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Organic%22+%22chemistry%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Submicron organic aerosol composition during the International Chemistry Experiment in the Arctic LOwer Troposphere (ICEALOT) during March-April 2008. In Atmospheric Aerosol Submicron Particle Composition including Organic Functional Group Concentrations at Arctic Locations",
+          "doi": "10.6075/j05d8qbb",
+          "url": "https://doi.org/10.6075/j05d8qbb"
+        },
+        {
+          "code": "10402",
+          "label": "Inorganic and nuclear chemistry",
+          "query": "inorganic chemistry",
+          "checked_utc": "2026-12-05T00:38:28.379949+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22inorganic%22+%22chemistry%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Dissolved organic matter and inorganic chemistry measurements with metadata for environmental DNA and particulate carbon and nitrogen samples from Isunnguata Sermia and Leverett Glacier, West Greenland, 2022-2024",
+          "doi": "10.18739/a2bg2hc8v",
+          "url": "https://doi.org/10.18739/a2bg2hc8v",
+          "graded_example": {
+            "level": "verified_file",
+            "example": "Powder diffraction of perovskite nanocrystals",
+            "evidence": "https://borealisdata.ca/api/access/datafile/927453"
+          }
+        },
+        {
+          "code": "10403",
+          "label": "Physical chemistry",
+          "query": "Physical chemistry",
+          "checked_utc": "2026-12-05T00:38:28.569355+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Physical%22+%22chemistry%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data, partitions and predictions for: Groundwater chemistry inference, transferability and physical consistency evaluation with machine learning across global monitoring records",
+          "doi": "10.5281/zenodo.20631196",
+          "url": "https://doi.org/10.5281/zenodo.20631196"
+        },
+        {
+          "code": "10404",
+          "label": "Polymer science",
+          "query": "Polymer science",
+          "checked_utc": "2026-12-05T00:38:28.939773+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Polymer%22+%22science%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Using data-science approaches to unravel insights for enhanced transport of lithium ions in single-ion conducting polymer electrolyte",
+          "doi": "10.13139/olcf/2441479",
+          "url": "https://doi.org/10.13139/olcf/2441479"
+        },
+        {
+          "code": "10405",
+          "label": "Electrochemistry",
+          "query": "Electrochemistry",
+          "checked_utc": "2026-12-05T00:38:29.026376+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Electrochemistry%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Probing Electronic Structure and Energetics in the Condensed Phase: Marrying Photoelectron Spectroscopy, Two-Photon Absorption, and Electrochemistry",
+          "doi": "10.25549/usctheses-ouc11399o7vd",
+          "url": "https://doi.org/10.25549/usctheses-ouc11399o7vd",
+          "graded_example": {
+            "level": "checked_value",
+            "example": "Lithium deposits were labelled in 3.1467% of one battery scan slice.",
+            "evidence": "../experiments/paper-checks/results.json"
+          }
+        },
+        {
+          "code": "10406",
+          "label": "Analytical chemistry",
+          "query": "Analytical chemistry",
+          "checked_utc": "2026-12-05T00:38:29.248859+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Analytical%22+%22chemistry%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Decoding Dental Archives: Analytical Chemistry as a Transformative Tool in Forensic Odontology",
+          "doi": "10.82471/8bc92-87136",
+          "url": "https://doi.org/10.82471/8bc92-87136"
+        }
+      ]
+    },
+    {
+      "code": "1.5",
+      "field": "Earth and environmental sciences",
+      "group": "Natural sciences",
+      "level": "checked_value",
+      "supplier_leads": [
+        "ncess-hydrochemical",
+        "monash-petrographic"
+      ],
+      "new_observations": [
+        {
+          "kind": "future_observation",
+          "label": "A forecast fixed before a new NOAA tide-gauge reading",
+          "href": "../experiments/first-round/result.json"
+        }
+      ],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=earthquake&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=earthquake&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "The Arctic archive reports −14.06 °C for the selected time.",
+      "evidence": "../experiments/data-networks/arctic-receipt.json",
+      "specialties": [
+        {
+          "code": "10501",
+          "label": "Hydrology",
+          "query": "Hydrology",
+          "checked_utc": "2026-12-05T00:38:29.564522+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Hydrology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "SUMMA-LENS: Large ensemble 21st century hydrology across the Western United States",
+          "doi": "10.5065/m91t-9h27",
+          "url": "https://doi.org/10.5065/m91t-9h27"
+        },
+        {
+          "code": "10502",
+          "label": "Oceanography",
+          "query": "Oceanography",
+          "checked_utc": "2026-12-05T00:38:29.648319+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Oceanography%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Supplementary files to Schubert et al. (2027, Journal of Physical Oceanography)",
+          "doi": "10.5281/zenodo.24560303",
+          "url": "https://doi.org/10.5281/zenodo.24560303"
+        },
+        {
+          "code": "10503",
+          "label": "Water resources",
+          "query": "Water resources",
+          "checked_utc": "2026-12-05T00:38:30.264523+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Water%22+%22resources%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data and code for the paper: Guo, J., & Chen, G. (2022). Solute dispersion from a continuous release source in a vegetated flow: An analytical study. Water Resources Research, 58, e2021WR030255.",
+          "doi": "10.5281/zenodo.5624205",
+          "url": "https://doi.org/10.5281/zenodo.5624205"
+        },
+        {
+          "code": "10504",
+          "label": "Mineralogy",
+          "query": "Mineralogy",
+          "checked_utc": "2026-12-05T00:38:31.644914+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Mineralogy%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Influence of chemical and mineralogy features on the mineralization kinetics of Portland cements and steel slags",
+          "doi": "10.15151/esrf-es-2571034307",
+          "url": "https://doi.org/10.15151/esrf-es-2571034307"
+        },
+        {
+          "code": "10505",
+          "label": "Geology",
+          "query": "Geology",
+          "checked_utc": "2026-12-05T00:38:32.158950+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Geology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "The Geology of Kavos and Dhaskalio. (Digital Supplemental Material to \"Keros Project, Volume 1. The Settlement at Dhaskalio\")",
+          "doi": "10.17863/cam.123315",
+          "url": "https://doi.org/10.17863/cam.123315"
+        },
+        {
+          "code": "10506",
+          "label": "Paleontology",
+          "query": "Paleontology",
+          "checked_utc": "2026-12-05T00:38:32.478060+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Paleontology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "New Mexico Museum of Natural History and Science (NMMNHS) Paleontology specimens (Arctos)",
+          "doi": "10.15468/8v8h5d",
+          "url": "https://doi.org/10.15468/8v8h5d"
+        },
+        {
+          "code": "10507",
+          "label": "Volcanology",
+          "query": "Volcanology",
+          "checked_utc": "2026-12-05T00:38:32.611191+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Volcanology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Bibliometric Data for: How inclusive is volcanology? Insights from global bibliometric analyses",
+          "doi": "10.21979/n9/cmoa4z",
+          "url": "https://doi.org/10.21979/n9/cmoa4z"
+        },
+        {
+          "code": "10508",
+          "label": "Physical geography",
+          "query": "Physical geography",
+          "checked_utc": "2026-12-05T00:38:32.865151+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Physical%22+%22geography%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "The Physical Geography of Judaism: 22,424 geocoded Jewish sites from GRID, v1.0",
+          "doi": "10.5281/zenodo.23355978",
+          "url": "https://doi.org/10.5281/zenodo.23355978"
+        },
+        {
+          "code": "10509",
+          "label": "Meteorology and atmospheric sciences",
+          "query": "meteorology",
+          "checked_utc": "2026-12-05T00:38:33.160388+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22meteorology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Measurement of Meteorology at Bukit Kototabang",
+          "doi": "10.48597/x5we-4ssa",
+          "url": "https://doi.org/10.48597/x5we-4ssa",
+          "graded_example": {
+            "level": "checked_value",
+            "example": "The Arctic archive reports −14.06 °C for the selected time.",
+            "evidence": "../experiments/data-networks/arctic-receipt.json"
+          }
+        },
+        {
+          "code": "10510",
+          "label": "Climatic research",
+          "query": "climate change",
+          "checked_utc": "2026-12-05T00:38:33.787403+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22climate%22+%22change%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Landscape Scenarios under Climate Change (Visualisations) Region Lenzburg-Seetal",
+          "doi": "10.16904/envidat.828",
+          "url": "https://doi.org/10.16904/envidat.828"
+        },
+        {
+          "code": "10511",
+          "label": "Environmental sciences",
+          "query": "Environmental sciences",
+          "checked_utc": "2026-12-05T00:38:34.109420+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Environmental%22+%22sciences%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "NIAES microbial inventory, \"microForce\" microbe collection, Tsukuba, National Institute for Agro-Environmental Sciences, Japan",
+          "doi": "10.15468/1bbp0y",
+          "url": "https://doi.org/10.15468/1bbp0y"
+        }
+      ]
+    },
+    {
+      "code": "1.6",
+      "field": "Biological sciences",
+      "group": "Natural sciences",
+      "level": "checked_value",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=penguin&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=penguin&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "The field record gives 3,750 g for one adult Adélie penguin.",
+      "evidence": "../experiments/cross-field/receipts.json",
+      "specialties": [
+        {
+          "code": "10601",
+          "label": "Cell biology",
+          "query": "Cell biology",
+          "checked_utc": "2026-12-05T00:38:34.426943+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Cell%22+%22biology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Cell-anatomy figures in biology textbooks: An historical analysis",
+          "doi": "10.5061/dryad.vq83bk492",
+          "url": "https://doi.org/10.5061/dryad.vq83bk492"
+        },
+        {
+          "code": "10602",
+          "label": "Theoretical and evolutionary biology",
+          "query": "evolutionary biology",
+          "checked_utc": "2026-12-05T00:38:34.745325+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22evolutionary%22+%22biology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Exploring students’ understanding of evolutionary biology through large-scale national university entrance examinations",
+          "doi": "10.6084/m9.figshare.30445295.v1",
+          "url": "https://doi.org/10.6084/m9.figshare.30445295.v1"
+        },
+        {
+          "code": "10603",
+          "label": "Genetics and heredity",
+          "query": "plant heredity",
+          "checked_utc": "2026-12-05T00:38:35.092508+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22plant%22+%22heredity%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "no_title_match"
+        },
+        {
+          "code": "10604",
+          "label": "Reproductive biology",
+          "query": "Reproductive biology",
+          "checked_utc": "2026-12-05T00:38:35.334016+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Reproductive%22+%22biology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Population structure and reproductive biology of Lepetodrilus schrolli, L. fijiensis and Shinkailepas tollmanni",
+          "doi": "10.5281/zenodo.24765008",
+          "url": "https://doi.org/10.5281/zenodo.24765008"
+        },
+        {
+          "code": "10605",
+          "label": "Developmental biology",
+          "query": "Developmental biology",
+          "checked_utc": "2026-12-05T00:38:35.521627+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Developmental%22+%22biology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Supplementary Datasets used in informatic analysis in Hyaluronan associated alterations of mesenchymal cell lineage specification from human pluripotent stem cells submitted to Discover Developmental Biology (Springer Nature)",
+          "doi": "10.7488/ds/8234",
+          "url": "https://doi.org/10.7488/ds/8234"
+        },
+        {
+          "code": "10606",
+          "label": "Microbiology",
+          "query": "soil microbiology",
+          "checked_utc": "2026-12-05T00:38:35.539294+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22soil%22+%22microbiology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data for Soil Microbiology of Narsarsuaq, Greenland and its Response to Warming at Different Depths",
+          "doi": "10.5281/zenodo.23921878",
+          "url": "https://doi.org/10.5281/zenodo.23921878"
+        },
+        {
+          "code": "10607",
+          "label": "Virology",
+          "query": "influenza surveillance",
+          "checked_utc": "2026-12-05T00:38:36.095306+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22influenza%22+%22surveillance%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data and R code for: Influenza-like illness, severe acute respiratory infection and influenza seasonality in Timor-Leste, and their association with temperature and humidity: an ecological time-series analysis of sentinel surveillance data, 2018–2026",
+          "doi": "10.5281/zenodo.24825440",
+          "url": "https://doi.org/10.5281/zenodo.24825440"
+        },
+        {
+          "code": "10608",
+          "label": "Biochemistry and molecular biology",
+          "query": "plant biochemistry",
+          "checked_utc": "2026-12-05T00:38:36.225792+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22plant%22+%22biochemistry%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Replication data for Vogels et al., 2017. Can changes in soil biochemistry and plant stoichiometry explain loss of animal diversity of heathlands? Biological conservation, 212B, 432-447.",
+          "doi": "10.17026/ls/mvawut",
+          "url": "https://doi.org/10.17026/ls/mvawut"
+        },
+        {
+          "code": "10609",
+          "label": "Biochemical research methods",
+          "query": "protein quantification",
+          "checked_utc": "2026-12-05T00:38:36.234548+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22protein%22+%22quantification%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Protein quantification data and multi-omics analysis scripts for femtosecond label-free embryo assessment",
+          "doi": "10.5281/zenodo.24567672",
+          "url": "https://doi.org/10.5281/zenodo.24567672"
+        },
+        {
+          "code": "10610",
+          "label": "Biophysics",
+          "query": "Biophysics",
+          "checked_utc": "2026-12-05T00:38:36.670483+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Biophysics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Source data for BIRD: biophysics informed de novo RNA binder design",
+          "doi": "10.5281/zenodo.24824197",
+          "url": "https://doi.org/10.5281/zenodo.24824197"
+        },
+        {
+          "code": "10611",
+          "label": "Plant sciences, botany",
+          "query": "Plant sciences",
+          "checked_utc": "2026-12-05T00:38:36.863290+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Plant%22+%22sciences%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Linked collectors and determiners for: The Herbarium Fund of the Institute of Botany, Plant Physiology and Genetics at the Tajikistan National Academy of Sciences - BRAHMS records.",
+          "doi": "10.5281/zenodo.10509221",
+          "url": "https://doi.org/10.5281/zenodo.10509221"
+        },
+        {
+          "code": "10612",
+          "label": "Mycology",
+          "query": "Mycology",
+          "checked_utc": "2026-12-05T00:38:38.692505+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Mycology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Mycology Collection Catalogue, Royal North Shore Hospital",
+          "doi": "10.15468/det070",
+          "url": "https://doi.org/10.15468/det070"
+        },
+        {
+          "code": "10613",
+          "label": "Zoology",
+          "query": "Zoology",
+          "checked_utc": "2026-12-05T00:38:39.070891+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Zoology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "MPM Milwaukee Public Museum Invertebrate Zoology Collection",
+          "doi": "10.15468/d1zyd0",
+          "url": "https://doi.org/10.15468/d1zyd0"
+        },
+        {
+          "code": "10614",
+          "label": "Animal behaviour",
+          "query": "Animal behaviour",
+          "checked_utc": "2026-12-05T00:38:39.535766+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Animal%22+%22behaviour%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Dataset from: How animal behaviour shapes indirect transmission risk of animal tuberculosis in Mediterranean ecosystems",
+          "doi": "10.5281/zenodo.18924618",
+          "url": "https://doi.org/10.5281/zenodo.18924618"
+        },
+        {
+          "code": "10615",
+          "label": "Ornithology",
+          "query": "Ornithology",
+          "checked_utc": "2026-12-05T00:38:43.358269+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Ornithology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "CHAS Ornithology (Arctos)",
+          "doi": "10.15468/i6rsqd",
+          "url": "https://doi.org/10.15468/i6rsqd",
+          "graded_example": {
+            "level": "checked_value",
+            "example": "The field record gives 3,750 g for one adult Adélie penguin.",
+            "evidence": "../experiments/cross-field/receipts.json"
+          }
+        },
+        {
+          "code": "10616",
+          "label": "Entomology",
+          "query": "Entomology",
+          "checked_utc": "2026-12-05T00:38:43.905442+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Entomology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Essig Museum of Entomology",
+          "doi": "10.15468/0saucj",
+          "url": "https://doi.org/10.15468/0saucj"
+        },
+        {
+          "code": "10617",
+          "label": "Marine biology, freshwater biology, limnology",
+          "query": "limnology",
+          "checked_utc": "2026-12-05T00:38:43.942493+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22limnology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Geodia barretti - Energy budget data sheet for Limnology and Oceanography",
+          "doi": "10.7939/r3057d48v",
+          "url": "https://doi.org/10.7939/r3057d48v"
+        },
+        {
+          "code": "10618",
+          "label": "Ecology",
+          "query": "Ecology",
+          "checked_utc": "2026-12-05T00:38:44.045721+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Ecology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data used in preparation of the manuscript 'Drought overrides phenological controls on live fuel moisture, increasing summer fire risk in heathlands', published in Fire Ecology",
+          "doi": "10.6084/m9.figshare.35230918.v1",
+          "url": "https://doi.org/10.6084/m9.figshare.35230918.v1"
+        },
+        {
+          "code": "10619",
+          "label": "Biodiversity conservation",
+          "query": "Biodiversity conservation",
+          "checked_utc": "2026-12-05T00:38:44.539424+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Biodiversity%22+%22conservation%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "<b>Guiding biodiversity conservation under climate change at national, regional and local scales</b>",
+          "doi": "10.6084/m9.figshare.35217151.v1",
+          "url": "https://doi.org/10.6084/m9.figshare.35217151.v1"
+        },
+        {
+          "code": "10620",
+          "label": "Other biological topics",
+          "query": "Other biological topics",
+          "checked_utc": "2026-12-05T00:38:44.577230+00:00",
+          "state": "unsampled"
+        }
+      ]
+    },
+    {
+      "code": "1.7",
+      "field": "Other natural sciences",
+      "group": "Natural sciences",
+      "level": "unsampled",
+      "supplier_leads": [],
+      "new_observations": [],
+      "specialties": []
+    },
+    {
+      "code": "2.1",
+      "field": "Civil engineering",
+      "group": "Engineering and technology",
+      "level": "verified_file",
+      "supplier_leads": [
+        "element"
+      ],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=concrete+strength&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=concrete+strength&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Concrete with fly ash and spent sandblasting material",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/14249644",
+      "record": "doi:10.7910/DVN/YUBY2V",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 14249644,
+          "checksum_type": "MD5",
+          "checksum_value": "7c558cfd4555fc42097f9b248f63b53f"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:dataverse.harvard.edu",
+        "file_id": 14249644,
+        "url": "https://dataverse.harvard.edu/api/access/datafile/14249644?format=original",
+        "status": "verified_bytes",
+        "bytes": 147963,
+        "sha256": "f3c40308b297650366feda8880e02822b69ab4c2b3da7425b09a21a774ac562f",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      },
+      "specialties": [
+        {
+          "code": "20101",
+          "label": "Civil engineering",
+          "query": "Civil engineering",
+          "checked_utc": "2026-12-05T00:38:44.577250+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Civil%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Supplementary tables for journal article (review) in Advances in Civil Engineering Materials: Mycelium-Based Composites as Binders for Pavement Infrastructure",
+          "doi": "10.5281/zenodo.24583084",
+          "url": "https://doi.org/10.5281/zenodo.24583084"
+        },
+        {
+          "code": "20102",
+          "label": "Construction engineering, Municipal and structural engineering",
+          "query": "structural engineering",
+          "checked_utc": "2026-12-05T00:38:44.829215+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22structural%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Replication package for: Composing Structural Simulation Tools from a Shared Capability Catalogue: An Experience Report from Heavy-Equipment Engineering",
+          "doi": "10.5281/zenodo.24818084",
+          "url": "https://doi.org/10.5281/zenodo.24818084",
+          "graded_example": {
+            "level": "verified_file",
+            "example": "Concrete with fly ash and spent sandblasting material",
+            "evidence": "https://dataverse.harvard.edu/api/access/datafile/14249644"
+          }
+        },
+        {
+          "code": "20103",
+          "label": "Architecture engineering",
+          "query": "Architecture engineering",
+          "checked_utc": "2026-12-05T00:38:45.184009+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Architecture%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "STRUCTURAL ARCHITECTURE AND SIGNAL INTEGRITY MANAGEMENT OF THE AUDIO SIGNAL PATH IN SOUND ENGINEERING",
+          "doi": "10.5281/zenodo.24712731",
+          "url": "https://doi.org/10.5281/zenodo.24712731"
+        },
+        {
+          "code": "20104",
+          "label": "Transport engineering",
+          "query": "Transport engineering",
+          "checked_utc": "2026-12-05T00:38:45.410158+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Transport%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Converging Physics and AI through Neural Operators and PINNs for Thermal and Multiphysics Transport in Engineering and Medicine",
+          "doi": "10.5281/zenodo.21822873",
+          "url": "https://doi.org/10.5281/zenodo.21822873"
+        }
+      ]
+    },
+    {
+      "code": "2.2",
+      "field": "Electrical, electronic and information engineering",
+      "group": "Engineering and technology",
+      "level": "verified_file",
+      "supplier_leads": [
+        "labsland"
+      ],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=solar+cell&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=solar+cell&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Thin-film solar-cell quantum efficiency table",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/7260353",
+      "record": "doi:10.7910/DVN/VU3WAG",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 7260353,
+          "checksum_type": "MD5",
+          "checksum_value": "5b621e00373076ab19553e9a6dc56c7b"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:dataverse.harvard.edu",
+        "file_id": 7260353,
+        "url": "https://dataverse.harvard.edu/api/access/datafile/7260353?format=original",
+        "status": "verified_bytes",
+        "bytes": 3419,
+        "sha256": "e1ad3bd58168908f92608a4927274ed2443971a0178c1431bf58bdc5fdd0be2f",
+        "content_type": "text/csv"
+      },
+      "specialties": [
+        {
+          "code": "20201",
+          "label": "Electrical and electronic engineering",
+          "query": "electrical engineering",
+          "checked_utc": "2026-12-05T00:38:45.713123+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22electrical%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Triboelectric Nanogenerators: Recent Advances in Thermodynamics, Electrical Engineering, Materials, Computational Modeling, Metrology, Environmental Kinetic Harvesting, and Commercialization",
+          "doi": "10.5281/zenodo.24627933",
+          "url": "https://doi.org/10.5281/zenodo.24627933",
+          "graded_example": {
+            "level": "verified_file",
+            "example": "Thin-film solar-cell quantum efficiency table",
+            "evidence": "https://dataverse.harvard.edu/api/access/datafile/7260353"
+          }
+        },
+        {
+          "code": "20202",
+          "label": "Communication engineering and systems",
+          "query": "Communication engineering and systems",
+          "checked_utc": "2026-12-05T00:38:48.512317+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Communication%22+%22engineering%22+%22and%22+%22systems%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "unreviewed_hit"
+        },
+        {
+          "code": "20203",
+          "label": "Telecommunications",
+          "query": "Telecommunications",
+          "checked_utc": "2026-12-05T00:38:48.754963+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Telecommunications%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "China MIIT Telecommunications Procurement Notices",
+          "doi": "10.5281/zenodo.24788562",
+          "url": "https://doi.org/10.5281/zenodo.24788562"
+        },
+        {
+          "code": "20204",
+          "label": "Robotics and automatic control",
+          "query": "Robotics and automatic control",
+          "checked_utc": "2026-12-05T00:38:49.783798+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Robotics%22+%22and%22+%22automatic%22+%22control%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "no_title_match"
+        },
+        {
+          "code": "20205",
+          "label": "Automation and control systems",
+          "query": "Automation and control systems",
+          "checked_utc": "2026-12-05T00:38:50.266183+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Automation%22+%22and%22+%22control%22+%22systems%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Trajectories and Payload Oscillations Data of Tower Crane Systems with varied Payload Masses, Shapes, and Cable Lengths for Machine Learning-Based Control, System Identification, and Industrial Automation",
+          "doi": "10.17632/x69hyyv3zw",
+          "url": "https://doi.org/10.17632/x69hyyv3zw"
+        },
+        {
+          "code": "20206",
+          "label": "Computer hardware and architecture",
+          "query": "Computer hardware and architecture",
+          "checked_utc": "2026-12-05T00:38:50.321173+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Computer%22+%22hardware%22+%22and%22+%22architecture%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "no_title_match"
+        }
+      ]
+    },
+    {
+      "code": "2.3",
+      "field": "Mechanical engineering",
+      "group": "Engineering and technology",
+      "level": "verified_file",
+      "supplier_leads": [
+        "element"
+      ],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=tensile+test&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=tensile+test&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Hydrogel tensile-test workbook",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/12012501",
+      "record": "doi:10.7910/DVN/KSRAZW",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 12012501,
+          "checksum_type": "MD5",
+          "checksum_value": "e0846e1495fd125f56099277daa4f4a4"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:dataverse.harvard.edu",
+        "file_id": 12012501,
+        "url": "https://dataverse.harvard.edu/api/access/datafile/12012501?format=original",
+        "status": "verified_bytes",
+        "bytes": 35320,
+        "sha256": "3552624cd93d4153e714d155f5bf8ba58efa2bc61f50198661d337a52c587ce7",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      },
+      "specialties": [
+        {
+          "code": "20301",
+          "label": "Mechanical engineering",
+          "query": "Mechanical engineering",
+          "checked_utc": "2026-12-05T00:38:50.589277+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Mechanical%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Supplementary Material 2 for In Situ Longitudinal Assessment of GelMA Hydrogel Mechanical Properties Under Tissue Engineering Conditions Using Near Infrared Spectroscopy and Machine Learning",
+          "doi": "10.17632/5nf2mksv3y.2",
+          "url": "https://doi.org/10.17632/5nf2mksv3y.2"
+        },
+        {
+          "code": "20302",
+          "label": "Applied mechanics",
+          "query": "Applied mechanics",
+          "checked_utc": "2026-12-05T00:38:50.868642+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Applied%22+%22mechanics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Certificate \"Top Viewed Article\" in ZAMM (Journal of Applied Mathematics and Mechanics) 2023",
+          "doi": "10.13140/rg.2.2.31856.57605",
+          "url": "https://doi.org/10.13140/rg.2.2.31856.57605",
+          "graded_example": {
+            "level": "verified_file",
+            "example": "Hydrogel tensile-test workbook",
+            "evidence": "https://dataverse.harvard.edu/api/access/datafile/12012501"
+          }
+        },
+        {
+          "code": "20303",
+          "label": "Thermodynamics",
+          "query": "Thermodynamics",
+          "checked_utc": "2026-12-05T00:38:51.190074+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Thermodynamics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Datasets supporting \"The manufacturability of Cu-alloying into NiTi via PBF-LB: thermodynamics and process investigation\"",
+          "doi": "10.25439/rmt.35204995.v1",
+          "url": "https://doi.org/10.25439/rmt.35204995.v1"
+        },
+        {
+          "code": "20304",
+          "label": "Aerospace engineering",
+          "query": "Aerospace engineering",
+          "checked_utc": "2026-12-05T00:38:51.296164+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Aerospace%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Agile Aerospace Engineering Curriculum Transformation via Generative AI Isomorphic Mapping",
+          "doi": "10.5281/zenodo.21670008",
+          "url": "https://doi.org/10.5281/zenodo.21670008"
+        },
+        {
+          "code": "20305",
+          "label": "Nuclear engineering",
+          "query": "nuclear energy",
+          "checked_utc": "2026-12-05T00:38:51.478491+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22nuclear%22+%22energy%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data, scripts and sealed declarations for Estimating nuclear mass-formula coefficients and their errors with a fitted residual covariance, demonstrated on the quartic symmetry-energy ratio",
+          "doi": "10.5281/zenodo.24741295",
+          "url": "https://doi.org/10.5281/zenodo.24741295"
+        },
+        {
+          "code": "20306",
+          "label": "Audio engineering, reliability analysis",
+          "query": "audio engineering",
+          "checked_utc": "2026-12-05T00:38:51.862224+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22audio%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "STRUCTURAL ARCHITECTURE AND SIGNAL INTEGRITY MANAGEMENT OF THE AUDIO SIGNAL PATH IN SOUND ENGINEERING",
+          "doi": "10.5281/zenodo.24712731",
+          "url": "https://doi.org/10.5281/zenodo.24712731"
+        }
+      ]
+    },
+    {
+      "code": "2.4",
+      "field": "Chemical engineering",
+      "group": "Engineering and technology",
+      "level": "verified_file",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=heat+exchanger&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=heat+exchanger&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Process heat transfer in timber heat-exchanger panels",
+      "evidence": "https://borealisdata.ca/api/access/datafile/123719",
+      "record": "doi:10.5683/SP2/DCEJJR",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:borealisdata.ca",
+          "file_id": 123719,
+          "checksum_type": "MD5",
+          "checksum_value": "3c7b0c3b13a98509b575fd29a28c55d3"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:borealisdata.ca",
+        "file_id": 123719,
+        "url": "https://borealisdata.ca/api/access/datafile/123719?format=original",
+        "status": "verified_bytes",
+        "bytes": 863574,
+        "sha256": "5d4e7739e55a0d8c722a1c58ef2e1654d2c54dce769d315b507908d241aaef00",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      },
+      "specialties": [
+        {
+          "code": "20401",
+          "label": "Chemical engineering",
+          "query": "Chemical engineering",
+          "checked_utc": "2026-12-05T00:38:52.000760+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Chemical%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Supporting data for “Chemical Synthesis, Folding, and Engineering of Therapeutic Cytokines”",
+          "doi": "10.25442/hku.35037358.v1",
+          "url": "https://doi.org/10.25442/hku.35037358.v1"
+        },
+        {
+          "code": "20402",
+          "label": "Chemical process engineering",
+          "query": "Chemical process engineering",
+          "checked_utc": "2026-12-05T00:38:52.092478+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Chemical%22+%22process%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Engineering solvation in initiated Chemical Vapor Deposition (iCVD) for process-property control",
+          "doi": "10.24435/materialscloud:1k-qd",
+          "url": "https://doi.org/10.24435/materialscloud%3A1k-qd",
+          "graded_example": {
+            "level": "verified_file",
+            "example": "Process heat transfer in timber heat-exchanger panels",
+            "evidence": "https://borealisdata.ca/api/access/datafile/123719"
+          }
+        }
+      ]
+    },
+    {
+      "code": "2.5",
+      "field": "Materials engineering",
+      "group": "Engineering and technology",
+      "level": "checked_value",
+      "supplier_leads": [
+        "esrf",
+        "eag"
+      ],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=thin+film&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=thin+film&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Lithium deposits were labelled in 3.1467% of one battery scan slice.",
+      "evidence": "../experiments/paper-checks/results.json",
+      "specialties": [
+        {
+          "code": "20501",
+          "label": "Materials engineering",
+          "query": "Materials engineering",
+          "checked_utc": "2026-12-05T00:38:52.567285+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Materials%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Supplemental Materials for \"Engineering-Attribute-Aware Retrieval and Project-Fact-Constrained Generation for Special Construction Plan Preparation\"",
+          "doi": "10.5281/zenodo.24833613",
+          "url": "https://doi.org/10.5281/zenodo.24833613"
+        },
+        {
+          "code": "20502",
+          "label": "Paper and wood",
+          "query": "wood properties",
+          "checked_utc": "2026-12-05T00:38:52.740194+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22wood%22+%22properties%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Ecosystem properties and copper contamination at a former wood impregnation site, including soil physicochemical properties, microbial biomass, soil respiration and plant and birch leaf properties",
+          "doi": "10.60689/vhkw-wn95",
+          "url": "https://doi.org/10.60689/vhkw-wn95"
+        },
+        {
+          "code": "20503",
+          "label": "Textiles",
+          "query": "Textiles",
+          "checked_utc": "2026-12-05T00:38:53.192694+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Textiles%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Dataset for Solid-State Supercapacitor Fabricated in a Single Woven Textile Layer for E-Textiles Applications",
+          "doi": "10.5258/soton/d0321",
+          "url": "https://doi.org/10.5258/soton/d0321"
+        },
+        {
+          "code": "20504",
+          "label": "Ceramics",
+          "query": "Ceramics",
+          "checked_utc": "2026-12-05T00:38:53.273940+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Ceramics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "IDENTIFICATION OF PROSPECTIVE KAOLINS OF UZBEKISTAN AND STUDY OF THEIR APPLICATION POTENTIAL IN FINE CERAMICS",
+          "doi": "10.5281/zenodo.24754161",
+          "url": "https://doi.org/10.5281/zenodo.24754161"
+        },
+        {
+          "code": "20505",
+          "label": "Composites",
+          "query": "Composites",
+          "checked_utc": "2026-12-05T00:38:53.452074+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Composites%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Impregnation weighings, photographs and TG-DSC cycling records of LaCl3, SrBr2 and MgSO4 composites in zirconia scaffolds, alumina foam and polyurethane foam",
+          "doi": "10.5281/zenodo.24847250",
+          "url": "https://doi.org/10.5281/zenodo.24847250"
+        },
+        {
+          "code": "20506",
+          "label": "Coatings and thin films",
+          "query": "thin film",
+          "checked_utc": "2026-12-05T00:38:53.833152+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22thin%22+%22film%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Extended data for \"Photovoltaic recycling beyond recovery yields, a critical evidence synthesis comparing second-generation thin-film with perovskite, organic, dye-sensitized, quantum-dot and tandem technologies\"",
+          "doi": "10.17632/pfgb55wf4s.1",
+          "url": "https://doi.org/10.17632/pfgb55wf4s.1"
+        }
+      ]
+    },
+    {
+      "code": "2.6",
+      "field": "Medical engineering",
+      "group": "Engineering and technology",
+      "level": "catalog_record",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=prosthetic+limb&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=prosthetic+limb&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Grasp-force files for 3D-printed prosthetic hands",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/3444287",
+      "record": "doi:10.7910/DVN/GCPAIL",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 3444287,
+          "checksum_type": "MD5",
+          "checksum_value": "5cb6e2ae8d22b2685fd381e3464e9642"
+        }
+      },
+      "read_receipt": {
+        "status": "catalog_only"
+      },
+      "specialties": [
+        {
+          "code": "20601",
+          "label": "Medical engineering",
+          "query": "Medical engineering",
+          "checked_utc": "2026-12-05T00:38:54.493141+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Medical%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Dataset of evaluation practice in multi-agent large language model systems: 372 engineering studies and 135 medical-imaging systems",
+          "doi": "10.5281/zenodo.24266282",
+          "url": "https://doi.org/10.5281/zenodo.24266282"
+        },
+        {
+          "code": "20602",
+          "label": "Medical laboratory technology",
+          "query": "Medical laboratory technology",
+          "checked_utc": "2026-12-05T00:38:55.781738+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Medical%22+%22laboratory%22+%22technology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data for Perceptions and group dynamics from individual and group learning in different laboratory settings among Medical Technology students.xlsx",
+          "doi": "10.6084/m9.figshare.20188484.v1",
+          "url": "https://doi.org/10.6084/m9.figshare.20188484.v1"
+        }
+      ]
+    },
+    {
+      "code": "2.7",
+      "field": "Environmental engineering",
+      "group": "Engineering and technology",
+      "level": "verified_file",
+      "supplier_leads": [
+        "agat-environmental"
+      ],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=wastewater+treatment&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=wastewater+treatment&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Particle counts in wastewater influent and effluent",
+      "evidence": "https://borealisdata.ca/api/access/datafile/1245042",
+      "record": "doi:10.5683/SP4/JBHM07",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:borealisdata.ca",
+          "file_id": 1245042,
+          "checksum_type": "MD5",
+          "checksum_value": "09b3eae616fd885f6d8612b655fe2da8"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:borealisdata.ca",
+        "file_id": 1245042,
+        "url": "https://borealisdata.ca/api/access/datafile/1245042?format=original",
+        "status": "verified_bytes",
+        "bytes": 4200,
+        "sha256": "6965f562e477af8d9cf0b2953f73893a167b94f41b5e2bda0cd0d8ecb9fe49f3",
+        "content_type": "text/csv"
+      },
+      "specialties": [
+        {
+          "code": "20701",
+          "label": "Environmental and geological engineering, geotechnics",
+          "query": "geotechnical engineering",
+          "checked_utc": "2026-12-05T00:38:56.839609+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22geotechnical%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "An Expert Tool Based on Algorithmic Design of Experiments in Forensic Geotechnical Engineering: Decoding Settlement Induced by Longitudinal Excavation",
+          "doi": "10.5281/zenodo.20805648",
+          "url": "https://doi.org/10.5281/zenodo.20805648",
+          "graded_example": {
+            "level": "verified_file",
+            "example": "Particle counts in wastewater influent and effluent",
+            "evidence": "https://borealisdata.ca/api/access/datafile/1245042"
+          }
+        },
+        {
+          "code": "20702",
+          "label": "Petroleum engineering",
+          "query": "Petroleum engineering",
+          "checked_utc": "2026-12-05T00:38:57.121009+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Petroleum%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Dataset of geological‑engineering evaluation parameters for petroleum reservoir strata",
+          "doi": "10.57760/sciencedb.010h9",
+          "url": "https://doi.org/10.57760/sciencedb.010h9"
+        },
+        {
+          "code": "20703",
+          "label": "Mining and mineral processing",
+          "query": "Mining and mineral processing",
+          "checked_utc": "2026-12-05T00:38:57.679090+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Mining%22+%22and%22+%22mineral%22+%22processing%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data and code for: Mining in the manufacturing figures: How mineral processing distorts regional statistics on agro-processing, and how far facility-based cleaning can correct it — Evidence from Kyrgyzstan",
+          "doi": "10.5281/zenodo.23970603",
+          "url": "https://doi.org/10.5281/zenodo.23970603"
+        },
+        {
+          "code": "20704",
+          "label": "Energy and fuels",
+          "query": "Energy and fuels",
+          "checked_utc": "2026-12-05T00:38:57.994520+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Energy%22+%22and%22+%22fuels%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Material complexity of refuse-derived fuels and the formation of operational deposits in waste-to-energy combustion",
+          "doi": "10.5281/zenodo.24826224",
+          "url": "https://doi.org/10.5281/zenodo.24826224"
+        },
+        {
+          "code": "20705",
+          "label": "Remote sensing",
+          "query": "Remote sensing",
+          "checked_utc": "2026-12-05T00:38:58.469849+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Remote%22+%22sensing%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Multi-sensor remote sensing and GIS analysis of debris-flow-induced channel change against a 1990–2021 baseline in Sungai Kupang, Malaysia",
+          "doi": "10.5281/zenodo.24850455",
+          "url": "https://doi.org/10.5281/zenodo.24850455"
+        },
+        {
+          "code": "20706",
+          "label": "Marine engineering, sea vessels",
+          "query": "marine engineering",
+          "checked_utc": "2026-12-05T00:38:58.576944+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22marine%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Invertebrate communities and ecosystem functions in response to ecosystem engineering and multiple stressors in a marine mussel bed",
+          "doi": "10.26071/9e3d7197-8425-4fee",
+          "url": "https://doi.org/10.26071/9e3d7197-8425-4fee"
+        },
+        {
+          "code": "20707",
+          "label": "Ocean engineering",
+          "query": "Ocean engineering",
+          "checked_utc": "2026-12-05T00:38:58.577777+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Ocean%22+%22engineering%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Supplementary Information for \"Impact Site Engineering: physical preparation for an unavoidable ocean impact of Apophis using the Bridge-Building Innovation Methodology\"",
+          "doi": "10.5281/zenodo.24679988",
+          "url": "https://doi.org/10.5281/zenodo.24679988"
+        }
+      ]
+    },
+    {
+      "code": "2.8",
+      "field": "Environmental biotechnology",
+      "group": "Engineering and technology",
+      "level": "checked_value",
+      "supplier_leads": [
+        "ncess-hydrochemical"
+      ],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=constructed+wetland&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=constructed+wetland&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Nitrate at wetland site 1 was 0.414 mg/L on April 25, 2016.",
+      "evidence": "../experiments/field-coverage/wetland-receipt.json",
+      "specialties": [
+        {
+          "code": "20801",
+          "label": "Environmental biotechnology",
+          "query": "Environmental biotechnology",
+          "checked_utc": "2026-12-05T00:38:59.131904+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Environmental%22+%22biotechnology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "MICROBIAL ENZYMES AND THEIR APPLICATIONS IN BIOTECHNOLOGY AND ENVIRONMENTAL PROTECTION",
+          "doi": "10.5281/zenodo.22818230",
+          "url": "https://doi.org/10.5281/zenodo.22818230"
+        },
+        {
+          "code": "20802",
+          "label": "Bioremediation, diagnostic biotechnologies",
+          "query": "wetland restoration",
+          "checked_utc": "2026-12-05T00:38:59.195262+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22wetland%22+%22restoration%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Alpine wetland restoration across four stages on the Qinghai–Tibet Plateau",
+          "doi": "10.6084/m9.figshare.35216296.v1",
+          "url": "https://doi.org/10.6084/m9.figshare.35216296.v1",
+          "graded_example": {
+            "level": "checked_value",
+            "example": "Nitrate at wetland site 1 was 0.414 mg/L on April 25, 2016.",
+            "evidence": "../experiments/field-coverage/wetland-receipt.json"
+          }
+        },
+        {
+          "code": "20803",
+          "label": "Environmental biotechnology related ethics",
+          "query": "Environmental biotechnology related ethics",
+          "checked_utc": "2026-12-05T00:38:59.198602+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Environmental%22+%22biotechnology%22+%22related%22+%22ethics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "no_title_match"
+        }
+      ]
+    },
+    {
+      "code": "2.9",
+      "field": "Industrial biotechnology",
+      "group": "Engineering and technology",
+      "level": "catalog_record",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=bioplastics&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=bioplastics&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Catalogued microscopy and spectra of bioplastics",
+      "evidence": "https://doi.org/10.5281/zenodo.23965906",
+      "specialties": [
+        {
+          "code": "20901",
+          "label": "Industrial biotechnology",
+          "query": "Industrial biotechnology",
+          "checked_utc": "2026-12-05T00:38:59.638507+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Industrial%22+%22biotechnology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Advances, challenges, and opportunities in engineering C5 and C6 sugar transporters in yeast for bio-based industrial biotechnology",
+          "doi": "10.6084/m9.figshare.32869496.v1",
+          "url": "https://doi.org/10.6084/m9.figshare.32869496.v1"
+        },
+        {
+          "code": "20902",
+          "label": "Bioprocessing technologies",
+          "query": "cheese fermentation",
+          "checked_utc": "2026-12-05T00:38:59.716015+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22cheese%22+%22fermentation%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "NIR backscattering and particle size of goat and sheep cheese whey samples after thermal treatment and acidification or fermentation",
+          "doi": "10.25824/redu/9hcuk5",
+          "url": "https://doi.org/10.25824/redu/9hcuk5"
+        },
+        {
+          "code": "20903",
+          "label": "Bioproducts",
+          "query": "bioplastics",
+          "checked_utc": "2026-12-05T00:38:59.774373+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22bioplastics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Spirulina Bioplastics: SEM micrographs and FTIR spectra for materials fabricated using varying processing conditions",
+          "doi": "10.5281/zenodo.23965906",
+          "url": "https://doi.org/10.5281/zenodo.23965906"
+        }
+      ]
+    },
+    {
+      "code": "2.10",
+      "field": "Nanotechnology",
+      "group": "Engineering and technology",
+      "level": "verified_file",
+      "supplier_leads": [
+        "nnci-cnf"
+      ],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=nanoparticle+size&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=nanoparticle+size&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Measured particle-size distribution",
+      "evidence": "https://borealisdata.ca/api/access/datafile/1055199",
+      "record": "doi:10.5683/SP3/HAMOYO",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:borealisdata.ca",
+          "file_id": 1055199,
+          "checksum_type": "MD5",
+          "checksum_value": "8bd5f0030943c569f5cebce7768abb37"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:borealisdata.ca",
+        "file_id": 1055199,
+        "url": "https://borealisdata.ca/api/access/datafile/1055199?format=original",
+        "status": "verified_bytes",
+        "bytes": 49944,
+        "sha256": "c57af39096cbae2207067c748cff81378fda01fe74a6a5b45f76516a18e243dc",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      },
+      "specialties": [
+        {
+          "code": "21001",
+          "label": "Nano-materials",
+          "query": "nanomaterials",
+          "checked_utc": "2026-12-05T00:39:00.219231+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22nanomaterials%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "NANoREG Toolbox for the Safety Assessment of Nanomaterials",
+          "doi": "10.2905/jrc.tgeye88",
+          "url": "https://doi.org/10.2905/jrc.tgeye88",
+          "graded_example": {
+            "level": "verified_file",
+            "example": "Measured particle-size distribution",
+            "evidence": "https://borealisdata.ca/api/access/datafile/1055199"
+          }
+        },
+        {
+          "code": "21002",
+          "label": "Nano-processes",
+          "query": "nanofabrication",
+          "checked_utc": "2026-12-05T00:39:00.289087+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22nanofabrication%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Nanofabrication of samples for use with few-cycle optical pulses",
+          "doi": "10.82960/fxjsh-pcw94",
+          "url": "https://doi.org/10.82960/fxjsh-pcw94"
+        }
+      ]
+    },
+    {
+      "code": "2.11",
+      "field": "Other engineering and technologies",
+      "group": "Engineering and technology",
+      "level": "catalog_record",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=bread+texture&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=bread+texture&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Published food texture and sensory dataset",
+      "evidence": "https://doi.org/10.5281/zenodo.24407533",
+      "specialties": [
+        {
+          "code": "21101",
+          "label": "Food and beverages",
+          "query": "food texture",
+          "checked_utc": "2026-12-05T00:39:00.415573+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22food%22+%22texture%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Dataset Co-creation of food formulations (sensory, composition, texture)",
+          "doi": "10.5281/zenodo.24407533",
+          "url": "https://doi.org/10.5281/zenodo.24407533"
+        }
+      ]
+    },
+    {
+      "code": "3.1",
+      "field": "Basic medicine",
+      "group": "Medical and health sciences",
+      "level": "verified_file",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=bone+density&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=bone+density&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Bone mineral density in a resistance-training systematic review",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/10170123",
+      "record": "doi:10.7910/DVN/KVH9O0",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 10170123,
+          "checksum_type": "MD5",
+          "checksum_value": "5c3c0adb764852a72bdb7fb4b8ffae35"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:dataverse.harvard.edu",
+        "file_id": 10170123,
+        "url": "https://dataverse.harvard.edu/api/access/datafile/10170123?format=original",
+        "status": "verified_bytes",
+        "bytes": 9494,
+        "sha256": "b5136f43300dfd65e96dc8b57aec36e2f12684a44a0889446f51b43da2bd80c7",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      },
+      "specialties": [
+        {
+          "code": "30101",
+          "label": "Human genetics",
+          "query": "Human genetics",
+          "checked_utc": "2026-12-05T00:39:00.834737+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Human%22+%22genetics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Intermediate analysis data for \"Context-dependent organization of canonical osteogenic markers across osteoblast differentiation, fracture tissues, and human skeletal genetics\"",
+          "doi": "10.5281/zenodo.23463158",
+          "url": "https://doi.org/10.5281/zenodo.23463158"
+        },
+        {
+          "code": "30102",
+          "label": "Immunology",
+          "query": "immune aging",
+          "checked_utc": "2026-12-05T00:39:00.849404+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22immune%22+%22aging%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Histological analyses data for: Multinucleated giant cells are hallmarks of ovarian aging with unique immune and degradation-associated molecular signatures",
+          "doi": "10.5061/dryad.kh18932j4",
+          "url": "https://doi.org/10.5061/dryad.kh18932j4"
+        },
+        {
+          "code": "30103",
+          "label": "Neurosciences",
+          "query": "Neurosciences",
+          "checked_utc": "2026-12-05T00:39:01.014489+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Neurosciences%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Neurosciences inform second language acquisition. Upgrading EFL educational settings with social modeling and observational",
+          "doi": "10.1285/i22390359v30p139",
+          "url": "https://doi.org/10.1285/i22390359v30p139"
+        },
+        {
+          "code": "30104",
+          "label": "Pharmacology and pharmacy",
+          "query": "Pharmacology and pharmacy",
+          "checked_utc": "2026-12-05T00:39:01.549920+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Pharmacology%22+%22and%22+%22pharmacy%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data Management and Sharing Plan for: HCS CF-PHARM: Cystic Fibrosis Pharmacy/Clinical Pharmacology Alliance for Research and Collaboration",
+          "doi": "10.15139/s3/ohpszt",
+          "url": "https://doi.org/10.15139/s3/ohpszt"
+        },
+        {
+          "code": "30105",
+          "label": "Physiology",
+          "query": "Physiology",
+          "checked_utc": "2026-12-05T00:39:01.806119+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Physiology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Density ledger: 144 density–yield rows in tropical and temperate crops (Annex A of \"The plant physiology of high densities\")",
+          "doi": "10.5281/zenodo.24823714",
+          "url": "https://doi.org/10.5281/zenodo.24823714"
+        },
+        {
+          "code": "30106",
+          "label": "Anatomy and morphology",
+          "query": "Anatomy and morphology",
+          "checked_utc": "2026-12-05T00:39:02.371427+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Anatomy%22+%22and%22+%22morphology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Rhizophora stylosa (Rhizophoraceae) newly recorded from Thailand: lectotypification, leaf anatomy, and pollen morphology",
+          "doi": "10.48580/dgr8r",
+          "url": "https://doi.org/10.48580/dgr8r"
+        },
+        {
+          "code": "30107",
+          "label": "Medicinal chemistry",
+          "query": "Medicinal chemistry",
+          "checked_utc": "2026-12-05T00:39:04.800074+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Medicinal%22+%22chemistry%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Reproducibility package for interval-aware auditing of MMP-13/MMP-1 selectivity estimates across medicinal-chemistry literature",
+          "doi": "10.5281/zenodo.24247289",
+          "url": "https://doi.org/10.5281/zenodo.24247289"
+        },
+        {
+          "code": "30108",
+          "label": "Toxicology",
+          "query": "Toxicology",
+          "checked_utc": "2026-12-05T00:39:05.430099+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Toxicology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Investigating the effect of acetyl tributyl citrate on Alzheimer's disease based on network toxicology and molecular docking",
+          "doi": "10.5281/zenodo.24743126",
+          "url": "https://doi.org/10.5281/zenodo.24743126"
+        },
+        {
+          "code": "30109",
+          "label": "Pathology",
+          "query": "Pathology",
+          "checked_utc": "2026-12-05T00:39:06.108806+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Pathology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Jump-landing biomechanics and electromyography before and after all-out cycling in men with meniscal pathology",
+          "doi": "10.5281/zenodo.24822038",
+          "url": "https://doi.org/10.5281/zenodo.24822038"
+        }
+      ]
+    },
+    {
+      "code": "3.2",
+      "field": "Clinical medicine",
+      "group": "Medical and health sciences",
+      "level": "catalog_record",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=cataract+surgery&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=cataract+surgery&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Economic model of cataract coverage in India",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/12136358",
+      "record": "doi:10.7910/DVN/DTEZXS",
+      "specialties": [
+        {
+          "code": "30201",
+          "label": "Cardiac and Cardiovascular systems",
+          "query": "cardiovascular health",
+          "checked_utc": "2026-12-05T00:39:06.156834+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22cardiovascular%22+%22health%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data for: \"Implementing a family-centred lifestyle intervention to improve cardiovascular health among adolescents in Uganda (FaCe-D): protocol for a type 2 hybrid cluster-randomised effectiveness-implementation study\"",
+          "doi": "10.17037/data.00005549",
+          "url": "https://doi.org/10.17037/data.00005549"
+        },
+        {
+          "code": "30202",
+          "label": "Endocrinology and metabolism",
+          "query": "diabetes prevalence",
+          "checked_utc": "2026-12-05T00:39:09.370835+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22diabetes%22+%22prevalence%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Prevalence and Association of Periodontal Disease among Geriatric Patients with Type II Diabetes Mellitus",
+          "doi": "10.5281/zenodo.24086246",
+          "url": "https://doi.org/10.5281/zenodo.24086246"
+        },
+        {
+          "code": "30203",
+          "label": "Respiratory systems",
+          "query": "Respiratory systems",
+          "checked_utc": "2026-12-05T00:39:10.099354+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Respiratory%22+%22systems%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Systems analysis of viral respiratory infections identifies distinct host–microbe–metabolite states in nasal mucosa",
+          "doi": "10.17632/sry85hw7w2.1",
+          "url": "https://doi.org/10.17632/sry85hw7w2.1"
+        },
+        {
+          "code": "30204",
+          "label": "Oncology",
+          "query": "Oncology",
+          "checked_utc": "2026-12-05T00:39:10.350271+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Oncology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "EURL ECVAM Review of non-animal models in biomedical research - Immuno-oncology",
+          "doi": "10.2905/jrc.eg1xh7g",
+          "url": "https://doi.org/10.2905/jrc.eg1xh7g"
+        },
+        {
+          "code": "30205",
+          "label": "Hematology",
+          "query": "Hematology",
+          "checked_utc": "2026-12-05T00:39:10.488067+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Hematology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Biomarkers of laboratory-exposed Northern Leopard Frogs to neonicotinoids: Testes morphology, sperm motility, and hematology",
+          "doi": "10.5066/p9i41ygp",
+          "url": "https://doi.org/10.5066/p9i41ygp"
+        },
+        {
+          "code": "30206",
+          "label": "Otorhinolaryngology",
+          "query": "Otorhinolaryngology",
+          "checked_utc": "2026-12-05T00:39:11.317905+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Otorhinolaryngology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Otorhinolaryngology research in Europe, 2000–2025: data and code",
+          "doi": "10.5281/zenodo.24670727",
+          "url": "https://doi.org/10.5281/zenodo.24670727"
+        },
+        {
+          "code": "30207",
+          "label": "Ophthalmology",
+          "query": "visual acuity",
+          "checked_utc": "2026-12-05T00:39:13.630072+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22visual%22+%22acuity%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Hygienic impact of the educational process and daily regimen in educational institutions on adolescent health: Academic workload, anthropometric mismatch of school furniture, classroom lighting, and their association with visual acuity (myopia) and postural disorders (scoliosis)",
+          "doi": "10.5281/zenodo.24477881",
+          "url": "https://doi.org/10.5281/zenodo.24477881"
+        },
+        {
+          "code": "30208",
+          "label": "Dentistry, oral surgery and medicine",
+          "query": "dentistry",
+          "checked_utc": "2026-12-05T00:39:14.197902+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22dentistry%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Harms retrieval in implant dentistry: locked protocol, sampling plan, records and analysis code for a diagnostic accuracy study of search filters",
+          "doi": "10.5281/zenodo.24717553",
+          "url": "https://doi.org/10.5281/zenodo.24717553"
+        },
+        {
+          "code": "30209",
+          "label": "Paediatrics",
+          "query": "Paediatrics",
+          "checked_utc": "2026-12-05T00:39:14.337384+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Paediatrics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "<b>A mapping review to identify and map UK examples of sustainable transformations or initiatives within speech and language therapy (SALT) and neurodevelopmental assessment under a community paediatrics service</b> - extended data",
+          "doi": "10.15131/shef.data.31652083.v1",
+          "url": "https://doi.org/10.15131/shef.data.31652083.v1"
+        },
+        {
+          "code": "30210",
+          "label": "Clinical neurology",
+          "query": "Clinical neurology",
+          "checked_utc": "2026-12-05T00:39:14.835266+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Clinical%22+%22neurology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Stability Framework Batch 3: Neurology & Neurodegenerative Pathologies (V1.0 Clinical Grade)",
+          "doi": "10.5281/zenodo.19992729",
+          "url": "https://doi.org/10.5281/zenodo.19992729"
+        },
+        {
+          "code": "30211",
+          "label": "Orthopaedics",
+          "query": "Orthopaedics",
+          "checked_utc": "2026-12-05T00:39:15.003621+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Orthopaedics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Replication data for in vitro interfragmentary movements methods comparison in a biomechanical orthopaedics implants stability assessment experiment",
+          "doi": "10.57745/ypm7qj",
+          "url": "https://doi.org/10.57745/ypm7qj"
+        },
+        {
+          "code": "30212",
+          "label": "Surgery",
+          "query": "Surgery",
+          "checked_utc": "2026-12-05T00:39:15.143033+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Surgery%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Ultrafiltration in Cardiopulmonary Bypass and Cardiothoracic Surgery",
+          "doi": "10.21227/pvxn-6242",
+          "url": "https://doi.org/10.21227/pvxn-6242"
+        },
+        {
+          "code": "30213",
+          "label": "Transplantation",
+          "query": "Transplantation",
+          "checked_utc": "2026-12-05T00:39:15.497533+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Transplantation%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "APPLICATION OF WIDE-DETECTOR 640-SLICE MULTIDETECTOR COMPUTED TOMOGRAPHY IN THE PREPARATION OF A LIVING DONOR FOR LIVER TRANSPLANTATION",
+          "doi": "10.5281/zenodo.24761333",
+          "url": "https://doi.org/10.5281/zenodo.24761333"
+        },
+        {
+          "code": "30214",
+          "label": "Obstetrics and gynaecology",
+          "query": "Obstetrics and gynaecology",
+          "checked_utc": "2026-12-05T00:39:15.699886+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Obstetrics%22+%22and%22+%22gynaecology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Change in medical students’ intent to use and recommend long-acting reversible contraception after the obstetrics and gynaecology clerkship: a prospective cohort study",
+          "doi": "10.6084/m9.figshare.33416445.v1",
+          "url": "https://doi.org/10.6084/m9.figshare.33416445.v1"
+        },
+        {
+          "code": "30215",
+          "label": "Psychiatry",
+          "query": "Psychiatry",
+          "checked_utc": "2026-12-05T00:39:15.752337+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Psychiatry%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Allostatic load in psychiatry: a systematic review and meta-analysis",
+          "doi": "10.6084/m9.figshare.31385794",
+          "url": "https://doi.org/10.6084/m9.figshare.31385794"
+        },
+        {
+          "code": "30216",
+          "label": "Dermatology and venereal diseases",
+          "query": "Dermatology and venereal diseases",
+          "checked_utc": "2026-12-05T00:39:16.058182+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Dermatology%22+%22and%22+%22venereal%22+%22diseases%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "no_title_match"
+        },
+        {
+          "code": "30217",
+          "label": "Urology and nephrology",
+          "query": "Urology and nephrology",
+          "checked_utc": "2026-12-05T00:39:16.372865+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Urology%22+%22and%22+%22nephrology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Organizational climate and its impact on nurse's job empowerment at Main Mansoura University Hospital and Urology and Nephrology Center",
+          "doi": "10.6084/m9.figshare.1379823",
+          "url": "https://doi.org/10.6084/m9.figshare.1379823"
+        },
+        {
+          "code": "30218",
+          "label": "General and internal medicine",
+          "query": "General and internal medicine",
+          "checked_utc": "2026-12-05T00:39:16.492311+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22General%22+%22and%22+%22internal%22+%22medicine%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Models and Data for \"Data-Centric System Dynamics Modelling of General Internal Medicine Physicians in Ontario: Forecasting Supply and Workload Analysis\"",
+          "doi": "10.7910/dvn/tlff2f",
+          "url": "https://doi.org/10.7910/dvn/tlff2f"
+        },
+        {
+          "code": "30219",
+          "label": "Gastroenterology and hepatology",
+          "query": "Gastroenterology and hepatology",
+          "checked_utc": "2026-12-05T00:39:16.507896+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Gastroenterology%22+%22and%22+%22hepatology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "การใช้ระบบปัญญาประดิษฐ์ในโรคระบบทางเดินอาหารและโรคตับในประเทศไทย (Artificial Intelligence in Gastroenterology and Hepatology)",
+          "doi": "10.14457/cu.doc.2025.15",
+          "url": "https://doi.org/10.14457/cu.doc.2025.15"
+        },
+        {
+          "code": "30220",
+          "label": "Andrology",
+          "query": "Andrology",
+          "checked_utc": "2026-12-05T00:39:16.948125+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Andrology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Supplementary Materials for:\"A Lightweight, Fast, and Cost-Effective Hybrid Deep Learning System for Autonomous Sperm Morphology Analysis in Veterinary Andrology\"",
+          "doi": "10.48623/aperta.303907",
+          "url": "https://doi.org/10.48623/aperta.303907"
+        },
+        {
+          "code": "30221",
+          "label": "Critical care medicine and Emergency medicine",
+          "query": "Critical care medicine and Emergency medicine",
+          "checked_utc": "2026-12-05T00:39:17.150805+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Critical%22+%22care%22+%22medicine%22+%22and%22+%22Emergency%22+%22medicine%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Online attention and citation impact in leading journals of Anaesthesiology, Emergency Medicine and Critical Care: a retrospective cross-sectional bibliometric study",
+          "doi": "10.17605/osf.io/2pdyt",
+          "url": "https://doi.org/10.17605/osf.io/2pdyt"
+        },
+        {
+          "code": "30223",
+          "label": "Anaesthesiology",
+          "query": "anaesthesia",
+          "checked_utc": "2026-12-05T00:39:17.522537+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22anaesthesia%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data and Python code for \"Temporal discordance between heart rate and pulse rate during general anaesthesia in dogs: a retrospective three-signal analysis\"",
+          "doi": "10.5281/zenodo.24747991",
+          "url": "https://doi.org/10.5281/zenodo.24747991"
+        },
+        {
+          "code": "30224",
+          "label": "Radiology, nuclear medicine and medical imaging",
+          "query": "medical imaging",
+          "checked_utc": "2026-12-05T00:39:18.380809+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22medical%22+%22imaging%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "RCC-AID: Renal Cell Carcinoma AI Dataset for Medical Imaging Research",
+          "doi": "10.5281/zenodo.20719257",
+          "url": "https://doi.org/10.5281/zenodo.20719257"
+        },
+        {
+          "code": "30225",
+          "label": "Allergy",
+          "query": "Allergy",
+          "checked_utc": "2026-12-05T00:39:18.901181+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Allergy%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "BIOLOGIC THERAPY IN FOOD ALLERGY: FROM OMALIZUMAB TO COMBINATION WITH ORAL IMMUNOTHERAPY",
+          "doi": "10.5281/zenodo.24845149",
+          "url": "https://doi.org/10.5281/zenodo.24845149"
+        },
+        {
+          "code": "30226",
+          "label": "Rheumatology",
+          "query": "Rheumatology",
+          "checked_utc": "2026-12-05T00:39:21.073933+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Rheumatology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "De-identified dataset and analysis code for a retrospective non-randomized comparison of BOPPPS versus conventional teaching in rheumatology clinical education",
+          "doi": "10.5281/zenodo.24552875",
+          "url": "https://doi.org/10.5281/zenodo.24552875"
+        },
+        {
+          "code": "30227",
+          "label": "Geriatrics and gerontology",
+          "query": "gerontology",
+          "checked_utc": "2026-12-05T00:39:22.234663+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22gerontology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Geriatrics and Gerontology Education Matters: Negative Stereotypes Toward Aging Among Primary Health Care Workers in Chile",
+          "doi": "10.7910/dvn/3tdfzb",
+          "url": "https://doi.org/10.7910/dvn/3tdfzb"
+        },
+        {
+          "code": "30229",
+          "label": "Integrative and complementary medicine",
+          "query": "complementary medicine",
+          "checked_utc": "2026-12-05T00:39:22.699919+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22complementary%22+%22medicine%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Complementary and alternative medicine use among adults in six regions of Ghana: a household survey data in 2023",
+          "doi": "10.17632/wcfb2n3sdv.2",
+          "url": "https://doi.org/10.17632/wcfb2n3sdv.2"
+        },
+        {
+          "code": "30230",
+          "label": "Other clinical medicine subjects",
+          "query": "Other clinical medicine subjects",
+          "checked_utc": "2026-12-05T00:39:22.974526+00:00",
+          "state": "unsampled"
+        }
+      ]
+    },
+    {
+      "code": "3.3",
+      "field": "Health sciences",
+      "group": "Medical and health sciences",
+      "level": "verified_file",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=life+expectancy&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=life+expectancy&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Published Canadian health statistics table",
+      "evidence": "https://borealisdata.ca/api/access/datafile/16403",
+      "record": "doi:10.5683/SP3/GPVU3L",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:borealisdata.ca",
+          "file_id": 16403,
+          "checksum_type": "MD5",
+          "checksum_value": "3ab6dcb6b6063f40d7220594b5dfa835"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:borealisdata.ca",
+        "file_id": 16403,
+        "url": "https://borealisdata.ca/api/access/datafile/16403?format=original",
+        "status": "verified_bytes",
+        "bytes": 84586,
+        "sha256": "bf5a98267644c0dfdfc5207629e9d05fed982470bda78e2f2a5bd8836eedc0e2",
+        "content_type": "application/octet-stream"
+      },
+      "specialties": [
+        {
+          "code": "30301",
+          "label": "Social biomedical sciences",
+          "query": "family planning",
+          "checked_utc": "2026-12-05T00:39:22.974569+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22family%22+%22planning%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Additional file 1 of Exposure to family planning messages and current condom use among men in Malawi",
+          "doi": "10.6084/m9.figshare.35183791.v1",
+          "url": "https://doi.org/10.6084/m9.figshare.35183791.v1"
+        },
+        {
+          "code": "30302",
+          "label": "Epidemiology",
+          "query": "Epidemiology",
+          "checked_utc": "2026-12-05T00:39:23.478676+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Epidemiology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Genomic epidemiology of the 2025 Rift Valley fever outbreak in Senegal reveals lineage H diversification and co-detection of a 2022-related genetic group",
+          "doi": "10.6084/m9.figshare.35206449",
+          "url": "https://doi.org/10.6084/m9.figshare.35206449"
+        },
+        {
+          "code": "30303",
+          "label": "Infectious Diseases",
+          "query": "vaccination coverage",
+          "checked_utc": "2026-12-05T00:39:23.583178+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22vaccination%22+%22coverage%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Improving Methods for Measuring the Coverage and Equity of Human Papilloma Virus (HPV) Vaccination in Liberia, Rwanda and Senegal",
+          "doi": "10.60719/aphrc-010",
+          "url": "https://doi.org/10.60719/aphrc-010"
+        },
+        {
+          "code": "30304",
+          "label": "Public and environmental health",
+          "query": "public health",
+          "checked_utc": "2026-12-05T00:39:24.172911+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22public%22+%22health%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Difference in healthcare resource utilization and health-related quality of life between patients with Major depressive disorder (MDD) and Treatment-Resistant Depression (TRD) in a Public Hospital in Malaysia – a retrospective case-note review and Cross-Sectional Survey",
+          "doi": "10.6084/m9.figshare.28509701.v1",
+          "url": "https://doi.org/10.6084/m9.figshare.28509701.v1"
+        },
+        {
+          "code": "30305",
+          "label": "Occupational health",
+          "query": "Occupational health",
+          "checked_utc": "2026-12-05T00:39:24.591944+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Occupational%22+%22health%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Lifestyle, Health-Related Burden, Perceived Work-Related Health Impact, and Well-Being Across Occupational Groups in the Czech Coal Mining Workforce",
+          "doi": "10.5281/zenodo.24580394",
+          "url": "https://doi.org/10.5281/zenodo.24580394"
+        },
+        {
+          "code": "30306",
+          "label": "Sport and fitness sciences",
+          "query": "physical fitness",
+          "checked_utc": "2026-12-05T00:39:24.902935+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22physical%22+%22fitness%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Physical fitness and quality of life in Colombian university students",
+          "doi": "10.17632/5grhbgtd46.2",
+          "url": "https://doi.org/10.17632/5grhbgtd46.2"
+        },
+        {
+          "code": "30307",
+          "label": "Nursing",
+          "query": "Nursing",
+          "checked_utc": "2026-12-05T00:39:25.064750+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Nursing%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "My neighbors, my patients: emergency nursing care through Swanson’s theory of caring",
+          "doi": "10.17632/x9c6gc7kkr.1",
+          "url": "https://doi.org/10.17632/x9c6gc7kkr.1"
+        },
+        {
+          "code": "30308",
+          "label": "Nutrition, Dietetics",
+          "query": "nutrition",
+          "checked_utc": "2026-12-05T00:39:25.180712+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22nutrition%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "FOODSECURE - Food and nutrition security in long term perspective",
+          "doi": "10.2905/jrc.4w12e80",
+          "url": "https://doi.org/10.2905/jrc.4w12e80"
+        },
+        {
+          "code": "30309",
+          "label": "Tropical medicine",
+          "query": "Tropical medicine",
+          "checked_utc": "2026-12-05T00:39:27.878941+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Tropical%22+%22medicine%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Malaria data from the Africa, Asia region collected in 2020/2023 by the Mahidol Oxford Tropical Medicine Research Unit THA.",
+          "doi": "10.48688/53tq-md61",
+          "url": "https://doi.org/10.48688/53tq-md61"
+        },
+        {
+          "code": "30310",
+          "label": "Parasitology",
+          "query": "Parasitology",
+          "checked_utc": "2026-12-05T00:39:27.912841+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Parasitology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Harold W. Manter Laboratory of Parasitology Collection (HWML) Parasite Collection (Arctos)",
+          "doi": "10.15468/kfgfzr",
+          "url": "https://doi.org/10.15468/kfgfzr"
+        },
+        {
+          "code": "30311",
+          "label": "Medical ethics",
+          "query": "Medical ethics",
+          "checked_utc": "2026-12-05T00:39:28.196316+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Medical%22+%22ethics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "MEDICAL ETHICS IN ISLAM: A DOCTRINAL ANALYSIS OF CONTEMPORARY BIOMEDICAL ISSUES",
+          "doi": "10.5281/zenodo.24540274",
+          "url": "https://doi.org/10.5281/zenodo.24540274"
+        },
+        {
+          "code": "30312",
+          "label": "Substance abuse",
+          "query": "Substance abuse",
+          "checked_utc": "2026-12-05T00:39:30.026106+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Substance%22+%22abuse%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Substance Abuse Treatment to HIV Care II (SAT2HIV-II) Project, United States, 2021-2022",
+          "doi": "10.3886/icpsr39874.v1",
+          "url": "https://doi.org/10.3886/icpsr39874.v1"
+        }
+      ]
+    },
+    {
+      "code": "3.4",
+      "field": "Medical biotechnology",
+      "group": "Medical and health sciences",
+      "level": "verified_file",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://dataverse.harvard.edu/api/search?q=dental+implant&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Published release-analysis workbook for an injectable biomaterial",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/11671728",
+      "record": "doi:10.7910/DVN/8USN1B",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 11671728,
+          "checksum_type": "MD5",
+          "checksum_value": "eaf6557e9dea81081290258896b76a85"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:dataverse.harvard.edu",
+        "file_id": 11671728,
+        "url": "https://dataverse.harvard.edu/api/access/datafile/11671728?format=original",
+        "status": "verified_bytes",
+        "bytes": 10494,
+        "sha256": "91c3fcdcebb4a238ebb8630d02b3a446de3543fb09df2b99e84b0ceedca1fd6d",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      },
+      "specialties": [
+        {
+          "code": "30401",
+          "label": "Health-related biotechnology",
+          "query": "medical biomaterials",
+          "checked_utc": "2026-12-05T00:39:30.049099+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22medical%22+%22biomaterials%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Surface Modification of Medical Grade Biomaterials by Using Low-Temperature -Processed Dual Functional Ag-TiO2 coating for preventing Biofilm Formation",
+          "doi": "10.57760/sciencedb.12609",
+          "url": "https://doi.org/10.57760/sciencedb.12609",
+          "graded_example": {
+            "level": "verified_file",
+            "example": "Published release-analysis workbook for an injectable biomaterial",
+            "evidence": "https://dataverse.harvard.edu/api/access/datafile/11671728"
+          }
+        },
+        {
+          "code": "30402",
+          "label": "Assisted reproduction",
+          "query": "fertility statistics",
+          "checked_utc": "2026-12-05T00:39:30.540968+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22fertility%22+%22statistics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Replication data for: Structural Change and the Fertility Transition, Ager and Herz (2019), forthcoming in Review of Economics and Statistics",
+          "doi": "10.7910/dvn/ululmj",
+          "url": "https://doi.org/10.7910/dvn/ululmj"
+        },
+        {
+          "code": "30403",
+          "label": "Molecular diagnostics and therapeutics",
+          "query": "newborn screening",
+          "checked_utc": "2026-12-05T00:39:30.749832+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22newborn%22+%22screening%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Newborn critical congenital heart disease screening with large language models: Turkish–English synthetic scenarios, model responses, and analysis code",
+          "doi": "10.5281/zenodo.24228615",
+          "url": "https://doi.org/10.5281/zenodo.24228615"
+        },
+        {
+          "code": "30404",
+          "label": "Biomaterials",
+          "query": "implant materials",
+          "checked_utc": "2026-12-05T00:39:30.926133+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22implant%22+%22materials%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Study-level data and reproducibility materials for: \"Accuracy of Dynamic Navigation-Assisted Implant Surgery Compared with Freehand and Static Guide Techniques: A Systematic Review and Meta-Analysis\"",
+          "doi": "10.5281/zenodo.24832079",
+          "url": "https://doi.org/10.5281/zenodo.24832079"
+        },
+        {
+          "code": "30405",
+          "label": "Medical biotechnology related ethics",
+          "query": "medical ethics",
+          "checked_utc": "2026-12-05T00:39:31.103546+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22medical%22+%22ethics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "MEDICAL ETHICS IN ISLAM: A DOCTRINAL ANALYSIS OF CONTEMPORARY BIOMEDICAL ISSUES",
+          "doi": "10.5281/zenodo.24540274",
+          "url": "https://doi.org/10.5281/zenodo.24540274"
+        }
+      ]
+    },
+    {
+      "code": "3.5",
+      "field": "Other medical science",
+      "group": "Medical and health sciences",
+      "level": "catalog_record",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://dataverse.harvard.edu/api/search?q=forensic+anthropology&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Forensic study of soil and clover",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/11580978",
+      "record": "doi:10.7910/DVN/2LMUKO",
+      "specialties": [
+        {
+          "code": "30501",
+          "label": "Forensic science",
+          "query": "Forensic science",
+          "checked_utc": "2026-12-05T00:39:31.396205+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Forensic%22+%22science%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Forensic Materials Science and Academic Documentary Archive of Zhang Daqian's Post-Dunhuang Heavy-Color Masterpieces \"The Imperial Gold Batch\" (Curated Revision v4)",
+          "doi": "10.5281/zenodo.21249413",
+          "url": "https://doi.org/10.5281/zenodo.21249413"
+        },
+        {
+          "code": "30502",
+          "label": "Other medical science",
+          "query": "Other medical science",
+          "checked_utc": "2026-12-05T00:39:31.713643+00:00",
+          "state": "unsampled"
+        }
+      ]
+    },
+    {
+      "code": "4.1",
+      "field": "Agriculture, forestry and fisheries",
+      "group": "Agricultural and veterinary sciences",
+      "level": "checked_value",
+      "supplier_leads": [
+        "cropnuts"
+      ],
+      "new_observations": [],
+      "archive_searches": [
+        "https://dataverse.harvard.edu/api/search?q=soil+moisture&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "A high-tunnel crop study reported a daily maximum of 20.53 in the source table.",
+      "evidence": "../experiments/data-networks/temperature-receipt.json",
+      "specialties": [
+        {
+          "code": "40101",
+          "label": "Agriculture",
+          "query": "Agriculture",
+          "checked_utc": "2026-12-05T00:39:31.713702+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Agriculture%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "The state of digitalisation in EU agriculture - Insights from farm surveys",
+          "doi": "10.2905/jrc.fsd87fg",
+          "url": "https://doi.org/10.2905/jrc.fsd87fg"
+        },
+        {
+          "code": "40102",
+          "label": "Forestry",
+          "query": "Forestry",
+          "checked_utc": "2026-12-05T00:39:32.074453+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Forestry%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Forestry England Passive Acoustic Bat Survey",
+          "doi": "10.15468/59853x",
+          "url": "https://doi.org/10.15468/59853x"
+        },
+        {
+          "code": "40103",
+          "label": "Fishery",
+          "query": "fisheries",
+          "checked_utc": "2026-12-05T00:39:32.426060+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22fisheries%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "MSY management of fisheries",
+          "doi": "10.2905/jrc.kzq521r",
+          "url": "https://doi.org/10.2905/jrc.kzq521r"
+        },
+        {
+          "code": "40104",
+          "label": "Soil science",
+          "query": "Soil science",
+          "checked_utc": "2026-12-05T00:39:32.785936+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Soil%22+%22science%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Lake Erie Volunteer Science Network - Summit Soil and Water Conservation District",
+          "doi": "10.25976/z4a7-xz46",
+          "url": "https://doi.org/10.25976/z4a7-xz46"
+        },
+        {
+          "code": "40105",
+          "label": "Horticulture and viticulture",
+          "query": "horticulture",
+          "checked_utc": "2026-12-05T00:39:34.128712+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22horticulture%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Impact of greenhouse practices on infective capacity of arbuscular mycorrhiza in peri-urban horticulture",
+          "doi": "10.6084/m9.figshare.33028121",
+          "url": "https://doi.org/10.6084/m9.figshare.33028121",
+          "graded_example": {
+            "level": "checked_value",
+            "example": "A high-tunnel crop study reported a daily maximum of 20.53 in the source table.",
+            "evidence": "../experiments/data-networks/temperature-receipt.json"
+          }
+        },
+        {
+          "code": "40106",
+          "label": "Agronomy, plant breeding and plant protection",
+          "query": "agronomy",
+          "checked_utc": "2026-12-05T00:39:35.544608+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22agronomy%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Supplementary Materials to (2026) When specialisation backfires: climate risk in Europe's grain belt. Agronomy",
+          "doi": "10.5281/zenodo.24746425",
+          "url": "https://doi.org/10.5281/zenodo.24746425"
+        }
+      ]
+    },
+    {
+      "code": "4.2",
+      "field": "Animal and dairy science",
+      "group": "Agricultural and veterinary sciences",
+      "level": "verified_file",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://dataverse.harvard.edu/api/search?q=milk+yield&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Milk-yield supplement from a dairy cattle trial",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/6193157",
+      "record": "doi:10.7910/DVN/FCVEWL",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 6193157,
+          "checksum_type": "MD5",
+          "checksum_value": "8f2c5dc740ee61f99a9b4c06c89078f7"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:dataverse.harvard.edu",
+        "file_id": 6193157,
+        "url": "https://dataverse.harvard.edu/api/access/datafile/6193157?format=original",
+        "status": "verified_bytes",
+        "bytes": 16630,
+        "sha256": "531c77f507ba4ac440eccbf17361853568613d64d211727e0b3453f20434d364",
+        "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      },
+      "specialties": [
+        {
+          "code": "40201",
+          "label": "Animal and dairy science",
+          "query": "milk yield",
+          "checked_utc": "2026-12-05T00:39:38.206119+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22milk%22+%22yield%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Global cattle milk yield growth and national disparities under alternative weights and reporting criteriaem",
+          "doi": "10.6084/m9.figshare.35218123.v1",
+          "url": "https://doi.org/10.6084/m9.figshare.35218123.v1",
+          "graded_example": {
+            "level": "verified_file",
+            "example": "Milk-yield supplement from a dairy cattle trial",
+            "evidence": "https://dataverse.harvard.edu/api/access/datafile/6193157"
+          }
+        },
+        {
+          "code": "40202",
+          "label": "Pets",
+          "query": "Pets",
+          "checked_utc": "2026-12-05T00:39:38.208095+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Pets%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Can my small pet eat this? Food answers for nine small pets (rats, rabbits, guinea pigs, hamsters and more)",
+          "doi": "10.5281/zenodo.24530180",
+          "url": "https://doi.org/10.5281/zenodo.24530180"
+        },
+        {
+          "code": "40203",
+          "label": "Husbandry",
+          "query": "Husbandry",
+          "checked_utc": "2026-12-05T00:39:38.980430+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Husbandry%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data and code supporting \"Captive rearing of Lepidoneiva teuthras (Lepidoptera: Erebidae: Arctiinae: Arctiini: Euchromiina): host plant, husbandry conditions, and life history notes",
+          "doi": "10.5281/zenodo.24726746",
+          "url": "https://doi.org/10.5281/zenodo.24726746"
+        }
+      ]
+    },
+    {
+      "code": "4.3",
+      "field": "Veterinary science",
+      "group": "Agricultural and veterinary sciences",
+      "level": "verified_file",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://dataverse.harvard.edu/api/search?q=canine+osteoarthritis&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Serum measurements from a canine diet study",
+      "evidence": "https://borealisdata.ca/api/access/datafile/1181609",
+      "record": "doi:10.5683/SP3/XQHLGB",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:borealisdata.ca",
+          "file_id": 1181609,
+          "checksum_type": "MD5",
+          "checksum_value": "92f05a58f3121bd8ed30b110788ba7ba"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:borealisdata.ca",
+        "file_id": 1181609,
+        "url": "https://borealisdata.ca/api/access/datafile/1181609?format=original",
+        "status": "verified_bytes",
+        "bytes": 37139,
+        "sha256": "80385aca656215ee649ff3f643b33b0a93417a3bc22e080fb2208340d7145979",
+        "content_type": "text/csv"
+      },
+      "specialties": [
+        {
+          "code": "40301",
+          "label": "Veterinary science",
+          "query": "Veterinary science",
+          "checked_utc": "2026-12-05T00:39:39.630552+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Veterinary%22+%22science%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Research Trends and Emerging Frontiers of Clitoria ternatea in Veterinary and Animal Science: A Bibliometric Analysis (1973–2026)",
+          "doi": "10.5281/zenodo.22782666",
+          "url": "https://doi.org/10.5281/zenodo.22782666",
+          "graded_example": {
+            "level": "verified_file",
+            "example": "Serum measurements from a canine diet study",
+            "evidence": "https://borealisdata.ca/api/access/datafile/1181609"
+          }
+        }
+      ]
+    },
+    {
+      "code": "4.4",
+      "field": "Agricultural biotechnology",
+      "group": "Agricultural and veterinary sciences",
+      "level": "catalog_record",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://dataverse.harvard.edu/api/search?q=cheese+ripening&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Peptide profiles in ripened cheese",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/13458468",
+      "record": "doi:10.7910/DVN/NSHWKF",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 13458468,
+          "checksum_type": "MD5",
+          "checksum_value": "eac308bca1f5f4247f10015d6cac58f2"
+        }
+      },
+      "read_receipt": {
+        "status": "catalog_only"
+      },
+      "specialties": [
+        {
+          "code": "40401",
+          "label": "Agricultural biotechnology and food biotechnology",
+          "query": "food fermentation",
+          "checked_utc": "2026-12-05T00:39:40.196566+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22food%22+%22fermentation%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data and code for: Mechanism before metrics: anticipating loss of recoverability in food fermentation",
+          "doi": "10.5281/zenodo.23494366",
+          "url": "https://doi.org/10.5281/zenodo.23494366",
+          "graded_example": {
+            "level": "catalog_record",
+            "example": "Peptide profiles in ripened cheese",
+            "evidence": "https://dataverse.harvard.edu/api/access/datafile/13458468"
+          }
+        },
+        {
+          "code": "40402",
+          "label": "Agricultural genetics and biotechnology",
+          "query": "crop diversity",
+          "checked_utc": "2026-12-05T00:39:40.208443+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22crop%22+%22diversity%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Crop diversity enhances the resilience of crop yield to excessive rainfall",
+          "doi": "10.6084/m9.figshare.35161012.v1",
+          "url": "https://doi.org/10.6084/m9.figshare.35161012.v1"
+        },
+        {
+          "code": "40403",
+          "label": "Agricultural biotechnology related ethics",
+          "query": "Agricultural biotechnology related ethics",
+          "checked_utc": "2026-12-05T00:39:40.801058+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Agricultural%22+%22biotechnology%22+%22related%22+%22ethics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "no_title_match"
+        }
+      ]
+    },
+    {
+      "code": "4.5",
+      "field": "Other agricultural sciences",
+      "group": "Agricultural and veterinary sciences",
+      "level": "unsampled",
+      "supplier_leads": [],
+      "new_observations": [],
+      "specialties": []
+    },
+    {
+      "code": "5.1",
+      "field": "Psychology and cognitive sciences",
+      "group": "Social sciences",
+      "level": "catalog_record",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://dataverse.harvard.edu/api/search?q=word+recognition&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Word-processing accuracy in a language study",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/6363206",
+      "record": "doi:10.7910/DVN/SGFGKO",
+      "specialties": [
+        {
+          "code": "50101",
+          "label": "Psychology",
+          "query": "Psychology",
+          "checked_utc": "2026-12-05T00:39:41.140991+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Psychology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "<i>Signatories Supporting Further Consultation and Evaluation of Proposed Psychology Training Reforms</i>",
+          "doi": "10.6084/m9.figshare.35044024.v33",
+          "url": "https://doi.org/10.6084/m9.figshare.35044024.v33"
+        },
+        {
+          "code": "50102",
+          "label": "Applied and specialist psychology",
+          "query": "educational psychology",
+          "checked_utc": "2026-12-05T00:39:41.447020+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22educational%22+%22psychology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "The practice of educational psychology",
+          "doi": "10.6084/m9.figshare.35091706.v1",
+          "url": "https://doi.org/10.6084/m9.figshare.35091706.v1"
+        },
+        {
+          "code": "50103",
+          "label": "Cognitive sciences",
+          "query": "Cognitive sciences",
+          "checked_utc": "2026-12-05T00:39:41.574621+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Cognitive%22+%22sciences%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Survey Responses - 'Elegant Experiments: The Aesthetics of Experiments in Cognitive Sciences'",
+          "doi": "10.5281/zenodo.22880573",
+          "url": "https://doi.org/10.5281/zenodo.22880573"
+        }
+      ]
+    },
+    {
+      "code": "5.2",
+      "field": "Economics and business",
+      "group": "Social sciences",
+      "level": "catalog_record",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://dataverse.harvard.edu/api/search?q=price+index&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Food-price volatility index",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/6964956",
+      "record": "doi:10.7910/DVN/GYEG59",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 6964956,
+          "checksum_type": "MD5",
+          "checksum_value": "f4ba71344a4a70c7c0e711cc26708e7b"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:dataverse.harvard.edu",
+        "file_id": 6964956,
+        "url": "https://dataverse.harvard.edu/api/access/datafile/6964956?format=original",
+        "status": "external_download_required",
+        "reason": "HTTP Error 400: Bad Request"
+      },
+      "specialties": [
+        {
+          "code": "50201",
+          "label": "Economic Theory",
+          "query": "Economic Theory",
+          "checked_utc": "2026-12-05T00:39:42.085509+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Economic%22+%22Theory%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Giant Inflation Theory GIT Between Monetary Policy and Corruption and the Crisis of Global Economic Thought",
+          "doi": "10.5281/zenodo.23431749",
+          "url": "https://doi.org/10.5281/zenodo.23431749"
+        },
+        {
+          "code": "50202",
+          "label": "Applied Economics, Econometrics",
+          "query": "econometrics",
+          "checked_utc": "2026-12-05T00:39:43.033246+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22econometrics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "<b>Evaluation of Policy-Relevant Forecasting Advantage of Machine and Deep Learning Architectures over Classical Econometrics: Evidence from Ghanaian Headline Inflation</b>",
+          "doi": "10.6084/m9.figshare.33086285.v1",
+          "url": "https://doi.org/10.6084/m9.figshare.33086285.v1"
+        },
+        {
+          "code": "50203",
+          "label": "Industrial relations",
+          "query": "Industrial relations",
+          "checked_utc": "2026-12-05T00:39:43.694155+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Industrial%22+%22relations%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Australian Workplace Industrial Relations Survey, 1995",
+          "doi": "10.26193/uuguff",
+          "url": "https://doi.org/10.26193/uuguff"
+        },
+        {
+          "code": "50204",
+          "label": "Business and management",
+          "query": "Business and management",
+          "checked_utc": "2026-12-05T00:39:45.550239+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Business%22+%22and%22+%22management%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Decision tables of Hass avocado in the mountain tropics: foundations, establishment, nutrition, canopy, health and business — Tables of chapters 1 to 25 and 28 of the book Hass Avocado in the Mountain Tropics: Scientific Foundations and Management",
+          "doi": "10.5281/zenodo.24824362",
+          "url": "https://doi.org/10.5281/zenodo.24824362"
+        },
+        {
+          "code": "50205",
+          "label": "Accounting",
+          "query": "Accounting",
+          "checked_utc": "2026-12-05T00:39:45.903456+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Accounting%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "LevelBench-100 (v5.0.0): AI Accounting, Fractional CFO & Operations Benchmark",
+          "doi": "10.5281/zenodo.24847993",
+          "url": "https://doi.org/10.5281/zenodo.24847993"
+        },
+        {
+          "code": "50206",
+          "label": "Finance",
+          "query": "Finance",
+          "checked_utc": "2026-12-05T00:39:46.479715+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Finance%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Reproduction and data audit for a comment on Gavard and Schoch (2026), International climate finance and emission reductions",
+          "doi": "10.5281/zenodo.24836911",
+          "url": "https://doi.org/10.5281/zenodo.24836911"
+        }
+      ]
+    },
+    {
+      "code": "5.3",
+      "field": "Education",
+      "group": "Social sciences",
+      "level": "verified_file",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://dataverse.harvard.edu/api/search?q=school+enrollment&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Law school enrolment in Washington state",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/10987420",
+      "record": "doi:10.7910/DVN/TEKFSA",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 10987420,
+          "checksum_type": "MD5",
+          "checksum_value": "1fe4f73704779bb46b8a0992c831c94b"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:dataverse.harvard.edu",
+        "file_id": 10987420,
+        "url": "https://dataverse.harvard.edu/api/access/datafile/10987420?format=original",
+        "status": "verified_bytes",
+        "bytes": 8570,
+        "sha256": "74f5d01b0b8a2e68feb0ec606fdb0a7f6e956314994324643782dc254bcd5ea7",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      },
+      "specialties": [
+        {
+          "code": "50301",
+          "label": "Education, general",
+          "query": "education",
+          "checked_utc": "2026-12-05T00:39:46.662731+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22education%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "NYC Special Education Claims — Payments, Claims Paid and Share of Law-Claim Payouts by Fiscal Year (FY2011–FY2026)",
+          "doi": "10.5281/zenodo.23301691",
+          "url": "https://doi.org/10.5281/zenodo.23301691",
+          "graded_example": {
+            "level": "verified_file",
+            "example": "Law school enrolment in Washington state",
+            "evidence": "https://dataverse.harvard.edu/api/access/datafile/10987420"
+          }
+        },
+        {
+          "code": "50302",
+          "label": "Special education",
+          "query": "special education",
+          "checked_utc": "2026-12-05T00:39:47.083290+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22special%22+%22education%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "NYC Special Education Claims — Payments, Claims Paid and Share of Law-Claim Payouts by Fiscal Year (FY2011–FY2026)",
+          "doi": "10.5281/zenodo.23301691",
+          "url": "https://doi.org/10.5281/zenodo.23301691"
+        }
+      ]
+    },
+    {
+      "code": "5.4",
+      "field": "Sociology",
+      "group": "Social sciences",
+      "level": "catalog_record",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://dataverse.harvard.edu/api/search?q=household+composition&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Household composition survey table",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/3326527",
+      "record": "doi:10.7910/DVN/YAAV4X",
+      "specialties": [
+        {
+          "code": "50401",
+          "label": "Sociology",
+          "query": "Sociology",
+          "checked_utc": "2026-12-05T00:39:47.360461+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Sociology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "THE ROLE AND METHODOLOGICAL FEATURES OF SOCIOLOGICAL RESEARCH IN THE STUDY OF THE SOCIOLOGY OF RELIGION",
+          "doi": "10.5281/zenodo.24827462",
+          "url": "https://doi.org/10.5281/zenodo.24827462"
+        },
+        {
+          "code": "50402",
+          "label": "Demography",
+          "query": "Demography",
+          "checked_utc": "2026-12-05T00:39:47.526108+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Demography%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Carabid beetles of the environs of the Elton Lake: fauna, population dynamics, demography",
+          "doi": "10.15468/a8weeh",
+          "url": "https://doi.org/10.15468/a8weeh"
+        },
+        {
+          "code": "50403",
+          "label": "Social topics",
+          "query": "social inequality",
+          "checked_utc": "2026-12-05T00:39:47.860910+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22social%22+%22inequality%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "WHEN AN ACCENT BECOMES A STEREOTYPE: LINGUISTIC DISCRIMINATION AND SOCIAL PERCEPTION IN INDIA ACCENT, IDENTITY, PRESTIGE, AND INEQUALITY IN A MULTILINGUAL SOCIETY",
+          "doi": "10.5281/zenodo.24530514",
+          "url": "https://doi.org/10.5281/zenodo.24530514"
+        },
+        {
+          "code": "50404",
+          "label": "Anthropology, ethnology",
+          "query": "anthropology",
+          "checked_utc": "2026-12-05T00:39:47.924952+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22anthropology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Micro computed tomography (microCT) images of a squirrel monkey skull dataset derived from classic malnutrition experiments in biological anthropology",
+          "doi": "10.5281/zenodo.24694366",
+          "url": "https://doi.org/10.5281/zenodo.24694366"
+        }
+      ]
+    },
+    {
+      "code": "5.5",
+      "field": "Law",
+      "group": "Social sciences",
+      "level": "verified_file",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://dataverse.harvard.edu/api/search?q=court+decisions&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "US Supreme Court decision series",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/2415954",
+      "record": "doi:10.7910/DVN/NY6NSO",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 2415954,
+          "checksum_type": "MD5",
+          "checksum_value": "1c98e01610a758fdbf38ce80057997f8"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:dataverse.harvard.edu",
+        "file_id": 2415954,
+        "url": "https://dataverse.harvard.edu/api/access/datafile/2415954?format=original",
+        "status": "verified_bytes",
+        "bytes": 1544,
+        "sha256": "9f7ddaa3008f2ee11572cf917c175d5ef0596097bc2cb0b8d384cbb50de465d2",
+        "content_type": "application/x-stata"
+      },
+      "specialties": [
+        {
+          "code": "50501",
+          "label": "Law",
+          "query": "Law",
+          "checked_utc": "2026-12-05T00:39:48.217969+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Law%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Dataset and PRISMA 2020 Checklist for \"Uncovering Impunity as a New Dimension of Corruption and the Rule of Law: A Hybrid Systematic Literature Review and Bibliometric Analysis\"",
+          "doi": "10.5281/zenodo.24850245",
+          "url": "https://doi.org/10.5281/zenodo.24850245",
+          "graded_example": {
+            "level": "verified_file",
+            "example": "US Supreme Court decision series",
+            "evidence": "https://dataverse.harvard.edu/api/access/datafile/2415954"
+          }
+        },
+        {
+          "code": "50502",
+          "label": "Criminology, penology",
+          "query": "criminology",
+          "checked_utc": "2026-12-05T00:39:48.523770+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22criminology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "INTERDISCIPLINARY DIMENSIONS OF CRIME AND DETECTIVE LITERATURE: CRIMINOLOGY, MEDIA, AND ETHICS",
+          "doi": "10.5281/zenodo.24689393",
+          "url": "https://doi.org/10.5281/zenodo.24689393"
+        }
+      ]
+    },
+    {
+      "code": "5.6",
+      "field": "Political science",
+      "group": "Social sciences",
+      "level": "verified_file",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=election+results&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=election+results&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Cambodian election results from 2013",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/6646019",
+      "record": "doi:10.7910/DVN/YLENQN",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 6646019,
+          "checksum_type": "MD5",
+          "checksum_value": "72aec879ca6129fd3f6adbc2450f59a3"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:dataverse.harvard.edu",
+        "file_id": 6646019,
+        "url": "https://dataverse.harvard.edu/api/access/datafile/6646019?format=original",
+        "status": "verified_bytes",
+        "bytes": 37331,
+        "sha256": "229f1ee932731307a5687cab48a4a6b2077f7de7a1e6fd045cd79734060a5433",
+        "content_type": "application/x-stata-14"
+      },
+      "specialties": [
+        {
+          "code": "50601",
+          "label": "Political science",
+          "query": "Political science",
+          "checked_utc": "2026-12-05T00:39:48.719210+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Political%22+%22science%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Replication files for \"Publishing, signaling, social capital, and gender: Determinants of becoming a tenured professor in German political science\" (PLOS ONE)",
+          "doi": "10.17192/fdr/47",
+          "url": "https://doi.org/10.17192/fdr/47",
+          "graded_example": {
+            "level": "verified_file",
+            "example": "Cambodian election results from 2013",
+            "evidence": "https://dataverse.harvard.edu/api/access/datafile/6646019"
+          }
+        },
+        {
+          "code": "50602",
+          "label": "Public administration",
+          "query": "Public administration",
+          "checked_utc": "2026-12-05T00:39:48.809768+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Public%22+%22administration%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Tables and Figures for: Public Administration at a Glance in Latin America and the Caribbean: 2017",
+          "doi": "10.60966/53o077xn",
+          "url": "https://doi.org/10.60966/53o077xn"
+        },
+        {
+          "code": "50603",
+          "label": "Organisation theory",
+          "query": "Organisation theory",
+          "checked_utc": "2026-12-05T00:39:49.134681+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Organisation%22+%22theory%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "no_title_match"
+        }
+      ]
+    },
+    {
+      "code": "5.7",
+      "field": "Social and economic geography",
+      "group": "Social sciences",
+      "level": "catalog_record",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=urban+land+use&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=urban+land+use&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Denver metropolitan land-use geodatabase",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/12075897",
+      "record": "doi:10.7910/DVN/5WJD0N",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 12075897,
+          "checksum_type": "MD5",
+          "checksum_value": "6894496e8defed96f5f3694dad386f90"
+        }
+      },
+      "read_receipt": {
+        "status": "catalog_only"
+      },
+      "specialties": [
+        {
+          "code": "50701",
+          "label": "Cultural and economic geography",
+          "query": "Cultural and economic geography",
+          "checked_utc": "2026-12-05T00:39:49.605899+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Cultural%22+%22and%22+%22economic%22+%22geography%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "unreviewed_hit"
+        },
+        {
+          "code": "50702",
+          "label": "Urban studies",
+          "query": "Urban studies",
+          "checked_utc": "2026-12-05T00:39:49.862389+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Urban%22+%22studies%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Who shapes what we know about our cities? Article-level data on the geography of urban studies research, 2010–2025",
+          "doi": "10.5281/zenodo.24739378",
+          "url": "https://doi.org/10.5281/zenodo.24739378"
+        },
+        {
+          "code": "50703",
+          "label": "Transport planning and social aspects of transport",
+          "query": "transport planning",
+          "checked_utc": "2026-12-05T00:39:49.871081+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22transport%22+%22planning%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data and code for \"Joint planning of green hydrogen enhancement and transport for corn-stover methanol supply chains serving ports\"",
+          "doi": "10.5281/zenodo.24212039",
+          "url": "https://doi.org/10.5281/zenodo.24212039"
+        },
+        {
+          "code": "50704",
+          "label": "Environmental sciences",
+          "query": "environmental attitudes",
+          "checked_utc": "2026-12-05T00:39:50.164553+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22environmental%22+%22attitudes%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data and code for: Green in mind, airborne in practice? A three-level meta-analysis of pro-environmental attitudes and flying behaviour",
+          "doi": "10.5281/zenodo.24843831",
+          "url": "https://doi.org/10.5281/zenodo.24843831"
+        }
+      ]
+    },
+    {
+      "code": "5.8",
+      "field": "Media and communications",
+      "group": "Social sciences",
+      "level": "verified_file",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=newspaper+circulation&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=newspaper+circulation&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Newspaper circulation table",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/10731829",
+      "record": "doi:10.7910/DVN/CJWHGH",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 10731829,
+          "checksum_type": "MD5",
+          "checksum_value": "c5d32df5c15e7ca75efd7cf1db24bc81"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:dataverse.harvard.edu",
+        "file_id": 10731829,
+        "url": "https://dataverse.harvard.edu/api/access/datafile/10731829?format=original",
+        "status": "verified_bytes",
+        "bytes": 59363,
+        "sha256": "6cdaa9fc0a158f4e6447d8c7b44402864e7c57c7d507148d54ef3c9b65e15f6d",
+        "content_type": "application/x-stata-14"
+      },
+      "specialties": [
+        {
+          "code": "50801",
+          "label": "Journalism",
+          "query": "Journalism",
+          "checked_utc": "2026-12-05T00:39:50.665352+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Journalism%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Articles on the journalism–audience relationship published between 2016 and 2025",
+          "doi": "10.5281/zenodo.24836826",
+          "url": "https://doi.org/10.5281/zenodo.24836826",
+          "graded_example": {
+            "level": "verified_file",
+            "example": "Newspaper circulation table",
+            "evidence": "https://dataverse.harvard.edu/api/access/datafile/10731829"
+          }
+        },
+        {
+          "code": "50802",
+          "label": "Media and socio-cultural communication",
+          "query": "media communication",
+          "checked_utc": "2026-12-05T00:39:52.733470+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22media%22+%22communication%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Where Does Semantics Actually Work? A Cross-Media Synthetic Intervention on Neural Signaling, Environmental Response, Machine Communication, Institutional Transmission, and Autonomous Xenoscience",
+          "doi": "10.5281/zenodo.22878366",
+          "url": "https://doi.org/10.5281/zenodo.22878366"
+        },
+        {
+          "code": "50803",
+          "label": "Information science",
+          "query": "Information science",
+          "checked_utc": "2026-12-05T00:39:53.280527+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Information%22+%22science%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "USGS Great Lakes Science Center Research Vessel Catch Information System Trawl",
+          "doi": "10.15468/82wzir",
+          "url": "https://doi.org/10.15468/82wzir"
+        },
+        {
+          "code": "50804",
+          "label": "Library science",
+          "query": "Library science",
+          "checked_utc": "2026-12-05T00:39:53.792301+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Library%22+%22science%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Raw data of the analysis of  the Editorial Board of the Information Science and Library Scinece Journals",
+          "doi": "10.5281/zenodo.19368784",
+          "url": "https://doi.org/10.5281/zenodo.19368784"
+        }
+      ]
+    },
+    {
+      "code": "5.9",
+      "field": "Other social sciences",
+      "group": "Social sciences",
+      "level": "unsampled",
+      "supplier_leads": [],
+      "new_observations": [],
+      "specialties": [
+        {
+          "code": "50901",
+          "label": "Other social sciences",
+          "query": "Other social sciences",
+          "checked_utc": "2026-12-05T00:39:55.003014+00:00",
+          "state": "unsampled"
+        },
+        {
+          "code": "50902",
+          "label": "Social sciences, interdisciplinary",
+          "query": "interdisciplinary social science",
+          "checked_utc": "2026-12-05T00:39:55.003062+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22interdisciplinary%22+%22social%22+%22science%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "unreviewed_hit"
+        }
+      ]
+    },
+    {
+      "code": "6.1",
+      "field": "History and archaeology",
+      "group": "Humanities and the arts",
+      "level": "verified_file",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=archaeological+pottery&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=archaeological+pottery&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Published archaeological sample descriptions",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/4496394",
+      "record": "doi:10.7910/DVN/BZW5MJ",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 4496394,
+          "checksum_type": "MD5",
+          "checksum_value": "970ac23e8169687378c858d053712449"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:dataverse.harvard.edu",
+        "file_id": 4496394,
+        "url": "https://dataverse.harvard.edu/api/access/datafile/4496394?format=original",
+        "status": "verified_bytes",
+        "bytes": 12407,
+        "sha256": "3d30ed6c11d1a68e072a85c446076793cd4751558d9136b6902c60aa3b355ab1",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      },
+      "specialties": [
+        {
+          "code": "60101",
+          "label": "History",
+          "query": "History",
+          "checked_utc": "2026-12-05T00:39:55.291167+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22History%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "New Mexico Museum of Natural History and Science (NMMNH&amp;S) Mammal specimens (Arctos)",
+          "doi": "10.15468/jnwoq8",
+          "url": "https://doi.org/10.15468/jnwoq8"
+        },
+        {
+          "code": "60102",
+          "label": "Archaeology",
+          "query": "Archaeology",
+          "checked_utc": "2026-12-05T00:39:55.902841+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Archaeology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Data and code for: Disagreement as Evidence: A Reflexive Computational Protocol for Monumental Centrality Claims in Landscape Archaeology",
+          "doi": "10.5281/zenodo.24785686",
+          "url": "https://doi.org/10.5281/zenodo.24785686",
+          "graded_example": {
+            "level": "verified_file",
+            "example": "Published archaeological sample descriptions",
+            "evidence": "https://dataverse.harvard.edu/api/access/datafile/4496394"
+          }
+        }
+      ]
+    },
+    {
+      "code": "6.2",
+      "field": "Languages and literature",
+      "group": "Humanities and the arts",
+      "level": "catalog_record",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://dataverse.harvard.edu/api/search?q=word+frequencies&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Igbo language annotation file",
+      "evidence": "https://dataverse.harvard.edu/api/access/datafile/6363004",
+      "record": "doi:10.7910/DVN/RXBNCZ",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 6363004,
+          "checksum_type": "MD5",
+          "checksum_value": "bb54d9e5b144a5c3e794a0e7b8dcc121"
+        }
+      },
+      "read_receipt": {
+        "source_id": "dataverse:dataverse.harvard.edu",
+        "file_id": 6363004,
+        "url": "https://dataverse.harvard.edu/api/access/datafile/6363004?format=original",
+        "status": "external_download_required",
+        "reason": "HTTP Error 400: Bad Request"
+      },
+      "specialties": [
+        {
+          "code": "60201",
+          "label": "General language studies",
+          "query": "language acquisition",
+          "checked_utc": "2026-12-05T00:39:55.903395+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22language%22+%22acquisition%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "BEYOND THE TEXTBOOK: THE EFFICACY OF FILMS AND PODCASTS IN MODERN FOREIGN LANGUAGE ACQUISITION",
+          "doi": "10.5281/zenodo.24788462",
+          "url": "https://doi.org/10.5281/zenodo.24788462"
+        },
+        {
+          "code": "60202",
+          "label": "Specific languages",
+          "query": "French language",
+          "checked_utc": "2026-12-05T00:39:56.189297+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22French%22+%22language%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Dataset: Evolution of patois in French-speaking Switzerland. Predictions regarding vitality, the linguistic system and language practices\n",
+          "doi": "10.48656/peem-b318",
+          "url": "https://doi.org/10.48656/peem-b318"
+        },
+        {
+          "code": "60203",
+          "label": "Linguistics",
+          "query": "Linguistics",
+          "checked_utc": "2026-12-05T00:39:56.507548+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Linguistics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "unreviewed_hit",
+          "graded_example": {
+            "level": "catalog_record",
+            "example": "Igbo language annotation file",
+            "evidence": "https://dataverse.harvard.edu/api/access/datafile/6363004"
+          }
+        },
+        {
+          "code": "60204",
+          "label": "General literature studies",
+          "query": "literary studies",
+          "checked_utc": "2026-12-05T00:39:56.533097+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22literary%22+%22studies%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "RESEARCH ARTICLE  ·  LITERARY & CULTURAL STUDIES THE DISAPPEARANCE OF LITERATURE: CHANGING READING PRACTICES IN THE DIGITAL AGE",
+          "doi": "10.5281/zenodo.24585026",
+          "url": "https://doi.org/10.5281/zenodo.24585026"
+        },
+        {
+          "code": "60205",
+          "label": "Literary theory",
+          "query": "Literary theory",
+          "checked_utc": "2026-12-05T00:39:56.793758+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Literary%22+%22theory%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Literary Theory of Mind and LLM-Generated Fictions",
+          "doi": "10.5281/zenodo.22860620",
+          "url": "https://doi.org/10.5281/zenodo.22860620"
+        },
+        {
+          "code": "60206",
+          "label": "Specific literatures",
+          "query": "English literature",
+          "checked_utc": "2026-12-05T00:39:57.160063+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22English%22+%22literature%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Post 1929: Utopian Vectors Corpus of English Utopian Literature",
+          "doi": "10.5281/zenodo.15282663",
+          "url": "https://doi.org/10.5281/zenodo.15282663"
+        }
+      ]
+    },
+    {
+      "code": "6.3",
+      "field": "Philosophy, ethics and religion",
+      "group": "Humanities and the arts",
+      "level": "catalog_record",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=religious+affiliation&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=religious+affiliation&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Religious affiliation in a published election survey",
+      "evidence": "https://borealisdata.ca/api/access/datafile/46507",
+      "record": "doi:10.5683/SP/GDIUDI",
+      "replay": {
+        "action": "read_repository_file",
+        "args": {
+          "source_id": "dataverse:borealisdata.ca",
+          "file_id": 46507,
+          "checksum_type": "MD5",
+          "checksum_value": "106ca6bb04b122e80b67e60d182117de"
+        }
+      },
+      "read_receipt": {
+        "status": "catalog_only"
+      },
+      "specialties": [
+        {
+          "code": "60301",
+          "label": "Philosophy, History and Philosophy of science and technology",
+          "query": "philosophy of science",
+          "checked_utc": "2026-12-05T00:39:57.390491+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22philosophy%22+%22of%22+%22science%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Free Will as a Language Game A Critique of the Science of Free Will  Electrical Signals Do Not Speak Meaning  A Practical Audit Philosophy of Observed Differences, the Metaphysical Inflation of the Concept of Free Will and Its Institutional Circulation",
+          "doi": "10.5281/zenodo.20768163",
+          "url": "https://doi.org/10.5281/zenodo.20768163"
+        },
+        {
+          "code": "60302",
+          "label": "Ethics",
+          "query": "Ethics",
+          "checked_utc": "2026-12-05T00:39:58.505556+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Ethics%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Results from a quantitative curriculum analysis belonging to the article \"Human rights, democracy and politics in Religious Education and Ethics Education: a quantitative analysis of German federal states' curricula \", in: Human Rights Education Review",
+          "doi": "10.5281/zenodo.24799629",
+          "url": "https://doi.org/10.5281/zenodo.24799629"
+        },
+        {
+          "code": "60303",
+          "label": "Theology",
+          "query": "Theology",
+          "checked_utc": "2026-12-05T00:39:59.797664+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Theology%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Nick Land as Dead Infrastructure  The Historical Lifespan of Philosophical Engines, Mathematical Theology Without Bodily Practice, the Invalidation of Capitalist Telos, and the Classification of Philosophers' Operational Shapes",
+          "doi": "10.5281/zenodo.24751152",
+          "url": "https://doi.org/10.5281/zenodo.24751152"
+        },
+        {
+          "code": "60304",
+          "label": "Religious studies",
+          "query": "Religious studies",
+          "checked_utc": "2026-12-05T00:39:59.982060+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Religious%22+%22studies%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "'Qi,' in Critical Terms for Chinese Religious Studies: An International Conference",
+          "doi": "10.21979/n9/zbze4v",
+          "url": "https://doi.org/10.21979/n9/zbze4v"
+        }
+      ]
+    },
+    {
+      "code": "6.4",
+      "field": "Arts",
+      "group": "Humanities and the arts",
+      "level": "catalog_record",
+      "supplier_leads": [],
+      "new_observations": [],
+      "archive_searches": [
+        "https://borealisdata.ca/api/search?q=music+performance&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
+        "https://dataverse.harvard.edu/api/search?q=music+performance&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
+      ],
+      "example": "Digital art history dataset record",
+      "evidence": "https://doi.org/10.5281/zenodo.24426273",
+      "specialties": [
+        {
+          "code": "60401",
+          "label": "Arts, Art history",
+          "query": "art history",
+          "checked_utc": "2026-12-05T00:40:01.150296+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22art%22+%22history%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "From decolonization to re-colonization: comparing AI tools in the formation of Digital Art History",
+          "doi": "10.5281/zenodo.24426273",
+          "url": "https://doi.org/10.5281/zenodo.24426273"
+        },
+        {
+          "code": "60402",
+          "label": "Architectural design",
+          "query": "Architectural design",
+          "checked_utc": "2026-12-05T00:40:01.534748+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Architectural%22+%22design%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Carbon Break-Even Thresholds for Generative AI and Extended Reality in Architectural Design: A Cross-Grid Scenario Assessment",
+          "doi": "10.5281/zenodo.24528840",
+          "url": "https://doi.org/10.5281/zenodo.24528840"
+        },
+        {
+          "code": "60403",
+          "label": "Performing arts studies",
+          "query": "music performance",
+          "checked_utc": "2026-12-05T00:40:01.561926+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22music%22+%22performance%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Wind-Specific Respiratory Self-Regulation Reduces Music Performance Anxiety and Stabilizes Autonomic Arousal in Wind Instrumentalists",
+          "doi": "10.5281/zenodo.24628463",
+          "url": "https://doi.org/10.5281/zenodo.24628463"
+        },
+        {
+          "code": "60404",
+          "label": "Folklore studies",
+          "query": "Folklore studies",
+          "checked_utc": "2026-12-05T00:40:02.133971+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22Folklore%22+%22studies%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "SlangLane Digital Cultural Studies, Participatory Folklore Online Vernacular Archive Dataset (2026 — Volume 51)",
+          "doi": "10.34636/dmportal/wulpeo",
+          "url": "https://doi.org/10.34636/dmportal/wulpeo"
+        },
+        {
+          "code": "60405",
+          "label": "Studies on Film, Radio and Television",
+          "query": "film studies",
+          "checked_utc": "2026-12-05T00:40:02.279549+00:00",
+          "search_url": "https://api.datacite.org/dois?query=titles.title%3A%28%22film%22+%22studies%22%29&resource-type-id=dataset&page%5Bsize%5D=8",
+          "state": "title_match",
+          "title": "Thin Film (Mg,Fe)2SiO4 Phase Transformation Studies Under High Pressure/High Temperature Conditions",
+          "doi": "10.71622/data_303059",
+          "url": "https://doi.org/10.71622/data_303059"
+        }
+      ]
+    },
+    {
+      "code": "6.5",
+      "field": "Other humanities",
+      "group": "Humanities and the arts",
+      "level": "unsampled",
+      "supplier_leads": [],
+      "new_observations": [],
+      "specialties": []
+    }
+  ],
+  "evidence_base": "https://research.shunyaekam.com/toorus/routes/"
+}

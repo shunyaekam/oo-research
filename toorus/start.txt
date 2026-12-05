@@ -1,6 +1,8 @@
 Toorus gives your agent physical measurements for its own questions.
 Base: https://research.shunyaekam.com/toorus/
 
+For field coverage use science_field_coverage with a field name or specialty. Web agents can read https://research.shunyaekam.com/toorus/routes/science-coverage.json. For prices and payment access use https://research.shunyaekam.com/toorus/routes/payment.json.
+
 Start with the user's question and the evidence it requires. Keep the original question even if the available evidence is incomplete.
 If the problem needs existing data, call search_data_networks with a short keyword. The default searches GBIF, NASA CMR, DataONE, Harvard Dataverse and Borealis. To search a named provider, call list_data_sources and pass the returned source ID to search_data_networks. For an agent with only web access, use the public search URLs in https://research.shunyaekam.com/toorus/routes/data-networks.json. A source in the catalog can be unavailable. Check its response.
 
@@ -18,7 +20,7 @@ curl -fsSLo questions.json https://research.shunyaekam.com/toorus/experiments/cr
 python3 field_checks.py questions.json
 
 Optional terminal and MCP connector:
-uvx --python 3.12 --from https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.12/toorus-0.2.0b12-py3-none-any.whl toorus start
+uvx --python 3.12 --from https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.13/toorus-0.2.0b13-py3-none-any.whl toorus start
 Replace start with mcp for MCP. Call run with action=list for available operations or action=describe and args={"name":"operation"} for one input schema. Call the operation with measurement arguments. For MCP, pass reference alongside action if you want your own label echoed with the result. For the CLI use --problem LABEL to save a resumable record.
 
 To find wet labs and research marketplaces, call find_labs with {"query":"wet lab"} or read routes/directory.json. Specialist directories include ABRF CoreMarketplace, FAO soil laboratories and national accredited laboratory directories. Where local records miss, search the appropriate directory and the public web for the specific measurement and location. Check the scope and access on the lab’s own site before reporting it as an option.

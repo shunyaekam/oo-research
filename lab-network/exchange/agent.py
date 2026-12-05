@@ -16,6 +16,7 @@ from funded_quotes import allocate_lab_budget, compare_specimen_quotes
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "registry"))
 import registry
+from science_fields import science_field_coverage
 from measurements import search_measurements
 from stock_optics import list_stocked_optics, capture_stocked_optics, read_stocked_image
 from specimens import search_specimens
@@ -40,6 +41,7 @@ for tool in (*UPSTREAM_TOOLS, *BETA_TOOLS, choose_measurement, interpret_measure
     server.tool()(tool)
 for data_tool in (list_data_sources, search_data_networks, read_network_record, read_repository_file):
     server.tool()(data_tool)
+server.tool()(science_field_coverage)
 server.tool()(check_questions)
 server.tool()(compare_specimen_quotes)
 server.tool()(allocate_lab_budget)
