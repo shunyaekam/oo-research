@@ -43,7 +43,7 @@ An agent with a buyer credential can call these tools over stdio or HTTP. Amount
 
 | Tool | What the buyer does |
 | --- | --- |
-| `fund_research` | Supply a stable funding ID and 50–1000 cents. Open the returned Checkout URL. |
+| `fund_research` | Supply a stable funding ID and an amount within the limits returned by research_balance. A Braket-only deployment defaults to 50–1000 cents per deposit. Open the returned Checkout URL. |
 | `confirm_research_funding` | Supply that funding ID after checkout. The server checks payment with Stripe and credits the verified amount once. |
 | `research_balance` | Read the available, held and spent amounts for this buyer and billing mode. |
 | `quote_rigetti` | Supply an order ID, qubits, gates and shots. The server checks the device and regional tariff and fixes the price for ten minutes. |

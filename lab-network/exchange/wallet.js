@@ -7,6 +7,11 @@ let messageId = 0;
 let storageKey = '';
 let funding = null;
 let mode = '';
+let minimumCents;
+let maximumCents;
+let fundingAvailable = false;
+let pendingKey = '';
+let hasServices = false;
 let busy = false;
 const usd = cents => (cents / 100).toLocaleString('en-US', {style:'currency', currency:'USD'});
 
@@ -36,20 +41,32 @@ function showBalance(wallet) {
   if (!['test','live'].includes(wallet.mode) || wallet.currency !== 'USD' || !Number.isInteger(wallet.available_cents))
     throw new Error('The wallet returned an invalid balance.');
   mode = wallet.mode;
+  minimumCents = wallet.minimum_deposit_cents;
+  maximumCents = wallet.maximum_deposit_cents;
+  fundingAvailable = wallet.funding_available === true && Number.isSafeInteger(minimumCents) &&
+    Number.isSafeInteger(maximumCents) && minimumCents > 0 && maximumCents >= minimumCents;
   $('mode').textContent = mode === 'test'
     ? 'Stripe test mode. Use test payment details. Credits have no cash value.'
-    : 'Live USD credit for approved Rigetti jobs. Deposits range from $0.50 to $10.';
+    : 'Live account · US dollars.';
+  $('funding-terms').textContent = fundingAvailable
+    ? 'Deposits range from ' + usd(minimumCents) + ' to ' + usd(maximumCents) + '. Your agent can request a price before it orders.'
+    : 'Deposits are unavailable for this operator. You can still check an earlier payment.';
+  if (fundingAvailable) {
+    $('amount').min=(minimumCents/100).toFixed(2);
+    $('amount').max=(maximumCents/100).toFixed(2);
+    $('amount').placeholder = usd(minimumCents) + '–' + usd(maximumCents);
+  }
   $('balance').textContent = usd(wallet.available_cents) + ' available · ' + usd(wallet.held_cents) + ' held · ' + usd(wallet.spent_cents) + ' spent';
 }
 function setPending(item) {
   funding = item;
   if (item) sessionStorage.setItem(storageKey, JSON.stringify(item));
   else sessionStorage.removeItem(storageKey);
-  $('new').hidden = Boolean(item);
+  $('new').hidden = Boolean(item) || !fundingAvailable;
   $('pending').hidden = !item;
   $('checkout').hidden = true;
   $('checkout').removeAttribute('href');
-  $('recover').hidden = !item;
+  $('recover').hidden = !item || !fundingAvailable;
   if (item) $('deposit-label').textContent = 'Deposit of ' + usd(item.amount_cents) + ' · ' + item.funding_id;
 }
 async function guarded(action) {
@@ -62,10 +79,8 @@ async function guarded(action) {
   catch(error) { $('status').textContent = error.message || 'The request failed. Try again.'; }
   finally { busy = false; buttons.forEach(button => button.disabled = false); }
 }
-$('connect').addEventListener('submit', event => {
-  event.preventDefault();
-  guarded(async () => {
-    credential = $('credential').value.trim();
+async function connect(key) {
+    credential = key;
     const ready = await rpc('initialize',{protocolVersion:protocol,clientInfo:{name:'toorus-wallet',version:'1'},capabilities:{}});
     protocol = ready.protocolVersion;
     await rpc('notifications/initialized',{},true);
@@ -77,8 +92,49 @@ $('connect').addEventListener('submit', event => {
     setPending(previous ? JSON.parse(previous) : null);
     $('credential').value = '';
     $('connect').hidden = true; $('account').hidden = false;
+    $('join').hidden = true;
+    $('service-options').hidden = !hasServices;
+    $('agent-endpoint').textContent = 'Agent MCP address · ' + endpoint.href;
     $('status').textContent = funding ? 'Check your deposit, or reopen its checkout.' : '';
-  });
+}
+$('connect').addEventListener('submit', event => {
+  event.preventDefault();
+  guarded(() => connect($('credential').value.trim()));
+});
+const accounts = new URL('accounts', location.href);
+fetch(accounts,{credentials:'omit',cache:'no-store',redirect:'error'})
+  .then(async response => {
+    if (!response.ok) return;
+    const status = await response.json();
+    hasServices = true;
+    $('service-options').hidden = $('account').hidden;
+    if (status.self_service_enabled === true && $('account').hidden) $('join').hidden = false;
+  }).catch(() => {});
+$('create-account').onclick = () => guarded(async () => {
+  if (!pendingKey) {
+    const bytes=crypto.getRandomValues(new Uint8Array(32));
+    pendingKey=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
+  }
+  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pendingKey));
+  const token_sha256=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');
+  const response=await fetch(accounts,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
+    headers:{'Content-Type':'application/json'},body:JSON.stringify({token_sha256})});
+  const result=await response.json();
+  if (!response.ok || !result.registered) throw new Error(result.error || 'Could not create an account.');
+  $('account-key').value=pendingKey;
+  $('new-key').hidden=false;
+  await connect(pendingKey);
+  pendingKey='';
+  $('status').textContent='Account created. Save your key before you leave.';
+});
+$('show-key').onclick = () => {
+  const reveal=$('account-key').type === 'password';
+  $('account-key').type = reveal ? 'text' : 'password';
+  $('show-key').textContent = reveal ? 'Hide key' : 'Show key';
+};
+$('copy-key').onclick = () => guarded(async () => {
+  await navigator.clipboard.writeText($('account-key').value);
+  $('status').textContent='Copied. Store your buyer key privately.';
 });
 async function checkout() {
   const order = await tool('fund_research',funding);
@@ -96,7 +152,7 @@ async function verify() {
   if (result.wallet.mode !== mode) throw new Error('Billing mode changed. Reconnect to the operator.');
   showBalance(result.wallet);
   if (result.payment_status === 'paid') { setPending(null); $('status').textContent='Stripe payment verified. Your balance is up to date.'; }
-  else { $('status').textContent='Stripe has not confirmed payment. You can reopen the same checkout.'; $('recover').hidden=false; }
+  else { $('status').textContent='Stripe has not confirmed payment. You can reopen the same checkout.'; $('recover').hidden=!fundingAvailable; }
 }
 $('deposit').addEventListener('submit', event => {
   event.preventDefault();
@@ -104,7 +160,7 @@ $('deposit').addEventListener('submit', event => {
     const amount = $('amount').value;
     if (!/^\d+(?:\.\d{1,2})?$/.test(amount)) throw new Error('Enter a dollar amount with up to two decimal places.');
     const cents = Math.round(Number(amount)*100);
-    if (cents<50 || cents>1000) throw new Error('Choose $0.50 to $10.00.');
+    if (!fundingAvailable || cents<minimumCents || cents>maximumCents) throw new Error('Choose an amount within the listed deposit range.');
     setPending({funding_id:'web-'+crypto.randomUUID(), amount_cents:cents});
     await checkout();
   });
@@ -112,3 +168,21 @@ $('deposit').addEventListener('submit', event => {
 $('recover').onclick = () => guarded(checkout);
 $('verify').onclick = () => guarded(verify);
 $('signout').onclick = () => location.reload();
+
+$('service-options').addEventListener('toggle', async () => {
+  if (!$('service-options').open || !hasServices) return;
+  $('service-list').replaceChildren();
+  $('service-status').textContent = 'Checking services…';
+  try {
+    const listing = await tool('list_research_services');
+    const ready = listing.services.filter(row => row.configured === true && Number.isInteger(row.price_cents));
+    for (const row of ready) {
+      const item = document.createElement('li');
+      item.textContent = (row.description || row.id) + ' · ' + usd(row.price_cents);
+      $('service-list').append(item);
+    }
+    $('service-status').textContent = ready.length ? 'Configured prices. Your agent requests a quote before booking.' : 'No service is currently configured.';
+  } catch (error) {
+    $('service-status').textContent = error.message || 'Prices could not be retrieved.';
+  }
+});

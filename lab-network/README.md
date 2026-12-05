@@ -79,10 +79,10 @@ A solver with an operator-provisioned quantum MCP connection can also declare a 
 
 ## Optional CLI and MCP
 
-For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.14) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
+For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.15) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
 
 ```sh
-wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.14/toorus-0.2.0b14-py3-none-any.whl
+wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.15/toorus-0.2.0b15-py3-none-any.whl
 uv tool install --python 3.12 "$wheel"
 toorus check run --state water-round-001
 toorus check replay --state water-round-001
@@ -106,7 +106,7 @@ For an equivalent powder-XRD price lookup, the compact client advertised 102 sch
 
 **Try this in your agent:** “I have one quartz powder sample and €250. Compare qualitative diffraction tests, include the lab fees, and tell me what to confirm before sending it.” The agent can call `plan_material_measurement` with `method="powder XRD"`, `currency="EUR"`, `budget=250` and `evidence_policy="fresh_specimen"`. Add `formula="SiO2"` and choose `references_allowed` to also retrieve structures from Materials Project, Alexandria PBEsol, NIST JARVIS-DFT and NOMAD. Only the formula goes to the structure databases. Only the selected method goes to the supplier directory. The default beta compares options without charging a wallet or contacting a lab for a quote.
 
-**Check the evidence:** Ask for `replay_reference_quantum(include_shots=true)` to retrieve 256 ordered measurements from a prior IBM Kingston run and verify their SHA-256 digest. Operators with an authorized IBM allocation can configure the [hardware connector](exchange/QUANTUM.md) for a fresh run. Customer-funded fulfillment and a hosted multi-buyer checkout are still in pilot development.
+**Check the evidence:** Ask for `replay_reference_quantum(include_shots=true)` to retrieve 256 ordered measurements from a prior IBM Kingston run and verify their SHA-256 digest. Operators with an authorized IBM allocation can configure the [hardware connector](exchange/QUANTUM.md) for a fresh run. The private operator wallet supports funding and order tracking for connected services. The public site has no active checkout origin. [Run a research wallet](exchange/RESEARCH-WALLET.md).
 
 ## Project
 

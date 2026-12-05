@@ -1,0 +1,69 @@
+{
+  "checked_on": "2026-12-05",
+  "order_channel": "public_supplier_cart",
+  "toorus_wallet_accepted": false,
+  "unattended": false,
+  "instructions": "Give the buyer the product page. The buyer pays the supplier, collects the sample, returns it to the lab and obtains the supplier report. Confirm the destination, total and current availability on the product page before ordering.",
+  "verification": "Read-only checks of supplier product pages, cart forms, single-kit availability, displayed USD prices and published shipping policies. No purchase or result retrieval was tested.",
+  "products": [
+    {
+      "id": "tap-score-lead-copper",
+      "supplier": "Tap Score",
+      "name": "Lead and Copper Water Test",
+      "product_url": "https://mytapscore.com/products/lead-and-copper-water-test",
+      "price_cents": 5500,
+      "currency": "USD",
+      "quantity": "1 kit",
+      "sample": "Customer-collected drinking water.",
+      "measures": [
+        "lead",
+        "copper"
+      ],
+      "region": "Tap Score domestic service covers all 50 US states, Puerto Rico and the US Virgin Islands. Availability, order process and shipping outside these areas vary by kit.",
+      "shipping_policy": "https://mytapscore.com/pages/shipping",
+      "return": "Prepaid US return label.",
+      "result": "Interactive digital report.",
+      "turnaround": "Supplier estimates 5 business days at the lab."
+    },
+    {
+      "id": "tap-score-city-essential",
+      "supplier": "Tap Score",
+      "name": "Essential City Water Test",
+      "product_url": "https://mytapscore.com/products/essential-water-test",
+      "price_cents": 18900,
+      "currency": "USD",
+      "quantity": "1 kit",
+      "sample": "Municipal drinking water from one faucet.",
+      "measures": [
+        "metals",
+        "minerals",
+        "calculated hardness",
+        "selected inorganic substances"
+      ],
+      "region": "Tap Score domestic service covers all 50 US states, Puerto Rico and the US Virgin Islands. Availability, order process and shipping outside these areas vary by kit.",
+      "shipping_policy": "https://mytapscore.com/pages/shipping",
+      "return": "Prepaid US return label.",
+      "result": "Interactive digital report.",
+      "turnaround": "Supplier estimates 5 business days at the lab."
+    },
+    {
+      "id": "mysoil-single",
+      "supplier": "MySoil",
+      "name": "MySoil Soil Test Kit",
+      "product_url": "https://www.mysoiltesting.com/products/mysoil-test-kit",
+      "price_cents": 3499,
+      "currency": "USD",
+      "quantity": "1-pack",
+      "sample": "Customer-collected garden or lawn soil.",
+      "measures": [
+        "soil pH",
+        "plant-available nutrients"
+      ],
+      "region": "Ships within the United States.",
+      "shipping_policy": "https://www.mysoiltesting.com/policies/shipping-policy",
+      "return": "Register the kit and send the sample in the prepaid mailer.",
+      "result": "Online soil test report in the buyer’s MySoil account.",
+      "turnaround": "Supplier advertises results in 6 to 8 days."
+    }
+  ]
+}

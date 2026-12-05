@@ -1,4 +1,4 @@
-"""Prepaid USD ledger for a single quoted Rigetti task. SQLite is shared by the operator."""
+"""Prepaid USD ledger shared by scientific services and quoted Rigetti tasks. SQLite is shared by the operator."""
 
 import hashlib
 import json
@@ -8,7 +8,6 @@ import re
 import sqlite3
 import subprocess
 import time
-import tomllib
 import uuid
 from collections import Counter
 from contextlib import closing, contextmanager
@@ -18,12 +17,23 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import httpx
+import tomllib
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS funding(
  ref TEXT PRIMARY KEY, buyer TEXT NOT NULL, mode TEXT NOT NULL, request TEXT NOT NULL,
  amount INTEGER NOT NULL, session TEXT UNIQUE, credited INTEGER NOT NULL DEFAULT 0,
  verified_paid INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, UNIQUE(buyer,mode,request));
+CREATE TABLE IF NOT EXISTS funding_charges(
+ mode TEXT NOT NULL, charge TEXT NOT NULL, ref TEXT NOT NULL UNIQUE, PRIMARY KEY(mode,charge));
+CREATE TABLE IF NOT EXISTS research_orders(
+ ref TEXT PRIMARY KEY, buyer TEXT NOT NULL, mode TEXT NOT NULL, request TEXT NOT NULL,
+ service TEXT NOT NULL, params TEXT NOT NULL, terms TEXT NOT NULL, cents INTEGER NOT NULL,
+ expires INTEGER NOT NULL, state TEXT NOT NULL, handle TEXT, receipt TEXT, submitted INTEGER,
+ UNIQUE(buyer,mode,request));
+CREATE INDEX IF NOT EXISTS research_supplier_queue ON research_orders(mode,service,state);
+CREATE TABLE IF NOT EXISTS supplier_transfers(
+ ref TEXT PRIMARY KEY, started INTEGER NOT NULL, transfer TEXT);
 CREATE TABLE IF NOT EXISTS purchases(
  ref TEXT PRIMARY KEY, buyer TEXT NOT NULL, mode TEXT NOT NULL, request TEXT NOT NULL,
  circuit TEXT NOT NULL, packet TEXT NOT NULL, cents INTEGER NOT NULL, expires INTEGER NOT NULL,
@@ -50,7 +60,7 @@ def month_at(timestamp):
 def ledger():
     path = os.environ.get("OO_BILLING_DB")
     if not path:
-        from quantum_agent import account
+        from wallet_identity import account
 
         private_db, _ = account()
         if private_db:
@@ -67,7 +77,7 @@ def ledger():
 
 
 def identity():
-    from quantum_agent import account
+    from wallet_identity import account
 
     path, _ = account()
     mode = os.getenv("OO_BILLING_MODE", "test")
@@ -107,6 +117,20 @@ def stripe_request(method, resource, fields=None, retry_key=None, mode="test"):
 
 def balance(db, buyer, mode):
     args = (buyer, mode)
+    # Return a reservation when a supplier's delivery window ends, even if the buyer
+    # next asks for their balance instead of polling this particular order.
+    db.execute(
+        """UPDATE research_orders SET state='failed'
+        WHERE buyer=? AND mode=? AND state='submitted' AND service LIKE 'lab.%'
+        AND submitted + 3600*json_extract(terms,'$.delivery_hours') < ?""",
+        (*args, int(time.time())),
+    )
+    db.execute(
+        """UPDATE research_orders SET state='failed'
+        WHERE buyer=? AND mode=? AND state='dispatching' AND service!='lco_photometry'
+        AND submitted < ?""",
+        (*args, int(time.time()) - 900),
+    )
     deposits = db.execute(
         "SELECT COALESCE(SUM(credited),0) FROM funding WHERE buyer=? AND mode=?", args
     ).fetchone()[0]
@@ -118,7 +142,16 @@ def balance(db, buyer, mode):
         ).fetchall()
     )
     held = rows.get("dispatching", 0) + rows.get("submitted", 0)
-    spent = rows.get("completed", 0)
+    other = dict(
+        db.execute(
+            "SELECT state,SUM(cents) FROM research_orders WHERE buyer=? AND mode=? GROUP BY state",
+            args,
+        )
+    )
+    held += sum(
+        other.get(state, 0) for state in ("dispatching", "submitted", "reconciliation")
+    )
+    spent = rows.get("completed", 0) + other.get("completed", 0)
     return {
         "mode": mode,
         "currency": "USD",
@@ -129,24 +162,45 @@ def balance(db, buyer, mode):
     }
 
 
+def funding_limits():
+    from research_orders import paid_configured
+
+    general = paid_configured()
+    legacy = os.getenv("OO_BRAKET_BUCKET", "").startswith("amazon-braket-")
+    default = 50000 if general or not legacy else 1000
+    maximum = int(os.getenv("OO_MAX_DEPOSIT_CENTS", str(default)))
+    if not 50 <= maximum <= 99_999_999:
+        raise ValueError("OO_MAX_DEPOSIT_CENTS must be between 50 and 99999999")
+    return maximum, general or legacy
+
+
 def research_balance() -> dict:
     """Show this buyer's prepaid, available, reserved and spent USD cents."""
     with ledger() as db:
-        return balance(db, *identity())
+        buyer, mode = identity()
+        funds = balance(db, buyer, mode)
+    maximum, enabled = funding_limits()
+    key = os.getenv("OO_STRIPE_KEY", "")
+    configured = key.startswith((f"sk_{mode}_", f"rk_{mode}_"))
+    return {
+        **funds,
+        "minimum_deposit_cents": 50,
+        "maximum_deposit_cents": maximum,
+        "funding_available": configured and (enabled or mode == "test"),
+    }
 
 
 def fund_research(funding_id: str, amount_cents: int) -> dict:
     """Create or recover a hosted Stripe Checkout link for a USD deposit. Card details stay with Stripe."""
     buyer, mode = identity()
     identifier(funding_id)
-    if mode == "live" and not os.getenv("OO_BRAKET_BUCKET", "").startswith(
-        "amazon-braket-"
-    ):
+    maximum, enabled = funding_limits()
+    if mode == "live" and not enabled:
         raise ValueError(
-            "Configure the operator's Braket result bucket before taking live deposits."
+            "Enable a contracted paid service before accepting live deposits."
         )
-    if type(amount_cents) is not int or not 50 <= amount_cents <= 1000:
-        raise ValueError("Pilot deposits are 50–1000 USD cents.")
+    if type(amount_cents) is not int or not 50 <= amount_cents <= maximum:
+        raise ValueError(f"Deposit must be between 50 and {maximum} USD cents.")
     with ledger() as db:
         db.execute(
             """INSERT OR IGNORE INTO funding(ref,buyer,mode,request,amount,created)
@@ -166,9 +220,13 @@ def fund_research(funding_id: str, amount_cents: int) -> dict:
             raise ValueError(
                 "Old unresolved Checkout intent requires operator reconciliation."
             )
-        url = os.environ.get(
-            "OO_CHECKOUT_RETURN_URL", "https://research.shunyaekam.com/lab-network/"
+        origin = os.environ.get("OO_RESEARCH_PUBLIC_ORIGIN")
+        default_return = (
+            origin.rstrip("/") + "/pay"
+            if origin
+            else "https://research.shunyaekam.com/toorus/pricing.html"
         )
+        url = os.environ.get("OO_CHECKOUT_RETURN_URL", default_return)
         if not url.startswith("https://"):
             raise ValueError("Operator must configure an HTTPS Checkout return URL.")
         fields = {
@@ -210,6 +268,12 @@ def confirm_research_funding(funding_id: str) -> dict:
         ).fetchone()
     if not row or not row["session"]:
         raise ValueError("Unknown Checkout session for this buyer.")
+    return {"payment_status": refresh_deposit(row), "wallet": research_balance()}
+
+
+def refresh_deposit(row):
+    """Recheck the original Stripe object. Both the portal and signed webhooks use this path."""
+    mode = row["mode"]
     s = stripe_request(
         "GET",
         "/" + row["session"] + "?expand[]=payment_intent.latest_charge",
@@ -235,12 +299,17 @@ def confirm_research_funding(funding_id: str) -> dict:
             else max(0, row["amount"] - charge["amount_refunded"])
         )
         with ledger() as db:
+            if charge.get("id"):
+                db.execute(
+                    "INSERT OR IGNORE INTO funding_charges(mode,charge,ref) VALUES(?,?,?)",
+                    (mode, charge["id"], row["ref"]),
+                )
             db.execute(
                 """UPDATE funding SET credited=CASE WHEN verified_paid=1 THEN min(credited,?)
                           ELSE ? END, verified_paid=1 WHERE ref=?""",
                 (credit, credit, row["ref"]),
             )
-    return {"payment_status": s["payment_status"], "wallet": research_balance()}
+    return s["payment_status"]
 
 
 def quote_rigetti(order_id: str, qubits: int, gates: list[str], shots: int) -> dict:

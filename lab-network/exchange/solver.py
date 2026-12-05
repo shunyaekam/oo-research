@@ -30,6 +30,8 @@ START = {
     "country_statistics": "search_indicators",
     "field_coverage": "science_field_coverage",
     "pricing": BASE + "routes/payment.json",
+    "research_services": "list_research_services",
+    "public_station_read": "read_free_research",
     "source_list": "list_data_sources",
     "compare_lab_quotes": "compare_specimen_quotes",
     "shared_lab_budget": "allocate_lab_budget",

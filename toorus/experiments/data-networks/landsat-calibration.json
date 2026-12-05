@@ -1,0 +1,161 @@
+{
+  "check": "Free Planetary Computer range reads; AWS Requester Pays was not invoked.",
+  "receipts": [
+    {
+      "service": "landsat_red_calibration_free",
+      "parameters": {
+        "date": "2019-06-20"
+      },
+      "status": "delivered",
+      "retrieved_utc": "2026-12-05T06:57:56.252265+00:00",
+      "source": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2019/181/040/LC08_L2SP_181040_20190620_20200827_02_T1/LC08_L2SP_181040_20190620_20200827_02_T1_SR_B4.TIF",
+      "source_sha256": "500ad117683228316db5592fdc3e22a58a1a7e60821f135611f84281caca836d",
+      "hash_scope": "compressed red-band TIFF byte range",
+      "archive_object_sha512": "01c3ca9c6eb4fe1bdff3410d807aac83375221b934305567438e66e11509280a417319fafd7fce6a6ded402354dc1b7327bf601297e362b796039d8e67f61115",
+      "delivery": {
+        "archive": "Microsoft Planetary Computer",
+        "ContentRange": "bytes 65735296-65836996/87280438"
+      },
+      "origin": "USGS Landsat 8 OLI, Collection 2 Level 2 red surface reflectance",
+      "site": "Libya 4 CEOS desert calibration site",
+      "acquired_utc": "2019-06-20T08:55:00.930312Z",
+      "product": "LC08_L2SP_181040_20190620_20200827_02_T1",
+      "utm_epsg": 32634,
+      "upper_left_edge_m": [
+        733635,
+        3160965
+      ],
+      "footprint_m": [
+        960,
+        960
+      ],
+      "usgs_catalog": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-sr/items/LC08_L2SP_181040_20190620_20200827_02_T1_SR",
+      "quality": "All 1,024 pixels passed archived cloud, cirrus, shadow, snow, water, fill and radiometric-saturation checks.",
+      "public_mirror": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2019/181/040/LC08_L2SP_181040_20190620_20200827_02_T1/LC08_L2SP_181040_20190620_20200827_02_T1_SR_B4.TIF",
+      "records": [
+        {
+          "record_count": 1024,
+          "unit": "dimensionless surface reflectance",
+          "value": 0.469787529296875,
+          "statistic": "arithmetic mean",
+          "minimum": 0.45485749999999997,
+          "maximum": 0.486125,
+          "dn_sum": 24940452,
+          "scale": 2.75e-05,
+          "offset": -0.2,
+          "sample_dn_sha256": "d26392d3993bd01bb426124c205c2b0c1a05631d8de0b50be35319d378d08353",
+          "qa_pixel_codes": [
+            21824
+          ],
+          "qa_radsat_codes": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "service": "landsat_red_calibration_free",
+      "parameters": {
+        "date": "2020-06-22"
+      },
+      "status": "delivered",
+      "retrieved_utc": "2026-12-05T06:57:57.326969+00:00",
+      "source": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/181/040/LC08_L2SP_181040_20200622_20200823_02_T1/LC08_L2SP_181040_20200622_20200823_02_T1_SR_B4.TIF",
+      "source_sha256": "03af419424c31d1f712fb3dc35e99ab4229ce46fb7d67dd5e6b863c8f481bafb",
+      "hash_scope": "compressed red-band TIFF byte range",
+      "archive_object_sha512": "bf827fa3da96b3572385be03d6b0a09f248e46c43ab9c0267b18afe7c3376cf9e838173e31c9766490e1ecfdaff6075c4678080860bc2a1525c7346eb432f5ef",
+      "delivery": {
+        "archive": "Microsoft Planetary Computer",
+        "ContentRange": "bytes 66200849-66303645/87857172"
+      },
+      "origin": "USGS Landsat 8 OLI, Collection 2 Level 2 red surface reflectance",
+      "site": "Libya 4 CEOS desert calibration site",
+      "acquired_utc": "2020-06-22T08:54:52.324322Z",
+      "product": "LC08_L2SP_181040_20200622_20200823_02_T1",
+      "utm_epsg": 32634,
+      "upper_left_edge_m": [
+        733635,
+        3160965
+      ],
+      "footprint_m": [
+        960,
+        960
+      ],
+      "usgs_catalog": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-sr/items/LC08_L2SP_181040_20200622_20200823_02_T1_SR",
+      "quality": "All 1,024 pixels passed archived cloud, cirrus, shadow, snow, water, fill and radiometric-saturation checks.",
+      "public_mirror": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/181/040/LC08_L2SP_181040_20200622_20200823_02_T1/LC08_L2SP_181040_20200622_20200823_02_T1_SR_B4.TIF",
+      "records": [
+        {
+          "record_count": 1024,
+          "unit": "dimensionless surface reflectance",
+          "value": 0.4655152807617187,
+          "statistic": "arithmetic mean",
+          "minimum": 0.45466500000000004,
+          "maximum": 0.476335,
+          "dn_sum": 24781369,
+          "scale": 2.75e-05,
+          "offset": -0.2,
+          "sample_dn_sha256": "9f7061407034b0e93cba63a8330212197a80daa95b4f5627fc4617b3f9acc55c",
+          "qa_pixel_codes": [
+            21824
+          ],
+          "qa_radsat_codes": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "service": "landsat_red_calibration_free",
+      "parameters": {
+        "date": "2021-06-25"
+      },
+      "status": "delivered",
+      "retrieved_utc": "2026-12-05T06:57:58.536991+00:00",
+      "source": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/181/040/LC08_L2SP_181040_20210625_20210707_02_T1/LC08_L2SP_181040_20210625_20210707_02_T1_SR_B4.TIF",
+      "source_sha256": "04dab2f50909fe82bc443787591a5c28f023201d9c4d890e15e0cfecef6300b1",
+      "hash_scope": "compressed red-band TIFF byte range",
+      "archive_object_sha512": "0a6d22de57f3853293cdc9bcbfe722e5fa7cdf1a566753d46f37bd9ba7c17eb717345b90cd0ee5644a5db90bb42a922b031d92fd1654a53e185db0ed2718d6d5",
+      "delivery": {
+        "archive": "Microsoft Planetary Computer",
+        "ContentRange": "bytes 67018484-67123112/89031323"
+      },
+      "origin": "USGS Landsat 8 OLI, Collection 2 Level 2 red surface reflectance",
+      "site": "Libya 4 CEOS desert calibration site",
+      "acquired_utc": "2021-06-25T08:55:02.448869Z",
+      "product": "LC08_L2SP_181040_20210625_20210707_02_T1",
+      "utm_epsg": 32634,
+      "upper_left_edge_m": [
+        733635,
+        3160965
+      ],
+      "footprint_m": [
+        960,
+        960
+      ],
+      "usgs_catalog": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-sr/items/LC08_L2SP_181040_20210625_20210707_02_T1_SR",
+      "quality": "All 1,024 pixels passed archived cloud, cirrus, shadow, snow, water, fill and radiometric-saturation checks.",
+      "public_mirror": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/181/040/LC08_L2SP_181040_20210625_20210707_02_T1/LC08_L2SP_181040_20210625_20210707_02_T1_SR_B4.TIF",
+      "records": [
+        {
+          "record_count": 1024,
+          "unit": "dimensionless surface reflectance",
+          "value": 0.46423067626953124,
+          "statistic": "arithmetic mean",
+          "minimum": 0.45172249999999997,
+          "maximum": 0.4806525,
+          "dn_sum": 24733535,
+          "scale": 2.75e-05,
+          "offset": -0.2,
+          "sample_dn_sha256": "7f8489b34ecc0250b8e28cbde7b21ad4600f4955cf284630f2d1bf9401a7cb51",
+          "qa_pixel_codes": [
+            21824
+          ],
+          "qa_radsat_codes": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

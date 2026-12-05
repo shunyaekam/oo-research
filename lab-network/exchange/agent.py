@@ -26,6 +26,7 @@ from facilities import search_facilities, directory_coverage, facility_details
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evidence"))
 from data_networks import list_data_sources, search_data_networks, read_network_record, read_repository_file
 import science
+from research_orders import list_research_services, read_free_research
 from zenodo_files import read_zenodo_file
 from research_index import search_research_topics, topic_datasets, search_indicators, read_indicator
 from battery_lots import battery_lot_test
@@ -45,6 +46,8 @@ for data_tool in (list_data_sources, search_data_networks, read_network_record, 
     server.tool()(data_tool)
 for index_tool in (search_research_topics, topic_datasets, search_indicators, read_indicator):
     server.tool()(index_tool)
+server.tool()(list_research_services)
+server.tool()(read_free_research)
 server.tool()(science_field_coverage)
 server.tool()(check_questions)
 server.tool()(compare_specimen_quotes)

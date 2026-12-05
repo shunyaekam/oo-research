@@ -1,0 +1,78 @@
+{
+  "scope": "Live public supplier adapter deliveries. Free reads, no account or wallet debit. Paid host access untested.",
+  "receipts": [
+    {
+      "service": "noaa_station_daily",
+      "parameters": {
+        "station": "USW00094728",
+        "date": "2025-06-01",
+        "element": "TMAX"
+      },
+      "source": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00094728&startDate=2025-06-01&endDate=2025-06-01&dataTypes=TMAX&format=json&includeAttributes=true&units=metric",
+      "source_sha256": "ffa1e0d60b3b0735475eb2bf2d7664012e57bb73a59a95edca2adb6d6e4bbb15",
+      "retrieved_utc": "2026-12-05T06:51:42.719286+00:00",
+      "status": "delivered",
+      "origin": "NOAA GHCN-Daily archived station observation",
+      "record_count": 1,
+      "first": {
+        "kind": "archived_station_observation",
+        "station": "USW00094728",
+        "date": "2025-06-01",
+        "element": "TMAX",
+        "value": 18.9,
+        "unit": "°C",
+        "measurement_flag": "",
+        "quality_flag": "",
+        "source_flag": "W",
+        "observation_time": "",
+        "record_id": "2025-06-01/TMAX"
+      },
+      "last": {
+        "kind": "archived_station_observation",
+        "station": "USW00094728",
+        "date": "2025-06-01",
+        "element": "TMAX",
+        "value": 18.9,
+        "unit": "°C",
+        "measurement_flag": "",
+        "quality_flag": "",
+        "source_flag": "W",
+        "observation_time": "",
+        "record_id": "2025-06-01/TMAX"
+      }
+    },
+    {
+      "service": "noaa_tide_verified",
+      "parameters": {
+        "station": "8518750",
+        "date": "2025-06-01"
+      },
+      "source": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=Toorus&station=8518750&begin_date=20250601&end_date=20250601&datum=MLLW&units=metric&time_zone=gmt&format=json",
+      "source_sha256": "d76981705e9aad53b6834a657f32f8fed6a7c4622a3bcab4b791f8962fc0fbf0",
+      "retrieved_utc": "2026-12-05T06:51:43.027239+00:00",
+      "status": "delivered",
+      "origin": "NOAA CO-OPS verified gauge observations",
+      "station": {
+        "id": "8518750",
+        "name": "The Battery",
+        "lat": "40.7006",
+        "lon": "-74.0142"
+      },
+      "unit": "m",
+      "datum": "MLLW",
+      "quality": "q=v, flags 0,0,0,0",
+      "hours_requested": 24,
+      "expected_six_minute_samples": 240,
+      "omitted_flagged_or_missing": 0,
+      "record_count": 240,
+      "first": {
+        "time_utc": "2025-06-01T00:00:00Z",
+        "value": 0.542
+      },
+      "last": {
+        "time_utc": "2025-06-01T23:54:00Z",
+        "value": 0.433
+      }
+    }
+  ]
+}

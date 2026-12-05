@@ -1,0 +1,171 @@
+{
+  "site": "Libya 4 CEOS desert calibration site",
+  "site_reference": "https://calval.cr.usgs.gov/apps/libya-4",
+  "band": "Landsat 8 OLI red, collection 2 level-2 surface reflectance",
+  "scale": 2.75e-05,
+  "offset": -0.2,
+  "scenes": [
+    {
+      "date": "2019-06-20",
+      "product": "LC08_L2SP_181040_20190620_20200827_02_T1",
+      "acquired_utc": "2019-06-20T08:55:00.930312Z",
+      "usgs_item": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-sr/items/LC08_L2SP_181040_20190620_20200827_02_T1_SR",
+      "utm_epsg": 32634,
+      "upper_left_edge_m": [
+        733635,
+        3160965
+      ],
+      "pixel_size_m": 30,
+      "tile_window_xy": [
+        21,
+        161
+      ],
+      "pixels_per_side": 32,
+      "assets": {
+        "red": {
+          "s3_uri": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/181/040/LC08_L2SP_181040_20190620_20200827_02_T1/LC08_L2SP_181040_20190620_20200827_02_T1_SR_B4.TIF",
+          "full_sha512": "01c3ca9c6eb4fe1bdff3410d807aac83375221b934305567438e66e11509280a417319fafd7fce6a6ded402354dc1b7327bf601297e362b796039d8e67f61115",
+          "full_size": 87280438,
+          "mirror": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2019/181/040/LC08_L2SP_181040_20190620_20200827_02_T1/LC08_L2SP_181040_20190620_20200827_02_T1_SR_B4.TIF",
+          "offset": 65735296,
+          "length": 101701,
+          "tile_sha256": "500ad117683228316db5592fdc3e22a58a1a7e60821f135611f84281caca836d"
+        },
+        "qa_pixel": {
+          "s3_uri": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/181/040/LC08_L2SP_181040_20190620_20200827_02_T1/LC08_L2SP_181040_20190620_20200827_02_T1_QA_PIXEL.TIF",
+          "full_sha512": "73ca5cb578afea57a69f8e36b953356dbd6526b64ea4952e5206813ffb5b5ee8c00f80bc733c15210c69de71c4d73fd7ac7ea7f68bb746d0c77a049a50afafcb",
+          "full_size": 331044,
+          "mirror": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2019/181/040/LC08_L2SP_181040_20190620_20200827_02_T1/LC08_L2SP_181040_20190620_20200827_02_T1_QA_PIXEL.TIF",
+          "offset": 253315,
+          "length": 152,
+          "tile_sha256": "60068f40068b1e9f0dddd728d902f759cb99a1d126580deb4dc00fed5cbce222"
+        },
+        "qa_radsat": {
+          "s3_uri": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/181/040/LC08_L2SP_181040_20190620_20200827_02_T1/LC08_L2SP_181040_20190620_20200827_02_T1_QA_RADSAT.TIF",
+          "full_sha512": "e32f2134ffc7844fe67e5c9d8cb3256e615f9ade224e9514c4406cff75ccabeb14e9604adf31ff994d314e49ff8f0b0c1e297aa9a9fd4478160e791032a13d25",
+          "full_size": 222730,
+          "mirror": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2019/181/040/LC08_L2SP_181040_20190620_20200827_02_T1/LC08_L2SP_181040_20190620_20200827_02_T1_QA_RADSAT.TIF",
+          "offset": 170431,
+          "length": 149,
+          "tile_sha256": "6e5ce806c75ede8aae5896e13825532b949b48218d5faf448649c470b377c0ae"
+        }
+      },
+      "qa_pixel_codes": [
+        21824
+      ],
+      "qa_radsat_codes": [
+        0
+      ],
+      "sample_dn_sha256": "d26392d3993bd01bb426124c205c2b0c1a05631d8de0b50be35319d378d08353",
+      "audited_dn_sum": 24940452
+    },
+    {
+      "date": "2020-06-22",
+      "product": "LC08_L2SP_181040_20200622_20200823_02_T1",
+      "acquired_utc": "2020-06-22T08:54:52.324322Z",
+      "usgs_item": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-sr/items/LC08_L2SP_181040_20200622_20200823_02_T1_SR",
+      "utm_epsg": 32634,
+      "upper_left_edge_m": [
+        733635,
+        3160965
+      ],
+      "pixel_size_m": 30,
+      "tile_window_xy": [
+        1,
+        161
+      ],
+      "pixels_per_side": 32,
+      "assets": {
+        "red": {
+          "s3_uri": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2020/181/040/LC08_L2SP_181040_20200622_20200823_02_T1/LC08_L2SP_181040_20200622_20200823_02_T1_SR_B4.TIF",
+          "full_sha512": "bf827fa3da96b3572385be03d6b0a09f248e46c43ab9c0267b18afe7c3376cf9e838173e31c9766490e1ecfdaff6075c4678080860bc2a1525c7346eb432f5ef",
+          "full_size": 87857172,
+          "mirror": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/181/040/LC08_L2SP_181040_20200622_20200823_02_T1/LC08_L2SP_181040_20200622_20200823_02_T1_SR_B4.TIF",
+          "offset": 66200849,
+          "length": 102797,
+          "tile_sha256": "03af419424c31d1f712fb3dc35e99ab4229ce46fb7d67dd5e6b863c8f481bafb"
+        },
+        "qa_pixel": {
+          "s3_uri": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2020/181/040/LC08_L2SP_181040_20200622_20200823_02_T1/LC08_L2SP_181040_20200622_20200823_02_T1_QA_PIXEL.TIF",
+          "full_sha512": "f2d0d7fb1ac04d9e67afab02feb0f9fda7e9270667980f0cafef78f365247b8c2ddf274d65cce6288542adf8967dfd22813a4bc9d9ffa0514976fa1992532762",
+          "full_size": 331492,
+          "mirror": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/181/040/LC08_L2SP_181040_20200622_20200823_02_T1/LC08_L2SP_181040_20200622_20200823_02_T1_QA_PIXEL.TIF",
+          "offset": 253675,
+          "length": 152,
+          "tile_sha256": "60068f40068b1e9f0dddd728d902f759cb99a1d126580deb4dc00fed5cbce222"
+        },
+        "qa_radsat": {
+          "s3_uri": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2020/181/040/LC08_L2SP_181040_20200622_20200823_02_T1/LC08_L2SP_181040_20200622_20200823_02_T1_QA_RADSAT.TIF",
+          "full_sha512": "1a56e3d114a8f70ff553b307cf251e881170bd3d7c7a2131ebdd0d3750d5098e56041881a8fa9cdeedcc6c8183dc541477ab2d1fbad06781911a0bfe59ad322a",
+          "full_size": 222730,
+          "mirror": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/181/040/LC08_L2SP_181040_20200622_20200823_02_T1/LC08_L2SP_181040_20200622_20200823_02_T1_QA_RADSAT.TIF",
+          "offset": 170431,
+          "length": 149,
+          "tile_sha256": "6e5ce806c75ede8aae5896e13825532b949b48218d5faf448649c470b377c0ae"
+        }
+      },
+      "qa_pixel_codes": [
+        21824
+      ],
+      "qa_radsat_codes": [
+        0
+      ],
+      "sample_dn_sha256": "9f7061407034b0e93cba63a8330212197a80daa95b4f5627fc4617b3f9acc55c",
+      "audited_dn_sum": 24781369
+    },
+    {
+      "date": "2021-06-25",
+      "product": "LC08_L2SP_181040_20210625_20210707_02_T1",
+      "acquired_utc": "2021-06-25T08:55:02.448869Z",
+      "usgs_item": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-sr/items/LC08_L2SP_181040_20210625_20210707_02_T1_SR",
+      "utm_epsg": 32634,
+      "upper_left_edge_m": [
+        733635,
+        3160965
+      ],
+      "pixel_size_m": 30,
+      "tile_window_xy": [
+        31,
+        161
+      ],
+      "pixels_per_side": 32,
+      "assets": {
+        "red": {
+          "s3_uri": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2021/181/040/LC08_L2SP_181040_20210625_20210707_02_T1/LC08_L2SP_181040_20210625_20210707_02_T1_SR_B4.TIF",
+          "full_sha512": "0a6d22de57f3853293cdc9bcbfe722e5fa7cdf1a566753d46f37bd9ba7c17eb717345b90cd0ee5644a5db90bb42a922b031d92fd1654a53e185db0ed2718d6d5",
+          "full_size": 89031323,
+          "mirror": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/181/040/LC08_L2SP_181040_20210625_20210707_02_T1/LC08_L2SP_181040_20210625_20210707_02_T1_SR_B4.TIF",
+          "offset": 67018484,
+          "length": 104629,
+          "tile_sha256": "04dab2f50909fe82bc443787591a5c28f023201d9c4d890e15e0cfecef6300b1"
+        },
+        "qa_pixel": {
+          "s3_uri": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2021/181/040/LC08_L2SP_181040_20210625_20210707_02_T1/LC08_L2SP_181040_20210625_20210707_02_T1_QA_PIXEL.TIF",
+          "full_sha512": "dd09aa8d14ec8e6c132d8a741cf28f86edb746ac4798cc46892b5d4915e9d412001bab3364e0eb57e29bc1cb0f49bcfd7d8068acb9988d4a97f9e16801af0fc9",
+          "full_size": 331565,
+          "mirror": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/181/040/LC08_L2SP_181040_20210625_20210707_02_T1/LC08_L2SP_181040_20210625_20210707_02_T1_QA_PIXEL.TIF",
+          "offset": 253836,
+          "length": 152,
+          "tile_sha256": "60068f40068b1e9f0dddd728d902f759cb99a1d126580deb4dc00fed5cbce222"
+        },
+        "qa_radsat": {
+          "s3_uri": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2021/181/040/LC08_L2SP_181040_20210625_20210707_02_T1/LC08_L2SP_181040_20210625_20210707_02_T1_QA_RADSAT.TIF",
+          "full_sha512": "da28dce9381db0e28e0b1eab24bbdfe692105115ea34a8d17e43549ef79f9a9523662e6f3d03882d91b68475f0f6765d5d226bf46b26fe3711ef9adecf5309f0",
+          "full_size": 222730,
+          "mirror": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/181/040/LC08_L2SP_181040_20210625_20210707_02_T1/LC08_L2SP_181040_20210625_20210707_02_T1_QA_RADSAT.TIF",
+          "offset": 170431,
+          "length": 149,
+          "tile_sha256": "6e5ce806c75ede8aae5896e13825532b949b48218d5faf448649c470b377c0ae"
+        }
+      },
+      "qa_pixel_codes": [
+        21824
+      ],
+      "qa_radsat_codes": [
+        0
+      ],
+      "sample_dn_sha256": "7f8489b34ecc0250b8e28cbde7b21ad4600f4955cf284630f2d1bf9401a7cb51",
+      "audited_dn_sum": 24733535
+    }
+  ]
+}

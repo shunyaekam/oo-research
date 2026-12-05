@@ -13,7 +13,6 @@ import sys
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
-from contextvars import ContextVar
 from datetime import datetime, timezone
 from decimal import Decimal
 from functools import lru_cache
@@ -26,6 +25,7 @@ from pydantic import validate_call
 from qiskit import QuantumCircuit, transpile
 from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
 from agent import search_measurements, server
+from wallet_identity import buyer_account, account
 from research_wallet import WALLET_TOOLS
 
 for wallet_tool in WALLET_TOOLS:
@@ -35,14 +35,6 @@ IBM_PRICING = "https://quantum.cloud.ibm.com/docs/en/guides/plans-overview"
 AWS_PRICING = "https://aws.amazon.com/braket/pricing/"
 AWS_RATE_SHEET = "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBraket/current/us-west-1/index.json"
 RIGETTI = "arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q"
-buyer_account = ContextVar("quantum_buyer_account", default=None)
-
-
-def account():
-    bound = buyer_account.get()
-    if bound is not None:
-        return bound
-    return os.getenv("OO_QUANTUM_DB"), int(os.getenv("OO_QUANTUM_ORDER_LIMIT", "1"))
 
 
 def now():

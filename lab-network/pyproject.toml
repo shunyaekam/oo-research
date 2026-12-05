@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "toorus"
-version = "0.2.0b14"
+version = "0.2.0b15"
 description = "Find scientific evidence, compare physical measurement services and replay instrument results over MCP."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -22,6 +22,7 @@ oo-science-labs = "toorus.launcher:full"
 oo-science-labs-quantum = "toorus.launcher:quantum"
 toorus-quantum = "toorus.launcher:quantum"
 toorus-operator-wallet = "toorus.launcher:operator_wallet"
+toorus-research-wallet = "toorus.launcher:research_wallet"
 
 [tool.setuptools]
 packages = ["toorus", "toorus.exchange", "toorus.registry", "toorus.evidence"]

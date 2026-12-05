@@ -24,7 +24,9 @@ curl -fsSLo questions.json https://research.shunyaekam.com/toorus/experiments/cr
 python3 field_checks.py questions.json
 
 Optional terminal and MCP connector:
-uvx --python 3.12 --from https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.14/toorus-0.2.0b14-py3-none-any.whl toorus start
+uvx --python 3.12 --from https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.15/toorus-0.2.0b15-py3-none-any.whl toorus start
 Replace start with mcp for MCP. Call run with action=list for available operations or action=describe and args={"name":"operation"} for one input schema. Call the operation with measurement arguments. For MCP, pass reference alongside action if you want your own label echoed with the result. For the CLI use --problem LABEL to save a resumable record.
 
 To find wet labs and research marketplaces, call find_labs with {"query":"wet lab"} or read routes/directory.json. For named physical facilities, call search_facilities with a test or place. For example, use {"source":"jjm","query":"Kerala"} and follow the returned facility’s source link for listed tests. Specialist directories include ABRF CoreMarketplace, FAO soil laboratories and national accredited laboratory directories. Where local records miss, search the appropriate directory and the public web for the specific measurement and location. Check the scope and access on the lab’s own site before reporting it as an option.
+
+For free station, tide or Landsat readings, call list_research_services and pass a free service ID and its example parameters to read_free_research. For direct mail-in tests, use supplier_direct_checkout in routes/payment.json. For contracted work, read https://research.shunyaekam.com/toorus/routes/payment.json. A private wallet can list connected services, quote a measurement, place an order within the accepted price and retrieve the result. The public site does not currently accept deposits.

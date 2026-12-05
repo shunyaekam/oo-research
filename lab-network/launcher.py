@@ -128,3 +128,11 @@ def operator_wallet():
     from quantum_http import serve
 
     serve()
+
+
+
+def research_wallet():
+    _path()
+    from research_http import serve
+
+    serve()
