@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21476",
+    "title": "The zoo plot meets the swampland: mutual (in)consistency of single-field inflation, string conjectures, and cosmological data",
+    "source": "https://doi.org/10.1088/1361-6382/ab1d87",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "The zoo plot meets the swampland: mutual (in)consistency of single-field inflation, string conjectures, and cosmological data",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 44 verified code-backed audits (CS-10024, FORM-20500, FORM-20528, FORM-20571, FORM-20603 +39 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3590",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit(PHYS-21476): zoo-plot-swampland paper graded as unpinned formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2553",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21476 indexes Kinney, Vagnozzi and Visinelli\u2019s 2019 paper. I selected this numbered subquestion from Eqs. (10)\u2013(13) of arXiv v3: for every positive C\u00b2 potential of a canonically normalized single field and every pivot in the leading-order slow-roll regime, does satisfying either branch of Eq. (10) with fixed positive thresholds c and c\u2032 imply Eq. (13), r \u2265 8c\u00b2? The slope branch implies the bound. The curvature branch can satisfy Eq. (10) at the same pivot with r < 8c\u00b2. I used inclusive inequalities to make the conjectural thresholds exact for the calculation. [Original paper](https://arxiv.org/pdf/1808.06424)",
+    "significance": "In canonical slow roll, a tensor upper limit constrains the potential slope at the pivot. A test of the refined conjecture must also use the scalar tilt to constrain curvature. Extending that test to an inflationary trajectory adds a separate requirement on every field value traversed. [Original paper](https://arxiv.org/pdf/1808.06424)",
+    "settlement_test": "At a common pivot, compute g\u00b2 = r/8 and \u03b7\u1d65 = (n\u209b \u2212 1 + 3r/8)/2 from the first-order slow-roll equations, where g = M\u209a\u2097|V\u2032|/V and \u03b7\u1d65 = M\u209a\u2097\u00b2V\u2033/V. A single admissible pivot with g\u00b2 < c\u00b2 and \u03b7\u1d65 \u2264 \u2212c\u2032 refutes the implication from the full disjunction to the tensor bound. For a specified joint observational region, the local compatibility test is whether the region contains any point with g\u00b2 \u2265 c\u00b2 or \u03b7\u1d65 \u2264 \u2212c\u2032.",
+    "aliases": "Inflationary zoo plot (n\u209b\u2013r plane), swampland distance criterion (SC1), de Sitter gradient criterion (SC2), and refined de Sitter swampland conjecture (SC2r). The preprint was first posted in August 2018 and reached v3 in April 2019. The refined conjecture of Ooguri, Palti, Shiu and Vafa uses the minimum Hessian eigenvalue, which becomes V\u2033 for one canonically normalized field. [Version history](https://arxiv.org/abs/1808.06424) \u00b7 [Refined conjecture](https://arxiv.org/abs/1810.05506)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://arxiv.org/abs/1808.06424\",\"https://arxiv.org/pdf/1808.06424\",\"https://arxiv.org/pdf/1806.09718\",\"https://arxiv.org/abs/1810.05506\",\"https://arxiv.org/pdf/1811.01987\",\"https://arxiv.org/abs/1809.01277\",\"https://arxiv.org/abs/2110.00483\",\"https://arxiv.org/abs/2510.20876\",\"https://github.com/Okidoki9903/unsolved-science/pull/2553\",\"https://github.com/Okidoki9903/unsolved-science/pull/2553/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/3590\",\"https://github.com/Okidoki9903/unsolved-science/pull/3590/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/16ef5c8/submissions/solutions/PHYS-21476/jakeybakeypants-spec-audit-phys-21476-pivot-misses-interval-violation.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/16ef5c8/submissions/solutions/PHYS-21476/artifacts/jakeybakeypants-spec-audit-phys-21476-pivot-misses-interval-violation/verify_phys_21476.py\"]",
+    "proof_or_witness": "The supplied notebook\u2019s exact-arithmetic check passed. In reduced Planck units, a local concave potential realizing the input is V(x) = 1 \u2212 x/\u221a250 \u2212 3x\u00b2/500 at x = 0. The following Python prints `1/250 -3/250 [True, False] True`.\n\n```python\nfrom fractions import Fraction as F\nr, n, c = F(4, 125), F(241, 250), F(1, 10)\ng2, eta = r/8, (n-1+3*r/8)/2\nprint(g2, eta, [g2 >= c*c or eta <= -p\n                for p in (F(1, 100), F(13, 1000))], r < 8*c*c)\n```\n\nThe negative control raises c\u2032 from 0.010 to 0.013, at which point both branches fail. The witness concerns a single pivot and exact arithmetic within the first-order approximation. Agrawal, Obied, Steinhardt and Vafa had already derived the slope restriction from the tensor limit using canonical slow roll. Chiang, Leedom and Murayama used the same curvature\u2013tilt relation in Eq. (12) of their paper and studied a model that switches branches over 50 e-folds. [Earlier slope result](https://arxiv.org/pdf/1806.09718) \u00b7 [Curvature and branch switching](https://arxiv.org/pdf/1811.01987)",
+    "remaining_obligation": "The catalogue title leaves the proposition open. A full consistency claim would need fixed thresholds or quantified ranges, a model class, a pivot-to-end interval and expansion requirement, and a joint likelihood criterion at a stated approximation order. Its existential form would require one trajectory meeting the distance and data tests and satisfying the refined disjunction at every field value. An exclusion would have to rule out every such trajectory. Jakeybakeypants\u2019s closed #2553 identified the missing specification using synthetic fixtures. The same author\u2019s open #3590 supplied a distinct exact result: a linear and a quartic potential share pivot observables and both pass at the pivot, but the quartic fails both branches at x = 3/4 while the linear potential passes throughout [0,1]. I read the report and its verifier, but could not verify the merged-report inventory at the pinned revision or on main. Later work checked here includes updated tensor data, excited initial states, and model-specific tests of a further-refined criterion. Those results use revised data or changed hypotheses and supply no resolution of a fully specified version of this intake. [Closed audit](https://github.com/Okidoki9903/unsolved-science/pull/2553) \u00b7 [Interval audit](https://github.com/Okidoki9903/unsolved-science/pull/3590/files) \u00b7 [BICEP/Keck XIII](https://arxiv.org/abs/2110.00483) \u00b7 [Excited states](https://arxiv.org/abs/1809.01277) \u00b7 [Further-refined tests](https://arxiv.org/abs/2510.20876)",
+    "human_brief": "The CMB constrains the slope and curvature near the point where a reference mode left the horizon. The inflaton keeps moving after that. A potential can pass the test there and later become both too flat and too weakly curved. That makes tracing the field to the end of inflation the next meaningful check for any proposed example. The exact pivot calculation is recorded in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpcjqd8381/work/Progress.txt).",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-05T04:28:31.620320+00:00"
+}
