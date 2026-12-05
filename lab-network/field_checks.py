@@ -8,6 +8,7 @@ from hashlib import sha256
 from http.client import HTTPException
 import io
 import json
+import re
 from operator import eq, ge, gt, le, lt
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
@@ -43,6 +44,25 @@ def number(value):
 
 
 def get_table(question):
+    if "repository_file" in question or "dataone_file" in question:
+        if "csv_text" in question or ("dataone_file" in question and "repository_file" in question):
+            raise ValueError("Choose one source of table bytes")
+        try:
+            from evidence.data_networks import dataone_file, read_repository_file
+        except ImportError:
+            raise ValueError("Use the installed Toorus connector for repository files")
+        if "dataone_file" in question:
+            ref = question["dataone_file"]
+            if not isinstance(ref, dict) or set(ref) != {"source_id", "record_id"}:
+                raise ValueError("Provide the DataONE member ID and file ID")
+            result = dataone_file(ref["source_id"], ref["record_id"], text_limit=MAX_BYTES)
+        else:
+            result = read_repository_file(**question["repository_file"])
+        if result["status"] != "verified_bytes" or "text" not in result:
+            raise ValueError("Repository table unavailable for inline checking: " + result["status"])
+        if question.get("source", result["url"]) != result["url"]:
+            raise ValueError("Source differs from the retrieved repository URL")
+        return result["text"].encode("utf-8"), "verified_repository_file", result["url"]
     url = question["source"]
     if not isinstance(url, str) or urlsplit(url).scheme != "https" or not urlsplit(url).hostname:
         raise ValueError("Specify the HTTPS record or table source")
@@ -58,7 +78,7 @@ def get_table(question):
         origin = "public_source"
     if len(data) > MAX_BYTES:
         raise ValueError("Use a table smaller than one megabyte or narrow the source query")
-    return data, origin
+    return data, origin, url
 
 
 def check(question):
@@ -81,11 +101,33 @@ def check(question):
                                      "original instrument file and a machine-readable table"],
                     "terms_requested": ["total delivered price and currency", "lead time", "data reuse rights"],
                 })
+                packet = pending["quote_request"]
+                supported = {"question", "evidence", "source", "service", "requirements", "budget", "delivery_deadline"}
+                if set(question) - supported:
+                    raise ValueError("Put measurement constraints in requirements: " + ", ".join(sorted(set(question) - supported)))
+                if not isinstance(packet["requirements"], dict):
+                    raise ValueError("Supply named measurement requirements")
+                if question.get("source"):
+                    packet["problem_source"] = question["source"]
+                if "budget" in question:
+                    budget = question["budget"]
+                    if (not isinstance(budget, dict) or set(budget) != {"currency", "maximum_minor"}
+                            or not re.fullmatch(r"[A-Z]{3}", str(budget["currency"]))
+                            or type(budget["maximum_minor"]) is not int or budget["maximum_minor"] < 0):
+                        raise ValueError("Specify budget currency and a nonnegative integer maximum_minor")
+                    packet["budget"] = budget
+                if "delivery_deadline" in question:
+                    deadline = datetime.fromisoformat(question["delivery_deadline"].replace("Z", "+00:00"))
+                    if deadline.tzinfo is None:
+                        raise ValueError("Include a time zone for the delivery deadline")
+                    packet["delivery_deadline"] = deadline.astimezone(timezone.utc).isoformat()
+                packet["request_id"] = sha256(json.dumps(packet, sort_keys=True, separators=(",", ":"),
+                                                         allow_nan=False).encode()).hexdigest()
             return pending
         if question.get("evidence") != "recorded_value":
             raise ValueError("Choose recorded_value or new_experiment")
         fields = {"question", "source", "evidence", "match", "column", "unit", "op",
-                  "threshold", "csv_text", "expected_sha256"}
+                  "threshold", "csv_text", "expected_sha256", "repository_file", "dataone_file", "delimiter", "decimal_mark"}
         if set(question) - fields:
             raise ValueError("Unsupported constraints: " + ", ".join(sorted(set(question) - fields)))
         match = question["match"]
@@ -95,27 +137,44 @@ def check(question):
         if not isinstance(column, str) or not isinstance(unit, str) or not unit.strip() or op not in COMPARE:
             raise ValueError("Specify a column, its documented unit and a supported comparison")
         threshold = number(question["threshold"])
-        data, origin = get_table(question)
+        delimiter = question.get("delimiter", ",")
+        decimal_mark = question.get("decimal_mark", ".")
+        if delimiter not in (",", ";", "\t") or decimal_mark not in (".", ","):
+            raise ValueError("Invalid delimiter or decimal mark")
+        data, origin, source = get_table(question)
+        receipt["source"] = source
+        for field in ("repository_file", "dataone_file"):
+            if field in question:
+                receipt[field] = question[field]
+        if "decimal_mark" in question or "delimiter" in question:
+            receipt.update(delimiter=delimiter, decimal_mark=decimal_mark)
         digest = sha256(data).hexdigest()
         receipt.update(origin=origin, sha256=digest, bytes=len(data), match=match, column=column,
                        unit=unit, op=op, threshold=str(threshold))
         if "expected_sha256" in question and digest != question["expected_sha256"]:
             raise ValueError("Source bytes changed from the expected hash")
-        table = csv.DictReader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
-        headers = [h.strip() for h in table.fieldnames or []]
-        if len(set(headers)) != len(headers) or not ({column} | set(match)) <= set(headers):
+        table = csv.reader(io.StringIO(data.decode("utf-8-sig"), newline=""), delimiter=delimiter, strict=True)
+        headers = [h.strip() for h in next(table, [])]
+        named = [header for header in headers if header]
+        if not column.strip() or "" in match or len(set(named)) != len(named) or not ({column} | set(match)) <= set(named):
             raise ValueError("A required column is missing or the headers are ambiguous")
-        table.fieldnames = headers
         found = None
-        for row in table:
-            if None in row or None in row.values():
+        for values in table:
+            if not values:
+                continue
+            if len(values) != len(headers):
                 raise ValueError("Malformed CSV row")
+            row = dict(zip(headers, values))
             if all(row[k].strip() == v for k, v in match.items()):
                 if found is not None:
                     raise ValueError("Multiple matching rows")
                 found = row[column].strip()
         if found is None:
             raise ValueError("No matching row")
+        if decimal_mark == ",":
+            if "." in found:
+                raise ValueError("Number uses an ambiguous decimal or grouping character")
+            found = found.replace(",", ".")
         value = number(found)
         return {**receipt, "status": "checked", "recorded_value": str(value),
                 "comparison_holds": COMPARE[op](value, threshold)}

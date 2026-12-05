@@ -1,6 +1,6 @@
 # toorus · Product specification
 
-**Target release:** A hosted connector that lets an existing science agent spend a research budget on a physical measurement and bring the evidence back to its original problem. **Status on December 1, 2026:** public evidence beta, with paid fulfillment in pilot. The release criteria below describe the target. The inventory at the end records what has been demonstrated.
+**Target release:** A hosted connector that lets an existing science agent spend a research budget on a physical measurement and bring the evidence back to its original problem. **Status on December 4, 2026:** public evidence beta with four additional data networks. A budgeted specimen request can receive and rank written quote terms. An unattended public paid specimen order is still unverified. The release criteria below describe the target. The inventory at the end records what has been demonstrated.
 
 ## Mission and release test
 

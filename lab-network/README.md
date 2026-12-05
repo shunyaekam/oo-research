@@ -2,6 +2,12 @@
 
 Give an agent a list of questions. Toorus can check reported values against source tables, acquire supported instrument readings and find labs for new measurements. A public prepaid specimen order still needs a verified supplier route.
 
+## Search across data sources
+
+Run `toorus search_data_networks '{"query":"temperature","limit":2}'`. The default searches three global indexes and two Dataverse installations. Run `toorus list_data_sources '{"query":"Smithsonian"}'` to find a named source. Pass one or more source IDs to narrow a search. GBIF returns observations, NASA returns collections and granules, and DataONE and Dataverse return file records. Use the file's method, data dictionary and license when interpreting a result. [Network routes and availability](https://research.shunyaekam.com/toorus/routes/data-networks.json)
+
+For a new specimen, add a budget to the original question, for example `{"currency":"USD","maximum_minor":50000}`. Use `compare_specimen_quotes` to evaluate written offers against that request. The selection includes sample sourcing, required files, total price, currency, expiry and delivery time. For a list, `allocate_lab_budget` selects the greatest number of equally weighted independent tests that fit one shared cap. A supplier must accept an order to start paid work.
+
 ## Check a list of questions
 Send `check_questions` the contents of the [example list](https://research.shunyaekam.com/toorus/experiments/cross-field/questions.json) through the CLI or MCP. The four examples cover earthquakes, tides, exoplanets and field ecology. The action accepts public API queries on the documented routes and inline CSV from other sources. It returns one receipt per question. See the [agent instructions](https://research.shunyaekam.com/toorus/start.txt) for how to replay a receipt or request a new measurement.
 
@@ -67,10 +73,10 @@ A solver with an operator-provisioned quantum MCP connection can also declare a 
 
 ## Optional CLI and MCP
 
-For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.11) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
+For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.12) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
 
 ```sh
-wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.11/toorus-0.2.0b11-py3-none-any.whl
+wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.12/toorus-0.2.0b12-py3-none-any.whl
 uv tool install --python 3.12 "$wheel"
 toorus check run --state water-round-001
 toorus check replay --state water-round-001

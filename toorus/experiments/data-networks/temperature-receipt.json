@@ -1,0 +1,36 @@
+{
+  "checked_utc": "2026-12-05T00:17:15.962100+00:00",
+  "counts": {
+    "checked": 1,
+    "unresolved": 0,
+    "requires_acquisition": 0
+  },
+  "scope": "Comparison of the reported number using the caller's unit and selection. Scientific significance and measurement uncertainty need a separate test.",
+  "receipts": [
+    {
+      "question": "In the published high-tunnel temperature table, did the recorded maximum on 2009-05-01 exceed 20 in the table's units?",
+      "source": "https://borealisdata.ca/api/access/datafile/869773?format=original",
+      "repository_file": {
+        "source_id": "dataverse:borealisdata.ca",
+        "file_id": 869773,
+        "checksum_type": "MD5",
+        "checksum_value": "7553bcdfd0bdb3abcc285fa6b12354a0"
+      },
+      "delimiter": ";",
+      "decimal_mark": ",",
+      "origin": "verified_repository_file",
+      "sha256": "42839697b4986e54e3063c908bee5942ece172206399e5324f3b91b2a208083f",
+      "bytes": 4980,
+      "match": {
+        "Date": "2009-05-01"
+      },
+      "column": "Max",
+      "unit": "temperature units as reported",
+      "op": "gt",
+      "threshold": "20",
+      "status": "checked",
+      "recorded_value": "20.53",
+      "comparison_holds": true
+    }
+  ]
+}

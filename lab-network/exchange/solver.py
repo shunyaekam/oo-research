@@ -23,6 +23,10 @@ START = {
     "default": BASE + "routes/observations.json",
     "purpose": "Return the requested observation to the calling agent. A problem ID is optional.",
     "providers": "provider_coverage",
+    "data_search": {"action": "search_data_networks", "args": {"query": "temperature"}},
+    "source_list": "list_data_sources",
+    "compare_lab_quotes": "compare_specimen_quotes",
+    "shared_lab_budget": "allocate_lab_budget",
     "find_problem": {"action": "measurement_problem", "args": {"operation": "list"}},
     "active_experiment": BASE + "routes/quantum-check.json",
     "start_test": {
@@ -69,8 +73,12 @@ def provider_coverage() -> dict:
             Path(__file__).resolve().parents[1] / "registry" / "provider-access.json"
         ).read_bytes()
     )
+    from data_networks import list_data_sources
+    network_counts = list_data_sources(limit=1)
     return {
         **coverage,
+        "public_data_sources": {"as_of":network_counts["roster_as_of"], "by_network":network_counts["by_network"],
+                                "search":"search_data_networks", "list":"list_data_sources"},
         "seismic_data_centers": {
             k: list(v["repositories"]) for k, v in seismic_registry()["centers"].items()
         },

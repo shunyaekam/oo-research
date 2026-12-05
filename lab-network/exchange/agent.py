@@ -12,6 +12,7 @@ from upstream import UPSTREAM_TOOLS
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from field_checks import check_questions
+from funded_quotes import allocate_lab_budget, compare_specimen_quotes
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "registry"))
 import registry
@@ -22,6 +23,7 @@ from reference_clock import measure_reference_clock, verify_clock_receipt
 from facilities import search_facilities, directory_coverage, facility_details
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evidence"))
+from data_networks import list_data_sources, search_data_networks, read_network_record, read_repository_file
 import science
 from battery_lots import battery_lot_test
 from chart_checks import check_paper_measurement
@@ -36,7 +38,11 @@ buyer = os.environ.get("OO_BUYER")
 server = FastMCP("toorus")
 for tool in (*UPSTREAM_TOOLS, *BETA_TOOLS, choose_measurement, interpret_measurement):
     server.tool()(tool)
+for data_tool in (list_data_sources, search_data_networks, read_network_record, read_repository_file):
+    server.tool()(data_tool)
 server.tool()(check_questions)
+server.tool()(compare_specimen_quotes)
+server.tool()(allocate_lab_budget)
 server.tool()(search_measurements)
 server.tool()(search_facilities)
 for stock_tool in (list_stocked_optics, capture_stocked_optics, read_stocked_image):

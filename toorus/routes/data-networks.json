@@ -1,0 +1,82 @@
+{
+  "purpose": "Find a recorded observation or a data file for a research question. Read the record and check its measurement method before using it as evidence.",
+  "catalog": "../../lab-network/registry/data-networks.json",
+  "availability": "../experiments/data-networks/availability.json",
+  "start": {
+    "action": "search_data_networks",
+    "args": {
+      "query": "temperature",
+      "limit": 2
+    }
+  },
+  "target_a_source": {
+    "action": "list_data_sources",
+    "args": {
+      "query": "Smithsonian"
+    }
+  },
+  "networks": [
+    {
+      "id": "gbif",
+      "unit": "publishing organization with indexed human observations",
+      "scope": "Global or one publisher",
+      "data": "Field observations with reported date, species, country, count when supplied, and license",
+      "public_search": "https://api.gbif.org/v1/occurrence/search?basisOfRecord=HUMAN_OBSERVATION&limit=1"
+    },
+    {
+      "id": "cmr",
+      "unit": "NASA Earthdata provider namespace",
+      "scope": "Global or one provider",
+      "data": "Collections with granules. read_network_record returns the provider's file URLs. Some need Earthdata Login.",
+      "public_search": "https://cmr.earthdata.nasa.gov/search/collections.json?keyword=temperature&has_granules=true&page_size=1"
+    },
+    {
+      "id": "dataone",
+      "unit": "registered DataONE member node with indexed DATA objects",
+      "scope": "Global or one member",
+      "data": "File identifiers, member download URLs, checksums and verified small files. read_network_record reads a file by member and ID.",
+      "public_search": "https://cn.dataone.org/cn/v2/query/solr/?q=formatType:DATA&rows=1&wt=json"
+    },
+    {
+      "id": "dataverse",
+      "unit": "separately hosted installation in the Dataverse Project registry",
+      "scope": "Search a specific installation. The default includes Harvard and Borealis.",
+      "data": "Repository file metadata and download URLs. A file can contain measured data, code, or a model.",
+      "public_search": "https://borealisdata.ca/api/search?q=temperature&type=file&fq=fileAccess%3APublic&per_page=1"
+    }
+  ],
+  "examples": {
+    "read_field_observation": {
+      "action": "read_network_record",
+      "args": {
+        "source_id": "gbif:e2e717bf-551a-4917-bdc9-4fa0f342c530",
+        "record_id": "1195119796"
+      }
+    },
+    "read_satellite_granules": {
+      "action": "read_network_record",
+      "args": {
+        "source_id": "cmr:POCLOUD",
+        "record_id": "C2586786218-POCLOUD"
+      }
+    },
+    "check_published_table": {
+      "action": "check_questions",
+      "args_url": "../experiments/data-networks/temperature-question.json",
+      "receipt": "../experiments/data-networks/temperature-receipt.json"
+    },
+    "check_arctic_table": {
+      "action": "check_questions",
+      "args_url": "../experiments/data-networks/arctic-question.json",
+      "receipt": "../experiments/data-networks/arctic-receipt.json"
+    },
+    "soil_temperature_file": {
+      "action": "read_network_record",
+      "args": {
+        "source_id": "dataone:urn:node:ESS_DIVE",
+        "record_id": "ess-dive-00002f432d14dfe-20240830T154642738"
+      },
+      "receipt": "../experiments/data-networks/soil-temperature-file.json"
+    }
+  }
+}

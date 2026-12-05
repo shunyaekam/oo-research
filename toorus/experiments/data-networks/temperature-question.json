@@ -1,0 +1,19 @@
+{
+  "questions": [{
+    "question": "In the published high-tunnel temperature table, did the recorded maximum on 2009-05-01 exceed 20 in the table's units?",
+    "evidence": "recorded_value",
+    "repository_file": {
+      "source_id": "dataverse:borealisdata.ca",
+      "file_id": 869773,
+      "checksum_type": "MD5",
+      "checksum_value": "7553bcdfd0bdb3abcc285fa6b12354a0"
+    },
+    "delimiter": ";",
+    "decimal_mark": ",",
+    "match": {"Date": "2009-05-01"},
+    "column": "Max",
+    "unit": "temperature units as reported",
+    "op": "gt",
+    "threshold": 20
+  }]
+}

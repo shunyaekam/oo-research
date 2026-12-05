@@ -24,6 +24,7 @@ details{margin:2rem 0}summary{cursor:pointer;color:var(--green)}section{margin-t
 <p>Four questions from one agent run. Open a result to see the question and its source.</p>
 <div id="receipts"></div><a href="experiments/cross-field/receipts.json">Read the four evidence records</a>
 </section>
+<section><h2>Where can my agent get data?</h2><p>Search field observations, satellite collections, environmental data and files published with research papers. <a href="data.html">Browse the data sources</a> or <a href="experiments/data-networks/arctic-receipt.json">see a checked Arctic temperature reading</a>.</p></section>
 <section><h2>Looking for a wet lab?</h2><p>Find Scientist.com, Science Exchange, Emerald Cloud Lab and other providers. <a href="labs.html?q=wet+lab">Browse wet labs</a></p></section>
 <details><summary>See experiments and evidence</summary><section><h2>Instrument data</h2><p>For a tide gauge, the agent receives a height, units, time, quality flags and a source. For a telescope, it can retrieve the original exposure file and its checksum. <a href="routes/observations.json">Find an observation source.</a> <a href="routes/experiment-verification.json">Run and verify an experiment.</a></p></section>
 <section><h2>Examples with independent checks</h2><p>For a <a href="problems/index.json">measurement-required problem</a>, the agent submits both its answer and the original instrument evidence. The verifier retrieves the source and repeats the measurement calculation. Try <a href="problems/kepler.json">Kepler transit depth</a> or <a href="problems/boston.json">a new Boston Harbor reading</a>.</p></section>
@@ -42,7 +43,7 @@ details{margin:2rem 0}summary{cursor:pointer;color:var(--green)}section{margin-t
 <li><a href="routes/quantum.json">Replay 256 hardware shots</a> from an IBM Kingston quantum processor.</li></ul>
 <p>Public reads require no supplier account. New specimen measurements require supplier confirmation and funding.</p></section>
 </details>
-</main><footer><a href="https://github.com/shunyaekam/oo-research/tree/toorus-v0.2.0-beta.11/lab-network">CLI, MCP and source</a></footer>
+</main><footer><a href="https://github.com/shunyaekam/oo-research/tree/toorus-v0.2.0-beta.12/lab-network">CLI, MCP and source</a></footer>
 <script>
 const button=document.getElementById('copy');
 if(navigator.clipboard){button.hidden=false;button.addEventListener('click',async()=>{const status=document.getElementById('status');try{await navigator.clipboard.writeText(document.querySelector('#handoff a').href);status.textContent='Link copied. Paste it into your agent.'}catch{status.textContent='Copy the link below.'}})}

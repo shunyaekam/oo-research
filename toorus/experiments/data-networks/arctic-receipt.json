@@ -1,0 +1,32 @@
+{
+  "checked_utc": "2026-12-05T00:25:05.484941+00:00",
+  "counts": {
+    "checked": 1,
+    "unresolved": 0,
+    "requires_acquisition": 0
+  },
+  "scope": "Comparison of the reported number using the caller's unit and selection. Scientific significance and measurement uncertainty need a separate test.",
+  "receipts": [
+    {
+      "question": "Was the infrared surface temperature in the Summit archive below \u221210 \u00b0C at 10:00 local time on June 8, 2015?",
+      "source": "https://arcticdata.io/metacat/d1/mn/v2/object/arctic-data.14653.1",
+      "dataone_file": {
+        "source_id": "dataone:urn:node:ARCTIC",
+        "record_id": "arctic-data.14653.1"
+      },
+      "origin": "verified_repository_file",
+      "sha256": "9728940da1dd8f5fed682f8325c853a00bcd21361a41a69bb76123eba69bc82a",
+      "bytes": 72476,
+      "match": {
+        "Measurement Local Date/Time (UTC -4)": "6/8/2015 10:00"
+      },
+      "column": "IR Surface Temperature (deg. C)",
+      "unit": "\u00b0C",
+      "op": "lt",
+      "threshold": "-10",
+      "status": "checked",
+      "recorded_value": "-14.06",
+      "comparison_holds": true
+    }
+  ]
+}
