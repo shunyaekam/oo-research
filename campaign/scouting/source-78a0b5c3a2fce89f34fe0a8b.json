@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21485",
+    "title": "The refined Swampland Distance Conjecture in Calabi-Yau moduli spaces",
+    "source": "https://doi.org/10.1007/jhep06(2018)052",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "The refined Swampland Distance Conjecture in Calabi-Yau moduli spaces",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit(PHYS-21485): refined-Swampland paper graded as unpinned formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2645",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21485. \u00a74.1, Eq. (4.21) asks whether the combined critical distance \u0398c = \u03980 + \u03bb\u207b\u00b9 stays below the reported bound for every retained Table 3 fit. The inputs are the one-parameter quintic in type IIA, the paper\u2019s Planck-unit K\u00e4hler metric evaluated via the mirror quintic, and geodesics starting at the Landau\u2013Ginzburg point \u03c8 = 0 with \u03b8init = \u03c0/5 \u2212 i\u03c0/60 for i = 2,\u2026,11. \u03980 is measured to |\u03c8| = 1 and \u03bb is fitted using Eq. (4.20). The bound is 1.387 in arXiv v2 and 1.413 in the journal. The broader \u00a72.2 conjecture concerns every geodesic starting point in the stated quantum-gravity setting and asks for a light tower with both onset distance \u03980 and decay length \u03bb\u207b\u00b9 of order one in Planck units. [arXiv v2](https://arxiv.org/pdf/1803.04989) \u00b7 [JHEP version](https://link.springer.com/content/pdf/10.1007/JHEP06%282018%29052.pdf)",
+    "significance": "The journal version resolves a concrete numerical inconsistency in the preprint. The corrected bound describes ten reported fits. A uniform finite-distance bound for the physical tower would require control over the spectrum and the onset criterion.",
+    "settlement_test": "For the printed-data claim, compare the maximum of all ten retained \u0398c entries with Eq. (4.21). One retained row above the bound falsifies it. For a rigorous bound on the underlying fit, fix the fit window, weights and metric normalization, then enclose each result with certified errors. A lower enclosure above the bound would disprove it and upper enclosures at or below it for every row would establish it.",
+    "aliases": "Refined Swampland Distance Conjecture (RSDC), Refined Distance Conjecture (RDC), and Klaewer\u2013Palti\u2019s Refined Swampland Conjecture. The finite-distance onset is the feature tracked here. [Klaewer and Palti](https://arxiv.org/abs/1610.00010) \u00b7 [Fenati, Montero and Valenzuela](https://arxiv.org/abs/2608.28333)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/1803.04989\",\"https://arxiv.org/pdf/1803.04989\",\"https://link.springer.com/content/pdf/10.1007/JHEP06%282018%29052.pdf\",\"https://github.com/Okidoki9903/unsolved-science/pull/2645\",\"https://github.com/Okidoki9903/unsolved-science/pull/2645/files\",\"https://arxiv.org/abs/1610.00010\",\"https://arxiv.org/pdf/1905.05225\",\"https://arxiv.org/abs/1812.07548\",\"https://journals.aps.org/prd/abstract/10.1103/PhysRevD.103.106028\",\"https://arxiv.org/abs/2610.00470\",\"https://arxiv.org/abs/2608.28333\"]",
+    "proof_or_witness": "Blumenhagen, Klaewer, Schlechter and Wolf already give the corrected bound in the journal. Table 3\u2019s maximum is 1.4125 at \u03b8init = \u03c0/15. It exceeds the arXiv v2 bound by 0.0255 and satisfies the journal bound. The supplied notebook\u2019s exact-arithmetic check ran in Python. Replay:\n\n```python\nfrom fractions import Fraction as F\nrows = list(map(F, '1.3866 1.4125 1.4040 1.3827 1.3869 1.3533 1.3510 1.3226 1.3102 1.2914'.split()))\nm = max(rows)\nprint(rows.index(m) + 3, m, m <= F('1.387'), m <= F('1.413'), m - F('1.387'))\n```\n\nOutput is `4 113/80 False True 51/2000`. Exactness applies to the printed decimals. [Preprint Eq. (4.21) and Table 3](https://arxiv.org/pdf/1803.04989#page=35) \u00b7 [Journal Eq. (4.21) and Table 3](https://link.springer.com/content/pdf/10.1007/JHEP06%282018%29052.pdf#page=31)",
+    "remaining_obligation": "The verdict applies to the printed-data question. For the broader refinement, pin a numerical onset tolerance, an operative tower and a uniform quantifier over compactifications and trajectories. Erkinger and Knapp extended numerical testing to one-parameter pseudo-hybrids. Corvilain, Grimm and Valenzuela constructed asymptotic K\u00e4hler charge orbits. Ashmore and Ruehle computed KK spectra along a quintic complex-structure family. Jeroen Monnee\u2019s theorem gives an infinite Weil\u2013Petersson distance criterion for complex-structure boundary strata, including arbitrary approaching trajectories. Mirror symmetry connects the metric to the original K\u00e4hler test, while the theorem\u2019s conclusion gives boundary divergence and supplies no finite-onset fit bound. Fenati, Montero and Valenzuela\u2019s later RDC test concerns AdS\u2085 Class S theories. Closed PR #2645 is credited to Jakeybakeypants for auditing the catalogue specification with synthetic fixtures. I found no merged report addressing Eq. (4.21) in the accessible results. GitHub\u2019s filtered listing and main-branch submission directory were inaccessible, so merged-report coverage is incomplete. [Pseudo-hybrids](https://arxiv.org/pdf/1905.05225) \u00b7 [K\u00e4hler charge orbits](https://arxiv.org/abs/1812.07548) \u00b7 [Quintic KK spectra](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.103.106028) \u00b7 [Weil\u2013Petersson theorem](https://arxiv.org/abs/2610.00470) \u00b7 [Class S tests](https://arxiv.org/abs/2608.28333) \u00b7 [Closed PR and artifact](https://github.com/Okidoki9903/unsolved-science/pull/2645/files)",
+    "human_brief": "Near the conifold, a path can accrue distance by turning in a direction that barely changes the internal volume. Since the volume controls the Kaluza\u2013Klein masses in the paper\u2019s estimate, I would track the masses along the path with the largest reported fit to see when the tower actually starts getting lighter. The exact table check and its inputs are in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpp5qiycm7/work/Progress.txt). [Journal discussion after Table 3](https://link.springer.com/content/pdf/10.1007/JHEP06%282018%29052.pdf#page=32)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-05T13:53:03.031519+00:00"
+}
