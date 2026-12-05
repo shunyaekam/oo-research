@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21488",
+    "title": "On axionic field ranges, loopholes and the weak gravity conjecture",
+    "source": "https://doi.org/10.1007/jhep04(2016)017",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "On axionic field ranges, loopholes and the weak gravity conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit(PHYS-21488): weak-gravity loopholes paper graded as unpinned formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2695",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21488, \u00a73, Eq. (3.1), single-axion spectator-instanton question. Does there exist a controlled four-dimensional string compactification with a canonically normalized compact axion c of period 2\u03c0f, where f > M_Pl, a leading charge-one harmonic of action m > 1, and an integer-charge k > 1 spectator of action M > m with fM/k < M_Pl in the paper\u2019s normalization? For a precise intake test, require the effective potential along the stabilized trajectory to take the form V(c) = A[1 \u2212 cos(c/f)] + R(c), A > 0, with f^j |R^(j)(c)| \u2264 A/10 for j = 1, 2 at every c in [\u03c0f/4, 3\u03c0f/4]. The interval and tolerance are intake choices. Brown, Cottrell, Shiu and Soler give the two-harmonic ansatz and action inequalities in Eq. (3.1). [Original paper](https://arxiv.org/pdf/1504.00659)",
+    "significance": "The question tests whether the instanton that satisfies the mild axionic Weak Gravity Conjecture can leave a super-Planckian segment of the potential smooth in a controlled compactification. The derivative bounds give that segment a fixed sign of slope and bound the curvature correction. This is a test of the proposed loophole, with inflationary dynamics outside its scope.",
+    "settlement_test": "A positive result requires one explicit compactification with quantized data, tadpole cancellation where applicable, stabilized transverse fields, controlled backreaction and truncation errors, a justified single-field cutoff, and computed charges, actions and prefactors. The derivative bounds must hold uniformly on the specified interval after including the spectator and bounding all other corrections. A negative result requires a theorem that every compactification satisfying the stated control and single-field hypotheses fails at least one of the inequalities. An existence bound on fS/|n| alone leaves the required action ordering and potential derivatives undetermined.",
+    "aliases": "Spectator-instanton loophole, mild or electric axion WGC loophole, and two-harmonic natural inflation. The companion paper is Fencing in the Swampland, arXiv:1503.04783. F-term winding inflation is a related multi-axion implementation. The original arXiv record lists v1, and the journal record lists a February 2016 revision and April 2016 publication. [Companion paper](https://arxiv.org/abs/1503.04783), [arXiv version record](https://arxiv.org/abs/1504.00659), [Journal record](https://link.springer.com/article/10.1007/JHEP04%282016%29017), [F-term winding proposal](https://arxiv.org/abs/1503.07912)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1504.00659\",\"https://arxiv.org/pdf/1504.00659\",\"https://link.springer.com/article/10.1007/JHEP04%282016%29017\",\"https://link.springer.com/content/pdf/10.1007/JHEP04%282016%29017.pdf#page=1\",\"https://arxiv.org/abs/1503.04783\",\"https://github.com/Okidoki9903/unsolved-science/pull/2695\",\"https://github.com/Okidoki9903/unsolved-science/pull/2695/files\",\"https://arxiv.org/abs/1503.07912\",\"https://arxiv.org/pdf/1812.05626\",\"https://arxiv.org/pdf/1905.00901\",\"https://arxiv.org/html/2605.05305v1\",\"https://arxiv.org/abs/2605.22912\",\"https://arxiv.org/abs/2609.16165\"]",
+    "proof_or_witness": "Effective-potential control. In units M_Pl = 1, choose (f,m,M,k) = (2,10,40,81) and equal prefactors in Eq. (3.1). Then fm = 20, fM/k = 80/81 < 1, and the spectator-to-leading coefficient ratio is e^\u221230. For j = 1, 2, the normalized derivative bound is at most 81^j e^\u221230 \u2264 6561 e^\u221230 < 1/10. This verifies the inequalities and a strictly increasing interval of length \u03c0 in the two-term model. Its scope is the assumed effective potential. The paper\u2019s separate \u00a72 bound is already proved by Brown, Cottrell, Shiu and Soler. For every finite set of charges Q_i and actions S_i \u2265 1 in their units, if conv{\u00b1Q_i/S_i} contains the unit ball, then every unit u has max_i |Q_i\u00b7u| \u2265 1 by the support-function inequality. Eq. (2.3) therefore gives D \u2264 2\u03c0 for the cell cut out by all those harmonics. In the control above the spectator cuts that cell down to diameter 4\u03c0/81 even though its effect on slope and curvature is small. [Original paper, \u00a7\u00a72\u20133](https://arxiv.org/pdf/1504.00659)",
+    "remaining_obligation": "The UV existence question remains open in the sources checked. Hebecker, Mangat, Rompineve and Witkowski proposed an effective axion from two complex-structure axions. Hebecker, Junghans and Schachner later proved f\u00b2 \u226a 1 in Planck units for the simple aligned two-axion class in \u00a73.1, using large-complex-structure control and supersymmetric stabilization with W = W(U\u2081 + NU\u2082, Z). That theorem excludes this route to f > M_Pl under those hypotheses. Eq. (3.1) itself assumes no such flux superpotential or alignment origin. Grimm and van de Heisteeg constrain parametric convex-hull violation for type IIA RR axions at infinite distance. Di Ubaldo, Iliesiu, Lin and Yan derive an axionic bound from gravitational path-integral positivity under wormhole assumptions. Etheredge, Reece, Rudelius and Tudball test sharper charge-to-action bounds in supersymmetric string sectors, and Hattab and Palti study a repulsive-interaction formulation. These results constrain the instanton spectrum, while the shortlist test also requires the hierarchy of contributions to the potential. The catalogue search surfaced PR #2695, closed without merge. Its artifact audits the catalogue\u2019s missing specification and supplies synthetic verifier fixtures. No merged report was located, and direct access to the repository\u2019s filtered PR list and submission directory was unavailable, so merged coverage remains unverified. [Winding proposal](https://arxiv.org/abs/1503.07912), [Aligned-winding theorem](https://arxiv.org/pdf/1812.05626), [Type IIA result](https://arxiv.org/pdf/1905.00901), [Positivity result](https://arxiv.org/html/2605.05305v1), [Supersymmetric bounds](https://arxiv.org/abs/2605.22912), [Instanton interactions](https://arxiv.org/abs/2609.16165), [Closed audit](https://github.com/Okidoki9903/unsolved-science/pull/2695), [Audit artifact](https://github.com/Okidoki9903/unsolved-science/pull/2695/files)",
+    "human_brief": "A tiny ripple can bend a potential sharply if it oscillates fast enough. The spectator has exactly that feature because its charge is large. In a candidate compactification, calculate how much it changes the slope and curvature along the whole trajectory. Comparing the sizes of the two cosine terms alone can miss the effect that matters.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-05T23:38:58.997743+00:00"
+}
