@@ -2,8 +2,8 @@
   "schema_version": 1,
   "sources": {
     "receipts": "campaign/method-runs/*.json",
-    "receipt_count": 9140,
-    "receipt_fingerprint_sha256": "a25b5eae72c34c9ad5d293db540058f04da87c4c16bf3ee11afd1d95c62f3311"
+    "receipt_count": 9152,
+    "receipt_fingerprint_sha256": "a53c46dd63552f5f51cd279c9534c364c07da5c116546a350c26b46399e277ba"
   },
   "boundaries": {
     "daily_serial": "71dfc852a5dd8a6e3bf800037ba2ef46e7e0291d",
@@ -1081,165 +1081,165 @@
     },
     "daily_parallel": {
       "all_runs": {
-        "runs": 3403,
-        "distinct_problems": 71,
+        "runs": 3415,
+        "distinct_problems": 72,
         "status": {
-          "completed": 3386,
+          "completed": 3398,
           "failed": 8,
           "timeout": 9
         },
         "outcomes": {
-          "bound_checked": 306,
-          "bounded_result": 842,
+          "bound_checked": 307,
+          "bounded_result": 844,
           "duplicate": 7,
           "insufficient_evidence": 28,
-          "no_new_receipt": 956,
+          "no_new_receipt": 960,
           "prior_resolution": 14,
-          "search_receipt": 1215,
-          "shortlist": 18,
+          "search_receipt": 1219,
+          "shortlist": 19,
           "unreported": 17
         },
         "evidence_kinds": {
           "control_only": 53,
-          "new_claim": 5,
+          "new_claim": 6,
           "no_claim": 3
         },
         "stage_seconds": {
-          "seconds": 26451.934142,
-          "covered": 3403,
-          "runs": 3403
+          "seconds": 26588.578949,
+          "covered": 3415,
+          "runs": 3415
         },
         "wall": {
           "first_start_utc": "2026-12-02T06:37:34.270000+00:00",
-          "last_observation_utc": "2026-12-05T07:54:03.836112+00:00",
-          "started_span_seconds": 263789.32,
-          "wall_span_seconds": 263789.566112,
-          "occupied_wall_seconds": 26123.986209,
+          "last_observation_utc": "2026-12-05T08:07:39.632251+00:00",
+          "started_span_seconds": 264499.532,
+          "wall_span_seconds": 264605.362251,
+          "occupied_wall_seconds": 26260.417166,
           "peak_overlapping_intervals": 2,
-          "starts_with_timestamp": 3403,
-          "runs_with_full_interval": 3403,
-          "runs": 3403
+          "starts_with_timestamp": 3415,
+          "runs_with_full_interval": 3415,
+          "runs": 3415
         },
-        "hosted_intended": 75,
-        "hosted_confirmed": 73,
+        "hosted_intended": 76,
+        "hosted_confirmed": 74,
         "hosted_no_invocation": 2,
         "hosted_unknown_invocation": 0,
         "hosted_status": {
-          "completed": 67,
+          "completed": 68,
           "failed": 6
         },
         "hosted_stage_wall": {
           "first_start_utc": "2026-12-02T06:38:12.804000+00:00",
-          "last_observation_utc": "2026-12-05T07:07:31.042854+00:00",
-          "started_span_seconds": 260849.998,
-          "wall_span_seconds": 260958.238854,
-          "occupied_wall_seconds": 7170.784457,
+          "last_observation_utc": "2026-12-05T08:07:39.632251+00:00",
+          "started_span_seconds": 264460.998,
+          "wall_span_seconds": 264566.828251,
+          "occupied_wall_seconds": 7276.614708,
           "peak_overlapping_intervals": 2,
-          "starts_with_timestamp": 73,
-          "runs_with_full_interval": 73,
-          "runs": 73
+          "starts_with_timestamp": 74,
+          "runs_with_full_interval": 74,
+          "runs": 74
         },
         "hosted_agent_seconds": {
-          "seconds": 7247.065354,
-          "covered": 73,
-          "runs": 73
+          "seconds": 7352.521489,
+          "covered": 74,
+          "runs": 74
         },
         "tokens": {
-          "invocations": 73,
-          "with_observed_usage": 67,
-          "with_complete_usage": 67,
+          "invocations": 74,
+          "with_observed_usage": 68,
+          "with_complete_usage": 68,
           "observed_totals": {
-            "input_tokens": 29550499,
-            "cached_input_tokens": 25406464,
-            "output_tokens": 215340,
-            "uncached_input_tokens": 4144035,
-            "cached_share_of_input": 0.859764
+            "input_tokens": 30007565,
+            "cached_input_tokens": 25774720,
+            "output_tokens": 218458,
+            "uncached_input_tokens": 4232845,
+            "cached_share_of_input": 0.858941
           },
           "complete_totals": {
-            "input_tokens": 29550499,
-            "cached_input_tokens": 25406464,
-            "output_tokens": 215340,
-            "uncached_input_tokens": 4144035,
-            "cached_share_of_input": 0.859764
+            "input_tokens": 30007565,
+            "cached_input_tokens": 25774720,
+            "output_tokens": 218458,
+            "uncached_input_tokens": 4232845,
+            "cached_share_of_input": 0.858941
           }
         }
       },
       "benchmark_runs": {
-        "runs": 75,
-        "distinct_problems": 61,
+        "runs": 76,
+        "distinct_problems": 62,
         "status": {
-          "completed": 67,
+          "completed": 68,
           "failed": 8
         },
         "outcomes": {
           "duplicate": 7,
           "insufficient_evidence": 28,
           "prior_resolution": 14,
-          "shortlist": 18,
+          "shortlist": 19,
           "unreported": 8
         },
         "evidence_kinds": {
           "control_only": 53,
-          "new_claim": 5,
+          "new_claim": 6,
           "no_claim": 3
         },
         "stage_seconds": {
-          "seconds": 7431.737662,
-          "covered": 75,
-          "runs": 75
+          "seconds": 7537.567913,
+          "covered": 76,
+          "runs": 76
         },
         "wall": {
           "first_start_utc": "2026-12-02T06:38:12.804000+00:00",
-          "last_observation_utc": "2026-12-05T07:07:31.042854+00:00",
-          "started_span_seconds": 260849.998,
-          "wall_span_seconds": 260958.238854,
-          "occupied_wall_seconds": 7201.182011,
+          "last_observation_utc": "2026-12-05T08:07:39.632251+00:00",
+          "started_span_seconds": 264460.998,
+          "wall_span_seconds": 264566.828251,
+          "occupied_wall_seconds": 7307.012262,
           "peak_overlapping_intervals": 2,
-          "starts_with_timestamp": 75,
-          "runs_with_full_interval": 75,
-          "runs": 75
+          "starts_with_timestamp": 76,
+          "runs_with_full_interval": 76,
+          "runs": 76
         },
-        "hosted_intended": 75,
-        "hosted_confirmed": 73,
+        "hosted_intended": 76,
+        "hosted_confirmed": 74,
         "hosted_no_invocation": 2,
         "hosted_unknown_invocation": 0,
         "hosted_status": {
-          "completed": 67,
+          "completed": 68,
           "failed": 6
         },
         "hosted_stage_wall": {
           "first_start_utc": "2026-12-02T06:38:12.804000+00:00",
-          "last_observation_utc": "2026-12-05T07:07:31.042854+00:00",
-          "started_span_seconds": 260849.998,
-          "wall_span_seconds": 260958.238854,
-          "occupied_wall_seconds": 7170.784457,
+          "last_observation_utc": "2026-12-05T08:07:39.632251+00:00",
+          "started_span_seconds": 264460.998,
+          "wall_span_seconds": 264566.828251,
+          "occupied_wall_seconds": 7276.614708,
           "peak_overlapping_intervals": 2,
-          "starts_with_timestamp": 73,
-          "runs_with_full_interval": 73,
-          "runs": 73
+          "starts_with_timestamp": 74,
+          "runs_with_full_interval": 74,
+          "runs": 74
         },
         "hosted_agent_seconds": {
-          "seconds": 7247.065354,
-          "covered": 73,
-          "runs": 73
+          "seconds": 7352.521489,
+          "covered": 74,
+          "runs": 74
         },
         "tokens": {
-          "invocations": 73,
-          "with_observed_usage": 67,
-          "with_complete_usage": 67,
+          "invocations": 74,
+          "with_observed_usage": 68,
+          "with_complete_usage": 68,
           "observed_totals": {
-            "input_tokens": 29550499,
-            "cached_input_tokens": 25406464,
-            "output_tokens": 215340,
-            "uncached_input_tokens": 4144035,
-            "cached_share_of_input": 0.859764
+            "input_tokens": 30007565,
+            "cached_input_tokens": 25774720,
+            "output_tokens": 218458,
+            "uncached_input_tokens": 4232845,
+            "cached_share_of_input": 0.858941
           },
           "complete_totals": {
-            "input_tokens": 29550499,
-            "cached_input_tokens": 25406464,
-            "output_tokens": 215340,
-            "uncached_input_tokens": 4144035,
-            "cached_share_of_input": 0.859764
+            "input_tokens": 30007565,
+            "cached_input_tokens": 25774720,
+            "output_tokens": 218458,
+            "uncached_input_tokens": 4232845,
+            "cached_share_of_input": 0.858941
           }
         }
       },
@@ -1389,114 +1389,114 @@
           }
         },
         "intake": {
-          "runs": 65,
-          "distinct_problems": 59,
+          "runs": 66,
+          "distinct_problems": 60,
           "status": {
-            "completed": 59,
+            "completed": 60,
             "failed": 6
           },
           "outcomes": {
             "duplicate": 6,
             "insufficient_evidence": 28,
             "prior_resolution": 14,
-            "shortlist": 11,
+            "shortlist": 12,
             "unreported": 6
           },
           "evidence_kinds": {
             "control_only": 52,
-            "new_claim": 4,
+            "new_claim": 5,
             "no_claim": 3
           },
           "stage_seconds": {
-            "seconds": 5972.000331,
-            "covered": 65,
-            "runs": 65
+            "seconds": 6077.830582,
+            "covered": 66,
+            "runs": 66
           },
           "wall": {
             "first_start_utc": "2026-12-02T06:38:12.804000+00:00",
-            "last_observation_utc": "2026-12-05T07:07:31.042854+00:00",
-            "started_span_seconds": 260849.998,
-            "wall_span_seconds": 260958.238854,
-            "occupied_wall_seconds": 5741.44468,
+            "last_observation_utc": "2026-12-05T08:07:39.632251+00:00",
+            "started_span_seconds": 264460.998,
+            "wall_span_seconds": 264566.828251,
+            "occupied_wall_seconds": 5847.274931,
             "peak_overlapping_intervals": 2,
-            "starts_with_timestamp": 65,
-            "runs_with_full_interval": 65,
-            "runs": 65
+            "starts_with_timestamp": 66,
+            "runs_with_full_interval": 66,
+            "runs": 66
           },
-          "hosted_intended": 65,
-          "hosted_confirmed": 63,
+          "hosted_intended": 66,
+          "hosted_confirmed": 64,
           "hosted_no_invocation": 2,
           "hosted_unknown_invocation": 0,
           "hosted_status": {
-            "completed": 59,
+            "completed": 60,
             "failed": 4
           },
           "hosted_stage_wall": {
             "first_start_utc": "2026-12-02T06:38:12.804000+00:00",
-            "last_observation_utc": "2026-12-05T07:07:31.042854+00:00",
-            "started_span_seconds": 260849.998,
-            "wall_span_seconds": 260958.238854,
-            "occupied_wall_seconds": 5711.047126,
+            "last_observation_utc": "2026-12-05T08:07:39.632251+00:00",
+            "started_span_seconds": 264460.998,
+            "wall_span_seconds": 264566.828251,
+            "occupied_wall_seconds": 5816.877377,
             "peak_overlapping_intervals": 2,
-            "starts_with_timestamp": 63,
-            "runs_with_full_interval": 63,
-            "runs": 63
+            "starts_with_timestamp": 64,
+            "runs_with_full_interval": 64,
+            "runs": 64
           },
           "hosted_agent_seconds": {
-            "seconds": 5800.152941,
-            "covered": 63,
-            "runs": 63
+            "seconds": 5905.609076,
+            "covered": 64,
+            "runs": 64
           },
           "tokens": {
-            "invocations": 63,
-            "with_observed_usage": 59,
-            "with_complete_usage": 59,
+            "invocations": 64,
+            "with_observed_usage": 60,
+            "with_complete_usage": 60,
             "observed_totals": {
-              "input_tokens": 23040541,
-              "cached_input_tokens": 19489920,
-              "output_tokens": 163038,
-              "uncached_input_tokens": 3550621,
-              "cached_share_of_input": 0.845897
+              "input_tokens": 23497607,
+              "cached_input_tokens": 19858176,
+              "output_tokens": 166156,
+              "uncached_input_tokens": 3639431,
+              "cached_share_of_input": 0.845115
             },
             "complete_totals": {
-              "input_tokens": 23040541,
-              "cached_input_tokens": 19489920,
-              "output_tokens": 163038,
-              "uncached_input_tokens": 3550621,
-              "cached_share_of_input": 0.845897
+              "input_tokens": 23497607,
+              "cached_input_tokens": 19858176,
+              "output_tokens": 166156,
+              "uncached_input_tokens": 3639431,
+              "cached_share_of_input": 0.845115
             }
           }
         },
         "search": {
-          "runs": 3328,
+          "runs": 3339,
           "distinct_problems": 10,
           "status": {
-            "completed": 3319,
+            "completed": 3330,
             "timeout": 9
           },
           "outcomes": {
-            "bound_checked": 306,
-            "bounded_result": 842,
-            "no_new_receipt": 956,
-            "search_receipt": 1215,
+            "bound_checked": 307,
+            "bounded_result": 844,
+            "no_new_receipt": 960,
+            "search_receipt": 1219,
             "unreported": 9
           },
           "evidence_kinds": {},
           "stage_seconds": {
-            "seconds": 19020.19648,
-            "covered": 3328,
-            "runs": 3328
+            "seconds": 19051.011036,
+            "covered": 3339,
+            "runs": 3339
           },
           "wall": {
             "first_start_utc": "2026-12-02T06:37:34.270000+00:00",
-            "last_observation_utc": "2026-12-05T07:54:03.836112+00:00",
-            "started_span_seconds": 263789.32,
-            "wall_span_seconds": 263789.566112,
-            "occupied_wall_seconds": 18922.804198,
+            "last_observation_utc": "2026-12-05T08:05:39.631943+00:00",
+            "started_span_seconds": 264480.432,
+            "wall_span_seconds": 264485.361943,
+            "occupied_wall_seconds": 18953.404904,
             "peak_overlapping_intervals": 2,
-            "starts_with_timestamp": 3328,
-            "runs_with_full_interval": 3328,
-            "runs": 3328
+            "starts_with_timestamp": 3339,
+            "runs_with_full_interval": 3339,
+            "runs": 3339
           },
           "hosted_intended": 0,
           "hosted_confirmed": 0,
