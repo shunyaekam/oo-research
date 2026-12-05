@@ -25,6 +25,12 @@ const sources = {
   elap(data) {
     for (const lab of data.labs) record(lab.name, "Water testing registration", lab.location, data.source, [lab.lab_type, lab.certificate]);
   },
+  jjm(data) {
+    for (const lab of data.labs) {
+      const detail = lab.location + " · " + lab.listed_parameters + " listed water parameters";
+      record(lab.name, "Drinking water testing lab", detail, lab.source, [lab.id, lab.lab_type, "Jal Jeevan Mission"]);
+    }
+  },
   cpsc(data) {
     for (const lab of data.labs) record(lab.name, "Consumer product testing registration", lab.location, data.source, lab.scope_ids.map(i => data.scopes[i]));
   }

@@ -43,6 +43,20 @@
       "scope": "Search a specific installation. The default includes Harvard and Borealis.",
       "data": "Repository file metadata and download URLs. A file can contain measured data, code, or a model.",
       "public_search": "https://borealisdata.ca/api/search?q=temperature&type=file&fq=fileAccess%3APublic&per_page=1"
+    },
+    {
+      "id": "ghcn",
+      "unit": "NOAA GHCN-Daily physical observing station",
+      "scope": "One station. An empty query returns one archived measurement. A date and optional element return measurements from NCEI; searches cover up to 31 days.",
+      "data": "TMAX or TMIN in degrees Celsius; PRCP, SNOW and SNWD in mm. Dates, source and measurement flags and provenance are included.",
+      "public_search": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00094728&startDate=2025-06-01&endDate=2025-06-01&dataTypes=TMAX&units=metric&includeAttributes=true&format=json"
+    },
+    {
+      "id": "datacite",
+      "unit": "active DOI repository account with at least one confirmed Dataset DOI",
+      "scope": "Global or one repository. Searches return Dataset DOIs. A scoped read verifies the type and repository for a DOI.",
+      "data": "Dataset metadata, persistent IDs and publisher-listed content URLs when provided. Access and raw data vary by record.",
+      "public_search": "https://api.datacite.org/dois?resource-type-id=dataset&client-id=cern.zenodo&page%5Bsize%5D=1"
     }
   ],
   "examples": {
@@ -77,6 +91,17 @@
         "record_id": "ess-dive-00002f432d14dfe-20240830T154642738"
       },
       "receipt": "../experiments/data-networks/soil-temperature-file.json"
+    },
+    "read_new_york_temperature": {
+      "action": "read_network_record",
+      "args": {
+        "source_id": "ghcn:USW00094728",
+        "record_id": "2025-06-01/TMAX"
+      }
     }
+  },
+  "additional_catalogs": {
+    "ghcn": "../../lab-network/registry/measurement-stations.json",
+    "datacite": "../../lab-network/registry/dataset-repositories.json"
   }
 }

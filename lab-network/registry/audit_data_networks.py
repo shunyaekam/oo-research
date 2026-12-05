@@ -9,7 +9,7 @@ from pathlib import Path
 from time import monotonic, sleep
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evidence"))
-from data_networks import catalog, search_one
+from data_networks import CATALOG, search_one
 
 
 def probe(sid):
@@ -63,7 +63,9 @@ if __name__ == "__main__":
             )
         )
         sys.exit(0)
-    date, sources = catalog()
+    # The other source families use matched bulk rows and grouped DOI witnesses.
+    roster = json.loads(CATALOG.read_bytes())
+    date, sources = roster["as_of"], dict.fromkeys(row["id"] for row in roster["sources"])
     rows = {}
     if args.retry:
         old = json.loads(args.retry.read_text())

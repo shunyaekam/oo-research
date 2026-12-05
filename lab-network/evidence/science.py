@@ -65,10 +65,13 @@ def find_evidence(query: str, kind: str = "all", limit: int = 3) -> dict:
 
 
 def get_dataset_files(doi: str) -> dict:
-    """Resolve a public Figshare dataset DOI to versioned files, provider checksums and license."""
+    """Resolve a public Figshare or Zenodo dataset DOI to versioned files, provider checksums and license."""
+    if doi.strip().lower().startswith("10.5281/zenodo."):
+        from zenodo_files import manifest
+        return manifest(doi)
     match = re.fullmatch(r"10\.6084/m9\.figshare\.([0-9]+)(?:\.v([0-9]+))?", doi.strip().lower())
     if not match:
-        raise ValueError("File resolution currently supports 10.6084/m9.figshare dataset DOIs")
+        raise ValueError("Use a Figshare or Zenodo dataset DOI")
     article, version = match.groups()
     url = f"https://api.figshare.com/v2/articles/{article}"
     if version:

@@ -1,0 +1,21 @@
+{
+  "topics": {
+    "catalog": "../../lab-network/registry/research-topics.json",
+    "lookup": {"action": "search_research_topics", "args": {"query": "radio astronomy"}},
+    "search": {"action": "topic_datasets", "args": {"topic_id": "T12450", "limit": 3}},
+    "web_example": "https://api.openalex.org/works?filter=type%3Adataset%2Cprimary_topic.id%3AT12450&per_page=3",
+    "unit": "OpenAlex records with one primary topic and type dataset. A record can describe a version, simulation, or inaccessible file."
+  },
+  "country_statistics": {
+    "catalog": "../../lab-network/registry/world-development-indicators.json",
+    "lookup": {"action": "search_indicators", "args": {"query": "life expectancy"}},
+    "read": {"action": "read_indicator", "args": {"indicator": "SP.DYN.LE00.IN", "economy": "CAN", "year": 2022}},
+    "example_receipt": "../experiments/research-index/health.json",
+    "unit": "Annual values published by the World Bank. Definitions and methods differ by series."
+  },
+  "versioned_dataset_files": {
+    "resolve": {"action": "get_dataset_files", "args": {"doi": "10.5281/zenodo.18710819"}},
+    "read": {"action": "read_zenodo_file", "args": {"doi": "10.5281/zenodo.18710820", "name": "# BMSW data for the estiamtion of noise.txt"}},
+    "example_receipt": "../experiments/research-index/zenodo-radio.json"
+  }
+}

@@ -26,6 +26,8 @@ from facilities import search_facilities, directory_coverage, facility_details
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evidence"))
 from data_networks import list_data_sources, search_data_networks, read_network_record, read_repository_file
 import science
+from zenodo_files import read_zenodo_file
+from research_index import search_research_topics, topic_datasets, search_indicators, read_indicator
 from battery_lots import battery_lot_test
 from chart_checks import check_paper_measurement
 from htem import htem_sample
@@ -41,6 +43,8 @@ for tool in (*UPSTREAM_TOOLS, *BETA_TOOLS, choose_measurement, interpret_measure
     server.tool()(tool)
 for data_tool in (list_data_sources, search_data_networks, read_network_record, read_repository_file):
     server.tool()(data_tool)
+for index_tool in (search_research_topics, topic_datasets, search_indicators, read_indicator):
+    server.tool()(index_tool)
 server.tool()(science_field_coverage)
 server.tool()(check_questions)
 server.tool()(compare_specimen_quotes)
@@ -59,6 +63,7 @@ for archive_read in (lco_public_frames, lco_public_frame, lco_public_related_fra
     server.tool()(archive_read)
 server.tool()(science.find_evidence)
 server.tool()(science.get_dataset_files)
+server.tool()(read_zenodo_file)
 server.tool()(science.check_window_delay)
 server.tool()(science.check_water_level)
 

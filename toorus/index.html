@@ -18,7 +18,6 @@
 <script defer src="../site/navigation.js?v=metrics"></script>
 <script defer src="../site/flowly.js"></script>
 <script defer src="storefront.js"></script>
-<script defer src="examples.js"></script>
 </head>
 <body class="storefront">
 <header class="lab-header">
@@ -30,20 +29,33 @@
 <div class="description">
 <p class="field">Toorus · Research tools</p>
 <h1 id="title">Give your agent real measurements.</h1>
-<p class="claim">Send your agent a question and one link. It can find a physical reading, check it against your question and return the source. Public data is free.</p>
-<div class="paper-links"><button hidden class="source" type="button" id="copy">Copy agent link</button><a class="record" href="https://research.shunyaekam.com/toorus/start.txt" id="agent-link">Open agent instructions</a></div>
+<p class="claim">Give it a question. It can read a public dataset, check a measurement and show you the source. Public searches are free.</p>
+<div class="handoff"><p class="field">Paste this into your agent</p>
+<code id="instruction" tabindex="0">Read https://research.shunyaekam.com/toorus/start.txt and find real measurements for my question. Return the values and their sources.</code>
+<div class="paper-links"><button hidden class="source" type="button" id="copy">Copy instruction</button><a class="record" href="https://research.shunyaekam.com/toorus/start.txt" id="agent-link">Open agent instructions</a></div></div>
 <p id="copy-status" class="feedback" role="status"></p>
 </div>
 <figure class="reading" aria-labelledby="summit-label">
 <div class="reading-caption"><p class="field" id="summit-label">Summit · Infrared surface temperature</p><output id="temperature" for="time-index">−14.06 °C</output></div>
-<canvas id="trace" width="720" height="300" role="img" aria-label="Surface temperature on June 8, 2015. The first reading was minus 14.06 degrees Celsius at 10 a.m. local time."></canvas>
+<canvas hidden id="trace" width="720" height="300" role="img" aria-label="Surface temperature on June 8, 2015. The first reading was minus 14.06 degrees Celsius at 10 a.m. local time."></canvas>
 <div class="trace-controls" hidden><label for="time-index">Local time <output id="local-time" for="time-index">10:00</output></label><input aria-label="Choose a reading by local time" id="time-index" type="range" min="0" max="27" step="1" value="0"></div>
 <figcaption>June 8, 2015 <a class="record" href="experiments/data-networks/arctic-receipt.json">Check the 10:00 reading</a></figcaption>
 </figure>
 </section>
-<section class="content-page lower" aria-labelledby="evidence"><h2 id="evidence">What comes back?</h2>
-<p>Each answer includes the original question, measured value, unit and source. These four checks ran from one list of questions.</p>
-<div id="receipts"></div><a class="record" href="experiments/cross-field/receipts.json">Read the four evidence records</a>
+<section class="content-page lower" aria-labelledby="catalog"><h2 id="catalog">What can my agent search?</h2>
+<div class="catalog-links">
+<a href="labs.html?q=Jal+Jeevan+Mission"><strong>Physical testing labs</strong><span>2,883 drinking-water labs listed in India, with a test page for each</span></a>
+<a href="topics.html?kind=topics"><strong>Research datasets</strong><span>11,446,538 catalog records across 4,385 topics</span></a>
+<a href="topics.html?kind=stations"><strong>Weather observations</strong><span>44,344 stations with readings in the 2025 NOAA archive</span></a>
+<a href="topics.html?kind=indicators"><strong>Development indicators</strong><span>7,510,137 published annual values across 217 economies</span></a>
+<a href="topics.html?kind=repositories"><strong>Dataset repositories</strong><span>1,600 DataCite repository accounts with a checked dataset DOI</span></a>
+</div>
+<h2 id="evidence">What does an answer look like?</h2>
+<p>These four questions went to the same agent. Open one to see the measured value and the original source.</p>
+<div id="receipts"><details><summary>Earthquake magnitude · 7.8 moment magnitude</summary><p>Was the reviewed Pazarcik earthquake magnitude above 7.5? Yes.</p><a href="https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&amp;eventid=us6000jllz">Open the source data</a></details>
+<details><summary>Boston Harbor water level · 3.667 m above MLLW</summary><p>Was the Boston Harbor hourly level above 3 m at 16:00 UTC on 12 January 2024? Yes.</p><a href="https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20240112&amp;end_date=20240112&amp;station=8443970&amp;product=hourly_height&amp;datum=MLLW&amp;time_zone=gmt&amp;units=metric&amp;format=csv">Open the source data</a></details>
+<details><summary>Exoplanet orbital period · 4.0552941 days</summary><p>Does the archive report an orbital period below four days for WASP-39 b? No.</p><a href="https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Cpl_orbper%2Cpl_orbpererr1%2Cpl_orbpererr2+from+pscomppars+where+pl_name%3D%27WASP-39+b%27&amp;format=csv">Open the source data</a></details>
+<details><summary>Adélie penguin mass · 3750 g</summary><p>Did the recorded mass of adult Adélie penguin N1A1 at Torgersen in study PAL0708 exceed 3500 g? Yes.</p><a href="https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins_raw.csv">Open the source data</a></details></div><a class="record" href="experiments/cross-field/receipts.json">Read the four evidence records</a>
 <h2>How can I use it?</h2>
 <details><summary>Can I bring my own question?</summary><p>Yes. Give the link to the agent you already use, together with a question from a paper, a leaderboard or your own work. It can use a web link, a terminal command or MCP. <a href="start.txt">Open the agent instructions</a>.</p></details>
 <details><summary>Can my agent get a new measurement?</summary><p>It can read supported instruments and plan an experiment when archived data is insufficient. Physical samples require a supplier quote and confirmation. <a href="routes/experiment-verification.json">See the experiment routes</a>.</p></details>

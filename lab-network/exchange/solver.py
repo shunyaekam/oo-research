@@ -24,6 +24,10 @@ START = {
     "purpose": "Return the requested observation to the calling agent. A problem ID is optional.",
     "providers": "provider_coverage",
     "data_search": {"action": "search_data_networks", "args": {"query": "temperature"}},
+    "topics": "search_research_topics",
+    "weather_stations": {"action": "list_data_sources", "args": {"network": "ghcn", "query": "New York"}},
+    "dataset_repositories": {"action": "list_data_sources", "args": {"network": "datacite"}},
+    "country_statistics": "search_indicators",
     "field_coverage": "science_field_coverage",
     "pricing": BASE + "routes/payment.json",
     "source_list": "list_data_sources",
@@ -76,11 +80,34 @@ def provider_coverage() -> dict:
         ).read_bytes()
     )
     from data_networks import list_data_sources
+    from research_index import indicators, topics
+
     network_counts = list_data_sources(limit=1)
+    topics_data, topic_rows = topics()
+    bank_data, series = indicators()
     return {
         **coverage,
-        "public_data_sources": {"as_of":network_counts["roster_as_of"], "by_network":network_counts["by_network"],
-                                "search":"search_data_networks", "list":"list_data_sources"},
+        "public_data_sources": {
+            "as_of": network_counts["roster_as_of"],
+            "audit_by_network": network_counts["audit_by_network"],
+            "by_network": network_counts["by_network"],
+            "units": {"cmr": "provider namespaces", "dataone": "member nodes",
+                      "dataverse": "installations", "gbif": "publisher IDs",
+                      "ghcn": "weather stations", "datacite": "repository accounts"},
+            "search": "search_data_networks", "list": "list_data_sources",
+        },
+        "research_topics": {
+            "as_of": topics_data["as_of"], "topics": len(topic_rows),
+            "with_dataset_records": sum(r["datasets"] > 0 for r in topic_rows.values()),
+            "primary_topic_dataset_records": sum(r["datasets"] for r in topic_rows.values()),
+            "search": "search_research_topics",
+        },
+        "country_statistics": {
+            "as_of": bank_data["as_of"], "series": len(series),
+            "economies_with_values": bank_data["economies_with_values"],
+            "reported_values": sum(r["values"] for r in series.values()),
+            "search": "search_indicators",
+        },
         "seismic_data_centers": {
             k: list(v["repositories"]) for k, v in seismic_registry()["centers"].items()
         },

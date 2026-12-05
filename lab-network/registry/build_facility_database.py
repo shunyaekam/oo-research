@@ -1,4 +1,4 @@
-"""Build the downloadable SQLite directory from four released source collections."""
+"""Build the downloadable SQLite directory from the released source collections."""
 
 import argparse
 import json
@@ -93,6 +93,10 @@ def build(out):
                 elap["reviewed_on"],
                 ["water testing", r["lab_type"]],
             )
+        jjm = load("jjm")
+        for lab in jjm["labs"]:
+            add(lab, "jjm_water_testing_lab", lab["location"], lab["source"], jjm["reviewed_on"],
+                ["drinking water testing", "Jal Jeevan Mission"])
         materials = load("measurements")
         db.executemany(
             "INSERT INTO providers VALUES(?,?)",

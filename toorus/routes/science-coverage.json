@@ -1,5 +1,5 @@
 {
-  "tested_utc": "2026-12-05T00:42:17.842743+00:00",
+  "tested_utc": "2026-12-05T01:13:34.896973+00:00",
   "classification": {
     "fields": "OECD Frascati Manual, Table 2.2",
     "fields_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2015/10/frascati-manual-2015_g1g57dcb/9789264239012-en.pdf#page=61",
@@ -9,9 +9,9 @@
   "counts": {
     "fields": 42,
     "by_level": {
-      "catalog_record": 15,
-      "checked_value": 6,
-      "verified_file": 17,
+      "catalog_record": 14,
+      "checked_value": 9,
+      "verified_file": 15,
       "unsampled": 4
     },
     "specialties": 207,
@@ -21,7 +21,7 @@
       "unsampled": 4,
       "unreviewed_hit": 4
     },
-    "specialties_with_graded_example": 23
+    "specialties_with_graded_example": 25
   },
   "method": {
     "unit": "Strongest documented example for each field in this audit. Fields have different scope. This does not estimate the fraction of all research questions solvable.",
@@ -243,10 +243,10 @@
       "code": "3.3",
       "field": "Health sciences",
       "group": "Medical and health sciences",
-      "level": "verified_file",
       "new_observations": [],
-      "example": "Published Canadian health statistics table",
-      "evidence": "https://borealisdata.ca/api/access/datafile/16403"
+      "level": "checked_value",
+      "example": "Canada, 2022: Life expectancy at birth, total (years) = 81.0948780487805.",
+      "evidence": "../experiments/research-index/health.json"
     },
     {
       "code": "3.4",
@@ -322,19 +322,19 @@
       "code": "5.2",
       "field": "Economics and business",
       "group": "Social sciences",
-      "level": "catalog_record",
       "new_observations": [],
-      "example": "Food-price volatility index",
-      "evidence": "https://dataverse.harvard.edu/api/access/datafile/6964956"
+      "level": "checked_value",
+      "example": "United States, 2023: GDP (current US$) = 27,811,517,000,000.",
+      "evidence": "../experiments/research-index/economics.json"
     },
     {
       "code": "5.3",
       "field": "Education",
       "group": "Social sciences",
-      "level": "verified_file",
       "new_observations": [],
-      "example": "Law school enrolment in Washington state",
-      "evidence": "https://dataverse.harvard.edu/api/access/datafile/10987420"
+      "level": "checked_value",
+      "example": "Brazil, 2022: School enrollment, primary (% gross) = 104.667419433594.",
+      "evidence": "../experiments/research-index/education.json"
     },
     {
       "code": "5.4",

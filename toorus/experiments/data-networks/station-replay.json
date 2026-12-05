@@ -1,0 +1,313 @@
+{
+  "checked_utc": "2026-12-05T01:12:56.381942+00:00",
+  "selection": "One station per listed NOAA country code, chosen by most qualifying rows, station ID breaking ties. First qualifying row in the annual file, independently fetched from NCEI Daily Summaries. Compare date, station, value, unit and flags.",
+  "archive": {
+    "url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv.gz/by_year/2025.csv.gz",
+    "sha256": "a0abff84b5de7a11bd19ad5d323468dcbd451ac94bf1831912336d8aacb8566b"
+  },
+  "matched_measurements": 10,
+  "matched_all_fields": 9,
+  "attempted": 10,
+  "replays": [
+    {
+      "station": "USW00094950",
+      "country": "United States",
+      "archived": {
+        "station": "USW00094950",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": -1.6,
+        "unit": "°C",
+        "measurement_flag": "",
+        "quality_flag": "",
+        "source_flag": "W",
+        "observation_time": "2400"
+      },
+      "served": {
+        "station": "USW00094950",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": -1.6,
+        "unit": "°C",
+        "measurement_flag": "",
+        "quality_flag": "",
+        "source_flag": "W",
+        "observation_time": ""
+      },
+      "query_url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00094950&startDate=2025-01-01&endDate=2025-01-01&dataTypes=TMAX&format=json&includeAttributes=true&units=metric",
+      "response_sha256": "ebe36263ca3eb83b80ec31fc7b57680dc7f631d93fb3fc7f7276cdd87865d427",
+      "measurement_match": true,
+      "all_fields_match": false
+    },
+    {
+      "station": "CAN06151309",
+      "country": "Canada",
+      "archived": {
+        "station": "CAN06151309",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": 2.0,
+        "unit": "°C",
+        "measurement_flag": "",
+        "quality_flag": "",
+        "source_flag": "C",
+        "observation_time": ""
+      },
+      "served": {
+        "station": "CAN06151309",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": 2.0,
+        "unit": "°C",
+        "measurement_flag": "",
+        "quality_flag": "",
+        "source_flag": "C",
+        "observation_time": ""
+      },
+      "query_url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=CAN06151309&startDate=2025-01-01&endDate=2025-01-01&dataTypes=TMAX&format=json&includeAttributes=true&units=metric",
+      "response_sha256": "369bfd88867bffd93678231ea467ad6855c42642c0261304461031390ec1f519",
+      "measurement_match": true,
+      "all_fields_match": true
+    },
+    {
+      "station": "MXM00076737",
+      "country": "Mexico",
+      "archived": {
+        "station": "MXM00076737",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": 23.4,
+        "unit": "°C",
+        "measurement_flag": "H",
+        "quality_flag": "",
+        "source_flag": "2",
+        "observation_time": ""
+      },
+      "served": {
+        "station": "MXM00076737",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": 23.4,
+        "unit": "°C",
+        "measurement_flag": "H",
+        "quality_flag": "",
+        "source_flag": "2",
+        "observation_time": ""
+      },
+      "query_url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=MXM00076737&startDate=2025-01-01&endDate=2025-01-01&dataTypes=TMAX&format=json&includeAttributes=true&units=metric",
+      "response_sha256": "9f294a461080a16701bc5b0730de4c7dd00a82ce7410e94295640aadd40d2251",
+      "measurement_match": true,
+      "all_fields_match": true
+    },
+    {
+      "station": "BR001848001",
+      "country": "Brazil",
+      "archived": {
+        "station": "BR001848001",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": 28.0,
+        "unit": "°C",
+        "measurement_flag": "H",
+        "quality_flag": "",
+        "source_flag": "2",
+        "observation_time": ""
+      },
+      "served": {
+        "station": "BR001848001",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": 28.0,
+        "unit": "°C",
+        "measurement_flag": "H",
+        "quality_flag": "",
+        "source_flag": "2",
+        "observation_time": ""
+      },
+      "query_url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=BR001848001&startDate=2025-01-01&endDate=2025-01-01&dataTypes=TMAX&format=json&includeAttributes=true&units=metric",
+      "response_sha256": "b759626d0d1c787c049fd0a2b6ad94736cc54e60823c428f8f82a48fdb67fe86",
+      "measurement_match": true,
+      "all_fields_match": true
+    },
+    {
+      "station": "ASN00094212",
+      "country": "Australia",
+      "archived": {
+        "station": "ASN00094212",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": 21.4,
+        "unit": "°C",
+        "measurement_flag": "",
+        "quality_flag": "",
+        "source_flag": "a",
+        "observation_time": ""
+      },
+      "served": {
+        "station": "ASN00094212",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": 21.4,
+        "unit": "°C",
+        "measurement_flag": "",
+        "quality_flag": "",
+        "source_flag": "a",
+        "observation_time": ""
+      },
+      "query_url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=ASN00094212&startDate=2025-01-01&endDate=2025-01-01&dataTypes=TMAX&format=json&includeAttributes=true&units=metric",
+      "response_sha256": "04ffadf3f7c70f5e74aaa4a09d31372425432af3608dcb78cb9a80eb3b89b4d0",
+      "measurement_match": true,
+      "all_fields_match": true
+    },
+    {
+      "station": "SF001130250",
+      "country": "South Africa",
+      "archived": {
+        "station": "SF001130250",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": 34.6,
+        "unit": "°C",
+        "measurement_flag": "H",
+        "quality_flag": "",
+        "source_flag": "2",
+        "observation_time": ""
+      },
+      "served": {
+        "station": "SF001130250",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": 34.6,
+        "unit": "°C",
+        "measurement_flag": "H",
+        "quality_flag": "",
+        "source_flag": "2",
+        "observation_time": ""
+      },
+      "query_url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=SF001130250&startDate=2025-01-01&endDate=2025-01-01&dataTypes=TMAX&format=json&includeAttributes=true&units=metric",
+      "response_sha256": "467287a47183f277ee04bcca6c2dbe79677f7a2e7aaf8a746d5eb1acd894a2d2",
+      "measurement_match": true,
+      "all_fields_match": true
+    },
+    {
+      "station": "IN019140400",
+      "country": "India",
+      "archived": {
+        "station": "IN019140400",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": 23.0,
+        "unit": "°C",
+        "measurement_flag": "H",
+        "quality_flag": "",
+        "source_flag": "2",
+        "observation_time": ""
+      },
+      "served": {
+        "station": "IN019140400",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": 23.0,
+        "unit": "°C",
+        "measurement_flag": "H",
+        "quality_flag": "",
+        "source_flag": "2",
+        "observation_time": ""
+      },
+      "query_url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=IN019140400&startDate=2025-01-01&endDate=2025-01-01&dataTypes=TMAX&format=json&includeAttributes=true&units=metric",
+      "response_sha256": "07caeef30a8d73c9b566f3b8333f9f15e50e9d14a0587f2d1aa0928b045588fb",
+      "measurement_match": true,
+      "all_fields_match": true
+    },
+    {
+      "station": "JA000047407",
+      "country": "Japan",
+      "archived": {
+        "station": "JA000047407",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": -8.3,
+        "unit": "°C",
+        "measurement_flag": "H",
+        "quality_flag": "",
+        "source_flag": "2",
+        "observation_time": ""
+      },
+      "served": {
+        "station": "JA000047407",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": -8.3,
+        "unit": "°C",
+        "measurement_flag": "H",
+        "quality_flag": "",
+        "source_flag": "2",
+        "observation_time": ""
+      },
+      "query_url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=JA000047407&startDate=2025-01-01&endDate=2025-01-01&dataTypes=TMAX&format=json&includeAttributes=true&units=metric",
+      "response_sha256": "a320eddff3adc5d3839ccd36eb6b02350f0d9ca4b703052a19b47ee9e82d9181",
+      "measurement_match": true,
+      "all_fields_match": true
+    },
+    {
+      "station": "UKE00105881",
+      "country": "United Kingdom",
+      "archived": {
+        "station": "UKE00105881",
+        "date": "2025-01-01",
+        "element": "TMIN",
+        "value": 0.9,
+        "unit": "°C",
+        "measurement_flag": "",
+        "quality_flag": "",
+        "source_flag": "E",
+        "observation_time": ""
+      },
+      "served": {
+        "station": "UKE00105881",
+        "date": "2025-01-01",
+        "element": "TMIN",
+        "value": 0.9,
+        "unit": "°C",
+        "measurement_flag": "",
+        "quality_flag": "",
+        "source_flag": "E",
+        "observation_time": ""
+      },
+      "query_url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=UKE00105881&startDate=2025-01-01&endDate=2025-01-01&dataTypes=TMIN&format=json&includeAttributes=true&units=metric",
+      "response_sha256": "74eb95d39df7b2c0dcee2ffb415c5227289c863f49921d887c5a38df9e751247",
+      "measurement_match": true,
+      "all_fields_match": true
+    },
+    {
+      "station": "FRE00106203",
+      "country": "France",
+      "archived": {
+        "station": "FRE00106203",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": 10.7,
+        "unit": "°C",
+        "measurement_flag": "",
+        "quality_flag": "",
+        "source_flag": "E",
+        "observation_time": ""
+      },
+      "served": {
+        "station": "FRE00106203",
+        "date": "2025-01-01",
+        "element": "TMAX",
+        "value": 10.7,
+        "unit": "°C",
+        "measurement_flag": "",
+        "quality_flag": "",
+        "source_flag": "E",
+        "observation_time": ""
+      },
+      "query_url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=FRE00106203&startDate=2025-01-01&endDate=2025-01-01&dataTypes=TMAX&format=json&includeAttributes=true&units=metric",
+      "response_sha256": "9311de134a3db324c017299eb31f20e717354d3cd87e02c1819268af5222cfe7",
+      "measurement_match": true,
+      "all_fields_match": true
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Search public source namespaces and retrieve scoped evidence through four networks."""
+"""Search public source namespaces and retrieve scoped evidence and observed instrument stations."""
 
 import hashlib
 import json
@@ -14,6 +14,11 @@ from urllib.error import HTTPError
 from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+if __package__:
+    from . import source_expansion as expansion
+else:
+    import source_expansion as expansion
+
 CATALOG = Path(__file__).resolve().parents[1] / "registry" / "data-networks.json"
 GBIF = "https://api.gbif.org/v1/occurrence"
 CMR = "https://cmr.earthdata.nasa.gov/search"
@@ -22,10 +27,11 @@ DEFAULT = (
     "gbif",
     "cmr",
     "dataone",
+    "datacite",
     "dataverse:dataverse.harvard.edu",
     "dataverse:borealisdata.ca",
 )
-NETWORKS = ("gbif", "cmr", "dataone", "dataverse")
+NETWORKS = ("gbif", "cmr", "dataone", "dataverse", "datacite", "ghcn")
 # The installation roster retains these old hostnames. Each redirects its API to the successor.
 DATAVERSE_HOSTS = {
     "data.cifor.org": "data.cifor-icraf.org",
@@ -72,7 +78,9 @@ def api(url, params):
 @lru_cache(maxsize=1)
 def catalog():
     data = json.loads(CATALOG.read_bytes())
-    return data["as_of"], {row["id"]: row for row in data["sources"]}
+    sources = {row["id"]: row for row in data["sources"]}
+    sources.update((row["id"], row) for row in expansion.extension_sources())
+    return data["as_of"], sources
 
 
 @lru_cache(maxsize=1)
@@ -89,28 +97,40 @@ def list_data_sources(
 ) -> dict:
     """Find source IDs by organization, location or network. Set verified_only to require a returned record in the release audit."""
     if network and network not in NETWORKS:
-        raise ValueError("Choose gbif, cmr, dataone or dataverse")
+        raise ValueError("Choose " + ", ".join(NETWORKS))
     if offset < 0 or not 1 <= limit <= 100:
         raise ValueError("Use offset >= 0 and limit 1–100")
     date, sources = catalog()
     audit = availability()
     words = query.casefold().split()
-    matched = []
+    selected = []
+    totals = Counter()
     for sid, row in sources.items():
         if network and not sid.startswith(network + ":"):
             continue
         haystack = " ".join([sid, row["name"], row.get("country") or ""]).casefold()
-        status = audit["sources"].get(sid, "unchecked")
+        status = row.get("verification") or audit["sources"].get(sid, "unchecked")
         if all(word in haystack for word in words) and (
-            not verified_only or status == "ok"
+            not verified_only or status in ("ok", "archived_observation", "dataset_doi")
         ):
-            matched.append({**row, "last_record_probe": status})
+            if offset <= totals.total() < offset + limit:
+                selected.append({**row, "last_record_probe": status})
+            totals[sid.partition(":")[0]] += 1
     return {
         "roster_as_of": date,
         "audit_as_of": audit["tested_utc"],
-        "matching_sources": len(matched),
-        "by_network": dict(Counter(r["id"].split(":")[0] for r in matched)),
-        "sources": matched[offset : offset + limit],
+        "audit_by_network": {
+            "ghcn": expansion.weather()[0]["checked_utc"],
+            "datacite": expansion.repositories()["checked_utc"],
+            **{
+                key: audit["tested_utc"]
+                for key in NETWORKS
+                if key not in ("ghcn", "datacite")
+            },
+        },
+        "matching_sources": totals.total(),
+        "by_network": dict(totals),
+        "sources": selected,
     }
 
 
@@ -135,9 +155,13 @@ def observation(row, scope):
 
 def search_one(sid, query, offset, limit):
     family, _, key = sid.partition(":")
-    if sid not in catalog()[1] and sid not in ("cmr", "dataone", "gbif"):
+    if sid not in catalog()[1] and sid not in ("cmr", "dataone", "gbif", "datacite"):
         return {"source_id": sid, "status": "unknown_source"}
     try:
+        if family == "ghcn":
+            return expansion.search_station(request, key, query, offset, limit)
+        if family == "datacite":
+            return expansion.repository_search(api, key, query, offset, limit)
         if family == "gbif":
             params = {
                 "basisOfRecord": "HUMAN_OBSERVATION",
@@ -254,7 +278,7 @@ def search_data_networks(
     offset: int = 0,
     limit: int = 3,
 ) -> dict:
-    """Search public scientific data. Default searches three network indexes and two Dataverse hosts. Use list_data_sources to target up to eight sources. Offset and limit apply per source."""
+    """Search public scientific data. Default searches four network indexes and two Dataverse hosts. For GHCN use a date and optional element such as 2025-06-01 TMAX. Use list_data_sources to target up to eight sources. Offset and limit apply per source."""
     ids = DEFAULT if source_ids is None else list(dict.fromkeys(source_ids))
     if (
         not 1 <= len(ids) <= 8
@@ -273,10 +297,15 @@ def search_data_networks(
 
 
 def read_network_record(source_id: str, record_id: str) -> dict:
-    """Read a GBIF field observation, retrieve a scoped DataONE file or list NASA data files for a collection. Includes provenance and access state."""
+    """Read a GHCN station day/element, a DataCite Dataset DOI, a GBIF observation, a DataONE file or the NASA granules of a collection."""
     family, _, key = source_id.partition(":")
-    if source_id not in catalog()[1] and source_id not in ("cmr", "gbif"):
+    if source_id not in catalog()[1] and source_id not in ("cmr", "gbif", "datacite"):
         raise ValueError("Unknown source")
+    if family == "ghcn":
+        day, _, element = record_id.partition("/")
+        return expansion.station_days(request, key, day, day, [element.upper()])
+    if family == "datacite":
+        return expansion.repository_record(request, key, record_id)
     if family == "dataone" and key:
         return dataone_file(source_id, record_id)
     if family == "gbif" and re.fullmatch(r"[0-9]{1,15}", record_id):

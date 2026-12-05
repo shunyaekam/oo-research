@@ -45,3 +45,15 @@ body.storefront {display:block}
 .directory nav {margin-top:.7rem;display:flex;gap:.8rem;flex-wrap:wrap}.directory nav a,.directory button {text-decoration:underline;text-underline-offset:.18em}
 .directory ul {list-style:none;padding:0}.directory li {padding:.7rem 0;border-top:1px solid var(--rule)}
 .directory li p {margin:.15rem 0;font-size:.9rem}.directory .filter {display:flex;gap:.4rem;align-items:center}
+.handoff {margin-top:1.35rem;max-width:36rem;border-left:2px solid #cad8da;padding:.1rem 0 .2rem 1rem}
+.handoff .field {font-size:.81rem;margin:0 0 .48rem}
+.handoff code {display:block;font:400 .86rem/1.45 var(--mono);color:#28444c;overflow-wrap:anywhere;user-select:all}
+.handoff .paper-links {margin-top:.55rem}
+.catalog-links {display:grid;grid-template-columns:1fr;border-top:1px solid var(--rule)}
+.catalog-links a {display:grid;grid-template-columns:minmax(9rem,1fr) 2fr;align-items:baseline;gap:1rem;border-bottom:1px solid var(--rule);padding:.9rem 0}
+.catalog-links a strong {font-weight:400;text-decoration:underline;text-underline-offset:.2em}
+.catalog-links a span,.catalog-foot {color:var(--muted);font-size:.93rem}
+.directory .source-sections {gap:.4rem 1.1rem;margin:1rem 0}.directory .source-sections a {padding:.25rem 0}
+.directory .source-sections [aria-current=page] {font-weight:bold;text-decoration:none}
+.directory .catalog-foot {margin-top:1.25rem}
+@media(max-width:500px){.handoff {margin-top:.8rem}.handoff code {font-size:.78rem}.catalog-links a {grid-template-columns:1fr;gap:.18rem}}

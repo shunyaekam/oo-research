@@ -6,7 +6,11 @@ Give an agent a list of questions. Toorus can check reported values against sour
 
 ## Search across data sources
 
-Run `toorus search_data_networks '{"query":"temperature","limit":2}'`. The default searches three global indexes and two Dataverse installations. Run `toorus list_data_sources '{"query":"Smithsonian"}'` to find a named source. Pass one or more source IDs to narrow a search. GBIF returns observations, NASA returns collections and granules, and DataONE and Dataverse return file records. Use the file's method, data dictionary and license when interpreting a result. [Network routes and availability](https://research.shunyaekam.com/toorus/routes/data-networks.json)
+Find a physical facility with `search_facilities`. To search India’s 2,883 listed drinking-water labs, pass `{"source":"jjm","query":"Kerala"}`. Pass a result ID to `get_lab` to open the lab’s official test page. Supplier acceptance, payment and delivery depend on the individual lab.
+
+Use `search_research_topics` and `topic_datasets` to find dataset DOIs by subject. Use `get_dataset_files` for Figshare or Zenodo and `read_zenodo_file` for verified Zenodo file bytes. Use `search_indicators` and `read_indicator` for published country-year values. [Subject and data routes](https://research.shunyaekam.com/toorus/routes/research-index.json)
+
+Run `toorus search_data_networks '{"query":"temperature","limit":2}'`. The default searches four global indexes and two Dataverse installations. Run `toorus list_data_sources '{"query":"Smithsonian"}'` to find a named source. Pass one or more source IDs to narrow a search. GBIF returns observations, NASA returns collections and granules, and DataONE and Dataverse return file records. Use the file's method, data dictionary and license when interpreting a result. [Network routes and availability](https://research.shunyaekam.com/toorus/routes/data-networks.json)
 
 For a new specimen, add a budget to the original question, for example `{"currency":"USD","maximum_minor":50000}`. Use `compare_specimen_quotes` to evaluate written offers against that request. The selection includes sample sourcing, required files, total price, currency, expiry and delivery time. For a list, `allocate_lab_budget` selects the greatest number of equally weighted independent tests that fit one shared cap. A supplier must accept an order to start paid work.
 
@@ -75,10 +79,10 @@ A solver with an operator-provisioned quantum MCP connection can also declare a 
 
 ## Optional CLI and MCP
 
-For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.13) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
+For shell-capable agents, install the [release wheel](https://github.com/shunyaekam/oo-research/releases/tag/toorus-v0.2.0-beta.14) into an isolated environment with uv. The CLI returns JSON. A checkpoint binds an operation to your problem and can be saved anywhere the caller controls.
 
 ```sh
-wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.13/toorus-0.2.0b13-py3-none-any.whl
+wheel=https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.14/toorus-0.2.0b14-py3-none-any.whl
 uv tool install --python 3.12 "$wheel"
 toorus check run --state water-round-001
 toorus check replay --state water-round-001

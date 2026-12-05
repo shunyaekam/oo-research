@@ -48,3 +48,11 @@ From this directory, run `python3 registry.py` and `python3 -m unittest -v test_
 ### First connection to pursue
 
 Emerald's visible absorbance measurement matches the exchange's existing protocol packet. The acceptance test for a physical connection is one supplier-authorized quote, one run ID, and a returned raw measurement with instrument, method and calibration that an independent reader can check. For a condensed-matter sample that needs powder diffraction, Diamond I11 and SSRL already document useful remote routes; their proposal processes remain with the facilities.
+
+## Public datasets, station observations and drinking-water laboratories
+
+The DataCite catalog retains active repository accounts that returned a findable Dataset DOI owned by that account. To repeat the grouped public queries, run `python import_dataset_repositories.py` in this directory. Each row in `dataset-repositories.json` includes an example DOI. The agent can search a repository and read a result by its DOI. A DOI identifies a dataset record. The publisher controls file access.
+
+The GHCN catalog includes stations with at least one 2025 reading for daily maximum or minimum temperature, precipitation, snowfall or snow depth. The import excludes missing readings and readings with a quality flag. It retains measurement flags such as trace precipitation. Run `python import_weather_stations.py --year 2025` to process the three published NOAA inputs. The resulting file records each input hash, station coordinates, qualifying row counts and one observation per station. Run `python audit_station_samples.py` to compare a geographic sample with the separate NCEI Daily Summaries service. These commands require Python 3.11 or later. [NOAA documentation](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt)
+
+The Jal Jeevan Mission directory covers named drinking-water testing labs. Each result has its published parameter count, location and official parameter page. Search with `search_facilities(source="jjm", query="water")`. The source does not report a binding price or an automated order channel. Run `uv run import_jjm.py` to rebuild the directory from the public state search forms. [Government of India laboratory search](https://ejalshakti.gov.in/WQMIS/Main/location_lab)

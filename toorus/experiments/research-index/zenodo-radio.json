@@ -1,0 +1,22 @@
+{
+  "doi": "10.5281/zenodo.18710820",
+  "source": "https://zenodo.org/api/records/18710820",
+  "name": "# BMSW data for the estiamtion of noise.txt",
+  "size": 6164853,
+  "checksum": "md5:2baac0e4b7a02764152eacd0eab2407f",
+  "download_url": "https://zenodo.org/api/records/18710820/files/%23%20BMSW%20data%20for%20the%20estiamtion%20of%20noise.txt/content",
+  "inline_limit": 8000000,
+  "status": "verified_bytes",
+  "bytes": 6164853,
+  "sha256": "d4c0f65440ebc5eed537f8c9126fb2441387f14aa25dc7d8308dbd00bd1d9ca5",
+  "content_type": "text/plain",
+  "question": "Was the gap between the first two BMSW sample timestamps under 32 milliseconds?",
+  "source_header": "# YEAR MONTH DAY HOUR MIN SEC MICROSEC FC0 FC1 FC2",
+  "source_rows": [
+    "2014 08 28 00 30 00 029519  0.097748 0.061328 0.208148",
+    "2014 08 28 00 30 00 060521  0.097748 0.061328 0.207995"
+  ],
+  "interval_ms": "31.002",
+  "below_32_ms": true,
+  "scope": "First two recorded timestamps only. The file reports gaps and nonuniform sampling."
+}

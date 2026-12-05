@@ -6,9 +6,10 @@
 </head><body class="storefront">
 <header class="lab-header"><a class="lab-mark" href="../" aria-label="oo research home"><img width="42" height="42" src="../site/assets/torus.png" alt=""></a><nav aria-label="Toorus"><a href="./">Toorus</a><a href="coverage.html">Coverage</a><a href="pricing.html">Pricing</a></nav></header>
 <main class="content-page directory"><h1>Data sources</h1>
-<p>Find observations and files that a science agent can search. Each source has an ID you can give to the agent.</p>
+<p>Search the original four networks below, or open a catalog for other kinds of data. Each source has an ID your agent can use.</p>
+<nav class="source-sections" aria-label="Research catalogs"><a href="topics.html?kind=topics">Research topics</a><a href="topics.html?kind=stations">Weather stations</a><a href="topics.html?kind=repositories">Dataset repositories</a><a href="topics.html?kind=indicators">World Bank indicators</a></nav>
 <label for="q">Organization, repository or country</label><input id="q" type="search" placeholder="Try Smithsonian or Arctic">
-<label for="network">Network</label><select id="network"><option value="">All networks</option><option value="gbif">GBIF field observations</option><option value="cmr">NASA Earthdata</option><option value="dataone">DataONE</option><option value="dataverse">Dataverse repositories</option></select>
+<label for="network">Network</label><select id="network"><option value="">All four networks</option><option value="gbif">GBIF field observations</option><option value="cmr">NASA Earthdata</option><option value="dataone">DataONE</option><option value="dataverse">Dataverse repositories</option></select>
 <label class="filter"><input type="checkbox" id="checked" checked> Show sources that returned a record in the last test</label>
 <p id="status" role="status">Loading sources…</p><ul id="results"></ul><button id="more" hidden>Show more</button>
 <p><a href="experiments/data-networks/availability.json">Read the test results</a> · <a href="routes/data-networks.json">Agent search instructions</a></p>

@@ -1,0 +1,22 @@
+{
+  "indicator": "NY.GDP.MKTP.CD",
+  "series": "GDP (current US$)",
+  "economy": "USA",
+  "year": 2023,
+  "source": "https://api.worldbank.org/v2/country/USA/indicator/NY.GDP.MKTP.CD?source=2&date=2023&format=json&footnote=y",
+  "sha256": "ce89888c995a4f706e7af80695e7ff59f3563e0e2ea0f38e542ba4af7c8f5f91",
+  "retrieved_utc": "2026-12-05T01:13:34.128503+00:00",
+  "status": "reported_value",
+  "value": 27811517000000,
+  "economy_name": "United States",
+  "unit_field": "",
+  "observation_flag": "",
+  "footnote": "",
+  "source_updated": "2026-11-11",
+  "definition_url": "https://api.worldbank.org/v2/indicator/NY.GDP.MKTP.CD?source=2&format=json",
+  "question": "Was US GDP above 20 trillion current US dollars in 2023?",
+  "unit": "current US dollars",
+  "threshold": 20000000000000,
+  "comparison": "greater_than",
+  "result": true
+}

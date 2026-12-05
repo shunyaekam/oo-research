@@ -18,6 +18,11 @@ def elap_snapshot():
     return json.loads((HERE / "elap.json").read_text())
 
 
+@lru_cache(maxsize=1)
+def jjm_snapshot():
+    return json.loads((HERE / "jjm.json").read_text())
+
+
 def directory_coverage() -> dict:
     """Count supplier directory entries, locations, scoped registrations and services separately."""
     directory, origin = catalog(int(monotonic() // 300))
@@ -27,6 +32,8 @@ def directory_coverage() -> dict:
                 directory_entries=len(directory["labs"]), access_routes=sum(len(r["routes"]) for r in directory["labs"]),
                 named_locations_by_supplier={r["id"]:len(r["locations"]) for r in directory["labs"] if r.get("locations")},
                 rosters={k:len(r["lab_ids"]) for k,r in directory.get("rosters",{}).items()},
+                jjm_water_labs=len(jjm_snapshot()["labs"]), jjm_source=jjm_snapshot()["source"],
+                jjm_reviewed_on=jjm_snapshot()["reviewed_on"],
                 elap_registrations=len(elap_snapshot()["labs"]),
                 elap_commercial=sum(r["lab_type"] == "Commercial" for r in elap_snapshot()["labs"]),
                 elap_source=elap_snapshot()["source"], elap_reviewed_on=elap_snapshot()["reviewed_on"],
@@ -38,9 +45,9 @@ def directory_coverage() -> dict:
 
 
 def search_facilities(query: str = "", source: str = "all", offset: int = 0, limit: int = 15) -> dict:
-    """Search all directories by name, location, technique, scope or ID. Sources include directory, element, cpsc and elap."""
-    if source not in {"all","directory","element","cpsc","elap"} or offset < 0 or not 1 <= limit <= 100:
-        raise ValueError("Choose all, directory, element, cpsc or elap, a nonnegative offset and a limit of 1–100.")
+    """Search all directories by name, location, technique, scope or ID. Sources include directory, element, cpsc, elap and jjm (India drinking water)."""
+    if source not in {"all","directory","element","cpsc","elap","jjm"} or offset < 0 or not 1 <= limit <= 100:
+        raise ValueError("Choose all, directory, element, cpsc, elap or jjm, a nonnegative offset and a limit of 1–100.")
     words = query.casefold().split()
     rows = []
 
@@ -75,11 +82,21 @@ def search_facilities(query: str = "", source: str = "all", offset: int = 0, lim
         for lab in elap["labs"]:
             if matches(["water testing", *[str(v or "") for v in lab.values()]]):
                 rows.append(dict(**lab, kind="elap_registration", source=elap["source"]))
+    if source in {"all","jjm"}:
+        for lab in jjm_snapshot()["labs"]:
+            if matches(["drinking water testing jal jeevan mission",lab["id"],lab["name"],lab["location"],lab["lab_type"] or ""]):
+                rows.append(dict(**lab,kind="jjm_water_testing_lab"))
     return dict(count=len(rows),offset=offset,results=rows[offset:offset+limit],
                 next_offset=offset+limit if offset+limit<len(rows) else None,booking="discovery_only")
 
 def facility_details(lab_id):
     """Resolve every identifier returned by search_facilities."""
+    if lab_id.startswith("jjm/"):
+        roster = jjm_snapshot()
+        for lab in roster["labs"]:
+            if lab["id"] == lab_id:
+                return dict(lab=lab,source=lab["source"],reviewed_on=roster["reviewed_on"],booking="discovery_only")
+        raise ValueError("Unknown JJM water laboratory")
     if lab_id.startswith("elap/"):
         snapshot = elap_snapshot()
         for lab in snapshot["labs"]:

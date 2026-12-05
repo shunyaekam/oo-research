@@ -1,0 +1,87 @@
+{
+  "checked_utc": "2026-12-05T01:14:49.653694+00:00",
+  "cases": [
+    {
+      "query": "archaeology",
+      "search": {
+        "source_id": "datacite:gdcc.harvard-dv",
+        "status": "ok",
+        "matches": 28321,
+        "query_url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=1&page%5Bnumber%5D=1&fields%5Bdois%5D=doi%2Ctitles%2CpublicationYear%2Ctypes%2CcontentUrl%2Cclient&client-id=gdcc.harvard-dv&query=archaeology",
+        "records": [
+          {
+            "kind": "dataset_doi_record",
+            "id": "10.7910/dvn/bzsxpq",
+            "source_id": "datacite:gdcc.harvard-dv",
+            "title": "Color versions of figures published in Roman Aqaba Project Volume 2",
+            "year": 2026,
+            "record_url": "https://doi.org/10.7910/dvn/bzsxpq",
+            "listed_content_urls": []
+          }
+        ]
+      },
+      "read": {
+        "status": "metadata_record",
+        "source_id": "datacite:gdcc.harvard-dv",
+        "record": {
+          "kind": "dataset_doi_record",
+          "id": "10.7910/dvn/bzsxpq",
+          "source_id": "datacite:gdcc.harvard-dv",
+          "title": "Color versions of figures published in Roman Aqaba Project Volume 2",
+          "year": 2026,
+          "record_url": "https://doi.org/10.7910/dvn/bzsxpq",
+          "listed_content_urls": []
+        },
+        "query_url": "https://api.datacite.org/dois/10.7910/dvn/bzsxpq",
+        "response_sha256": "c541c8883ad4f69bef9d2434da006e8772e5197cc0d77b37a14f3191a7dce18f"
+      }
+    },
+    {
+      "query": "optics",
+      "search": {
+        "source_id": "datacite:cern.zenodo",
+        "status": "ok",
+        "matches": 2174,
+        "query_url": "https://api.datacite.org/dois?resource-type-id=dataset&page%5Bsize%5D=1&page%5Bnumber%5D=1&fields%5Bdois%5D=doi%2Ctitles%2CpublicationYear%2Ctypes%2CcontentUrl%2Cclient&client-id=cern.zenodo&query=optics",
+        "records": [
+          {
+            "kind": "dataset_doi_record",
+            "id": "10.5281/zenodo.23061886",
+            "source_id": "datacite:cern.zenodo",
+            "title": "Data repository for \"Converging Effects of Solvent Viscosity and Enzyme Association on NADH Fluorescence Decay and Phasor Signatures\"",
+            "year": 2026,
+            "record_url": "https://doi.org/10.5281/zenodo.23061886",
+            "listed_content_urls": [],
+            "next_action": {
+              "action": "get_dataset_files",
+              "args": {
+                "doi": "10.5281/zenodo.23061886"
+              }
+            }
+          }
+        ]
+      },
+      "read": {
+        "status": "metadata_record",
+        "source_id": "datacite:cern.zenodo",
+        "record": {
+          "kind": "dataset_doi_record",
+          "id": "10.5281/zenodo.23061886",
+          "source_id": "datacite:cern.zenodo",
+          "title": "Data repository for \"Converging Effects of Solvent Viscosity and Enzyme Association on NADH Fluorescence Decay and Phasor Signatures\"",
+          "year": 2026,
+          "record_url": "https://doi.org/10.5281/zenodo.23061886",
+          "listed_content_urls": [],
+          "next_action": {
+            "action": "get_dataset_files",
+            "args": {
+              "doi": "10.5281/zenodo.23061886"
+            }
+          }
+        },
+        "query_url": "https://api.datacite.org/dois/10.5281/zenodo.23061886",
+        "response_sha256": "e2967add1a2f78c057ad6c496993b124563a61a8f39be8fb0f5968835649e13a"
+      }
+    }
+  ]
+}

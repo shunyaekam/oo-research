@@ -1,6 +1,6 @@
 {
-  "tested_utc": "2026-12-05T00:42:17.842743+00:00",
-  "release_tested": "toorus-v0.2.0-beta.12",
+  "tested_utc": "2026-12-05T01:13:34.896973+00:00",
+  "release_tested": "toorus-v0.2.0-beta.14 (three new World Bank checks; other grades from baseline)",
   "classification": {
     "fields": "OECD Frascati Manual, Table 2.2",
     "fields_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2015/10/frascati-manual-2015_g1g57dcb/9789264239012-en.pdf#page=61",
@@ -23,9 +23,9 @@
   "counts": {
     "fields": 42,
     "by_level": {
-      "catalog_record": 15,
-      "checked_value": 6,
-      "verified_file": 17,
+      "catalog_record": 14,
+      "checked_value": 9,
+      "verified_file": 15,
       "unsampled": 4
     },
     "specialties": 207,
@@ -35,7 +35,7 @@
       "unsampled": 4,
       "unreviewed_hit": 4
     },
-    "specialties_with_graded_example": 23
+    "specialties_with_graded_example": 25
   },
   "fields": [
     {
@@ -2017,34 +2017,12 @@
       "code": "3.3",
       "field": "Health sciences",
       "group": "Medical and health sciences",
-      "level": "verified_file",
       "supplier_leads": [],
       "new_observations": [],
       "archive_searches": [
         "https://borealisdata.ca/api/search?q=life+expectancy&type=file&fq=fileAccess%3APublic&start=0&per_page=4",
         "https://dataverse.harvard.edu/api/search?q=life+expectancy&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
       ],
-      "example": "Published Canadian health statistics table",
-      "evidence": "https://borealisdata.ca/api/access/datafile/16403",
-      "record": "doi:10.5683/SP3/GPVU3L",
-      "replay": {
-        "action": "read_repository_file",
-        "args": {
-          "source_id": "dataverse:borealisdata.ca",
-          "file_id": 16403,
-          "checksum_type": "MD5",
-          "checksum_value": "3ab6dcb6b6063f40d7220594b5dfa835"
-        }
-      },
-      "read_receipt": {
-        "source_id": "dataverse:borealisdata.ca",
-        "file_id": 16403,
-        "url": "https://borealisdata.ca/api/access/datafile/16403?format=original",
-        "status": "verified_bytes",
-        "bytes": 84586,
-        "sha256": "bf5a98267644c0dfdfc5207629e9d05fed982470bda78e2f2a5bd8836eedc0e2",
-        "content_type": "application/octet-stream"
-      },
       "specialties": [
         {
           "code": "30301",
@@ -2088,7 +2066,12 @@
           "state": "title_match",
           "title": "Difference in healthcare resource utilization and health-related quality of life between patients with Major depressive disorder (MDD) and Treatment-Resistant Depression (TRD) in a Public Hospital in Malaysia – a retrospective case-note review and Cross-Sectional Survey",
           "doi": "10.6084/m9.figshare.28509701.v1",
-          "url": "https://doi.org/10.6084/m9.figshare.28509701.v1"
+          "url": "https://doi.org/10.6084/m9.figshare.28509701.v1",
+          "graded_example": {
+            "level": "checked_value",
+            "example": "Canada, 2022: Life expectancy at birth, total (years) = 81.0948780487805.",
+            "evidence": "../experiments/research-index/health.json"
+          }
         },
         {
           "code": "30305",
@@ -2178,7 +2161,46 @@
           "doi": "10.3886/icpsr39874.v1",
           "url": "https://doi.org/10.3886/icpsr39874.v1"
         }
-      ]
+      ],
+      "previous_example": {
+        "level": "verified_file",
+        "example": "Published Canadian health statistics table",
+        "evidence": "https://borealisdata.ca/api/access/datafile/16403",
+        "record": "doi:10.5683/SP3/GPVU3L",
+        "replay": {
+          "action": "read_repository_file",
+          "args": {
+            "source_id": "dataverse:borealisdata.ca",
+            "file_id": 16403,
+            "checksum_type": "MD5",
+            "checksum_value": "3ab6dcb6b6063f40d7220594b5dfa835"
+          }
+        },
+        "read_receipt": {
+          "source_id": "dataverse:borealisdata.ca",
+          "file_id": 16403,
+          "url": "https://borealisdata.ca/api/access/datafile/16403?format=original",
+          "status": "verified_bytes",
+          "bytes": 84586,
+          "sha256": "bf5a98267644c0dfdfc5207629e9d05fed982470bda78e2f2a5bd8836eedc0e2",
+          "content_type": "application/octet-stream"
+        }
+      },
+      "level": "checked_value",
+      "example": "Canada, 2022: Life expectancy at birth, total (years) = 81.0948780487805.",
+      "evidence": "../experiments/research-index/health.json",
+      "replay": {
+        "action": "read_indicator",
+        "args": {
+          "indicator": "SP.DYN.LE00.IN",
+          "economy": "CAN",
+          "year": 2022
+        }
+      },
+      "read_receipt": {
+        "status": "reported_value",
+        "value": 81.0948780487805
+      }
     },
     {
       "code": "3.4",
@@ -2643,31 +2665,11 @@
       "code": "5.2",
       "field": "Economics and business",
       "group": "Social sciences",
-      "level": "catalog_record",
       "supplier_leads": [],
       "new_observations": [],
       "archive_searches": [
         "https://dataverse.harvard.edu/api/search?q=price+index&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
       ],
-      "example": "Food-price volatility index",
-      "evidence": "https://dataverse.harvard.edu/api/access/datafile/6964956",
-      "record": "doi:10.7910/DVN/GYEG59",
-      "replay": {
-        "action": "read_repository_file",
-        "args": {
-          "source_id": "dataverse:dataverse.harvard.edu",
-          "file_id": 6964956,
-          "checksum_type": "MD5",
-          "checksum_value": "f4ba71344a4a70c7c0e711cc26708e7b"
-        }
-      },
-      "read_receipt": {
-        "source_id": "dataverse:dataverse.harvard.edu",
-        "file_id": 6964956,
-        "url": "https://dataverse.harvard.edu/api/access/datafile/6964956?format=original",
-        "status": "external_download_required",
-        "reason": "HTTP Error 400: Bad Request"
-      },
       "specialties": [
         {
           "code": "50201",
@@ -2689,7 +2691,12 @@
           "state": "title_match",
           "title": "<b>Evaluation of Policy-Relevant Forecasting Advantage of Machine and Deep Learning Architectures over Classical Econometrics: Evidence from Ghanaian Headline Inflation</b>",
           "doi": "10.6084/m9.figshare.33086285.v1",
-          "url": "https://doi.org/10.6084/m9.figshare.33086285.v1"
+          "url": "https://doi.org/10.6084/m9.figshare.33086285.v1",
+          "graded_example": {
+            "level": "checked_value",
+            "example": "United States, 2023: GDP (current US$) = 27,811,517,000,000.",
+            "evidence": "../experiments/research-index/economics.json"
+          }
         },
         {
           "code": "50203",
@@ -2735,39 +2742,54 @@
           "doi": "10.5281/zenodo.24836911",
           "url": "https://doi.org/10.5281/zenodo.24836911"
         }
-      ]
+      ],
+      "previous_example": {
+        "level": "catalog_record",
+        "example": "Food-price volatility index",
+        "evidence": "https://dataverse.harvard.edu/api/access/datafile/6964956",
+        "record": "doi:10.7910/DVN/GYEG59",
+        "replay": {
+          "action": "read_repository_file",
+          "args": {
+            "source_id": "dataverse:dataverse.harvard.edu",
+            "file_id": 6964956,
+            "checksum_type": "MD5",
+            "checksum_value": "f4ba71344a4a70c7c0e711cc26708e7b"
+          }
+        },
+        "read_receipt": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 6964956,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/6964956?format=original",
+          "status": "external_download_required",
+          "reason": "HTTP Error 400: Bad Request"
+        }
+      },
+      "level": "checked_value",
+      "example": "United States, 2023: GDP (current US$) = 27,811,517,000,000.",
+      "evidence": "../experiments/research-index/economics.json",
+      "replay": {
+        "action": "read_indicator",
+        "args": {
+          "indicator": "NY.GDP.MKTP.CD",
+          "economy": "USA",
+          "year": 2023
+        }
+      },
+      "read_receipt": {
+        "status": "reported_value",
+        "value": 27811517000000
+      }
     },
     {
       "code": "5.3",
       "field": "Education",
       "group": "Social sciences",
-      "level": "verified_file",
       "supplier_leads": [],
       "new_observations": [],
       "archive_searches": [
         "https://dataverse.harvard.edu/api/search?q=school+enrollment&type=file&fq=fileAccess%3APublic&start=0&per_page=4"
       ],
-      "example": "Law school enrolment in Washington state",
-      "evidence": "https://dataverse.harvard.edu/api/access/datafile/10987420",
-      "record": "doi:10.7910/DVN/TEKFSA",
-      "replay": {
-        "action": "read_repository_file",
-        "args": {
-          "source_id": "dataverse:dataverse.harvard.edu",
-          "file_id": 10987420,
-          "checksum_type": "MD5",
-          "checksum_value": "1fe4f73704779bb46b8a0992c831c94b"
-        }
-      },
-      "read_receipt": {
-        "source_id": "dataverse:dataverse.harvard.edu",
-        "file_id": 10987420,
-        "url": "https://dataverse.harvard.edu/api/access/datafile/10987420?format=original",
-        "status": "verified_bytes",
-        "bytes": 8570,
-        "sha256": "74f5d01b0b8a2e68feb0ec606fdb0a7f6e956314994324643782dc254bcd5ea7",
-        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-      },
       "specialties": [
         {
           "code": "50301",
@@ -2780,6 +2802,11 @@
           "doi": "10.5281/zenodo.23301691",
           "url": "https://doi.org/10.5281/zenodo.23301691",
           "graded_example": {
+            "level": "checked_value",
+            "example": "Brazil, 2022: School enrollment, primary (% gross) = 104.667419433594.",
+            "evidence": "../experiments/research-index/education.json"
+          },
+          "previous_graded_example": {
             "level": "verified_file",
             "example": "Law school enrolment in Washington state",
             "evidence": "https://dataverse.harvard.edu/api/access/datafile/10987420"
@@ -2796,7 +2823,46 @@
           "doi": "10.5281/zenodo.23301691",
           "url": "https://doi.org/10.5281/zenodo.23301691"
         }
-      ]
+      ],
+      "previous_example": {
+        "level": "verified_file",
+        "example": "Law school enrolment in Washington state",
+        "evidence": "https://dataverse.harvard.edu/api/access/datafile/10987420",
+        "record": "doi:10.7910/DVN/TEKFSA",
+        "replay": {
+          "action": "read_repository_file",
+          "args": {
+            "source_id": "dataverse:dataverse.harvard.edu",
+            "file_id": 10987420,
+            "checksum_type": "MD5",
+            "checksum_value": "1fe4f73704779bb46b8a0992c831c94b"
+          }
+        },
+        "read_receipt": {
+          "source_id": "dataverse:dataverse.harvard.edu",
+          "file_id": 10987420,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/10987420?format=original",
+          "status": "verified_bytes",
+          "bytes": 8570,
+          "sha256": "74f5d01b0b8a2e68feb0ec606fdb0a7f6e956314994324643782dc254bcd5ea7",
+          "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        }
+      },
+      "level": "checked_value",
+      "example": "Brazil, 2022: School enrollment, primary (% gross) = 104.667419433594.",
+      "evidence": "../experiments/research-index/education.json",
+      "replay": {
+        "action": "read_indicator",
+        "args": {
+          "indicator": "SE.PRM.ENRR",
+          "economy": "BRA",
+          "year": 2022
+        }
+      },
+      "read_receipt": {
+        "status": "reported_value",
+        "value": 104.667419433594
+      }
     },
     {
       "code": "5.4",
@@ -3484,5 +3550,9 @@
       "specialties": []
     }
   ],
-  "evidence_base": "https://research.shunyaekam.com/toorus/routes/"
+  "evidence_base": "https://research.shunyaekam.com/toorus/routes/",
+  "baseline": {
+    "tested_utc": "2026-12-05T00:42:17.842743+00:00",
+    "release": "toorus-v0.2.0-beta.12"
+  }
 }

@@ -4,10 +4,10 @@ if (navigator.clipboard) {
   copyButton.addEventListener('click', async () => {
     const status = document.querySelector('#copy-status');
     try {
-      await navigator.clipboard.writeText(document.querySelector('#agent-link').href);
-      status.textContent = 'Copied. Paste the link with your question.';
+      await navigator.clipboard.writeText(document.querySelector('#instruction').textContent.trim());
+      status.textContent = 'Copied. Paste the instruction with your question.';
     } catch {
-      status.textContent = 'Copy the link from “Open agent instructions”.';
+      status.textContent = 'Select and copy the instruction above.';
     }
   });
 }
@@ -51,6 +51,7 @@ function drawReading() {
   slider.setAttribute('aria-valuetext', time + ', ' + value);
 }
 if (ctx) {
+  canvas.hidden = false;
   slider.parentElement.hidden = false;
   slider.addEventListener('input', drawReading);
   window.addEventListener('resize', drawReading);
