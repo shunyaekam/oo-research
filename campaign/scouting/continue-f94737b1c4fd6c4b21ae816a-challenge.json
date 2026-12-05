@@ -1,0 +1,173 @@
+{
+  "lead": {
+    "id": "ARXP-30034",
+    "title": "Selected Open Problems in Continuous-Time Quantum Walks",
+    "source": "https://unsolvedscience.org/problems/#ARXP-30034",
+    "question": "For every finite primitive distance-regular graph on n vertices, must its infinite-time average mixing matrix for the adjacency quantum walk have rank n?",
+    "verification": {
+      "tier": "tier1_formal",
+      "adapter": "exact_numeric_verifier",
+      "verifier_repo": "verifiers/pending/arxp-30034",
+      "criteria": "Formal proof (Lean 4 / Coq) or exact algebraic/numeric verification with zero approximation, submitted via reproducible PR.",
+      "compute_runs_on": "contributor_local"
+    },
+    "sources": [
+      {
+        "label": "arXiv (2024)",
+        "url": "http://arxiv.org/abs/2404.02236v1"
+      }
+    ],
+    "subfield": "Optics & Photonics",
+    "spec_audit": "community_audit_needed",
+    "milestones": [],
+    "dead_ends": [],
+    "prior_contributions": [
+      {
+        "kind": "solution",
+        "sha256": "adf94f9ecd19e323afd625d5b5ec18f2b5b8c2d35cf80e5f360c3cef55f91629",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Explicit infinite family of connected graphs with rank-2 average mixing matrix resolving Section 4.2 of arXiv:2404.02236",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30034/brean0-explicit-infinite-family-of-connected-gr.json"
+      },
+      {
+        "kind": "reduction",
+        "sha256": "2244ed6896e36c5f4c1c612320079c66c99791246995c9f8e7eec19ba2cb2300",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Reduce quantum average mixing rank to an exact distance test. The proof covers every primitive distance-regular graph of diameter two. An independent product construction covers non-middle Johnson slices. Two rational calculations agree for all 319 primitive parameter arrays in our 5,476-array catalogue screen. Unlisted graphs of larger diameter remain open.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30034/shunyaekam-johnson-family-reduction.json"
+      },
+      {
+        "kind": "spec_audit",
+        "sha256": "8192f428364c28733979782de134ef2e1d43f2d0f05bf6f18f9affa8f2005b11",
+        "milestone_id": null,
+        "replication_of": null,
+        "status": "merged_upstream",
+        "summary": "Give each claim a numbered target in the Coutinho\u2013Guo survey. Two July 2026 preprints report a negative answer to Problem 3.2 on the nine-cycle. Problem 4.1 asks a different, universal question about the rank of a time average. Reproducible graph controls show how dropping one hypothesis yields a false counterexample.",
+        "source": "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30034/shunyaekam-quantum-walk-scope.json"
+      }
+    ],
+    "research_section": {
+      "parent": "ARXP-30034",
+      "paper": "https://arxiv.org/abs/2404.02236",
+      "section": "4.1",
+      "question": "For every finite primitive distance-regular graph on n vertices, must its infinite-time average mixing matrix for the adjacency quantum walk have rank n?",
+      "source": "https://arxiv.org/html/2404.02236v1#S4",
+      "tracking": "https://github.com/shunyaekam/oo-research/issues/27",
+      "settlement": "Give one primitive distance-regular graph with a certified rank defect, or a proof for all such graphs. Confirm the graph and scope independently. Finite positive cases are controls.",
+      "worksheet": "checks/quantum_walk_rank.py",
+      "prior_art": [
+        "https://arxiv.org/abs/2610.10017",
+        "https://airr.science/papers/ARR-2026-0W80EN2QVQ8HDSED/versions/v1/"
+      ],
+      "excluded_sibling": {
+        "section": "3.2",
+        "reason": "Two 2026 papers report non-uniform mixing for the nine-cycle.",
+        "sources": [
+          "https://arxiv.org/abs/2607.04207",
+          "https://arxiv.org/abs/2607.28345"
+        ]
+      },
+      "family_proof": "campaign/quantum-walks/distance-rank/README.md",
+      "diameter_three": "campaign/quantum-walks/distance-rank/diameter-three.md",
+      "next_test": "Study the nontrivial order-at-least-three case in the lead-in to journal Problem 4.2. The two-vertex case is known and is outside this next test. For diameter three use the modular obstruction and the valency-512 exclusion in the supplied notes. Try to exclude the one remaining possible integer eigenvalue for all valencies, or construct a realized graph with a rank defect. The new full-rank families are controls. A failed modular test is inconclusive.",
+      "reviewed_other_solutions": [
+        {
+          "sha256": "adf94f9ecd19e323afd625d5b5ec18f2b5b8c2d35cf80e5f360c3cef55f91629",
+          "source": "https://github.com/Okidoki9903/unsolved-science/pull/1224",
+          "reason": "The contributor names arXiv v1 Problem 4.2, rank two on an infinite family of connected graphs. Our v1 Problem 4.1 quantifies over primitive distance-regular graphs. Compare problem text and version, as the journal numbering differs."
+        }
+      ],
+      "frontier_note": "campaign/quantum-walks/distance-rank/modular-rank.md",
+      "rank_checker": "campaign/quantum-walks/distance-rank/observability.py"
+    },
+    "catalogue": "Unsolved Science",
+    "listed_status": "open",
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "local_handoff": [
+      {
+        "kind": "reduction",
+        "source": "https://github.com/Okidoki9903/unsolved-science/pull/2857",
+        "scope": "[ARXP-30034] Exclude quantum-walk rank defects in several infinite families and through valency 512 in diameter three",
+        "next_open_questions": "Compare the precise claim in this existing submission before taking up a different subquestion."
+      }
+    ],
+    "continuation": true,
+    "remaining_obligation": "Exclude the integer defect mode in the remaining primitive diameter-three arrays or realize one with a defect. Combining the partial theorem with the reported scan through 512, any outstanding diameter-three counterexample must have k > 512 and at least one of k\u2082 < k, k\u2083 < k, or 2c\u2083 > k. The arbitrary-diameter n \u2265 3 claim remains open on the evidence reviewed. An independent reviewer should check the weighted-kernel identity, the proof that only one mode can vanish, the normalized eigenvalue bounds for all distance relations, and the signs in the terminal recurrence. A realized primitive diameter-three graph satisfying the new inequalities together with an exact vanishing cosine sum would falsify the partial theorem. The local replay verifies specific cases and does not reproduce the full valency-512 scan or establish catalogue verifier availability. The literature and submission search was bounded.",
+    "basis_receipt": "continue-f94737b1c4fd6c4b21ae816a.json",
+    "prior_attempt": {
+      "statement": "Original quantifier. For every finite primitive distance-regular graph G on n vertices, does the adjacency continuous-time quantum walk have an infinite-time Ces\u00e0ro average mixing matrix of ordinary rank n? Here primitive means that every nonidentity distance graph is connected. On the literal wording, K\u2082 has rank 1 under this convention. The journal lead-in motivates the intended n \u2265 3 question. Assigned next_test. For primitive distance-regular graphs of diameter three, exclude the remaining possible integer defect eigenvalue at unbounded valency or exhibit a realized graph with an exact rank defect. This draft proves full rank for every primitive diameter-three graph and every valency.",
+      "significance": "The proof removes the valency bound from the diameter-three result in the handoff. It uses the terminal cosine recurrence for nonpositive eigenvalues and a lower bound on graph order for positive eigenvalues. It applies directly to real adjacency eigenvalues, so the prior integer-mode reduction is unnecessary for this proof.",
+      "settlement_test": "For the intended universal question, prove rank n for every finite primitive distance-regular graph of order at least three, or give one such graph with a certified singular average mixing matrix. The diameter-three test uses the same alternatives restricted to diameter three. An exact counterexample certificate consists of a realized graph, verification that all its distance relations are connected, and a nonprincipal adjacency eigenvalue at which the normalized distance eigenvalues sum to zero.",
+      "aliases": "Coutinho\u2013Guo arXiv v1 Open Problem 4.1 and journal Open Problem 4.2 are the same ordinary-rank question. Equivalent formulations are nonsingularity of the Ces\u00e0ro average mixing matrix and strict positivity of the sum of normalized distance eigenvalues on each nonprincipal adjacency eigenspace.",
+      "verdict": "shortlist",
+      "primary_sources": "[\"https://arxiv.org/abs/2404.02236\",\"https://arxiv.org/html/2404.02236v1#S4\",\"https://www.degruyterbrill.com/document/doi/10.1515/spma-2024-0025/html\",\"https://arxiv.org/pdf/1103.2578#page=16\",\"https://arxiv.org/abs/2610.10017\",\"https://airr.science/papers/ARR-2026-0W80EN2QVQ8HDSED/versions/v1/\",\"https://arxiv.org/abs/2607.04207\",\"https://arxiv.org/abs/2607.28345\",\"https://github.com/shunyaekam/oo-research/issues/27\",\"https://github.com/Okidoki9903/unsolved-science/pull/1185\",\"https://github.com/Okidoki9903/unsolved-science/pull/1219\",\"https://github.com/Okidoki9903/unsolved-science/pull/1224\",\"https://github.com/Okidoki9903/unsolved-science/pull/2857\",\"https://github.com/shunyaekam/oo-research/blob/a04a6ae5c10d157b05ff8b560d6c8783b0eb7730/campaign/quantum-walks/distance-rank/modular-rank.md\"]",
+      "attempt": "The GitHub records show that #1185, #1219 and #1224 merged and #2857 remains open. Credit #1185 for the scope audit, #1219 for the distance criterion, diameter-two proof and Johnson family result, #1224 for Brean0\u2019s rank-two connected family addressing journal Problem 4.1, and #2857 for the reported valency-512 exclusion and further family results. The arXiv v1 numbered Problem 4.2 concerns nonnegative rank. The two C\u2089 papers address instantaneous mixing, Kang studies a chosen time law, and Eriksson studies Ces\u00e0ro mixing in diameter two. The bounded search located neither a prior all-valency diameter-three proof nor a relevant Graveyard entry. The supplied worksheet ran unchanged and returned C\u2084 rank 2/4 (imprimitive), Petersen rank 10/10, and the diameter-three odd graph O\u2084 rank 35/35. An additional integer-arithmetic check passed 101,858 relaxed inputs to the nonpositive terminal recurrence, and a low-valency recurrence check covered 6 tuples at k=2 and 65 at k=3. The proof below supplies the unbounded result. I did not rerun the valency-512 scan or establish availability of a catalogue machine verifier.",
+      "proof_or_witness": "Let A_i be the distance matrices of a primitive diameter-three graph, with valencies k_i, k\u2080=1 and k\u2081=k. On a nonprincipal adjacency eigenspace with eigenvalue x let u_i be the eigenvalue of A_i/k_i, so u\u2080=1 and u\u2081=x/k. The weighted Schur-square identity gives (1/n)\u2211 A_i/k_i = \u2211 E_j\u2218E_j/m_j, where E_j are adjacency projectors and m_j their ranks. Each Schur square is positive semidefinite. Positive reweighting therefore preserves the common kernel, so the average mixing matrix is singular exactly when S=1+u\u2081+u\u2082+u\u2083 vanishes on some nonprincipal eigenspace. The principal sum is 4. Also 1+x+k\u2082u\u2082+k\u2083u\u2083=0 because \u2211 A_i=J.\n\nEvery nonidentity relation is connected by primitivity and is nonbipartite. Indeed, if one were bipartite, the projector onto its simple negative-valency eigenvalue would be the normalized outer product of its two-coloring sign vector. It belongs to the distance algebra, so it is constant on each distance relation. Every relation would then consist entirely of same-color pairs or entirely of opposite-color pairs. A same-color pair exists since the two parts have equal size and n>2. Its relation would be disconnected. Consequently \u22121<u_i<1 for i>0, and each k_i for i>0 is at least 2.\n\nSuppose x>0 and S=0. Put s=\u2212u\u2082 and v=\u2212u\u2083. Then s+v=1+x/k, and s,v<1 imply s,v>x/k. Write s=x/k+\u03b1 and v=x/k+\u03b2 with \u03b1,\u03b2>0 and \u03b1+\u03b2=1\u2212x/k. The weighted sum gives 1+x=k\u2082s+k\u2083v \u2265 (k\u2082+k\u2083)x/k+2(1\u2212x/k). Two vertices at distance three have disjoint neighborhoods and both lie outside their union, so n\u22652k+2 and k\u2082+k\u2083=n\u22121\u2212k\u2265k+1. The lower bound is therefore at least 2+(k\u22121)x/k, which exceeds 1+x since x<k. This is a contradiction.\n\nFor x=0, the forward recurrence gives u\u2082=\u22121/b\u2081, where b\u2081\u22651. The terminal recurrence is (x\u2212a\u2083)u\u2083=c\u2083u\u2082 with a\u2083=k\u2212c\u2083\u22650. Thus a\u2083>0 and u\u2083>0, giving S>0.\n\nFor x=\u2212t<0, one has 0<t<k. Set D=k\u2212c\u2083+t>0 and use the terminal recurrence to write u\u2083=\u2212c\u2083u\u2082/D. If u\u2082\u22650 then u\u2083\u22640 and S=1\u2212t/k+(1\u2212D/c\u2083)u\u2083. The coefficient satisfies 1\u2212D/c\u2083\u22641\u2212t/k because c\u2083\u2264k. A nonpositive coefficient gives S\u22651\u2212t/k>0. A positive coefficient gives S>0 by u\u2083>\u22121.\n\nIf u\u2082<0 then u\u2083>0. The forward recurrence gives u\u2082=(t\u00b2+(k\u2212b\u2081\u22121)t\u2212k)/(kb\u2081), so it suffices to show 1\u2212t/k+u\u2082\u22650. For k\u22653 and b\u2081=1 this expression is t(t+k\u22123)/k>0. For k=3 and b\u2081=2 it is (t\u00b2\u22122t+3)/6>0. For k\u22654 and b\u2081\u22652, the assumption u\u2082<0 gives t\u00b2<k, hence t/k<1/2, and the recurrence gives u\u2082\u2265\u22121/b\u2081\u2265\u22121/2. Finally, k=2 forces a cycle, and the primitive diameter-three case is C\u2087. Its three nonidentity valencies are 2, yielding S=1/2 directly from the weighted sum. Thus no nonprincipal eigenspace has zero sum.",
+      "remaining_obligation": "The intended universal n \u2265 3 claim remains open on the evidence reviewed. The diameter-three proof awaits independent review. A reviewer should check the weighted-kernel identity, the strict lower bound on normalized relation eigenvalues, the disjoint-neighborhood count, and the signs in the terminal recurrence. The smallest mathematical refutation would be one realized primitive diameter-three graph with one certified nonprincipal eigenvalue x and exact cosines satisfying 1+u\u2081(x)+u\u2082(x)+u\u2083(x)=0. The search leaves literature priority unresolved.",
+      "evidence_kind": "new_claim"
+    },
+    "submission_search": {
+      "matched": 8,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30034] Exclude quantum-walk rank defects in several infinite families and through valency 512 in diameter three",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2857",
+          "state": "open"
+        },
+        {
+          "title": "[infra] Auto-merge skips every eligible PR because /search/issues overwrites the core rate-limit budget",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3713",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30034] Spec audit: Scope Open Problem 2.4 to polynomial PGST decision and certified times",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2818",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30034] Exact uniform random-time quantum mixing on infinitely many paths",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1963",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30034] Solution: Explicit infinite family of connected graphs with rank-2 average mixing matrix resol...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1224",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30034] Exclude an infinite family of quantum-walk rank counterexamples",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1219",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30034] Separate the nine-cycle result from the average-mixing rank problem",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1185",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30034] Uniform random-time mixing for odd composite prime-power paths",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2216",
+          "state": "open"
+        }
+      ]
+    }
+  },
+  "review": {
+    "statement": "ARXP-30034 asks whether every finite primitive distance-regular graph G on n vertices has rank n for the infinite-time Ces\u00e0ro average of the adjacency quantum walk. Here primitivity means every nonidentity distance relation is connected. With that definition, the literal quantifier includes K\u2082 and is false. The journal lead-in singles out complete graphs on more than two vertices. I use the supplied handoff\u2019s n \u2265 3 scope for the shortlisted question. The independent challenge reproduces the proposed proof for every primitive graph of diameter three, with no valency bound. [arXiv v1, Problem 4.1](https://arxiv.org/html/2404.02236v1#S4) [Journal, Problem 4.2](https://www.degruyterbrill.com/document/doi/10.1515/spma-2024-0025/html)",
+    "significance": "The diameter-three argument treats every real adjacency eigenvalue and removes the dependence on the reported valency-512 scan for that diameter. The result reproduces the claim in PreviousAttempt.txt. The arbitrary-diameter claim for n \u2265 3 remains unresolved in the sources reviewed.",
+    "settlement_test": "For n \u2265 3, prove that \u03a3\u1d62 u\u1d62(x) is positive at every nonprincipal adjacency eigenvalue x of every finite primitive distance-regular graph, where u\u1d62(x) is the eigenvalue of the distance-i matrix divided by its valency. Alternatively, exhibit one realized graph in that scope, certify its distance-regularity and primitivity, and give an exact nonprincipal mode with \u03a3\u1d62 u\u1d62(x)=0. A realized diameter-three witness meeting those conditions would also falsify the audited proof.",
+    "aliases": "Coutinho\u2013Guo Open Problem 4.1 in arXiv v1, Open Problem 4.2 in the journal, full rank of the adjacency average mixing matrix, and nonsingularity of the Ces\u00e0ro average mixing matrix. The arXiv history lists only v1. Journal Problem 4.1 and arXiv v1 Problem 4.2 concern the separate rank-two question.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/2404.02236\",\"https://arxiv.org/html/2404.02236v1#S4\",\"https://www.degruyterbrill.com/document/doi/10.1515/spma-2024-0025/html\",\"https://arxiv.org/pdf/1103.2578#page=16\",\"https://arxiv.org/abs/2610.10017\",\"https://airr.science/papers/ARR-2026-0W80EN2QVQ8HDSED/versions/v1/\",\"https://arxiv.org/abs/2607.04207\",\"https://arxiv.org/abs/2607.28345\",\"https://github.com/shunyaekam/oo-research/issues/27\",\"https://github.com/Okidoki9903/unsolved-science/pull/1185\",\"https://github.com/Okidoki9903/unsolved-science/pull/1219\",\"https://github.com/Okidoki9903/unsolved-science/pull/1224\",\"https://github.com/Okidoki9903/unsolved-science/pull/2857\",\"https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30034/shunyaekam-johnson-family-reduction.json\",\"https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30034/brean0-explicit-infinite-family-of-connected-gr.json\"]",
+    "attempt": "I checked the negative-eigenvalue sign split in PreviousAttempt.txt against the Koppinen identity used by Godsil and ran the supplied worksheet with exact rational arithmetic. GitHub shows #1219 merged for the distance criterion, diameter two, and the Johnson-family reduction. It shows #1185 merged for the scope audit and graph controls, and #1224 merged for Brean0\u2019s connected rank-two family, which addresses arXiv v1 Problem 4.2. The #2857 handoff is open and reports the valency-512 bound and additional full-rank families. Its finite scan and the merged family results overlap parts of the proposed diameter-three theorem. The scoped search found no published or merged proof of the unrestricted diameter-three statement. [Godsil, Theorem 8.1](https://arxiv.org/pdf/1103.2578#page=16) [#1219](https://github.com/Okidoki9903/unsolved-science/pull/1219) [#1185](https://github.com/Okidoki9903/unsolved-science/pull/1185) [#1224](https://github.com/Okidoki9903/unsolved-science/pull/1224) [#2857](https://github.com/Okidoki9903/unsolved-science/pull/2857)\n\nThe two nine-cycle papers answer the instantaneous-mixing question in Problem 3.2. Kang studies averaging under chosen observation times, and Eriksson studies strongly regular graphs. The supplied files and tracking search yielded no relevant Graveyard entry. The web-access skill file was unreadable under the filesystem policy, so I consulted the primary pages directly. [Cao\u2013Zhu](https://arxiv.org/abs/2607.04207) [Gray\u2013Patel\u2013Young](https://arxiv.org/abs/2607.28345) [Kang](https://arxiv.org/abs/2610.10017) [Eriksson](https://airr.science/papers/ARR-2026-0W80EN2QVQ8HDSED/versions/v1/)",
+    "proof_or_witness": "Let A\u1d62 be the distance matrices with valencies k\u1d62 and let E\u2c7c be the adjacency projectors of ranks m\u2c7c. Koppinen\u2019s identity gives (1/n)\u03a3\u1d62 A\u1d62/k\u1d62=\u03a3\u2c7c(E\u2c7c\u2218E\u2c7c)/m\u2c7c. Each Schur square is positive semidefinite, so both sides have the same kernel as M\u0302=\u03a3\u2c7c E\u2c7c\u2218E\u2c7c. On a nonprincipal eigenspace write S=1+u\u2081+u\u2082+u\u2083. Then 1+ku\u2081+k\u2082u\u2082+k\u2083u\u2083=0 since \u03a3\u1d62 A\u1d62=J. Each nonidentity relation is connected and nonbipartite for n\u22653. Indeed, a connected bipartite relation would have a negative-valency projector proportional to the outer product of its coloring sign vector. This projector is in the distance algebra, forcing every relation to consist entirely of same-color or opposite-color pairs. Some same-color pair exists, and its relation would be disconnected. Thus \u22121<u\u1d62<1 on every nonprincipal mode and k\u1d62\u22652 for i>0. [Godsil, Theorem 8.1](https://arxiv.org/pdf/1103.2578#page=16)\n\nFor the challenged step put x=\u2212t with 0<t<k and D=k\u2212c\u2083+t>0. The first and terminal distance recurrences give kb\u2081u\u2082=t\u00b2+a\u2081t\u2212k, with a\u2081=k\u2212b\u2081\u22121\u22650, and Du\u2083=\u2212c\u2083u\u2082. If u\u2082\u22650, then u\u2083\u22640 and S=1\u2212t/k+(1\u2212D/c\u2083)u\u2083. A nonpositive coefficient gives S\u22651\u2212t/k>0. A positive coefficient is at most 1\u2212t/k by c\u2083\u2264k, and u\u2083>\u22121 gives S>0. If u\u2082<0, then u\u2083>0 and t\u00b2<k. For k\u22654 and b\u2081\u22652 this yields t/k<1/2 and u\u2082\u2265\u22121/b\u2081\u2265\u22121/2. For k\u22653 and b\u2081=1, the partial sum 1\u2212t/k+u\u2082 equals t(t+k\u22123)/k. For k=3 and b\u2081=2 it equals (t\u00b2\u22122t+3)/6. Both are positive. The k=2 primitive diameter-three case is C\u2087, with k\u2082=k\u2083=2 and S=1/2 from the weighted sum.\n\nThe other modes close the diameter-three argument. At x=0, u\u2082=\u22121/b\u2081 and the terminal recurrence gives a\u2083>0 and u\u2083>0. If 0<x<k and S=0, then \u2212u\u2082 and \u2212u\u2083 both exceed x/k because each is less than 1 and their sum is 1+x/k. Their excesses sum to 1\u2212x/k. Disjoint neighborhoods of two vertices at distance three give n\u22652k+2, so k\u2082+k\u2083\u2265k+1. With k\u2082,k\u2083\u22652, the weighted identity would imply 1+x\u22652+(k\u22121)x/k>1+x. The principal sum is 4.\n\nExact replay data using the worksheet\u2019s graph_scope, average_mixing and exact_rank functions. O\u2084 is the disjointness graph on 3-subsets of a 7-set, with spectrum {4,\u22123,2,\u22121} and distance valencies (1,4,12,18). At x=\u22123 its cosines are (1,\u22123/4,5/12,\u22121/6), giving S=1/2. At x=\u22121 they are (1,\u22121/4,\u22121/4,1/6), giving S=2/3. Q\u2083 has vertices 0 through 7 and edges i\u2194i XOR j for j\u2208{1,2,4}, with spectrum {3,1,\u22121,\u22123}. Its x=\u22123 cosines are (1,\u22121,1,\u22121), giving S=0. Its distance relations fail the connectivity test. Both M\u0302 and the matrix with entries 1/k_dist(u,v) have rank 35 on O\u2084 and 4 on Q\u2083. Reconstruct the cosines by counting neighbors at each distance from vertex 0 and applying the first two forward recurrences. The worksheet also reproduced C\u2084 rank 2/4 and Petersen rank 10/10. For the literal scope, K\u2082 has projectors (1/2)[[1,1],[1,1]] and (1/2)[[1,\u22121],[\u22121,1]], hence M\u0302=J/2 of rank 1.",
+    "remaining_obligation": "Independently check the distance-algebra argument for the strict cosine bounds, the forward and terminal recurrence signs, the positive-mode inequality, and the positive-semidefinite kernel identity. If the diameter-three argument is accepted, the unresolved n \u2265 3 obligation is diameter four and above beyond the known families. The local rank replay covered only the named graphs. The valency-512 scan and high-diameter family proofs were outside this replay. Catalogue verifier availability and literature priority remain unverified.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-05T01:00:53.536355+00:00"
+}
