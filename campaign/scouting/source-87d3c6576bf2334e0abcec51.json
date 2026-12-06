@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21505",
+    "title": "Swampland distance conjecture, inflation and \u03b1-attractors",
+    "source": "https://doi.org/10.1007/jhep08(2019)160",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Swampland distance conjecture, inflation and \u03b1-attractors",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21505, Question 1 (intake numbering for \u00a7IV.2, Eq. (18) of Scalisi and Valenzuela). Does there exist a four-dimensional Type II Calabi\u2013Yau compactification with a one-parameter infinite-distance degeneration and a purely saxionic inflationary trajectory whose derived potential realizes the leading plateau form V(\u03c6) = V\u2080 \u2212 V\u2081/\u03c6 + O(\u03c6\u207b\u00b2), with V\u2080,V\u2081 > 0 and kinetic term \u22123\u03b1(\u2202\u03c6)\u00b2/(4\u03c6\u00b2), over a controlled interval providing at least 60 e-folds before inflation ends? The interval must have stabilized transverse moduli, subleading corrections to the potential and its slow-roll derivatives, and H below the quantum-gravity cutoff throughout. The authors pose the potential question in prose. The one-parameter restriction and the 60 e-fold threshold specify the intake test. [Original paper, \u00a7IV.2](https://arxiv.org/html/1812.07558)",
+    "significance": "The paper obtains the kinetic geometry from the degeneration. A microscopic calculation of the potential and the cutoff on the same trajectory would establish whether that geometry can produce the proposed inflationary phase within a controlled four-dimensional description.",
+    "settlement_test": "One explicit compactification and trajectory satisfying every hypothesis would settle the existential claim positively. Give the compactification and flux or brane data, derive the backreacted metric and potential with controlled errors in the first two derivatives, integrate the background to the end of inflation, and check the transverse masses, tower spectrum and cutoff at every point of the interval. A negative resolution requires an obstruction covering every compactification in the stated class. The test concerns a finite interval near the boundary. Under the paper\u2019s assumed exponentially vanishing cutoff, a fixed positive plateau cannot remain controlled all the way to infinite distance because H tends to a positive constant.",
+    "aliases": "Exponential \u03b1-attractor plateau, pole inflation in the inverse saxion coordinate, and inflaton plateau near an infinite-distance Calabi\u2013Yau degeneration. Fibre inflation and sequestered inflation are related constructions with different hypotheses.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1812.07558v1\",\"https://arxiv.org/html/1812.07558\",\"https://link.springer.com/content/pdf/10.1007/JHEP08%282019%29160.pdf\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146765-50/submissions/solutions/PHYS-21505/jakeybakeypants-spec-audit-phys-21505-tower-gap-not-identified.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146765-50/submissions/solutions/PHYS-21505/artifacts/jakeybakeypants-spec-audit-phys-21505-tower-gap-not-identified/verify_phys_21505.py\",\"https://arxiv.org/html/1707.05830\",\"https://arxiv.org/html/2108.08492\",\"https://link.springer.com/article/10.1007/JHEP06(2023)129\",\"https://link.springer.com/article/10.1007/JHEP07(2024)186\",\"https://arxiv.org/html/2608.00376\"]",
+    "proof_or_witness": "Prior exact control, credited to Jakeybakeypants in open PR #3569. In reduced Planck units set u = exp(\u2212\u03d5) for canonical \u03d5 and H = (1\u2212u)/1024. The exact Hamilton\u2013Jacobi background has V = 3H\u00b2\u22122(dH/d\u03d5)\u00b2 and \u03b5_H = 2u\u00b2/(1\u2212u)\u00b2. At u = 1/256, \u03b5_H = 2/65025 and H = 255/262144. For towers m\u2099 = n(u/u_ref)^\u03bb with the same unit reference gap at u_ref = 1/4, \u03bb = 1 gives H/m\u2081 = 255/4096 and \u03bb = 2 gives H/m\u2081 = 255/64. The latter has exactly three levels below H. This disproves the inference from an exact background and a common reference mass to tower decoupling for freely specified exponential towers. The witness tests the first tower mass. Its scope is a four-dimensional model with prescribed spectra, leaving the compactification and species cutoff to be derived. [Audit and verifier](https://github.com/Okidoki9903/unsolved-science/pull/3569/files)",
+    "remaining_obligation": "Derive the plateau and the scale hierarchy together in the stated geometric class, or prove an obstruction. Kallosh, Linde, Roest, Westphal and Yamada obtain fibre plateaus along constrained multi-modulus directions and identify higher-order steepening. Kallosh, Linde, Wrase and Yamada obtain sequestered plateaus using a phenomenological uplift. The 2023 F-theory acceleration candidates leave full K\u00e4hler stabilization open. L\u00fcst, Masias, Muntz and Scalisi\u2019s 2024 species-scale argument concerns Starobinsky inflation generated by a tower-induced R\u00b2 term. The 2026 fibre analysis constrains effective correction coefficients and assumes an uplift. Each result leaves at least one hypothesis of Question 1 unverified. The web interface did not return the filtered closed or merged PR results, so that part of the submission history remains unverified. [Fibre inflation](https://arxiv.org/html/1707.05830) [Sequestered inflation](https://arxiv.org/html/2108.08492) [F-theory candidates](https://link.springer.com/article/10.1007/JHEP06(2023)129) [Starobinsky species scale](https://link.springer.com/article/10.1007/JHEP07(2024)186) [2026 fibre analysis](https://arxiv.org/html/2608.00376)",
+    "human_brief": "A flat potential can look ideal for inflation while particles omitted from the calculation are becoming lighter. In a candidate compactification, calculate where those particles become important along the same path as the inflaton. That tells you how much of the plateau you can actually use when counting the 60 e-folds.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T12:45:49.481452+00:00"
+}
