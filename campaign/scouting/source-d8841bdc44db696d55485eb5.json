@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21503",
+    "title": "On the generalized Chen's conjecture on biharmonic submanifolds",
+    "source": "https://doi.org/10.1307/mmj/1347040257",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21503/phase-shift-lab-spec-audit-phys-21503.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "On the generalized Chen's conjecture on biharmonic submanifolds",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21503] Spec audit: the generalized Chen conjecture on biharmonic submanifolds is listed as open, but its...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1944",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "The generalized Chen conjecture asks whether, for every pair of dimensions 1 \u2264 m < n, every smooth Riemannian n-manifold N with sectional curvature K_N \u2264 0 on every tangent two-plane, and every smooth biharmonic isometric immersion \u03c6 : M\u1d50 \u2192 N, the mean curvature vector vanishes identically. The statement includes no completeness or finite-energy hypothesis. The source leaves the conjecture unnumbered. The smallest numbered test used here is Ou\u2013Tang\u2019s equation (9), in Theorem 2.2(2), for four-dimensional affine graphs z = a\u00b7x + c with the induced metric in an ambient conformal metric h = f(z)\u207b\u00b2\u03b4. [Ou\u2013Tang, \u00a7\u00a71\u20133](https://arxiv.org/pdf/1006.1838)",
+    "significance": "The universal implication fails already for a four-dimensional hypersurface in a five-dimensional conformally flat ambient space with strictly negative sectional curvature. Ou and Tang\u2019s Corollary 3.4 extends existence to every positive codimension in nonpositively curved ambient spaces. [Ou\u2013Tang, Theorem 3.3 and Corollary 3.4](https://arxiv.org/pdf/1006.1838)",
+    "settlement_test": "A universal proof would have to establish H \u2261 0 whenever the bitension field vanishes under the stated hypotheses. One isometric immersion with K_N \u2264 0 everywhere, identically zero bitension, and H nonzero somewhere refutes it. For the numbered graph test, verify equation (9) identically on the graph domain, check the sign of every ambient sectional curvature, and check that f\u2032 is nonzero.",
+    "aliases": "Generalized Chen conjecture, generalized B.-Y. Chen conjecture, and generalized biharmonic conjecture. The original Chen conjecture is the separate Euclidean case. The constant-nonpositive-curvature and completeness formulations add hypotheses. Seo and Yun withdrew their claimed space-form proof after identifying missing steps. Fu, Hong, and Yang\u2019s 2026 preprint establishes restricted space-form cases, including parallel normalized mean curvature in arbitrary dimension and codimension. [Ou\u2013Tang](https://arxiv.org/pdf/1006.1838) [Seo\u2013Yun withdrawal](https://arxiv.org/abs/2108.10667) [Fu\u2013Hong\u2013Yang](https://arxiv.org/abs/2611.04159)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/1006.1838\",\"https://arxiv.org/pdf/1006.1838\",\"https://github.com/Okidoki9903/unsolved-science/pull/1944\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21503/phase-shift-lab-spec-audit-phys-21503.json\",\"https://www.sciencedirect.com/science/article/pii/S0393044014002319\",\"https://arxiv.org/html/2502.13580v1\",\"https://arxiv.org/abs/2108.10667\",\"https://arxiv.org/abs/2611.04159\"]",
+    "proof_or_witness": "Published-family replay. In Ou\u2013Tang\u2019s Theorem 3.3 take A = B = 1, t = 1/4, a = (1,0,0,0), c = 0. On z > 0 set f(z) = (1+z)^(1/4) and take the graph \u03c6(x) = (x,x\u2081) on x\u2081 > 0 with the induced metric. The three terms in equation (9) have coefficients 21/64, \u22129/64 and \u221212/64 after removing the common factor (1+z)^(-9/4), so the bitension vanishes. For any ambient two-plane P, K(P) = qff\u2033 \u2212 (f\u2032)\u00b2 < 0, where q is the squared length of the projection of the unit vertical vector onto P. Here ff\u2033 < 0 and f\u2032 > 0. The mean curvature magnitude is f\u2032/\u221a2 > 0. Both the graph and the ambient space have finite-length paths to z = 0, which fixes the scope of the witness. Credit for the counterexample goes to Ye-Lin Ou and Liang Tang. The phase-shift-lab audit in PR #1944, merged November 30, 2026, identified the same published resolution and supplied no narrower numbered claim. [Ou\u2013Tang, equation (9), Lemmas 3.1\u20133.2 and Theorem 3.3](https://arxiv.org/pdf/1006.1838) [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1944)",
+    "remaining_obligation": "The catalogued conjecture is settled. A separate intake on complete domains would need explicit hypotheses. Yong Luo proves minimality for complete biharmonic immersions under additional mean-curvature integrability or volume-growth conditions. Marco Usula\u2019s Corollary 2 proves minimality for biharmonic immersions that map interior to interior and boundary to boundary and meet the conformal boundary transversely, with a compact source compactification and a nonpositively curved conformally compact target. These hypotheses restrict the original class of isometric immersions, and the finite-distance boundary in the witness lies outside Usula\u2019s setting. The repository-wide submission query was inaccessible, so the submission comparison is limited to the verified merged audit and its pinned report. [Luo](https://www.sciencedirect.com/science/article/pii/S0393044014002319) [Usula, Corollary 2](https://arxiv.org/html/2502.13580v1) [Pinned audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21503/phase-shift-lab-spec-audit-phys-21503.json)",
+    "human_brief": "Imagine walking along the tilted sheet toward its missing edge. You get there in finite distance. For a complete version of the problem, check that travel distance first. A candidate that passes the local bending equation can still fail the global completeness test.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T11:41:54.058943+00:00"
+}
