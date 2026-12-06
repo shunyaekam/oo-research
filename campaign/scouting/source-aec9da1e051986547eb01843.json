@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21510",
+    "title": "Axion monodromy and the weak gravity conjecture",
+    "source": "https://doi.org/10.1007/jhep04(2016)157",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Axion monodromy and the weak gravity conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21510] Test the exact convex-hull inradius for signed charge bases",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2982",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21510, intake Question 1, concerns the finite charge-hull test in Hebecker, Rompineve and Westphal, \u00a73.2 following Eq. (3.19). For every integer N \u2265 1 and d \u2265 4, every positive-definite charge metric K, and every signed K-orthogonal basis {\u00b1a\u1d62e\u1d62} with a\u1d62 > 0 and K-unit e\u1d62, does checking each squared length a\u1d62\u00b2 \u2265 (d\u22123)/(d\u22122) certify the paper\u2019s centered-ball containment condition? No. The exact condition is \u03a3\u1d62 a\u1d62\u207b\u00b2 \u2264 (d\u22122)/(d\u22123). The paper\u2019s physical application uses cycle charges weighted by inverse cycle volumes and assumes the particle convex-hull condition when transferring the bound to branes wrapped on the same cycles. [Original paper, \u00a73.2](https://inspirehep.net/files/6a539898a7e772f23eab66e3da1529ad#page=1)",
+    "significance": "The convex-hull condition requires charge coverage in every direction. Even when every listed charge clears the length threshold, a direction between those charges can fail the bound.",
+    "settlement_test": "In K-orthonormal coordinates, check every facet inequality \u03a3\u1d62 \u03c3\u1d62x\u1d62/a\u1d62 \u2264 1 for \u03c3\u1d62 \u2208 {\u22121,+1}. A radius-R ball is contained exactly when R\u00b2\u03a3\u1d62 a\u1d62\u207b\u00b2 \u2264 1. For a general finite physical spectrum, equivalently check that for every K-unit direction u there exists an admissible signed vector z with \u27e8u,z\u27e9\u2096 \u2265 R. A separating direction must bound the entire admissible spectrum to certify a physical failure.",
+    "aliases": "Geometric Weak Gravity Conjecture, convex-hull condition (CHC), multi-charge WGC, wrapped-brane charge-to-tension bound. The latest author revision, arXiv v3, incorporates the published version and clarifies the self-dual flux discussion in \u00a73.2. [Author revision](https://arxiv.org/abs/1512.03768v3)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://inspirehep.net/files/6a539898a7e772f23eab66e3da1529ad#page=1\",\"https://arxiv.org/abs/1512.03768v3\",\"https://github.com/Okidoki9903/unsolved-science/pull/2982\",\"https://github.com/Okidoki9903/unsolved-science/pull/2982/files\",\"https://arxiv.org/pdf/1402.2287#page=3\",\"https://arxiv.org/abs/1905.00901\",\"https://arxiv.org/abs/2006.15154\"]",
+    "proof_or_witness": "The hull is \u03a3\u1d62 |x\u1d62|/a\u1d62 \u2264 1. Each sign facet has normal with squared norm \u03a3\u1d62 a\u1d62\u207b\u00b2, so the squared inradius is its reciprocal. For d=4 and a\u2081=a\u2082=3/4, the individual squared lengths are 9/16 > 1/2, while the squared inradius is 9/32 < 1/2. The diagonal unit direction separates the hull from the required ball. Taking a\u2081=a\u2082=1 gives equality. Cheung and Remmen already showed the equal-length two-charge obstruction in unit-ball normalization. Jakeybakeypants gave the exact orthogonal-basis formula and both rational controls in the closed PR #2982. The witness concerns synthetic charge vectors. [Cheung and Remmen, Eq. (9) and Fig. 1](https://arxiv.org/pdf/1402.2287#page=3) [PR #2982, report and artifact](https://github.com/Okidoki9903/unsolved-science/pull/2982/files)",
+    "remaining_obligation": "The verdict covers only intake Question 1. I verified the closed submission and its files. Its closure comment mentions rebundling, but I could not verify a merged copy through the repository search or main-branch paths. The later result of Grimm and van de Heisteeg concerns parametric violations for Type IIA RR axions at infinite complex-structure distance. Lanza, Marchesano, Martucci and Valenzuela study fundamental half-BPS membranes in 4D N=1 EFTs and derive consequences of WGC saturation. Neither result establishes the original fixed-radius bound for a general finite-moduli wrapped-brane spectrum. Settling that physical claim requires a proof over a specified class of compactifications or one admissible compactification with a certified separating direction. [Grimm and van de Heisteeg](https://arxiv.org/abs/1905.00901) [Lanza et al.](https://arxiv.org/abs/2006.15154) [PR #2982 closure](https://github.com/Okidoki9903/unsolved-science/pull/2982)",
+    "human_brief": "A diagonal gap tells you where to look in a real compactification. A brane wrapping a cycle that carries both charges could fill the gap if its tension is low enough. That makes mixed-charge cycles and their tensions the next things to check before calling the gap a physical counterexample.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T23:49:23.188589+00:00"
+}
