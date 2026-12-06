@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21502",
+    "title": "End Point of Black Ring Instabilities and the Weak Cosmic Censorship Conjecture",
+    "source": "https://doi.org/10.1103/physrevlett.116.071102",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "End Point of Black Ring Instabilities and the Weak Cosmic Censorship Conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Q1 (intake numbering, drawn from the conclusion of arXiv v2). In 4+1-dimensional asymptotically flat vacuum Einstein gravity, does there exist a smooth, constraint-satisfying, nonaxisymmetric perturbation of a balanced, singly spinning Emparan\u2013Reall black ring at thickness parameter \u03bd = 0.15, exciting the Gregory\u2013Laflamme mode, whose maximal Cauchy development has a curvature-singular horizon pinch visible from future null infinity at finite retarded time? This is an existence question. The paper\u2019s stronger no-fine-tuning interpretation would require a nonempty open set of such data in a specified initial-data topology. Q2 asks whether an exact Kretschmann profile alone certifies visibility across five-dimensional vacuum metrics. [Original paper and supplement](https://arxiv.org/pdf/1512.04532)",
+    "significance": "Q1 tests whether a Gregory\u2013Laflamme cascade can produce a visible singularity in an isolated, asymptotically flat five-dimensional spacetime. Figueras, Kunesch, and Tunyasuvunakool observed a second generation of bulges at \u03bd = 0.15 using a conformal-factor contour after their apparent-horizon finder failed. The run ended before the inferred pinch. Their \u03bd = 0.2 evolution settled to a spherical Myers\u2013Perry black hole. [Original paper](https://arxiv.org/pdf/1512.04532)",
+    "settlement_test": "For an affirmative answer to Q1, give one admissible initial datum and prove that its development has a shrinking horizon neck with transverse S\u00b2 area tending to zero and unbounded spacetime curvature, with a sequence of regular events approaching the pinch whose outgoing signals reach future null infinity at retarded times tending to a finite limit. A theorem excluding that joint outcome for every admissible datum in Q1 would answer it negatively. One evolution that settles to a spherical black hole would leave the existential question open.",
+    "aliases": "The Endpoint of Black Ring Instabilities and the Weak Cosmic Censorship Conjecture (arXiv v1 title), End Point of Black Ring Instabilities and the Weak Cosmic Censorship Conjecture (v2 and published title), thin Emparan\u2013Reall ring pinch-off, Gregory\u2013Laflamme cascade, five-dimensional weak cosmic censorship. [v1](https://arxiv.org/abs/1512.04532v1) [Published article](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.071102)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1512.04532v1\",\"https://arxiv.org/pdf/1512.04532\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.071102\",\"https://arxiv.org/abs/1503.00721\",\"https://arxiv.org/abs/1605.08116\",\"https://link.springer.com/article/10.1007/JHEP04(2019)169\",\"https://arxiv.org/abs/1006.5960\",\"https://arxiv.org/abs/2210.13501\",\"https://arxiv.org/abs/hep-th/0105111\",\"https://journals.aps.org/prd/abstract/10.1103/PhysRevD.71.127504\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146765-50/submissions/solutions/PHYS-21502/jakeybakeypants-spec-audit-phys-21502-curvature-horizon-degeneracy.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146765-50/submissions/solutions/PHYS-21502/artifacts/jakeybakeypants-spec-audit-phys-21502-curvature-horizon-degeneracy/verify_phys_21502.py\"]",
+    "proof_or_witness": "Q2 is answered negatively by Jakeybakeypants in open PR #3569. In the static five-dimensional Schwarzschild\u2013Tangherlini family, f = 1 \u2212 \u03bc/r\u00b2 and K = 72\u03bc\u00b2/r\u2078. Both \u03bc = +4 and \u03bc = \u22124 give K = 1152/r\u2078. In ingoing coordinates, outgoing radial null rays obey dr/dv = f/2. At r = 1 the slopes are \u22123/2 and +5/2. The positive-mass case has a horizon at r = 2, while the negative-mass case has f > 1 throughout r > 0, allowing rays from arbitrarily near the singularity to escape. I replayed the arithmetic in Python using `from fractions import Fraction; print([(72*m*m, (1-Fraction(m))/2) for m in (4,-4,-3)])`. The exact pairs were (1152, \u22123/2), (1152, 5/2), and (648, 2). The first two pass the equal-curvature and opposite-slope test. The third fails curvature equality as expected. This control concerns static vacuum metrics, and the negative-mass datum lies outside Q1. [Prior audit](https://github.com/Okidoki9903/unsolved-science/pull/3569)",
+    "remaining_obligation": "Q1 still needs a certified evolution and causal visibility result. Santos and Way computed linear ring instability. Tanabe and Armas\u2013Parisini studied perturbative mode behavior in large dimension or in a thin-ring expansion. Lehner\u2013Pretorius and Figueras\u2013Fran\u00e7a\u2013Gu\u2013Andrade obtained numerical pinch-off evidence for black strings with a compact direction. Horowitz\u2013Maeda\u2019s bound concerns finite affine parameter along horizon generators, and Marolf explains its compatibility with finite time measured from infinity. These hypotheses leave Q1 open. GitHub\u2019s closed and merged filters and the main-branch submission lookup were inaccessible, so merged-report coverage remains unverified. [Ring modes](https://arxiv.org/abs/1503.00721) [Thin-ring expansion](https://link.springer.com/article/10.1007/JHEP04(2019)169) [Later black-string evolution](https://arxiv.org/abs/2210.13501) [Marolf](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.71.127504)",
+    "human_brief": "A neck can become very thin while a larger horizon is forming around it. That possibility changes what to compute next. Alongside tracking the neck\u2019s size, follow outgoing light from just outside it and check whether those signals reach distant observers at a finite retarded time.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T10:24:49.541076+00:00"
+}
