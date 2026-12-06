@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21498",
+    "title": "H0 tension, swampland conjectures, and the epoch of fading dark matter",
+    "source": "https://doi.org/10.1103/physrevd.103.043523",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21498/davegoldblatt-fading-dark-matter-hst-fit.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "H0 tension, swampland conjectures, and the epoch of fading dark matter",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "15 humanities and physical-science contributions (PHYS-20409 through ASTR-10011)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1892",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21498 is a paper title. The numbering here is for intake. Q1 asks whether the combined nonlocal likelihood terms improve between the two published c = 0.1 best fits when the dark-matter coupling is freed. Q2 isolates one point of the nonlinear suppression conjecture in Agrawal, Obied and Vafa, \u00a7III B. For their Table II best-fit cosmologies at c = 0.1, with c\u0303 = 0 and c\u0303 = 0.30 respectively, is the ensemble-mean nonlinear total-matter power at z = 0 and k = 1 Mpc\u207b\u00b9 strictly lower in the coupled model? Use collisionless baryons and cold dark matter, Gaussian adiabatic initial conditions from each fit, the original two-exponential scalar potential and field-triggered mass law, and both the scalar force and time-varying dark-matter mass. The quantifier is over the ensemble of initial realizations for this one fixed pair and one fixed scale. [Original paper, Tables I\u2013II and \u00a7III B](https://link.aps.org/accepted/10.1103/PhysRevD.103.043523#page=2)",
+    "significance": "The original joint fit favors a higher H\u2080 with coupling and reduces the reported tension from 4.4\u03c3 to 3.1\u03c3. Q2 checks a separate prediction about the distribution of matter on small scales, where the changing particle mass and the scalar attraction both affect clustering. [Agrawal, Obied and Vafa](https://link.aps.org/accepted/10.1103/PhysRevD.103.043523#page=2)",
+    "settlement_test": "Q1 is decided by subtracting the local SH0ES contribution from the total \u03c7\u00b2 change between the tabulated fits. For Q2, evolve paired realizations with shared random phases and each fit's own cosmology and transfer functions. Estimate the ratio P coupled / P uncoupled in common Mpc units, extrapolate to the target wavenumber, and bound sampling, volume and resolution errors. A converged interval wholly below 1 confirms the specified suppression, one wholly above 1 refutes it, and exact equality would also refute the strict inequality.",
+    "aliases": "AOV fading dark matter, late-onset coupled quintessence, and scalar-dependent dark-matter mass. The original preprint is arXiv:1906.08261 v2 and the journal article is Phys. Rev. D 103, 043523. Fading Dark Sector (FDS) and dark-dimension cosmology are names used for related later models. [Original version record](https://arxiv.org/abs/1906.08261) [Later dark-dimension model](https://arxiv.org/html/2507.03090)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1906.08261\",\"https://link.aps.org/accepted/10.1103/PhysRevD.103.043523#page=2\",\"https://github.com/Okidoki9903/unsolved-science/pull/1892\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21498/davegoldblatt-fading-dark-matter-hst-fit.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21498/artifacts/davegoldblatt-fading-dark-matter-hst-fit/evidence.md\",\"https://arxiv.org/abs/1912.00242\",\"https://arxiv.org/html/2507.03090\",\"https://arxiv.org/html/2611.17422v1\",\"https://arxiv.org/abs/2612.04496\"]",
+    "proof_or_witness": "Q1 is already answered by davegoldblatt in merged PR #1892. Using AOV Table I and taking coupled minus uncoupled, \u0394\u03c7\u00b2 total = \u22123.21 \u2212 1.77 = \u22124.98 and \u0394\u03c7\u00b2 SH0ES = \u22124.62 \u2212 0.72 = \u22125.34, leaving +0.36 for the other terms combined. Table II gives \u0394H\u2080 = 69.12 \u2212 68.13 = +0.99 km s\u207b\u00b9 Mpc\u207b\u00b9. This arithmetic applies to the printed values at two best fits obtained with the local likelihood included. It answers the fit accounting question. [Merged evidence](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21498/artifacts/davegoldblatt-fading-dark-matter-hst-fit/evidence.md)",
+    "remaining_obligation": "Q2 requires a nonlinear calculation for the original threshold model and the specified control. The wavenumber, epoch and collisionless baryon treatment are intake choices that make the paper's qualitative prediction testable. Anchordoqui et al. give a Salam\u2013Sezgin realization. Bedroya, Obied, Vafa and Wu fit a dark-dimension model, and Obied, Vafa and Wu derive one-loop clustering predictions and fit DESI galaxy multipoles using an exponential mass coupling. Their result uses a different coupling history and observable from Q2. Anchordoqui and L\u00fcst study an alternative primordial-black-hole realization. The consulted papers provide no matching theorem or numerical witness for Q2. The supplied PR and its evidence were verified as merged. The broader GitHub PR query was inaccessible, so catalogue coverage beyond that record is incomplete. [Salam\u2013Sezgin realization](https://arxiv.org/abs/1912.00242) [Dark-dimension fits](https://arxiv.org/html/2507.03090) [Full-shape analysis](https://arxiv.org/html/2611.17422v1) [Primordial-black-hole realization](https://arxiv.org/abs/2612.04496)",
+    "human_brief": "Lighter dark-matter particles tend to make a halo's gravitational well shallower, but the same scalar field adds an attraction between those particles. Those effects pull the prediction in opposite directions. A simulation that only lowers the particle masses would miss one of them and could give the wrong sign.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T06:51:15.309408+00:00"
+}

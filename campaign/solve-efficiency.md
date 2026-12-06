@@ -1,6 +1,6 @@
 # Worker solve efficiency
 
-Compared 9,836 method-run receipts. Worker revisions are classified by Git ancestry.
+Compared 9,848 method-run receipts. Worker revisions are classified by Git ancestry.
 [Daily serial began at `71dfc852`](https://github.com/shunyaekam/oo-research/commit/71dfc852a5dd8a6e3bf800037ba2ef46e7e0291d). [Daily parallel began at `965c4aa1`](https://github.com/shunyaekam/oo-research/commit/965c4aa18053a69ad981cf367a287d0f14488384).
 Hourly covers ancestors of the serial change. Daily serial runs descend from the serial change and predate the parallel change in ancestry. Daily parallel runs descend from the parallel change. Each change itself belongs to its new cohort.
 — indicates unavailable, unattributed, or insufficient observations. An empty cohort has zero recorded runs.
@@ -13,7 +13,7 @@ Benchmark rows have PHYS or ARXP identifiers. Failure, timeout and running recei
 |---|---:|---|---:|---|
 | Hourly | 45 / 18 | completed 35, failed 5, timeout 5 | 44 / 45 | completed 35, failed 5, timeout 4 |
 | Daily serial | 5 / 2 | completed 3, failed 2 | 3 / 5 | completed 3 |
-| Daily parallel | 97 / 79 | completed 89, failed 8 | 95 / 97 | completed 89, failed 6 |
+| Daily parallel | 98 / 80 | completed 90, failed 8 | 96 / 98 | completed 90, failed 6 |
 | Unclassified | 0 / 0 | — | 0 / 0 | — |
 
 Stage wall time uses receipt start and duration. Calendar span includes gaps between observations. Occupied wall time merges overlapping intervals. Agent seconds sum the separate hosted durations and can include overlapping work. The receipts do not record the precise start of each hosted subprocess, so both wall fields use stage intervals for confirmed hosted calls.
@@ -22,7 +22,7 @@ Stage wall time uses receipt start and duration. Calendar span includes gaps bet
 |---|---|---|---:|---:|---:|---:|
 | Hourly | 2026-11-30T04:38:13.626000+00:00 | 2026-12-02T05:06:22.317295+00:00 | 48.47 | 5,321.1 (44/44) | 1 | 5,283.5 (44/44) |
 | Daily serial | 2026-12-02T05:32:28.928000+00:00 | 2026-12-02T06:27:17.617662+00:00 | 0.91 | 716.7 (3/3) | 1 | 713.9 (3/3) |
-| Daily parallel | 2026-12-02T06:38:12.804000+00:00 | 2026-12-06T06:14:03.652682+00:00 | 95.60 | 9,210.0 (95/95) | 3 | 9,746.6 (95/95) |
+| Daily parallel | 2026-12-02T06:38:12.804000+00:00 | 2026-12-06T06:51:15.353476+00:00 | 96.22 | 9,274.4 (96/96) | 3 | 9,810.5 (96/96) |
 | Unclassified | — | — | — | — (0/0) | — | — (0/0) |
 
 ## Benchmark tokens
@@ -33,7 +33,7 @@ Observed totals include valid partial usage when recorded. Complete totals use o
 |---|---:|---:|---:|
 | Hourly | 35 / 35 / 44 | 13,404,774 / 11,233,024 / 2,171,750 / 145,477 | 13,404,774 / 11,233,024 / 2,171,750 / 145,477 |
 | Daily serial | 3 / 3 / 3 | 3,126,290 / 2,884,480 / 241,810 / 20,786 | 3,126,290 / 2,884,480 / 241,810 / 20,786 |
-| Daily parallel | 89 / 89 / 95 | 40,774,435 / 35,069,440 / 5,704,995 / 293,173 | 40,774,435 / 35,069,440 / 5,704,995 / 293,173 |
+| Daily parallel | 90 / 90 / 96 | 41,024,294 / 35,270,784 / 5,753,510 / 295,441 | 41,024,294 / 35,270,784 / 5,753,510 / 295,441 |
 | Unclassified | 0 / 0 / 0 | — / — / — / — | — / — / — / — |
 
 ## Review turnaround
@@ -65,11 +65,11 @@ The phase follows the recorded stage, with method-specific labels for intake, ex
 | Daily serial | intake | 3 | completed 1, failed 2 | 141.6 (3/3) | 1/3 | 1/1 |
 | Daily serial | search | 43 | completed 43 | 135.2 (43/43) | 0/0 | 0/0 |
 | Daily serial | solve | 1 | completed 1 | 390.5 (1/1) | 1/1 | 1/1 |
-| Daily parallel | All phases | 4,099 | completed 4,061, failed 29, timeout 9 | 30,609.3 (4099/4099) | 95/97 | 89/95 |
+| Daily parallel | All phases | 4,111 | completed 4,072, failed 30, timeout 9 | 30,678.7 (4111/4111) | 96/98 | 90/96 |
 | Daily parallel | exploratory notebook | 2 | completed 2 | 382.6 (2/2) | 2/2 | 2/2 |
 | Daily parallel | independent review | 11 | completed 9, failed 2 | 1,323.8 (11/11) | 11/11 | 9/11 |
-| Daily parallel | intake | 83 | completed 77, failed 6 | 8,044.7 (83/83) | 81/83 | 77/81 |
-| Daily parallel | search | 4,002 | completed 3,972, failed 21, timeout 9 | 20,660.2 (4002/4002) | 0/0 | 0/0 |
+| Daily parallel | intake | 84 | completed 78, failed 6 | 8,109.0 (84/84) | 82/84 | 78/82 |
+| Daily parallel | search | 4,013 | completed 3,982, failed 22, timeout 9 | 20,665.3 (4013/4013) | 0/0 | 0/0 |
 | Daily parallel | solve | 1 | completed 1 | 198.0 (1/1) | 1/1 | 1/1 |
 | Unclassified | All phases | 0 | — | — (0/0) | 0/0 | 0/0 |
 
@@ -88,7 +88,7 @@ Exact outputs require a typed deterministic check outside the proposing notebook
 |---|---|---|
 | Hourly | insufficient evidence 3, prior resolution 5, shortlist 27, unreported 10 | new claim 2 |
 | Daily serial | insufficient evidence 1, shortlist 2, unreported 2 | control only 2, new claim 1 |
-| Daily parallel | duplicate 9, insufficient evidence 29, prior resolution 22, shortlist 29, unreported 8 | control only 66, new claim 10, no claim 3 |
+| Daily parallel | duplicate 9, insufficient evidence 29, prior resolution 22, shortlist 30, unreported 8 | control only 67, new claim 10, no claim 3 |
 | Unclassified | — | — |
 
 - Hourly, golay43. 47-CNOT signed witness, above the 43-CNOT target. [Evidence](../campaign/method-trials/v1-2026-W48.json) and [run receipt](../campaign/method-runs/e0579a7492f74eda8d7bd1368d55c945.json).
