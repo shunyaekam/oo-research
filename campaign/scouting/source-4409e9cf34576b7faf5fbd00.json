@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21490",
+    "title": "Swampland Conjectures for strings and membranes",
+    "source": "https://doi.org/10.1007/jhep02(2021)006",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Swampland Conjectures for strings and membranes",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21490] Spec audit",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3645",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit(PHYS-21490): swampland-conjectures paper graded as unpinned formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2800",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Shortlist the Distant Axionic String Conjecture from \u00a74.1 of Lanza, Marchesano, Martucci and Valenzuela, numbered Conjecture 1 in their companion paper. For every four-dimensional EFT compatible with quantum gravity and every infinite-field-distance boundary limit of that EFT, there exists a fundamental axionic EFT string whose formal ultraviolet RG endpoint realizes that limit. The original paper develops the half-BPS construction in 4d N=1 EFTs. In that setting, the string must carry an allowed magnetic axion charge and its flow must preserve perturbative control of the axionic shift symmetry. The existential quantifier is over strings realizing a boundary limit, with no requirement to reproduce each trajectory to that limit or to furnish a unique string. [Original paper, \u00a74.1](https://arxiv.org/pdf/2006.15154) [Companion paper, \u00a75.1](https://arxiv.org/pdf/2104.05726)",
+    "significance": "The original authors derive an exponential upper bound on the EFT cutoff along axionic string flows under their string Weak Gravity Conjecture hypothesis. DASC supplies the additional claim that such flows reach every infinite-distance limit. Etheredge, Herr\u00e1ez, L\u00fcst and Melotti later derive integral-scaling results under brane-taxonomy assumptions and explicitly leave open which candidate charge sites must contain actual EFT strings. Their result concerns scaling in the assumed asymptotic frames and leaves the DASC existence quantifier open. [Original paper, \u00a75.4](https://arxiv.org/pdf/2006.15154) [Integral Scaling for EFT Strings from the Bottom-Up, \u00a7\u00a72.3 and 5](https://arxiv.org/html/2607.22519v1)",
+    "settlement_test": "A proof must construct a physical fundamental axionic string for each allowed boundary limit and show that its backreacted flow reaches that limit. In a perturbative 4d N=1 chart, compute the physical BPS string charge set and the instanton charge set. For a candidate magnetic charge e, check that every relevant instanton pairing with e is nonnegative, that instantons with zero pairing are already suppressed, and that the flow s(\u03c3) = s\u2080 + \u03c3e reaches the specified boundary in the physical field space. A decisive counterexample is one UV-complete 4d compactification with a verified infinite-distance boundary and an exhaustive exclusion of all admissible string flows to it, including equivalent descriptions of the endpoint.",
+    "aliases": "Distant Axionic String Conjecture (DASC). The later papers use EFT string for the fundamental axionic string in this construction. The authors restate the same endpoint claim in Large Field Distances from EFT strings. Lee, Lerche and Weigand's related Emergent String Conjecture classifies leading towers in decompactification and emergent-string limits. DASC asks for an axionic string even in limits where its excitations are subleading. [Later restatement](https://pos.sissa.it/406/169/pdf#page=7) [Emergent Strings from Infinite Distance Limits](https://link.springer.com/article/10.1007/JHEP02%282022%29190)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://doi.org/10.1007/JHEP02%282021%29006\",\"https://arxiv.org/abs/2006.15154\",\"https://arxiv.org/pdf/2006.15154\",\"https://github.com/Okidoki9903/unsolved-science/pull/3645\",\"https://github.com/Okidoki9903/unsolved-science/pull/3645/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/2800\",\"https://github.com/Okidoki9903/unsolved-science/pull/2800/files\",\"https://github.com/Okidoki9903/unsolved-science\",\"https://arxiv.org/pdf/2104.05726\",\"https://pos.sissa.it/406/169/pdf#page=7\",\"https://link.springer.com/article/10.1007/JHEP02%282022%29190\",\"https://arxiv.org/html/2607.22519v1\"]",
+    "proof_or_witness": "Published control from Lanza, Marchesano, Martucci and Valenzuela, \u00a76.1, Eqs. (6.4)\u2013(6.5). In a heterotic Calabi\u2013Yau threefold compactification, fix the other chiral fields and take the unit-charge fundamental heterotic string. Writing s for the four-dimensional dilaton saxion, its flow is s = s\u2080 + \u03c3. The leading K\u00e4hler potential K = \u2212log s + constant gives K_{t\\bar t} = 1/(4s\u00b2) for t = a + is. Thus the dilaton distance in Planck units is \u0394 = log(s/s\u2080)/\u221a2 and diverges. The string's Einstein-frame tension is T/M_P\u00b2 = 1/(2s), so T/T\u2080 = exp(\u2212\u221a2 \u0394). As \u03c3 tends to infinity at fixed string-frame volume, the ten-dimensional string coupling tends to zero. This explicitly realizes the weak-coupling endpoint of Conjecture 1 for that one asymptotic ray in the leading EFT. [Published computation](https://arxiv.org/pdf/2104.05726#page=45)",
+    "remaining_obligation": "Establish endpoint coverage beyond the known cases or exhibit a UV-complete counterexample. StartupBros's open PR #3645 and Jakeybakeypants's closed, unmerged PR #2800 independently identified that the catalogue card lacks a pinned proof target. Neither audit adjudicates DASC. GitHub's filtered search and the problem-specific directories on main were inaccessible through the web tool, so I could not verify complete merged-report coverage. The shortlist applies to the source-selected Conjecture 1, rather than the paper title as a whole. [Open audit](https://github.com/Okidoki9903/unsolved-science/pull/3645/files) [Closed audit](https://github.com/Okidoki9903/unsolved-science/pull/2800/files)",
+    "human_brief": "Start with a limit where an extra dimension grows large. The first light particles there can come from motion in that extra dimension, while a string may still lose its tension more slowly. That changes the next calculation. Check which physical strings exist and follow how each one changes the scalar fields around it. Identifying the lightest particles alone leaves the conjecture's string-existence question open.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T00:19:58.066754+00:00"
+}
