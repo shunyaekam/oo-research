@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21508",
+    "title": "Sharpening the Distance Conjecture in diverse dimensions",
+    "source": "https://doi.org/10.1007/jhep12(2022)114",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21508/davegoldblatt-calabi-yau-circle-tower-bound.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Sharpening the Distance Conjecture in diverse dimensions",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "15 humanities and physical-science contributions (PHYS-20409 through ASTR-10011)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1892",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21508. The numbered claim is Eq. (1.2) of Etheredge, Heidenreich, Kaya, Qiu, and Rudelius. For every consistent quantum gravity theory in spacetime dimension d > 2 and every infinite-distance limit in its scalar moduli space, there exists at least one infinite particle tower with mass scale m/M_Pl \u223c exp(\u2212\u03bb\u0394) and \u03bb \u2265 1/\u221a(d\u22122), where \u0394 is proper geodesic distance in d-dimensional Planck units. I selected the four-dimensional Type IIA example on the paper\u2019s particular \u2119\u00b9-fibered Calabi\u2013Yau over \u2119\u00b2, along the M-theory circle decompactification ray \u03c1\u0302 \u2192 \u221e with \u0394 = \u03ba\u2084\u03c1\u0302. [Original paper, Eq. (1.2) and printed p. 20](https://arxiv.org/pdf/2206.04063)",
+    "significance": "The bound is existential on each ray. The Calabi\u2013Yau Kaluza\u2013Klein tower falls below the threshold, while the M-theory circle tower, seen as D0-branes in Type IIA, exceeds it. Both slopes must be measured in the same four-dimensional Einstein-frame units. [Original paper](https://arxiv.org/pdf/2206.04063)",
+    "settlement_test": "For the selected ray, one physical infinite tower with \u03bb \u2265 1/\u221a2 suffices. The exact check compares the positive squared slopes 1/6 and 3/2 against 1/2, with the Calabi\u2013Yau tower alone as the failing input. For the universal claim, a proof must supply a qualifying tower for every admissible limit. A counterexample must establish a controlled infinite-distance limit and rule out every qualifying tower there, including towers visible in a dual description.",
+    "aliases": "Sharpened Distance Conjecture (SDC), also called the sharpened Swampland Distance Conjecture. The Brane Distance Conjecture recovers it at p_max = 1. The Refined Distance Conjecture concerns additional questions about finite excursions and extensions beyond massless moduli. [Brane generalization](https://arxiv.org/abs/2407.20316), [Rudelius\u2019s refinement](https://arxiv.org/abs/2303.12103)",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://arxiv.org/abs/2206.04063\",\"https://arxiv.org/pdf/2206.04063\",\"https://github.com/Okidoki9903/unsolved-science/pull/1892\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21508/davegoldblatt-calabi-yau-circle-tower-bound.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21508/artifacts/davegoldblatt-calabi-yau-circle-tower-bound/evidence.md\",\"https://arxiv.org/abs/2308.01331\",\"https://arxiv.org/abs/2306.16440\",\"https://arxiv.org/html/2405.20332\",\"https://arxiv.org/abs/2407.20316\",\"https://arxiv.org/abs/2303.12103\",\"https://arxiv.org/html/2607.20603\",\"https://arxiv.org/html/2609.03001\"]",
+    "proof_or_witness": "The original authors identified both towers on this ray. Dave Goldblatt computed the same squared ratios in the PHYS-21508 report merged through PR #1892. I replayed the notebook check in Python using exact rational arithmetic. Run `from fractions import Fraction as F; b=F(1,4-2); a,c=F(1,6),F(3,2); assert a < b <= max(a,c); print(a/b,c/b,a>=b,max(a,c)>=b)`. The observed output was `1/3 3 False True`. Scope is the single radion ray, using the physical tower identifications and mass laws from the paper. The check is logged in Progress.txt. [Original derivation](https://arxiv.org/pdf/2206.04063), [Merged PR](https://github.com/Okidoki9903/unsolved-science/pull/1892)",
+    "remaining_obligation": "The duplicate verdict applies to the exact ray calculation. For the universal claim, Etheredge, Heidenreich, Rudelius, Ruiz, and Valenzuela derive the bound in Taxonomy \u00a72.2, Eq. (2.25), for regular limits obeying their taxonomy rules whose geodesic tangent lies in the span of the light-tower mass gradients. Under those hypotheses the projected slopes are the original \u03bb values, and their maximum meets Eq. (1.2). For a tangent at angle \u03b8 to that span, Eq. (2.26) yields the weaker lower bound cos(\u03b8)/\u221a(d\u22122). The general coverage of Eq. (1.2) remains open in the sources consulted. The 2026 work on asymptotic potentials also flags strong warping as a case needing further analysis. The supplied merged report and artifact were readable, while the live submission directory was unavailable, so the catalogue search could not be independently verified as exhaustive. [Taxonomy, \u00a7\u00a72.2 and 3.4](https://arxiv.org/html/2405.20332), [Taxonomy of Potentials, \u00a76](https://arxiv.org/html/2609.03001)",
+    "human_brief": "When a circle grows, particles carrying momentum around it get lighter. In the Type IIA description those particles appear as D0-branes, which are easy to miss if you only inspect modes on the Calabi\u2013Yau. In the next candidate with a slope below the bound, look first for an extra dimension opening up and calculate its momentum tower in the same Planck units. [Original example](https://arxiv.org/pdf/2206.04063)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T23:23:02.318407+00:00"
+}
