@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21489",
+    "title": "Winding out of the Swamp: Evading the weak gravity conjecture with F -term winding inflation?",
+    "source": "https://doi.org/10.1016/j.physletb.2015.07.026",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Winding out of the Swamp: Evading the weak gravity conjecture with F -term winding inflation?",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit(PHYS-21489): weak-gravity evasion paper graded as unpinned formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2707",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Q1, numbered for this intake and anchored to Eqs. (2), (7), and (8) of Hebecker, Mangat, Rompineve, and Witkowski (2015, arXiv v4). Does increasing the integer winding number N make the canonically normalized range of the remaining axion parametrically large after F-term stabilization? Restrict to type IIB Calabi\u2013Yau orientifolds with two distinguished complex-structure moduli at large complex structure, a leading nonnegative cubic K\u00e4hler-potential argument in a positive mirror K\u00e4hler-cone basis, W \u2260 0 at the vacuum, and perturbative W depending on the two moduli only through one aligned combination. [Original paper](https://arxiv.org/html/1503.07912)",
+    "significance": "A large coordinate winding number is only a kinematic starting point. The proposed long-period inflationary term needs a large canonical range in a stabilized vacuum before the instanton hierarchy can realize the mild axionic weak gravity conjecture loophole.",
+    "settlement_test": "The positive claim requires a sequence of admissible vacua with integer N tending to infinity and canonical decay constant in Planck units growing without bound while the stated large-complex-structure control is maintained. An N-independent upper bound at uniformly large saxion values rules it out. For the literal minus-sign ansatz in the positive cone basis, the first decisive test is whether the two leading F-terms can vanish simultaneously at even one point.",
+    "aliases": "F-term winding inflation, two-axion aligned winding, aligned winding trajectories with two moduli, and the mild axionic weak gravity conjecture loophole. Misaligned winding and alignment of three or more axions are related constructions with different hypotheses.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/1503.07912\",\"https://arxiv.org/html/1503.07912\",\"https://inspirehep.net/files/ced176bc3a2949c5acbfbf90746ff974\",\"https://arxiv.org/html/1812.05626\",\"https://link.springer.com/content/pdf/10.1007/JHEP03%282019%29192.pdf\",\"https://arxiv.org/abs/2101.07272\",\"https://arxiv.org/html/2101.07272\",\"https://link.springer.com/article/10.1007/JHEP05(2021)271\",\"https://github.com/Okidoki9903/unsolved-science/pull/2707\",\"https://github.com/Okidoki9903/unsolved-science/pull/2707/files\"]",
+    "proof_or_witness": "Hebecker, Junghans, and Schachner prove the aligned two-modulus no-go in \u00a73.1 of their 2019 paper (arXiv v2). Their Eqs. (3.6) and (3.12)\u2013(3.15) impose A\u2082 = N A\u2081 for the viable plus-sign combination U\u2081 + N U\u2082 and bound f\u00b2 by O(1/u\u2082\u00b2), uniformly in N. This maps the original proposal\u2019s two-modulus, large-complex-structure, single-combination mechanism to the theorem under its cone and leading-cubic hypotheses. In the original u \u2212 Nv sign convention, imposing those same positive-cone hypotheses directly gives A\u1d65 + N A\u1d64 = 0 by taking N D\u1d64W + D\u1d65W. The residual is strictly positive whenever the cubic depends on either saxion. This is the same F-term sign constraint used in the later paper. [2019 theorem](https://arxiv.org/html/1812.05626#S3.SS1)\n\nNotebook check used A = u\u00b7v\u00b2 at (u,v) = (12,8). Acceptance for this necessary condition was zero. Exact Python replay: `u,v,N=12,8,100; du,dv=v*v,2*u*v; print(dv+N*du,dv-3*du)`. The observed output was `6592 0`. The original minus-sign input fails, and the plus-sign N=3 control passes the derivative-ratio check alone. The polynomial is an illustrative control. [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmp_ypf4oid/work/Progress.txt)\n\nCarta, Mininno, Righi, and Westphal report in \u00a75 of their 2021 follow-up that a Gopakumar\u2013Vafa hierarchy can replace the proposed saxion hierarchy while their two-modulus inflationary sector still obeys the no-go theorem. [2021 follow-up](https://arxiv.org/html/2101.07272#S5)",
+    "remaining_obligation": "The verdict applies to Q1. The broader paper title leaves open whether a construction outside these hypotheses can simultaneously demonstrate a controlled large monotonic inflationary interval, stabilized moduli, tadpole cancellation, and the requisite mild-WGC instanton spectrum. The closed PR #2707 by Jakeybakeypants audited the unpinned catalogue specification using synthetic fixtures. The accessible submission history yielded that audit, and the GitHub PR search and merged-submission directory were inaccessible, so merged coverage could not be verified. [Closed submission and files](https://github.com/Okidoki9903/unsolved-science/pull/2707/files)",
+    "human_brief": "A trajectory can make more laps while each lap gets shorter in physical units. The flux that adds winding also changes the stabilized saxion values that set the size of those laps. That makes solving the F-terms and measuring the canonical distance the first check, before computing the instanton potential.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T00:06:05.279691+00:00"
+}
