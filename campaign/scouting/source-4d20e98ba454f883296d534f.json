@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21496",
+    "title": "de Sitter swampland conjecture and the Higgs potential",
+    "source": "https://doi.org/10.1103/physrevd.98.086004",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "de Sitter swampland conjecture and the Higgs potential",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21496, conclusion question (i), restricted to the gradient condition for Eq. (7) of Denef, Hebecker and Wrase. In reduced Planck units, take canonical Higgs components H and a canonical quintessence field \u03c6, with V(\u03c6,H)=exp(\u2212\u03bb\u03c6)[V_H(H)+\u039b], \u039b>0, and the tree-level Standard Model Higgs potential V_H normalized to zero at its electroweak minimum. For fixed c>0 and \u03bb>0, does every point with V>0 obey \u2016\u2207V\u2016/V\u2265c on an EFT domain containing an electroweak minimum? Exactly when \u03bb\u2265c. [Original paper, Eqs. (1), (7) and conclusion](https://arxiv.org/pdf/1807.06581)",
+    "significance": "The original bound tests the full scalar field space. The decoupled model gives a ratio of order 10\u207b\u2075\u2075 at the symmetric Higgs point today, as Denef, Hebecker and Wrase found in Eq. (6). Their proposed coupling supplies a slope in the quintessence direction even at a Higgs stationary point. [Original paper](https://arxiv.org/pdf/1807.06581)",
+    "settlement_test": "Prove the inequality over the entire positive-potential domain for fixed c and \u03bb, or exhibit a single allowed point with ratio below c. The exact infimum is \u03bb, attained at the electroweak minimum. For the broader existence question under (i), a positive answer requires an explicit radiatively matched four-dimensional model that meets the gradient bound at every positive-potential point in its stated domain and the observational bounds at the present background. A negative answer requires a no-go theorem over a specified model class.",
+    "aliases": "Original de Sitter swampland conjecture, dS gradient bound, Higgs hilltop obstruction, Higgs\u2013quintessence coupling. The later Ooguri\u2013Palti\u2013Shiu\u2013Vafa refined de Sitter conjecture allows a sufficiently negative Hessian eigenvalue as an alternative to the gradient bound. Fukuda, Saito, Shirai and Yamazaki applied that alternative to the Higgs hilltop. [Refined conjecture](https://arxiv.org/abs/1810.05506), [Higgs application](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.99.083520)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/pdf/1807.06581\",\"https://arxiv.org/abs/1806.08362\",\"https://arxiv.org/abs/1810.05506\",\"https://journals.aps.org/prd/abstract/10.1103/PhysRevD.99.083520\",\"https://arxiv.org/pdf/1809.00478\",\"https://arxiv.org/abs/1809.01475\",\"https://arxiv.org/abs/1810.02095\",\"https://arxiv.org/abs/1909.08625\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3569/head/submissions/solutions/PHYS-21496/jakeybakeypants-spec-audit-phys-21496-higgs-slice-gradient-ambiguity.json\"]",
+    "proof_or_witness": "For Eq. (7), differentiation gives (\u2016\u2207V\u2016/V)\u00b2=\u03bb\u00b2+\u2016\u2207_H V_H\u2016\u00b2/(V_H+\u039b)\u00b2. The second term vanishes at an electroweak minimum, where V=\u039b exp(\u2212\u03bb\u03c6)>0. This gives the sharp threshold for the mechanism already proposed by Denef, Hebecker and Wrase. Separately, Jakeybakeypants\u2019s open PR #3569 proves that the Higgs slice alone cannot determine the full-field verdict. With U=(1\u2212h\u00b2)\u00b2 on |q|<1/4, U and (1+2q)U agree on q=0. The first has zero gradient at the origin, and the second has squared gradient ratio at least 16/9 throughout its positive domain. That witness concerns specification of a toy EFT. [Eq. (7)](https://arxiv.org/pdf/1807.06581), [PR #3569 audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3569/head/submissions/solutions/PHYS-21496/jakeybakeypants-spec-audit-phys-21496-higgs-slice-gradient-ambiguity.json)",
+    "remaining_obligation": "The verdict covers the tree-level gradient clause of (i). Hamaguchi, Ibe and Moroi showed that an overall Higgs-potential coupling can acquire quintessence dependence in the Higgs vacuum expectation value through radiative corrections, bringing fifth-force and mass-drift bounds back into the calculation. Murayama, Yamazaki and Yanagida\u2019s Appendix A no-go argument assumes a zero-energy electroweak stationary minimum and a second stationary point. Rolling Eq. (7) lacks those hypotheses since \u2202\u03c6V=\u2212\u03bbV throughout V>0. The broader phenomenological question (i) and explicit string realization question (ii) remain unsettled in this intake. GitHub\u2019s filtered closed and merged views and the main-branch report path were inaccessible, so prior catalogue coverage is incomplete. [Radiative analysis](https://arxiv.org/abs/1810.02095), [Appendix A](https://arxiv.org/pdf/1809.00478), [String quintessence constraints](https://arxiv.org/abs/1909.08625)",
+    "human_brief": "Multiplying the whole Higgs potential by a rolling factor leaves the Higgs minimum in the same place at tree level. Quantum corrections can move it, and then ordinary matter feels the rolling field. For a candidate model, the next calculation is how much the matched nucleon mass changes as quintessence rolls.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T05:45:15.254580+00:00"
+}
