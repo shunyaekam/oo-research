@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21500",
+    "title": "The swampland conjecture and F-term axion monodromy inflation",
+    "source": "https://doi.org/10.1007/jhep07(2017)145",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21500/davegoldblatt-axio-dilaton-range-at-backreaction.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "The swampland conjecture and F-term axion monodromy inflation",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "15 humanities and physical-science contributions (PHYS-20409 through ASTR-10011)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1892",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21500 is a paper-level lead. Q1 asks whether, for every positive flux choice on the tree-level C1 branch of \u00a73.2.1, the axionic distance defined by Eqs. (3.16)\u2013(3.17) is flux independent and sub-Planckian up to the paper\u2019s discriminant crossover. Q2 asks whether there exists a sequence of globally consistent weakly coupled type IIB KKLT orientifold vacua with a mobile D7-brane, quantized tadpole-canceling fluxes and an effectively tuned D7 mass term, in which the controlled proper distance along the D7 axion trajectory before order-one saxion displacement or loss of the stabilized branch grows without bound in Planck units. Q2 is an intake formulation of the tuning question in \u00a7\u00a74.4\u20134.4.1. [Blumenhagen, Valenzuela and Wolf, JHEP 07 (2017) 145](https://link.springer.com/content/pdf/10.1007/JHEP07%282017%29145.pdf)",
+    "significance": "The issue is whether tuning the inflaton mass can delay backreaction while preserving both moduli stabilization and the four-dimensional effective theory. The original paper derives obstructions in explicit models and identifies effective tuning of the D7 mass term as an open possibility.",
+    "settlement_test": "For Q1, substitute the exact saxion profiles into the axionic kinetic coefficient and integrate to the stated crossover. For Q2, define order-one displacement as the first absolute fractional change of at least one in a stabilized saxion entering the kinetic term or controlling the compactification. Exhibit a sequence of flux vacua and connected trajectories with pre-threshold distance tending to infinity, uniformly weak coupling and large volume, positive transverse masses, and parametrically separated scales M_\u0398 \u226a H_inf \u226a M_mod \u226a M_KK \u226a M_s throughout the interval. An upper bound uniform over the stated class, or a proof that every candidate sequence loses one of these conditions before the distance can diverge, would settle Q2 in the other direction.",
+    "aliases": "Refined Swampland Conjecture or refined Swampland Distance Conjecture in its axionic extension, axion\u2013saxion backreaction, backreacted axion field range, and delayed onset of logarithmic field distance. The arXiv v2 record lists typo corrections and added references. [arXiv v2](https://arxiv.org/abs/1703.05776v2)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://link.springer.com/content/pdf/10.1007/JHEP07%282017%29145.pdf\",\"https://arxiv.org/abs/1703.05776v2\",\"https://github.com/Okidoki9903/unsolved-science/pull/1892\",\"https://github.com/Okidoki9903/unsolved-science/pull/1892/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21500/davegoldblatt-axio-dilaton-range-at-backreaction.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21500/artifacts/davegoldblatt-axio-dilaton-range-at-backreaction/evidence.md\",\"https://arxiv.org/abs/1602.06517\",\"https://arxiv.org/abs/1411.2032\",\"https://link.springer.com/content/pdf/10.1007/JHEP06%282020%29009.pdf\",\"https://inspirehep.net/files/74a4f482e1671ef65af31bae9a3588d5\"]",
+    "proof_or_witness": "Q1 is a control calculation on the original C1 branch. With x=\u03b8/f\u2080 and D=\u221a(16+10x\u00b2), the exact profiles give hs/f\u2080=D/4 and q\u03c4/f\u2080=3(4+D)/20. In the paper\u2019s canonical normalization, integrate \u221a[3/(2(3D\u00b2/16+9(4+D)\u00b2/400))] from zero to \u221a(8/5). All fluxes cancel. The integrand strictly decreases for x>0, so the integral is strictly below its frozen-metric estimate \u221a(20/37)<1. A 10,000-panel midpoint sum gives 0.65940012 M_Pl. This is the distance from the axionic term in Eq. (3.17). At this endpoint s/s\u2080=\u221a2. Dave Goldblatt\u2019s audit, merged in PR #1892, instead takes s/s\u2080=2 under the separate approximate onset convention of \u00a72.3 and correctly obtains a local single-axion metric ratio of 1/4 and a local length-per-coordinate ratio of 1/2. The audit explicitly calls for integration for a finite excursion. Baume and Palti previously obtained flux-independent order-one onsets in explicit type IIA examples. [C1 calculation](https://link.springer.com/content/pdf/10.1007/JHEP07%282017%29145.pdf) \u00b7 [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1892) \u00b7 [Baume and Palti](https://arxiv.org/abs/1602.06517)",
+    "remaining_obligation": "Q2 remains open in the sources consulted. Grimm, Li and Valenzuela obtain flux-independent backreaction in their h\u00b3,\u00b9=2 asymptotic F-theory analysis. Grimm and Li constrain power-law branches of the asymptotic complex-structure extremization equations by Newton polygons. Those hypotheses concern leading flux potentials near moduli-space boundaries and give no uniform bound on the finite-distance onset in Q2 with KKLT stabilization, uplift and global tadpole conditions. The shortlist is limited to Q2. I verified the supplied merged report and its artifact. The broader GitHub PR query was inaccessible, so coverage of later catalogue submissions remains unverified. [Grimm, Li and Valenzuela](https://link.springer.com/content/pdf/10.1007/JHEP06%282020%29009.pdf) \u00b7 [Grimm and Li](https://inspirehep.net/files/74a4f482e1671ef65af31bae9a3588d5)",
+    "human_brief": "As the extra dimensions grow, their Kaluza\u2013Klein excitations become lighter. A flux choice that keeps the axion light can therefore lower the cutoff of the four-dimensional theory too. Track the lightest Kaluza\u2013Klein mode and the stability of the volume minimum along the whole excursion. A good mass hierarchy at the starting vacuum alone cannot establish control.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T08:17:15.951210+00:00"
+}
