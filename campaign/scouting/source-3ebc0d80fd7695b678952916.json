@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21494",
+    "title": "Further Refining the de Sitter Swampland Conjecture",
+    "source": "https://doi.org/10.1002/prop.201800105",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21494/davegoldblatt-refined-de-sitter-q-bound-recomputation.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Further Refining the de Sitter Swampland Conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "15 humanities and physical-science contributions (PHYS-20409 through ASTR-10011)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1892",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21494. The smallest checkable question is Section 3, Table 2 of Andriot and Roupec, applying Eq. (1.6) at a = 0.286. For which real q > 2 do all four printed pairs (x, \u03b7), with x = \u221a(2\u03b5\u1d65), satisfy x^q \u2265 1 \u2212 a + a\u03b7? The parent conjecture, Eq. (1.5), asks whether there exist fixed real constants 0 < a < 1 and q > 2, with b = 1 \u2212 a, such that at every V > 0 point of every admissible low-energy scalar EFT of quantum gravity, x^q \u2212 a\u03b7 \u2265 b. Here x = M\u209a\u2016\u2207V\u2016/V and \u03b7 = M\u209a\u00b2\u03bb_min(\u2207\u00b2V)/V, evaluated with the scalar field metric. [Andriot and Roupec, arXiv v2](https://arxiv.org/pdf/1811.08889)",
+    "significance": "The third row sets the fixed-a ceiling q \u2264 log(417834/625000)/log(7/8) \u2248 3.025238. The paper reports 3.03 at two decimal places. Both arXiv versions identify the same row and explicitly allow the ceiling to rise with a. [Original preprint](https://arxiv.org/pdf/1811.08889v1) [Revised preprint](https://arxiv.org/pdf/1811.08889)",
+    "settlement_test": "For the four-row question, take the minimum of log(1 \u2212 a + a\u03b7)/log(x) over all rows. Each row has 0 < x < 1 and 0 < 1 \u2212 a + a\u03b7 < 1, so this is necessary and sufficient. For the parent conjecture, a proof must give one admissible pair that works throughout the domain. A disproof must rule out every admissible pair using verified points in the domain. A single controlled positive-energy stationary point with a nonnegative full scalar Hessian would rule out all pairs because x = 0 and b > 0.",
+    "aliases": "Andriot\u2013Roupec conjecture, alternative refined de Sitter conjecture, further refined de Sitter swampland conjecture. Eq. (1.3) in their paper is the earlier gradient-or-Hessian criterion associated with Ooguri, Palti, Shiu and Vafa. [Earlier refined conjecture](https://arxiv.org/abs/1810.05506)",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://doi.org/10.1002/prop.201800105\",\"https://arxiv.org/pdf/1811.08889v1\",\"https://arxiv.org/abs/1811.08889v2\",\"https://arxiv.org/pdf/1811.08889\",\"https://github.com/Okidoki9903/unsolved-science/pull/1892\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21494/davegoldblatt-refined-de-sitter-q-bound-recomputation.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21494/artifacts/davegoldblatt-refined-de-sitter-q-bound-recomputation/evidence.md\",\"https://arxiv.org/abs/1310.8300\",\"https://arxiv.org/abs/1807.09538\",\"https://arxiv.org/abs/1810.05506\",\"https://arxiv.org/abs/1612.06847\",\"https://arxiv.org/abs/1912.00027\",\"https://arxiv.org/abs/2212.08003\",\"https://arxiv.org/abs/2403.07065v2\"]",
+    "proof_or_witness": "Andriot and Roupec identified row 3 in Section 3. Dave Goldblatt\u2019s submission independently computed all four ceilings in PR #1892, which GitHub marks merged. I used the supplied notebook to replay the comparison and check exact pass/fail cases on the printed decimals. The ceilings in row order are 7.178348, 5.267208, 3.025238 and 3.872755. Runnable Python 3:\n```python\nfrom fractions import Fraction as F\nrows = [(950, -77), (927, -151), (875, -162), (885, -318)]\nfor a, m, n in [(F(286, 1000), 3, 1), (F(286, 1000), 303, 100), (F(1, 2), 4, 1)]:\n    print([F(x, 1000)**m >= (1-a+a*F(y, 1000))**n for x, y in rows])\n```\nExpected output is all True for q = 3, only row 3 False for q = 3.03, and all True for q = 4 at a = 1/2. The exact comparisons apply to the rounded table entries. [Merged PR](https://github.com/Okidoki9903/unsolved-science/pull/1892) [Goldblatt\u2019s computation](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21494/artifacts/davegoldblatt-refined-de-sitter-q-bound-recomputation/evidence.md)",
+    "remaining_obligation": "The duplicate verdict applies to the fixed-a computation. The universal Eq. (1.5) remains unresolved in the sources consulted. Junghans and Zagermann prove \u03b7 \u2264 \u22124/3 for a class of positive-energy stationary points in F-term N=1 supergravity near no-scale Minkowski. At x = 0 this implies Eq. (1.5) for a \u2265 3/7 and any q > 2 in that class. Cribiori, Kallosh, Linde and Roupec exhibit uplifted supergravity minima whose use as universal counterexamples requires establishing admissibility and control. Andriot and Ruehle obtain partial parametric control of classical type IIB solutions and leave full control open. The broader submission search was bounded, and the GitHub search page could not be verified. [Tachyon theorem](https://arxiv.org/abs/1612.06847) [Uplifted minima](https://arxiv.org/abs/1912.00027) [Parametric control](https://arxiv.org/abs/2403.07065v2)",
+    "human_brief": "At a hilltop the slope vanishes, but a field can still roll away because the potential curves downward. A controlled positive-energy minimum would remove that escape route and test every allowed parameter choice at once. For a candidate minimum, the next calculation is therefore the lightest mass across all scalar directions, including fields omitted from a simplified model.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T04:31:23.781302+00:00"
+}
