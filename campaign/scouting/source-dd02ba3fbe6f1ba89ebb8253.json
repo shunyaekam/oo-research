@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21492",
+    "title": "Relaxion monodromy and the Weak Gravity Conjecture",
+    "source": "https://doi.org/10.1007/jhep04(2016)020",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Relaxion monodromy and the Weak Gravity Conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Intake question 1, tied to Eqs. (4.1) and (4.7) of Ib\u00e1\u00f1ez, Montero, Uranga and Valenzuela. Fix a unit flux charge e = 2\u03c0fg > 0 and a positive branch energy gap \u0394V. Freeze the relaxion, neglect gravity and take the leading flat-space thin-wall action. Does the existence of a unit-charge membrane with 0 < T \u2264 eM\u209a imply B(T) > 400 for every spectrum consistent with that cap, even at fixed e and \u0394V? No. The threshold is the prior audit\u2019s diagnostic choice. It is not a threshold in the paper. [Original paper, corrected arXiv revision](https://arxiv.org/pdf/1512.00025)",
+    "significance": "The tension cap gives a one-sided action constraint in the frozen model. Since B grows with T, a small action at saturation implies a small action for the WGC membrane in that model. A large action at saturation leaves suppression undecided. This distinction matters when interpreting the original paper\u2019s cutoff estimates.",
+    "settlement_test": "For question 1, evaluate the stationary thin-wall action at two allowed tensions with identical charge and flux gap. Exact bounds placing the actions on opposite sides of 400 settle the implication. For the physical question behind Eq. (4.4), specify a rolling background, membrane spectrum and wall regime, then compute the action difference for the coupled scalar and metric with a unit flux jump. A controlled example with HR of order one and a different leading coefficient from Eq. (4.4) would refute its proposed extension to that rolling regime. A universal extension would require a controlled approximation throughout its stated parameter domain.",
+    "aliases": "Kaloper\u2013Sorbo relaxion monodromy, four-form flux discharge, Brown\u2013Teitelboim membrane nucleation, and branch-changing tunneling. The July 2016 arXiv v3 corrects the relaxion parameter-space bounds. [Revision history](https://arxiv.org/abs/1512.00025)",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://link.springer.com/article/10.1007/JHEP04%282016%29020\",\"https://arxiv.org/abs/1512.00025\",\"https://arxiv.org/pdf/1512.00025\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146765-50/submissions/solutions/PHYS-21492/jakeybakeypants-spec-audit-phys-21492-membrane-bound-bounce-ambiguity.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146765-50/submissions/solutions/PHYS-21492/artifacts/jakeybakeypants-spec-audit-phys-21492-membrane-bound-bounce-ambiguity/verify_phys_21492.py\",\"https://unsolvedscience.org/verified/\",\"https://unsolvedscience.org/graveyard/\",\"https://arxiv.org/pdf/1607.00037\",\"https://arxiv.org/pdf/1512.03768\",\"https://arxiv.org/pdf/1610.05320\",\"https://journals.aps.org/prd/abstract/10.1103/PhysRevD.109.085002\"]",
+    "proof_or_witness": "Jakeybakeypants supplied the same counterexample in open PR #3569. In Planck units set e = 10\u207b\u2078, \u0394V = 10\u207b\u00b9\u00b2 and the initial flux to \u0394V/e + e/2, so discharging e gives exactly \u0394V. The action divided by \u03c0\u00b2 is 2TR\u00b3 \u2212 \u0394V R\u2074/2. Its nonzero stationary radius is R = 3T/\u0394V, giving B/\u03c0\u00b2 = 27T\u2074/(2\u0394V\u00b3). At T = e and T = e/10 the values are 135000 and 27/2. Since 9 < \u03c0\u00b2 < 10, the two actions straddle 400 and differ by a factor of 10000. Scope is the frozen-scalar single-channel flat-space thin-wall control. [Prior audit and witness](https://github.com/Okidoki9903/unsolved-science/pull/3569/files)\n\nBrown, Cottrell, Shiu and Soler derived a factor-of-eight increase over the Coleman action in their flat-space, small-bubble rolling limit, Eq. (4.22). In \u00a75.2 they mapped that limit to the minimal QCD relaxion using a near-extremal membrane and a super-Planckian field, and estimated M \u2272 10\u2079 GeV from B > 1. Their \u00a76 formulates the coupled gravity problem and leaves its solution open. The original Eq. (4.4) concerns bubbles where gravity matters, so the flat-space result covers a different limit. [Tunneling in Axion Monodromy](https://arxiv.org/pdf/1607.00037)",
+    "remaining_obligation": "The duplicate verdict applies to question 1 only. I found the exact witness in open PR #3569. The catalogue\u2019s verified and graveyard views supplied no matching report, and GitHub\u2019s closed-PR search and main-branch submission directory were inaccessible, so closed and merged coverage is incomplete. For the rolling calculation, Appendix B conditions the original estimate on a thin wall and leaves its thickness undetermined. Hebecker, Rompineve and Westphal use a magnetic cutoff and distinguish walls from the periodic potential. McAllister and coauthors derive a fivebrane backreaction obstruction. Kaloper and Westphal study de Sitter decay by flux discharge. These results address different hypotheses or observables from the rolling Higgs-coupled bounce. [Domain-wall WGC](https://arxiv.org/pdf/1512.03768), [Fivebrane backreaction](https://arxiv.org/pdf/1610.05320), [De Sitter flux discharge](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.109.085002)",
+    "human_brief": "A bubble that is tiny compared with the Hubble radius forms in an almost flat patch. If the bubble approaches the Hubble radius, the next calculation should let the expanding geometry and the rolling relaxion respond together. That is where the flat-space audit stops informing the physical decay rate.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T02:19:59.190484+00:00"
+}
