@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21493",
+    "title": "Infrared consistency and the weak gravity conjecture",
+    "source": "https://doi.org/10.1007/jhep12(2014)087",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Infrared consistency and the weak gravity conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21493, intake question 1, keyed to Cheung and Remmen \u00a73.2, Eqs. (3.14)\u2013(3.15). In every weakly coupled, Lorentz-invariant, unitary, crossing-symmetric and analytic UV completion of asymptotically flat 4D Einstein\u2013Maxwell theory with one minimally coupled charged Dirac fermion below the other massive thresholds and only the photon and graviton massless, must the coefficient 32(a\u2081\u2032+a\u2082\u2032) of s\u00b2 in the helicity-summed forward photon amplitude be nonnegative at the order retained in Eq. (3.14)? Define the coefficient by matching in the paper\u2019s operator basis below the fermion threshold, with the tree Einstein\u2013Maxwell exchange and the massless low-energy loop terms removed in a fixed matching prescription. The paper gives the numbered inequality and flags the analyticity gap. The intake supplies the question number and narrows the spectrum to the Dirac case. [Cheung and Remmen](https://link.springer.com/content/pdf/10.1007/JHEP12%282014%29087.pdf)",
+    "significance": "The sign is the missing dispersive premise in the one-fermion route from Eq. (3.10) to Eq. (3.11). With \u03b3\u2081+\u03b3\u2082=0 at the matching scale, it would force the extremality-normalized charge-to-mass ratio z to satisfy z\u22652 for a charged fermion. The paper\u2019s particle weak gravity conjecture in Eq. (1.1) asks whether every consistent theory in its domain contains at least one particle with z\u22651.",
+    "settlement_test": "Prove a photon dispersion relation that controls the finite high-energy contribution surviving cancellation of the massless graviton pole and forces the matched coefficient to be nonnegative for every completion in question 1. One explicit completion satisfying the hypotheses with a negative coefficient in the same matching prescription would refute the claim. To refute the conditional z\u22652 consequence in the zero-\u03b3 limit, also verify \u03b3\u2081+\u03b3\u2082=0 and 0<z<2 at the stated order.",
+    "aliases": "Electric or particle weak gravity conjecture, charge-to-mass bound, forward light-by-light positivity, and gravitational positivity with a massless spin-2 pole. ArXiv v4 aligns its numbering with the journal. The tower WGC and the mild black-hole WGC have different conclusions. [ArXiv v4](https://arxiv.org/abs/1407.7865v4) [Tower WGC](https://arxiv.org/abs/1802.04287) [Black-hole WGC](https://arxiv.org/abs/1801.08546)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://link.springer.com/content/pdf/10.1007/JHEP12%282014%29087.pdf\",\"https://arxiv.org/abs/1407.7865v4\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146765-50/submissions/solutions/PHYS-21493/jakeybakeypants-spec-audit-phys-21493-infrared-spectrum-moment-aliasing.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146765-50/submissions/solutions/PHYS-21493/artifacts/jakeybakeypants-spec-audit-phys-21493-infrared-spectrum-moment-aliasing/verify_phys_21493.py\",\"https://arxiv.org/abs/1802.04287\",\"https://arxiv.org/abs/1801.08546\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.123.051601\",\"https://journals.aps.org/prd/abstract/10.1103/PhysRevD.103.125020\",\"https://arxiv.org/abs/2007.15009\",\"https://link.springer.com/article/10.1007/JHEP05%282023%29076\",\"https://link.springer.com/article/10.1007/JHEP11%282024%29055\"]",
+    "proof_or_witness": "Conditional algebra check. Set x=z\u00b2 and \u03b3=\u03b3\u2081+\u03b3\u2082. The fermion line of Eq. (3.10) at \u03b3=0 reads x(x\u22124)\u22650. Since the fermion is charged, x>0, so x\u22654. At positive \u03b3, the subextremal test point z=1/2 has x(x\u22124)=\u221215/16 and satisfies that inequality whenever \u03b3\u2265165/(92160\u03c0\u00b2). This calculation tests Eq. (3.10) alone. Jakeybakeypants\u2019s open PR #3569 gives a separate exact EFT witness. The equal-mass charge multisets with fifteen 1s and one 3, or ten 0s and six 2s, both have moments (16,24,96) at orders (0,2,4). Their largest normalized ratios are 6/5 and 4/5 at a common threshold of 5/2. The common one-loop kernel at fixed mass and spin gives identical matter amplitudes through four external photon insertions, and the sixth moments already differ by 360. That witness concerns finite-order spectrum identification in multispecies EFTs. Question 1 concerns the sign in a one-fermion UV completion. [Original inequalities](https://link.springer.com/content/pdf/10.1007/JHEP12%282014%29087.pdf) [PR #3569](https://github.com/Okidoki9903/unsolved-science/pull/3569)",
+    "remaining_obligation": "Control the finite UV contribution for the specified four-photon amplitude or calculate it in an explicit completion. Tokuda, Aoki and Hirano derived Regge-dependent corrections to strict forward positivity in gravitational dispersion relations and applied them to scalar-tensor EFT. Alberte, de Rham, Jaitly and Tolley obtained their improved scalar and spinor QED bounds conditional on discarding the massless pole. Hamada, Kuramochi, Loges and Nakajima proposed a one-loop Regge amplitude in scalar QED. Caron-Huot and Tokuda demonstrated cancellation of light-mass-enhanced terms in a string-inspired model. Each leaves the universal one-Dirac sign test open in this intake. Cheung, Liu and Remmen, and separately Hamada, Noumi and Shiu, established conditional results about shifts in black-hole extremality. Those results concern heavy black-hole states, while Eq. (3.11) bounds the integrated-out elementary fermion. GitHub\u2019s closed and merged search and the main-branch submission path could not be retrieved. The public search surfaced PR #3569, whose report and verifier were read, so catalogue coverage remains incomplete. [Regge-dependent positivity](https://arxiv.org/abs/2007.15009) [QED positivity bounds](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.103.125020) [Scalar QED](https://link.springer.com/article/10.1007/JHEP05%282023%29076) [String loops](https://link.springer.com/article/10.1007/JHEP11%282024%29055) [Black-hole entropy](https://arxiv.org/abs/1801.08546) [Unitarity and causality](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.123.051601)",
+    "human_brief": "At very small scattering angles, photons can exchange a graviton over long distances even when they collide at high energy. That is where physical intuition changes the next calculation. Keep the scattering angle finite and track the high-energy contribution before taking the forward limit. A finite term left by that limit can compete with the charged fermion\u2019s contribution and determine the sign.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T03:26:29.375003+00:00"
+}
