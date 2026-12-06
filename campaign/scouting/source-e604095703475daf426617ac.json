@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21499",
+    "title": "Modular fluxes, elliptic genera, and weak gravity conjectures in four dimensions",
+    "source": "https://doi.org/10.1007/jhep08(2019)104",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Modular fluxes, elliptic genera, and weak gravity conjectures in four dimensions",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21499. Shortlist the degree-2 case of the geometric question in \u00a73.3 of Lee, Lerche, Lockhart and Weigand, arXiv:2005.10837v2, equations (3.22) and (3.27). For every elliptically fibered Calabi\u2013Yau fourfold in their blown-up rational-fibration setup, with D3-brane on the generic rational fiber C\u2080, a U(1) height pairing b with m = b\u00b7C\u2080/2 > 0, and transverse flux G = \u03c3\u2227\u03c0*F, does the derivative sector at fiber degree n = 2 agree for every charge r with the independently defined relative genus-zero BPS invariants of the embedded elliptic threefolds Y\u2083\u2071? In (3.27) these invariants enter with multiplier (F\u00b7b\u00b7p*(C\u2071))r/(2m). This narrows the generic-flux question in \u00a77 of the 2019 paper to the first positive fiber degree beyond the geometric argument in the follow-up. [Numbered conjecture and geometric question](https://arxiv.org/pdf/2005.10837v2)",
+    "significance": "The identity would let curve counts on embedded threefolds determine the derivative contribution to a four-dimensional string index. This is the contribution that can break ordinary elliptic spectral flow for generic flux.",
+    "settlement_test": "Prove the degree-2 specialization of (3.27) by comparing the fourfold virtual class with the independently defined threefold invariants of (3.19)\u2013(3.22), for every allowed geometry and charge. A single exact mismatch for an allowed geometry, flux insertion and charge refutes that specialization. For a fixed geometry, flux linearity allows a test on an independent set of insertions. The right-hand side must be fixed independently of the fourfold coefficient being tested.",
+    "aliases": "2019 generic or non-modular flux elliptic genus, described there as Jacobi-like. The follow-up uses quasi-Jacobi elliptic genus, derivative sector, and elliptic holomorphic anomaly or spectral-flow anomaly. The 2019 arXiv record lists v1, alongside the published JHEP article.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1901.08065\",\"https://link.springer.com/article/10.1007/JHEP08%282019%29104\",\"https://scoap3-prod-backend.s3.cern.ch/media/files/49490/10.1007/JHEP08%282019%29104_a.pdf\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146765-50/submissions/solutions/PHYS-21499/jakeybakeypants-spec-audit-phys-21499-exact-prefix-misses-ellipticity.json\",\"https://arxiv.org/pdf/2005.10837\",\"https://arxiv.org/pdf/2012.00766\",\"https://arxiv.org/abs/1709.01481\",\"https://arxiv.org/pdf/2011.00024\",\"https://arxiv.org/pdf/2208.00009\"]",
+    "proof_or_witness": "Exact control from the original fourfold. Equations (5.9), (5.12) and (A.2) give the two coefficient vectors a = (-12,-12,-48) and b = (168,48,132) for the index-4 elliptic shift from q\u2070\u03be\u207b\u00b2 to q\u00b2\u03be\u2076. Replay in Python with `a,b=(-12,-12,-48),(168,48,132); d=tuple(y-x for x,y in zip(a,b)); print(d,[sum(x*y for x,y in zip(d,c)) for c in [(-11,9,8),(1,0,0)]])`. The run returned `(180, 60, 180) [0, 180]`. The residual equals 30 times the flux functional in (5.16). The fully modular direction passes and the first basis insertion fails ordinary ellipticity. This reproduces the published distinction at one shift. Here the q\u00b2 term in Z comes from fiber degree 3, and the test concerns ordinary ellipticity. The shortlisted degree-2 identity requires a separate geometric comparison. [Original fourfold calculation](https://scoap3-prod-backend.s3.cern.ch/media/files/49490/10.1007/JHEP08%282019%29104_a.pdf)",
+    "remaining_obligation": "Lee, Lerche, Lockhart and Weigand establish the embedded-threefold interpretation at n = 1 in \u00a73.3 and explicitly ask for a geometric proof for n > 1. Their subsequent BCOV derivation gives the elliptic anomaly equation for this flux geometry. I found no general degree-2 comparison of the virtual invariants in the sources inspected. The later weak-gravity papers address superextremality and the regime of the four-dimensional theory. Jakeybakeypants's open PR #3569 establishes that a finite prefix can miss an ellipticity violation by perturbing an abstract index-2 form beyond q\u2077. It supplies no fourfold or embedded-threefold comparison. Searches for closed and merged work returned no accessible matching report, and GitHub's filtered views and the main-branch submission path could not be verified. [Degree-1 result](https://arxiv.org/pdf/2005.10837) [Elliptic anomaly derivation](https://arxiv.org/pdf/2012.00766) [Prior audit](https://github.com/Okidoki9903/unsolved-science/pull/3569)",
+    "human_brief": "Flux changes how the string's charged excitations contribute to a signed count. When two coefficients related by a charge shift differ, the geometry predicts a specific extra term. That makes the next calculation concrete. Count curves on the embedded threefold independently and see whether they give the required correction. The exact control and its inputs are recorded in Progress.txt. The web-access skill file was outside the permitted read paths, so I used direct primary-source browsing.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T07:16:46.214096+00:00"
+}
