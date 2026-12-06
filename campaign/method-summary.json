@@ -928,6 +928,15 @@
       "outcome": "shortlist"
     },
     {
+      "problem": "PHYS-21506",
+      "runs": 1,
+      "seconds": "80.1",
+      "tokens": "307,396 / 2,475",
+      "coverage": "1/1",
+      "stage": "scout",
+      "outcome": "shortlist"
+    },
+    {
       "problem": "bernasconi-table2",
       "runs": 198,
       "seconds": "207.6",
@@ -938,8 +947,8 @@
     },
     {
       "problem": "e27-schmidt",
-      "runs": 979,
-      "seconds": "2,657.6",
+      "runs": 980,
+      "seconds": "2,658.5",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -947,17 +956,17 @@
     },
     {
       "problem": "gagatsos-2026-c1",
-      "runs": 3219,
-      "seconds": "10,336.4",
+      "runs": 3222,
+      "seconds": "10,341.3",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
-      "outcome": "bounded_result"
+      "outcome": "search_receipt"
     },
     {
       "problem": "golay43",
-      "runs": 1959,
-      "seconds": "19,187.9",
+      "runs": 1961,
+      "seconds": "19,188.2",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1109,8 +1118,8 @@
     },
     {
       "problem": "refined-bmv",
-      "runs": 989,
-      "seconds": "945.6",
+      "runs": 990,
+      "seconds": "945.7",
       "tokens": "727,597 / 9,879",
       "coverage": "7/10",
       "stage": "search",
@@ -1118,8 +1127,8 @@
     },
     {
       "problem": "support-enumeration",
-      "runs": 107,
-      "seconds": "3,756.0",
+      "runs": 108,
+      "seconds": "3,763.1",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1154,8 +1163,8 @@
     },
     {
       "problem": "thomson-14",
-      "runs": 214,
-      "seconds": "96.9",
+      "runs": 215,
+      "seconds": "97.2",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1163,8 +1172,8 @@
     },
     {
       "problem": "werner-endpoint",
-      "runs": 1717,
-      "seconds": "1,991.5",
+      "runs": 1719,
+      "seconds": "1,995.4",
       "tokens": "67,096 / 624",
       "coverage": "1/1",
       "stage": "search",
@@ -1848,6 +1857,11 @@
       "output_tokens": 2864,
       "hosted_seconds": 85.832044
     },
+    "PHYS-21506": {
+      "samples": 1,
+      "output_tokens": 2475,
+      "hosted_seconds": 79.590291
+    },
     "lts-Arxiv.2607.27197.maxwell_conjecture.variants.three_charges.R1.H1": {
       "samples": 1,
       "output_tokens": 3220,
@@ -1934,5 +1948,5 @@
       "hosted_seconds": 25.834953
     }
   },
-  "hosted_rates_updated_at": "2026-12-06T13:43:17.801+00:00"
+  "hosted_rates_updated_at": "2026-12-06T13:54:59.337+00:00"
 }

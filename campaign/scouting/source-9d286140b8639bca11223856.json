@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21506",
+    "title": "The Asymptotic dS Swampland Conjecture \u2010 a Simplified Derivation and a Potential Loophole",
+    "source": "https://doi.org/10.1002/prop.201800097",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "The Asymptotic dS Swampland Conjecture \u2010 a Simplified Derivation and a Potential Loophole",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21506, intake question 1, narrows the open question in \u00a73, Eq. (3) of Hebecker and Wrase\u2019s arXiv v3. Does there exist a single string compactification on a fixed flux branch, with a backreacted axion\u2013saxion trajectory reaching infinite field-space distance, and constants a,C>0 such that its scalar potential obeys 0<V\u2264C exp(\u2212a\u03c6) on the asymptotic tail and has an unbounded sequence of strict, nondegenerate de Sitter minima? Here \u03c6 measures proper field distance in reduced Planck units. Each minimum must be a stationary point with positive covariant Hessian on the full physical scalar sector, with parametric EFT control along the sequence. Fixing the compactification and flux branch isolates the paper\u2019s repeated-minima mechanism.",
+    "significance": "The species-scale argument constrains the height of the potential. The proposed string realization tests whether the potential can still repeatedly turn uphill as it falls. A controlled sequence would violate both branches of the refined de Sitter bound at arbitrarily large distance. [Hebecker and Wrase, \u00a73](https://arxiv.org/pdf/1810.08182#page=1), [Ooguri, Palti, Shiu and Vafa](https://arxiv.org/abs/1810.05506).",
+    "settlement_test": "A positive answer requires one compactification and one branch with a minimum beyond every finite distance R. Supply the field metric, full stationarity and Hessian checks, and asymptotic bounds showing that Hubble and retained mass scales stay below the applicable cutoff and that omitted corrections preserve positivity and stability. A negative answer requires showing that for every admissible compactification and fixed branch there is a finite R beyond which no such controlled minima occur. Proving o-minimal definability of the full corrected potential on the physical branch would suffice, since the definable set of isolated strict local minima is finite.",
+    "aliases": "Asymptotic de Sitter swampland conjecture, asymptotic refined de Sitter conjecture, Hebecker\u2013Wrase oscillations loophole, species-bound loophole. The strong asymptotic de Sitter conjecture and No Asymptotic Acceleration are related later formulations with different tests.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://onlinelibrary.wiley.com/doi/10.1002/prop.201800097\",\"https://arxiv.org/abs/1810.08182\",\"https://arxiv.org/pdf/1810.08182#page=1\",\"https://arxiv.org/abs/1810.05506\",\"https://arxiv.org/abs/1811.06990\",\"https://link.springer.com/article/10.1007/JHEP11(2022)003\",\"https://link.springer.com/article/10.1007/JHEP11(2023)173\",\"https://arxiv.org/html/2609.03001v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3569/head/submissions/solutions/PHYS-21506/jakeybakeypants-spec-audit-phys-21506-exact-samples-hide-flat-tail.json\"]",
+    "proof_or_witness": "Known one-field control from Hebecker and Wrase\u2019s Eq. (3). Take V(\u03c6)=exp(\u2212\u03c6)(2+\u221a3 cos \u03c6)/4. It satisfies 0<V<exp(\u2212\u03c6). At \u03c6\u2099=4\u03c0/3+2\u03c0n the derivative need not be inferred numerically: writing V\u2032=\u2212exp(\u2212\u03c6)[2+\u221a3(cos \u03c6+sin \u03c6)]/4, the minima occur where cos \u03c6+sin \u03c6=\u22122/\u221a3 and sin \u03c6>cos \u03c6. Such a root occurs once per period because 2/\u221a3<\u221a2. At every such root V\u2033=exp(\u2212\u03c6)\u221a3(sin \u03c6\u2212cos \u03c6)/4>0. The exact witness settles the envelope-only implication in a canonical one-scalar model. Jakeybakeypants\u2019s open PR #3569 independently shows that any finite grid of exact derivative samples can miss a flat tail. That submission concerns verifier soundness. [Eq. (3)](https://arxiv.org/pdf/1810.08182#page=1), [PR #3569 audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3569/head/submissions/solutions/PHYS-21506/jakeybakeypants-spec-audit-phys-21506-exact-samples-hide-flat-tail.json).",
+    "remaining_obligation": "Establish the full corrected string potential or prove a no-go covering the stated branch. Grimm establishes definability for the fixed-flux potentials in the studied sector, which excludes isolated accumulating minima wherever that definability applies. Extending it to the full corrected axion\u2013saxion branch requires another argument. Etheredge, L\u00fcst and Rudelius derive the strong gradient bound for sums of positive terms within their asymptotic taxonomy assumptions. Applying that result here requires showing that the full backreacted potential falls in that class. The exact closed and merged GitHub searches did not return accessible results, so merged-report coverage remains unverified. [Grimm](https://link.springer.com/article/10.1007/JHEP11(2022)003), [Etheredge, L\u00fcst and Rudelius](https://arxiv.org/html/2609.03001v1).",
+    "human_brief": "As the axion winds, the saxion can shift and change both the spacing and the strength of the ripples. Check that response before looking for minima. A dip found with the saxion frozen can disappear when the saxion is allowed to move.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T13:56:19.345821+00:00"
+}
