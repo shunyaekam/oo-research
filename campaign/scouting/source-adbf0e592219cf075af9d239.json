@@ -1,0 +1,47 @@
+{
+  "lead": {
+    "id": "PHYS-21507",
+    "title": "Detection in the stochastic block model with multiple clusters: proof of the achievability conjectures, acyclic BP, and the information-computation gap",
+    "source": "https://doi.org/10.48550/arxiv.1512.09080",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21507/davegoldblatt-balanced-communities-sign.json",
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21507/phase-shift-lab-spec-audit-phys-21507.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Detection in the stochastic block model with multiple clusters: proof of the achievability conjectures, acyclic BP, and the information-computation gap",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21507] Spec audit: the Decelle et al. achievability conjectures for the stochastic block model are listed...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1907",
+          "state": "closed"
+        },
+        {
+          "title": "15 humanities and physical-science contributions (PHYS-21507 through PHYS-21169)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1912",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21507 matches Conjecture 1(i)\u2013(ii) in Abbe and Sandon\u2019s arXiv v4. Fix an integer k \u2265 2 and nonnegative constants a,b with a+(k\u22121)b>0. Draw a uniformly random balanced k-way partition and, conditional on it, include edges independently with probabilities a/n within groups and b/n across groups. As n\u2192\u221e, detection means achieving a fixed positive correlation with the planted labels with probability tending to one. Part (i) asks whether a polynomial-time detector exists for every such k,a,b with SNR=(a\u2212b)\u00b2/[k(a+(k\u22121)b)]>1. Part (ii) asks whether for every fixed k\u22654 there exists at least one pair a,b with SNR<1 admitting a detector without a runtime restriction. The paper\u2019s footnote gives k\u22655 when imposing a>b. [Conjecture 1](https://arxiv.org/pdf/1512.09080)",
+    "significance": "The two parts establish efficient weak recovery above the Kesten\u2013Stigum threshold and show that weak recovery is information-theoretically possible at some points below it. The second result gives a strict separation from the KS threshold. A polynomial-time lower bound would establish a computational separation at a recoverable point.",
+    "settlement_test": "For (i), prove an asymptotic polynomial-time detection guarantee throughout the strict above-KS region. For (ii), for each k\u22654, exhibit one fixed parameter pair with SNR<1 and prove a positive-correlation guarantee as n\u2192\u221e. An exact check of a proved sufficient condition certifies an individual parameter pair. The smallest case of (ii) is k=4.",
+    "aliases": "Decelle\u2013Krzakala\u2013Moore\u2013Zdeborov\u00e1 achievability conjectures, Kesten\u2013Stigum achievability, weak recovery or partial recovery in the sparse symmetric stochastic block model. The 2015 preprint was revised to v4 in 2016 and appeared in 2018 as Proof of the Achievability Conjectures for the General Stochastic Block Model, DOI 10.1002/cpa.21719. [Preprint history](https://arxiv.org/abs/1512.09080) [Journal record](https://collaborate.princeton.edu/en/publications/proof-of-the-achievability-conjectures-for-the-general-stochastic/)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/1109.3041\",\"https://arxiv.org/abs/1512.09080\",\"https://arxiv.org/pdf/1512.09080\",\"https://collaborate.princeton.edu/en/publications/proof-of-the-achievability-conjectures-for-the-general-stochastic/\",\"https://proceedings.mlr.press/v49/banks16.html\",\"https://arxiv.org/abs/2212.03362\",\"https://arxiv.org/pdf/2212.03362\",\"https://github.com/Okidoki9903/unsolved-science/pull/1907\",\"https://github.com/Okidoki9903/unsolved-science/pull/1912\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21507/phase-shift-lab-spec-audit-phys-21507.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21507/davegoldblatt-balanced-communities-sign.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21507/artifacts/davegoldblatt-balanced-communities-sign/evidence.md\"]",
+    "proof_or_witness": "Abbe and Sandon\u2019s Theorem 1 and Corollary 1 settle (i) with acyclic belief propagation in O(n log n). In the symmetric model the mean offspring eigenvalue is d=[a+(k\u22121)b]/k and the community eigenvalue is (a\u2212b)/k, so the theorem\u2019s eigenvalue inequality is exactly SNR>1. Their Theorem 2 and Corollary 2 settle (ii). Exact k=4 control witness: set a=0 and b=32/3. Then d=8>1 and SNR=8/9. With 0 ln 0 interpreted by continuity, the left side of Theorem 2 is 8 ln(4/3). The second branch on the right is 2 ln 4\u22122 ln 2=ln 4, and 8 ln(4/3)>ln 4 because 4\u2078=65536>4\u00b73\u2078=26244. Thus the strict inequality against the minimum holds and typicality sampling detects at this fixed disassortative point. Scope: one exact application of the published asymptotic theorem at the smallest k, with the full quantifier supplied by Corollary 2. [Abbe and Sandon, arXiv v4](https://arxiv.org/pdf/1512.09080)",
+    "remaining_obligation": "Conjecture 1 is settled. The universal polynomial-time impossibility assertion below KS is separately numbered Conjecture 2 in \u00a75. Banks, Moore, Neeman and Netrapalli independently obtained below-KS achievability for disassortative k\u22655 and assortative k\u226511. Mossel, Sly and Sohn\u2019s later Theorem 1.5 proves information-theoretic impossibility for k\u2208{3,4} when d is sufficiently large and d\u03bb\u00b2\u22641, with \u03bb=(a\u2212b)/(kd) and d\u03bb\u00b2=SNR. Its large-degree hypothesis restricts the converse to a subregion, while Conjecture 1(ii) requires existence of a recoverable pair. [Original \u00a75](https://arxiv.org/pdf/1512.09080) [Banks et al.](https://proceedings.mlr.press/v49/banks16.html) [Mossel, Sly and Sohn](https://arxiv.org/pdf/2212.03362)",
+    "human_brief": "Both linked pull requests were merged. Credit phase-shift-lab for identifying the published resolution and the missing verifier target, and davegoldblatt for showing that (14,6) and (2,10) both have k=4, mean degree 8 and SNR 1/2 even though they favor opposite kinds of edges. That sign changes which experiment to run. When a=0, every observed edge rules out assigning its endpoints to the same group, so a planted-coloring test is a natural first check for below-KS recovery. Squaring the signal hides that distinction. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1907) [Merged matched-pair report](https://github.com/Okidoki9903/unsolved-science/pull/1912)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-06T23:09:19.258037+00:00"
+}
