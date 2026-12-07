@@ -54,21 +54,21 @@
       "detail": "Every real relabeling is covered for the fixed square-root cost on levels 0, 9 and 25. The registered convex-power conjecture concerns q greater than one."
     }
   ],
-  "updated_at": "2026-12-06T23:49:32+00:00",
+  "updated_at": "2026-12-07T00:05:36+00:00",
   "counts": {
-    "leads": 7,
+    "leads": 12,
     "problems": 9,
-    "attempts": 219321566003,
+    "attempts": 219321568993,
     "candidates": 0,
     "partial_results": 8,
     "solutions": 1,
     "exclusions": 3
   },
   "evaluations": {
-    "werner": 4471920,
-    "coherent-cats": 108032,
-    "coherent-bands": 35636,
-    "three-level": 71749,
+    "werner": 4474147,
+    "coherent-cats": 108160,
+    "coherent-bands": 35667,
+    "three-level": 71813,
     "agent-witnesses": 1,
     "bmv-three-level": 192,
     "transport-polygons": 1088,
@@ -77,7 +77,7 @@
     "golay-repairs": 269543351,
     "golay-splices": 14890120410,
     "golay-splice-tails": 204138062744,
-    "schmidt-seven-pairs": 639900
+    "schmidt-seven-pairs": 640440
   },
   "attempts_definition": "Recorded search evaluations across the listed arms. Repeated states may occur.",
   "problems": [
@@ -211,6 +211,46 @@
     }
   ],
   "leads": [
+    {
+      "id": "arxiv-2612.06204v1",
+      "title": "Shallow quantum circuits beat prime modular circuits",
+      "status": "unreviewed_lead",
+      "url": "https://arxiv.org/abs/2612.06204v1",
+      "detail": "Yet it remains open how far their advantage over classical circuits extends.",
+      "receipt": "https://github.com/shunyaekam/oo-research/blob/research/campaign/intake/2026-W50.json"
+    },
+    {
+      "id": "arxiv-2612.04696v1",
+      "title": "Correlation functions of critical loop models",
+      "status": "unreviewed_lead",
+      "url": "https://arxiv.org/abs/2612.04696v1",
+      "detail": "We conjecture that in the continuum limit, they can be expanded into infinite sums of conformal blocks, whose coefficients are products of three-point structure constants and fusion diagrams in an infinite modular tensor category.",
+      "receipt": "https://github.com/shunyaekam/oo-research/blob/research/campaign/intake/2026-W50.json"
+    },
+    {
+      "id": "arxiv-2612.02396v1",
+      "title": "Differential Transcendence and Non-Holonomicity of the Three-Dimensional Ising Model",
+      "status": "unreviewed_lead",
+      "url": "https://arxiv.org/abs/2612.02396v1",
+      "detail": "D-finiteness of the isotropic pressures remains open.",
+      "receipt": "https://github.com/shunyaekam/oo-research/blob/research/campaign/intake/2026-W50.json"
+    },
+    {
+      "id": "arxiv-2612.02542v1",
+      "title": "A Covering Conjecture for the First Lee-Yang Zero of the Ferromagnetic Ising Model",
+      "status": "unreviewed_lead",
+      "url": "https://arxiv.org/abs/2612.02542v1",
+      "detail": "We conjecture that passing to a finite cover never delays the first zero: if $H\\to G$ is a finite covering and the couplings are pulled back, then $t_H\\le t_G$, with equality only when $H$ is a disjoint union of copies of $G$.",
+      "receipt": "https://github.com/shunyaekam/oo-research/blob/research/campaign/intake/2026-W50.json"
+    },
+    {
+      "id": "arxiv-2612.00699v1",
+      "title": "A Legendre Representation of the Massive Cosmological Triangle",
+      "status": "unreviewed_lead",
+      "url": "https://arxiv.org/abs/2612.00699v1",
+      "detail": "We conjecture that it describes the full triangle at any mass, supported by direct loop integrations and exact massless and squeezed limits.",
+      "receipt": "https://github.com/shunyaekam/oo-research/blob/research/campaign/intake/2026-W50.json"
+    },
     {
       "id": "arxiv-2611.36680v1",
       "title": "Quantum Step Recursion: Complexity Classes, Exact Spectra, and Structural Separations",
@@ -450,8 +490,8 @@
       "id": "schmidt-pair-search",
       "title": "Rank-seven frames in local dimension 16",
       "status": "under_investigation",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/schmidt-seven-pairs/001184.json",
-      "detail": "639,900 exact frame evaluations. Largest pair weight 2. A weight above 2 would defeat the proposed proof extension.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/schmidt-seven-pairs/001185.json",
+      "detail": "640,440 exact frame evaluations. Largest pair weight 2. A weight above 2 would defeat the proposed proof extension.",
       "problem_id": "e27-schmidt"
     },
     {
@@ -511,28 +551,28 @@
       "problem_id": "refined-bmv"
     },
     {
-      "id": "round-1138",
-      "title": "Research round 1138",
+      "id": "round-1139",
+      "title": "Research round 1139",
       "status": "completed",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/rounds/00001138.json",
-      "detail": "2,208 Werner vectors evaluated.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/rounds/00001139.json",
+      "detail": "2,227 Werner vectors evaluated.",
       "problem_id": "werner-endpoint",
-      "updated_at": "2026-12-06T23:48:04.782083+00:00"
+      "updated_at": "2026-12-07T00:01:34.604629+00:00"
     },
     {
-      "id": "coherent-bands-00001126",
+      "id": "coherent-bands-00001127",
       "title": "Coherent-band screen",
       "status": "screen_only",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/coherent-bands/00001126.json",
-      "detail": "32 states tested on photon levels 0, 1, 2, 3, 4, 5, 6.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/coherent-bands/00001127.json",
+      "detail": "31 states tested on photon levels 2, 3, 4, 5, 6, 7.",
       "problem_id": "gagatsos-2026-c1"
     },
     {
-      "id": "three-level-batch-00001125",
+      "id": "three-level-batch-00001126",
       "title": "Three-level screen",
       "status": "screen_only",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/three-level/batch-00001125.json",
-      "detail": "64 states tested on photon levels 0, 2, 3.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/three-level/batch-00001126.json",
+      "detail": "64 states tested on photon levels 0, 2, 4.",
       "problem_id": "gagatsos-2026-c1"
     },
     {

@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21511",
+    "title": "The Swampland Distance Conjecture and towers of tensionless branes",
+    "source": "https://doi.org/10.1007/jhep08(2019)044",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "The Swampland Distance Conjecture and towers of tensionless branes",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21511, \u00a73.3 case (K.I)(a), with the stability discussion in \u00a75 of Font, Herr\u00e1ez and Ib\u00e1\u00f1ez. In the untwisted sector of their fluxless four-dimensional N=1 type IIA toroidal orientifold, take t\u00b9\u2192\u221e with t\u00b2,t\u00b3>0, the axions, and N\u1d37 fixed. Choose a D4 wall of allowed nonzero charge e\u2082=p on the second two-torus. For every fixed integer monodromy iterate n, the orbit member with D2 charge e\u2080=np has a classical BPS tension that tends exponentially to zero in four-dimensional Planck units, and a split into that D4 wall and a nonzero pure D2 wall lies strictly above its BPS tension. The paper gives this as a numbered case within \u00a73.3. I selected the single-constituent-channel test as the smallest exact subquestion.",
+    "significance": "The calculation checks an infinite family of distinct wall charges at fixed moduli and establishes a binding inequality at every finite point on the ray, assuming the BPS wall exists. The limit is pointwise in the orbit label. Full stability of the physical spectrum would require control of all allowed decay channels and of the quantum moduli-space endpoint.",
+    "settlement_test": "Use equations (2.16), (3.9), (3.27) and (3.30) to verify the charge shift, then insert the toroidal K\u00e4hler potential from (2.19)\u2013(2.21). For every fixed n, the normalized tension must vanish with a positive exponential rate in classical proper distance. At each finite t\u00b9, compare the two constituent central charges. Positive phase alignment permits marginality. Strict triangle inequality excludes the specified split if the parent saturates the BPS bound.",
+    "aliases": "Tensionless D2\u2013D4 domain-wall tower, D4 monodromy orbit with induced D2 charge, Swampland Distance Conjecture for extended objects. The Emergent String Conjecture is a related refinement.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/1904.05379\",\"https://arxiv.org/pdf/1904.05379\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146765-50/submissions/solutions/PHYS-21511/jakeybakeypants-spec-audit-phys-21511-exact-samples-hide-mass-floor.json\",\"https://arxiv.org/abs/1910.01135\",\"https://arxiv.org/abs/2302.03054\",\"https://arxiv.org/html/2604.25988v1\"]",
+    "proof_or_witness": "Classical control reproducing Font, Herr\u00e1ez and Ib\u00e1\u00f1ez, \u00a7\u00a73.1, 3.3 and 5. The b\u00b2 shift changes e\u2080 by \u00b1p, with the sign absorbed into n. In the paper\u2019s convention T\u00b2=t\u00b2+ib\u00b2, so W\u2099=p(n\u2212b\u00b2+it\u00b2). Its D4 contribution has nonzero imaginary part p t\u00b2, while the pure D2 contribution np is real. For n\u22600, |W\u2099|<|np|+|ipT\u00b2|. With K_Q fixed and K_K=\u2212log(8t\u00b9t\u00b2t\u00b3), the normalized BPS tension is a positive constant times |W\u2099|(t\u00b9)\u207b\u00b9\u141f\u00b2. The classical metric along this ray is a positive constant times (dt\u00b9/t\u00b9)\u00b2, giving exponential decay for each fixed n. The inequality tests the D4 plus pure D2 channel. [Original paper](https://arxiv.org/pdf/1904.05379)",
+    "remaining_obligation": "Jakeybakeypants\u2019s open PR #3569 gives a finite-checkpoint counterexample using analytic model particle spectra, one with exponential decay and one with a positive mass floor. It addresses verifier sufficiency, a different claim from the wall tension and binding inequality. GitHub\u2019s closed and merged views were inaccessible, so catalogue coverage is incomplete. Lee, Lerche and Weigand study emergent strings and decompactification, and Cribiori, Gnecchi, L\u00fcst and Scalisi study the wall\u2013flux correspondence and AdS distance. Neither supplies a spectrum theorem for this orbit. Kaufmann, Weigand and Wiesner \u00a7\u00a7IV\u2013V argue that the fixed-four-dimensional-dilaton, finite-complex-structure K\u00e4hler endpoint is quantum obstructed. Those hypotheses match the fixed-N\u1d37 classical ray here, so their argument bears directly on whether the endpoint survives and leaves the tree-level inequality intact. [Audit](https://github.com/Okidoki9903/unsolved-science/pull/3569) [Emergent strings](https://arxiv.org/abs/1910.01135) [Wall\u2013flux correspondence](https://arxiv.org/abs/2302.03054) [Quantum obstruction](https://arxiv.org/html/2604.25988v1)",
+    "human_brief": "Holding the four-dimensional dilaton fixed while the internal space grows drives the ten-dimensional string coupling up. For a physical tower, first check whether the endpoint survives quantum corrections. If it does, the next test is whether a single wrapped D4 can carry the D2 charge and remain a stable wall throughout the approach.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T00:05:23.636003+00:00"
+}
