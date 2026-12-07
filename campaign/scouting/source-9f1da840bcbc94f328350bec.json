@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21527",
+    "title": "A holographic derivation of the weak gravity conjecture",
+    "source": "https://doi.org/10.1007/jhep03(2019)157",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "A holographic derivation of the weak gravity conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21527, intake question 1, isolates Montero\u2019s \u00a74 assumption (4) and its use in Theorem (3.4). Fix a finite-dimensional boundary lattice regulator and compactify the transverse directions on a torus large enough for the bulk effective theory. For every exactly stable charged extremal Einstein\u2013AdS black brane whose two-sided dual is a pure zero-temperature thermofield double, does a real, uniformly gapped near-horizon dilatation spectrum with the momentum analyticity used in Appendix B imply exponential clustering uniformly over all bounded operators supported in separated finite regions of the resulting chain? The clustering constants may depend on the regulated theory and state. They must be independent of the operators, their support sizes, and the total chain length. This is a numbered intake question tied to a numbered assumption in the paper.",
+    "significance": "Brand\u00e3o and Horodecki prove that exponential clustering of a pure one-dimensional state implies an entanglement area law. The transverse compactification supplies the chain. Uniform clustering supplies the remaining correlation hypothesis needed to compare that theorem with the semiclassical volume law for paired strips. Montero identifies the extension to high-dimension operators and arbitrary localized products as a weak point in the argument. [Montero, \u00a7\u00a73\u20134](https://arxiv.org/html/1812.03978) \u00b7 [Brand\u00e3o and Horodecki](https://arxiv.org/abs/1309.3789)",
+    "settlement_test": "A proof must give finite C, \u03be and r\u2080 such that for every pair of finite supports X,Y at separation r \u2265 r\u2080 and every pair of operators A_X,B_Y of norm at most one, the absolute connected correlator is at most C exp(\u2212r/\u03be), uniformly in chain length at fixed regulator. A counterexample must realize the stated brane, dual-state and spectral hypotheses and exhibit normalized operators at increasing separations whose connected correlations violate every such exponential bound. To carry a positive result through to a brane exclusion, also justify the semiclassical volume law in the same large-strip limit.",
+    "aliases": "A Holographic Derivation of the Weak Gravity Conjecture, arXiv:1812.03978 v1 (December 2018), v2 (April 2019), JHEP 03 (2019) 157. Related source terms are nonperturbative AdS weak gravity conjecture, near-horizon dilatation gap, semi-local criticality and exponential clustering of the extremal thermofield double. Equation (3.30) is Montero\u2019s weak-coupling AdS formulation.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://link.springer.com/article/10.1007/JHEP03%282019%29157\",\"https://arxiv.org/abs/1812.03978v1\",\"https://arxiv.org/html/1812.03978\",\"https://arxiv.org/abs/1309.3789\",\"https://arxiv.org/abs/1606.08438\",\"https://arxiv.org/html/2007.05193\",\"https://arxiv.org/abs/2104.07373\",\"https://arxiv.org/abs/2201.01939\",\"https://arxiv.org/abs/2503.20910\",\"https://arxiv.org/abs/2606.29896\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3569/head/submissions/solutions/PHYS-21527/jakeybakeypants-spec-audit-phys-21527-ads-extremality-scope-gap.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3569/head/submissions/solutions/PHYS-21527/artifacts/jakeybakeypants-spec-audit-phys-21527-ads-extremality-scope-gap/verify_phys_21527.py\"]",
+    "proof_or_witness": "I used the supplied notebook protocol to replay the scalar threshold in Montero\u2019s Eq. (3.22). For d=3, \u2113=g/\u03ba=1, fixed \u03bc>0 and the standard scalar branch, the radicand is minimized at real momentum p=0. Python replay:\n\nfrom fractions import Fraction as F\ndef R(m, q):\n    return F(1, 4) + F(m*m-q*q, 6)\nassert (R(1, 1), R(1, 2)) == (F(1, 4), -F(1, 4))\nprint(R(1, 1), R(1, 2))\n\nObserved output was `1/4 -1/4`. The first input gives a minimum scalar dimension of 1 and an analytic neighborhood of zero momentum. The second fails the real-spectrum test at zero momentum. Both are probe-sector controls. The calculation supplies no bound uniform over products of operators or over the full spectrum. [Montero, Eq. (3.22)](https://arxiv.org/html/1812.03978)",
+    "remaining_obligation": "Establish the uniform bound or exhibit a counterexample meeting the full hypotheses. Brand\u00e3o and Horodecki already prove the area-law implication given clustering. Montero, Shiu and Soler obtain a charged-state result from modular invariance and gauge-group compactness in AdS\u2083/CFT\u2082. McInnes gives a brane-emission mechanism for near-extremal planar AdS RN solutions in his setup. Barbosa, Fichet and de Souza derive decay criteria for asymptotically flat black holes. Noori Gashti, Pourhassan and Sakall\u0131 analyze probe quasinormal modes in two specific theories. These results leave the uniform operator estimate unverified. I read the open PR #3569 report and verifier. Jakeybakeypants gets credit for the exact spherical RN\u2013AdS example in which the same state passes a finite discharge test at one radius and fails at a smaller radius and in flat space. It addresses extremality-benchmark ambiguity. The closed-PR search and main-branch submission lookup were inaccessible, so merged or closed coverage remains unverified. [AdS\u2083 result](https://arxiv.org/abs/1606.08438) \u00b7 [Planar brane emission](https://arxiv.org/abs/2201.01939) \u00b7 [Decay criteria](https://arxiv.org/abs/2503.20910) \u00b7 [Probe calculations](https://arxiv.org/abs/2606.29896) \u00b7 [Prior audit](https://github.com/Okidoki9903/unsolved-science/pull/3569)",
+    "human_brief": "A light probe can lose its correlations quickly even when a disturbance built from many operators strongly distorts the black brane. I would test a normalized operator that creates a heavy, backreacting excitation next. Its long-distance correlation could expose where the light-probe argument stops applying.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T10:30:03.119654+00:00"
+}
