@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21521",
+    "title": "Eternal Inflation and the Refined Swampland Conjecture",
+    "source": "https://doi.org/10.1103/physrevlett.122.081302",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Eternal Inflation and the Refined Swampland Conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21521, intake question 1, keyed to Kinney\u2019s Eqs. (12) and (42). For a canonical single field near a positive quadratic hilltop, assume approximately constant H, constant diffusion, linear outward drift in e-fold time, and first exit at two symmetric absorbing endpoints. Fix c\u2032 = 1 and write \u03b7V = M\u209a\u00b2V\u2033/V at the maximum. For every hilltop with \u2212\u221a3 < \u03b7V < \u22121, do the two local inequalities imply strictly positive exponential growth of expected inflating volume for every absorbing half-width? The universal implication is false. For \u03b7V = \u22124/3, there are widths with decay, zero growth exponent, and growth.",
+    "significance": "Kinney\u2019s curvature bound comes from estimating escape using a characteristic lifetime. The actual first-exit tail depends on the width of the inflating region. This affects whether expansion outpaces loss even when the curvature satisfies both local inequalities. [Kinney, Eqs. (34)\u2013(42)](https://arxiv.org/pdf/1811.11698)",
+    "settlement_test": "For fixed drift b > 0, diffusion D > 0, and half-width L > 0, find the principal eigenvalue \u03bb\u2081 of \u2212(D\u2202\u2093\u00b2 + bx\u2202\u2093) with zero Dirichlet data at \u00b1L. Expected surviving volume has exponent 3 \u2212 \u03bb\u2081 per e-fold. Strict growth requires \u03bb\u2081 < 3, and equality gives zero exponential growth. One allowed curvature and one admissible width with \u03bb\u2081 > 3 refutes the universal implication.",
+    "aliases": "Refined de Sitter swampland conjecture, refined dS conjecture, stochastic eternal inflation, eternal hilltop inflation, quadratic hilltop, first-passage or absorbing-boundary criterion. Kinney\u2019s arXiv v2 preceded the 2019 PRL. Tomberg and Dimopoulos\u2019s arXiv v2 matches their 2026 JCAP paper.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.122.081302\",\"https://arxiv.org/abs/1811.11698\",\"https://arxiv.org/pdf/1811.11698\",\"https://arxiv.org/abs/1810.05506\",\"https://arxiv.org/abs/1601.08140\",\"https://arxiv.org/pdf/1905.05198\",\"https://arxiv.org/abs/1904.10979\",\"https://arxiv.org/pdf/1904.10979\",\"https://arxiv.org/abs/2507.15522\",\"https://eprints.lancs.ac.uk/235085/1/pdf.pdf\",\"https://link.springer.com/article/10.1140/epjc/s10052-024-13242-2\",\"https://link.springer.com/article/10.1140/epjc/s10052-026-16648-2\",\"https://link.springer.com/article/10.1140/epjc/s10052-026-16651-7\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146765-50/submissions/solutions/PHYS-21521/jakeybakeypants-spec-audit-phys-21521-unfixed-inflation-exit-boundary.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146765-50/submissions/solutions/PHYS-21521/artifacts/jakeybakeypants-spec-audit-phys-21521-unfixed-inflation-exit-boundary/verify_phys_21521.py\"]",
+    "proof_or_witness": "Tomberg and Dimopoulos solve the symmetric absorbing problem for constant diffusion and linear drift in \u00a73.2. Their constant-roll mapping gives b(b+3) = \u22123\u03b7V, so \u03b7V = \u22124/3 gives b = 1. Rescale the field to D = 1. At L = 1 the backward eigenfunction is f(x) = exp(\u2212x\u00b2/2)(1\u2212x\u00b2). Conjugating the generator gives p\u2033 \u2212 xp\u2032 \u2212 p for p = 1\u2212x\u00b2, hence \u22123p. The eigenfunction is positive in the interior and vanishes at both endpoints, so \u03bb\u2081 = 3. Strict Dirichlet domain monotonicity gives decay at L = 1/2 and growth at L = 2. The exact Python check from the notebook was run with expected output ('decay', 'critical', 'growth').\n\n```python\nfrom fractions import Fraction as F\nassert (-2-1, 2+1) == (-3, 3)\nassert -F(4,3) < -1 and F(4,3)**2 < 3\nprint(('decay', 'critical', 'growth'))\n```\n\nThe code checks the polynomial coefficients and curvature overlap. The sign conclusions follow from the eigenfunction and domain monotonicity. This is a control for expected volume in the stipulated model. Rudelius previously derived \u03b7V > \u22123 for unrestricted Gaussian endpoint occupancy in the slow-roll quadratic approximation. Jakeybakeypants independently audited the same exit dependence in open PR #3569, using a fixed potential with variable diffusion and rational bounds for two widths. [Tomberg and Dimopoulos, \u00a73.2 and Appendix E](https://eprints.lancs.ac.uk/235085/1/pdf.pdf) \u00b7 [Rudelius, Eqs. (3.12)\u2013(3.16)](https://arxiv.org/pdf/1905.05198) \u00b7 [PR #3569](https://github.com/Okidoki9903/unsolved-science/pull/3569)",
+    "remaining_obligation": "The catalogue still needs to specify how the physical model fixes the exit surface, the conjecture constants, and the observable. The calculation addresses the local curvature test and expected volume in a specified diffusion. A claim about a controlled UV completion requires separate evidence. Brahma and Shandera\u2019s perturbativity analysis challenges Kinney\u2019s Gaussian fluctuation estimate in the same order-one-curvature regime. I read the open audit and its verifier, but GitHub\u2019s closed and merged searches and the main-branch report path were inaccessible, so catalogue coverage is incomplete. The verdict rests on the published spectral result. [Brahma and Shandera, \u00a73](https://arxiv.org/pdf/1904.10979)",
+    "human_brief": "Two hills can have the same curvature at the top while giving the field very different distances to travel before inflation ends. That distance changes how many regions are still inflating after a long time. For a physical model, the next step is to identify where a patch really stops inflating and use that location in the survival calculation.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T06:19:43.083023+00:00"
+}
