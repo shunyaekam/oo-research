@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21520",
+    "title": "Weak cosmic censorship conjecture for the novel 4D charged Einstein\u2013Gauss\u2013Bonnet black hole with test scalar field and particle",
+    "source": "https://doi.org/10.1140/epjc/s10052-020-08511-9",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Weak cosmic censorship conjecture for the novel 4D charged Einstein\u2013Gauss\u2013Bonnet black hole with test scalar field and particle",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21520] Spec audit",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3646",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit(PHYS-21520): censorship paper graded as formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2307",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Question 1 (numbered for this intake, derived from Yang et al., \u00a75, Eqs. 60 and 64\u201365). Fix the asymptotically flat, static, spherically symmetric Einstein branch at (M,Q,\u03b1) = (2,1,3), so the initial hole is extremal. Use the L\u00fc\u2013Pang scalar\u2013tensor completion with zero internal curvature, a Maxwell field, and minimally coupled charged matter. For every smooth one-sided family of spherically symmetric charged infall with a regular initial exterior, additional matter obeying the null energy condition, and a late-time exterior in the same static charged family, must the coefficient of \u03bb\u00b2 in H(\u03bb) = M(\u03bb)\u00b2 \u2212 Q(\u03bb)\u00b2 \u2212 3 be nonnegative when Q\u2032(0) = 1 and M\u2032(0) = 1/2? Here M and Q are late-time charges, and the first-order mass increment saturates the horizon flux bound. The completion and spherical restriction are intake choices. [Yang et al.](https://link.springer.com/article/10.1140/epjc/s10052-020-08511-9), [L\u00fc and Pang](https://arxiv.org/abs/2003.11552), [charged stationary branch](https://link.springer.com/article/10.1140/epjc/s10052-020-8246-6)",
+    "significance": "Yang, Wan, Chen, Yang and Wang already found a positive-coupling overcharging window in their test-particle calculation. Their journal article and arXiv v3 retain that result. The open part of Question 1 is whether the window survives when the fields respond to the infalling charge. Ying\u2019s overlapping particle calculation is first order in the horizon minimum, and Yang et al. explain their disagreement with it in \u00a76. [Yang et al., journal article](https://link.springer.com/article/10.1140/epjc/s10052-020-08511-9), [arXiv v1](https://arxiv.org/abs/2004.07934v1), [arXiv v3](https://arxiv.org/abs/2004.07934), [Ying](https://cpc.ihep.ac.cn/article/doi/10.1088/1674-1137/abb4c9)",
+    "settlement_test": "Write Q(\u03bb) = 1 + \u03bb + b\u03bb\u00b2 + o(\u03bb\u00b2) and M(\u03bb) = 2 + \u03bb/2 + a\u03bb\u00b2 + o(\u03bb\u00b2). The \u03bb\u00b2 coefficient of H is 4a \u2212 2b \u2212 3/4. A bound a \u2212 b/2 \u2265 3/16 for every admissible family settles Question 1 affirmatively. One admissible solution family with a \u2212 b/2 < 3/16 and a controlled o(\u03bb\u00b2) remainder settles it negatively. Equality settles the second-order sign for that family and leaves its finite-amplitude sign to higher orders.",
+    "aliases": "Charged 4D EGB overcharging, 4D Gauss\u2013Bonnet\u2013Maxwell charged-particle absorption, weak cosmic censorship (WCCC), and the Wald or Hubeny charged-infall thought experiment. Sorce\u2013Wald denotes the variational method for including the second-order response.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://link.springer.com/article/10.1140/epjc/s10052-020-08511-9\",\"https://arxiv.org/abs/2004.07934v1\",\"https://arxiv.org/abs/2004.07934\",\"https://cpc.ihep.ac.cn/article/doi/10.1088/1674-1137/abb4c9\",\"https://arxiv.org/abs/1707.05862\",\"https://arxiv.org/html/1912.10826\",\"https://arxiv.org/html/2106.10667\",\"https://link.springer.com/article/10.1007/JHEP11(2024)085\",\"https://arxiv.org/abs/2003.11552\",\"https://link.springer.com/article/10.1140/epjc/s10052-020-8246-6\",\"https://link.springer.com/article/10.1140/epjc/s10052-020-8200-7\",\"https://arxiv.org/abs/2005.03859\",\"https://github.com/Okidoki9903/unsolved-science/pull/2307\",\"https://github.com/Okidoki9903/unsolved-science/pull/2307/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/3646\",\"https://github.com/Okidoki9903/unsolved-science/pull/3646/files\"]",
+    "proof_or_witness": "Exact test-particle control. At (M,Q,\u03b1) = (2,1,3), r\u208a = 2 and \u03a6\u208a = 1/2. For any 0 < q < 1, take \u03b4Q = q and \u03b4E = q/2 + q\u00b2/16. The local capture inequality has strict margin q\u00b2/16. The paper\u2019s updated horizon minimum is (1+q)\u00b2 + 3 \u2212 (2+\u03b4E)\u00b2 = q\u00b2(1/2 \u2212 q/16 \u2212 q\u00b2/256) > 0, so the two inequalities hold for arbitrarily small q. This reproduces the published window and tests the local capture inequality and stationary parameter update only. [Yang et al., Eqs. 60 and 64\u201365](https://link.springer.com/article/10.1140/epjc/s10052-020-08511-9)",
+    "remaining_obligation": "Derive the second-order charge\u2013mass bound with the scalar and metric response included, or construct an admissible infall family that violates it. In particular, verify the scalar boundary and horizon conditions at extremality. G\u00fcrses, \u015ei\u015fman and Tekin showed why the generic metric-only D\u21924 limit cannot supply the required dynamics. Sorce and Wald\u2019s Einstein\u2013Maxwell result covers the \u03b1=0 Reissner\u2013Nordstr\u00f6m case. Jie Jiang\u2019s second-order inequality covers ordinary higher-dimensional Einstein\u2013Maxwell\u2013Gauss\u2013Bonnet under spherical infall, the null energy condition and a stability assumption. At fixed bare coupling his \u03b1 = (n\u22123)(n\u22124)\u03b1GB vanishes in four dimensions, so applying his bound here would require a new derivation in the scalar\u2013tensor theory. Ghosh, Mishra and Sarkar\u2019s later criterion is linear in the absorbed charge and uses a test particle. I read the open audit #3646 and the closed, unmerged audit #2307, including their changed files. Both audit the catalogue specification, and #2307\u2019s synthetic fixtures concern the grader. The repository-wide search and main-branch entry were inaccessible, so I could not verify whether a separate merged report exists. [G\u00fcrses, \u015ei\u015fman and Tekin](https://link.springer.com/article/10.1140/epjc/s10052-020-8200-7), [Sorce and Wald](https://arxiv.org/abs/1707.05862), [Jiang](https://arxiv.org/html/1912.10826), [Ghosh, Mishra and Sarkar](https://arxiv.org/html/2106.10667), [closed audit](https://github.com/Okidoki9903/unsolved-science/pull/2307/files), [open audit](https://github.com/Okidoki9903/unsolved-science/pull/3646/files)",
+    "human_brief": "The particle\u2019s charge changes the electric field, and that field carries energy. The energy change can be as large as the tiny margin that the test-particle calculation leaves for destroying the horizon. That makes the next calculation a bound on the energy of the coupled fields, even for a spherical pulse, rather than a search for more particle energies inside the published window.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T05:53:54.790389+00:00"
+}
