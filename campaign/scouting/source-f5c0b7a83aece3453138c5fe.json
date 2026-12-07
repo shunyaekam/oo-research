@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20115",
+    "title": "Hydrogen ordering and magnetic phenomena in (mostly rare-earth based) metal\u2013hydrogen systems: highlights and open problems",
+    "source": "https://doi.org/10.1016/s0921-4526(00)00430-0",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20115/jakeybakeypants-spec-audit-metal-hydrogen.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Hydrogen ordering and magnetic phenomena in (mostly rare-earth based) metal\u2013hydrogen systems: highlights and open problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit(PHYS-2015 -> PHYS-20115): formalize metal-hydrogen ordering & RKKY benchmark (PHYS-20115-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1149",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20115 cites P. Vajda\u2019s 2000 review, \u201cHydrogen ordering and magnetic phenomena in (mostly rare-earth based) metal\u2013hydrogen systems: highlights and open problems.\u201d I could verify the paper and access its publisher preview, but could not verify an original numbered question or its quantifiers from the full text. The numbered benchmark PHYS-20115-B1 comes from Jakeybakeypants\u2019s merged PR #1149. It proposes predicting hydrogen ordering and magnetic ordering for a specified \u03b2-phase hydride, composition, and Hamiltonian. Its example range is x \u2208 [0.10, 0.30] in GdH\u2082\u208a\u2093 or LaH\u2082\u208a\u2093, with the material and x to be fixed for each test. The audit does not specify a universal claim over that range.",
+    "significance": "The audit\u2019s exchange sum is the zero-wavevector component J(0). In the isotropic exchange model with energy proportional to \u2212J(q), identifying the preferred modulation requires comparing J(q) across the Brillouin zone. A sign change in J(0) alone leaves the ordering wavevector undetermined. This distinction matters experimentally. In 2005, Vajda, Andr\u00e9, Udovic, Erwin, and Huang used powder neutron diffraction on stoichiometric \u03b2-ErD\u2082 and found two coexisting incommensurate magnetic modulations below 2.23 K. That result concerns x = 0 in an erbium deuteride, outside B1\u2019s proposed examples. [Vajda et al., Phys. Rev. B 71, 054419](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.71.054419)",
+    "settlement_test": "For a concrete B1 instance, preselect one compound, isotope, fixed x, phase, and Hamiltonian. For that instance, require the same parameter set to predict the hydrogen ordering temperature within 15 K of the measured value, as proposed in the audit, and to reproduce the magnetic transition temperature and propagation vector within independently specified experimental uncertainties. Temperature-resolved diffraction must distinguish hydrogen superlattice peaks, magnetic peaks, and diffuse scattering. One resolved disagreement rejects that benchmark instance. Settling a question from Vajda\u2019s paper first requires the original wording and its material and phase hypotheses.",
+    "aliases": "PHYS-20115, PHYS-2015 in the PR title, PHYS-20115-B1 in the merged audit. Relevant literature terms include \u03b2-RH\u2082\u208a\u2093, superstoichiometric rare-earth dihydrides, octahedral hydrogen ordering, and RKKY exchange. The \u03b1*-RH\u2093 solid-solution literature concerns a separate phase with tetrahedral hydrogen pairs.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.sciencedirect.com/science/article/abs/pii/S0921452600004300\",\"https://github.com/Okidoki9903/unsolved-science/pull/1149\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20115/jakeybakeypants-spec-audit-metal-hydrogen.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20115/artifacts/jakeybakeypants-audit-phys-20115.py\",\"https://www.sciencedirect.com/science/article/pii/002250889190457F\",\"https://www.electronicsandbooks.com/edt/manual/Magazine/J/Journal%20of%20Alloys%20and%20Compounds/2002%20%28Vol%20330-332%29/381-383.pdf\",\"https://electronicsandbooks.com/edt/manual/Magazine/J/Journal%20of%20Alloys%20and%20Compounds/2003%20%28Vol%20356-357%29/105-108.pdf\",\"https://journals.aps.org/prb/abstract/10.1103/PhysRevB.71.054419\"]",
+    "proof_or_witness": "Finite-model control. I used the supplied notebook\u2019s Python procedure to replay Jakeybakeypants\u2019s 458-site fcc sum and compare J(0) with J(X) at X = (2\u03c0/a)(1,0,0). The five published J(0) values reproduce to six decimals at z = 3, 2, 1, 0.4, 0.1. At z = 3, J(X) = 0.0039607111 exceeds J(0) = \u22120.009696 to six decimals. At z = 1, the negative control gives J(X) = \u22120.0194523893 below J(0) = 0.030747. The exact X-point phase factor is (\u22121)^i for a site with first coordinate i in units of a/2. The numerical comparison tests two wavevectors in the truncated free-electron model. It does not locate the global maximum or predict a material\u2019s magnetic phase.\n\n```python\nfrom itertools import product\nfrom math import cos, fsum, pi, sin, sqrt\n\nsites = [(i, i*i+j*j+k*k) for i, j, k in product(range(-6, 7), repeat=3)\n         if (i+j+k) % 2 == 0 and 0 < i*i+j*j+k*k <= 36]\n\ndef J(z, at_x=False):\n    def term(i, n):\n        u = (12*pi*pi*z)**(1/3) * sqrt(n)\n        phase = -1 if at_x and i % 2 else 1\n        return phase * (u*cos(u)-sin(u)) / u**4\n    return fsum(term(i, n) for i, n in sites)\n\nassert len(sites) == 458\nassert [round(J(z), 6) for z in (3, 2, 1, .4, .1)] == [\n    -.009696, -.015959, .030747, .035841, -.187217]\nassert J(3, True) > J(3)\nassert J(1, True) < J(1)\n```",
+    "remaining_obligation": "Obtain pages 435\u2013442 and verify the exact question and numbering before matching it to a later result. I located related follow-ups but no verified revised version or theorem settling B1. Earlier GdH\u2082\u208a\u2093 work by Vajda, Daou, and Burger already reports short- and long-range ordering of excess octahedral hydrogen. Vajda and \u017boga\u0142\u2019s 2002 Y\u2013Gd study and Nakamura and colleagues\u2019 2003 structural study address hydrogen uptake in Y-based alloys. Their composition variables and phase conditions differ from the proposed fixed-composition \u03b2-hydride benchmark.",
+    "human_brief": "Hydrogen can collect into a separate hydride phase or occupy sites in the host crystal. Those arrangements can produce different magnetic signals even when the sample has the same overall hydrogen content. I would check which phases are present and where the hydrogen sits before using a magnetic peak to test the model.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T23:41:36.279841+00:00"
+}
