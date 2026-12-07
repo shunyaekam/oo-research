@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21516",
+    "title": "Proving AGT conjecture as HS duality: Extension to five dimensions",
+    "source": "https://doi.org/10.1016/j.nuclphysb.2011.09.021",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Proving AGT conjecture as HS duality: Extension to five dimensions",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21516. The numbered question selected from the paper is Eq. (37) in \u00a73.3. For five-dimensional SU(2) gauge theory with four fundamental hypermultiplets, does the normalized four-point q-Virasoro block defined by the Dotsenko\u2013Fateev Jackson integral in Eq. (33) equal the Nekrasov instanton series in Eq. (26)? The quantifier is every instanton degree n \u2265 0 and generic parameters under the dictionary in Eq. (38) and the coupling rescaling in Eqs. (31)\u2013(32). The original theorem, Eq. (60), fixes q=t, equivalently \u03b2=1. At generic q,t, \u00a73.4 raises the additional question of how to recover the individual Nekrasov weights from the Jackson averages in Eq. (44). [Original paper](https://arxiv.org/pdf/1105.0948)",
+    "significance": "The identity equates two ways of computing the same series. Equality at every power of the coupling is one claim. Equality for each labeled pair of Young diagrams is stronger and depends on the basis used to expand the block.",
+    "settlement_test": "For Eq. (37), prove coefficient equality at every degree under the stated parameter map, or exhibit one admissible coefficient mismatch. For a term-by-term Hubbard\u2013Stratonovich proof, use a complete basis and its Cauchy dual, then show that the product of the two normalized Jackson averages equals the corresponding Eq. (27) weight for every pair of partitions. The exact one-box check tests whether the apparent pole at X=q^(2a)=1 cancels in the first complete Nekrasov coefficient. Omitting either partition must make that test fail.",
+    "aliases": "Five-dimensional Alday\u2013Gaiotto\u2013Tachikawa correspondence, 5D A\u2081 AGT, q-deformed AGT, q-Liouville or q-Virasoro four-point block, Hubbard\u2013Stratonovich duality, q-Selberg factorization.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/pdf/1105.0948\",\"https://www.sciencedirect.com/science/article/pii/S0550321311005438\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/refs/heads/auto/bundle-1796146765-50/submissions/solutions/PHYS-21516/jakeybakeypants-spec-audit-phys-21516-vacuous-exact-verifier.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/refs/heads/auto/bundle-1796146765-50/submissions/solutions/PHYS-21516/artifacts/jakeybakeypants-spec-audit-phys-21516-vacuous-exact-verifier/verify_phys_21516.py\",\"https://arxiv.org/pdf/1412.8592\",\"https://arxiv.org/pdf/1510.01896\",\"https://arxiv.org/pdf/1512.06701\",\"https://arxiv.org/pdf/1612.09570\",\"https://arxiv.org/pdf/2405.13676\"]",
+    "proof_or_witness": "Mironov, Morozov, Shakirov and Smirnov prove the q=t theorem in Eqs. (45)\u2013(60). At q=t the Macdonald polynomials become Schur functions. The factorized Jackson averages in Eq. (46) give Eq. (59) for every pair of partitions, so summing at each degree yields Eq. (60). Shen, Huang, Hu, Yuan and Zhang extend the \u03b2=1 theorem to A\u2099 in arXiv:2405.13676v2. Their n=1 specialization has rank one, two partitions and four fundamentals, recovering the original setting. For generic q,t, Zenkevich's arXiv:1412.8592v2 introduces the generalized Macdonald basis and reports checks through degree four for Eq. (41). Morozov and Zenkevich subsequently give the refined factorization and generalized bifundamental kernels in \u00a74 of arXiv:1510.01896. Those kernels identify the two Jackson averages with the two matter contributions and the intermediate-state norm with the vector denominator in the same four-point, two-partition setup, using their parameter dictionary and abelian normalization. [Original proof](https://arxiv.org/pdf/1105.0948) \u00b7 [Higher-rank theorem](https://arxiv.org/pdf/2405.13676) \u00b7 [Refined basis](https://arxiv.org/pdf/1412.8592) \u00b7 [Refined factorization](https://arxiv.org/pdf/1510.01896)\n\nExact one-box control from Eqs. (27)\u2013(29). Set q=1/2, \u03b2=3, t=1/8 and \u03bc=(2,3,4,5). The one-box cross factor is [x+2]q[\u2212x]q and the self factor is [3]q[\u22121]q. The two coefficients of (X\u22121)\u207b\u00b9 at X=1 are +15/4 for ([1],\u2205) and \u221215/4 for (\u2205,[1]). The sum has zero residue and either term alone fails the test. Python replay, executed exactly:\n\n```python\nfrom fractions import Fraction as F\nfrom math import prod\n\nq = F(1, 2)\ndef bracket(n):\n    return (1 - q**n) / (1 - q)\n\nc = q**4 * prod(map(bracket, (1, 2, -3, -4)))\nc /= prod(map(bracket, (3, -1, 2)))\nresidues = (-(1 - q) * c, (1 - q) * c)\nassert residues == (F(15, 4), F(-15, 4))\nassert sum(residues) == 0 and residues[0] != 0\n```\n\nScope is one instanton degree and one pole of the five-dimensional Nekrasov side. The calculation is a control for the known pole mechanism. [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpm8ae3fmx/work/Progress.txt)",
+    "remaining_obligation": "The selected q=t theorem has no outstanding proof obligation. Jakeybakeypants's open PR #3569 deserves credit for identifying the missing catalogue proposition and demonstrating verifier vacuity with an unrelated exact identity and a 4D U(1) control. Its proposed repair specifies the class of theorem without proving Eq. (37). The closed and merged GitHub queries and upstream submission directory were inaccessible, so repository duplication remains unverified. [PR #3569](https://github.com/Okidoki9903/unsolved-science/pull/3569)",
+    "human_brief": "An individual localization term can blow up when the two Coulomb parameters coincide, even though its partner has the opposite pole. That physical picture changes the next check: combine all partition terms at the same instanton degree before taking the limit. A term-by-term comparison away from that limit should use the generalized Macdonald basis.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T02:22:22.675143+00:00"
+}
