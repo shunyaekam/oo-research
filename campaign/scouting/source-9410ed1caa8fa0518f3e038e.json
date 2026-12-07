@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-21512",
+    "title": "SCHMIDT'S CONJECTURE AND STAR FORMATION IN MOLECULAR CLOUDS",
+    "source": "https://doi.org/10.1088/0004-637x/778/2/133",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "SCHMIDT'S CONJECTURE AND STAR FORMATION IN MOLECULAR CLOUDS",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        },
+        {
+          "title": "15 humanities and physical-science contributions (PHYS-21439 through PHYS-21241)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1830",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Q1 (intake numbering, Lada et al. 2013 \u00a76 item 3, Eq. 10 and Table 2). For each of Orion A, California, Taurus and Orion B, how closely does integrating the fitted Class 0/I protostar surface density over the cloud\u2019s measured extinction-area distribution reproduce the catalogued count? The inputs are the survey-masked extinction map, the protostar catalogue and the fitted local intensity. The related identifiability question asks whether, for every collection of fixed extinction maps, equality of all expected cloud totals forces equality of the exponent \u03b2 in the local law \u03a3*(A_K) = \u03baA_K^\u03b2, even when each candidate law uses one positive normalization shared across clouds. [Lada et al. 2013](https://arxiv.org/pdf/1309.7055)",
+    "significance": "The paper distinguishes a spatially resolved power law from its integral over a cloud. Its first two numbered conclusions report an empirical local fit in all four clouds, with \u03b2 near 2 for Orion A, California and Taurus and 3.30 \u00b1 0.21 for Orion B. The integrated count also depends on how much area the cloud has at each extinction. [Lada et al. 2013](https://arxiv.org/pdf/1309.7055)",
+    "settlement_test": "For Q1, subtract each observed count from its Table 2 prediction and divide by the observed count for the relative residual. For identifiability, one fixed collection of maps and two distinct slopes with identical predicted totals refute the universal implication. For an empirical test of the local law, compare held-out protostar positions or extinction-bin counts against predictions from the mapped area in each bin, with survey completeness and map resolution accounted for.",
+    "aliases": "Schmidt\u2019s conjecture, Schmidt law, local or internal Schmidt law, and intracloud Kennicutt\u2013Schmidt relation. Schmidt\u2019s 1959 Eq. 10 assumed a positive gas-density power for Population I star formation and inferred an exponent around 2 in the solar neighbourhood. Lada et al. used projected K-band extinction and projected protostar counts. The galaxy-averaged Kennicutt\u2013Schmidt relation and the free-fall-normalized single-cloud relation use different observables. [Schmidt 1959](https://articles.adsabs.harvard.edu/pdf/1959ApJ...129..243S), [Lada et al. 2013](https://arxiv.org/pdf/1309.7055), [Pokhrel et al. 2021](https://arxiv.org/abs/2104.04551)",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://articles.adsabs.harvard.edu/pdf/1959ApJ...129..243S\",\"https://doi.org/10.1088/0004-637x/778/2/133\",\"https://arxiv.org/abs/1309.7055\",\"https://arxiv.org/pdf/1309.7055\",\"https://arxiv.org/abs/1411.1053\",\"https://arxiv.org/abs/2104.04551\",\"https://arxiv.org/html/2412.07595\",\"https://github.com/Okidoki9903/unsolved-science/pull/1830\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://raw.githubusercontent.com/davegoldblatt/unsolved-science/round1000-arts-02/submissions/solutions/PHYS-21512/artifacts/davegoldblatt-protostellar-cloud-residuals/evidence.md\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146765-50/submissions/solutions/PHYS-21512/artifacts/jakeybakeypants-spec-audit-phys-21512-cloud-totals-hide-schmidt-slope/verify_phys_21512.py\"]",
+    "proof_or_witness": "Davegoldblatt\u2019s PR #1830 already checks Q1. Subtracting the observed counts (329, 54, 51, 90) from the predictions (332.7, 55.4, 52.1, 90.5) gives +3.7, +1.4, +1.1 and +0.5, or +6.7 on 524 observed (1.28%). These are in-sample residuals from the published rounded values. Jakeybakeypants\u2019s PR #3569 already gives the exact identifiability counterexample. At normalized extinctions x = (1, 2, 4), the intensity difference 2x \u2212 x\u00b2 is (1, 0, \u22128), so every area vector with a\u2081 = 8a\u2084 gives equal totals under the two laws. The submitted vectors (8,1,1), (8,10,1), (16,3,2) and (24,20,3) give totals 28, 64, 60 and 152 under both laws. In the first map the highest bin contributes 8/28 versus 16/28. Under independent Poisson bin counts, equal total means give identical total-count distributions. The witness applies to synthetic fixed maps and totals-only inference. [PR #1830](https://github.com/Okidoki9903/unsolved-science/pull/1830), [PR #3569](https://github.com/Okidoki9903/unsolved-science/pull/3569)",
+    "remaining_obligation": "The duplicate verdict covers the two exact checks. The 2013 arXiv record lists v1 only. Lada\u2019s 2014 follow-up discusses integrated dense-gas mass. Pokhrel et al. find approximately common free-fall efficiency in 12 nearby clouds using \u03a3gas/tff, a predictor that adds an estimated volume density to the projected gas measurement. Orkisz and Kainulainen later infer volume densities and a threshold in a 24-cloud analysis. These are empirical extensions with different predictors. Both matching PRs appeared open on the pages consulted. GitHub\u2019s closed and merged search and the main-branch submission directory were inaccessible, so closed or merged coverage could not be verified. [Lada 2014](https://arxiv.org/abs/1411.1053), [Pokhrel et al. 2021](https://arxiv.org/abs/2104.04551), [Orkisz and Kainulainen](https://arxiv.org/html/2412.07595)",
+    "human_brief": "The same amount of dust along a line of sight can come from a compact knot or from diffuse gas spread over a long path. Gravity acts faster in the knot. That makes the next measurement a comparison of where protostars appear in regions with similar projected extinction but different estimated volume densities.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T00:18:55.523882+00:00"
+}
