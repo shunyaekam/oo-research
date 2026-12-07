@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21525",
+    "title": "Violating the Weak Cosmic Censorship Conjecture in Four-Dimensional Anti\u2013de Sitter Space",
+    "source": "https://doi.org/10.1103/physrevlett.118.181101",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21525/phase-shift-lab-spec-audit-phys-21525.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Violating the Weak Cosmic Censorship Conjecture in Four-Dimensional Anti\u2013de Sitter Space",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21525] Spec audit: weak cosmic censorship is listed with no target, while its sole source...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1946",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21525, Question 1 (numbered for this intake from the Results and supplemental discussion of Crisford\u2013Santos). In four-dimensional, axisymmetric Einstein\u2013Maxwell theory with \u039b = \u22123 and no charged matter, start with pure Poincar\u00e9 AdS and vanishing Maxwell field on v = 0. Fix the flat conformal boundary metric and prescribe the paper\u2019s \u03b3 = 1, \u03c3 = c = L = 1 electric drive f = a\u2080[1 \u2212 sech(5v)]R(1 + R\u00b2)\u207b\u00b3\u2044\u00b2 dt \u2227 dR, with v = t \u2212 \u221a(1 + R\u00b2). Fix a\u2080 = 0.9899 exactly, using the displayed decimal for the strongest reported run as the intake parameter. Does the resulting development contain, for every M > 0, a regular bulk point p that can send a future-directed null signal to the conformal boundary at finite boundary time and at which R_ab R^ab(p) > M? [Original paper, arXiv v2](https://arxiv.org/pdf/1702.05490)",
+    "significance": "The precise open target is a rigorous visibility result for one fixed evolution. Crisford and Santos tracked the curvature diagnostic through v = 7.5 and used outgoing-ray behavior to infer that the growing curvature becomes visible to boundary observers. The paper explicitly discusses the possibility that the event horizon approaches the apparent horizon while curvature on the visible side stays bounded. [Published paper](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.118.181101)",
+    "settlement_test": "Construct regular exterior points p_n with R_ab R^ab(p_n) \u2192 +\u221e and certify, for each p_n, an outgoing null geodesic reaching the conformal boundary at finite boundary time in the same development. A rigorous uniform upper bound for R_ab R^ab over all bulk points that can signal the boundary would settle the question in the other direction. The drive is held fixed throughout, and the reception times may grow with n.",
+    "aliases": "Violating weak cosmic censorship in AdS\u2084 (arXiv:1702.05490, v1 and v2). Boundary-driven Einstein\u2013Maxwell violation of weak cosmic censorship in planar or Poincar\u00e9 AdS\u2084. Horowitz, Santos, and Way\u2019s earlier Evidence for an Electrifying Violation of Cosmic Censorship is the precursor. [Version 1](https://arxiv.org/pdf/1702.05490v1), [precursor](https://arxiv.org/abs/1604.06465)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.118.181101\",\"https://arxiv.org/pdf/1702.05490v1\",\"https://arxiv.org/pdf/1702.05490\",\"https://arxiv.org/abs/1604.06465\",\"https://github.com/Okidoki9903/unsolved-science/pull/1946\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21525/phase-shift-lab-spec-audit-phys-21525.json\",\"https://arxiv.org/pdf/1709.07880\",\"https://arxiv.org/abs/1901.11096\",\"https://link.springer.com/article/10.1007/JHEP01%282026%29120\"]",
+    "proof_or_witness": "Credit Crisford and Santos for the numerical evolution and evidence of visible growth. The notebook check addressed the local curvature diagnostic in Eqs. (8)\u2013(9), which determines which invariant can be used in the settlement test. For a Lorentz orthonormal frame with F\u2080\u2081 = 2 and F\u2082\u2083 = b, the two blocks give F\u00b2 = 2(b\u00b2 \u2212 4) and quartic contraction Q = 2(b\u2074 + 16). With L = 1, the exact Python check was:\n\n```python\nfor b in (0, 2):\n    s = 2 * (b**2 - 4)\n    q = 2 * (b**4 + 16)\n    print(s, q, 36 + 4*q - s*s, 2*q == s*s)\n```\n\nObserved output was `-8 32 100 True` and `0 64 292 False`. The first input verifies the Eq. (9) reduction in a simple electric case. The second deliberately fails that reduction with a rank-four Maxwell tensor outside the paper\u2019s ansatz. Scope is pointwise algebra. The check supplies neither an evolving spacetime nor a boundary-reaching ray. [Curvature identities](https://arxiv.org/pdf/1702.05490), [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpnp5kyf00/work/Progress.txt)",
+    "remaining_obligation": "Prove the curvature and escape estimates together for the fixed drive. The merged phase-shift-lab PR #1946 identified the missing catalogue specification and credited the simulation. Its suggested asymptotically flat formulation changes the boundary conditions, and the audit supplies no result for Question 1. The broader GitHub queries were inaccessible, so coverage beyond the confirmed merged report and indexed search is incomplete. Crisford, Horowitz, and Santos (2018) numerically studied charged-scalar instability and constructed static solutions with scalar hair in a changed theory. Horowitz and Santos (2019) studied additional fields. Horowitz, Kolanowski, and Santos (2026) obtained unbounded horizon curvature for perturbations starting from an extremal planar AdS black hole, whereas Question 1 starts from pure AdS and requires actual escape to the boundary. No consulted theorem matches both the data and the visibility conclusion. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1946), [2018 paper](https://arxiv.org/pdf/1709.07880), [2019 paper](https://arxiv.org/abs/1901.11096), [2026 paper](https://link.springer.com/article/10.1007/JHEP01%282026%29120)",
+    "human_brief": "A large curvature reading near the horizon matters to an outside observer only if light from that region can escape. That intuition changes where to look next. Follow outgoing light rays from points with increasingly large curvature and check that those same rays reach the boundary.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T08:27:10.002712+00:00"
+}
