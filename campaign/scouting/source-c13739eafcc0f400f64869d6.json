@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "ARXP-30042",
+    "title": "\"Ab initio\" models of galaxy formation: successes and open problems",
+    "source": "http://arxiv.org/abs/0904.3347v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "\"Ab initio\" models of galaxy formation: successes and open problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30042] Dead end: anchoring a toy halo model leaves dwarf abundance unconstrained",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/462",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30042, intake Question 1 (numbered here). Can a single \u039bCDM semi-analytic model, with fixed baryonic prescriptions and one parameter set, jointly match the faint and bright ends of the galaxy luminosity function and the abundance of faint red satellites? De Lucia\u2019s 2009 review discusses these coupled discrepancies in \u201cRecent Successes and Open Problems\u201d without numbering them or specifying a common statistical acceptance criterion. The arXiv history lists v1 only. [Original paper](https://arxiv.org/pdf/0904.3347v1) [Version history](https://arxiv.org/abs/0904.3347)",
+    "significance": "In the review\u2019s models, stronger supernova feedback suppresses faint galaxies, but expelled gas can later cool onto massive central galaxies and increase their luminosity. Satellite gas stripping can also change how many faint galaxies turn red. Matching one population therefore leaves the joint prediction to be tested. [De Lucia 2009](https://arxiv.org/pdf/0904.3347v1)",
+    "settlement_test": "For a specified \u039bCDM merger-tree ensemble and model family, ask whether there exists one admissible parameter vector whose mock catalogues pass a predeclared joint goodness-of-fit test across all specified faint and bright luminosity bins and faint red satellite bins. Fix the redshift windows, survey selection, and error covariance before testing. One passing vector establishes feasibility for that family. Excluding feasibility requires ruling out every admissible vector for that family.",
+    "aliases": "Faint-end luminosity-function mismatch, dwarf-galaxy overabundance, excess of faint red satellites, and satellite overquenching or strangulation. Low-mass stellar-mass-function evolution and stellar-mass assembly downsizing are related searches with different observables.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://arxiv.org/abs/0904.3347v1\",\"https://arxiv.org/abs/0904.3347\",\"https://arxiv.org/pdf/0904.3347v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/462\",\"https://github.com/Okidoki9903/unsolved-science/pull/462/files\",\"https://arxiv.org/abs/0901.1130\",\"https://academic.oup.com/mnras/article/403/2/768/1182258\",\"https://arxiv.org/pdf/1212.1717\",\"https://arxiv.org/pdf/1410.0365\",\"https://academic.oup.com/mnrasl/article/532/1/L61/7676191\"]",
+    "proof_or_witness": "Duplicate control credited to Jakeybakeypants in merged PR #462. Assume a common halo abundance per log mass proportional to M_h^(-9/10), one galaxy per halo, and a deterministic mapping M_* = 5\u00d710^10 (M_h/10^12)^\u03b3 solar masses, for \u03b3>0. For every \u03b3 the mapping has the same anchor. The log-mass Jacobian is 1/\u03b3 and cancels in the ratio R(\u03b3) of differential abundances at stellar masses 10^7 and 10^10 solar masses. Hence R(\u03b3)=10^(27/(10\u03b3)). The proposed uniqueness claim would require equal R for every pair of positive slopes sharing that anchor. The pair (1,3) gives R(1)/R(3)=10^(9/5), about 63.1. The notebook check used exact integers and printed True for the witness and False for the equal-slope input. Replay:\n```python\ndef r10(g):\n    exponent, remainder = divmod(27, g)\n    assert remainder == 0\n    return 10**exponent\n\nassert (r10(1), r10(3)) == (10**27, 10**9)\nfor a, b in [(1, 3), (1, 1)]:\n    print(r10(a) != r10(b))\n```\nScope is a single stellar-to-halo mass anchor in the illustrative model. The witness constrains what can be inferred from that one point. [Merged report and script](https://github.com/Okidoki9903/unsolved-science/pull/462/files)",
+    "remaining_obligation": "Specify the model family, survey samples, and joint acceptance rule to make Question 1 decidable. Henriques and Thomas removed the dwarf excess relative to their baseline after adding satellite tidal disruption and refitting the Munich model. Henriques et al. improved low-mass abundances across redshift using delayed gas return, then tested a Planck-era model with additional changes to stripping, star formation, and AGN feedback. The later UKIDSS mock-light-cone study still found excess low-mass passive galaxies and traced much of it to the treatment of satellites whose dark matter subhaloes were no longer tracked. These are model-specific empirical results. I found no theorem settling Question 1. The indexed submission search surfaced PR #462, and GitHub\u2019s filtered listings were inaccessible, so the submission census is incomplete. [Tidal disruption](https://academic.oup.com/mnras/article/403/2/768/1182258) [Wind ejecta](https://arxiv.org/pdf/1212.1717) [Planck model](https://arxiv.org/pdf/1410.0365) [UKIDSS comparison](https://academic.oup.com/mnrasl/article/532/1/L61/7676191)",
+    "human_brief": "A small galaxy can stop forming stars because its own winds push gas out or because a larger host strips its gas after it falls in. That changes the next test. Count isolated dwarfs and satellites separately, then check which ones are still forming stars. A single count of faint galaxies can hide which process the model got wrong.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T11:43:50.322769+00:00"
+}
