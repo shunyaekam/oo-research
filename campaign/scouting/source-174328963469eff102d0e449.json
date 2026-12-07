@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21513",
+    "title": "Testing the cosmic censorship conjecture with point particles: The effect of radiation reaction and the self-force",
+    "source": "https://doi.org/10.1103/physrevd.84.104006",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Testing the cosmic censorship conjecture with point particles: The effect of radiation reaction and the self-force",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Question 1 (intake numbering, based on Barausse\u2013Cardoso\u2013Khanna \u00a7V and Eqs. (1)\u2013(6)): Can a neutral, nonspinning body on a prograde equatorial trajectory from infinity overspin a near-extremal Kerr black hole once conservative and dissipative gravitational backreaction are included? For the final-state version, the claim is that every admissible capture in the joint small-perturbation and near-extremality regime satisfies J_f \u2264 M_f\u00b2 through quadratic order. The theorem applies to smooth capture families with the null energy condition, sources absorbed by the hole, and the late-time linear stability assumption used by Sorce and Wald. The original paper also raises a separate question about the conservative shift of the photon capture threshold in the ultrarelativistic limit. [Original paper](https://arxiv.org/pdf/1106.1692) [Sorce\u2013Wald](https://arxiv.org/pdf/1707.05862)",
+    "significance": "The geodesic overspin margin is quadratic in the departure from extremality. A correction of that same order can close the window by changing which trajectories are captured or by changing the final mass and angular momentum. The sign of the final Kerr gap tests this capture mechanism for weak cosmic censorship. [Original paper](https://arxiv.org/pdf/1106.1692)",
+    "settlement_test": "Prove that M_f\u00b2\u2212J_f is nonnegative at the retained order for every capture family satisfying the stated hypotheses. To refute the perturbative claim, exhibit admissible captures approaching the joint limit with a strictly negative leading gap and a remainder smaller than that term. A zero quadratic gap leaves strict subextremality undecided. For the first-order equatorial self-force version, Colleoni and Barack reduce the test to inequalities (15) and (20) in the companion evaluation, with (20) quantified over every pair of specific energies E_i > E_f \u2265 1/\u221a3 on the strongly fine-tuned branch. [Derivation](https://arxiv.org/pdf/1501.07330) [Evaluation](https://arxiv.org/pdf/1508.04031)",
+    "aliases": "Jacobson\u2013Sotiriou overspinning experiment, Kerr overspinning problem, self-force as a cosmic censor, and the neutral Kerr case of the generalized Hubeny-type thought experiment.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://doi.org/10.1103/PhysRevD.84.104006\",\"https://arxiv.org/pdf/1106.1692\",\"https://arxiv.org/abs/0907.4146\",\"https://arxiv.org/pdf/1501.07330\",\"https://arxiv.org/pdf/1508.04031\",\"https://arxiv.org/pdf/1707.05862\",\"https://link.springer.com/article/10.1007/JHEP09%282021%29095\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146765-50/submissions/solutions/PHYS-21513/jakeybakeypants-spec-audit-phys-21513-exact-verifier-model-unpinned-self.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146765-50/submissions/solutions/PHYS-21513/artifacts/jakeybakeypants-spec-audit-phys-21513-exact-verifier-model-unpinned-self/verify_phys_21513.py\"]",
+    "proof_or_witness": "Sorce and Wald's 2017 second-order variational inequality makes the lower bound on the final Kerr\u2013Newman extremality discriminant a perfect square through joint quadratic order for the dangerous first-order-optimal perturbations (Eq. (122)). Setting Q=\u03b4Q=0 gives M_f\u00b2\u2212J_f\u00b2/M_f\u00b2 \u2265 0 at that order, equivalent to J_f\u2264M_f\u00b2 for prograde capture. A neutral infalling body falls under this specialization when modeled by a smooth null-energy-condition source in a capture family satisfying their stability and absorption assumptions. Independently, Colleoni, Barack, Shah and van de Meent evaluated the first-order massive equatorial problem for trajectories starting outside the ISCO, with bounded specific energy. Their analytic and numerical calculation gives \u03b4L\u0302_c^cons=(1\u2212E\u00b2)/2 in Eq. (41), saturating the weakly fine-tuned condition. For strong fine-tuning their numerical horizon-to-infinity energy-flux ratio reaches about \u22120.13744, above the analytic sufficient lower bound \u22121/3. Their conclusion uses numerical extrapolation. [Sorce\u2013Wald theorem](https://arxiv.org/pdf/1707.05862) [First-order evaluation](https://arxiv.org/pdf/1508.04031)\n\nExact arithmetic control for the original Eq. (1): in units M=1, set a=1\u22122\u03b5\u00b2, E=2\u03b5 and L=4\u03b5+13\u03b5\u00b2/2. Then L_min=4\u03b5+6\u03b5\u00b2 and the displayed L_max=4\u03b5+8\u03b5\u00b2, while a+L\u2212(1+E)\u00b2=\u03b5\u00b2/2 exactly. In the equatorial null-geodesic model, L/E=2+13\u03b5/4 lies below the photon capture threshold 2+2\u221a3 \u03b5+O(\u03b5\u00b2) for sufficiently small positive \u03b5, so the inward orbit from infinity plunges. This reproduces the known geodesic overspin window. [Original paper, \u00a7II](https://arxiv.org/pdf/1106.1692)",
+    "remaining_obligation": "The prior resolution covers the quadratic final-state claim. Strict subextremality when the quadratic bound saturates, and the original \u00a7V request for a controlled ultrarelativistic or null capture-threshold shift, are outside that result. The 2015 orbit calculation takes the extremal limit at fixed specific energy and explicitly excludes ultrarelativistic particles and deeply bound launches. The catalogue audit in open PR #3569 by Jakeybakeypants diagnoses an underspecified verifier using a marginal horizon inequality and prescribed toy losses. Its local horizon test omits the exterior radial turning-point check, so it cannot establish capture from infinity or settle the self-force subquestion. Direct closed and merged PR searches and the main-branch submission path were inaccessible, so merged-report coverage could not be verified. [First-order scope](https://arxiv.org/pdf/1508.04031) [Catalogue audit](https://github.com/Okidoki9903/unsolved-science/pull/3569)",
+    "human_brief": "A particle can have enough angular momentum to push the final spin above the Kerr limit on paper and still turn around before reaching the horizon. That makes the capture threshold the first thing to check when radiation is weak. If the corrected final spin lands exactly on the limit at the order being computed, more precision at that same order will leave the sign undecided.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T00:32:09.908109+00:00"
+}
