@@ -116,7 +116,7 @@ export function template(id) {
   return byId(id).content.firstElementChild.cloneNode(true);
 }
 
-export function portal(role, read, render) {
+export function portal(role, read, render, {persistToken = true} = {}) {
   const storageKey = 'toorus.' + role + '.token';
   let token = '';
   let signingIn = false;
@@ -124,6 +124,7 @@ export function portal(role, read, render) {
   const pending = new Map();
 
   function tokenStorage(value) {
+    if (!persistToken) return '';
     try {
       if (value === undefined) return sessionStorage.getItem(storageKey);
       if (value) sessionStorage.setItem(storageKey, value);

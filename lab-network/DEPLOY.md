@@ -17,6 +17,16 @@ Save secrets in the provider's secret store. For Docker, use a private environme
 
 The default image runs simulated hardware in test mode. Set `TOORUS_TEST_RIGETTI_TARIFF=1` to commission holds and shot-based settlement using test credits. Live Rigetti dispatch needs AWS CLI v2 on the server and a Braket results bucket. Live IBM dispatch needs the quantum optional dependencies and a configured IBM instance. Include the relevant dependencies in your image before enabling those providers.
 
+## Supplier invitations and house hardware
+
+Register a supplier email in `/admin` to send invitations for that supplier ID. Set `TOORUS_MAIL_FROM` to a sender authorized by your mail provider. It defaults to `rfq@toorus.shunyaekam.com`. Live mail uses `TOORUS_RESEND_API_KEY` first, then SMTP when only `TOORUS_SMTP_HOST` is configured. SMTP uses verified STARTTLS, `TOORUS_SMTP_PORT` (default 587), and optional `TOORUS_SMTP_USER` and `TOORUS_SMTP_PASS`.
+
+Test-mode messages and live messages awaiting delivery stay in the private SQLite `outbound_emails` table. Inspect `rfq_id`, `delivery_status` and `last_error` to identify queued mail. The stored `email_json` and `magic_link` include the supplier credential. Configure proxy access logs to omit the supplier page query string.
+
+To retry a queued message, POST to `/admin/api/outbound-emails/{rfq_id}/retry` with the admin token and a fresh idempotency key. An interrupted send can be retried after ten minutes. Check SMTP provider logs first when delivery was uncertain. Resend retries use the RFQ ID as the provider idempotency key. Links expire seven days after issue.
+
+For IBM house work, configure `TOORUS_IBM_TOKEN`. To use a saved SDK account instead, set `TOORUS_IBM_HOUSE_ENABLED=1` and make `~/.qiskit/qiskit-ibm.json` readable by the service user. House jobs require an Open Plan instance. For Forte, install the `braket` extra and configure house AWS credentials and `OO_BRAKET_BUCKET`. Both connectors validate by default and require `execute_live=true` and live billing for physical submission.
+
 ## Start the service
 
 Run each command from the repository root.

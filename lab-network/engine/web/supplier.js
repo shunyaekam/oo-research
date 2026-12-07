@@ -3,17 +3,26 @@ import {button, byId, cards, copy, date, dollars, el, inspect, micro, object, po
 
 const root = '/supplier/api/';
 const latestOrders = new Map();
+const query = new URLSearchParams(location.search);
+const scopedRfq = query.get('rfq');
+const linkToken = query.get('token');
+if (linkToken) history.replaceState(null, '', '/supplier');
 
 const session = portal('supplier', async api => {
+  if (scopedRfq) {
+    const {orders, ...rfq} = await api('/supplier/rfq/' + segment(scopedRfq));
+    return {rfqs: [rfq], orders};
+  }
   const [rfqs, orders] = await Promise.all([api(root + 'rfqs'), api(root + 'orders')]);
   return {rfqs, orders};
 }, ({rfqs, orders}) => {
-  byId('session-label').textContent = 'Supplier session';
+  byId('session-label').textContent = scopedRfq ? 'Access to request ' + scopedRfq : 'Supplier session';
+  byId('slot-panel').hidden = Boolean(scopedRfq);
   cards(byId('rfqs'), rfqs.filter(rfq => !orders.some(order => order.rfq_id === rfq.rfq_id)),
     rfqCard, 'No open requests.');
   cards(byId('supplier-orders'), orders.sort((a, b) => b.created_at - a.created_at),
     orderCard, 'No orders yet.');
-});
+}, {persistToken: !scopedRfq});
 
 const post = (path, body) => session.api(root + path, {method: 'POST', body});
 
@@ -23,8 +32,14 @@ function rfqCard(rfq) {
   const form = quote.querySelector('form');
   const output = quote.querySelector('[role=status]');
   let expiry;
-  card.append(el('h3', rfq.rfq_id), el('p', el('code', rfq.request_hash)),
-    inspect('Scientific request', rfq.request), quote);
+  const request = inspect('Scientific request', rfq.request);
+  if (scopedRfq) {
+    request.open = quote.open = true;
+    if (rfq.request.deliverables?.format) {
+      form.elements.deliverables.value = JSON.stringify(rfq.request.deliverables, null, 2);
+    }
+  }
+  card.append(el('h3', rfq.rfq_id), el('p', el('code', rfq.request_hash)), request, quote);
   submit(form, async fields => {
     const buyer = micro(fields.get('price'));
     const payout = micro(fields.get('payout'));
@@ -38,14 +53,14 @@ function rfqCard(rfq) {
     if (expiry?.intent !== intent) {
       expiry = {intent, time: Math.floor(Date.now() / 1000 + hours * 3600)};
     }
-    const result = await post('rfqs/' + segment(rfq.rfq_id) + '/quote', {
+    const result = await session.api('/supplier/rfq/' + segment(rfq.rfq_id) + '/quote', {method: 'POST', body: {
       request_hash: rfq.request_hash,
       price_micro: buyer,
       payout_micro: payout,
       expires_at: expiry.time,
       sample_policy: fields.get('policy'),
       deliverables
-    });
+    }});
     expiry = undefined;
     status('Quote ' + result.quote_id + ' is binding until ' + date(result.expires_at) + '.', false, output);
   }, output);
@@ -181,4 +196,5 @@ submit(clearSlot, async fields => {
   await session.refresh();
 });
 
-session.restore();
+if (scopedRfq && linkToken) void session.signIn(() => linkToken);
+else session.restore();

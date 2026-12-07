@@ -114,7 +114,7 @@ BYOK_INPUTS = {
     "ilab.core.request": {"core_id": 123, "method": "XRD"},
 }
 METERED = {
-    "braket.ionq.run": CIRCUIT,
+    "braket.ionq.run": {**CIRCUIT, "execute_live": True},
     "braket.iqm.run": CIRCUIT,
     "braket.quera.run": {"shots": 200, "drive": DRIVE, "execute_live": True},
     "braket.aqt.run": CIRCUIT,
@@ -1031,3 +1031,42 @@ def test_metered_braket_uses_task_token_and_validates_s3_artifact(adapter, monke
     storage.get_object.assert_called_once_with(
         Bucket="amazon-braket-toorus-test", Key=directory + "/results.json"
     )
+
+
+def test_forte_wide_circuit_and_billing_gates(adapter, monkeypatch):
+    from unittest.mock import Mock
+
+    from engine.adapters.labs_and_hardware import Job
+
+    endpoint = instruments.FORTE
+    params = {"qubits": 36, "shots": 100, "gates": ["h 35", "cx 35 10", "z 0"]}
+    submit = Mock(return_value=Job("mock-aws", {}))
+    monkeypatch.setitem(
+        adapter.handlers, endpoint, instruments.LiveJob(submit, None, None)
+    )
+    for test in (True, False):
+        ctx = context(endpoint, test=test)
+        for option in ({}, {"execute_live": False}):
+            quote = adapter.execute(endpoint, {**params, **option}, ctx)
+            assert quote.cost_micro == 0 and quote.provider_ref is None
+            assert quote.payload["execution_mode"] == "dry_run"
+            assert quote.payload["estimated_cost_micro"] == 8_300_000
+        for bad in (
+            {"qubits": 37},
+            {"gates": ["x 36"]},
+            {"qubits": 35},
+            {"gates": ["cx 35 35"]},
+            {"execute_live": 1},
+        ):
+            assert adapter.execute(endpoint, {**params, **bad}, ctx).state == "failed"
+    approved = {**params, "execute_live": True}
+    ctx = context(endpoint, test=True)
+    fixture = adapter.execute(endpoint, approved, ctx)
+    source = adapter.poll(fixture.provider_ref, ctx).payload["program"]["source"]
+    assert "qubit[36]" in source and "cnot q[35], q[10]" in source
+    submit.assert_not_called()
+    assert (
+        adapter.execute(endpoint, approved, context(endpoint)).provider_ref
+        == "mock-aws"
+    )
+    submit.assert_called_once_with(adapter, approved, context(endpoint))

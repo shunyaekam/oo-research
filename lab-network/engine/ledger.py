@@ -19,12 +19,29 @@ class Ledger:
 
     def balance(self, org_id):
         with self.db.read() as c:
-            amounts = dict(
-                c.execute(
-                    "SELECT kind,sum(amount_micro) FROM ledger_entries WHERE org_id=? GROUP BY kind",
-                    (org_id,),
-                )
+            return self._balance(c, org_id)
+
+    def wallet(self, org_id):
+        with self.db.read() as c:
+            return {
+                **self._balance(c, org_id),
+                "entries": [
+                    dict(row)
+                    for row in c.execute(
+                        """SELECT entry_id,kind,amount_micro,ref,created_at FROM ledger_entries
+                           WHERE org_id=? ORDER BY entry_id DESC LIMIT 50""",
+                        (org_id,),
+                    )
+                ],
+            }
+
+    def _balance(self, c, org_id):
+        amounts = dict(
+            c.execute(
+                "SELECT kind,sum(amount_micro) FROM ledger_entries WHERE org_id=? GROUP BY kind",
+                (org_id,),
             )
+        )
         deposit, hold, release, debit, refund = (
             amounts.get(k, 0) for k in ("deposit", "hold", "release", "debit", "refund")
         )
@@ -239,10 +256,12 @@ class StripeClient:
             except (httpx.HTTPError, ValueError) as exc:
                 raise EngineError(502, "stripe_unavailable") from exc
 
-    def checkout(self, org_id, amount_micro, key):
+    def checkout(self, org_id, amount_micro, key, return_to="/pay"):
         integer(amount_micro, "amount_micro", 500000, 99999999 * 10000)
         if amount_micro % 10000:
             raise EngineError(422, "whole_cents_required")
+        if return_to not in ("/pay", "/console"):
+            raise EngineError(422, "invalid_checkout_return")
         string(key, "idempotency_key", 200)
         with self.db.transaction() as c:
             c.execute(
@@ -257,7 +276,7 @@ class StripeClient:
         if not row["session"]:
             if now() - row["created_at"] > 23 * 3600:
                 raise EngineError(409, "reconciliation_required")
-            url = self.settings.public_origin + "/pay"
+            url = self.settings.public_origin + return_to
             session = self._post(
                 "checkout/sessions",
                 {

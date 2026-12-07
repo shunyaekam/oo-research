@@ -281,7 +281,7 @@ def test_table_route_and_cache(rig):
 @pytest.mark.parametrize(
     ("endpoint", "params"),
     [
-        ("ibm.quantum.run", BELL),
+        ("ibm.quantum.run", {**BELL, "execute_live": True}),
         ("braket.rigetti.run", BELL),
         ("lco.telescope.observe", EXPOSURE),
         ("ecl.protocol.compile", ECL),
@@ -321,7 +321,7 @@ def test_fixture_async_poll_cancel_and_restart(tmp_path, offline, endpoint, para
 @pytest.mark.parametrize(
     ("endpoint", "params"),
     [
-        ("toorus.quantum.run", BELL),
+        ("toorus.quantum.run", {**BELL, "execute_live": True}),
         ("braket.rigetti.run", BELL),
         ("toorus.astro.exposure", EXPOSURE),
     ],
@@ -447,6 +447,8 @@ def test_quote_endpoints_handoff_to_supplier_workflow(rig):
 
 def test_live_hardware_rejects_missing_configuration(tmp_path, offline, monkeypatch):
     for key in (
+        "TOORUS_IBM_TOKEN",
+        "TOORUS_IBM_HOUSE_ENABLED",
         "QISKIT_IBM_TOKEN",
         "OO_BRAKET_BUCKET",
         "TOORUS_LCO_PROPOSAL",
@@ -455,7 +457,7 @@ def test_live_hardware_rejects_missing_configuration(tmp_path, offline, monkeypa
         monkeypatch.delenv(key, raising=False)
     adapter = build_default_adapters(tmp_path)[1]
     for endpoint, params in (
-        ("ibm.quantum.run", BELL),
+        ("ibm.quantum.run", {**BELL, "execute_live": True}),
         ("braket.rigetti.run", BELL),
         ("lco.telescope.observe", EXPOSURE),
         ("skyfi.earth.task", SKYFI),
@@ -617,3 +619,83 @@ def test_live_braket_dispatch_checks_tariff_and_delivers_verified_shots(
     assert receipt.cost_micro == 300_000 + 256 * 425
     assert receipt.payload["counts"] == {"00": 128, "11": 128}
     assert len(receipt.payload["raw_sha256"]) == 64
+
+
+@pytest.mark.parametrize("source", ["operator_token", "saved_account", "byok"])
+def test_ibm_explicit_live_house_and_byok(tmp_path, offline, monkeypatch, source):
+    from unittest.mock import Mock
+
+    for name in (
+        "TOORUS_IBM_TOKEN",
+        "TOORUS_IBM_HOUSE_ENABLED",
+        "QISKIT_IBM_TOKEN",
+        "QISKIT_IBM_INSTANCE",
+        "QISKIT_IBM_RUNTIME_MCP_INSTANCE",
+    ):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
+    runtime = ModuleType("qiskit_ibm_runtime")
+    runtime.QiskitRuntimeService = Mock()
+    runtime.SamplerV2 = Mock()
+    runtime.SamplerV2.return_value.run.return_value.job_id.return_value = "offline-job"
+    monkeypatch.setitem(sys.modules, "qiskit_ibm_runtime", runtime)
+    qiskit = ModuleType("qiskit")
+    qiskit.QuantumCircuit = Mock()
+    qiskit.transpile = Mock()
+    monkeypatch.setitem(sys.modules, "qiskit", qiskit)
+    service = runtime.QiskitRuntimeService.return_value
+    service.instances.return_value = [
+        {"crn": "paid1", "plan": "paid"},
+        {"crn": "open1", "plan": "open"},
+    ]
+    service.active_account.return_value = {"instance": "open1"}
+    device = service.least_busy.return_value
+    device.configuration.return_value.simulator = False
+    device.num_qubits = 8
+    device.status.return_value.operational = True
+    device.name = "ibm_fixture"
+    endpoint = "ibm.quantum.run"
+    ctx = ExecutionContext(
+        "org",
+        "live-call",
+        endpoint,
+        secret='{"token":"tenant","instance":"paid1"}' if source == "byok" else None,
+        billing_mode="live",
+    )
+    adapter = build_default_adapters(tmp_path)[1]
+    approved = {**BELL, "execute_live": True}
+    if source == "saved_account":
+        account = tmp_path / ".qiskit" / "qiskit-ibm.json"
+        account.parent.mkdir()
+        account.write_text("{}")
+        assert adapter.execute(endpoint, approved, ctx).state == "failed"
+        monkeypatch.setenv("TOORUS_IBM_HOUSE_ENABLED", "1")
+        options = {"filename": str(account)}
+    else:
+        monkeypatch.setenv("TOORUS_IBM_TOKEN", "house")
+        options = {"channel": "ibm_quantum_platform", "token": "house"}
+        if source == "byok":
+            options.update(token="tenant", instance="paid1")
+    for params in (BELL, {**BELL, "execute_live": False}):
+        assert (
+            adapter.execute(endpoint, params, ctx).payload["execution_mode"]
+            == "dry_run"
+        )
+    fixture = adapter.execute(
+        endpoint, approved, ExecutionContext("org", "test", endpoint)
+    )
+    assert fixture.provider_ref.startswith("test-")
+    runtime.QiskitRuntimeService.assert_not_called()
+    assert adapter.execute(endpoint, approved, ctx).provider_ref == "offline-job"
+    runtime.QiskitRuntimeService.assert_called_once_with(**options)
+    assert service.least_busy.call_args.kwargs["instance"] == (
+        "paid1" if source == "byok" else "open1"
+    )
+    runtime.SamplerV2.return_value.run.assert_called_once()
+    if source != "byok":
+        service.instances.return_value = [{"crn": "paid1", "plan": "paid"}]
+        assert (
+            adapter.execute(endpoint, approved, ctx).payload["error"]
+            == "ibm_open_plan_required"
+        )
+        runtime.SamplerV2.return_value.run.assert_called_once()

@@ -27,7 +27,7 @@ Send `X-Toorus-Token` or `Authorization: Bearer <token>`. The public catalog inc
 
 The REST inventory below marks operations requiring `Idempotency-Key`. Use a random key for each new intent. Anonymous passwordless registration requires 32–200 URL-safe characters because retrying it recovers the issued credential. An org may instead supply `name`, `email`, and a password of at least 12 characters. A successful mutation replays its result. A changed request under the same key returns HTTP 409. Reuse an identical gated request after operator approval.
 
-POST bodies are JSON objects. Path IDs go in the URL. The body of `POST /call/{endpoint_id}` is the adapter parameter object itself. GET accepts string query parameters or a single `params` query parameter containing a JSON object. Search accepts `query`, `limit`, and a JSON-encoded `filters` object containing `kind`, `mode`, `provider`, or `capability`. Its response contains `verdict` and `options`. Reliability uses the last 1,000 completed provider attempts. A null metric means there are no observations.
+POST bodies are JSON objects. Path IDs go in the URL. The body of `POST /call/{endpoint_id}` is the adapter parameter object itself. GET accepts string query parameters or a single `params` query parameter containing a JSON object. Search accepts `query`, `limit`, and a JSON-encoded `filters` object containing `kind`, `mode`, `provider`, or `capability`. Its response contains `verdict` and `options`. Pass a zero-based `offset` for pagination to also receive `total_matches` and `next_offset` (null on the last page). Reliability uses the last 1,000 completed provider attempts. A null metric means there are no observations.
 
 All amounts and cost headers are integer micro-USD. One cent is 10,000 micro-USD. Timestamps are Unix seconds. The database pins its billing mode on first initialization. Daily agent limits use UTC days and count open commitments across midnight.
 
@@ -70,7 +70,9 @@ A discrete model uses `{"type":"discrete","distributions":{"A":{"bright":0.8,"di
 
 Campaign creation adds a source problem, budget, maximum runs, optional prior observations, `require_fresh_replicate`, and `stopping_rule={"posterior_threshold":0.95}`. The advance body is `{"receipt_or_observation":{"acquisition_id":"...","measurement_id":"spectrum","observation":1.4,"cost_micro":200000,"fresh":true}}`. Conditional independence of repeated observations is part of the caller’s model. A Toorus acquisition ID cross-checks the tenant, terminal state, cost, and cache provenance. External observations carry caller-attested provenance and cost. A campaign permits one outstanding acquisition. It returns the updated posteriors, decision log, remaining authority, and next measurement. Recommendations carry no dispatch authority on their own.
 
-RFQs take a structured request and one supplier ID or a list of explicitly selected suppliers. A list yields `{request_id, rfqs}` with private supplier inbox records. One winning quote can be booked across the group. A binding quote specifies `request_hash`, buyer price, supplier payout, expiry, sample policy, and deliverables. Sample policies are `digital`, `stocked`, `supplier_sourced`, and `buyer_supplied`. Extra terms may include `cancel_fee_micro`, method, rights, or turnaround. Ordinary booking records quoted, reserved, and dispatching events atomically.
+RFQs take a structured request and one supplier ID, a list of supplier IDs, or a single `lab_email`. Email-only requests match the registered address or invite that mailbox directly. A direct invitation has no account-wide token or Stripe payout destination. When both ID and address are given, the address must match the registered supplier. A list yields `{request_id, rfqs}` with private supplier inbox records. One winning quote can be booked across the group. A binding quote specifies `request_hash`, buyer price, supplier payout, expiry, sample policy, and deliverables. Sample policies are `digital`, `stocked`, `supplier_sourced`, and `buyer_supplied`. Extra terms may include `cancel_fee_micro`, method, rights, or turnaround. Ordinary booking records quoted, reserved, and dispatching events atomically.
+
+The RFQ email links to `/supplier?rfq=…&token=…`. The portal sends the token in a request header. The seven-day signature authorizes the addressed RFQ and its order, including custody and raw evidence delivery. For an RFQ with an email invitation, the owning human account can retrieve `outbox` from `GET /rfqs/{rfq_id}`. This includes `delivery_status`, `magic_link`, and `created_at`. Treat the link as a supplier credential. Use a supplier account token for the full inbox and capacity slots. For CLI dispatch use `toorus rfq create --lab-email lab@example.org --data @request.json`.
 
 A supplier accepts the job, then follows its sample policy. Digital inputs may go directly to running. Buyer-supplied specimens go through awaiting sample, in transit, and received. Stocked or supplier-sourced specimens go through sourcing sample, then received or in transit and received. Transit requires `details.tracking_number`. Receipt requires `details.lot_id`. Uploads use `filename`, `data_base64`, and optional `metadata`. CSV terms may specify `columns`, `numeric_columns`, and `min_rows`. JSON terms may specify `schema`. A failed QC check leaves the order available for correction. Successful delivery returns `order`, `acquisition`, `quote`, `artifact`, and `payout`. Buyer result retrieval issues a fresh signed artifact URL valid for 300 seconds.
 
@@ -88,13 +90,17 @@ Call `braket.quera.run` or route the same input through `toorus.quantum.run`. Se
 
 Omit `execute_live` or set it to `false` for free validation and a price estimate. A physical submission requires `execute_live=true` on a live instance, AWS credentials, and a regional Braket output bucket. Install the `braket` extra for a wheel deployment. Aquila’s quoted tariff is $0.30 per task plus $0.01 per shot. AWS supplies the task reference after accepting the submission.
 
+`braket.ionq.run` accepts up to 36 qubits on Forte Enterprise 1. Its default validation quotes $0.30 per task plus $0.08 per shot. The offline fixture compiles circuits wider than five qubits and returns the program. `ibm.quantum.run` also validates by default. Both connectors require boolean `execute_live=true` and live billing to submit hardware work. IBM house submissions select a verified Open Plan instance.
+
 ## Application state and discovery
 
 `app.state` exposes `settings`, `db`, `auth`, `ledger`, `registry`, `engine`, `orders`, `market`, `campaigns`, `safety`, `stripe`, and `mcp` for trusted integrations. `GET /contracts` exposes the registered route inventory. FastMCP’s `tools/list` publishes the MCP input schemas.
 
 Streamable HTTP uses `/mcp/` with the buyer credential and `Accept: application/json, text/event-stream`. Invoke tools with JSON-RPC `tools/call`. MCP operations use the same argument names as REST, including path IDs as ordinary arguments. Mutations accept `idempotency_key` in arguments or the HTTP header. MCP `call` additionally accepts a `headers` object for call options. Its response and the poll response contain `status`, `headers`, and `result`. Domain errors carry `status` and `error`. The compact `run(action="start", args=None, select="", reference=None)` supports discovery, the listed engine operations, and legacy public evidence readers.
 
-Static routes are `GET /pay`, `/supplier`, `/admin`, `/start.txt`, `/llms.txt`, `/install.sh`, and `/SKILL.md`. Portal files live under `engine/web/` and are mounted at `/web/` and at the root after API routes. The onboarding routes serve the packaged copies of the public agent guides.
+Static routes are `GET /console` (also `/app`), `/pay`, `/supplier`, `/admin`, `/start.txt`, `/llms.txt`, `/install.sh`, and `/SKILL.md`. Portal files live under `engine/web/` and are mounted at `/web/` and at the root after API routes. The onboarding routes serve the packaged copies of the public agent guides.
+
+`GET /wallet` returns the balance plus the 50 most recent tenant ledger entries. The human account can supply `return_to="/console"` in `POST /topup` to return there after Stripe Checkout. Checkout otherwise returns to `/pay`.
 
 ## REST operations
 
@@ -104,7 +110,7 @@ The key column marks operations that require an idempotency key. Parameters show
 | --- | --- | --- | --- |
 | `GET /health` | public | — | — |
 | `GET /metrics` | admin | — | — |
-| `GET /catalog/search` | public | — | query='', filters=None, limit=3 |
+| `GET /catalog/search` | public | — | query='', filters=None, limit=3, offset=None |
 | `GET /catalog/{endpoint_id:path}` | public | — | — |
 | `POST /catalog/requests` | buyer | yes | query, details='' |
 | `POST /call/{endpoint_id:path}` | buyer | yes | adapter parameter object |
@@ -128,13 +134,14 @@ The key column marks operations that require an idempotency key. Parameters show
 | `GET /tools` | human | — | — |
 | `DELETE /tools/{tool_id}` | human | yes | — |
 | `GET /balance` | buyer | — | — |
-| `POST /topup` | human | yes | amount_micro |
+| `GET /wallet` | human | — | — |
+| `POST /topup` | human | yes | amount_micro, return_to=None |
 | `POST /plan` | buyer | — | hypotheses, measurements, decision_utilities=None, min_eig_bits=1e-09 |
 | `POST /campaigns` | buyer | yes | source_problem, hypotheses, measurements, budget_cap_micro, max_runs, stopping_rule=None, require_fresh_replicate=False, decision_utilities=None, prior_observations=None |
 | `GET /campaigns` | buyer | — | — |
 | `GET /campaigns/{campaign_id}` | buyer | — | — |
 | `POST /campaigns/{campaign_id}/advance` | buyer | yes | receipt_or_observation |
-| `POST /rfqs` | buyer | yes | supplier_id, request=None, staged_call_id=None |
+| `POST /rfqs` | buyer | yes | supplier_id=None, request=None, staged_call_id=None, lab_email=None |
 | `GET /rfqs` | buyer | — | — |
 | `GET /rfqs/{rfq_id}` | buyer | — | — |
 | `POST /quotes/{quote_id}/accept` | buyer | yes | max_total_micro, campaign_id=None |
@@ -146,6 +153,9 @@ The key column marks operations that require an idempotency key. Parameters show
 | `GET /slots` | buyer | — | — |
 | `POST /slots/{slot_id}/bids` | buyer | yes | cap_micro, pool_key=None, allow_sharing=False, requirements=None |
 | `POST /feedback` | buyer | yes | category, message, call_ids=None |
+| `GET /supplier/rfq/{rfq_id}` | supplier | — | — |
+| `POST /supplier/rfq/{rfq_id}/quote` | supplier | yes | request_hash, price_micro, payout_micro, expires_at, deliverables, sample_policy, terms=None |
+| `GET /supplier/api/orders/{order_id}` | supplier | — | — |
 | `GET /supplier/api/rfqs` | supplier | — | — |
 | `POST /supplier/api/rfqs/{rfq_id}/quote` | supplier | yes | request_hash, price_micro, payout_micro, expires_at, deliverables, sample_policy, terms=None |
 | `GET /supplier/api/orders` | supplier | — | — |
@@ -161,7 +171,8 @@ The key column marks operations that require an idempotency key. Parameters show
 | `POST /admin/api/orders/{order_id}/refund` | admin | yes | amount_micro, reason |
 | `POST /admin/api/orders/{order_id}/recover` | admin | yes | state, reason, details=None |
 | `GET /admin/api/rfqs` | admin | — | — |
-| `POST /admin/api/suppliers` | admin | yes | name, capabilities, stripe_account=None |
+| `POST /admin/api/suppliers` | admin | yes | name, capabilities, stripe_account=None, email=None |
+| `POST /admin/api/outbound-emails/{rfq_id}/retry` | admin | yes | — |
 | `GET /admin/api/suppliers` | admin | — | — |
 | `GET /admin/api/catalog-requests` | admin | — | — |
 | `GET /admin/api/ledger` | admin | — | — |
@@ -179,7 +190,7 @@ The key column marks operations that require an idempotency key. Parameters show
 The server advertises these tools through `tools/list`. Optional inputs and their defaults are shown below. The legacy entry point accepts the same `action`, `args`, `select`, and `reference` fields as the compact client.
 
 ```text
-catalog_search(query='', filters=None, limit=3)
+catalog_search(query='', filters=None, limit=3, offset=None)
 catalog_get(endpoint_id)
 catalog_request(query, details='', idempotency_key=None)
 call(endpoint_id, params, headers=None, idempotency_key=None)
@@ -188,7 +199,7 @@ review(call_id, usefulness, reason='', idempotency_key=None)
 balance()
 plan_measurement(hypotheses, measurements, decision_utilities=None, min_eig_bits=1e-09)
 advance_campaign(campaign_id, receipt_or_observation, idempotency_key=None)
-request_quote(supplier_id, request=None, staged_call_id=None, idempotency_key=None)
+request_quote(supplier_id=None, request=None, staged_call_id=None, lab_email=None, idempotency_key=None)
 place_order(quote_id, max_total_micro, campaign_id=None, idempotency_key=None)
 get_order(order_id)
 cancel_order(order_id, reason, idempotency_key=None)
@@ -223,7 +234,7 @@ AdapterResult(payload: Any = None, state: str = 'completed', provider_ref: str |
 
 ```python
 Auth(db)
-Auth.add_supplier(name, capabilities, stripe_account=None)
+Auth.add_supplier(name, capabilities, stripe_account=None, email=None)
 Auth.admin(token)
 Auth.authenticate(token)
 Auth.login(email, password)
@@ -255,7 +266,7 @@ Campaigns.reserve(org_id, campaign_id, ref, amount_micro)
 ```python
 CatalogRegistry(db, adapters=())
 CatalogRegistry.get(endpoint_id, org_id=None)
-CatalogRegistry.search(query='', filters=None, limit=3, org_id=None)
+CatalogRegistry.search(query='', filters=None, limit=3, org_id=None, offset=None)
 ```
 
 ### `Database`
@@ -295,6 +306,7 @@ ExecutionEngine.submit_review(org_id, call_id, usefulness, reason='')
 ```python
 Ledger(db)
 Ledger.balance(org_id)
+Ledger.wallet(org_id)
 Ledger.credit_deposit(org_id, amount_micro, ref)
 Ledger.payment_error(code, **details)
 Ledger.record_supplier_payout(org_id, supplier_id, ref, amount_micro, charged_micro, charge_ref=None)
@@ -320,7 +332,7 @@ Market.place_bid(org_id, slot_id, cap_micro, pool_key=None, allow_sharing=False,
 Orders(db, stripe_client=None)
 Orders.advance_order_state(supplier_id, order_id, state, details=None)
 Orders.cancel_order(org_id, order_id, reason)
-Orders.create_rfq(org_id, supplier_id, request)
+Orders.create_rfq(org_id, supplier_id, request, lab_email=None)
 Orders.decline(supplier_id, order_id, reason)
 Orders.deliver_order(supplier_id, order_id, raw, filename, metadata=None)
 Orders.dispute_order(org_id, order_id, reason)
@@ -358,7 +370,7 @@ SecretVault.put(org_id, name, value, kind='bearer')
 ### `Settings`
 
 ```python
-Settings(data_dir: pathlib.Path = PosixPath('.toorus'), public_origin: str = 'http://127.0.0.1:8080', billing_mode: str = 'test', stripe_key: str = '', stripe_webhook_secret: str = '', master_key: str = '', admin_token: str = '', host: str = '127.0.0.1', port: int = 8080, self_serve_limit: int = 10000, signup_credit_micro: int = 0, x402_topup_url: str = '', mpp_topup_url: str = '') -> None
+Settings(data_dir: pathlib.Path = PosixPath('.toorus'), public_origin: str = 'http://127.0.0.1:8080', billing_mode: str = 'test', stripe_key: str = '', stripe_webhook_secret: str = '', master_key: str = '', admin_token: str = '', host: str = '127.0.0.1', port: int = 8080, self_serve_limit: int = 10000, signup_credit_micro: int = 0, x402_topup_url: str = '', mpp_topup_url: str = '', resend_api_key: str = '', smtp_host: str = '', smtp_port: int = 587, smtp_user: str = '', smtp_pass: str = '', mail_from: str = 'rfq@toorus.shunyaekam.com') -> None
 Settings.from_env()
 Settings.key(purpose)
 ```
@@ -367,7 +379,7 @@ Settings.key(purpose)
 
 ```python
 StripeClient(db, transport=None, client=None)
-StripeClient.checkout(org_id, amount_micro, key)
+StripeClient.checkout(org_id, amount_micro, key, return_to='/pay')
 StripeClient.transfer(ref)
 StripeClient.webhook(payload, signature)
 ```

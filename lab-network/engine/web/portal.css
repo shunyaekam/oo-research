@@ -88,3 +88,32 @@ td { overflow-wrap: anywhere; }
   background: var(--soft);
   border-bottom: 1px solid var(--line);
 }
+
+.console-nav { margin-bottom: 1.5rem; }
+.console-nav a { font-size: .92rem; }
+[data-portal="console"] .panel { scroll-margin-top: 3rem; }
+[data-portal="console"] #sign-in { row-gap: 2rem; }
+[data-portal="console"] #sign-in form { margin: 0; align-content: start; }
+.console-workbench { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem; margin-top: 1rem; }
+.console-card { padding: 1rem; border: 1px solid var(--line); border-radius: .5rem; min-width: 0; }
+.console-card form { max-width: none; }
+.console-results { max-height: 28rem; overflow: auto; padding: 0 .25rem; }
+.console-result { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .35rem .6rem; padding: .6rem 0; }
+.console-result > button { overflow-wrap: anywhere; text-align: left; }
+.console-result p { flex-basis: 100%; margin: 0; }
+.console-badge { display: inline-block; font-size: .77rem; font-weight: 650; border-radius: .25rem; background: var(--soft); color: var(--accent); padding: .12rem .4rem; }
+.console-badge[data-mode="metered"] { background: #fff1db; color: #714400; }
+.console-badge[data-mode="byok"] { background: #e9edf9; color: #374779; }
+.console-badge[data-mode="quote"] { background: #f5edf3; color: #764169; }
+.console-controls, .console-history, [data-portal="console"] form + div:not(:empty),
+[data-portal="console"] div + form, [data-portal="console"] form + a { margin-top: .85rem; }
+.code-input { font: .86rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
+#call-receipt dd { font-size: .94rem; }
+#agent-token, #mcp-config, #cli-setup { margin-bottom: .35rem; }
+#issued button + label { margin-top: .7rem; }
+.console-selection { margin: 0 0 .75rem; padding-left: 1.3rem; }
+.console-selection button { margin: .15rem .3rem; }
+@media (max-width: 52rem) {
+  .console-workbench { grid-template-columns: minmax(0, 1fr); }
+  [data-portal="console"] .grid { row-gap: 1.25rem; }
+}

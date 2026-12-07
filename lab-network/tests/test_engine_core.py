@@ -1580,3 +1580,305 @@ def test_archive_refetch_cannot_supply_an_independent_replicate(rig):
         ]
         == "archive"
     )
+
+
+def test_rfq_link_outbox_quote_and_order_scope(settings, monkeypatch):
+    from urllib.parse import parse_qs, urlsplit
+
+    from engine import orders as order_module
+
+    settings.resend_api_key = "test-never-send"
+    settings.smtp_host = "test-never-connect"
+    monkeypatch.setattr(httpx, "post", lambda *a, **kw: pytest.fail("Resend called"))
+    monkeypatch.setattr(
+        order_module.smtplib, "SMTP", lambda *a, **kw: pytest.fail("SMTP called")
+    )
+    app = create_app(settings, [])
+    s = app.state
+    lab = s.auth.add_supplier("Lab", ["optics"], email="lab@example.org")
+    buyer = s.auth.register("Buyer")
+    other_lab = s.auth.add_supplier("Other lab", [])
+    spec = {
+        "capability": "optics",
+        "protocol": "Measure the spectrum.",
+        "target_deliverable": "Raw CSV.",
+    }
+    request = {"supplier_id": lab["supplier_id"], "request": spec}
+    s.ledger.credit_deposit(buyer["org_id"], 100, "test")
+    with TestClient(app) as c:
+        rfq = ok(send(c, "/rfqs", buyer, "rfq", request))
+        assert ok(send(c, "/rfqs", buyer, "rfq", request)) == rfq
+        other = ok(send(c, "/rfqs", buyer, "other", request))
+        assert (
+            send(
+                c,
+                "/rfqs",
+                buyer,
+                "redirect",
+                {**request, "lab_email": "wrong@example.org"},
+            ).status_code
+            == 422
+        )
+
+        def invitation(rid):
+            with s.db.read() as conn:
+                row = conn.execute(
+                    "SELECT * FROM outbound_emails WHERE rfq_id=?", (rid,)
+                ).fetchone()
+            assert row["delivery_status"] == "queued_outbox"
+            email = json.loads(row["email_json"])
+            assert (
+                email["to"] == ["lab@example.org"]
+                and email["from"] == settings.mail_from
+            )
+            link = row["magic_link"]
+            assert link.startswith(settings.public_origin + "/supplier?")
+            assert all(
+                x in email["text"]
+                for x in [
+                    link,
+                    spec["protocol"],
+                    spec["target_deliverable"],
+                    rfq["request_hash"],
+                ]
+            )
+            q = parse_qs(urlsplit(link).query)
+            assert q["rfq"] == [rid]
+            return q["token"][0]
+
+        rid = rfq["rfq_id"]
+        token = invitation(rid)
+        other_token = invitation(other["rfq_id"])
+        path = "/supplier/rfq/" + rid
+        assert ok(c.get(path, headers=headers(token))) == {**rfq, "orders": []}
+        assert ok(c.get(path, headers=headers(lab)))["request"] == spec
+        for bad in (
+            token[:-1] + ("0" if token[-1] != "0" else "1"),
+            other_token,
+            "rfq1.bad",
+            "",
+        ):
+            assert c.get(path, headers=headers(bad)).status_code == 401
+        assert c.get(path, headers=headers(other_lab)).status_code == 404
+        assert c.get("/supplier/api/rfqs", headers=headers(token)).status_code == 401
+        assert c.get("/supplier/api/orders", headers=headers(token)).status_code == 401
+        terms = {
+            "price_micro": 10,
+            "payout_micro": 5,
+            "sample_policy": "digital",
+            "expires_at": int(time.time()) + 600,
+            "deliverables": {"format": "json"},
+            "request_hash": rfq["request_hash"],
+        }
+        assert send(c, path + "/quote", other_token, "quote", terms).status_code == 401
+        quote = ok(send(c, path + "/quote", token, "quote", terms))
+        order = ok(
+            send(
+                c,
+                "/quotes/" + quote["quote_id"] + "/accept",
+                buyer,
+                "book",
+                {"max_total_micro": 10},
+            )
+        )
+        opath = "/supplier/api/orders/" + order["order_id"]
+        assert (
+            ok(c.get(path, headers=headers(token)))["orders"][0]["order_id"]
+            == order["order_id"]
+        )
+        assert c.get(opath, headers=headers(other_token)).status_code == 401
+        for suffix in ("state", "deliver", "decline"):
+            assert (
+                send(c, opath + "/" + suffix, other_token, "cross-scope").status_code
+                == 401
+            )
+        for state in ("accepted", "running"):
+            assert (
+                ok(send(c, opath + "/state", token, state, {"state": state}))["state"]
+                == state
+            )
+        delivered = ok(
+            send(
+                c,
+                opath + "/deliver",
+                token,
+                "deliver",
+                {"filename": "spectrum.json", "data_base64": "e30="},
+            )
+        )
+        assert delivered["order"]["state"] == "settled"
+        assert ok(c.get(opath, headers=headers(token)))["state"] == "settled"
+        monkeypatch.setattr(order_module, "now", lambda: int(token.split(".")[1]))
+        assert c.get(path, headers=headers(token)).status_code == 401
+        assert send(c, path + "/quote", token, "quote", terms).status_code == 401
+
+
+@pytest.mark.parametrize("provider", ["resend", "smtp"])
+def test_live_rfq_email_commits_and_delivers_once(tmp_path, monkeypatch, provider):
+    import ssl
+    from unittest.mock import MagicMock
+
+    from engine import orders as order_module
+
+    monkeypatch.setenv("TOORUS_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("TOORUS_BILLING_MODE", "live")
+    monkeypatch.setenv("TOORUS_PUBLIC_ORIGIN", "https://engine.example")
+    monkeypatch.setenv("TOORUS_MASTER_KEY", "k" * 32)
+    monkeypatch.setenv("TOORUS_MAIL_FROM", "dispatch@example.org")
+    monkeypatch.setenv(
+        "TOORUS_RESEND_API_KEY", "dummy-key" if provider == "resend" else ""
+    )
+    for name, value in {
+        "HOST": "smtp.example.org",
+        "PORT": "2525",
+        "USER": "dispatch",
+        "PASS": "dummy-pass",
+    }.items():
+        monkeypatch.setenv("TOORUS_SMTP_" + name, value)
+    settings = Settings.from_env()
+    app = create_app(settings, [])
+    s = app.state
+    buyer = s.auth.register("Buyer")
+    emails = []
+
+    def resend(url, *, headers, json, timeout):
+        assert url == "https://api.resend.com/emails"
+        assert headers["Authorization"] == "Bearer dummy-key"
+        with sqlite3.connect(s.db.path) as db:
+            row = db.execute(
+                "SELECT delivery_status FROM outbound_emails WHERE rfq_id=?",
+                (headers["Idempotency-Key"],),
+            ).fetchone()
+            assert row == ("sending",)
+        emails.append(json)
+        return httpx.Response(
+            200, request=httpx.Request("POST", url), json={"id": "fake"}
+        )
+
+    monkeypatch.setattr(httpx, "post", resend)
+    smtp = MagicMock()
+    monkeypatch.setattr(order_module.smtplib, "SMTP", smtp)
+    with TestClient(app) as c:
+        body = {
+            "lab_email": "recipient@example.org",
+            "request": {
+                "description": "Measure a reference.",
+                "deliverables": "A spectrum.",
+            },
+        }
+        result = ok(send(c, "/rfqs", buyer, "mail", body))
+        assert result == ok(send(c, "/rfqs", buyer, "mail", body))
+        with s.db.read() as conn:
+            (row,) = conn.execute("SELECT * FROM outbound_emails")
+        assert row["delivery_status"] == "sent" and row["last_error"] is None
+        wire = json.loads(row["email_json"])
+        assert wire["from"] == "dispatch@example.org" and wire["to"] == [
+            "recipient@example.org"
+        ]
+        if provider == "resend":
+            assert emails == [wire]
+            smtp.assert_not_called()
+        else:
+            assert not emails
+            smtp.assert_called_once_with("smtp.example.org", 2525, timeout=15)
+            connection = smtp.return_value.__enter__.return_value
+            tls = connection.starttls.call_args.kwargs["context"]
+            assert tls.check_hostname and tls.verify_mode == ssl.CERT_REQUIRED
+            connection.login.assert_called_once_with("dispatch", "dummy-pass")
+            (message,) = connection.send_message.call_args.args
+            assert (
+                message["To"] == wire["to"][0] and message["Subject"] == wire["subject"]
+            )
+            assert message.get_content().rstrip("\n") == wire["text"]
+
+
+def test_rfq_upgrade_and_atomic_email_replay(tmp_path, monkeypatch):
+    from engine.db import _SCHEMA
+
+    settings = Settings(
+        tmp_path,
+        public_origin="https://test.example",
+        master_key="k" * 32,
+        billing_mode="live",
+        admin_token="operator",
+    )
+    # Populate a pre-upgrade supplier using the original v1 schema.
+    with sqlite3.connect(tmp_path / "toorus.sqlite") as c:
+        c.executescript(_SCHEMA)
+        c.execute("PRAGMA user_version=1")
+        c.execute("INSERT INTO settings VALUES('billing_mode','live')")
+        c.execute(
+            "INSERT INTO suppliers VALUES('legacy','Existing lab',?,NULL,'[]',1)",
+            (hashlib.sha256(b"legacy-token").hexdigest(),),
+        )
+    app = create_app(settings, [])
+    s = app.state
+    buyer = s.auth.register("Buyer")
+    lab = s.auth.add_supplier("Lab", [], email="lab@example.org")
+    assert s.auth.supplier("legacy-token") == "legacy"
+    spec = {"description": "Calibrate a scale."}
+    with TestClient(app) as c:
+        # A nominated address cannot gain signing authority for a legacy lab.
+        assert (
+            send(
+                c,
+                "/rfqs",
+                buyer,
+                "redirect",
+                {
+                    "supplier_id": "legacy",
+                    "lab_email": "unverified@example.org",
+                    "request": spec,
+                },
+            ).status_code
+            == 422
+        )
+        with pytest.raises(EngineError):
+            s.orders.create_rfq(buyer["org_id"], [lab["supplier_id"], "missing"], spec)
+        with s.db.read() as conn:
+            assert not conn.execute("SELECT 1 FROM outbound_emails").fetchone()
+        rfq = ok(
+            send(
+                c,
+                "/rfqs",
+                buyer,
+                "matched",
+                {"lab_email": "lab@example.org", "request": spec},
+            )
+        )
+        assert rfq["supplier_id"] == lab["supplier_id"]
+        rid = rfq["rfq_id"]
+
+        def outbox():
+            with s.db.read() as conn:
+                return dict(
+                    conn.execute(
+                        "SELECT * FROM outbound_emails WHERE rfq_id=?", (rid,)
+                    ).fetchone()
+                )
+
+        original = outbox()
+        assert original["delivery_status"] == "queued_outbox"
+        settings.resend_api_key = "dummy-key"
+        submissions = []
+
+        def upstream(url, **kwargs):
+            submissions.append(kwargs)
+            return httpx.Response(
+                503 if len(submissions) == 1 else 200,
+                request=httpx.Request("POST", url),
+            )
+
+        monkeypatch.setattr(httpx, "post", upstream)
+        path = "/admin/api/outbound-emails/" + rid + "/retry"
+        assert send(c, path, buyer, "forbidden").status_code == 401
+        assert (
+            ok(send(c, path, "operator", "retry-1"))["delivery_status"]
+            == "queued_outbox"
+        )
+        assert outbox()["last_error"] == "HTTPStatusError"
+        assert ok(send(c, path, "operator", "retry-2"))["delivery_status"] == "sent"
+        assert ok(send(c, path, "operator", "retry-3"))["delivery_status"] == "sent"
+        assert len(submissions) == 2 and submissions[0] == submissions[1]
+        assert submissions[0]["json"] == json.loads(original["email_json"])
+        assert outbox()["last_error"] is None

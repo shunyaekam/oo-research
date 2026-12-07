@@ -105,12 +105,32 @@ def create_app(settings=None, adapters=None, stripe_client=None):
                 raise EngineError(404, "not_found")
         return {"deleted": True}
 
-    def authenticate(role, h):
+    def authenticate(role, h, path_params=None):
         raw = _credential(h)
         if role == "admin":
             auth.admin(raw)
             return "admin"
         if role == "supplier":
+            if raw.startswith("rfq1."):
+                params = path_params or {}
+                with db.read() as c:
+                    if "rfq_id" in params:
+                        rid = params["rfq_id"]
+                    elif "order_id" in params:
+                        rid = one(
+                            c,
+                            "SELECT rfq_id FROM orders WHERE order_id=?",
+                            (params["order_id"],),
+                        )["rfq_id"]
+                    else:
+                        raise EngineError(401, "supplier_account_required")
+                    orders.verify_supplier_token(rid, raw)
+                    return one(
+                        c,
+                        """SELECT supplier_id FROM rfqs JOIN suppliers USING(supplier_id)
+                                     WHERE rfq_id=? AND active=1""",
+                        (rid,),
+                    )["supplier_id"]
             return auth.supplier(raw)
         if role == "public":
             return None
@@ -259,7 +279,9 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         async def handler(request):
             try:
                 h = dict(request.headers)
-                actor = await run_in_threadpool(authenticate, role, h)
+                actor = await run_in_threadpool(
+                    authenticate, role, h, request.path_params
+                )
                 body = {}
                 if method == "POST":
                     payload = bytearray()
@@ -277,8 +299,9 @@ def create_app(settings=None, adapters=None, stripe_client=None):
                 else:
                     body = dict(request.query_params)
                     if label == "catalog_search":
-                        if "limit" in body:
-                            body["limit"] = int(body["limit"])
+                        for field in ("limit", "offset"):
+                            if field in body:
+                                body[field] = int(body[field])
                         if "filters" in body:
                             body["filters"] = json.loads(body["filters"])
                     elif label == "call" and set(body) == {"params"}:
@@ -365,8 +388,13 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         token = _credential(headers_var.get())
         return auth.authenticate(token).org_id if token else None
 
-    def catalog_search(query: str = "", filters: dict | None = None, limit: int = 3):
-        return registry.search(query, filters, limit, catalog_org())
+    def catalog_search(
+        query: str = "",
+        filters: dict | None = None,
+        limit: int = 3,
+        offset: int | None = None,
+    ):
+        return registry.search(query, filters, limit, catalog_org(), offset)
 
     def call(endpoint_id: str, params: dict, headers: dict | None = None):
         h = dict(headers_var.get())
@@ -386,6 +414,12 @@ def create_app(settings=None, adapters=None, stripe_client=None):
     def balance():
         return engine.ledger.balance(org())
 
+    def topup(amount_micro, return_to=None):
+        key = headers_var.get()["idempotency-key"]
+        if return_to is None:
+            return stripe.checkout(org(), amount_micro, key)
+        return stripe.checkout(org(), amount_micro, key, return_to=return_to)
+
     def poll_call(call_id: str):
         row = engine._read(org(), call_id)
         with db.read() as c:
@@ -393,9 +427,10 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         return engine.poll_call(org(), call_id)
 
     def request_quote(
-        supplier_id: str | list[str],
+        supplier_id: str | list[str] | None = None,
         request: dict | None = None,
         staged_call_id: str | None = None,
+        lab_email: str | None = None,
     ):
         """Request quotes from registered suppliers using a request or staged RFQ call."""
         if staged_call_id is not None:
@@ -407,7 +442,7 @@ def create_app(settings=None, adapters=None, stripe_client=None):
             if row["served_by"] != FACILITY_RFQ or row["state"] != "completed":
                 raise EngineError(422, "invalid_staged_rfq")
             request = {**row["result"]["request"], "staged_call_id": staged_call_id}
-        return orders.create_rfq(org(), supplier_id, request)
+        return orders.create_rfq(org(), supplier_id, request, lab_email)
 
     def place_order(
         quote_id: str, max_total_micro: int, campaign_id: str | None = None
@@ -497,13 +532,25 @@ def create_app(settings=None, adapters=None, stripe_client=None):
                     c, "SELECT * FROM rfqs WHERE org_id=? AND rfq_id=?", (org(), rfq_id)
                 )
             )
-            return {
+            result = {
                 **rfq,
-                "quotes": rows(
-                    "SELECT * FROM quotes WHERE rfq_id=? ORDER BY price_micro,quote_id",
-                    (rfq_id,),
-                ),
+                "quotes": [
+                    unpack(row)
+                    for row in c.execute(
+                        "SELECT * FROM quotes WHERE rfq_id=? ORDER BY price_micro,quote_id",
+                        (rfq_id,),
+                    )
+                ],
             }
+            if actor_var.get().kind == "human":
+                outbox = c.execute(
+                    """SELECT magic_link,delivery_status,created_at FROM outbound_emails
+                       WHERE rfq_id=?""",
+                    (rfq_id,),
+                ).fetchone()
+                if outbox:
+                    result["outbox"] = dict(outbox)
+            return result
 
     def submit_quote(
         rfq_id,
@@ -736,12 +783,13 @@ def create_app(settings=None, adapters=None, stripe_client=None):
     )
     buyer("GET", "/balance", balance, "balance", mcp=True)
     endpoint(
+        "GET", "/wallet", "human", lambda: engine.ledger.wallet(org()), name="wallet"
+    )
+    endpoint(
         "POST",
         "/topup",
         "human",
-        lambda amount_micro: stripe.checkout(
-            org(), amount_micro, headers_var.get()["idempotency-key"]
-        ),
+        topup,
         "external",
         "topup",
     )
@@ -815,6 +863,48 @@ def create_app(settings=None, adapters=None, stripe_client=None):
 
     def supplier(method, path, fn, name, mode="read"):
         endpoint(method, "/supplier/api/" + path, "supplier", fn, mode, name)
+
+    def supplier_rfq(rfq_id):
+        with db.read() as c:
+            rfq = unpack(
+                one(
+                    c,
+                    "SELECT * FROM rfqs WHERE rfq_id=? AND supplier_id=?",
+                    (rfq_id, actor_var.get()),
+                )
+            )
+            return {
+                **rfq,
+                "orders": [
+                    unpack(r)
+                    for r in c.execute(
+                        "SELECT * FROM orders WHERE rfq_id=? AND supplier_id=?",
+                        (rfq_id, actor_var.get()),
+                    )
+                ],
+            }
+
+    def supplier_order(order_id):
+        with db.read() as c:
+            row = one(
+                c,
+                "SELECT org_id FROM orders WHERE order_id=? AND supplier_id=?",
+                (order_id, actor_var.get()),
+            )
+        return orders.get_order(row["org_id"], order_id)
+
+    endpoint(
+        "GET", "/supplier/rfq/{rfq_id}", "supplier", supplier_rfq, name="supplier_rfq"
+    )
+    endpoint(
+        "POST",
+        "/supplier/rfq/{rfq_id}/quote",
+        "supplier",
+        submit_quote,
+        "mutation",
+        "submit_quote",
+    )
+    supplier("GET", "orders/{order_id}", supplier_order, "supplier_order")
 
     supplier(
         "GET",
@@ -918,10 +1008,17 @@ def create_app(settings=None, adapters=None, stripe_client=None):
     )
     admin("POST", "suppliers", auth.add_supplier, "add_supplier", "mutation")
     admin(
+        "POST",
+        "outbound-emails/{rfq_id}/retry",
+        orders.dispatch_email,
+        "retry_outbound_email",
+        "external",
+    )
+    admin(
         "GET",
         "suppliers",
         lambda: rows(
-            "SELECT supplier_id,name,capabilities_json,stripe_account,active FROM suppliers"
+            "SELECT supplier_id,name,capabilities_json,stripe_account,active,email FROM suppliers"
         ),
         "suppliers",
     )
@@ -1202,13 +1299,16 @@ def create_app(settings=None, adapters=None, stripe_client=None):
 
     async def static(request):
         name = request.url.path.lstrip("/")
+        if name == "supplier":
+            # Uvicorn builds its access log from this scope at response start.
+            request.scope["query_string"] = b""
         if name in guides:
             return FileResponse(
                 Path(__file__).with_name("guides") / name, media_type="text/plain"
             )
-        return FileResponse(web / (name + ".html"))
+        return FileResponse(web / ("console.html" if name == "app" else name + ".html"))
 
-    for path in [*guides, "pay", "supplier", "admin"]:
+    for path in [*guides, "pay", "supplier", "admin", "console", "app"]:
         routes.append(Route("/" + path, static))
     if web.is_dir():
         routes.append(Mount("/web", app=StaticFiles(directory=web)))

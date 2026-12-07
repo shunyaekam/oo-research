@@ -215,9 +215,12 @@ class GlobalInstrumentsAdapter:
                 raise Rejected("quote_required")
             if item["metadata"]["live_status"] == "provider_handoff":
                 raise Rejected("provider_handoff_required")
-            if endpoint_id == AQUILA and params.get("execute_live") is not True:
-                braket_action(params, analog=True)
-                target, _, tariff, _ = BRAKET[AQUILA]
+            if (
+                endpoint_id in (AQUILA, FORTE)
+                and params.get("execute_live") is not True
+            ):
+                braket_action(params, analog=endpoint_id == AQUILA)
+                target, _, tariff, _ = BRAKET[endpoint_id]
                 return AdapterResult(
                     {
                         "execution_mode": "dry_run",
@@ -263,7 +266,11 @@ class GlobalInstrumentsAdapter:
                 f"{context.org_id}\0{context.call_id}\0{endpoint}".encode()
             ).hexdigest()[:32]
         )
-        if "gates" in params:
+        if endpoint == FORTE and params["qubits"] > 5:
+            # The small ideal-state fixture allocates 2**qubits amplitudes.
+            fixture["fixture_kind"] = "compiled_program"
+            fixture["program"] = braket_action(params, analog=False)
+        elif "gates" in params:
             fixture["counts"] = fixture_counts(
                 params["qubits"], parse_gates(params), params["shots"]
             )
@@ -304,9 +311,10 @@ class GlobalInstrumentsAdapter:
 
 
 AQUILA = "braket.quera.run"
+FORTE = "braket.ionq.run"
 # Device, supported Toorus shot interval, and published USD tariff in micro-USD.
 BRAKET = {
-    "braket.ionq.run": (
+    FORTE: (
         "us-east-1::device/qpu/ionq/Forte-Enterprise-1",
         (100, 5000),
         80_000,
@@ -1860,8 +1868,30 @@ def build_entries():
                     "detuning_range_rad_s": list(AQUILA_FIELDS["detuning"][:2]),
                 },
             }
-        if endpoint == "braket.ionq.run":
-            device_metadata = {"device_status": "ONLINE", "qubits": 36}
+        if endpoint == FORTE:
+            operand = r"(?:[0-9]|[12][0-9]|3[0-5])"
+            schema = obj(
+                {
+                    **CIRCUIT,
+                    "shots": shots,
+                    "qubits": integer(1, 36),
+                    "gates": {
+                        **CIRCUIT["gates"],
+                        "items": string(
+                            32,
+                            pattern=rf"^\s*(?:[HhXxZz]\s+{operand}|[Cc][Xx]\s+{operand}\s+{operand})\s*$",
+                        ),
+                    },
+                    "execute_live": {"type": "boolean"},
+                },
+                CIRCUIT_REQUIRED,
+            )
+            description = "Validate and quote a circuit of up to 36 qubits. Set execute_live=true on a live instance to submit it."
+            device_metadata = {
+                "device_status": "ONLINE",
+                "qubits": 36,
+                "live_approval_param": "execute_live",
+            }
         add(
             endpoint,
             "AWS Braket " + name,

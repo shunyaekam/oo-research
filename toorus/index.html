@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https: http:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Toorus 0.3.0 · Measurements for science agents</title>
 <meta name="description" content="Give your agent one link to find physical measurements, check a result and plan a new experiment within budget.">
 <meta property="og:title" content="Toorus · Give your agent real measurements">
@@ -30,6 +31,7 @@
 <p class="field">Toorus 0.3.0 · Research tools</p>
 <h1 id="title">One key for physical reality.</h1>
 <p class="claim">Give your agent real measurements, labs, and verified evidence.</p>
+<div class="paper-links"><a class="source" id="console-link" href="https://api.research.shunyaekam.com/console">Open Live Console →</a></div>
 <div class="handoff">
 <div class="paper-links" role="tablist" aria-label="Connect your agent" id="connection-tabs" hidden>
 <button class="record" type="button" role="tab" id="tab-mcp" aria-controls="connection" aria-selected="false" tabindex="-1" data-tab="mcp">Claude / ChatGPT</button>
@@ -43,7 +45,7 @@
 </div></div>
 <p class="feedback" data-host-mode>Public directory. Use a hosted Toorus address to connect MCP, open a wallet or search the live catalog.</p>
 <nav class="paper-links" aria-label="Hosted portals" data-host-links hidden>
-<a class="source" data-api-path="/pay" hidden>Open wallet</a>
+<a class="record" data-api-path="/pay" hidden>Open wallet</a>
 <a class="record" data-api-path="/supplier" hidden>Supplier portal</a>
 <a class="record" data-api-path="/admin" hidden>Operator portal</a>
 </nav>

@@ -311,32 +311,60 @@ def text_credential(value):
 
 
 def ibm_runtime(context):
-    token = context.secret or os.environ.get("QISKIT_IBM_TOKEN")
+    house = context.secret is None
+    token = (
+        context.secret
+        if not house
+        else os.getenv("TOORUS_IBM_TOKEN") or os.getenv("QISKIT_IBM_TOKEN")
+    )
     instance = os.environ.get("QISKIT_IBM_RUNTIME_MCP_INSTANCE") or os.environ.get(
         "QISKIT_IBM_INSTANCE"
     )
     if token and token.lstrip().startswith("{"):
         values = secret_object(token)
         token, instance = values.get("token"), values.get("instance", instance)
-    if not text_credential(token) or not text_credential(instance):
+    options = {"channel": "ibm_quantum_platform"}
+    if text_credential(token):
+        options["token"] = token
+    elif house and token is None and os.getenv("TOORUS_IBM_HOUSE_ENABLED") == "1":
+        account = Path.home() / ".qiskit" / "qiskit-ibm.json"
+        if not account.is_file():
+            raise Rejected("ibm_saved_account_missing")
+        options = {"filename": str(account)}
+    else:
+        raise Rejected("ibm_token_and_instance_required")
+    if instance is not None:
+        if not text_credential(instance):
+            raise Rejected("ibm_token_and_instance_required")
+        options["instance"] = instance
+    elif not house:
         raise Rejected("ibm_token_and_instance_required")
     try:
         from qiskit_ibm_runtime import QiskitRuntimeService
     except ImportError as exc:
         raise Rejected("qiskit_runtime_required") from exc
-    return QiskitRuntimeService(
-        channel="ibm_quantum_platform", token=token, instance=instance
-    ), instance
+    service = QiskitRuntimeService(**options)
+    if "filename" in options:
+        instance = (service.active_account() or {}).get("instance") or instance
+    return service, instance
 
 
 def ibm_submit(params, context):
     service, instance = ibm_runtime(context)
     # The operator's zero-price route is limited to a verified Open Plan instance.
-    if context.secret is None and not any(
-        row.get("crn") == instance and str(row.get("plan")).lower() == "open"
-        for row in service.instances()
-    ):
-        raise Rejected("ibm_open_plan_required")
+    if context.secret is None:
+        instance = next(
+            (
+                row["crn"]
+                for row in service.instances()
+                if row.get("crn")
+                and str(row.get("plan")).lower() == "open"
+                and (instance in (None, "auto") or row["crn"] == instance)
+            ),
+            None,
+        )
+        if not instance:
+            raise Rejected("ibm_open_plan_required")
     from qiskit import QuantumCircuit, transpile
     from qiskit_ibm_runtime import SamplerV2
 
@@ -913,12 +941,27 @@ class LabsAndHardware(ProviderAdapter):
         try:
             if endpoint_id in QUANTUM:
                 parse_gates(params)
+            if (
+                endpoint_id == "ibm.quantum.run"
+                and params.get("execute_live") is not True
+            ):
+                return AdapterResult(
+                    {
+                        "execution_mode": "dry_run",
+                        "validated": True,
+                        "qubits": params["qubits"],
+                        "shots": params["shots"],
+                    },
+                    cost_micro=0,
+                )
             if context.billing_mode == "test":
                 job = self._fixture(endpoint_id, params, context)
             elif endpoint_id == ECL:
                 return AdapterResult(compile_ecl(params), cost_micro=0)
-            else:
+            elif context.billing_mode == "live":
                 job = SUBMIT[endpoint_id](params, context)
+            else:
+                raise Rejected("unsupported_billing_mode")
         except Rejected as exc:
             return failed(str(exc))
         self.jobs.save(context, job)
@@ -999,10 +1042,14 @@ def build_labs_and_hardware(data_dir: Path):
         "IBM Quantum",
         "quantum.run",
         obj(
-            {**CIRCUIT, "device": string(100, pattern=r"^ibm_[a-z0-9_]+$")},
+            {
+                **CIRCUIT,
+                "device": string(100, pattern=r"^ibm_[a-z0-9_]+$"),
+                "execute_live": {"type": "boolean"},
+            },
             CIRCUIT_REQUIRED,
         ),
-        "Submit and poll a physical IBM Sampler job with your key or an operator Open Plan instance.",
+        "Validate an IBM circuit. Set execute_live=true on a live instance to submit a Sampler job with your key or an operator Open Plan instance.",
         kind="instrument",
         mode="metered",
         evidence="instrument",
@@ -1010,7 +1057,9 @@ def build_labs_and_hardware(data_dir: Path):
         metadata={
             "operator_plan": "Open",
             "byok": True,
-            "credential_env": "QISKIT_IBM_TOKEN",
+            "credential_env": "TOORUS_IBM_TOKEN",
+            "saved_account_opt_in_env": "TOORUS_IBM_HOUSE_ENABLED",
+            "live_approval_param": "execute_live",
             "instance_env": "QISKIT_IBM_INSTANCE",
             "byok_json_fields": ["token", "instance"],
             "live_dependency": "qiskit-ibm-runtime",

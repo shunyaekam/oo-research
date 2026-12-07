@@ -179,7 +179,7 @@ class CatalogRegistry:
             "cli": "toorus call " + endpoint_id,
         }
 
-    def search(self, query="", filters=None, limit=3, org_id=None):
+    def search(self, query="", filters=None, limit=3, org_id=None, offset=None):
         filters = filters or {}
         if set(filters) - {"kind", "mode", "provider", "capability"}:
             raise EngineError(422, "invalid_filter")
@@ -221,7 +221,9 @@ class CatalogRegistry:
                     verdict,
                 )
             )
-        rows = sorted(results)[: integer(limit, "limit", 1, 100)]
+        start = 0 if offset is None else integer(offset, "offset")
+        stop = start + integer(limit, "limit", 1, 100)
+        rows = sorted(results)[start:stop]
         options = []
         for _, _, _, eid, _ in rows:
             entry = entries[eid]
@@ -232,7 +234,11 @@ class CatalogRegistry:
             options.append(
                 {**option, **self._stats(entry.get("target_endpoint_id", eid))}
             )
-        return {"verdict": rows[0][-1] if rows else "none", "options": options}
+        response = {"verdict": rows[0][-1] if rows else "none", "options": options}
+        if offset is not None:
+            response["total_matches"] = len(results)
+            response["next_offset"] = stop if stop < len(results) else None
+        return response
 
 
 class ExecutionEngine:

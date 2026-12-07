@@ -20,6 +20,8 @@ const portalLinks = document.querySelectorAll('[data-host-links]');
 const liveCatalog = document.querySelector('#live-catalog');
 
 if (apiBase) {
+  const consoleLink = document.querySelector('#console-link');
+  if (consoleLink) consoleLink.href = apiBase + '/console';
   for (const link of document.querySelectorAll('[data-api-path]')) {
     link.href = apiBase + link.dataset.apiPath;
     link.hidden = false;

@@ -1,5 +1,6 @@
 """Verify portal delivery, storefront structure, and container browser policy."""
 
+import base64
 import importlib.util
 import json
 import os
@@ -7,10 +8,14 @@ import re
 import shutil
 import subprocess
 import sys
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from time import time
+from urllib.parse import parse_qs, urlsplit
+from uuid import uuid4
 
+import httpx
 import pytest
 import tomllib
 from starlette.testclient import TestClient
@@ -150,7 +155,9 @@ def test_portal_document_and_csp(engine, production, role):
     assert response.headers["referrer-policy"] == "no-referrer"
 
 
-@pytest.mark.parametrize("asset", ("portal.css", "pay.js", "supplier.js", "admin.js"))
+@pytest.mark.parametrize(
+    "asset", ("portal.css", "pay.js", "supplier.js", "admin.js", "console.js")
+)
 def test_portal_assets(production, asset):
     with TestClient(production) as client:
         response = client.get("/web/" + asset)
@@ -357,3 +364,426 @@ def test_compose_config():
     pytest.skip(
         "Docker Compose CLI is required to resolve and validate the Compose file"
     )
+
+
+def test_console_routes_and_csp(production):
+    with TestClient(production) as client:
+        pages = [client.get(path) for path in ("/console", "/app", "/web/console.html")]
+        for page in pages:
+            assert page.status_code == 200
+            assert page.text == pages[0].text
+            assert page.headers["cache-control"] == "no-store"
+            assert page.headers["x-frame-options"] == "DENY"
+            assert page.headers["referrer-policy"] == "no-referrer"
+            assert "access-control-allow-origin" not in page.headers
+    markup = Markup(pages[0].text)
+    assert markup.select("script") == [{"type": "module", "src": "/web/console.js"}]
+    assert markup.select("link") == [{"rel": "stylesheet", "href": "/web/portal.css"}]
+    meta = next(
+        node["content"]
+        for node in markup.select("meta")
+        if node.get("http-equiv") == "Content-Security-Policy"
+    )
+    for directive in (
+        "default-src 'none'",
+        "script-src 'self'",
+        "style-src 'self'",
+        "connect-src 'self'",
+        "form-action 'none'",
+    ):
+        assert directive in meta.split("; ")
+    assert "'unsafe-" not in meta
+    assert all(
+        page.headers["content-security-policy"] == meta + "; frame-ancestors 'none'"
+        for page in pages
+    )
+    assert markup.ids.keys() >= {
+        "login",
+        "register",
+        "disconnect",
+        "mint",
+        "mcp-config",
+        "cli-setup",
+        "balance",
+        "topup",
+        "ledger",
+        "catalog",
+        "run",
+        "input-schema",
+        "call-receipt",
+        "review",
+        "secret",
+        "binding",
+        "facility-search",
+        "rfq",
+        "rfqs",
+        "orders",
+    }
+
+    storefront = Markup((STOREFRONT / "index.html").read_text())
+    assert any(
+        link.get("href") == "https://api.research.shunyaekam.com/console"
+        and link.get("id") == "console-link"
+        and link.get("class") == "source"
+        for link in storefront.select("a")
+    )
+
+
+def test_console_customer_flow(tmp_path):
+    from engine import Settings, create_app
+
+    checkout_requests = []
+
+    def stripe_checkout(request):
+        assert request.url == "https://api.stripe.com/v1/checkout/sessions"
+        checkout_requests.append(parse_qs(request.content.decode()))
+        return httpx.Response(
+            200,
+            json={
+                "id": "cs_test_console",
+                "url": "https://checkout.stripe.com/c/pay/cs_test_console",
+                "livemode": False,
+            },
+        )
+
+    settings = Settings(
+        tmp_path,
+        public_origin="https://toorus.test",
+        stripe_key="sk_test_console",
+        signup_credit_micro=2_000_000,
+    )
+    app = create_app(settings, stripe_client=httpx.MockTransport(stripe_checkout))
+
+    def credentials(token=None):
+        return {"Authorization": "Bearer " + token} if token else {}
+
+    with TestClient(app, base_url=settings.public_origin) as client:
+
+        def change(path, data=None, *, token=None, method="POST", extra=None):
+            return client.request(
+                method,
+                path,
+                json=data,
+                headers={
+                    **credentials(token),
+                    "Idempotency-Key": str(uuid4()),
+                    **(extra or {}),
+                },
+            )
+
+        def ok(response):
+            assert response.is_success, response.text
+            return response.json()
+
+        login = {
+            "email": "researcher@example.test",
+            "password": "console-test-password",
+        }
+        owner = ok(change("/orgs", {"name": "Console Research", **login}))
+        signed_in = ok(change("/login", login))
+        token = signed_in["token"]
+        buyer = credentials(token)
+        assert ok(client.get("/orgs/me", headers=buyer))["org_id"] == owner["org_id"]
+
+        endpoints = set()
+        offset = 0
+        while offset is not None:
+            page = ok(
+                client.get(
+                    "/catalog/search",
+                    headers=buyer,
+                    params={"offset": offset, "limit": 20},
+                )
+            )
+            ids = {row["id"] for row in page["options"]}
+            assert not endpoints & ids
+            endpoints.update(ids)
+            offset = page["next_offset"]
+        assert (
+            len(endpoints) == len(app.state.registry.entries) == page["total_matches"]
+        )
+        assert len(endpoints) >= 130
+        assert client.get("/catalog/search", params={"offset": -1}).status_code == 422
+        search = "toorus.facilities.search"
+        match = ok(
+            client.get(
+                "/catalog/search",
+                headers=buyer,
+                params={"query": search, "limit": 20, "offset": 0},
+            )
+        )
+        assert match["options"][0]["id"] == search
+        assert (
+            "query"
+            in ok(client.get("/catalog/" + search, headers=buyer))["input_schema"][
+                "properties"
+            ]
+        )
+
+        scoped = {
+            "allowed_tools": [search],
+            "daily_cap_micro": 0,
+            "per_order_cap_micro": 0,
+        }
+        agent = ok(change("/orgs/agents", scoped, token=token))
+        [listed] = ok(client.get("/orgs/agents", headers=buyer))
+        assert listed["token_id"] == agent["token_id"]
+        assert all(listed[key] == value for key, value in scoped.items())
+        assert "token" not in listed
+        assert (
+            client.get("/wallet", headers=credentials(agent["token"])).status_code
+            == 403
+        )
+
+        response = change(
+            "/call/" + search,
+            {"sources": ["ror"], "query": "observatory", "ror_mode": "snapshot"},
+            token=agent["token"],
+            extra={"X-Toorus-Route-Max-Cost": "0"},
+        )
+        assert ok(response)["execution_mode"] == "snapshot"
+        assert response.headers["x-toorus-cost-micro"] == "0"
+        call_path = "/calls/" + response.headers["x-toorus-call-id"]
+        receipt = ok(client.get(call_path, headers=buyer))
+        assert receipt["artifact_sha256"] == sha256(response.content).hexdigest()
+        assert receipt["latency_ms"] >= 0
+        assert receipt["charged_micro"] == 0
+        assert ok(
+            change(
+                call_path + "/review",
+                {"usefulness": True, "reason": "Reproducible"},
+                token=token,
+            )
+        )["usefulness"]
+
+        job = change(
+            "/call/ibm.quantum.run",
+            {
+                "qubits": 2,
+                "gates": ["h 0", "cx 0 1"],
+                "shots": 256,
+                "execute_live": True,
+            },
+            token=token,
+            extra={"X-Toorus-Route-Max-Cost": "0"},
+        )
+        assert job.status_code == 202, job.text
+        poll_path = "/calls/" + job.json()["call_id"] + "/poll"
+        assert json.loads(job.headers["x-toorus-async"])["poll_url"] == poll_path
+        result = client.post(poll_path, headers=buyer)
+        assert ok(result)["simulated"] is True
+        assert result.headers["x-toorus-cost-micro"] == "0"
+
+        key = ok(
+            change(
+                "/secrets",
+                {"name": "fixture", "value": "fixture-key", "kind": "bearer"},
+                token=token,
+            )
+        )
+        assert ok(client.get("/secrets", headers=buyer)) == [key]
+        with app.state.db.read() as conn:
+            assert (
+                b"fixture-key"
+                not in conn.execute("SELECT ciphertext FROM secrets").fetchone()[0]
+            )
+        binding = ok(
+            change(
+                "/tools",
+                {
+                    "endpoint_id": "facility_registry.search",
+                    "secret_id": key["secret_id"],
+                },
+                token=token,
+            )
+        )
+        assert (
+            ok(client.get("/tools", headers=buyer))[0]["tool_id"] == binding["tool_id"]
+        )
+        assert ok(change("/secrets/" + key["secret_id"], token=token, method="DELETE"))[
+            "deleted"
+        ]
+        assert (
+            ok(client.get("/secrets", headers=buyer))
+            == ok(client.get("/tools", headers=buyer))
+            == []
+        )
+
+        facilities = ok(
+            change(
+                "/call/" + search,
+                {
+                    "sources": ["labs", "stations", "ror"],
+                    "limit": 8,
+                    "ror_mode": "snapshot",
+                },
+                token=token,
+            )
+        )
+        lab = facilities["sources"]["labs"]["results"][0]
+        assert facilities["sources"]["labs"]["indexed"] == 4323
+        assert facilities["sources"]["stations"]["indexed"] == 44344
+        assert (
+            facilities["sources"]["stations"]["results"][0]["access"] == "archive_only"
+        )
+        assert facilities["sources"]["ror"]["snapshot_reported_total"] == 16325
+        request = {
+            "capability": "water chemistry",
+            "description": "Measure tap water pH",
+            "deliverables": "JSON",
+        }
+        stage = ok(
+            change(
+                "/call/toorus.facilities.rfq",
+                {
+                    "facility_ids": [lab["id"]],
+                    "request": request,
+                    "ror_mode": "snapshot",
+                },
+                token=token,
+            )
+        )
+        assert stage["execution_mode"] == "staged_rfq" and stage["submitted"] is False
+
+        rfq = ok(
+            change(
+                "/rfqs",
+                {"staged_call_id": stage["call_id"], "lab_email": "lab@example.test"},
+                token=token,
+            )
+        )
+        assert [row["rfq_id"] for row in ok(client.get("/rfqs", headers=buyer))] == [
+            rfq["rfq_id"]
+        ]
+        rfq_path = "/rfqs/" + rfq["rfq_id"]
+        detail = ok(client.get(rfq_path, headers=buyer))
+        assert detail["request"]["description"] == request["description"]
+        assert detail["quotes"] == []
+        assert detail["outbox"]["delivery_status"] == "queued_outbox"
+        assert "email" not in detail["outbox"]
+        magic = urlsplit(detail["outbox"]["magic_link"])
+        query = parse_qs(magic.query)
+        assert (magic.netloc, magic.path, query["rfq"]) == (
+            "toorus.test",
+            "/supplier",
+            [rfq["rfq_id"]],
+        )
+        supplier_token = query["token"][0]
+        supplier = credentials(supplier_token)
+        supplier_rfq = "/supplier/rfq/" + rfq["rfq_id"]
+        assert (
+            ok(client.get(supplier_rfq, headers=supplier))["request_hash"]
+            == rfq["request_hash"]
+        )
+        assert client.get("/supplier/api/rfqs", headers=supplier).status_code == 401
+
+        other = ok(change("/orgs", {"name": "Other Research"}))
+        assert (
+            client.get(rfq_path, headers=credentials(other["token"])).status_code == 404
+        )
+        agent_reader = ok(
+            change("/orgs/agents", {"allowed_tools": ["get_rfq"]}, token=token)
+        )
+        assert "outbox" not in ok(
+            client.get(rfq_path, headers=credentials(agent_reader["token"]))
+        )
+
+        quote = ok(
+            change(
+                supplier_rfq + "/quote",
+                {
+                    "request_hash": rfq["request_hash"],
+                    "price_micro": 300_000,
+                    "payout_micro": 0,
+                    "expires_at": int(time()) + 900,
+                    "sample_policy": "digital",
+                    "deliverables": {"format": "json"},
+                },
+                token=supplier_token,
+            )
+        )
+        assert (
+            ok(client.get(rfq_path, headers=buyer))["quotes"][0]["quote_id"]
+            == quote["quote_id"]
+        )
+        order = ok(
+            change(
+                "/quotes/" + quote["quote_id"] + "/accept",
+                {"max_total_micro": 300_000},
+                token=token,
+            )
+        )
+        order_path = "/orders/" + order["order_id"]
+        supplier_order = "/supplier/api" + order_path
+        assert (
+            ok(client.get("/orders", headers=buyer))[0]["order_id"] == order["order_id"]
+        )
+        for state in ("accepted", "running"):
+            ok(
+                change(
+                    supplier_order + "/state", {"state": state}, token=supplier_token
+                )
+            )
+
+        raw = b'{"ph":7}'
+        ok(
+            change(
+                supplier_order + "/deliver",
+                {
+                    "filename": "water.json",
+                    "data_base64": base64.b64encode(raw).decode(),
+                },
+                token=supplier_token,
+            )
+        )
+        assert ok(client.get(order_path, headers=buyer))["state"] == "settled"
+        artifact = ok(client.get(order_path + "/result", headers=buyer))["artifact"]
+        assert artifact["sha256"] == sha256(raw).hexdigest()
+        assert client.get(artifact["url"]).content == raw
+
+        wallet = ok(client.get("/wallet", headers=buyer))
+        assert wallet["available_micro"] == 1_700_000
+        assert wallet["spent_micro"] == 300_000
+        assert wallet["held_micro"] == 0
+        assert {"deposit", "hold", "debit"} <= {
+            entry["kind"] for entry in wallet["entries"]
+        }
+        assert all(
+            entry["ref"] == "signup"
+            for entry in ok(client.get("/wallet", headers=credentials(other["token"])))[
+                "entries"
+            ]
+        )
+        assert client.get("/wallet").status_code == 401
+        assert (
+            change(
+                "/topup",
+                {"amount_micro": 1_000_000, "return_to": "https://other.test"},
+                token=token,
+            ).status_code
+            == 422
+        )
+        assert (
+            ok(
+                change(
+                    "/topup",
+                    {"amount_micro": 1_000_000, "return_to": "/console"},
+                    token=token,
+                )
+            )["session_id"]
+            == "cs_test_console"
+        )
+        assert len(checkout_requests) == 1
+        assert (
+            checkout_requests[0]["success_url"]
+            == checkout_requests[0]["cancel_url"]
+            == [settings.public_origin + "/console"]
+        )
+
+        assert ok(
+            change("/orgs/agents/" + agent["token_id"], token=token, method="DELETE")
+        )["revoked"]
+        assert (
+            client.get("/orgs/me", headers=credentials(agent["token"])).status_code
+            == 401
+        )

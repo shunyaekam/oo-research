@@ -7,14 +7,28 @@ import io
 import json
 import math
 import os
+import re
+import smtplib
+import ssl
 import tempfile
+from email.message import EmailMessage
+from functools import partial
 from pathlib import Path
 from urllib.parse import urlencode
 
+import httpx
 import jsonschema
 
 from .campaigns import Campaigns
-from .config import EngineError, canonical, digest, integer, string, validate_schema
+from .config import (
+    EngineError,
+    canonical,
+    digest,
+    integer,
+    mailbox,
+    string,
+    validate_schema,
+)
 from .db import now, one, uid, unpack
 from .ledger import Ledger
 from .safety import SafetyGate
@@ -66,10 +80,158 @@ class Orders:
         self.root = db.settings.data_dir / "artifacts"
         self.root.mkdir(mode=0o700, exist_ok=True)
         self._key = db.settings.key("artifact-v1")
+        self._supplier_key = db.settings.key("supplier-rfq-v1")
 
-    def create_rfq(self, org_id, supplier_id, request):
+    def _supplier_signature(self, rfq_id, expires):
+        return hmac.digest(
+            self._supplier_key, canonical([rfq_id, expires]).encode(), "sha256"
+        ).hex()
+
+    def supplier_magic_link(self, rfq_id):
+        expires = now() + 7 * 86400
+        token = f"rfq1.{expires}.{self._supplier_signature(rfq_id, expires)}"
+        return (
+            self.db.settings.public_origin
+            + "/supplier?"
+            + urlencode({"rfq": rfq_id, "token": token})
+        )
+
+    def verify_supplier_token(self, rfq_id, token):
+        match = re.fullmatch(r"rfq1\.([1-9][0-9]{0,11})\.([0-9a-f]{64})", token)
+        if match:
+            expires = int(match[1])
+            if (
+                hmac.compare_digest(self._supplier_signature(rfq_id, expires), match[2])
+                and expires > now()
+            ):
+                return
+        raise EngineError(401, "invalid_supplier_link")
+
+    def _queue_email(self, c, rfq, recipient):
+        rid = rfq["rfq_id"]
+        request = rfq["request"]
+        link = self.supplier_magic_link(rid)
+        protocol = request.get("protocol") or request.get("description") or request
+        target = (
+            request.get("target_deliverable")
+            or request.get("deliverables")
+            or request.get("deliverable")
+        )
+
+        def display(value):
+            return (
+                value
+                if isinstance(value, str)
+                else json.dumps(value, indent=2, ensure_ascii=False)
+            )
+
+        email = {
+            "from": self.db.settings.mail_from,
+            "to": [recipient],
+            "subject": f"Lab quote requested for {rid}",
+            "text": (
+                f"Please review this lab request and submit a binding quote.\n\n"
+                f"Protocol\n{display(protocol)}\n\n"
+                f"Target deliverable\n{display(target or 'Please specify the deliverable in your quote.')}\n\n"
+                f"Specification SHA-256\n{rfq['request_hash']}\n\n"
+                f"Review the complete request and quote here:\n{link}\n\n"
+                "This private link grants access to this request and its order for seven days."
+            ),
+        }
+        c.execute(
+            """INSERT INTO outbound_emails(rfq_id,email_json,magic_link,delivery_status,created_at)
+               VALUES(?,?,?,'queued_outbox',?)""",
+            (rid, canonical(email), link, now()),
+        )
+        self.db.after_commit(partial(self.dispatch_email, rid))
+
+    def dispatch_email(self, rfq_id):
+        settings = self.db.settings
+        with self.db.transaction() as c:
+            row = unpack(
+                one(c, "SELECT * FROM outbound_emails WHERE rfq_id=?", (rfq_id,))
+            )
+            started = now()
+            interrupted = (
+                row["delivery_status"] == "sending"
+                and row["attempted_at"] < started - 600
+            )
+            if (
+                (row["delivery_status"] != "queued_outbox" and not interrupted)
+                or settings.billing_mode != "live"
+                or not (settings.resend_api_key or settings.smtp_host)
+            ):
+                return {"delivery_status": row["delivery_status"]}
+            c.execute(
+                "UPDATE outbound_emails SET delivery_status='sending',attempted_at=? WHERE rfq_id=?",
+                (started, rfq_id),
+            )
+        email = row["email"]
+        error = None
+        try:
+            if settings.resend_api_key:
+                response = httpx.post(
+                    "https://api.resend.com/emails",
+                    json=email,
+                    timeout=15,
+                    headers={
+                        "Authorization": f"Bearer {settings.resend_api_key}",
+                        "Idempotency-Key": rfq_id,
+                    },
+                )
+                response.raise_for_status()
+            else:
+                message = EmailMessage()
+                message["From"], message["To"], message["Subject"] = (
+                    email["from"],
+                    email["to"][0],
+                    email["subject"],
+                )
+                message.set_content(email["text"])
+                with smtplib.SMTP(
+                    settings.smtp_host, settings.smtp_port, timeout=15
+                ) as smtp:
+                    smtp.starttls(context=ssl.create_default_context())
+                    if settings.smtp_user:
+                        smtp.login(settings.smtp_user, settings.smtp_pass)
+                    smtp.send_message(message)
+            status = "sent"
+        except (httpx.HTTPError, OSError, smtplib.SMTPException) as exc:
+            status, error = "queued_outbox", type(exc).__name__
+        with self.db.transaction() as c:
+            c.execute(
+                "UPDATE outbound_emails SET delivery_status=?,last_error=? WHERE rfq_id=? AND attempted_at=?",
+                (status, error, rfq_id, started),
+            )
+        return {"delivery_status": status}
+
+    def create_rfq(self, org_id, supplier_id, request, lab_email=None):
         if not isinstance(request, dict) or not request:
             raise EngineError(422, "invalid_request")
+        if lab_email is not None:
+            if "lab_email" in request and request["lab_email"] != lab_email:
+                raise EngineError(422, "ambiguous_lab_email")
+            request = {**request, "lab_email": lab_email}
+        recipient = request.get("lab_email")
+        if recipient is not None:
+            mailbox(recipient, "lab_email")
+            if isinstance(supplier_id, list) and len(supplier_id) != 1:
+                raise EngineError(422, "ambiguous_lab_email")
+            if supplier_id is None:
+                with self.db.read() as c:
+                    matches = c.execute(
+                        "SELECT supplier_id FROM suppliers WHERE email=? AND supplier_id NOT GLOB 'mail_*' LIMIT 2",
+                        (recipient,),
+                    ).fetchall()
+                if len(matches) > 1:
+                    raise EngineError(422, "specify_supplier_id")
+                if matches:
+                    supplier_id = matches[0]["supplier_id"]
+        # A buyer can invite a mailbox, but cannot designate its owner as a
+        # representative of an unrelated registered supplier.
+        invitation = supplier_id is None and recipient is not None
+        if invitation:
+            supplier_id = "mail_" + digest(recipient)
         targets = supplier_id if isinstance(supplier_id, list) else [supplier_id]
         if (
             not targets
@@ -83,17 +245,25 @@ class Orders:
         group = uid("req")
         responses = []
         with self.db.transaction() as c:
+            if invitation:
+                # A mailbox invitation has no account-wide login or payout destination.
+                c.execute(
+                    """INSERT INTO suppliers(supplier_id,name,email,token_sha256,capabilities_json)
+                             VALUES(?,?,?,?,'[]') ON CONFLICT(supplier_id) DO NOTHING""",
+                    (supplier_id, recipient, recipient, "disabled:" + supplier_id),
+                )
             for scope, review in zip(scopes, reviews):
                 target = scope["supplier_id"]
                 supplier = unpack(
                     one(
                         c,
-                        "SELECT capabilities_json FROM suppliers WHERE supplier_id=? AND active=1",
+                        "SELECT capabilities_json,email FROM suppliers WHERE supplier_id=? AND active=1",
                         (target,),
                     )
                 )
                 if (
-                    request.get("capability")
+                    not target.startswith("mail_")
+                    and request.get("capability")
                     and request["capability"] not in supplier["capabilities"]
                 ):
                     raise EngineError(422, "incompatible_supplier")
@@ -113,6 +283,10 @@ class Orders:
                 responses.append(
                     unpack(one(c, "SELECT * FROM rfqs WHERE rfq_id=?", (rid,)))
                 )
+                if recipient and supplier["email"] != recipient:
+                    raise EngineError(422, "supplier_email_mismatch")
+                if supplier["email"] or recipient:
+                    self._queue_email(c, responses[-1], supplier["email"] or recipient)
         return (
             {"request_id": group, "rfqs": responses}
             if isinstance(supplier_id, list)

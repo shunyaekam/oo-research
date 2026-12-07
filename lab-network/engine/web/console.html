@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Customer console · Toorus</title>
+<link rel="stylesheet" href="/web/portal.css">
+<script type="module" src="/web/console.js"></script>
+</head>
+<body data-portal="console">
+<header>
+<a class="brand" href="https://research.shunyaekam.com/toorus/"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15">
+<ellipse cx="22" cy="22" rx="19" ry="15" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="17" ry="12.7" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="14.8" ry="10.2" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="12.2" ry="7.6" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="9.4" ry="5" transform="rotate(-27 22 22)"/>
+</svg> Toorus</a>
+<nav aria-label="Toorus portals"><a href="/console" aria-current="page">Console</a><a href="/supplier">Supplier</a></nav>
+</header>
+<main>
+<h1>Customer console</h1>
+<p class="lead">Run scientific endpoints, inspect evidence and request measurements from labs.</p>
+<noscript>Enable JavaScript to use the customer console.</noscript>
+<section id="sign-in" class="panel grid" aria-label="Account">
+<form id="login">
+<h2>Sign in</h2>
+<label>Email<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" maxlength="512" required></label>
+<button class="primary" type="submit">Sign in</button>
+</form>
+<form id="register">
+<h2>Create an organization</h2>
+<label>Organization name<input name="name" autocomplete="organization" maxlength="160" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+<label>Password (at least 12 characters)<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="512" required></label>
+<button type="submit">Create organization</button>
+</form>
+</section>
+<p id="status" class="status" role="status"></p>
+<div id="workspace" hidden>
+<div class="session-bar"><p id="session-label" class="muted"></p><div class="actions">
+<button id="refresh" type="button">Refresh account</button><button id="disconnect" type="button">Log out</button>
+</div></div>
+<nav class="actions console-nav" aria-label="Console sections">
+<a href="#workbench">Workbench</a><a href="#wallet">Wallet</a><a href="#fulfillment">Labs &amp; RFQs</a><a href="#agents">Agent setup</a><a href="#vault">Key vault</a>
+</nav>
+<section id="workbench" class="panel" aria-labelledby="workbench-title">
+<h2 id="workbench-title">Science workbench</h2>
+<p class="muted">Catalog badges describe provider access. Check the response for provenance, fixture data or validation-only results.</p>
+<div class="console-workbench">
+<div>
+<form id="catalog">
+<label>Search endpoints<input type="search" name="query" maxlength="200" placeholder="Endpoint ID, instrument or capability"></label>
+<button type="submit">Search catalog</button>
+</form>
+<p id="catalog-summary" class="status" role="status"></p>
+<div id="catalog-results" class="console-results" aria-label="Matching endpoints"></div>
+<div class="actions console-controls">
+<button id="catalog-prev" type="button" disabled>Previous page</button>
+<button id="catalog-next" type="button" disabled>Next page</button>
+</div>
+</div>
+<div class="console-card">
+<h3 id="runner-title" tabindex="-1">Endpoint runner</h3>
+<p id="endpoint-summary" class="muted">Choose an endpoint to load its input schema.</p>
+<div id="endpoint-details" hidden>
+<details><summary>Input schema</summary><pre id="input-schema"></pre></details>
+<form id="run">
+<label>Request body (JSON)<textarea class="code-input" name="params" rows="8" spellcheck="false" required>{}</textarea></label>
+<label>Maximum Toorus charge in USD<input name="cap" type="number" min="0" max="1000000000" step=".000001" value="0" required></label>
+<p class="muted">BYOK providers may bill your own account.</p>
+<button class="primary" type="submit">Run endpoint</button>
+</form>
+<a id="endpoint-rfq" href="#fulfillment" hidden>Request a lab quote</a>
+</div>
+<p id="run-status" class="status" role="status"></p>
+<div id="call-result" hidden>
+<dl id="call-receipt" class="amounts"></dl>
+<details open><summary>Response JSON</summary><pre id="response-json"></pre></details>
+<form id="review" hidden>
+<label>Was this result useful?<select name="usefulness"><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label>Review note (optional)<input name="reason" maxlength="4096"></label>
+<button type="submit">Submit review</button>
+</form>
+</div>
+</div>
+</div>
+<details class="console-history"><summary>Recent calls and pending jobs</summary><div id="calls"></div></details>
+</section>
+<section id="wallet" class="panel" aria-labelledby="wallet-title">
+<h2 id="wallet-title">Wallet &amp; billing</h2>
+<dl class="amounts" id="balance">
+<div><dt>Available</dt><dd data-balance="available_micro">—</dd></div>
+<div><dt>Held</dt><dd data-balance="held_micro">—</dd></div>
+<div><dt>Spent</dt><dd data-balance="spent_micro">—</dd></div>
+<div><dt>Deposited</dt><dd data-balance="deposited_micro">—</dd></div>
+</dl>
+<div class="grid">
+<div>
+<form id="topup">
+<label>Top up in USD<input name="amount" type="number" min=".50" max="999999.99" step=".01" value="10" required></label>
+<button class="primary" type="submit">Open Stripe Checkout</button>
+</form>
+<a id="checkout" class="button" hidden>Continue to Stripe</a>
+<p id="funding-status" class="status" role="status"></p>
+</div>
+<div><h3>Recent ledger entries</h3><div id="ledger"></div></div>
+</div>
+</section>
+<section id="fulfillment" class="panel" aria-labelledby="fulfillment-title">
+<h2 id="fulfillment-title">Labs &amp; RFQs</h2>
+<p class="muted">Search 4,323 bundled lab records, 44,344 NOAA stations and ROR, which reported 16,325 facilities. The offline ROR bundle includes 439 records.</p>
+<div class="grid">
+<div>
+<h3>Find facilities</h3>
+<form id="facility-search">
+<label>Search facilities<input name="query" type="search" maxlength="160" placeholder="Name, location or capability"></label>
+<label>Source<select name="source"><option value="">All sources</option><option value="labs">Bundled labs</option><option value="stations">NOAA stations</option><option value="ror">ROR facilities</option></select></label>
+<label class="check"><input name="snapshot" type="checkbox"> Use bundled ROR snapshot</label>
+<button type="submit">Search facilities</button>
+</form>
+<p id="facility-status" class="status" role="status"></p>
+<div id="facilities" class="console-results"></div>
+</div>
+<div class="console-card">
+<h3>Request a quote</h3>
+<p class="muted">Send to verified Toorus supplier IDs or invite a lab by email. Select facility records to stage a request first.</p>
+<div id="facility-selection"></div>
+<form id="rfq">
+<label>Capability<input name="capability" maxlength="200" required placeholder="e.g. water chemistry"></label>
+<label>Protocol or measurement description<textarea name="description" maxlength="8000" required></textarea></label>
+<label>Sample (optional)<input name="sample" maxlength="4000"></label>
+<label>Deliverables (optional)<input name="deliverables" maxlength="4000"></label>
+<label>Timeline (optional)<input name="timeline" maxlength="1000"></label>
+<label>Supplier IDs (comma or line separated)<textarea name="suppliers" placeholder="Verified Toorus supplier IDs"></textarea></label>
+<label>Lab email (optional)<input name="lab_email" type="email" maxlength="254"></label>
+<div class="actions">
+<button id="stage-rfq" type="submit" value="stage" disabled>Stage RFQ</button>
+<button id="send-rfq" class="primary" type="submit" value="send">Send RFQ</button>
+</div>
+</form>
+<p id="rfq-status" class="status" role="status"></p>
+<div id="staged-rfq"></div>
+</div>
+</div>
+<div class="grid console-history">
+<div><h3>RFQs &amp; supplier quotes</h3><div id="rfqs"></div></div>
+<div><h3>Orders &amp; evidence</h3><div id="orders"></div></div>
+</div>
+</section>
+<div class="grid">
+<section id="agents" class="panel" aria-labelledby="agents-title">
+<h2 id="agents-title">Account &amp; agent setup</h2>
+<form id="mint">
+<label>Allowed endpoint or operation IDs<textarea name="tools" placeholder="toorus.data.search, balance" required></textarea></label>
+<label>Daily cap in USD<input type="number" name="daily" min="0" max="1000000000" step=".000001" placeholder="Optional"></label>
+<label>Per-order cap in USD<input type="number" name="per_order" min="0" max="1000000000" step=".000001" placeholder="Optional"></label>
+<button class="primary" type="submit">Create agent token</button>
+</form>
+<div id="issued" class="receipt" hidden>
+<p>Copy these credentials now. Toorus shows the token only at creation.</p>
+<label>Agent token<input id="agent-token" readonly autocomplete="off"></label>
+<button type="button" id="copy-token">Copy token</button>
+<label>MCP client<select id="mcp-client"><option value="claude">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option></select></label>
+<label id="mcp-label" for="mcp-config">MCP server config</label>
+<textarea id="mcp-config" class="code-input" rows="8" spellcheck="false" readonly></textarea>
+<button type="button" id="copy-mcp">Copy MCP config</button>
+<label>Toorus CLI setup<textarea id="cli-setup" class="code-input" rows="4" spellcheck="false" readonly></textarea></label>
+<div class="actions"><button type="button" id="copy-cli">Copy CLI setup</button><button type="button" id="hide-issued">Clear issued credentials</button></div>
+</div>
+<div id="agent-list"></div>
+</section>
+<section id="vault" class="panel" aria-labelledby="vault-title">
+<h2 id="vault-title">BYOK key vault</h2>
+<p class="muted">Provider credentials are encrypted at rest. Bind a saved key to an endpoint to use it in the runner.</p>
+<form id="secret">
+<label>Key name<input name="name" maxlength="128" required></label>
+<label>Type<select name="kind"><option value="bearer">Bearer</option><option value="oauth">OAuth</option><option value="env">Environment value</option><option value="secret_file">Secret file contents</option></select></label>
+<label id="secret-key-label">Provider key<input type="password" name="key" autocomplete="off" maxlength="65536" required></label>
+<label id="secret-file-label" hidden>Secret file contents<textarea class="code-input" name="file" rows="3" autocomplete="off" spellcheck="false" maxlength="65536" disabled></textarea></label>
+<button type="submit">Save encrypted key</button>
+</form>
+<div id="secrets"></div>
+<form id="binding">
+<label>Endpoint ID<input name="endpoint" maxlength="200" required></label>
+<label>Saved key<select name="secret" required></select></label>
+<button type="submit">Bind key</button>
+</form>
+<div id="bindings"></div>
+</section>
+</div>
+</div>
+</main>
+</body>
+</html>

@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import secrets
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -38,6 +39,17 @@ def canonical(value):
         allow_nan=False,
         ensure_ascii=False,
     )
+
+
+def mailbox(value, field_name):
+    """Accept one bare mailbox, never a display name or an address list."""
+    if not re.fullmatch(
+        r"[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*"
+        r"@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+",
+        string(value, field_name, 254),
+    ):
+        raise EngineError(422, "invalid_email", field=field_name)
+    return value
 
 
 def validate_schema(schema):
@@ -79,6 +91,12 @@ class Settings:
     signup_credit_micro: int = 0
     x402_topup_url: str = ""
     mpp_topup_url: str = ""
+    resend_api_key: str = field(default="", repr=False)
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_pass: str = field(default="", repr=False)
+    mail_from: str = "rfq@toorus.shunyaekam.com"
 
     @classmethod
     def from_env(cls):
@@ -88,7 +106,8 @@ class Settings:
             if value is not None:
                 values[name] = (
                     int(value)
-                    if name in {"port", "self_serve_limit", "signup_credit_micro"}
+                    if name
+                    in {"port", "smtp_port", "self_serve_limit", "signup_credit_micro"}
                     else value
                 )
         return cls(**values)
@@ -131,6 +150,8 @@ class Settings:
         integer(self.self_serve_limit, "self_serve_limit")
         integer(self.signup_credit_micro, "signup_credit_micro")
         integer(self.port, "port", 1, 65535)
+        integer(self.smtp_port, "smtp_port", 1, 65535)
+        mailbox(self.mail_from, "mail_from")
         self.data_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
 
     def key(self, purpose):

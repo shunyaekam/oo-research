@@ -145,7 +145,7 @@ The largest 90th–10th percentile spread among named electrode families with at
 - Paper-median p = 0.924746. [Original paper](https://doi.org/10.1002/eem2.12412)
 - Paper-median p = 1.87068. [Original paper](https://doi.org/10.1016/j.jpowsour.2020.229253)
 
-The local test supplier received RFQ rfq_ff90b73d0ce64037bc45c8c8e283129d for LiCoO2 versus Li, 3.0–4.2 V, C/2 in both directions, 25 ± 0.5 °C and 500 scored cycles. Three independent labs would receive the same lots and run six cells per electrolyte arm. No external supplier received an order and no new cells have been measured.
+The local test supplier received RFQ rfq_c744de24fe16432ab8c10f53498c10bd for LiCoO2 versus Li, 3.0–4.2 V, C/2 in both directions, 25 ± 0.5 °C and 500 scored cycles. Three independent labs would receive the same lots and run six cells per electrolyte arm. No external supplier received an order and no new cells have been measured.
 
 ## Sources and replay
 

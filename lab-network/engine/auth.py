@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-from .config import EngineError, canonical, integer, string
+from .config import EngineError, canonical, integer, mailbox, string
 from .db import now, one, uid
 
 
@@ -164,7 +164,7 @@ class Auth:
             raise EngineError(401, "unauthorized")
         return row[0]
 
-    def add_supplier(self, name, capabilities, stripe_account=None):
+    def add_supplier(self, name, capabilities, stripe_account=None, email=None):
         if not isinstance(capabilities, list) or not all(
             isinstance(x, str) and x for x in capabilities
         ):
@@ -176,13 +176,15 @@ class Auth:
         supplier, token = uid("sup"), secrets.token_urlsafe(32)
         with self.db.transaction() as c:
             c.execute(
-                "INSERT INTO suppliers VALUES(?,?,?,?,?,1)",
+                """INSERT INTO suppliers(supplier_id,name,token_sha256,stripe_account,capabilities_json,email)
+                   VALUES(?,?,?,?,?,?)""",
                 (
                     supplier,
                     string(name, "name", 160),
                     _hash(token),
                     stripe_account,
                     canonical(capabilities),
+                    mailbox(email, "email") if email is not None else None,
                 ),
             )
         return {"supplier_id": supplier, "token": token}

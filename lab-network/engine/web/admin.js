@@ -159,7 +159,7 @@ submit(byId('onboard'), async fields => {
   const capabilities = splitList(fields.get('capabilities'));
   if (!capabilities.length) throw new Error('Enter at least one lab capability.');
   const result = await post('suppliers', {
-    name: fields.get('name').trim(), capabilities, stripe_account: stripe
+    name: fields.get('name').trim(), capabilities, stripe_account: stripe, email: fields.get('email').trim() || null
   });
   byId('supplier-account').textContent = result.supplier_id + ' · Stripe Connect ' +
     (result.stripe_account ?? stripe ?? 'unconfigured');

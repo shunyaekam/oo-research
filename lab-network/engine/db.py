@@ -119,8 +119,14 @@ class Database:
                     "INSERT INTO settings VALUES('billing_mode',?)",
                     (settings.billing_mode,),
                 )
-                c.execute("PRAGMA user_version=1")
-            elif version != 1:
+            if version in (0, 1):
+                c.execute("ALTER TABLE suppliers ADD COLUMN email TEXT")
+                c.execute("""CREATE TABLE outbound_emails(
+                    rfq_id TEXT PRIMARY KEY REFERENCES rfqs, email_json TEXT NOT NULL,
+                    magic_link TEXT NOT NULL, delivery_status TEXT NOT NULL,
+                    created_at INTEGER NOT NULL, attempted_at INTEGER, last_error TEXT)""")
+                c.execute("PRAGMA user_version=2")
+            elif version != 2:
                 raise RuntimeError("Unsupported Toorus schema version")
             if (
                 c.execute(
@@ -144,10 +150,12 @@ class Database:
         existing = getattr(self.local, "conn", None)
         if existing is not None:
             savepoint = uid("sp")
+            marker = len(self.local.after_commit)
             existing.execute(f"SAVEPOINT {savepoint}")
             try:
                 yield existing
             except BaseException:
+                del self.local.after_commit[marker:]
                 existing.execute(f"ROLLBACK TO {savepoint}")
                 raise
             finally:
@@ -156,11 +164,19 @@ class Database:
         with closing(self._connect()) as conn:
             conn.execute("BEGIN IMMEDIATE")
             self.local.conn = conn
+            callbacks = self.local.after_commit = []
             try:
                 yield conn
                 conn.commit()
             finally:
                 self.local.conn = None
+                self.local.after_commit = None
+        for callback in callbacks:
+            callback()
+
+    def after_commit(self, callback):
+        """Schedule external I/O only if the enclosing mutation commits."""
+        self.local.after_commit.append(callback)
 
     @contextmanager
     def read(self):

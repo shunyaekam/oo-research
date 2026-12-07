@@ -370,11 +370,13 @@ def _parser():
         "create",
         "POST",
         "/rfqs",
-        fields=("supplier_id",),
+        fields=("supplier_id", "lab_email"),
         data="request",
         keyed=True,
     )
-    create.add_argument("--supplier", dest="supplier_id", required=True)
+    recipient = create.add_mutually_exclusive_group(required=True)
+    recipient.add_argument("--supplier", dest="supplier_id")
+    recipient.add_argument("--lab-email", help="Invite a lab to quote by email")
     _add_route(rfq, "ls", "GET", "/rfqs")
     order = _group(commands, "order")
     accept = _add_route(
