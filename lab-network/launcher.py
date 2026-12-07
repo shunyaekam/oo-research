@@ -2,10 +2,10 @@
 
 import argparse
 import asyncio
-from hashlib import sha256
 import json
-from pathlib import Path
 import sys
+from hashlib import sha256
+from pathlib import Path
 
 
 def _path():
@@ -46,18 +46,25 @@ async def execute(ns):
         result = await run(ns.action, args, ns.select)
         if not ns.problem:
             return result
-        checkpoint = dict(
-            v=1,
-            problem=ns.problem,
-            operation=ns.action,
-            args=args,
-            select=ns.select,
-            result=result,
-        )
+        checkpoint = {
+            "v": 1,
+            "problem": ns.problem,
+            "operation": ns.action,
+            "args": args,
+            "select": ns.select,
+            "result": result,
+        }
     return {**checkpoint, "digest": digest(checkpoint)}
 
 
 def main():
+    if __package__:
+        from .engine import cli
+    else:
+        from engine import cli
+    if cli.is_platform_command(sys.argv[1:]):
+        return cli.main(sys.argv[1:])
+
     if sys.argv[1:2] == ["problems"]:
         from .measured_problem import main as problems
 
@@ -74,7 +81,13 @@ def main():
             sys.exit(1)
         return
     parser = argparse.ArgumentParser(
-        prog="toorus", description="Read scientific evidence and plan a measurement."
+        prog="toorus",
+        description=(
+            "Toorus Physical Reality Execution Layer CLI. "
+            "Platform commands: login, catalog, call, balance, topup, org, secret, tool, "
+            "plan, campaign, rfq, order, slots, audit, review, feedback, serve, mcp. "
+            "Legacy local commands: start, list, describe, resume, problems, check, quantum-check."
+        ),
     )
     parser.add_argument(
         "action",
@@ -103,9 +116,17 @@ def main():
         print(
             json.dumps(asyncio.run(execute(ns)), separators=(",", ":"), allow_nan=False)
         )
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         print(json.dumps({"error": str(exc)}), file=sys.stderr)
         sys.exit(1)
+
+
+def server():
+    if __package__:
+        from .engine.server import serve
+    else:
+        from engine.server import serve
+    serve()
 
 
 def full():
@@ -122,13 +143,11 @@ def quantum():
     server.run()
 
 
-
 def operator_wallet():
     _path()
     from quantum_http import serve
 
     serve()
-
 
 
 def research_wallet():

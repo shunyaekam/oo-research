@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Toorus · Measurements for science agents</title>
+<title>Toorus 0.3.0 · Measurements for science agents</title>
 <meta name="description" content="Give your agent one link to find physical measurements, check a result and plan a new experiment within budget.">
 <meta property="og:title" content="Toorus · Give your agent real measurements">
 <meta property="og:description" content="Bring a question. Your agent returns the reading, the source and a check you can repeat.">
@@ -22,18 +22,31 @@
 <body class="storefront">
 <header class="lab-header">
 <a class="lab-mark" href="../" aria-label="oo research home"><img src="../site/assets/torus.png" width="42" height="42" alt=""></a>
-<nav aria-label="Toorus"><a href="coverage.html">Coverage</a><a href="pricing.html">Pricing</a></nav>
+<nav aria-label="Toorus"><a href="coverage.html">Coverage</a><a href="pricing.html" data-store-page>Pricing</a></nav>
 </header>
 <main id="discoveries">
 <section class="result product-result" aria-labelledby="title">
 <div class="description">
-<p class="field">Toorus · Research tools</p>
-<h1 id="title">Give your agent real measurements.</h1>
-<p class="claim">Give it a question. It can read a public dataset, check a measurement and show you the source. Public searches are free.</p>
-<div class="handoff"><p class="field">Paste this into your agent</p>
+<p class="field">Toorus 0.3.0 · Research tools</p>
+<h1 id="title">One key for physical reality.</h1>
+<p class="claim">Give your agent real measurements, labs, and verified evidence.</p>
+<div class="handoff">
+<div class="paper-links" role="tablist" aria-label="Connect your agent" id="connection-tabs" hidden>
+<button class="record" type="button" role="tab" id="tab-mcp" aria-controls="connection" aria-selected="false" tabindex="-1" data-tab="mcp">Claude / ChatGPT</button>
+<button class="record" type="button" role="tab" id="tab-install" aria-controls="connection" aria-selected="false" tabindex="-1" data-tab="install">Coding Agent</button>
+<button class="record" type="button" role="tab" id="tab-prompt" aria-controls="connection" aria-selected="true" data-tab="prompt">Prompt</button>
+</div>
+<div id="connection">
 <code id="instruction" tabindex="0">Read https://research.shunyaekam.com/toorus/start.txt and find real measurements for my question. Return the values and their sources.</code>
-<div class="paper-links"><button hidden class="source" type="button" id="copy">Copy instruction</button><a class="record" href="https://research.shunyaekam.com/toorus/start.txt" id="agent-link">Open agent instructions</a></div></div>
+<div class="paper-links"><button hidden class="source" type="button" id="copy">Copy instruction</button><a class="record" href="https://research.shunyaekam.com/toorus/start.txt" id="agent-link">Open agent instructions</a></div>
 <p id="copy-status" class="feedback" role="status"></p>
+</div></div>
+<p class="feedback" data-host-mode>Public directory. Use a hosted Toorus address to connect MCP, open a wallet or search the live catalog.</p>
+<nav class="paper-links" aria-label="Hosted portals" data-host-links hidden>
+<a class="source" data-api-path="/pay" hidden>Open wallet</a>
+<a class="record" data-api-path="/supplier" hidden>Supplier portal</a>
+<a class="record" data-api-path="/admin" hidden>Operator portal</a>
+</nav>
 </div>
 <figure class="reading" aria-labelledby="summit-label">
 <div class="reading-caption"><p class="field" id="summit-label">Summit · Infrared surface temperature</p><output id="temperature" for="time-index">−14.06 °C</output></div>
@@ -42,7 +55,20 @@
 <figcaption>June 8, 2015 <a class="record" href="experiments/data-networks/arctic-receipt.json">Check the 10:00 reading</a></figcaption>
 </figure>
 </section>
-<section class="content-page lower" aria-labelledby="catalog"><h2 id="catalog">What can my agent search?</h2>
+<section class="content-page lower" aria-labelledby="findings">
+<h2 id="findings">What did Toorus 0.3.0 find?</h2>
+<details>
+<summary>Quantum thermalization and 12-qubit entanglement</summary>
+<p>Live runs on three 156-qubit IBM Heron processors (<code>ibm_kingston</code>, <code>ibm_fez</code>, and <code>ibm_marrakesh</code>) verified 12-qubit entanglement on all three. The tested thermalization circuits fell below the pure-state Haar bound, consistent with nearly isotropic noise. The report records six IBM Quantum job IDs from the $0 Open Plan runs.</p>
+<a href="../lab-network/evidence/quantum-thermalization/REPORT.md">Read the quantum thermalization report</a>
+</details>
+<details>
+<summary>Battery capacity forecasts across 3,082 cycling curves</summary>
+<p>Across 990 DOIs, a square-root law forecast late capacity better than a linear law. A power law whose exponent was fitted using early cycles had the lowest median normalized forecast error.</p>
+<a href="../lab-network/evidence/battery-scaling/REPORT.md">Read the battery scaling report</a>
+</details>
+<h2 id="catalog">What can my agent search?</h2>
+<p>126 validated endpoints, including 30 routed <code>toorus.*</code> capabilities, span all six OECD research domains. The catalog covers 3,548 re3data.org repositories and 16,325 active ROR physical research facilities, with 439 facility records bundled for offline use and live ROR search.</p>
 <div class="catalog-links">
 <a href="labs.html?q=Jal+Jeevan+Mission"><strong>Physical testing labs</strong><span>2,883 drinking-water labs listed in India, with a test page for each</span></a>
 <a href="topics.html?kind=topics"><strong>Research datasets</strong><span>11,446,538 catalog records across 4,385 topics</span></a>
@@ -50,6 +76,17 @@
 <a href="topics.html?kind=indicators"><strong>Development indicators</strong><span>7,510,137 published annual values across 217 economies</span></a>
 <a href="topics.html?kind=repositories"><strong>Dataset repositories</strong><span>1,600 DataCite repository accounts with a checked dataset DOI</span></a>
 </div>
+<section class="directory" id="live-catalog" aria-labelledby="live-catalog-title" hidden>
+<h2 id="live-catalog-title">Search the live catalog</h2>
+<form id="catalog-search" method="get" target="_blank" rel="noopener">
+<label for="catalog-query">Measurement, instrument or dataset</label>
+<input id="catalog-query" name="query" type="search" placeholder="e.g. surface temperature">
+<div class="paper-links"><button class="source" type="submit">Search catalog</button>
+<a class="record" id="catalog-api" data-api-path="/catalog/search" hidden>Open catalog API ↗</a></div>
+</form>
+<p class="feedback" id="catalog-status" role="status"></p>
+<ul id="catalog-results"></ul>
+</section>
 <h2 id="evidence">What does an answer look like?</h2>
 <p>These four questions went to the same agent. Open one to see the measured value and the original source.</p>
 <div id="receipts"><details><summary>Earthquake magnitude · 7.8 moment magnitude</summary><p>Was the reviewed Pazarcik earthquake magnitude above 7.5? Yes.</p><a href="https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&amp;eventid=us6000jllz">Open the source data</a></details>
@@ -59,7 +96,7 @@
 <h2>How can I use it?</h2>
 <details><summary>Can I bring my own question?</summary><p>Yes. Give the link to the agent you already use, together with a question from a paper, a leaderboard or your own work. It can use a web link, a terminal command or MCP. <a href="start.txt">Open the agent instructions</a>.</p></details>
 <details><summary>Can my agent get a new measurement?</summary><p>It can read supported instruments and plan an experiment when archived data is insufficient. Physical samples require a supplier quote and confirmation. <a href="routes/experiment-verification.json">See the experiment routes</a>.</p></details>
-<details><summary>What does it cost?</summary><p>Public evidence and quote planning are free. For new lab work, your agent compares the supplier’s total price with your budget. A private operator wallet can pay for its connected services. <a href="pricing.html">See pricing and payment</a>.</p></details>
+<details><summary>What does it cost?</summary><p>Public evidence and quote planning are free. For new lab work, your agent compares the supplier’s total price with your budget. A hosted wallet can pay for its connected services. <a href="pricing.html" data-store-page>See pricing and payment</a>.</p></details>
 <div class="paper-links"><a class="record" href="coverage.html">Coverage by field</a><a class="record" href="data.html">Browse data sources</a><a class="record" href="labs.html?q=wet+lab">Browse wet labs</a></div>
 </section>
 </main>

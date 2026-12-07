@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Buyer wallet · Toorus</title>
+<link rel="stylesheet" href="/web/portal.css">
+<script type="module" src="/web/pay.js"></script>
+</head>
+<body data-portal="pay">
+<header>
+<a class="brand" href="https://research.shunyaekam.com/toorus/"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15">
+<ellipse cx="22" cy="22" rx="19" ry="15" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="17" ry="12.7" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="14.8" ry="10.2" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="12.2" ry="7.6" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="9.4" ry="5" transform="rotate(-27 22 22)"/>
+</svg> Toorus</a>
+<nav aria-label="Toorus portals"><a href="/pay" aria-current="page">Wallet</a> <a href="/supplier">Supplier</a> <a href="/admin">Operator</a></nav>
+</header>
+<main>
+<h1>Buyer wallet</h1>
+<p class="lead">Fund your account, connect an agent and review its activity.</p>
+<noscript>Enable JavaScript to use this portal.</noscript>
+<section id="sign-in" aria-label="Sign in" class="panel">
+<div class="grid">
+<form id="connect" autocomplete="off">
+<label>Buyer or agent token<input type="password" name="token" required></label>
+<button class="primary" type="submit">Sign in with token</button>
+</form>
+<form id="login">
+<label>Email<input type="email" name="email" autocomplete="username" required></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+<button type="submit">Sign in</button>
+</form>
+<form id="register">
+<label>Organization name<input name="name" maxlength="160" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Password (at least 12 characters)<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="512" required></label>
+<button type="submit">Create organization</button>
+</form>
+</div>
+</section>
+<p id="status" class="status" role="status"></p>
+<div id="workspace" hidden>
+<div class="session-bar"><p id="session-label" class="muted"></p><div class="actions">
+<button id="refresh" type="button">Refresh</button><button id="disconnect" type="button">Clear token and sign out</button>
+</div></div>
+<section class="panel" aria-labelledby="balance-title">
+<h2 id="balance-title">Wallet balance</h2>
+<dl class="amounts" id="balance">
+<div><dt>Available</dt><dd data-balance="available_micro">—</dd></div>
+<div><dt>Held</dt><dd data-balance="held_micro">—</dd></div>
+<div><dt>Spent</dt><dd data-balance="spent_micro">—</dd></div>
+<div><dt>Deposited</dt><dd data-balance="deposited_micro">—</dd></div>
+</dl>
+<p id="balance-scope" class="muted" hidden>This agent token cannot read the wallet balance.</p>
+<div data-human>
+<form id="topup">
+<label>Top up in USD<input name="amount" type="number" min=".50" max="999999.99" step=".01" required></label>
+<div class="actions" aria-label="Top-up presets">
+<button type="button" data-amount="10">$10</button><button type="button" data-amount="50">$50</button>
+<button type="button" data-amount="100">$100</button><button type="button" data-amount="500">$500</button>
+</div>
+<button class="primary" type="submit">Open Stripe Checkout</button>
+</form>
+<a id="checkout" target="_blank" rel="noopener noreferrer" hidden class="button">Open Checkout again ↗</a>
+<p id="funding-status" class="status" role="status"></p>
+</div>
+</section>
+<section class="panel" aria-labelledby="connect-title">
+<h2 id="connect-title">Connect an agent</h2>
+<p class="muted">Use a scoped token when you connect a client. For MCP, send it as a bearer credential.</p>
+<dl><dt>MCP URL</dt><dd><code id="mcp-url"></code></dd></dl>
+<button type="button" id="copy-mcp">Copy MCP URL</button>
+<dl><dt>CLI login</dt><dd><code id="cli-command"></code></dd></dl>
+<button type="button" id="copy-cli">Copy CLI command</button>
+</section>
+<div class="grid" data-human>
+<section class="panel" aria-labelledby="agent-title">
+<h2 id="agent-title">Scoped agent tokens</h2>
+<form id="mint">
+<label>Allowed tool IDs (comma or line separated)<textarea name="tools" placeholder="toorus.data.search" required></textarea></label>
+<label>Daily cap in USD<input type="number" name="daily" min="0" max="1000000000" step=".000001" placeholder="Optional"></label>
+<label>Per-order cap in USD<input type="number" name="per_order" min="0" max="1000000000" step=".000001" placeholder="Optional"></label>
+<button class="primary" type="submit">Mint agent token</button>
+</form>
+<div id="issued" class="receipt" hidden>
+<label>Copy this token now<input id="issued-token" readonly></label>
+<div class="actions"><button type="button" id="copy-issued">Copy token</button><button type="button" id="hide-issued">Hide token</button></div>
+</div>
+<div id="agents"></div>
+</section>
+<section class="panel" aria-labelledby="secrets-title">
+<h2 id="secrets-title">BYOK secrets &amp; tools</h2>
+<p class="muted">Enter a provider credential once. The list shows its name and type.</p>
+<form id="secret">
+<label>Secret name<input name="name" maxlength="128" required></label>
+<label>Type<select name="kind"><option value="bearer">Bearer</option><option value="oauth">OAuth</option><option value="env">Environment value</option><option value="secret_file">Secret file contents</option></select></label>
+<label>Secret value<input type="password" name="value" autocomplete="off" required></label>
+<button type="submit">Save secret</button>
+</form>
+<div id="secrets"></div>
+<form id="binding">
+<label>Endpoint ID<input name="endpoint" maxlength="200" required></label>
+<label>Secret<select name="secret" required></select></label>
+<label>Target endpoint ID (optional, for a private alias)<input name="target" maxlength="200"></label>
+<button type="submit">Bind secret to endpoint</button>
+</form>
+<div id="bindings"></div>
+</section>
+</div>
+<section class="panel" aria-labelledby="audit-title">
+<h2 id="audit-title">Recent calls &amp; orders</h2>
+<h3>Calls</h3><div id="calls"></div>
+<h3>Orders</h3><div id="orders"></div>
+</section>
+</div>
+</main>
+</body>
+</html>

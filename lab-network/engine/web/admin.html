@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Operator control room · Toorus</title>
+<link rel="stylesheet" href="/web/portal.css">
+<script type="module" src="/web/admin.js"></script>
+</head>
+<body data-portal="admin">
+<header>
+<a class="brand" href="https://research.shunyaekam.com/toorus/"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15">
+<ellipse cx="22" cy="22" rx="19" ry="15" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="17" ry="12.7" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="14.8" ry="10.2" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="12.2" ry="7.6" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="9.4" ry="5" transform="rotate(-27 22 22)"/>
+</svg> Toorus</a>
+<nav aria-label="Toorus portals"><a href="/pay">Wallet</a> <a href="/supplier">Supplier</a> <a href="/admin" aria-current="page">Operator</a></nav>
+</header>
+<main>
+<h1>Operator control room</h1>
+<p class="lead">Review screening decisions, recover stalled work and reconcile payments.</p>
+<noscript>Enable JavaScript to use this portal.</noscript>
+<section id="sign-in" aria-label="Sign in" class="panel">
+<form id="connect" autocomplete="off">
+<label>Admin token<input type="password" name="token" required></label>
+<button class="primary" type="submit">Sign in with token</button>
+</form>
+</section>
+<p id="status" class="status" role="status"></p>
+<div id="workspace" hidden>
+<div class="session-bar"><p id="session-label" class="muted"></p><div class="actions">
+<button id="refresh" type="button">Refresh</button><button id="disconnect" type="button">Clear token and sign out</button>
+</div></div>
+<section class="panel" aria-labelledby="health-title">
+<h2 id="health-title">Health &amp; metrics</h2><dl id="metrics" class="amounts"></dl>
+</section>
+<div class="grid">
+<section class="panel" aria-labelledby="safety-title">
+<h2 id="safety-title">Safety gate approval queue</h2><div id="safety"></div>
+</section>
+<section class="panel" aria-labelledby="onboarding-title">
+<h2 id="onboarding-title">Supplier onboarding</h2>
+<form id="onboard">
+<label>Lab name<input name="name" maxlength="160" required></label>
+<label>Capabilities (comma or line separated)<textarea name="capabilities" required></textarea></label>
+<label>Stripe Connect account ID (optional)<input name="stripe" placeholder="acct_…" pattern="acct_[A-Za-z0-9]+"></label>
+<button class="primary" type="submit">Create supplier</button>
+</form>
+<div class="receipt" id="supplier-issued" hidden>
+<p id="supplier-account"></p>
+<label>Copy this supplier bearer token now<input id="supplier-secret" readonly></label>
+<div class="actions"><button type="button" id="copy-supplier">Copy token</button><button type="button" id="hide-supplier">Hide token</button></div>
+</div>
+<div id="suppliers"></div>
+</section>
+<section class="panel" aria-labelledby="stalled-title">
+<h2 id="stalled-title">Orders &amp; stalled dispatch</h2><div id="admin-orders"></div>
+</section>
+<section class="panel" aria-labelledby="reconcile-title">
+<h2 id="reconcile-title">Call reconciliation</h2><div id="admin-calls"></div>
+</section>
+</div>
+<section class="panel" aria-labelledby="demand-title"><h2 id="demand-title">Catalog demand queue</h2><div id="demand"></div></section>
+<section class="panel" aria-labelledby="ledger-title"><h2 id="ledger-title">Ledger</h2><div id="ledger"></div></section>
+<section class="panel" aria-labelledby="payout-title"><h2 id="payout-title">Payout retries</h2><div id="payouts"></div></section>
+<template id="review-template">
+<form>
+<label>Decision reason<textarea name="reason" required></textarea></label>
+<div class="actions">
+<button class="primary" type="submit" value="approve">Approve</button><button class="danger" type="submit" value="deny">Deny</button>
+</div></form>
+</template>
+<template id="recover-template">
+<details><summary>Recover stalled dispatch</summary><form>
+<label>Verified outcome<select name="state" required><option value="" selected disabled>Choose outcome</option><option value="accepted">Supplier accepted</option><option value="failed">Dispatch failed</option></select></label>
+<label>Reason<textarea name="reason" required></textarea></label>
+<button type="submit">Record outcome</button></form></details>
+</template>
+<template id="refund-template">
+<details><summary>Refund disputed order</summary><form>
+<label>Refund in USD<input name="amount" type="number" min=".000001" step=".000001" required></label>
+<label>Reason<textarea name="reason" required></textarea></label>
+<button class="danger" type="submit">Issue refund</button></form></details>
+</template>
+<template id="reconcile-template">
+<details><summary>Record verified provider outcome</summary><form>
+<label>Adapter result JSON<textarea name="result" placeholder='{"state":"completed","payload":{},"cost_micro":0}' required></textarea></label>
+<p class="muted">Use completed with the verified payload, failed for a confirmed failure, or pending with a provider reference.</p>
+<label>Reason<textarea name="reason" required></textarea></label>
+<button type="submit">Reconcile call</button></form></details>
+</template>
+</div>
+</main>
+</body>
+</html>

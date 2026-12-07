@@ -1,0 +1,1246 @@
+"""Starlette REST and authenticated stateless Streamable HTTP MCP share one dispatcher."""
+
+import base64
+import hmac
+import inspect
+import json
+import re
+import sqlite3
+from contextlib import asynccontextmanager
+from contextvars import ContextVar
+from importlib import import_module
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import httpx
+import jsonschema
+import uvicorn
+from cryptography.fernet import Fernet
+from mcp.server.fastmcp import FastMCP
+from starlette.applications import Starlette
+from starlette.concurrency import run_in_threadpool
+from starlette.datastructures import Headers
+from starlette.responses import FileResponse, JSONResponse, Response
+from starlette.routing import Mount, Route
+from starlette.staticfiles import StaticFiles
+
+from .adapters import build_default_adapters
+from .auth import authorize
+from .browser import BrowserPolicy
+from .campaigns import Campaigns
+from .catalog import CallResponse, CatalogRegistry, ExecutionEngine
+from .config import EngineError, Settings, canonical, digest, string
+from .db import Database, now, one, unpack
+from .ledger import StripeClient
+from .market import Market
+from .orders import Orders
+from .planner import plan_measurement
+from .safety import SafetyGate
+
+
+def _credential(headers):
+    bearer = headers.get("authorization", "").split(" ", 1)
+    value = bearer[1] if len(bearer) == 2 and bearer[0].lower() == "bearer" else ""
+    token = headers.get("x-toorus-token", value)
+    if value and token != value:
+        raise EngineError(401, "ambiguous_credentials")
+    return token
+
+
+def _error(exc):
+    if isinstance(exc, EngineError):
+        headers = {"Cache-Control": "private, no-store"}
+        if exc.status == 401:
+            headers["WWW-Authenticate"] = "Bearer"
+        if exc.status == 402:
+            headers["Link"] = "<" + exc.body["topup_url"] + '>; rel="payment"'
+        return JSONResponse(exc.body, status_code=exc.status, headers=headers)
+    if isinstance(exc, sqlite3.IntegrityError):
+        return JSONResponse({"error": "resource_conflict"}, status_code=409)
+    return JSONResponse({"error": "invalid_request"}, status_code=422)
+
+
+def create_app(settings=None, adapters=None, stripe_client=None):
+    settings = settings or Settings.from_env()
+    db = Database(settings)
+    if adapters is None:
+        adapters = build_default_adapters(data_dir=settings.data_dir)
+    registry = CatalogRegistry(db, adapters)
+    engine = ExecutionEngine(db, registry)
+    auth = engine.auth
+    if isinstance(stripe_client, httpx.Client):
+        stripe = StripeClient(db, client=stripe_client)
+    elif isinstance(stripe_client, httpx.BaseTransport):
+        stripe = StripeClient(db, transport=stripe_client)
+    else:
+        stripe = stripe_client or StripeClient(db)
+    orders = Orders(db, stripe)
+    market = Market(db)
+    campaigns = Campaigns(db)
+    safety = SafetyGate(db)
+    envelope = Fernet(base64.urlsafe_b64encode(settings.key("mutation-replay-v1")))
+    # mcp context is populated by the authenticated ASGI boundary and inherited by worker threads.
+    headers_var = ContextVar("toorus_headers")
+    actor_var = ContextVar("toorus_actor")
+    routes = []
+    tools = {}
+    contracts = []
+
+    def org():
+        return actor_var.get().org_id
+
+    def token_id():
+        return actor_var.get().token_id
+
+    def rows(sql, args=()):
+        with db.read() as c:
+            return [unpack(r) for r in c.execute(sql, args)]
+
+    def remove(table, id_field, value):
+        with db.transaction() as c:
+            if not c.execute(
+                f"DELETE FROM {table} WHERE org_id=? AND {id_field}=?", (org(), value)
+            ).rowcount:
+                raise EngineError(404, "not_found")
+        return {"deleted": True}
+
+    def authenticate(role, h):
+        raw = _credential(h)
+        if role == "admin":
+            auth.admin(raw)
+            return "admin"
+        if role == "supplier":
+            return auth.supplier(raw)
+        if role == "public":
+            return None
+        p = auth.authenticate(raw)
+        if role == "human" and p.kind != "human":
+            raise EngineError(403, "human_token_required")
+        return p
+
+    def invoke(op, body, h, actor):
+        fn, role, mode, scope = op
+        body = dict(body)
+        key = body.pop("idempotency_key", None)
+        if key is not None:
+            if "idempotency-key" in h and h["idempotency-key"] != key:
+                raise EngineError(409, "idempotency_conflict")
+            h = {**h, "idempotency-key": key}
+        key = h.get("idempotency-key")
+        if mode in {"mutation", "external", "call"}:
+            string(key, "Idempotency-Key", 200)
+        try:
+            inspect.signature(fn).bind(**body)
+        except TypeError as exc:
+            raise EngineError(
+                422, "invalid_arguments", fields=list(inspect.signature(fn).parameters)
+            ) from exc
+        ht = headers_var.set(h)
+        at = actor_var.set(actor)
+        try:
+            if scope and role == "buyer":
+                with db.read() as c:
+                    authorize(c, org(), token_id(), scope)
+            if mode not in {"external", "mutation"}:
+                return fn(**body)
+            tenant = actor if isinstance(actor, str) or actor is None else actor.org_id
+            if role == "public":
+                if not body.get("password") and not re.fullmatch(
+                    r"[a-zA-Z0-9_-]{32,200}", key
+                ):
+                    raise EngineError(422, "use_random_registration_key")
+                key = digest(key)
+            # Include token identity so another token cannot replay a credential issuance.
+            namespace = canonical([role, tenant, getattr(actor, "token_id", None)])
+            request_hash = hmac.digest(
+                settings.key("request-signature"),
+                canonical([scope or fn.__name__, body]).encode(),
+                "sha256",
+            ).hex()
+            if mode == "external":
+                # Persist intent before I/O. Each external operation has its own stable
+                # provider/resource key, so a restart can resume without another charge.
+                with db.transaction() as c:
+                    old = c.execute(
+                        "SELECT * FROM mutations WHERE org_id=? AND key=?",
+                        (namespace, key),
+                    ).fetchone()
+                    if old:
+                        if old["request_hash"] != request_hash:
+                            raise EngineError(409, "idempotency_conflict")
+                        if old["result_json"]:
+                            return json.loads(
+                                envelope.decrypt(old["result_json"].encode())
+                            )
+                    else:
+                        c.execute(
+                            "INSERT INTO mutations VALUES(?,?,?,NULL)",
+                            (namespace, key, request_hash),
+                        )
+                result = fn(**body)
+                with db.transaction() as c:
+                    c.execute(
+                        "UPDATE mutations SET result_json=? WHERE org_id=? AND key=?",
+                        (
+                            envelope.encrypt(canonical(result).encode()).decode(),
+                            namespace,
+                            key,
+                        ),
+                    )
+                return result
+            with db.transaction() as c:
+                old = c.execute(
+                    "SELECT * FROM mutations WHERE org_id=? AND key=?", (namespace, key)
+                ).fetchone()
+                if old:
+                    if old["request_hash"] != request_hash:
+                        raise EngineError(409, "idempotency_conflict")
+                    if old["result_json"]:
+                        return json.loads(envelope.decrypt(old["result_json"].encode()))
+                else:
+                    c.execute(
+                        "INSERT INTO mutations VALUES(?,?,?,NULL)",
+                        (namespace, key, request_hash),
+                    )
+                try:
+                    result = fn(**body)
+                except EngineError as exc:
+                    if exc.body["error"].startswith("safety_"):
+                        # Commit the review while declining the mutation.
+                        return CallResponse(exc.body, exc.status, {})
+                    raise
+                encrypted = envelope.encrypt(canonical(result).encode()).decode()
+                c.execute(
+                    "UPDATE mutations SET result_json=? WHERE org_id=? AND key=?",
+                    (encrypted, namespace, key),
+                )
+                return result
+        finally:
+            actor_var.reset(at)
+            headers_var.reset(ht)
+
+    def endpoint(method, path, role, fn, mode="read", name=None, scope=None, mcp=False):
+        op = (
+            fn,
+            role,
+            mode,
+            scope
+            or (
+                name
+                if role == "buyer" and name not in {"call", "poll_call", "call_result"}
+                else None
+            ),
+        )
+        label = name or fn.__name__
+        if not op[3] and mode in {"mutation", "external"}:
+            op = (*op[:3], label)
+        parameters = []
+        for param in inspect.signature(fn).parameters.values():
+            required = param.default is inspect.Parameter.empty
+            field = {"name": param.name, "required": required}
+            if not required:
+                field["default"] = param.default
+            if param.annotation is not inspect.Parameter.empty:
+                field["type"] = inspect.formatannotation(param.annotation)
+            parameters.append(field)
+        contracts.append(
+            {
+                "method": method,
+                "path": path,
+                "role": role,
+                "operation": label,
+                "mcp": label if mcp else None,
+                "idempotency_key": mode in {"mutation", "external", "call"},
+                "parameters": parameters,
+            }
+        )
+
+        async def handler(request):
+            try:
+                h = dict(request.headers)
+                actor = await run_in_threadpool(authenticate, role, h)
+                body = {}
+                if method == "POST":
+                    payload = bytearray()
+                    limit = (
+                        45 * 1024 * 1024
+                        if path.endswith("/deliver")
+                        else 2 * 1024 * 1024
+                    )
+                    async for chunk in request.stream():
+                        if len(payload) + len(chunk) > limit:
+                            raise EngineError(413, "request_too_large")
+                        payload.extend(chunk)
+                    if payload:
+                        body = json.loads(payload)
+                else:
+                    body = dict(request.query_params)
+                    if label == "catalog_search":
+                        if "limit" in body:
+                            body["limit"] = int(body["limit"])
+                        if "filters" in body:
+                            body["filters"] = json.loads(body["filters"])
+                    elif label == "call" and set(body) == {"params"}:
+                        body = json.loads(body["params"])
+                if not isinstance(body, dict):
+                    raise EngineError(422, "expected_object")
+                if label == "call":
+                    body = {"params": body}
+                if body.keys() & request.path_params.keys():
+                    raise EngineError(422, "duplicate_path_parameter")
+                result = await run_in_threadpool(
+                    invoke, op, {**body, **request.path_params}, h, actor
+                )
+                if isinstance(result, CallResponse):
+                    if result.raw_body is not None:
+                        return Response(
+                            result.raw_body,
+                            media_type="application/json",
+                            status_code=result.status,
+                            headers={
+                                "Cache-Control": "private, no-store",
+                                **result.headers,
+                            },
+                        )
+                    return JSONResponse(
+                        result.payload,
+                        status_code=result.status,
+                        headers={
+                            "Cache-Control": "private, no-store",
+                            **result.headers,
+                        },
+                    )
+                return JSONResponse(
+                    result, headers={"Cache-Control": "private, no-store"}
+                )
+            except (
+                ValueError,
+                KeyError,
+                TypeError,
+                AttributeError,
+                sqlite3.IntegrityError,
+                jsonschema.ValidationError,
+                jsonschema.SchemaError,
+            ) as exc:
+                return _error(exc)
+
+        routes.append(Route(path, handler, methods=[method], name=label))
+
+        if mcp:
+
+            async def tool(**kwargs):
+                h = headers_var.get()
+                try:
+                    result = await run_in_threadpool(
+                        invoke, op, kwargs, h, authenticate(role, h)
+                    )
+                    if isinstance(result, CallResponse):
+                        return {
+                            "status": result.status,
+                            "headers": result.headers,
+                            "result": result.payload,
+                        }
+                    return result
+                except EngineError as exc:
+                    return {"status": exc.status, **exc.body}
+
+            sig = inspect.signature(fn)
+            params = list(sig.parameters.values())
+            if mode in {"mutation", "external", "call"}:
+                params.append(
+                    inspect.Parameter(
+                        "idempotency_key",
+                        inspect.Parameter.KEYWORD_ONLY,
+                        annotation=str | None,
+                        default=None,
+                    )
+                )
+            tool.__signature__ = sig.replace(parameters=params)
+            tool.__name__ = label
+            tool.__doc__ = fn.__doc__ or label.replace("_", " ")
+            tools[label] = tool
+
+    def catalog_org():
+        token = _credential(headers_var.get())
+        return auth.authenticate(token).org_id if token else None
+
+    def catalog_search(query: str = "", filters: dict | None = None, limit: int = 3):
+        return registry.search(query, filters, limit, catalog_org())
+
+    def call(endpoint_id: str, params: dict, headers: dict | None = None):
+        h = dict(headers_var.get())
+        for k, v in (headers or {}).items():
+            if k.lower() not in {
+                "x-toorus-route-max-cost",
+                "x-toorus-own-key-fallback",
+                "x-toorus-max-age",
+                "x-toorus-share-evidence",
+                "cache-control",
+                "x-toorus-campaign",
+            } or not isinstance(v, str):
+                raise EngineError(422, "invalid_call_header")
+            h[k.lower()] = v
+        return engine.call(org(), _credential(h), endpoint_id, params, h)
+
+    def balance():
+        return engine.ledger.balance(org())
+
+    def poll_call(call_id: str):
+        row = engine._read(org(), call_id)
+        with db.read() as c:
+            authorize(c, org(), token_id(), row["endpoint_id"])
+        return engine.poll_call(org(), call_id)
+
+    def request_quote(supplier_id: str | list[str], request: dict):
+        return orders.create_rfq(org(), supplier_id, request)
+
+    def place_order(
+        quote_id: str, max_total_micro: int, campaign_id: str | None = None
+    ):
+        return orders.place_order(
+            org(), quote_id, max_total_micro, token_id(), campaign_id
+        )
+
+    def get_order(order_id: str):
+        return orders.get_order(org(), order_id)
+
+    def cancel_order(order_id: str, reason: str):
+        return orders.cancel_order(org(), order_id, reason)
+
+    def get_result(order_id: str):
+        return orders.get_result(org(), order_id)
+
+    def advance_campaign(campaign_id: str, receipt_or_observation: dict):
+        return campaigns.advance_campaign(org(), campaign_id, receipt_or_observation)
+
+    def place_bid(
+        slot_id: str,
+        cap_micro: int,
+        pool_key: str | None = None,
+        allow_sharing: bool = False,
+        requirements: dict | None = None,
+    ):
+        return market.place_bid(
+            org(), slot_id, cap_micro, pool_key, allow_sharing, requirements, token_id()
+        )
+
+    def catalog_request(query: str, details: dict | str = ""):
+        return engine.request_catalog(org(), query, details)
+
+    def review(call_id: str, usefulness: bool, reason: str = ""):
+        return engine.submit_review(org(), call_id, usefulness, reason)
+
+    def feedback(category: str, message: str, call_ids: list[str] | None = None):
+        return engine.submit_feedback(org(), category, message, call_ids)
+
+    def catalog_get(endpoint_id: str):
+        return registry.get(endpoint_id, catalog_org())
+
+    def plan(
+        hypotheses: dict | list,
+        measurements: list,
+        decision_utilities: dict | None = None,
+        min_eig_bits: float = 1e-9,
+    ):
+        return plan_measurement(
+            hypotheses, measurements, decision_utilities, min_eig_bits
+        )
+
+    def agent_new(allowed_tools, daily_cap_micro=None, per_order_cap_micro=None):
+        return auth.mint_agent(
+            org(), allowed_tools, daily_cap_micro, per_order_cap_micro
+        )
+
+    def create_campaign(
+        source_problem,
+        hypotheses,
+        measurements,
+        budget_cap_micro,
+        max_runs,
+        stopping_rule=None,
+        require_fresh_replicate=False,
+        decision_utilities=None,
+        prior_observations=None,
+    ):
+        return campaigns.create_campaign(
+            org(),
+            source_problem,
+            hypotheses,
+            measurements,
+            budget_cap_micro,
+            max_runs,
+            stopping_rule,
+            require_fresh_replicate,
+            decision_utilities,
+            prior_observations,
+        )
+
+    def get_rfq(rfq_id):
+        with db.read() as c:
+            rfq = unpack(
+                one(
+                    c, "SELECT * FROM rfqs WHERE org_id=? AND rfq_id=?", (org(), rfq_id)
+                )
+            )
+            return {
+                **rfq,
+                "quotes": rows(
+                    "SELECT * FROM quotes WHERE rfq_id=? ORDER BY price_micro,quote_id",
+                    (rfq_id,),
+                ),
+            }
+
+    def submit_quote(
+        rfq_id,
+        request_hash,
+        price_micro,
+        payout_micro,
+        expires_at,
+        deliverables,
+        sample_policy,
+        terms=None,
+    ):
+        return orders.submit_quote(
+            actor_var.get(),
+            rfq_id,
+            request_hash,
+            price_micro,
+            payout_micro,
+            expires_at,
+            deliverables,
+            sample_policy,
+            **(terms or {}),
+        )
+
+    def deliver(order_id, filename, data_base64, metadata=None):
+        return orders.deliver_order(
+            actor_var.get(),
+            order_id,
+            base64.b64decode(data_base64, validate=True),
+            filename,
+            metadata,
+        )
+
+    def create_slot(
+        reserve_micro,
+        closes_at,
+        method,
+        allow_pooling=False,
+        sample_constraints=None,
+        rights=None,
+        start_at=None,
+        end_at=None,
+        sample_policy="digital",
+        deliverables=None,
+    ):
+        return market.create_slot(
+            actor_var.get(),
+            reserve_micro,
+            closes_at,
+            method,
+            allow_pooling,
+            sample_constraints,
+            rights,
+            start_at,
+            end_at,
+            sample_policy,
+            deliverables,
+        )
+
+    def bind_tool(endpoint_id, secret_id, target_endpoint_id=None):
+        entry = registry._entry(target_endpoint_id or endpoint_id)
+        if entry["kind"] == "routed" or entry["mode"] == "quote":
+            raise EngineError(422, "direct_adapter_required")
+        if target_endpoint_id and (
+            endpoint_id in registry.entries
+            or not re.fullmatch(r"[a-zA-Z0-9_.-]{1,200}", endpoint_id)
+        ):
+            raise EngineError(422, "invalid_private_endpoint")
+        return engine.vault.bind(org(), endpoint_id, secret_id, target_endpoint_id)
+
+    def call_record(call_id):
+        row = engine._read(org(), call_id)
+        with db.read() as c:
+            authorize(c, org(), token_id(), row["endpoint_id"])
+        return {
+            k: v
+            for k, v in row.items()
+            if k not in {"options", "request_hash", "idempotency_key"}
+        }
+
+    def list_calls():
+        if actor_var.get().kind == "agent":
+            return rows(
+                "SELECT call_id,endpoint_id,state,charged_micro,created_at FROM calls WHERE org_id=? AND token_id=? ORDER BY created_at DESC",
+                (org(), token_id()),
+            )
+        return rows(
+            "SELECT call_id,endpoint_id,state,charged_micro,created_at FROM calls WHERE org_id=? ORDER BY created_at DESC",
+            (org(),),
+        )
+
+    def buyer(method, path, fn, name, mode="read", mcp=False):
+        endpoint(method, path, "buyer", fn, mode, name, mcp=mcp)
+
+    endpoint(
+        "GET",
+        "/health",
+        "public",
+        lambda: {"status": "ok", "version": "0.3.0"},
+        name="health",
+    )
+    endpoint(
+        "GET",
+        "/metrics",
+        "admin",
+        lambda: {
+            "catalog_entries": len(registry.entries),
+            "calls": rows("SELECT state,count(*) AS count FROM calls GROUP BY state"),
+        },
+        name="metrics",
+    )
+    endpoint(
+        "GET",
+        "/catalog/search",
+        "public",
+        catalog_search,
+        name="catalog_search",
+        mcp=True,
+    )
+    endpoint(
+        "GET",
+        "/catalog/{endpoint_id:path}",
+        "public",
+        catalog_get,
+        name="catalog_get",
+        mcp=True,
+    )
+    buyer(
+        "POST",
+        "/catalog/requests",
+        catalog_request,
+        "catalog_request",
+        "mutation",
+        True,
+    )
+    buyer("POST", "/call/{endpoint_id:path}", call, "call", "call", True)
+    buyer("GET", "/call/{endpoint_id:path}", call, "call", "call")
+    # Reading or polling a call checks its underlying endpoint scope directly.
+    endpoint("GET", "/calls", "buyer", list_calls)
+    endpoint("GET", "/calls/{call_id}", "buyer", call_record)
+    endpoint(
+        "GET",
+        "/calls/{call_id}/result",
+        "buyer",
+        lambda call_id: engine._response(call_record(call_id), True),
+        name="call_result",
+    )
+    endpoint(
+        "POST", "/calls/{call_id}/poll", "buyer", poll_call, name="poll_call", mcp=True
+    )
+    buyer("POST", "/calls/{call_id}/review", review, "review", "mutation", True)
+    endpoint("POST", "/orgs", "public", auth.register, "mutation", "register")
+    endpoint("POST", "/login", "public", auth.login, "mutation", "login")
+    endpoint(
+        "GET",
+        "/orgs/me",
+        "buyer",
+        lambda: {"org_id": org(), "token_id": token_id(), "kind": actor_var.get().kind},
+        name="me",
+    )
+    endpoint("POST", "/orgs/agents", "human", agent_new, "mutation", "agent_new")
+    endpoint(
+        "GET",
+        "/orgs/agents",
+        "human",
+        lambda: rows(
+            "SELECT token_id,kind,allowed_tools_json,daily_cap_micro,per_order_cap_micro,revoked_at FROM tokens WHERE org_id=? AND kind='agent'",
+            (org(),),
+        ),
+        name="list_agents",
+    )
+    endpoint(
+        "DELETE",
+        "/orgs/agents/{token_id}",
+        "human",
+        lambda token_id: auth.revoke(org(), token_id),
+        "mutation",
+        "revoke_agent",
+    )
+    endpoint(
+        "POST",
+        "/orgs/agents/{token_id}/rotate",
+        "human",
+        lambda token_id: auth.rotate(org(), token_id),
+        "mutation",
+        "rotate_agent",
+    )
+    endpoint(
+        "POST",
+        "/secrets",
+        "human",
+        lambda name, value, kind="bearer": engine.vault.put(org(), name, value, kind),
+        "mutation",
+        "put_secret",
+    )
+    endpoint(
+        "GET",
+        "/secrets",
+        "human",
+        lambda: rows(
+            "SELECT secret_id,name,kind FROM secrets WHERE org_id=?", (org(),)
+        ),
+        name="list_secrets",
+    )
+    endpoint(
+        "DELETE",
+        "/secrets/{secret_id}",
+        "human",
+        lambda secret_id: remove("secrets", "secret_id", secret_id),
+        "mutation",
+        "delete_secret",
+    )
+    endpoint("POST", "/tools", "human", bind_tool, "mutation", "bind_tool")
+    endpoint(
+        "GET",
+        "/tools",
+        "human",
+        lambda: rows(
+            "SELECT t.*,a.target AS target_endpoint_id FROM org_tools t LEFT JOIN tool_aliases a USING(tool_id,org_id) WHERE t.org_id=?",
+            (org(),),
+        ),
+        name="list_tools",
+    )
+    endpoint(
+        "DELETE",
+        "/tools/{tool_id}",
+        "human",
+        lambda tool_id: remove("org_tools", "tool_id", tool_id),
+        "mutation",
+        "delete_tool",
+    )
+    buyer("GET", "/balance", balance, "balance", mcp=True)
+    endpoint(
+        "POST",
+        "/topup",
+        "human",
+        lambda amount_micro: stripe.checkout(
+            org(), amount_micro, headers_var.get()["idempotency-key"]
+        ),
+        "external",
+        "topup",
+    )
+    buyer("POST", "/plan", plan, "plan_measurement", mcp=True)
+    buyer("POST", "/campaigns", create_campaign, "create_campaign", "mutation")
+    buyer(
+        "GET",
+        "/campaigns",
+        lambda: rows(
+            "SELECT campaign_id,state,spent_micro FROM campaigns WHERE org_id=?",
+            (org(),),
+        ),
+        "list_campaigns",
+    )
+    buyer(
+        "GET",
+        "/campaigns/{campaign_id}",
+        lambda campaign_id: campaigns.get(org(), campaign_id),
+        "get_campaign",
+    )
+    buyer(
+        "POST",
+        "/campaigns/{campaign_id}/advance",
+        advance_campaign,
+        "advance_campaign",
+        "mutation",
+        True,
+    )
+    buyer("POST", "/rfqs", request_quote, "request_quote", "mutation", True)
+    buyer(
+        "GET",
+        "/rfqs",
+        lambda: rows("SELECT * FROM rfqs WHERE org_id=?", (org(),)),
+        "list_rfqs",
+    )
+    buyer("GET", "/rfqs/{rfq_id}", get_rfq, "get_rfq")
+    buyer(
+        "POST",
+        "/quotes/{quote_id}/accept",
+        place_order,
+        "place_order",
+        "mutation",
+        True,
+    )
+    buyer(
+        "GET",
+        "/orders",
+        lambda: rows("SELECT * FROM orders WHERE org_id=?", (org(),)),
+        "list_orders",
+    )
+    buyer("GET", "/orders/{order_id}", get_order, "get_order", mcp=True)
+    buyer(
+        "POST",
+        "/orders/{order_id}/cancel",
+        cancel_order,
+        "cancel_order",
+        "mutation",
+        True,
+    )
+    buyer(
+        "POST",
+        "/orders/{order_id}/dispute",
+        lambda order_id, reason: orders.dispute_order(org(), order_id, reason),
+        "dispute_order",
+        "mutation",
+    )
+    buyer("GET", "/orders/{order_id}/result", get_result, "get_result", mcp=True)
+    buyer("GET", "/slots", market.list_slots, "list_slots", mcp=True)
+    buyer("POST", "/slots/{slot_id}/bids", place_bid, "place_bid", "mutation", True)
+    buyer("POST", "/feedback", feedback, "feedback", "mutation", True)
+
+    def supplier(method, path, fn, name, mode="read"):
+        endpoint(method, "/supplier/api/" + path, "supplier", fn, mode, name)
+
+    supplier(
+        "GET",
+        "rfqs",
+        lambda: rows("SELECT * FROM rfqs WHERE supplier_id=?", (actor_var.get(),)),
+        "supplier_rfqs",
+    )
+    supplier("POST", "rfqs/{rfq_id}/quote", submit_quote, "submit_quote", "mutation")
+    supplier(
+        "GET",
+        "orders",
+        lambda: rows("SELECT * FROM orders WHERE supplier_id=?", (actor_var.get(),)),
+        "supplier_orders",
+    )
+    supplier(
+        "POST",
+        "orders/{order_id}/state",
+        lambda order_id, state, details=None: orders.advance_order_state(
+            actor_var.get(), order_id, state, details
+        ),
+        "advance_order_state",
+        "mutation",
+    )
+    supplier("POST", "orders/{order_id}/deliver", deliver, "deliver_order", "external")
+    supplier(
+        "POST",
+        "orders/{order_id}/decline",
+        lambda order_id, reason: orders.decline(actor_var.get(), order_id, reason),
+        "decline_order",
+        "mutation",
+    )
+    supplier("POST", "slots", create_slot, "create_slot", "mutation")
+    supplier(
+        "POST",
+        "slots/{slot_id}/clear",
+        lambda slot_id: market.clear_slot(actor_var.get(), slot_id),
+        "clear_slot",
+        "mutation",
+    )
+
+    def admin(method, path, fn, name, mode="read"):
+        endpoint(method, "/admin/api/" + path, "admin", fn, mode, name)
+
+    admin(
+        "GET",
+        "safety",
+        lambda: rows("SELECT * FROM safety_reviews ORDER BY created_at DESC"),
+        "safety_queue",
+    )
+    for verdict in ("approve", "deny"):
+
+        def decide(value):
+            return lambda review_id, reason: safety.decide(review_id, value, reason)
+
+        admin(
+            "POST",
+            "safety/{review_id}/" + verdict,
+            decide(verdict),
+            verdict,
+            "mutation",
+        )
+    admin(
+        "GET",
+        "orders",
+        lambda: rows(
+            "SELECT * FROM orders WHERE state IN ('dispatching','failed','disputed') ORDER BY created_at"
+        ),
+        "stalled_orders",
+    )
+    admin(
+        "POST",
+        "orders/{order_id}/refund",
+        orders.refund_order,
+        "refund_order",
+        "mutation",
+    )
+
+    def recover_order(order_id, state, reason, details=None):
+        with db.transaction() as c:
+            row = one(c, "SELECT supplier_id FROM orders WHERE order_id=?", (order_id,))
+            string(reason, "reason")
+            if state == "failed":
+                return orders.decline(
+                    row["supplier_id"], order_id, "Operator reconciliation: " + reason
+                )
+            return orders.advance_order_state(
+                row["supplier_id"],
+                order_id,
+                state,
+                {**(details or {}), "operator_reason": reason},
+            )
+
+    admin(
+        "POST", "orders/{order_id}/recover", recover_order, "recover_order", "mutation"
+    )
+    admin(
+        "GET",
+        "rfqs",
+        lambda: rows("SELECT * FROM rfqs ORDER BY rowid DESC"),
+        "admin_rfqs",
+    )
+    admin("POST", "suppliers", auth.add_supplier, "add_supplier", "mutation")
+    admin(
+        "GET",
+        "suppliers",
+        lambda: rows(
+            "SELECT supplier_id,name,capabilities_json,stripe_account,active FROM suppliers"
+        ),
+        "suppliers",
+    )
+    admin(
+        "GET",
+        "catalog-requests",
+        lambda: rows("SELECT * FROM catalog_requests"),
+        "catalog_requests",
+    )
+    admin(
+        "GET",
+        "ledger",
+        lambda: rows("SELECT * FROM ledger_entries ORDER BY entry_id DESC"),
+        "ledger_audit",
+    )
+    admin(
+        "GET",
+        "payouts",
+        lambda: rows("SELECT * FROM payouts ORDER BY rowid DESC"),
+        "payouts",
+    )
+    admin(
+        "GET",
+        "calls",
+        lambda: rows(
+            "SELECT call_id,org_id,endpoint_id,served_by,state,provider_ref,created_at FROM calls WHERE state='reconciliation' OR (state='running' AND created_at<?)",
+            (now() - 3600,),
+        ),
+        "stalled_calls",
+    )
+    admin(
+        "POST",
+        "calls/{call_id}/reconcile",
+        engine.reconcile,
+        "reconcile_call",
+        "mutation",
+    )
+    admin(
+        "GET",
+        "payout-batches",
+        lambda: rows("SELECT * FROM payout_batches ORDER BY started_at DESC"),
+        "payout_batches",
+    )
+    admin("POST", "payouts/{ref}/retry", stripe.transfer, "retry_payout", "external")
+    endpoint("GET", "/contracts", "public", lambda: contracts, name="contracts")
+
+    # Existing public discovery and evidence readers retain their original argument
+    # schemas. Physical/commercial operations must enter through an installed adapter.
+    legacy_readers = {
+        "provider_coverage",
+        "science_field_coverage",
+        "search_measurements",
+        "find_labs",
+        "search_facilities",
+        "get_lab",
+        "discover_instruments",
+        "directory_coverage",
+        "search_specimens",
+        "search_data_networks",
+        "search_research_topics",
+        "list_data_sources",
+        "topic_datasets",
+        "search_indicators",
+        "read_indicator",
+        "compare_specimen_quotes",
+        "allocate_lab_budget",
+        "plan_material_measurement",
+        "find_evidence",
+        "replay_reference_quantum",
+        "choose_measurement",
+        "interpret_measurement",
+        "check_paper_measurement",
+        "battery_lot_test",
+        "htem_sample",
+        "starrydata_curves",
+        "lco_public_frames",
+        "lco_public_frame",
+        "lco_public_related_frames",
+        "lco_public_thumbnails",
+        "check_water_level",
+        "latest_water_level",
+        "check_questions",
+        "list_research_services",
+        "list_stocked_optics",
+        "search_reference_structures",
+    }
+
+    legacy_routes = {}
+    for entry in registry.entries.values():
+        action = entry["metadata"].get("legacy_action")
+        if action:
+            if (
+                action in legacy_routes
+                or action in tools
+                or action in {"start", "list", "describe"}
+            ):
+                raise ValueError("Duplicate legacy action")
+            legacy_routes[action] = entry["id"]
+
+    def legacy_solver():
+        # The v0.2 launcher bootstraps its absolute sibling imports the same way.
+        import sys
+
+        exchange = str(Path(__file__).resolve().parents[1] / "exchange")
+        if exchange not in sys.path:
+            sys.path.insert(0, exchange)
+        if "." in __package__:
+            return import_module("..exchange.solver", __package__)
+        return import_module("exchange.solver")
+
+    async def run(
+        action: str = "start",
+        args: dict | None = None,
+        select: str = "",
+        reference: str | None = None,
+    ):
+        """Compact discovery and invocation. Select a dotted result field or echo a caller reference."""
+        args = args or {}
+        if action == "start":
+            result = {
+                **(await run_in_threadpool(legacy_solver)).START,
+                "actions": sorted(tools),
+                "catalog": "catalog_search",
+                "planner": "plan_measurement",
+            }
+        elif action == "list":
+            result = {
+                "actions": sorted(set(tools) | legacy_readers | set(legacy_routes))
+            }
+        elif action == "describe":
+            found = next(
+                (t for t in await api.list_tools() if t.name == args.get("name")), None
+            )
+            if args.get("name") in legacy_routes:
+                target = registry.get(legacy_routes[args["name"]])
+                result = {
+                    "name": args["name"],
+                    "input": target["input_schema"],
+                    "endpoint_id": target["id"],
+                }
+            elif found is None:
+                if args.get("name") not in legacy_readers:
+                    raise ValueError("Unknown action")
+                return await (await run_in_threadpool(legacy_solver)).run(
+                    action, args, select, reference
+                )
+            else:
+                result = {"name": found.name, "input": found.inputSchema}
+        elif action in legacy_routes:
+            params = dict(args)
+            key = params.pop("idempotency_key", None)
+            response = await tools["call"](
+                endpoint_id=legacy_routes[action], params=params, idempotency_key=key
+            )
+            result = response.get("result", response)
+        elif action in tools:
+            result = await tools[action](**args)
+        elif action in legacy_readers:
+            p = auth.authenticate(_credential(headers_var.get()))
+            with db.read() as c:
+                authorize(c, p.org_id, p.token_id, action)
+            safety.require(p.org_id, {"legacy_action": action, "params": args})
+            return await (await run_in_threadpool(legacy_solver)).run(
+                action, args, select, reference
+            )
+        else:
+            raise ValueError("Unknown action")
+        if select:
+            if not re.fullmatch(r"[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+){0,11}", select):
+                raise ValueError("Invalid field selection")
+            for part in select.split("."):
+                result = result[int(part)] if isinstance(result, list) else result[part]
+            result = {"value": result}
+        return (
+            {"reference": reference, "result": result}
+            if reference is not None
+            else result
+        )
+
+    def build_mcp():
+        api = FastMCP(
+            "toorus", stateless_http=True, json_response=True, streamable_http_path="/"
+        )
+        parts = urlsplit(settings.public_origin)
+        security = api.settings.transport_security
+        security.allowed_hosts.append(parts.netloc)
+        security.allowed_origins.append(settings.public_origin)
+        for name, handler in tools.items():
+            api.add_tool(handler, name=name, structured_output=False)
+        api.add_tool(run)
+        return api
+
+    api = build_mcp()
+    first_lifespan = True
+
+    async def protected_mcp(scope, receive, send):
+        h = dict(Headers(scope=scope))
+        try:
+            await run_in_threadpool(authenticate, "buyer", h)
+        except EngineError as exc:
+            return await _error(exc)(scope, receive, send)
+        transport = scope.get("state", {}).get("toorus_mcp_app")
+        if transport is None:
+            return await _error(EngineError(503, "mcp_lifespan_required"))(
+                scope, receive, send
+            )
+        marker = headers_var.set(h)
+        try:
+            await transport(scope, receive, send)
+        finally:
+            headers_var.reset(marker)
+
+    routes.append(Mount("/mcp", app=protected_mcp))
+
+    async def webhook(request):
+        try:
+            raw = bytearray()
+            async for chunk in request.stream():
+                if len(raw) + len(chunk) > 2 * 1024 * 1024:
+                    raise EngineError(413, "request_too_large")
+                raw.extend(chunk)
+            return JSONResponse(
+                await run_in_threadpool(
+                    stripe.webhook,
+                    bytes(raw),
+                    request.headers.get("stripe-signature", ""),
+                )
+            )
+        except (ValueError, TypeError, KeyError) as exc:
+            return _error(exc)
+
+    routes.append(Route("/stripe/webhook", webhook, methods=["POST"]))
+    contracts.append(
+        {
+            "method": "POST",
+            "path": "/stripe/webhook",
+            "role": "Stripe-Signature",
+            "operation": "webhook",
+            "body": "raw signed Stripe event JSON",
+        }
+    )
+
+    async def artifact(request):
+        try:
+            q = request.query_params
+            path, mime, name = await run_in_threadpool(
+                orders.download,
+                request.path_params["sha"],
+                q["org"],
+                q["order"],
+                int(q["expires"]),
+                q["signature"],
+            )
+            return FileResponse(
+                path,
+                media_type=mime,
+                filename=name,
+                headers={
+                    "Cache-Control": "private, no-store",
+                    "X-Content-Type-Options": "nosniff",
+                },
+            )
+        except (ValueError, KeyError) as exc:
+            return _error(exc)
+
+    routes.append(Route("/artifacts/{sha}", artifact))
+    contracts.append(
+        {
+            "method": "GET",
+            "path": "/artifacts/{sha}",
+            "role": "signed URL",
+            "operation": "download",
+            "query": ["org", "order", "expires", "signature"],
+        }
+    )
+    web = Path(__file__).with_name("web")
+    guides = ("start.txt", "llms.txt", "SKILL.md", "install.sh")
+
+    async def static(request):
+        name = request.url.path.lstrip("/")
+        if name in guides:
+            return FileResponse(
+                Path(__file__).with_name("guides") / name, media_type="text/plain"
+            )
+        return FileResponse(web / (name + ".html"))
+
+    for path in [*guides, "pay", "supplier", "admin"]:
+        routes.append(Route("/" + path, static))
+    if web.is_dir():
+        routes.append(Mount("/web", app=StaticFiles(directory=web)))
+        routes.append(Mount("/", app=StaticFiles(directory=web)))
+
+    @asynccontextmanager
+    async def lifespan(app):
+        nonlocal first_lifespan
+        # Each FastMCP transport owns a one-shot task group. Keep the transport
+        # in ASGI lifespan state so each request uses its own running group.
+        active = api if first_lifespan else build_mcp()
+        first_lifespan = False
+        app.state.mcp = active
+        transport = active.streamable_http_app()
+        async with active.session_manager.run():
+            yield {"toorus_mcp_app": transport}
+
+    app = Starlette(routes=routes, lifespan=lifespan)
+    app.add_middleware(BrowserPolicy)
+    for name, obj in {
+        "settings": settings,
+        "db": db,
+        "auth": auth,
+        "ledger": engine.ledger,
+        "registry": registry,
+        "engine": engine,
+        "orders": orders,
+        "market": market,
+        "campaigns": campaigns,
+        "safety": safety,
+        "stripe": stripe,
+        "mcp": api,
+    }.items():
+        setattr(app.state, name, obj)
+    return app
+
+
+def serve():
+    settings = Settings.from_env()
+    if settings.billing_mode == "live" and not all(
+        (settings.admin_token, settings.stripe_key, settings.stripe_webhook_secret)
+    ):
+        raise SystemExit(
+            "Live billing requires the admin token, Stripe key and webhook secret."
+        )
+    uvicorn.run(create_app(settings), host=settings.host, port=settings.port)
+
+
+if __name__ == "__main__":
+    serve()

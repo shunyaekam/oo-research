@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Supplier portal · Toorus</title>
+<link rel="stylesheet" href="/web/portal.css">
+<script type="module" src="/web/supplier.js"></script>
+</head>
+<body data-portal="supplier">
+<header>
+<a class="brand" href="https://research.shunyaekam.com/toorus/"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15">
+<ellipse cx="22" cy="22" rx="19" ry="15" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="17" ry="12.7" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="14.8" ry="10.2" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="12.2" ry="7.6" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="9.4" ry="5" transform="rotate(-27 22 22)"/>
+</svg> Toorus</a>
+<nav aria-label="Toorus portals"><a href="/pay">Wallet</a> <a href="/supplier" aria-current="page">Supplier</a> <a href="/admin">Operator</a></nav>
+</header>
+<main>
+<h1>Supplier portal</h1>
+<p class="lead">Quote lab work, track sample custody and deliver raw evidence.</p>
+<noscript>Enable JavaScript to use this portal.</noscript>
+<section id="sign-in" aria-label="Sign in" class="panel">
+<form id="connect" autocomplete="off">
+<label>Supplier token<input type="password" name="token" required></label>
+<button class="primary" type="submit">Sign in with token</button>
+</form>
+</section>
+<p id="status" class="status" role="status"></p>
+<div id="workspace" hidden>
+<div class="session-bar"><p id="session-label" class="muted"></p><div class="actions">
+<button id="refresh" type="button">Refresh</button><button id="disconnect" type="button">Clear token and sign out</button>
+</div></div>
+<div class="grid">
+<section class="panel" aria-labelledby="rfq-title">
+<h2 id="rfq-title">Incoming requests for quote</h2>
+<div id="rfqs"></div>
+</section>
+<section class="panel" aria-labelledby="orders-title">
+<h2 id="orders-title">Orders &amp; sample custody</h2>
+<div id="supplier-orders"></div>
+</section>
+</div>
+<section class="panel" aria-labelledby="slots-title">
+<h2 id="slots-title">Scarce capacity slots</h2>
+<div class="grid">
+<form id="create-slot">
+<label>Instrument method<input name="method" required></label>
+<label>Reserve in USD<input name="reserve" type="number" min="0" step=".000001" required></label>
+<label>Bid deadline (local time)<input type="datetime-local" name="deadline" required></label>
+<label>Sample policy<select name="policy"><option value="digital">Digital</option><option value="stocked">Stocked</option><option value="supplier_sourced">Supplier sourced</option><option value="buyer_supplied">Buyer supplied</option></select></label>
+<label>Deliverables JSON<textarea name="deliverables" required>{"format":"json"}</textarea></label>
+<label class="check"><input type="checkbox" name="pooling">Allow pooling</label>
+<button class="primary" type="submit">Create slot</button>
+</form>
+<div>
+<form id="clear-slot"><label>Slot ID<input name="slot" required></label>
+<button type="submit">Clear auction after deadline</button></form>
+<div id="slots"></div>
+</div></div>
+</section>
+<template id="quote-template">
+<details><summary>Submit binding quote</summary><form>
+<label>Buyer price in USD<input name="price" type="number" min="0" step=".000001" required></label>
+<label>Supplier payout in USD<input name="payout" type="number" min="0" step=".000001" required></label>
+<label>Valid for (hours)<input name="hours" type="number" min="1" step="1" value="24" required></label>
+<label>Sample policy<select name="policy"><option value="digital">Digital</option><option value="stocked">Stocked</option><option value="supplier_sourced">Supplier sourced</option><option value="buyer_supplied">Buyer supplied</option></select></label>
+<label>Deliverables JSON<textarea name="deliverables" required>{"format":"csv"}</textarea></label>
+<button class="primary" type="submit">Send quote</button>
+</form><p class="status" role="status"></p></details>
+</template>
+<template id="custody-template">
+<form><label>Next state<select name="state" required></select></label>
+<label hidden>Tracking number<input name="tracking" disabled></label>
+<label hidden>Sample lot ID<input name="lot" disabled></label>
+<button type="submit">Update custody</button></form>
+</template>
+<template id="decline-template">
+<details><summary>Decline order</summary><form>
+<label>Reason<textarea name="reason" required></textarea></label><button class="danger" type="submit">Decline order</button>
+</form></details>
+</template>
+<template id="deliver-template">
+<form><label>Raw evidence file (CSV or JSON, up to 32 MiB)<input type="file" name="file" required></label>
+<button class="primary" type="submit">Upload and settle order</button></form>
+</template>
+</div>
+</main>
+</body>
+</html>

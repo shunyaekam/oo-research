@@ -1,0 +1,41 @@
+# Toorus 0.3.0
+
+> Find scientific evidence, inspect its source, and request a measurement.
+
+The catalog spans all six OECD research domains with 126 validated endpoints, including 30 routed `toorus.*` capabilities. It covers 3,548 re3data.org repositories and 16,325 active ROR physical research facilities, with 439 facility records bundled for offline use and live ROR search.
+
+## Empirical findings
+
+- Live runs on three 156-qubit IBM Heron processors (`ibm_kingston`, `ibm_fez`, and `ibm_marrakesh`) verified 12-qubit entanglement on all three and measured thermalization statistics below the pure-state Haar bound. The report records six IBM Quantum job IDs from the $0 Open Plan runs. [Quantum thermalization report](https://research.shunyaekam.com/lab-network/evidence/quantum-thermalization/REPORT.md)
+- Across 3,082 published battery cycling curves and 990 DOIs, a square-root law beat a linear law on held-out late capacity. The power law fitted on early cycles had the lowest median normalized forecast error. [Battery scaling report](https://research.shunyaekam.com/lab-network/evidence/battery-scaling/REPORT.md)
+
+## Choose your access
+
+- If your hosted assistant has MCP, connect BASE/mcp/ using X-Toorus-Token or Authorization: Bearer. List tools, then call catalog_search, catalog_get, and call. Use the operator-supplied URL and scoped token.
+- For a local coding agent, run `curl -fsSL https://api.research.shunyaekam.com/install.sh | sh`. Set TOORUS_TOKEN or run `toorus login --token TOKEN`. Use TOORUS_URL or `toorus config set-url BASE` for another deployment. The installer accepts `--from WHEEL_OR_GIT` for a specific platform build.
+- For a sandboxed agent with HTTP, use BASE directly. Default BASE is https://api.research.shunyaekam.com. Agents with read-only web access can use the public evidence links below.
+
+## Search, inspect, call
+
+1. CLI `toorus catalog search "MEASUREMENT"` | MCP `catalog_search(query, filters, limit)` | HTTP `GET /catalog/search?query=MEASUREMENT&limit=3` (URL-encode values).
+2. CLI `toorus catalog get ENDPOINT` | MCP `catalog_get(endpoint_id)` | HTTP `GET /catalog/ENDPOINT`. Read the input schema, price, evidence type, and reliability.
+3. CLI `toorus --json call ENDPOINT --data @params.json --await` | MCP `call(endpoint_id, params, headers, idempotency_key)` | HTTP `POST /call/ENDPOINT` with the parameter object as the JSON body.
+
+Send X-Toorus-Token, Idempotency-Key, and Content-Type: application/json with each call. Allocate one random key for each new intent and reuse it for an identical retry. X-Toorus-Route-Max-Cost is integer micro-USD ($1 = 1,000,000). Read X-Toorus-Call-Id, X-Toorus-Cost-Micro, X-Toorus-Served-By, and X-Toorus-Cache from the result. CLI JSON puts these in _toorus next to result and uses the HTTP status number. Use a new key and Cache-Control: no-cache (CLI --no-cache) to request a fresh acquisition. Check the evidence source for independence.
+
+## Payment and pending work
+
+- On HTTP 402 insufficient_balance, check the balance, give the owner topup_url, and resume the same intent after approved funding. On HTTP 402 route_max_cost, switch to a cheaper route or get approval for a higher cap and send a new key. CLI exit 4 covers both.
+- On HTTP 202 with X-Toorus-Async, save call_id and POST to its poll_url (/calls/CALL_ID/poll), call MCP poll_call, or run `toorus calls poll CALL_ID --await`. CLI exit 0 is completion when waiting, 2 is provider failure, and 3 is local wait timeout. Poll the same job after timeout.
+- On HTTP 202 safety_require_approval, save review_id and wait for operator approval before retrying the same request and key. This response has no job to poll.
+
+Public evidence includes free archive data and some live free reads. Metered instruments, paid compute, and lab orders depend on the connected hosted or operator service, live funding, and supplier availability. Confirm mode and price before placing an order.
+
+## Entry points
+
+- [Quick start and public evidence](https://research.shunyaekam.com/toorus/start.txt)
+- [Agent skill](https://api.research.shunyaekam.com/SKILL.md)
+- [REST contracts](https://api.research.shunyaekam.com/contracts)
+- [Public evidence routes](https://research.shunyaekam.com/toorus/routes/observations.json)
+- [Public science coverage](https://research.shunyaekam.com/toorus/routes/science-coverage.json)
+- [Public payment and access notes](https://research.shunyaekam.com/toorus/routes/payment.json)

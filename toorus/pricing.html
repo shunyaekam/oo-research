@@ -6,9 +6,9 @@
 <link rel="icon" href="../site/assets/oo-mark.png?v=torus">
 <link rel="stylesheet" href="../site/discoveries.css?v=white-view"><link rel="stylesheet" href="../site/flowly.css?v=edition3"><link rel="stylesheet" href="../site/navigation.css?v=glass2"><link rel="stylesheet" href="../site/gallery.css?v=gallery3"><link rel="stylesheet" href="storefront.css">
 <script defer src="../site/navigation.js?v=metrics"></script><script defer src="../site/flowly.js"></script>
-<script defer src="pricing.js"></script>
+<script defer src="storefront.js"></script>
 </head><body class="storefront">
-<header class="lab-header"><a class="lab-mark" href="../" aria-label="oo research home"><img width="42" height="42" src="../site/assets/torus.png" alt=""></a><nav aria-label="Toorus"><a href="./">Toorus</a><a href="coverage.html">Coverage</a></nav></header>
+<header class="lab-header"><a class="lab-mark" href="../" aria-label="oo research home"><img width="42" height="42" src="../site/assets/torus.png" alt=""></a><nav aria-label="Toorus"><a href="./" data-store-page>Toorus</a><a href="coverage.html">Coverage</a></nav></header>
 <main class="content-page"><p class="field">Toorus</p><h1>Pricing and payment</h1>
 <section class="offer"><p class="price">Free</p><h2>Find a measurement</h2><p>Search public records, read supported instruments and return a source your agent can check. Start with a link. No account is required.</p><a class="source" href="start.txt">Get the agent link</a></section>
 <section class="offer" id="mail-in-tests"><p class="price">USD per kit</p><h2>Buy a mail-in lab test</h2>
@@ -23,11 +23,16 @@
 </section>
 <section class="offer"><p class="price">Quoted per order · USD</p><h2>Order a measurement</h2>
 <p>A connected operator can offer fixed-price lab measurements and telescope time. Your agent asks what is available, gets a quote and orders within your limit. A completed order returns the data and a receipt.</p>
-<p id="activation-status">Public Toorus wallet checkout has not launched. If you have an operator address, open its wallet to see available funding. Your agent can list the services you can buy.</p>
-<a id="public-wallet" class="source" hidden>Open research wallet</a>
+<p id="activation-status" data-host-mode>Public directory. Enter a hosted Toorus address to check funding and service availability.</p>
+<nav class="paper-links" aria-label="Hosted portals" data-host-links hidden>
+<a id="public-wallet" class="source" data-api-path="/pay" hidden>Open research wallet</a>
+<a class="record" data-api-path="/supplier" hidden>Supplier portal</a>
+<a class="record" data-api-path="/admin" hidden>Operator portal</a>
+<a class="record" data-api-path="/catalog/search" hidden>Live catalog API</a>
+</nav>
 <form id="open-wallet" hidden><label for="operator">Your operator’s wallet or MCP address</label><input id="operator" type="url" required autocomplete="off" placeholder="https://…" aria-describedby="wallet-hint"><button class="source" type="submit">Open my wallet</button><p id="wallet-hint" class="feedback" role="status"></p></form>
-<details><summary>How does funding work?</summary><p>Use the operator’s account key, or create one on a wallet that accepts new accounts. Add funds through Stripe and check the amount credited. Give your agent the key through a private channel. It can use the same balance for orders at that operator. Your wallet shows its deposit limits and whether it accepts payments. <a href="routes/payment.json">Agent instructions</a>.</p></details>
+<details><summary>How does funding work?</summary><p>Sign in with your buyer token, or create an organization in the hosted wallet. Add funds through Stripe and check the amount credited. Give your agent the key through a private channel. It can use the same balance for orders at that operator. Your wallet shows its deposit limits and whether it accepts payments. <a href="routes/payment.json">Agent instructions</a>.</p></details>
 <details><summary>Which labs can I pay from the wallet?</summary><p>A connected lab can offer a fixed-price test on a sample it holds. Your balance is charged when the lab returns the readings. A configured observatory can take a new exposure and return the image. Most directory labs still need to confirm a written quote.</p></details>
 <a class="source" href="https://github.com/shunyaekam/oo-research/issues/new?title=Toorus%20research%20wallet%20access&amp;body=I%20would%20like%20access%20to%20a%20Toorus%20research%20wallet.%20My%20public%20use%20case%20is%3A%20">Request wallet access on GitHub</a> <span class="field">Public request</span></section>
 <section class="offer"><p class="price">Free to plan</p><h2>Compare lab quotes</h2><p>Give your agent a question and a budget. It can compare written offers and choose a set of independent tests that fits a $500 total. For a directory lab, the supplier must confirm the specimen, price and delivery.</p><a class="source" href="https://github.com/shunyaekam/oo-research/issues/new?template=measurement.yml">Request a measurement on GitHub</a> <span class="field">Public request</span></section>
-</main><footer><nav aria-label="More"><a href="./">Toorus</a><a href="../">oo research</a></nav></footer></body></html>
+</main><footer><nav aria-label="More"><a href="./" data-store-page>Toorus</a><a href="../">oo research</a></nav></footer></body></html>

@@ -1,32 +1,39 @@
-Toorus gives your agent physical measurements for its own questions.
-Base: https://research.shunyaekam.com/toorus/
+Toorus 0.3.0 quick start
+Start with the measurement you need.
+Use BASE=https://api.research.shunyaekam.com or the operator's base URL.
+Find public evidence at https://research.shunyaekam.com/toorus/
 
-For field coverage use science_field_coverage with a field name or specialty. Web agents can read https://research.shunyaekam.com/toorus/routes/science-coverage.json. For prices and payment access use https://research.shunyaekam.com/toorus/routes/payment.json.
+The catalog spans all six OECD research domains with 126 validated endpoints, including 30 routed toorus.* capabilities. It covers 3,548 re3data.org repositories and 16,325 active ROR physical research facilities, with 439 facility records bundled for offline use and live ROR search.
 
-Start with the user's question and the evidence it requires. Keep the original question even if the available evidence is incomplete.
-If the problem needs existing data, call search_data_networks with a short keyword. The default searches GBIF, NASA CMR, DataONE, DataCite, Harvard Dataverse and Borealis. To search a named provider, call list_data_sources and pass the returned source ID to search_data_networks. For an agent with only web access, use the public search URLs in https://research.shunyaekam.com/toorus/routes/data-networks.json. A source in the catalog can be unavailable. Check its response.
+Toorus 0.3.0 findings
+- Quantum thermalization and entanglement. Live runs on three 156-qubit IBM Heron processors (ibm_kingston, ibm_fez, and ibm_marrakesh) verified 12-qubit entanglement on all three and measured thermalization statistics below the pure-state Haar bound. The report records six IBM Quantum job IDs from the $0 Open Plan runs. https://research.shunyaekam.com/lab-network/evidence/quantum-thermalization/REPORT.md
+- Battery capacity forecasting. Across 3,082 published cycling curves and 990 DOIs, a square-root law beat a linear law on held-out late capacity. The power law fitted on early cycles had the lowest median normalized forecast error. https://research.shunyaekam.com/lab-network/evidence/battery-scaling/REPORT.md
 
-For weather station measurements, use list_data_sources with network="ghcn" and a place. Pass its id in the source_ids list to search_data_networks for a sample, or read_network_record with a date and element such as 2025-06-01/TMAX. For a dataset repository, use list_data_sources with network="datacite", then pass its id in the source_ids list to search_data_networks. A repository record can describe a dataset with restricted or missing files.
+1. Choose access.
+   For a hosted assistant, connect to BASE/mcp/ with the buyer token. Use Streamable HTTP with Accept: application/json, text/event-stream. Discover tools with tools/list.
+   For a local coding agent, run curl -fsSL https://api.research.shunyaekam.com/install.sh | sh
+   Set TOORUS_TOKEN or use toorus login --token TOKEN. If signup is enabled, use toorus login --register "Lab name". Use TOORUS_URL or toorus config set-url BASE for an operator deployment. Install a specific build with sh install.sh --from WHEEL_OR_GIT.
+   For a sandboxed agent, send HTTPS calls to BASE with X-Toorus-Token. If you can only read public URLs, use the evidence links below.
 
-For a field or a paper, call search_research_topics with a topic or keyword. Pass its topic ID to topic_datasets for DOI records. For a Figshare or Zenodo dataset DOI use get_dataset_files. For a Zenodo file pass its version DOI and exact name to read_zenodo_file to verify the bytes. For country statistics use search_indicators, then read_indicator with indicator, three-character economy code and year. An example: {"indicator":"SP.DYN.LE00.IN","economy":"CAN","year":2022}. Use the provider's definition and observation period. Web agents can read https://research.shunyaekam.com/toorus/routes/research-index.json.
+2. Search, inspect, call.
+   CLI   toorus catalog search "MEASUREMENT" -> toorus catalog get ENDPOINT -> toorus --json call ENDPOINT --data @params.json --await
+   MCP   catalog_search(query, filters, limit) -> catalog_get(endpoint_id) -> call(endpoint_id, params, headers, idempotency_key)
+   HTTP  GET /catalog/search?query=MEASUREMENT -> GET /catalog/ENDPOINT -> POST /call/ENDPOINT
+   URL-encode the query and endpoint ID. POST the parameter object itself as JSON, with Content-Type: application/json and a random Idempotency-Key. Read the schema, price, and evidence source before calling. Set X-Toorus-Route-Max-Cost in integer micro-USD or CLI --max-cost (e.g. 0.50 for $0.50). Save the call ID and charge. For a fresh replicate use a new key, --no-cache or Cache-Control: no-cache, and a route that acquires new data.
 
-1. For reported numbers in tables, use check_questions. Submit your list once. See https://research.shunyaekam.com/toorus/experiments/cross-field/questions.json for four runnable examples. Change the source, row, column, documented unit and threshold to match each question. For another publisher or a lab-returned CSV, supply csv_text plus the HTTPS source. The receipt labels caller-supplied data. Check the field definitions and measurement uncertainty before drawing a scientific conclusion.
-2. For images, spectra, waveforms or a paper, read https://research.shunyaekam.com/toorus/routes/observations.json and use the matching instrument or archive operation.
-For a DataONE table, pass dataone_file with source_id and record_id to check_questions. See https://research.shunyaekam.com/toorus/experiments/data-networks/arctic-question.json. For a Dataverse table, pass repository_file from the search result to check_questions. Include the source ID, file ID, checksum type and value. Set delimiter and decimal_mark to the file's conventions. See https://research.shunyaekam.com/toorus/experiments/data-networks/temperature-question.json.
+3. Read the status.
+   On HTTP 402 insufficient_balance, show topup_url to the account owner. Confirm approved funding and reuse the same intent. On HTTP 402 route_max_cost, choose a cheaper route or obtain approval for a higher cap and use a new key. CLI exit 4 covers both.
+   On HTTP 202 with X-Toorus-Async, keep call_id. POST /calls/CALL_ID/poll, call MCP poll_call, or run toorus calls poll CALL_ID --await. CLI exits 0 on completion, 2 on confirmed provider failure, and 3 on local wait timeout. A pending call can complete after a timeout. Poll it with the same ID.
+   On HTTP 202 safety_require_approval, keep review_id. After operator approval, repeat the original request with the original key.
+   Read the API guide at https://api.research.shunyaekam.com/llms.txt
 
-3. For a future reading or controlled experiment, use https://research.shunyaekam.com/toorus/routes/experiment-verification.json. Fix the prediction before acquisition. For a new specimen, check_questions can prepare a quote request with evidence=new_experiment, service=soil_acidity, water_chemistry or powder_diffraction, and your requirements. Other services use directory search. Add budget={"currency":"USD","maximum_minor":50000} for a $500 cap. Add delivery_deadline in ISO 8601 format if needed. Keep the request_id with all correspondence. When written terms arrive, call compare_specimen_quotes with the original question and the offers. It reports the cheapest eligible quote and missing terms. For a list of independent tests, call allocate_lab_budget once with a shared cap. It fits the largest number of equally weighted tests under that cap and reports the planned total. It does not book the lab. A delivered public prepaid specimen order is still unverified.
+Public evidence routes
+- Science coverage — https://research.shunyaekam.com/toorus/routes/science-coverage.json
+- Public dataset searches and repositories — https://research.shunyaekam.com/toorus/routes/data-networks.json
+- Images, spectra, waveforms, and archive or instrument reads — https://research.shunyaekam.com/toorus/routes/observations.json
+- Future readings and specimen tests — https://research.shunyaekam.com/toorus/routes/experiment-verification.json
+- Free reads, supplier direct checkout, and operator wallet access — https://research.shunyaekam.com/toorus/routes/payment.json
 
-Return the answer, original source, measurement conditions and limits for each question. Keep unavailable results and continue the list. To replay a table receipt against the same bytes, pass its sha256 as expected_sha256 with the original question. The question and selectors are local. Only the specified public URL is sent to its provider.
+Use the public site for free evidence and receipt replay. Some free services provide live readings. Check the returned source and observation date. With the compact connector, use run(action="list") and run(action="describe", args={"name":"OPERATION"}). Public table checks use check_questions. Public dataset searches use search_data_networks. Free instrument reads use read_free_research.
 
-A terminal agent can run a list using Python 3.9+ with no additional packages:
-curl -fsSLo field_checks.py https://research.shunyaekam.com/lab-network/field_checks.py
-curl -fsSLo questions.json https://research.shunyaekam.com/toorus/experiments/cross-field/questions.json
-python3 field_checks.py questions.json
-
-Optional terminal and MCP connector:
-uvx --python 3.12 --from https://github.com/shunyaekam/oo-research/releases/download/toorus-v0.2.0-beta.15/toorus-0.2.0b15-py3-none-any.whl toorus start
-Replace start with mcp for MCP. Call run with action=list for available operations or action=describe and args={"name":"operation"} for one input schema. Call the operation with measurement arguments. For MCP, pass reference alongside action if you want your own label echoed with the result. For the CLI use --problem LABEL to save a resumable record.
-
-To find wet labs and research marketplaces, call find_labs with {"query":"wet lab"} or read routes/directory.json. For named physical facilities, call search_facilities with a test or place. For example, use {"source":"jjm","query":"Kerala"} and follow the returned facility’s source link for listed tests. Specialist directories include ABRF CoreMarketplace, FAO soil laboratories and national accredited laboratory directories. Where local records miss, search the appropriate directory and the public web for the specific measurement and location. Check the scope and access on the lab’s own site before reporting it as an option.
-
-For free station, tide or Landsat readings, call list_research_services and pass a free service ID and its example parameters to read_free_research. For direct mail-in tests, use supplier_direct_checkout in routes/payment.json. For contracted work, read https://research.shunyaekam.com/toorus/routes/payment.json. A private wallet can list connected services, quote a measurement, place an order within the accepted price and retrieve the result. The public site does not currently accept deposits.
+The static public site has no wallet checkout. Hosted or operator paid routes require a configured provider or lab, a funded live wallet, and an accepted price. Test balances are sandbox balances. A lab quote establishes terms. An accepted order establishes a booking. Report the actual state, source, conditions, and limits with every result.

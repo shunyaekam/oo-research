@@ -1,0 +1,826 @@
+"""Adapter ABI and the common REST/MCP execution service.
+
+Adapters are synchronous and called on worker threads. Return a failed result only
+for a definitive rejection or terminal failure. On ambiguous submission raise an
+exception: Toorus retains the hold and external reference for reconciliation.
+"""
+
+import hmac
+import json
+import re
+import time
+from dataclasses import dataclass, field, replace
+from typing import Any, Protocol
+
+import jsonschema
+
+from .auth import Auth, SecretVault, authorize
+from .campaigns import Campaigns
+from .config import EngineError, canonical, digest, integer, string, validate_schema
+from .db import now, one, uid, unpack
+from .ledger import Ledger
+from .safety import SafetyGate
+
+
+@dataclass(frozen=True)
+class ExecutionContext:
+    org_id: str
+    call_id: str
+    endpoint_id: str
+    secret: str | None = field(default=None, repr=False)
+    max_cost_micro: int = 0
+    billing_mode: str = "test"
+
+
+@dataclass(frozen=True)
+class AdapterResult:
+    payload: Any = None
+    state: str = "completed"
+    provider_ref: str | None = None
+    cost_micro: int | None = None
+    raw_json: bytes | None = field(default=None, repr=False)
+
+
+class Adapter(Protocol):
+    id: str
+
+    def catalog_entries(self) -> list[dict]: ...
+    def execute(
+        self, endpoint_id: str, params: dict, context: ExecutionContext
+    ) -> AdapterResult: ...
+    def poll(self, provider_ref: str, context: ExecutionContext) -> AdapterResult: ...
+    def cancel(self, provider_ref: str, context: ExecutionContext) -> AdapterResult: ...
+
+
+@dataclass
+class CallResponse:
+    payload: Any
+    status: int
+    headers: dict
+    raw_body: bytes | None = field(default=None, repr=False)
+
+
+class CatalogRegistry:
+    def __init__(self, db, adapters=()):
+        self.db = db
+        self.adapters = {}
+        self.entries = {}
+        with db.transaction() as c:
+            c.execute("UPDATE catalog_entries SET enabled=0")
+            for adapter in adapters:
+                if adapter.id in self.adapters:
+                    raise ValueError("Duplicate adapter ID")
+                self.adapters[adapter.id] = adapter
+                for raw in adapter.catalog_entries():
+                    e = {
+                        "price_unit": "call",
+                        "input_schema": {"type": "object"},
+                        "output_schema": {},
+                        "metadata": {},
+                        "enabled": True,
+                        **raw,
+                    }
+                    eid = string(e["id"], "id", 200)
+                    if (
+                        not re.fullmatch(r"[a-zA-Z0-9_.:/-]+", eid)
+                        or eid in self.entries
+                        or e["kind"]
+                        not in {"data", "instrument", "lab_api", "lab_inbox", "routed"}
+                        or e["mode"] not in {"free", "metered", "byok", "quote"}
+                    ):
+                        raise ValueError("Invalid or duplicate catalog entry " + eid)
+                    for k in ("provider", "capability"):
+                        string(e[k], k, 200)
+                    integer(e["price_micro"], "price_micro")
+                    if e["mode"] == "free" and e["price_micro"]:
+                        raise ValueError("Free entry has a price")
+                    for k in ("input_schema", "output_schema"):
+                        validate_schema(e[k])
+                    e["adapter_id"] = adapter.id
+                    if e["enabled"]:
+                        self.entries[eid] = e
+                    c.execute(
+                        "INSERT INTO catalog_entries VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET provider=excluded.provider,capability=excluded.capability,kind=excluded.kind,mode=excluded.mode,price_micro=excluded.price_micro,entry_json=excluded.entry_json,enabled=excluded.enabled",
+                        (
+                            eid,
+                            e["provider"],
+                            e["capability"],
+                            e["kind"],
+                            e["mode"],
+                            e["price_micro"],
+                            canonical(e),
+                            int(e["enabled"]),
+                        ),
+                    )
+
+    def _entry(self, eid):
+        if eid not in self.entries:
+            raise EngineError(404, "endpoint_not_found")
+        return self.entries[eid]
+
+    def _stats(self, eid):
+        with self.db.read() as c:
+            row = one(c, "SELECT * FROM catalog_stats WHERE id=?", (eid,))
+        n = row["calls_total"]
+        return {
+            "works_pct": 100 * row["calls_ok"] / n if n else None,
+            "sample_size": n,
+            "median_ms": row["median_ms"],
+            "last_ok": row["last_ok_unix"],
+            "total_votes": row["total_votes"],
+            "useful_votes": row["useful_votes"],
+        }
+
+    def _visible(self, org_id):
+        entries = dict(self.entries)
+        if org_id:
+            with self.db.read() as c:
+                for row in c.execute(
+                    """SELECT t.endpoint_id,coalesce(a.target,t.endpoint_id) AS target FROM org_tools t
+                        LEFT JOIN tool_aliases a USING(org_id,tool_id) WHERE t.org_id=?""",
+                    (org_id,),
+                ):
+                    target = self.entries.get(row["target"])
+                    if target:
+                        eid = row["endpoint_id"]
+                        entries[eid] = {
+                            **target,
+                            "id": eid,
+                            "target_endpoint_id": target["id"],
+                            "platform_price_micro": target["price_micro"],
+                            "mode": "byok",
+                            "price_micro": 0,
+                        }
+        return entries
+
+    def get(self, endpoint_id, org_id=None):
+        entries = self._visible(org_id)
+        e = entries.get(endpoint_id)
+        if e is None:
+            raise EngineError(404, "endpoint_not_found")
+        return {
+            **e,
+            **self._stats(e.get("target_endpoint_id", endpoint_id)),
+            "alternatives": [
+                v["id"]
+                for v in entries.values()
+                if v["capability"] == e["capability"] and v != e
+            ],
+            "http": {
+                "method": "POST",
+                "path": "/call/" + endpoint_id,
+                "headers": {
+                    "Authorization": "Bearer $TOORUS_TOKEN",
+                    "Idempotency-Key": "$REQUEST_ID",
+                    "Content-Type": "application/json",
+                },
+                "body_schema": e["input_schema"],
+            },
+            "cli": "toorus call " + endpoint_id,
+        }
+
+    def search(self, query="", filters=None, limit=3, org_id=None):
+        filters = filters or {}
+        if set(filters) - {"kind", "mode", "provider", "capability"}:
+            raise EngineError(422, "invalid_filter")
+        words = set(re.findall(r"\w+", query.lower()))
+        results = []
+        entries = self._visible(org_id)
+        for e in entries.values():
+            if any(e[k] != v for k, v in filters.items()):
+                continue
+            fields = " ".join(
+                str(e.get(k, ""))
+                for k in (
+                    "id",
+                    "provider",
+                    "capability",
+                    "description",
+                    "title",
+                    "metadata",
+                )
+            ).lower()
+            hits = sum(word in fields for word in words)
+            if words and not hits:
+                continue
+            verdict = (
+                "keyword"
+                if not words
+                else "strong"
+                if query.lower() in {e["id"].lower(), e["capability"].lower()}
+                else "keyword"
+                if hits == len(words)
+                else "closest"
+            )
+            results.append(
+                (
+                    {"strong": 0, "keyword": 1, "closest": 2}[verdict],
+                    -hits,
+                    e["price_micro"],
+                    e["id"],
+                    verdict,
+                )
+            )
+        rows = sorted(results)[: integer(limit, "limit", 1, 100)]
+        options = []
+        for _, _, _, eid, _ in rows:
+            entry = entries[eid]
+            option = {
+                k: entry[k]
+                for k in ("id", "capability", "kind", "mode", "provider", "price_micro")
+            }
+            options.append(
+                {**option, **self._stats(entry.get("target_endpoint_id", eid))}
+            )
+        return {"verdict": rows[0][-1] if rows else "none", "options": options}
+
+
+class ExecutionEngine:
+    def __init__(self, db, registry):
+        self.db = db
+        self.registry = registry
+        self.vault = SecretVault(db)
+        self._credential_key = db.settings.key("provider-credential-binding")
+        self.auth = Auth(db)
+        self.ledger = Ledger(db)
+
+    def _read(self, org, cid):
+        with self.db.read() as c:
+            return unpack(
+                one(c, "SELECT * FROM calls WHERE org_id=? AND call_id=?", (org, cid))
+            )
+
+    def _response(self, row, replay=False):
+        h = {
+            "X-Toorus-Call-Id": row["call_id"],
+            "X-Toorus-Cost-Micro": str(0 if replay else row["charged_micro"]),
+            "X-Toorus-Served-By": row["served_by"] or row["endpoint_id"],
+            "X-Toorus-Cache": "hit" if row["cache_hit"] else "miss",
+        }
+        if replay:
+            h["X-Toorus-Original-Cost-Micro"] = str(row["charged_micro"])
+        if row["state"] in {"pending", "polling"}:
+            h["X-Toorus-Async"] = canonical(
+                {
+                    **(
+                        self.registry.entries.get(row["served_by"], {}).get(
+                            "async_descriptor"
+                        )
+                        or {}
+                    ),
+                    "poll_url": "/calls/" + row["call_id"] + "/poll",
+                }
+            )
+            return CallResponse(
+                {
+                    "call_id": row["call_id"],
+                    "state": "pending",
+                    "provider_ref": row["provider_ref"],
+                },
+                202,
+                h,
+            )
+        raw = None
+        if row["state"] == "completed":
+            with self.db.read() as conn:
+                raw = one(
+                    conn,
+                    "SELECT result_json FROM calls WHERE call_id=? AND org_id=?",
+                    (row["call_id"], row["org_id"]),
+                )["result_json"].encode("utf-8")
+        return CallResponse(row["result"], row["http_status"] or 409, h, raw)
+
+    def _replay(self, c, org, key, signature):
+        row = c.execute(
+            "SELECT * FROM calls WHERE org_id=? AND idempotency_key=?", (org, key)
+        ).fetchone()
+        if row:
+            if row["request_hash"] != signature:
+                raise EngineError(409, "idempotency_conflict")
+            if row["state"] in {"running", "reconciliation"}:
+                raise EngineError(409, "call_" + row["state"], call_id=row["call_id"])
+            return self._response(unpack(row), True)
+
+    def call(self, org_id, token, endpoint_id, params, headers):
+        identity = self.auth.authenticate(token)
+        if identity.org_id != org_id:
+            raise EngineError(403, "org_mismatch")
+        if not isinstance(params, dict):
+            raise EngineError(422, "invalid_params")
+        h = {k.lower(): v for k, v in headers.items()}
+        key = string(h.get("idempotency-key"), "Idempotency-Key", 200)
+
+        def number_header(name, default):
+            if name not in h:
+                return default
+            if not re.fullmatch("[0-9]{1,16}", str(h[name])):
+                raise EngineError(422, "invalid_header", field=name)
+            return integer(int(h[name]), name)
+
+        cap = number_header("x-toorus-route-max-cost", 10**15)
+        age = number_header("x-toorus-max-age", 10**15)
+
+        def flag(name):
+            value = h.get(name, "false").lower()
+            if value not in {"true", "false", "1", "0"}:
+                raise EngineError(422, "invalid_header", field=name)
+            return value in {"true", "1"}
+
+        fresh = (
+            "no-cache" in h.get("cache-control", "").lower()
+            or params.get("evidence_policy") == "fresh_independent"
+        )
+        fallback = flag("x-toorus-own-key-fallback")
+        shared = flag("x-toorus-share-evidence")
+        campaign = h.get("x-toorus-campaign")
+        signature = digest(
+            [endpoint_id, params, cap, age, fresh, fallback, shared, campaign]
+        )
+        with self.db.transaction() as c:
+            authorize(c, org_id, identity.token_id, endpoint_id)
+            c.execute(
+                "INSERT INTO call_intents VALUES(?,?,?) ON CONFLICT(org_id,key) DO NOTHING",
+                (org_id, key, signature),
+            )
+            intent = one(
+                c,
+                "SELECT request_hash FROM call_intents WHERE org_id=? AND key=?",
+                (org_id, key),
+            )
+            if intent["request_hash"] != signature:
+                raise EngineError(409, "idempotency_conflict")
+            replay = self._replay(c, org_id, key, signature)
+        if replay:
+            return replay
+        with self.db.read() as c:
+            alias = c.execute(
+                "SELECT target FROM tool_aliases WHERE org_id=? AND alias=?",
+                (org_id, endpoint_id),
+            ).fetchone()
+        entry = self.registry._entry(alias[0] if alias else endpoint_id)
+        jsonschema.Draft202012Validator(entry["input_schema"]).validate(params)
+        require_acquisition = params.get("evidence_policy") == "fresh_independent"
+        if campaign:
+            require_acquisition |= Campaigns(self.db).get(org_id, campaign)["config"][
+                "require_fresh_replicate"
+            ]
+        fresh |= require_acquisition
+        gate = SafetyGate(self.db)
+        gate.require(
+            org_id,
+            {
+                "endpoint_id": endpoint_id,
+                "capability": entry["capability"],
+                "policy": entry["metadata"].get("safety", {}),
+                "params": params,
+            },
+        )
+        if entry["kind"] == "routed":
+            ids = entry["metadata"].get("routes")
+            candidates = [
+                e
+                for e in self.registry.entries.values()
+                if e["kind"] != "routed"
+                and e["capability"] == entry["capability"]
+                and (ids is None or e["id"] in ids)
+            ]
+        else:
+            candidates = [entry]
+        attempts = []
+        with self.db.read() as c:
+            for e in candidates:
+                if require_acquisition and e["metadata"].get("evidence_kind") in {
+                    "archive",
+                    "existing",
+                    "cache",
+                    "model",
+                    "simulation",
+                }:
+                    continue
+                if e["mode"] == "quote" or not jsonschema.Draft202012Validator(
+                    e["input_schema"]
+                ).is_valid(params):
+                    continue
+                secret = self.vault._resolve(org_id, endpoint_id if alias else e["id"])
+                if secret is not None:
+                    attempts.append((0, "byok", e, secret))
+                if (secret is None or fallback) and e["mode"] != "byok":
+                    attempts.append((e["price_micro"], "platform", e, None))
+        # Finding a usable BYOK binding limits the entire waterfall to tenant
+        # credentials unless the caller explicitly authorizes platform fallback.
+        if not fallback and any(via == "byok" for _, via, _, _ in attempts):
+            attempts = [attempt for attempt in attempts if attempt[1] == "byok"]
+        if not attempts:
+            if entry["mode"] == "quote":
+                raise EngineError(409, "quote_required", request_url="/rfqs")
+            if entry["mode"] == "byok":
+                raise EngineError(409, "byok_required", binding_url="/tools")
+            raise EngineError(409, "no_eligible_route")
+        attempts.sort(
+            key=lambda a: (a[1] != "byok", a[0], a[2]["kind"] != "data", a[2]["id"])
+        )
+        cid = uid("call")
+        request_start = time.time()
+        last_error = None
+        for index, (price, via, e, secret) in enumerate(attempts):
+            if e != entry or alias:
+                try:
+                    gate.require(
+                        org_id,
+                        {
+                            "endpoint_id": e["id"],
+                            "capability": e["capability"],
+                            "policy": e["metadata"].get("safety", {}),
+                            "params": params,
+                        },
+                    )
+                except EngineError as exc:
+                    last_error = exc
+                    break
+            cache_key = digest(
+                [
+                    e["id"],
+                    params,
+                    via,
+                    e.get("verified_at"),
+                    e.get("metadata", {}).get("version"),
+                ]
+            )
+            ttl = integer(
+                e["metadata"].get("cache_ttl_seconds", 0), "cache_ttl_seconds"
+            )
+            opts = {
+                "cache_key": cache_key,
+                "ttl": ttl,
+                "shared": shared and via == "platform",
+                "start": time.time(),
+                "request_start": request_start,
+                "attempt": index,
+                "campaign": campaign,
+                "evidence_kind": e["metadata"].get("evidence_kind"),
+                "binding": endpoint_id if alias else e["id"],
+                "credential_tag": hmac.digest(
+                    self._credential_key, secret.encode(), "sha256"
+                ).hex()
+                if secret
+                else None,
+            }
+            with self.db.transaction() as c:
+                if (
+                    index == 0
+                    or not c.execute(
+                        "SELECT 1 FROM calls WHERE call_id=?", (cid,)
+                    ).fetchone()
+                ):
+                    replay = self._replay(c, org_id, key, signature)
+                    if replay:
+                        return replay
+                cache = None
+                if ttl and not fresh and via != "byok":
+                    cache = c.execute(
+                        """SELECT * FROM evidence_cache WHERE canonical_request_hash=? AND (org_id=? OR (opt_in_shared=1 AND ?))
+                    AND fetched_at+ttl_seconds>? AND fetched_at>=? ORDER BY fetched_at DESC LIMIT 1""",
+                        (cache_key, org_id, shared, now(), now() - age),
+                    ).fetchone()
+                effective = (price + 9) // 10 if cache else price
+                if effective > cap:
+                    last_error = self.ledger.payment_error(
+                        "route_max_cost", required_micro=effective, max_cost_micro=cap
+                    )
+                    continue
+                hold = self._hold(cid, index)
+                try:
+                    with self.db.transaction():
+                        self.ledger.reserve_hold(
+                            org_id, effective, hold, identity.token_id, endpoint_id
+                        )
+                        Campaigns(self.db).reserve(org_id, campaign, cid, effective)
+                except EngineError as exc:
+                    last_error = exc
+                    continue
+                if not c.execute(
+                    "SELECT 1 FROM calls WHERE call_id=?", (cid,)
+                ).fetchone():
+                    c.execute(
+                        """INSERT INTO calls(call_id,org_id,token_id,endpoint_id,idempotency_key,request_hash,state,options_json,created_at)
+                    VALUES(?,?,?,?,?,?,'running',?,?)""",
+                        (
+                            cid,
+                            org_id,
+                            identity.token_id,
+                            endpoint_id,
+                            key,
+                            signature,
+                            canonical(opts),
+                            now(),
+                        ),
+                    )
+                c.execute(
+                    "UPDATE calls SET served_by=?,served_via=?,reserved_micro=?,options_json=?,cache_hit=? WHERE call_id=?",
+                    (e["id"], via, effective, canonical(opts), int(bool(cache)), cid),
+                )
+                if cache:
+                    if hashlib_sha(cache["payload_json"]) != cache["sha256"]:
+                        raise EngineError(500, "cache_integrity_failure")
+                    self._finish(
+                        c,
+                        self._read(org_id, cid),
+                        json.loads(cache["payload_json"]),
+                        effective,
+                        cache=True,
+                        raw_json=cache["payload_json"].encode("utf-8"),
+                    )
+                    return self._response(self._read(org_id, cid))
+            row = self._read(org_id, cid)
+            context = self._context(row, secret)
+            adapter = self.registry.adapters[e["adapter_id"]]
+            try:
+                result = adapter.execute(e["id"], params, context)
+                result = self._validate_result(row, result, secret)
+            except Exception:  # noqa: BLE001 -- an adapter exception cannot prove a remote job failed
+                return self._uncertain(row)
+            if result.state == "failed" and index + 1 < len(attempts):
+                with self.db.transaction() as c:
+                    self._attempt(c, row, False, final=False)
+                    self.ledger.release_hold(org_id, hold)
+                    c.execute("DELETE FROM campaign_commitments WHERE ref=?", (cid,))
+                last_error = EngineError(502, "providers_failed")
+                continue
+            return self._apply(row, result)
+        if last_error:
+            with self.db.transaction() as c:
+                c.execute(
+                    "UPDATE calls SET state='failed',result_json=?,http_status=?,completed_at=? WHERE call_id=?",
+                    (canonical(last_error.body), last_error.status, now(), cid),
+                )
+            raise last_error
+        raise EngineError(409, "no_eligible_route")
+
+    @staticmethod
+    def _hold(cid, index):
+        return cid if index == 0 else f"{cid}.{index}"
+
+    def _context(self, row, secret):
+        return ExecutionContext(
+            row["org_id"],
+            row["call_id"],
+            row["served_by"],
+            secret,
+            row["reserved_micro"],
+            self.db.settings.billing_mode,
+        )
+
+    def _validate_result(self, row, r, secret=None):
+        if not isinstance(r, AdapterResult) or r.state not in {
+            "failed",
+            "pending",
+            "completed",
+        }:
+            raise ValueError("invalid adapter response")
+        if r.raw_json is not None:
+            if r.state != "completed" or not isinstance(r.raw_json, bytes):
+                raise ValueError("raw_json requires completed UTF-8 JSON bytes")
+            decoded = json.loads(r.raw_json.decode("utf-8"))
+            if r.payload is not None and canonical(r.payload) != canonical(decoded):
+                raise ValueError("raw_json differs from adapter payload")
+            r = replace(r, payload=decoded)
+        if secret and (
+            canonical(secret)[1:-1] in canonical(r.payload)
+            or secret in (r.provider_ref or "")
+        ):
+            raise ValueError("Provider echoed credentials")
+        if r.state == "completed":
+            if r.cost_micro is not None:
+                integer(r.cost_micro, "cost_micro", 0, row["reserved_micro"])
+            canonical(r.payload)
+            jsonschema.Draft202012Validator(
+                self.registry._entry(row["served_by"])["output_schema"]
+            ).validate(r.payload)
+        if r.state == "pending":
+            string(r.provider_ref, "provider_ref", 512)
+        return r
+
+    def _attempt(self, c, row, ok, final=True):
+        latency = max(0, round((time.time() - row["options"]["start"]) * 1000))
+        measurements = [(row["served_by"], int(ok), latency, now())]
+        if (
+            final
+            and row["endpoint_id"] != row["served_by"]
+            and row["endpoint_id"] in self.registry.entries
+        ):
+            measurements.append(
+                (
+                    row["endpoint_id"],
+                    int(ok),
+                    max(
+                        latency,
+                        round((time.time() - row["options"]["request_start"]) * 1000),
+                    ),
+                    now(),
+                )
+            )
+        c.executemany(
+            "INSERT INTO adapter_attempts(endpoint_id,ok,latency_ms,completed_at) VALUES(?,?,?,?)",
+            measurements,
+        )
+        return latency
+
+    def _finish(self, c, row, payload, charge, cache=False, raw_json=None):
+        org, cid = row["org_id"], row["call_id"]
+        opts = row["options"]
+        self.ledger.settle_hold(org, self._hold(cid, opts["attempt"]), charge)
+        c.execute(
+            "UPDATE campaign_commitments SET amount_micro=? WHERE ref=?", (charge, cid)
+        )
+        encoded = canonical(payload) if raw_json is None else raw_json.decode("utf-8")
+        latency = 0 if cache else self._attempt(c, row, True)
+        c.execute(
+            "UPDATE calls SET state='completed',http_status=200,charged_micro=?,result_json=?,artifact_sha256=?,completed_at=?,latency_ms=? WHERE call_id=?",
+            (charge, encoded, hashlib_sha(encoded), now(), latency, cid),
+        )
+        if opts["ttl"] and not cache and row["served_via"] != "byok":
+            c.execute(
+                "INSERT OR REPLACE INTO evidence_cache VALUES(?,?,?,?,?,?,?,?)",
+                (
+                    opts["cache_key"],
+                    org,
+                    cid,
+                    int(opts["shared"]),
+                    now(),
+                    opts["ttl"],
+                    hashlib_sha(encoded),
+                    encoded,
+                ),
+            )
+
+    def _apply(self, row, result):
+        org, cid = row["org_id"], row["call_id"]
+        with self.db.transaction() as c:
+            current = self._read(org, cid)
+            if current["state"] in {"completed", "failed", "refunded"}:
+                return self._response(current, True)
+            if result.state == "failed":
+                self.ledger.release_hold(
+                    org, self._hold(cid, row["options"]["attempt"])
+                )
+                self._attempt(c, row, False)
+                c.execute("DELETE FROM campaign_commitments WHERE ref=?", (cid,))
+                c.execute(
+                    "UPDATE calls SET state='refunded',result_json=?,http_status=502,completed_at=? WHERE call_id=?",
+                    (
+                        canonical({"error": "provider_failed", "call_id": cid}),
+                        now(),
+                        cid,
+                    ),
+                )
+            elif result.state == "pending":
+                c.execute(
+                    "UPDATE calls SET state='pending',provider_ref=?,http_status=202 WHERE call_id=?",
+                    (result.provider_ref, cid),
+                )
+            else:
+                self._finish(
+                    c,
+                    row,
+                    result.payload,
+                    row["reserved_micro"]
+                    if result.cost_micro is None
+                    else result.cost_micro,
+                    raw_json=result.raw_json,
+                )
+            return self._response(self._read(org, cid))
+
+    def _uncertain(self, row):
+        with self.db.transaction() as c:
+            payload = {"error": "reconciliation_required", "call_id": row["call_id"]}
+            c.execute(
+                "UPDATE calls SET state='reconciliation',result_json=?,http_status=409 WHERE call_id=? AND state='running'",
+                (canonical(payload), row["call_id"]),
+            )
+            return self._response(self._read(row["org_id"], row["call_id"]))
+
+    def poll_call(self, org_id, call_id):
+        with self.db.transaction() as c:
+            row = self._read(org_id, call_id)
+            if row["state"] not in {"pending", "polling"}:
+                return self._response(row, True)
+            lease = uid("poll")
+            claimed = c.execute(
+                """INSERT INTO poll_leases VALUES(?,?,?) ON CONFLICT(call_id) DO UPDATE
+                SET lease=excluded.lease,expires_at=excluded.expires_at WHERE expires_at<=?""",
+                (call_id, lease, now() + 60, now()),
+            ).rowcount
+            if not claimed:
+                return self._response(row, True)
+            c.execute("UPDATE calls SET state='polling' WHERE call_id=?", (call_id,))
+        try:
+            secret = (
+                self.vault._resolve(org_id, row["options"]["binding"])
+                if row["served_via"] == "byok"
+                else None
+            )
+            if row["served_via"] == "byok" and (
+                not secret
+                or not hmac.compare_digest(
+                    hmac.digest(self._credential_key, secret.encode(), "sha256").hex(),
+                    row["options"]["credential_tag"],
+                )
+            ):
+                raise EngineError(409, "provider_key_changed", call_id=call_id)
+            adapter = self.registry.adapters[
+                self.registry._entry(row["served_by"])["adapter_id"]
+            ]
+            result = adapter.poll(row["provider_ref"], self._context(row, secret))
+            result = self._validate_result(row, result, secret)
+        except Exception as exc:
+            with self.db.transaction() as c:
+                if c.execute(
+                    "DELETE FROM poll_leases WHERE call_id=? AND lease=?",
+                    (call_id, lease),
+                ).rowcount:
+                    c.execute(
+                        "UPDATE calls SET state='pending' WHERE call_id=?", (call_id,)
+                    )
+            if (
+                isinstance(exc, EngineError)
+                and exc.body["error"] == "provider_key_changed"
+            ):
+                raise
+            raise EngineError(503, "poll_retry", call_id=call_id) from exc
+        with self.db.transaction() as c:
+            if not c.execute(
+                "DELETE FROM poll_leases WHERE call_id=? AND lease=?", (call_id, lease)
+            ).rowcount:
+                return self._response(self._read(org_id, call_id), True)
+            return self._apply(row, result)
+
+    def reconcile(self, call_id, result, reason):
+        """Apply a verified provider outcome to an ambiguous or abandoned submission."""
+        string(reason, "reason")
+        with self.db.transaction() as c:
+            row = unpack(one(c, "SELECT * FROM calls WHERE call_id=?", (call_id,)))
+            if row["state"] != "reconciliation" and not (
+                row["state"] == "running" and row["created_at"] < now() - 3600
+            ):
+                raise EngineError(409, "call_not_reconcilable")
+            receipt = AdapterResult(**result)
+            secret = (
+                self.vault._resolve(row["org_id"], row["options"]["binding"])
+                if row["served_via"] == "byok"
+                else None
+            )
+            receipt = self._validate_result(row, receipt, secret)
+            c.execute(
+                "INSERT INTO call_reconciliations(call_id,reason,outcome,created_at) VALUES(?,?,?,?)",
+                (call_id, reason, receipt.state, now()),
+            )
+            response = self._apply(row, receipt)
+            return {
+                "call_id": call_id,
+                "status": response.status,
+                "result": response.payload,
+            }
+
+    def request_catalog(self, org_id, query, details=""):
+        with self.db.transaction() as c:
+            rid = uid("request")
+            c.execute(
+                "INSERT INTO catalog_requests VALUES(?,?,?,?)",
+                (rid, org_id, string(query, "query"), canonical(details)),
+            )
+            return {"request_id": rid}
+
+    def submit_review(self, org_id, call_id, usefulness, reason=""):
+        if type(usefulness) is not bool:
+            raise EngineError(422, "boolean_usefulness_required")
+        with self.db.transaction() as c:
+            self._read(org_id, call_id)
+            c.execute(
+                "INSERT INTO call_reviews VALUES(?,?,?) ON CONFLICT(call_id) DO UPDATE SET usefulness=excluded.usefulness,reason=excluded.reason",
+                (call_id, int(usefulness), reason),
+            )
+            return {"call_id": call_id, "usefulness": usefulness}
+
+    def submit_feedback(self, org_id, category, message, call_ids=None):
+        call_ids = call_ids or []
+        with self.db.transaction() as c:
+            for cid in call_ids:
+                self._read(org_id, cid)
+            fid = uid("feedback")
+            c.execute(
+                "INSERT INTO feedback_entries VALUES(?,?,?,?,?)",
+                (
+                    fid,
+                    org_id,
+                    string(category, "category", 128),
+                    string(message, "message"),
+                    canonical(call_ids),
+                ),
+            )
+            return {"feedback_id": fid}
+
+
+def hashlib_sha(encoded):
+    import hashlib
+
+    return hashlib.sha256(encoded.encode()).hexdigest()
