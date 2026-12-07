@@ -1,0 +1,47 @@
+{
+  "lead": {
+    "id": "PHYS-21524",
+    "title": "A direct proof of AGT conjecture at \u03b2 = 1",
+    "source": "https://doi.org/10.1007/jhep02(2011)067",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21524/davegoldblatt-schur-level-two-control.json",
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21524/phase-shift-lab-spec-audit-phys-21524.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "A direct proof of AGT conjecture at \u03b2 = 1",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21524] Spec audit: the AGT conjecture is listed with no target, while its sole source...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1945",
+          "state": "closed"
+        },
+        {
+          "title": "15 humanities and physical-science contributions (PHYS-21470 through GEO-10003)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1948",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21524, Question 1 (intake numbering, original Eqs. (52) and (58)\u2013(59)). For four-dimensional SU(2) gauge theory with four fundamental hypermultiplets, impose \u03b5\u2081 = \u2212\u03b5\u2082 \u2260 0, so \u03b2 = 1 and c = 1. For every pair of Young diagrams (A,B), and for generic Coulomb parameter and masses under the dictionary in Eqs. (53)\u2013(55), does the product of the two normalized Selberg averages in Eq. (58) equal the labeled Nekrasov weight N_{A,B}? Summing over all pairs of total size k must then give [q\u1d4f]Z_DF = [q\u1d4f]Z_Nek for every integer k \u2265 0. The averages start with nonnegative integer screening counts and are interpreted coefficientwise as rational identities in the parameters. [Mironov, Morozov and Shakirov](https://arxiv.org/pdf/1012.3137)",
+    "significance": "The fixed-point identity explains how each instanton weight arises from the two screening integrals. The equality of the summed series requires less information, since contributions can cancel or be assigned to the wrong partitions without changing a total coefficient. [Original paper, \u00a7\u00a73.4 and 4](https://arxiv.org/pdf/1012.3137)",
+    "settlement_test": "Prove Eq. (58) as a rational identity for arbitrary labeled (A,B), or exhibit one pair and one parameter choice satisfying Eqs. (53)\u2013(55) where both sides are defined and differ. A mismatch in the sum at one instanton order would also refute Eq. (52). A finite run of matching coefficients establishes only those instances. For the generic-\u03b2 extension, the corresponding test uses the labeled generalized Jack basis, charge balance in each screening sector, and the Euler-class normalization in Eq. (23). [Original proof](https://arxiv.org/pdf/1012.3137), [generic-\u03b2 theorem](https://arxiv.org/html/2608.27447v2)",
+    "aliases": "Alday\u2013Gaiotto\u2013Tachikawa correspondence, four-point Virasoro/Nekrasov correspondence, and Dotsenko\u2013Fateev/Nekrasov identity at the self-dual \u03a9 background. The generic-\u03b2 screening evaluation is called the Morozov\u2013Smirnov product formula or generalized Kadell formula. [Original AGT proposal](https://arxiv.org/abs/0906.3219), [generalized Kadell theorem](https://arxiv.org/html/2608.27447v2)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://link.springer.com/article/10.1007/JHEP02%282011%29067\",\"https://link.springer.com/content/pdf/10.1007/JHEP02%282011%29067.pdf#page=1\",\"https://arxiv.org/abs/1012.3137\",\"https://arxiv.org/pdf/1012.3137\",\"https://arxiv.org/abs/0906.3219\",\"https://arxiv.org/abs/1012.1312\",\"https://arxiv.org/pdf/1307.2576\",\"https://link.springer.com/article/10.1007/JHEP10%282024%29159\",\"https://arxiv.org/abs/2608.27447\",\"https://arxiv.org/html/2608.27447v2\",\"https://github.com/Okidoki9903/unsolved-science/pull/1945\",\"https://github.com/Okidoki9903/unsolved-science/pull/1948\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21524/phase-shift-lab-spec-audit-phys-21524.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21524/davegoldblatt-schur-level-two-control.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21524/artifacts/davegoldblatt-schur-level-two-control/evidence.md\"]",
+    "proof_or_witness": "Mironov, Morozov and Shakirov prove Question 1 in \u00a73.4 of JHEP 02 (2011) 067. The Cauchy\u2013Stanley expansion gives Eq. (57), the Schur Selberg evaluation gives Eq. (58) for each pair, and summation gives Eq. (59). The smallest replayed control is the merged davegoldblatt result for Eq. (11). At x=(1,\u22121), p\u2081=0 and p\u2082=2, so s_(2)=(p\u2081\u00b2+p\u2082)/2=1 and s_(1,1)=(p\u2081\u00b2\u2212p\u2082)/2=\u22121. Swapping labels preserves the sum 0 and reverses the difference from 2 to \u22122. Its scope is degree-two Schur labeling. The original paper also gives a level-one obstruction to its old correlator basis away from \u03b2=1 in the pure-gauge limit. In Eq. (63), taking (\u03b5\u2081,\u03b5\u2082)=(\u22122,1) gives the two fixed-point terms 2/[z(z+1)] and 2/[z(z\u22121)]. Their residues at z=0 are +2 and \u22122, and their sum 4/(z\u00b2\u22121) is regular there. This replays the paper\u2019s extra-pole obstruction in its stated limit. [Original proof and controls](https://arxiv.org/pdf/1012.3137), [merged Schur control](https://github.com/Okidoki9903/unsolved-science/pull/1948)",
+    "remaining_obligation": "The title-level claim is settled. The merged phase-shift-lab audit identified the missing catalogue target and the inadequacy of finite-order verification for an all-order identity. For the specific generic-\u03b2 extension suggested by \u00a74, Alba, Fateev, Litvinov and Tarnopolskiy supplied the Virasoro\u2013Heisenberg basis expansion. Morozov and Smirnov proposed the generalized Jack Selberg evaluation that matches individual fixed points. Chen, Wang and Zhang prove that evaluation for every diagram pair at charge balance in Theorem 1 of arXiv:2608.27447v2. Their Eq. (22) recovers the original Eqs. (53)\u2013(55) after scaling the Coulomb parameter and masses by \u03b5\u2082 and setting \u03b2=\u2212\u03b5\u2081/\u03b5\u2082. The two screening sectors use opposite Coulomb parameters and the same four masses as the original problem. Their Eq. (23) matches each weight with traceless U(2) Coulomb parameters, and Corollary 1 gives the normalized four-point Virasoro block with its external contraction factor. This later result is a preprint. The \u03b2=1 higher-rank extension also has a published treatment by Yuan, Hu, Huang and Zhang. The catalogue supplies no further precise unresolved claim to shortlist. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1945), [AFLT basis](https://arxiv.org/abs/1012.1312), [Morozov\u2013Smirnov](https://arxiv.org/pdf/1307.2576), [Chen\u2013Wang\u2013Zhang](https://arxiv.org/html/2608.27447v2), [higher-rank proof](https://link.springer.com/article/10.1007/JHEP10%282024%29159)",
+    "human_brief": "An individual instanton contribution can blow up at a value where the full answer stays finite because another contribution cancels it. That changes the next check when \u03b2 moves away from 1. Keep the Young-diagram labels and compare the poles before adding the terms. This can reveal a basis that reproduces the total while missing the contribution of each fixed point. [Original paper, \u00a74](https://arxiv.org/pdf/1012.3137)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T07:24:43.356181+00:00"
+}
