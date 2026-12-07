@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21522",
+    "title": "Weak gravity conjecture and effective field theory",
+    "source": "https://doi.org/10.1103/physrevd.95.025013",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21522/davegoldblatt-finite-charge-projection.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Weak gravity conjecture and effective field theory",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "15 humanities and physical-science contributions (PHYS-21170 through ASTR-10057)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1915",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21522. I selected the finite-charge normalization underlying \u00a7III, Fig. 1 and Eq. (2) of Saraswat\u2019s paper. For every positive integer Z and common coupling g > 0, take U(1)\u00d7U(1) with an integer charge lattice, diagonal equal gauge kinetic terms and a nonzero Higgs vev of charge (Z,1). At tree level the canonically normalized surviving photon has unit-charge coupling g_eff = g/\u221a(1+Z\u00b2). Both arXiv versions work to first order in 1/Z and use g/Z in the cutoff estimate. [Saraswat, v2](https://arxiv.org/pdf/1608.06951)",
+    "significance": "Canonical normalization fixes the physical coupling that sets the apparent magnetic WGC scale g_eff M_Pl. The finite-Z correction preserves the parametric hierarchy in Eq. (2). Saraswat\u2019s broader \u00a7III question asks whether, for a fixed WGC variant, every low-energy EFT limit of every theory satisfying that variant also satisfies it. His example answers that implication in the negative for the magnetic cutoff criterion at the EFT level. [Saraswat, \u00a7III](https://arxiv.org/pdf/1608.06951)",
+    "settlement_test": "Compute the kinetic norm of the primitive surviving generator n = (\u22121,Z) and verify that its pairing with the integer charge lattice attains unit charge. The claim holds if the canonically normalized squared coupling is g\u00b2/(1+Z\u00b2) for every Z. A counterexample must obey the same kinetic and charge hypotheses. At Z=10 and g=1, the acceptance value is 1/101 and the negative control is 1/100.",
+    "aliases": "Finite-charge normalization, canonical projection of the unbroken U(1), diagonal gauge coupling after Higgsing, magnetic Weak Gravity Conjecture cutoff. The lattice and sublattice WGCs are related variants with different spectral requirements.",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://doi.org/10.1103/physrevd.95.025013\",\"https://arxiv.org/abs/1608.06951\",\"https://arxiv.org/pdf/1608.06951v1\",\"https://arxiv.org/pdf/1608.06951\",\"https://github.com/Okidoki9903/unsolved-science/pull/1915\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21522/davegoldblatt-finite-charge-projection.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21522/artifacts/davegoldblatt-finite-charge-projection/evidence.md\",\"https://link.springer.com/article/10.1140/epjc/s10052-018-5811-3\",\"https://arxiv.org/html/2502.14951\"]",
+    "proof_or_witness": "Heidenreich, Reece and Rudelius derive 1/e_D\u00b2 = P\u00b2/e_A\u00b2 + 1/e_B\u00b2 in Eq. (6.21) for unmixed Abelian fields Higgsed by charge (1,\u2212P). Swap Saraswat\u2019s gauge factors and reverse the sign of the second generator to obtain (1,\u2212Z), then set P=Z and e_A=e_B=g. Directly, (Z,1)\u00b7(\u22121,Z)=0, the kinetic norm squared is (1+Z\u00b2)/g\u00b2, and charge (1,0) has pairing \u22121, so the primitive unit is realized. Dave Goldblatt\u2019s merged PR #1915 already records this exact projection. The notebook check ran in Python using rational arithmetic.\n\n```python\nfrom fractions import Fraction\nz = 10\nassert -z + z == 0\ne = Fraction(1, 1 + z*z)\nprint(e, [e == Fraction(1, d) for d in (101, 100)])\n```\n\nObserved output `1/101 [True, False]`. Scope is tree-level gauge-field normalization. [Published derivation](https://link.springer.com/article/10.1140/epjc/s10052-018-5811-3) \u00b7 [Goldblatt\u2019s merged contribution](https://github.com/Okidoki9903/unsolved-science/pull/1915)",
+    "remaining_obligation": "The finite-charge calculation is settled. The broader UV-completion question would require a controlled quantum-gravity realization with a parametric hierarchy between the first new-physics threshold and g_eff M_Pl, or a theorem excluding that hierarchy under specified UV hypotheses. The 2025 follow-up analyzes Saraswat\u2019s EFT in \u00a77.2 and studies a distinct M-theory Higgsing example in \u00a77.4. I verified the supplied merge and artifact. The repository contents API was inaccessible, so coverage of additional submissions is bounded. [Confined monopoles and failure of the Lattice Weak Gravity Conjecture](https://arxiv.org/html/2502.14951)",
+    "human_brief": "The small coupling comes from the direction of the surviving photon in the original two-field space. To tell whether it signals new physics at a low energy, inspect what can actually carry magnetic charge after Higgsing. If the original monopoles have to be joined by flux tubes, the size and energy of that composite are the next quantities to calculate.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T06:33:08.895254+00:00"
+}
