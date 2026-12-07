@@ -389,27 +389,42 @@ class ExecutionEngine:
         attempts = []
         with self.db.read() as c:
             for e in candidates:
-                if require_acquisition and e["metadata"].get("evidence_kind") in {
+                approval = e["metadata"].get("live_approval_param")
+                dry_run = approval and params.get(approval) is not True
+                evidence_kind = (
+                    "validation" if dry_run else e["metadata"].get("evidence_kind")
+                )
+                if require_acquisition and evidence_kind in {
                     "archive",
                     "existing",
                     "cache",
                     "model",
                     "simulation",
+                    "validation",
                 }:
                     continue
                 if e["mode"] == "quote" or not jsonschema.Draft202012Validator(
                     e["input_schema"]
                 ).is_valid(params):
                     continue
-                secret = self.vault._resolve(org_id, endpoint_id if alias else e["id"])
+                secret = (
+                    None
+                    if dry_run
+                    else self.vault._resolve(org_id, endpoint_id if alias else e["id"])
+                )
                 if secret is not None:
-                    attempts.append((0, "byok", e, secret))
+                    attempts.append((0, "byok", e, secret, evidence_kind))
                 if (secret is None or fallback) and e["mode"] != "byok":
-                    attempts.append((e["price_micro"], "platform", e, None))
+                    price = 0 if dry_run else e["price_micro"]
+                    attempts.append((price, "platform", e, None, evidence_kind))
         # Finding a usable BYOK binding limits the entire waterfall to tenant
         # credentials unless the caller explicitly authorizes platform fallback.
-        if not fallback and any(via == "byok" for _, via, _, _ in attempts):
-            attempts = [attempt for attempt in attempts if attempt[1] == "byok"]
+        if not fallback and any(attempt[1] == "byok" for attempt in attempts):
+            attempts = [
+                attempt
+                for attempt in attempts
+                if attempt[1] == "byok" or attempt[4] == "validation"
+            ]
         if not attempts:
             if entry["mode"] == "quote":
                 raise EngineError(409, "quote_required", request_url="/rfqs")
@@ -422,7 +437,7 @@ class ExecutionEngine:
         cid = uid("call")
         request_start = time.time()
         last_error = None
-        for index, (price, via, e, secret) in enumerate(attempts):
+        for index, (price, via, e, secret, evidence_kind) in enumerate(attempts):
             if e != entry or alias:
                 try:
                     gate.require(
@@ -457,7 +472,7 @@ class ExecutionEngine:
                 "request_start": request_start,
                 "attempt": index,
                 "campaign": campaign,
-                "evidence_kind": e["metadata"].get("evidence_kind"),
+                "evidence_kind": evidence_kind,
                 "binding": endpoint_id if alias else e["id"],
                 "credential_tag": hmac.digest(
                     self._credential_key, secret.encode(), "sha256"

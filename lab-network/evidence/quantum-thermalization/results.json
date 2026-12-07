@@ -8,14 +8,14 @@
     "engine/__init__.py": "51ffa65e71e941cdeadbc92fc7f36e4e30761bf9d143b918ff535d5777425d09",
     "engine/adapters/__init__.py": "41db9b0e23abffc11f0683839a5677c20fc1aa4e1336f632372bfa224481ba85",
     "engine/adapters/free_science.py": "ec4cad5a5a03b832330edd64d2ad185db64b2bed269838511fbc284612099531",
-    "engine/adapters/global_instruments.py": "1b538de6a16ab41cdb58fc6402f3ffeb2fe1b1e18325e79f0a0fd9200f0c7b98",
-    "engine/adapters/labs_and_hardware.py": "832150f3c99c357ba113233587ab18c9cd9a014000656d2cca42bbd6f1795377",
-    "engine/adapters/routed.py": "9c255fe4694afa12f007e46f06c515843d2738962265d035eb4d4b38fcd19b86",
-    "engine/adapters/universal_science.py": "ad410c3859ed5ca4b40099cf687f311ad9c616af91cc1841646e023bf84ef501",
+    "engine/adapters/global_instruments.py": "6ab7e679aab7a20275227039636a48ebc0a4dd96bf445c3fdfb3d07f0506b821",
+    "engine/adapters/labs_and_hardware.py": "b0c872ccb3f1845aba1900b8cc5427f6a6a6d0480275bc5bbe3943e9694cc2a5",
+    "engine/adapters/routed.py": "afa49fd384012c1776534290870a1e87a1df11e4aea81ef7dc261bad3c28a744",
+    "engine/adapters/universal_science.py": "291818329913a24fba659f8a18526b5b5abc4293f827d4f994ab741ebeb5a8b4",
     "engine/auth.py": "c3d80b8c5bf59c5998178bb96c091cbd92ef32c6a866962ff68af86da3f3d942",
     "engine/browser.py": "9adab99e016bbe532d501c8c963d5543c91972545d39164220b933d2f84bfddc",
-    "engine/campaigns.py": "55b751d96977612ed9fcfa252970ccdbdc27fa343b7b9c4afa9bb38154887498",
-    "engine/catalog.py": "3a20bcafd9b8fff3313f4efa4cfeddb9fb0e1a592eaf7d42e40e59076b808b32",
+    "engine/campaigns.py": "72ac7db0220d18d9b644e332fe7ea974d6b3a51da123f19985b1f527335bf42f",
+    "engine/catalog.py": "4cf2cdc7fa952d5ba512bc23e19d1d94de88cb350a40ed4764db88eefe92ce62",
     "engine/cli.py": "7fff391fe2647a7de160d67fa4550f0593e8acc866eea774c045ab5c4474357f",
     "engine/config.py": "9aa1ed83be757239040a0918385728663d276d62c638954b7d3447911fb083be",
     "engine/db.py": "1dd774e4140e3c0d1645b7b1c57c503d1467caccc5f8a2f391a061a0732f90ea",
@@ -24,7 +24,7 @@
     "engine/orders.py": "61833225734627b45a121d643db02f9ac8afaf491a6b7d5c63ddb3e06b93b688",
     "engine/planner.py": "92ce664e6e9ad201e55d44bb50b4d0a534b9697733be307bb7ee12362a183bfa",
     "engine/safety.py": "f9934b168ddc1fbb396c90cde5fbeae992895bc092d7c0d7a5d67ae6678df9d0",
-    "engine/server.py": "bad136519ac74da496284f9ecc01b19ef6bcc855b77ba56d7172ede0e729cf3f"
+    "engine/server.py": "cb825ea8822418892d0efc22fe136075f06ebec939a4f2683793b347023cac48"
   },
   "executed_utc": "2026-12-06T03:55:00.558922+00:00",
   "ghz_out_of_sample_models": {
@@ -1767,10 +1767,10 @@
     }
   ],
   "toorus_field_check_receipt": {
-    "call_id": "call_be78f20907284d0e8d3fc3f5ca1468c9",
+    "call_id": "call_f6c8d3c9117a40fbabaa812dacb1b9b7",
     "http_status": 200,
     "payload": {
-      "checked_utc": "2026-12-07T02:21:36.914150+00:00",
+      "checked_utc": "2026-12-07T02:53:42.152067+00:00",
       "counts": {
         "checked": 6,
         "requires_acquisition": 0,

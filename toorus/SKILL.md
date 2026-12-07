@@ -7,7 +7,7 @@ description: Find scientific evidence, read instruments, plan a measurement, or 
 
 Start with the observable, unit, sample or location, time range, and precision. Keep the original question and record what the available evidence can answer.
 
-The catalog spans all six OECD research domains with 126 validated endpoints, including 30 routed `toorus.*` capabilities. It covers 3,548 re3data.org repositories and 16,325 active ROR physical research facilities, with 439 facility records bundled for offline use and live ROR search.
+The catalog spans all six OECD research domains with 130 validated endpoints, including 32 routed `toorus.*` capabilities. It covers 3,548 re3data.org repositories. Use `toorus.facilities.search` to search 4,323 bundled lab records, 44,344 NOAA stations, and the live ROR facility directory. ROR reported 16,325 active facilities, and 439 records are bundled for offline use. Use `toorus.facilities.rfq` to stage a multi-lab request for quote.
 
 ## Empirical findings
 

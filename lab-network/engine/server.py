@@ -25,6 +25,7 @@ from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
 from .adapters import build_default_adapters
+from .adapters.universal_science import FACILITY_RFQ
 from .auth import authorize
 from .browser import BrowserPolicy
 from .campaigns import Campaigns
@@ -391,7 +392,21 @@ def create_app(settings=None, adapters=None, stripe_client=None):
             authorize(c, org(), token_id(), row["endpoint_id"])
         return engine.poll_call(org(), call_id)
 
-    def request_quote(supplier_id: str | list[str], request: dict):
+    def request_quote(
+        supplier_id: str | list[str],
+        request: dict | None = None,
+        staged_call_id: str | None = None,
+    ):
+        """Request quotes from registered suppliers using a request or staged RFQ call."""
+        if staged_call_id is not None:
+            if request is not None:
+                raise EngineError(422, "provide_request_or_staged_call")
+            row = engine._read(org(), staged_call_id)
+            with db.read() as c:
+                authorize(c, org(), token_id(), row["endpoint_id"])
+            if row["served_by"] != FACILITY_RFQ or row["state"] != "completed":
+                raise EngineError(422, "invalid_staged_rfq")
+            request = {**row["result"]["request"], "staged_call_id": staged_call_id}
         return orders.create_rfq(org(), supplier_id, request)
 
     def place_order(

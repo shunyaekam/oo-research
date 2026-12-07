@@ -28,6 +28,8 @@ CAPABILITIES = {
     "clinicaltrials.studies.search": "clinical.trials",
     "re3data.repositories.search": "repositories.global",
     "ror.facilities.search": "facilities.global",
+    science.FACILITY_SEARCH: "facilities.search",
+    science.FACILITY_RFQ: "facilities.rfq",
 }
 REPOSITORIES = "re3data.repositories.search"
 FACILITIES = "ror.facilities.search"
@@ -394,6 +396,203 @@ def test_ror_falls_back_to_bundled_facilities(failure):
     assert result["total_facilities"] == 16325
     no_query = assert_completed(execute(integration, FACILITIES, {}))
     assert no_query["total_matches"] == 439
+
+
+def test_unified_facility_search_counts_sources_and_queries_bundled_tail():
+    integration = adapter()
+    result = assert_completed(
+        execute(
+            integration, science.FACILITY_SEARCH, {"limit": 1, "ror_mode": "snapshot"}
+        )
+    )
+    assert result["execution_mode"] == "snapshot"
+    labs, stations, ror = (result["sources"][key] for key in science.FACILITY_SOURCES)
+    assert labs["indexed"] == labs["total_matches"] == 4323
+    assert stations["indexed"] == stations["total_matches"] == 44344
+    assert ror["indexed"] == ror["total_matches"] == 439
+    assert ror["snapshot_reported_total"] == 16325
+    assert labs["next_offset"] == stations["next_offset"] == ror["next_offset"] == 1
+    assert len(result["results"]) == 3
+    for source, offset in (("labs", 4322), ("stations", 44343), ("ror", 438)):
+        tail = assert_completed(
+            execute(
+                integration,
+                science.FACILITY_SEARCH,
+                {
+                    "offset": offset,
+                    "limit": 1,
+                    "sources": [source],
+                    "ror_mode": "snapshot",
+                },
+            )
+        )
+        assert len(tail["results"]) == 1
+        assert tail["sources"][source]["next_offset"] is None
+    jjm_id = science.LABS.jjm_snapshot()["labs"][-1]["id"]
+    match = assert_completed(
+        execute(
+            integration,
+            science.FACILITY_SEARCH,
+            {"query": jjm_id, "ror_mode": "snapshot"},
+        )
+    )
+    assert [row["id"] for row in match["results"]] == [jjm_id]
+
+
+def test_unified_search_merges_local_results_with_later_live_ror_page():
+    def transport(request):
+        assert request.url.host == "api.ror.org"
+        assert request.url.params["filter"] == "types:facility"
+        assert request.url.params["page"] == "101"
+        return httpx.Response(
+            200,
+            json={
+                "number_of_results": 16325,
+                "items": [facility_record(1), facility_record(2)],
+            },
+        )
+
+    result = assert_completed(
+        execute(
+            adapter(transport),
+            science.FACILITY_SEARCH,
+            {"offset": 2001, "limit": 1, "sources": ["labs", "ror"]},
+        )
+    )
+    assert result["execution_mode"] == "live_api"
+    assert result["sources"]["labs"]["indexed"] == 4323
+    assert result["sources"]["ror"]["total_matches"] == 16325
+    assert result["sources"]["ror"]["next_offset"] == 2002
+    assert result["results"][-1]["id"] == facility_record(2)["id"]
+    assert result["results"][-1]["source"] == facility_record(2)["id"]
+    assert len(result["results"]) == 2
+
+
+def test_unified_search_reports_snapshot_fallback():
+    transport = lambda _: httpx.Response(503)
+    result = assert_completed(execute(adapter(transport), science.FACILITY_SEARCH, {}))
+    assert result["execution_mode"] == "snapshot"
+    assert result["sources"]["ror"]["live_fallback"]
+    assert result["sources"]["ror"]["total_matches"] == 439
+
+
+def test_stage_rfq_resolves_live_ror_id_without_submitting():
+    record = facility_record(1)
+    queries = []
+
+    def transport(request):
+        queries.append(request.method)
+        assert str(request.url) == science.ROR + "/000000001"
+        return httpx.Response(200, json=record)
+
+    integration = adapter(transport)
+    result = assert_completed(
+        execute(
+            integration,
+            science.FACILITY_RFQ,
+            {
+                "facility_ids": [
+                    science.LABS.jjm_snapshot()["labs"][0]["id"],
+                    record["id"],
+                ],
+                "request": {
+                    "capability": "calibration",
+                    "description": "Calibrate a pressure gauge.",
+                },
+            },
+        )
+    )
+    assert result["execution_mode"] == "staged_rfq"
+    assert result["submitted"] is False
+    assert [row["provenance"] for row in result["recipients"]] == [
+        "snapshot",
+        "live_api",
+    ]
+    assert queries == ["GET"]
+    for unavailable in ("https://bad.example/000000001", "ghcn/ACW00011647"):
+        rejected = execute(
+            integration,
+            science.FACILITY_RFQ,
+            {"facility_ids": [unavailable], "request": result["request"]},
+        )
+        assert rejected.payload["error"] == "facility_unavailable_for_rfq"
+    invalid_mode = execute(
+        integration,
+        science.FACILITY_RFQ,
+        {
+            "facility_ids": [record["id"]],
+            "request": result["request"],
+            "execution_mode": "live_api",
+        },
+    )
+    assert invalid_mode.payload["error"] == "invalid_science_input"
+    assert queries == ["GET"]
+
+
+def test_routed_facility_rfq_stage_and_supplier_handoff(tmp_path, monkeypatch):
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", unexpected)
+    settings = Settings(tmp_path)
+    app = create_app(settings)
+    with TestClient(app, base_url=settings.public_origin) as client:
+        registration = client.post(
+            "/orgs",
+            json={"name": "Facility buyer"},
+            headers={"Idempotency-Key": "a" * 32},
+        ).json()
+        headers = {"Authorization": "Bearer " + registration["token"]}
+        searched = client.post(
+            "/call/toorus.facilities.search",
+            headers={**headers, "Idempotency-Key": "search"},
+            json={"limit": 1, "sources": ["labs", "ror"]},
+        )
+        assert searched.status_code == 200, searched.text
+        assert searched.headers["X-Toorus-Served-By"] == science.FACILITY_SEARCH
+        facility_ids = [row["id"] for row in searched.json()["results"]]
+        request = {
+            "capability": "xrd",
+            "description": "Powder X-ray diffraction quote",
+            "deliverables": "Raw CSV",
+        }
+        stage = client.post(
+            "/call/toorus.facilities.rfq",
+            headers={**headers, "Idempotency-Key": "stage"},
+            json={"facility_ids": facility_ids, "request": request},
+        )
+        assert stage.status_code == 200, stage.text
+        assert stage.headers["X-Toorus-Cost-Micro"] == "0"
+        assert stage.headers["X-Toorus-Served-By"] == science.FACILITY_RFQ
+        packet = stage.json()
+        assert packet["status"] == "staged" and packet["submitted"] is False
+        assert [row["id"] for row in packet["recipients"]] == facility_ids
+        assert client.get("/rfqs", headers=headers).json() == []
+        supplier_ids = [
+            app.state.auth.add_supplier(name, ["xrd"])["supplier_id"]
+            for name in ("First lab", "Second lab")
+        ]
+        body = {"staged_call_id": packet["call_id"], "supplier_id": supplier_ids}
+        outsider = client.post(
+            "/orgs", json={"name": "Other buyer"}, headers={"Idempotency-Key": "b" * 32}
+        ).json()
+        blocked = client.post(
+            "/rfqs",
+            json=body,
+            headers={
+                "Authorization": "Bearer " + outsider["token"],
+                "Idempotency-Key": "steal",
+            },
+        )
+        assert blocked.status_code == 404, blocked.text
+        quote = client.post(
+            "/rfqs", headers={**headers, "Idempotency-Key": "submit"}, json=body
+        )
+        assert quote.status_code == 200, quote.text
+        rfqs = quote.json()["rfqs"]
+        assert {row["supplier_id"] for row in rfqs} == set(supplier_ids)
+        assert all(
+            row["request"] == {**request, "staged_call_id": packet["call_id"]}
+            for row in rfqs
+        )
+        assert {row["request_id"] for row in rfqs} == {quote.json()["request_id"]}
 
 
 def test_bundled_snapshot_integrity_and_sample_provenance(tmp_path):

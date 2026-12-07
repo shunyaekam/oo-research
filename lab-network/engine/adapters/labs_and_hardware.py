@@ -1018,10 +1018,10 @@ def build_labs_and_hardware(data_dir: Path):
     )
     add(
         "braket.rigetti.run",
-        "AWS Braket Rigetti",
+        "AWS Braket Rigetti Cepheus-1-108Q",
         "quantum.run",
         obj(CIRCUIT, CIRCUIT_REQUIRED),
-        "Run an OpenQASM circuit on Rigetti Cepheus. Reserve the maximum task fee and settle the actual shot tariff.",
+        "Run an OpenQASM circuit on Rigetti Cepheus-1-108Q when online. The last reported device status is PAUSED.",
         kind="instrument",
         mode="metered",
         evidence="instrument",
@@ -1036,6 +1036,8 @@ def build_labs_and_hardware(data_dir: Path):
             "per_shot_micro": SHOT_MICRO,
             "maximum_shots": MAX_SHOTS,
             "device_arn": RIGETTI_ARN,
+            "device_status": "PAUSED",
+            "qubits": 108,
             "byok_json_fields": ["access_key_id", "secret_access_key", "bucket"],
             "byok_optional_fields": ["session_token"],
             "operator_bucket_env": "OO_BRAKET_BUCKET",

@@ -168,6 +168,14 @@ ROUTES = {
         "Find active research facilities worldwide.",
         ("ror.facilities.search",),
     ),
+    "facilities.search": (
+        "Search Toorus lab directories, measurement stations and ROR together.",
+        ("facility_registry.search",),
+    ),
+    "facilities.rfq": (
+        "Stage a multi-facility request for quote for review and supplier handoff.",
+        ("facility_registry.rfq",),
+    ),
 }
 
 

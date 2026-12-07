@@ -24,16 +24,11 @@
     "availability": "unknown",
     "instruments": [
       {
-        "id": "arn:aws:braket:us-east-1::device/qpu/ionq/Forte-1",
-        "name": "Forte-1",
-        "region": "us-east-1",
-        "technique": "gate-based"
-      },
-      {
         "id": "arn:aws:braket:us-east-1::device/qpu/ionq/Forte-Enterprise-1",
         "name": "Forte-Enterprise-1",
         "region": "us-east-1",
-        "technique": "gate-based"
+        "technique": "gate-based",
+        "qubits": 36
       }
     ]
   },
@@ -134,16 +129,12 @@
     "availability": "unknown",
     "instruments": [
       {
-        "id": "arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3",
-        "name": "Ankaa-3",
-        "region": "us-west-1",
-        "technique": "gate-based"
-      },
-      {
         "id": "arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q",
         "name": "Cepheus-1-108Q",
         "region": "us-west-1",
-        "technique": "gate-based"
+        "technique": "gate-based",
+        "qubits": 108,
+        "device_status": "PAUSED"
       }
     ]
   }

@@ -76,6 +76,18 @@ A supplier accepts the job, then follows its sample policy. Digital inputs may g
 
 Slot bids bind the lot terms. Pooling requires a matching nonempty pool key, explicit sharing consent, and identical acquisition requirements. Buyer-supplied pooled specimens also need a matching `requirements.specimen_id`. Clearing becomes available at the deadline. The supplier receives the clearing receipt and linked orders. Winners are debited at clearing. Delivery of one pooled acquisition attaches the same raw artifact to every active participant’s order and accrues the corresponding supplier payables. Stripe Connect batches whole cents across a supplier’s payables. Residual micro-USD stays on the payable record.
 
+## Facility search and staged RFQs
+
+Call `toorus.facilities.search` with an optional `query`. The `sources` array defaults to `["labs", "stations", "ror"]`. Each selected source applies the same `offset` and `limit` independently and reports its own `next_offset`. Use a single source when paging it. The bundled directories contain 4,323 lab records and 44,344 NOAA stations. Source counts may overlap. Live instances query the public ROR API, with a fallback to the 439-record bundle. Set `ror_mode="snapshot"` to use the bundle. Narrow broad ROR queries to page within the provider’s 10,000-result window. The saved snapshot reports 16,325 ROR facilities.
+
+Call `toorus.facilities.rfq` with `facility_ids` from search results and a `request` containing `capability` and `description`. Optional request text fields are `sample`, `deliverables`, and `timeline`. The response records `execution_mode="staged_rfq"` and `submitted=false` with each recipient’s source. NOAA stations provide archive observations. To send requests to supplier inboxes, verify the registered Toorus supplier IDs and POST `{supplier_id, staged_call_id}` to `/rfqs` using the stage’s `call_id`. The endpoint uses the tenant’s saved request and the normal supplier eligibility and safety checks.
+
+## Aquila validation and submission
+
+Call `braket.quera.run` or route the same input through `toorus.quantum.run`. Send `shots` and a `drive` with 2D `sites` in meters, binary `filling`, and `amplitude`, `phase`, and `detuning` arrays of time–value pairs. Times are in seconds, amplitude and detuning in radians per second, and phase in radians. The Toorus profile accepts global drive, sites at least 4 µm apart in a 75 × 76 µm area, programs up to 4 µs, and Rabi frequency up to 15.8 rad/µs. Device resolutions and waveform checks apply to both validation and submission.
+
+Omit `execute_live` or set it to `false` for free validation and a price estimate. A physical submission requires `execute_live=true` on a live instance, AWS credentials, and a regional Braket output bucket. Install the `braket` extra for a wheel deployment. Aquila’s quoted tariff is $0.30 per task plus $0.01 per shot. AWS supplies the task reference after accepting the submission.
+
 ## Application state and discovery
 
 `app.state` exposes `settings`, `db`, `auth`, `ledger`, `registry`, `engine`, `orders`, `market`, `campaigns`, `safety`, `stripe`, and `mcp` for trusted integrations. `GET /contracts` exposes the registered route inventory. FastMCP’s `tools/list` publishes the MCP input schemas.
@@ -122,7 +134,7 @@ The key column marks operations that require an idempotency key. Parameters show
 | `GET /campaigns` | buyer | — | — |
 | `GET /campaigns/{campaign_id}` | buyer | — | — |
 | `POST /campaigns/{campaign_id}/advance` | buyer | yes | receipt_or_observation |
-| `POST /rfqs` | buyer | yes | supplier_id, request |
+| `POST /rfqs` | buyer | yes | supplier_id, request=None, staged_call_id=None |
 | `GET /rfqs` | buyer | — | — |
 | `GET /rfqs/{rfq_id}` | buyer | — | — |
 | `POST /quotes/{quote_id}/accept` | buyer | yes | max_total_micro, campaign_id=None |
@@ -176,7 +188,7 @@ review(call_id, usefulness, reason='', idempotency_key=None)
 balance()
 plan_measurement(hypotheses, measurements, decision_utilities=None, min_eig_bits=1e-09)
 advance_campaign(campaign_id, receipt_or_observation, idempotency_key=None)
-request_quote(supplier_id, request, idempotency_key=None)
+request_quote(supplier_id, request=None, staged_call_id=None, idempotency_key=None)
 place_order(quote_id, max_total_micro, campaign_id=None, idempotency_key=None)
 get_order(order_id)
 cancel_order(order_id, reason, idempotency_key=None)

@@ -203,6 +203,8 @@ class Campaigns:
                     or acquired["charged_micro"] != cost
                 ):
                     raise EngineError(409, "receipt_cost_mismatch")
+                if acquired["evidence_kind"] == "validation":
+                    raise EngineError(409, "acquisition_required")
                 if config["require_fresh_replicate"] and (
                     acquired["cache_hit"]
                     or acquired["evidence_kind"]

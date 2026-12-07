@@ -9,7 +9,7 @@ RUN apt-get update \
     && groupadd --gid 10001 toorus \
     && useradd --uid 10001 --gid 10001 --no-create-home toorus \
     && install -d -m 0700 -o toorus -g toorus /data \
-    && pip install --no-cache-dir 'mcp==1.30.0' 'httpx>=0.27,<1' 'jsonschema>=4.20,<5' 'Pillow>=11,<14' 'cryptography>=44' 'uvicorn>=0.30' 'starlette>=0.40'
+    && pip install --no-cache-dir 'mcp==1.30.0' 'httpx>=0.27,<1' 'jsonschema>=4.20,<5' 'Pillow>=11,<14' 'cryptography>=44' 'uvicorn>=0.30' 'starlette>=0.40' 'boto3>=1.34,<2'
 
 # Use the repository root as build context. Include only the server and its source data.
 COPY lab-network/engine/ /app/lab-network/engine/

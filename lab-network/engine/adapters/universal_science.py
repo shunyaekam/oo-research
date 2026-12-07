@@ -1,6 +1,7 @@
 """Free public scientific archives, marine models, and directory searches."""
 
 import json
+import re
 from copy import deepcopy
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -14,8 +15,23 @@ from ..catalog import AdapterResult
 from . import DRAFT, ProviderAdapter, choices, entry, integer, obj, provider, string
 
 REGISTRY = provider("global_crawler")
+LABS = provider("facilities")
 INDEX = REGISTRY.INDEX
 ROR = REGISTRY.ROR
+FACILITY_SEARCH = "facility_registry.search"
+FACILITY_RFQ = "facility_registry.rfq"
+FACILITY_SOURCES = ("labs", "stations", "ror")
+ROR_ID = r"https://ror\.org/0[0-9a-hj-km-np-tv-z]{6}[0-9]{2}"
+ROR_PAGE_SIZE = 20
+ROR_RESULT_LIMIT = 10_000
+ROR_ERRORS = (
+    httpx.HTTPError,
+    ValueError,
+    KeyError,
+    TypeError,
+    StopIteration,
+    AttributeError,
+)
 
 CERN = "https://opendata.cern.ch/api/records/"
 PDBE = "https://www.ebi.ac.uk/pdbe/api/pdb/entry/summary/"
@@ -178,6 +194,70 @@ def local_search(key, params):
         "indexed": len(searchable[key]),
         "snapshot_sha256": document["sha256"],
         "snapshot_crawled_utc": document["crawled_utc"],
+    }
+
+
+@lru_cache(maxsize=1)
+def lab_directory():
+    return json.loads((INDEX.parent / "catalog.json").read_bytes())
+
+
+@lru_cache(maxsize=1)
+def station_index():
+    document = json.loads((INDEX.parent / "measurement-stations.json").read_bytes())
+    rows = {}
+    for station, name, country_code, lat, lng, readings, _ in document["stations"]:
+        facility_id = f"ghcn/{station}"
+        rows[facility_id] = {
+            "id": facility_id,
+            "kind": "weather_station",
+            "name": name,
+            "country": document["countries"].get(country_code, country_code),
+            "country_code": country_code,
+            "lat": lat,
+            "lng": lng,
+            "observations": readings,
+            "source": "https://doi.org/" + document["doi"],
+            "year": document["year"],
+            "access": "archive_only",
+        }
+    return rows
+
+
+@lru_cache(maxsize=1)
+def lab_index():
+    return {
+        row["id"]: row
+        for row in LABS.matching_facilities("", "all", directory=lab_directory())
+    }
+
+
+@lru_cache(maxsize=1)
+def ror_index():
+    document, _ = local_index()
+    return {
+        row["ror_id"]: ror_facility(row)
+        for row in document["ror_facilities"]
+        if row["status"] == "active"
+    }
+
+
+def ror_facility(row):
+    return {
+        **row,
+        "id": row["ror_id"],
+        "kind": "ror_facility",
+        "source": row["ror_id"],
+    }
+
+
+def facility_page(rows, offset, limit, *, total, accessible=None, **provenance):
+    accessible = total if accessible is None else min(total, accessible)
+    return {
+        **provenance,
+        "total_matches": total,
+        "next_offset": offset + limit if offset + limit < accessible else None,
+        "results": rows,
     }
 
 
@@ -361,6 +441,57 @@ class UniversalScienceAdapter(ProviderAdapter):
                     evidence="existing",
                 ),
                 self.facilities,
+            ),
+            (
+                schema_entry(
+                    FACILITY_SEARCH,
+                    "Toorus Facility Registry",
+                    "facilities.search",
+                    obj(
+                        {
+                            "query": DIRECTORY_QUERY,
+                            "offset": integer(0),
+                            "limit": LIMIT,
+                            "sources": array(choices(*FACILITY_SOURCES), 3),
+                            "ror_mode": choices("live_api", "snapshot"),
+                        }
+                    ),
+                    "Search bundled labs, weather stations and ROR facilities with separate pagination and provenance for each source.",
+                    ROR,
+                    evidence="existing",
+                ),
+                self.facility_search,
+            ),
+            (
+                schema_entry(
+                    FACILITY_RFQ,
+                    "Toorus Facility Registry",
+                    "facilities.rfq",
+                    obj(
+                        {
+                            "facility_ids": array(string(200, minimum=1), 100),
+                            "execution_mode": choices("staged_rfq"),
+                            "request": obj(
+                                {
+                                    "capability": string(200, minimum=1, pattern=r"\S"),
+                                    "description": string(
+                                        8000, minimum=1, pattern=r"\S"
+                                    ),
+                                    "sample": string(4000),
+                                    "deliverables": string(4000),
+                                    "timeline": string(1000),
+                                },
+                                ("capability", "description"),
+                            ),
+                            "ror_mode": choices("live_api", "snapshot"),
+                        },
+                        ("facility_ids", "request"),
+                    ),
+                    "Stage one RFQ for selected facility IDs. Use its call ID and verified Toorus supplier IDs with POST /rfqs to request quotes.",
+                    ROR,
+                    evidence="existing",
+                ),
+                self.facility_rfq,
             ),
         ]
         super().__init__("universal_science", operations)
@@ -546,14 +677,7 @@ class UniversalScienceAdapter(ProviderAdapter):
     def facilities(self, params, _context):
         try:
             payload = self.live_facilities(params)
-        except (
-            httpx.HTTPError,
-            ValueError,
-            KeyError,
-            TypeError,
-            StopIteration,
-            AttributeError,
-        ):
+        except ROR_ERRORS:
             result = local_search("ror_facilities", params)
             document, _ = local_index()
             payload = {
@@ -569,9 +693,16 @@ class UniversalScienceAdapter(ProviderAdapter):
         if query := params.get("query", "").strip():
             options["query"] = query
         limit = int(params.get("limit", 20))
+        offset = int(params.get("offset", 0))
+        first_page = offset // ROR_PAGE_SIZE + 1
+        last_page = min(
+            (offset + limit - 1) // ROR_PAGE_SIZE + 1, ROR_RESULT_LIMIT // ROR_PAGE_SIZE
+        )
+        # Even offsets past ROR's paging cap need the query's actual reported count.
+        count = 0
         records = {}
         with self.client() as client:
-            for page in range(1, (limit + 19) // 20 + 1):
+            for page in range(min(first_page, last_page), last_page + 1):
                 data = (
                     client.get(ROR, params={**options, "page": page})
                     .raise_for_status()
@@ -581,14 +712,169 @@ class UniversalScienceAdapter(ProviderAdapter):
                 items = data["items"]
                 if type(count) is not int or count < 0 or not isinstance(items, list):
                     raise ValueError("Invalid ROR search results")
-                for item in items:
+                start = (page - 1) * ROR_PAGE_SIZE
+                for item in items[
+                    max(0, offset - start) : max(0, offset + limit - start)
+                ]:
                     if item["status"] == "active" and "facility" in item["types"]:
                         row = REGISTRY.ror_record(item)
                         records.setdefault(row["ror_id"], REGISTRY.tagged(row))
-                if page * 20 >= count:
+                if page * ROR_PAGE_SIZE >= count:
                     break
         return {
             "source": "live",
             "total_matches": count,
             "results": list(records.values())[:limit],
         }
+
+    @staticmethod
+    def use_live_ror(params, context):
+        return context.billing_mode == "live" and params.get("ror_mode") != "snapshot"
+
+    def facility_search(self, params, context):
+        query = params.get("query", "")
+        terms = query.casefold().split()
+        offset = int(params.get("offset", 0))
+        limit = int(params.get("limit", 20))
+        sources = params.get("sources", FACILITY_SOURCES)
+        pages = {}
+        if "labs" in sources:
+            rows = LABS.matching_facilities(query, "all", directory=lab_directory())
+            pages["labs"] = facility_page(
+                rows[offset : offset + limit],
+                offset,
+                limit,
+                total=len(rows),
+                indexed=len(lab_index()),
+                source="bundled_lab_registry",
+                execution_mode="snapshot",
+            )
+        if "stations" in sources:
+            rows = [
+                row
+                for row in station_index().values()
+                if all(
+                    term
+                    in " ".join(
+                        (
+                            row["id"],
+                            row["name"],
+                            row["country"],
+                            row["country_code"],
+                            "weather station",
+                        )
+                    ).casefold()
+                    for term in terms
+                )
+            ]
+            pages["stations"] = facility_page(
+                rows[offset : offset + limit],
+                offset,
+                limit,
+                total=len(rows),
+                indexed=len(station_index()),
+                source="measurement-stations.json",
+                execution_mode="snapshot",
+            )
+        if "ror" in sources:
+            pages["ror"] = self.facility_ror_page(params, context, offset, limit)
+        return AdapterResult(
+            {
+                "execution_mode": (
+                    "live_api"
+                    if pages.get("ror", {}).get("execution_mode") == "live_api"
+                    else "snapshot"
+                ),
+                "sources": pages,
+                "results": [row for page in pages.values() for row in page["results"]],
+            },
+            cost_micro=0,
+        )
+
+    def facility_ror_page(self, params, context, offset, limit):
+        document, _ = local_index()
+        if self.use_live_ror(params, context):
+            try:
+                result = self.live_facilities(params)
+                return facility_page(
+                    [ror_facility(row) for row in result["results"]],
+                    offset,
+                    limit,
+                    total=result["total_matches"],
+                    accessible=ROR_RESULT_LIMIT,
+                    execution_mode="live_api",
+                    source=ROR,
+                    result_window_limit=ROR_RESULT_LIMIT,
+                )
+            except ROR_ERRORS:
+                fallback = True
+        else:
+            fallback = False
+        result = local_search("ror_facilities", params)
+        return facility_page(
+            [ror_facility(row) for row in result["results"]],
+            offset,
+            limit,
+            total=result["total_matches"],
+            indexed=result["indexed"],
+            snapshot_reported_total=document["ror_facilities_total"],
+            snapshot_sha256=result["snapshot_sha256"],
+            snapshot_crawled_utc=result["snapshot_crawled_utc"],
+            execution_mode="snapshot",
+            source="global-science-index.json",
+            live_fallback=fallback,
+        )
+
+    def facility_rfq(self, params, context):
+        recipients = []
+        for facility_id in params["facility_ids"]:
+            if facility_id.startswith("ghcn/"):
+                row = station_index().get(facility_id)
+            elif facility_id.startswith("https://ror.org/"):
+                row = ror_index().get(facility_id)
+            else:
+                row = lab_index().get(facility_id)
+            provenance = "snapshot"
+            if (
+                row is None
+                and self.use_live_ror(params, context)
+                and re.fullmatch(ROR_ID, facility_id)
+            ):
+                try:
+                    item = self.get(ROR + "/" + facility_id.rsplit("/", 1)[1]).payload
+                    if (
+                        item["id"] == facility_id
+                        and item["status"] == "active"
+                        and "facility" in item["types"]
+                    ):
+                        row = ror_facility(REGISTRY.ror_record(item))
+                        provenance = "live_api"
+                except httpx.HTTPStatusError as exc:
+                    if exc.response.status_code != 404:
+                        raise
+            if row is None or row.get("access") == "archive_only":
+                return AdapterResult(
+                    {
+                        "error": "facility_unavailable_for_rfq",
+                        "facility_id": facility_id,
+                    },
+                    state="failed",
+                )
+            recipients.append({**row, "provenance": provenance})
+        return AdapterResult(
+            {
+                "execution_mode": "staged_rfq",
+                "status": "staged",
+                "submitted": False,
+                "call_id": context.call_id,
+                "recipients": recipients,
+                "request": params["request"],
+                "handoff": {
+                    "method": "POST",
+                    "path": "/rfqs",
+                    "staged_call_id": context.call_id,
+                    "required": ["supplier_id"],
+                },
+            },
+            cost_micro=0,
+        )

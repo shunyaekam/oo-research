@@ -8,10 +8,11 @@ from collections.abc import Callable
 from copy import deepcopy
 from dataclasses import dataclass
 from datetime import datetime
+from decimal import Decimal
 from hashlib import sha256
 from hmac import compare_digest
 from html.parser import HTMLParser
-from itertools import pairwise
+from itertools import combinations, pairwise
 from pathlib import Path
 from statistics import median
 from time import monotonic, time
@@ -214,6 +215,20 @@ class GlobalInstrumentsAdapter:
                 raise Rejected("quote_required")
             if item["metadata"]["live_status"] == "provider_handoff":
                 raise Rejected("provider_handoff_required")
+            if endpoint_id == AQUILA and params.get("execute_live") is not True:
+                braket_action(params, analog=True)
+                target, _, tariff, _ = BRAKET[AQUILA]
+                return AdapterResult(
+                    {
+                        "execution_mode": "dry_run",
+                        "validated": True,
+                        "device_arn": "arn:aws:braket:" + target,
+                        "shots": params["shots"],
+                        "estimated_cost_micro": TASK_MICRO + tariff * params["shots"],
+                        "currency": "USD",
+                    },
+                    cost_micro=0,
+                )
             if context.billing_mode == "test":
                 return self.fixture(endpoint_id, params, context)
             if context.billing_mode != "live":
@@ -292,10 +307,10 @@ AQUILA = "braket.quera.run"
 # Device, supported Toorus shot interval, and published USD tariff in micro-USD.
 BRAKET = {
     "braket.ionq.run": (
-        "us-east-1::device/qpu/ionq/Forte-1",
-        (100, 1024),
+        "us-east-1::device/qpu/ionq/Forte-Enterprise-1",
+        (100, 5000),
         80_000,
-        "IonQ Forte-1 trapped-ion",
+        "IonQ Forte Enterprise 1 trapped-ion",
     ),
     "braket.iqm.run": (
         "eu-north-1::device/qpu/iqm/Garnet",
@@ -323,18 +338,42 @@ POSITION = {
     "items": False,
 }
 COORDINATE = array(number(-0.001, 0.001), 2, 2)
-TIME_POINT = {
-    "type": "array",
-    "prefixItems": [number(0, 0.01), {"type": "number"}],
-    "minItems": 2,
-    "items": False,
+# SI units. Toorus uses a 4 us, global-drive-only subset of Aquila's capabilities.
+AQUILA_LIMITS = {
+    "number_sites_max": 256,
+    "width_m": 7.5e-5,
+    "height_m": 7.6e-5,
+    "spacing_radial_min_m": 4e-6,
+    "spacing_vertical_min_m": 4e-6,
+    "position_resolution_m": 1e-8,
+    "time_max_s": 4e-6,
+    "time_resolution_s": 1e-9,
+    "time_delta_min_s": 5e-8,
+    "detuning_scope": "global",
+    "shifting_field_supported": False,
 }
+AQUILA_FIELDS = {
+    # Minimum and maximum, value resolution, maximum slew rate in SI units.
+    "amplitude": (0, 15_800_000, 400, 4e14),
+    "phase": (-99, 99, 5e-7, None),
+    "detuning": (-125_000_000, 125_000_000, 0.2, 6e15),
+}
+
+
+def aquila_series(bounds):
+    point = {
+        "type": "array",
+        "prefixItems": [number(0, AQUILA_LIMITS["time_max_s"]), number(*bounds[:2])],
+        "minItems": 2,
+        "items": False,
+    }
+    return array(point, 2, 1000)
+
+
 DRIVE = required(
-    sites=array(COORDINATE, 1, 256),
-    filling=array(choices(0, 1), 1, 256),
-    amplitude=array(TIME_POINT, 2, 1000),
-    phase=array(TIME_POINT, 2, 1000),
-    detuning=array(TIME_POINT, 2, 1000),
+    sites=array(COORDINATE, 1, AQUILA_LIMITS["number_sites_max"]),
+    filling=array(choices(0, 1), 1, AQUILA_LIMITS["number_sites_max"]),
+    **{name: aquila_series(bounds) for name, bounds in AQUILA_FIELDS.items()},
 )
 
 
@@ -363,29 +402,75 @@ def braket_client(context, service, region):
     )
 
 
+def aquila_action(drive):
+    if len(drive["sites"]) != len(drive["filling"]) or not any(drive["filling"]):
+        raise Rejected("invalid_atom_arrangement")
+    # Decimal arithmetic keeps limits inclusive even for translated registers.
+    limits = {
+        key: Decimal(str(value))
+        for key, value in AQUILA_LIMITS.items()
+        if type(value) in (int, float)
+    }
+    sites = [tuple(Decimal(str(value)) for value in site) for site in drive["sites"]]
+    if any(
+        not coord.is_finite() or coord % limits["position_resolution_m"]
+        for site in sites
+        for coord in site
+    ):
+        raise Rejected("invalid_ahs_position_resolution")
+    xs, ys = zip(*sites)
+    if max(xs) - min(xs) > limits["width_m"] or max(ys) - min(ys) > limits["height_m"]:
+        raise Rejected("invalid_ahs_bounding_box")
+    if any(
+        (ax - bx) ** 2 + (ay - by) ** 2 < limits["spacing_radial_min_m"] ** 2
+        for (ax, ay), (bx, by) in combinations(sites, 2)
+    ):
+        raise Rejected("invalid_ahs_radial_spacing")
+    if any(
+        b - a < limits["spacing_vertical_min_m"] for a, b in pairwise(sorted(set(ys)))
+    ):
+        raise Rejected("invalid_ahs_vertical_spacing")
+
+    fields = {}
+    durations = set()
+    for name, (_, _, resolution, slew) in AQUILA_FIELDS.items():
+        times, values = zip(*drive[name])
+        ts = [Decimal(str(value)) for value in times]
+        vs = [Decimal(str(value)) for value in values]
+        if (
+            any(not t.is_finite() or t % limits["time_resolution_s"] for t in ts)
+            or ts[0] != 0
+            or any(b - a < limits["time_delta_min_s"] for a, b in pairwise(ts))
+        ):
+            raise Rejected("invalid_ahs_time_series")
+        if any(not v.is_finite() or v % Decimal(str(resolution)) for v in vs):
+            raise Rejected("invalid_ahs_field_resolution")
+        if name == "amplitude" and (vs[0] or vs[-1]):
+            raise Rejected("invalid_ahs_amplitude_endpoints")
+        if slew is not None and any(
+            abs(b - a) > Decimal(str(slew)) * (end - start)
+            for (a, b), (start, end) in zip(pairwise(vs), pairwise(ts))
+        ):
+            raise Rejected("invalid_ahs_field_slew")
+        durations.add(ts[-1])
+        fields[name] = {
+            "time_series": {"times": list(times), "values": list(values)},
+            "pattern": "uniform",
+        }
+    if len(durations) != 1:
+        raise Rejected("invalid_ahs_duration")
+    return {
+        "braketSchemaHeader": {"name": "braket.ir.ahs.program", "version": "1"},
+        "setup": {
+            "ahs_register": {"sites": drive["sites"], "filling": drive["filling"]}
+        },
+        "hamiltonian": {"drivingFields": [fields], "localDetuning": []},
+    }
+
+
 def braket_action(params, analog):
     if analog:
-        drive = params["drive"]
-        if len(drive["sites"]) != len(drive["filling"]) or not any(drive["filling"]):
-            raise Rejected("invalid_atom_arrangement")
-        fields = {}
-        for name in ("amplitude", "phase", "detuning"):
-            times, values = zip(*drive[name])
-            if times[0] != 0 or any(a >= b for a, b in pairwise(times)):
-                raise Rejected("invalid_ahs_time_series")
-            fields[name] = {
-                "time_series": {"times": list(times), "values": list(values)},
-                "pattern": "uniform",
-            }
-        if len({field["time_series"]["times"][-1] for field in fields.values()}) != 1:
-            raise Rejected("invalid_ahs_duration")
-        return {
-            "braketSchemaHeader": {"name": "braket.ir.ahs.program", "version": "1"},
-            "setup": {
-                "ahs_register": {"sites": drive["sites"], "filling": drive["filling"]}
-            },
-            "hamiltonian": {"drivingFields": [fields], "localDetuning": []},
-        }
+        return aquila_action(params["drive"])
 
     qubits = params["qubits"]
     lines = ["OPENQASM 3.0;", f"qubit[{qubits}] q;", f"bit[{qubits}] c;"]
@@ -403,6 +488,7 @@ def braket_action(params, analog):
 
 def braket_submit(_adapter, params, context):
     target, _, tariff, _ = BRAKET[context.endpoint_id]
+    action = braket_action(params, context.endpoint_id == AQUILA)
     region = target.split(":")[0]
     device = "arn:aws:braket:" + target
     shots = params["shots"]
@@ -416,7 +502,6 @@ def braket_submit(_adapter, params, context):
     )
     if not re.fullmatch(r"amazon-braket-[a-z0-9][a-z0-9-]{0,47}", bucket):
         raise Rejected("braket_bucket_required")
-    action = braket_action(params, context.endpoint_id == AQUILA)
     client = braket_client(context, "braket", region)
     from botocore.exceptions import BotoCoreError, ClientError
 
@@ -1753,17 +1838,36 @@ def build_entries():
 
     for endpoint, (target, (minimum, maximum), per_shot, name) in BRAKET.items():
         shots = integer(minimum, maximum)
-        schema = (
-            required(shots=shots, drive=DRIVE)
-            if endpoint == AQUILA
-            else obj({**CIRCUIT, "shots": shots}, CIRCUIT_REQUIRED)
-        )
+        schema = obj({**CIRCUIT, "shots": shots}, CIRCUIT_REQUIRED)
+        description = f"Run a physical task on {name}; reserve the maximum tariff and settle per submitted shot."
+        device_metadata = {}
+        if endpoint == AQUILA:
+            schema = obj(
+                {"shots": shots, "drive": DRIVE, "execute_live": {"type": "boolean"}},
+                ("shots", "drive"),
+            )
+            description = (
+                "Validate and quote a global-drive Aquila program in SI units. "
+                "Set execute_live=true on a live Toorus instance to submit it."
+            )
+            device_metadata = {
+                "device_status": "ONLINE",
+                "atoms": AQUILA_LIMITS["number_sites_max"],
+                "live_approval_param": "execute_live",
+                "ahs_limits": {
+                    **AQUILA_LIMITS,
+                    "rabi_range_rad_s": list(AQUILA_FIELDS["amplitude"][:2]),
+                    "detuning_range_rad_s": list(AQUILA_FIELDS["detuning"][:2]),
+                },
+            }
+        if endpoint == "braket.ionq.run":
+            device_metadata = {"device_status": "ONLINE", "qubits": 36}
         add(
             endpoint,
             "AWS Braket " + name,
             "quantum.run",
             schema,
-            f"Run a physical task on {name}; reserve the maximum tariff and settle per submitted shot.",
+            description,
             "https://braket." + target.split(":")[0] + ".amazonaws.com/",
             mode="metered",
             interface="aws_sdk",
@@ -1783,6 +1887,7 @@ def build_entries():
                 "byok_optional_fields": ["session_token"],
                 "operator_bucket_env": "OO_BRAKET_BUCKET",
                 "live_dependency": "boto3",
+                **device_metadata,
             },
         )
 

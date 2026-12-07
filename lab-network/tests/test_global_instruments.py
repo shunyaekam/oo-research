@@ -116,7 +116,7 @@ BYOK_INPUTS = {
 METERED = {
     "braket.ionq.run": CIRCUIT,
     "braket.iqm.run": CIRCUIT,
-    "braket.quera.run": {"shots": 200, "drive": DRIVE},
+    "braket.quera.run": {"shots": 200, "drive": DRIVE, "execute_live": True},
     "braket.aqt.run": CIRCUIT,
 }
 TARIFFS = {
@@ -215,6 +215,19 @@ def test_default_app_catalog(tmp_path):
             item["price_micro"] == 300_000 + price * item["metadata"]["maximum_shots"]
         )
         assert item["metadata"]["per_shot_micro"] == price
+    ionq = entries["braket.ionq.run"]["metadata"]
+    assert (
+        ionq["device_arn"]
+        == "arn:aws:braket:us-east-1::device/qpu/ionq/Forte-Enterprise-1"
+    )
+    assert ionq["qubits"] == 36
+    assert ionq["maximum_shots"] == 5000
+    rigetti = app.state.registry.entries["braket.rigetti.run"]["metadata"]
+    assert rigetti["device_status"] == "PAUSED"
+    assert (
+        rigetti["device_arn"]
+        == "arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q"
+    )
     assert entries["lco.telescope.observe"]["capability"] == "astro.exposure"
     assert entries["skyfi.earth.task"]["capability"] == "earth.satellite"
 
@@ -799,6 +812,156 @@ def test_routed_analog_job_through_default_app(tmp_path):
         assert result.status_code == 200, result.text
         assert result.json()["simulated"]
         assert result.headers["X-Toorus-Cost-Micro"] == "0"
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "error"),
+    [
+        ("sites", [[0, 0], [3.99e-6, 0]], "invalid_ahs_radial_spacing"),
+        ("sites", [[0, 0], [4e-6, 3.99e-6]], "invalid_ahs_vertical_spacing"),
+        ("sites", [[0, 0], [75.01e-6, 0]], "invalid_ahs_bounding_box"),
+        ("sites", [[0, 0], [0, 76.01e-6]], "invalid_ahs_bounding_box"),
+        ("sites", [[0, 0], [4.001e-6, 0]], "invalid_ahs_position_resolution"),
+        ("sites", [[0, 0], [0, 0]], "invalid_ahs_radial_spacing"),
+        ("filling", [1], "invalid_atom_arrangement"),
+        ("amplitude", [[0, 0], [1e-6, 15_800_400]], "invalid_instrument_input"),
+        ("phase", [[0, 0], [4.001e-6, 0]], "invalid_instrument_input"),
+        ("detuning", [[0, 125_000_000.2], [1e-6, 0]], "invalid_instrument_input"),
+        ("detuning", [[0, 0], [49e-9, 0], [1e-6, 0]], "invalid_ahs_time_series"),
+        ("detuning", [[0, 0], [51.5e-9, 0], [1e-6, 0]], "invalid_ahs_time_series"),
+        ("detuning", [[0, 0.1], [1e-6, 0]], "invalid_ahs_field_resolution"),
+        ("detuning", [[0, 0], [2e-6, 0]], "invalid_ahs_duration"),
+        ("detuning", [[0, float("nan")], [1e-6, 0]], "invalid_ahs_field_resolution"),
+        ("shiftingField", {}, "invalid_instrument_input"),
+        ("localDetuning", [], "invalid_instrument_input"),
+    ],
+)
+def test_aquila_rejects_invalid_program_before_aws(
+    adapter, monkeypatch, field, value, error
+):
+    monkeypatch.setattr(
+        instruments, "braket_client", lambda *_: pytest.fail("AWS called")
+    )
+    endpoint = instruments.AQUILA
+    for approved in (False, True):
+        result = adapter.execute(
+            endpoint,
+            {"shots": 1, "drive": {**DRIVE, field: value}, "execute_live": approved},
+            context(endpoint),
+        )
+        assert result.state == "failed"
+        assert result.payload["error"] == error
+
+
+def test_aquila_inclusive_limits_and_quotes_without_funds(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        instruments, "braket_client", lambda *_: pytest.fail("AWS called")
+    )
+    settings = Settings(
+        tmp_path,
+        billing_mode="live",
+        public_origin="https://toorus.example",
+        master_key="a" * 32,
+    )
+    app = create_app(settings)
+    params = {
+        "shots": 1000,
+        "drive": {
+            "sites": [[-1e-6, -2e-6], [3e-6, -2e-6], [74e-6, 74e-6]],
+            "filling": [1, 0, 1],
+            "amplitude": [[0, 0], [50e-9, 15_800_000], [4e-6, 0]],
+            "phase": [[0, 0], [4e-6, 0]],
+            "detuning": [[0, -125_000_000], [4e-6, 125_000_000]],
+        },
+    }
+    with TestClient(app, base_url=settings.public_origin) as client:
+        registration = client.post(
+            "/orgs",
+            json={"name": "Analog dry run"},
+            headers={"Idempotency-Key": "a" * 32},
+        )
+        for i, approval in enumerate(({}, {"execute_live": False})):
+            response = client.post(
+                "/call/toorus.quantum.run",
+                headers={
+                    "Authorization": "Bearer " + registration.json()["token"],
+                    "Idempotency-Key": f"aquila-dry-{i}",
+                    "X-Toorus-Route-Max-Cost": "0",
+                },
+                json={**params, **approval},
+            )
+            assert response.status_code == 200, response.text
+            assert response.headers["X-Toorus-Cost-Micro"] == "0"
+            assert response.json()["execution_mode"] == "dry_run"
+            assert response.json()["estimated_cost_micro"] == 10_300_000
+            assert response.json()["validated"]
+            assert "provider_ref" not in response.json()
+        balance = app.state.ledger.balance(registration.json()["org_id"])
+        assert balance["spent_micro"] == balance["held_micro"] == 0
+        fresh = client.post(
+            "/call/toorus.quantum.run",
+            headers={
+                "Authorization": "Bearer " + registration.json()["token"],
+                "Idempotency-Key": "fresh-acquisition",
+            },
+            json={**params, "evidence_policy": "fresh_independent"},
+        )
+        assert fresh.status_code == 409, fresh.text
+        assert fresh.json()["error"] == "no_eligible_route"
+
+
+def test_aquila_live_submission_requires_both_gates(adapter, monkeypatch):
+    from types import ModuleType
+    from unittest.mock import Mock
+
+    exceptions = ModuleType("botocore.exceptions")
+    exceptions.BotoCoreError = type("BotoCoreError", (Exception,), {})
+    exceptions.ClientError = type("ClientError", (Exception,), {})
+    monkeypatch.setitem(sys.modules, "botocore.exceptions", exceptions)
+    monkeypatch.setenv("OO_BRAKET_BUCKET", "amazon-braket-toorus-test")
+    client = Mock()
+    client.get_device.return_value = {
+        "deviceStatus": "ONLINE",
+        "deviceCapabilities": json.dumps(
+            {
+                "service": {
+                    "shotsRange": [1, 1000],
+                    "deviceCost": {"unit": "shot", "price": 0.01},
+                }
+            }
+        ),
+    }
+    client.create_quantum_task.return_value = {"quantumTaskArn": "test-aws-task-arn"}
+    open_client = Mock(return_value=client)
+    monkeypatch.setattr(instruments, "braket_client", open_client)
+    endpoint = instruments.AQUILA
+    approved = METERED[endpoint]
+    dry = adapter.execute(
+        endpoint, {**approved, "execute_live": False}, context(endpoint)
+    )
+    assert dry.payload["execution_mode"] == "dry_run"
+    simulated = adapter.execute(endpoint, approved, context(endpoint, test=True))
+    assert simulated.provider_ref.startswith("test-")
+    open_client.assert_not_called()
+
+    result = adapter.execute(endpoint, approved, context(endpoint))
+    assert result.state == "pending"
+    assert result.provider_ref == "test-aws-task-arn"
+    open_client.assert_called_once_with(context(endpoint), "braket", "us-east-1")
+    assert client.create_quantum_task.call_count == 1
+    submission = client.create_quantum_task.call_args.kwargs
+    assert submission["clientToken"] == "call_123"
+    assert (
+        submission["deviceArn"] == "arn:aws:braket:us-east-1::device/qpu/quera/Aquila"
+    )
+    assert submission["shots"] == 200
+    action = json.loads(submission["action"])
+    assert action["setup"]["ahs_register"] == {
+        "sites": DRIVE["sites"],
+        "filling": DRIVE["filling"],
+    }
+    assert action["hamiltonian"]["localDetuning"] == []
+    assert action["hamiltonian"]["drivingFields"][0]["detuning"]["pattern"] == "uniform"
 
 
 def test_metered_braket_uses_task_token_and_validates_s3_artifact(adapter, monkeypatch):
