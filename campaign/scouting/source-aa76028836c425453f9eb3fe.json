@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "PHYS-21523",
+    "title": "Black Hole Complementarity and the Harlow-Hayden Conjecture",
+    "source": "https://doi.org/10.48550/arxiv.1301.4505",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21523/desenyon-spec-audit-hh-equals-quantum-crypto.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Black Hole Complementarity and the Harlow-Hayden Conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21523] Spec audit: Harlow\u2013Hayden decoding hardness is equivalent to quantum commitments (Brakerski)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3291",
+          "state": "closed"
+        },
+        {
+          "title": "spec_audit(PHYS-21523): complementarity paper graded as formal-proof target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2326",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21523. Susskind\u2019s v2 Eq. (4.3) asks for a unitary acting only on the early radiation R that isolates the partner of a designated late qubit B. The following paragraphs conjecture exponential implementation cost in the number n = N\u2212M of radiation qubits, even with the initial state and scrambling unitary known in advance. I shortlisted a precise existential circuit version of that question. Does there exist a uniformly polynomial-time preparable family of pure states on BHR, with B one qubit and H of polynomial size in n, and a constant c > 0, such that for every sufficiently large n an unrestricted R-only unitary can extract a qubit with Bell acceptance at least 1\u2212negl(n), yet every R-only circuit with Bell acceptance at least 0.99 uses at least 2^(cn) gates from a fixed finite universal gate set? Circuits may be chosen nonuniformly with full knowledge of the preparation. The existential quantifier, 0.99 threshold and gate model are intake choices. [Susskind, Eq. (4.3) and following discussion](https://arxiv.org/pdf/1301.4505#page=31)",
+    "significance": "This asks whether efficient global preparation can coexist with exponential cost for extracting entanglement from the accessible subsystem. An exponential lower bound would address the gate-count claim. Translating gate count into the time available to Alice in the AMPS experiment also requires a physical model of parallelism and available hardware.",
+    "settlement_test": "A positive answer needs an explicit uniform preparation family, a proof of the strong R-only decoding promise, and a lower bound over all allowed circuits meeting the 0.99 threshold, including circuits chosen with unlimited classical preprocessing. A negative answer needs to rule out that lower bound for every promised family. A subexponential upper bound for every such family would suffice. One easy family only rules out a universal hardness claim.",
+    "aliases": "Harlow\u2013Hayden conjecture, HH decoding task, AMPS radiation distillation, black-hole radiation decoding (BHRD). The Uhlmann Transformation Problem and quantum EFI pairs are equivalent formulations at the polynomial-efficiency level in the cited models.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1301.4505v1\",\"https://arxiv.org/abs/1301.4505\",\"https://arxiv.org/pdf/1301.4505\",\"https://arxiv.org/pdf/1301.4504\",\"https://arxiv.org/pdf/1607.05256\",\"https://arxiv.org/pdf/2211.05491\",\"https://arxiv.org/abs/2306.13073\",\"https://drops.dagstuhl.de/storage/00lipics/lipics-vol362-itcs2026/html/LIPIcs.ITCS.2026.24/LIPIcs.ITCS.2026.24.html\",\"https://github.com/Okidoki9903/unsolved-science/pull/2326\",\"https://github.com/Okidoki9903/unsolved-science/pull/2326/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/3291\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21523/desenyon-spec-audit-hh-equals-quantum-crypto.json\"]",
+    "proof_or_witness": "I used the supplied notebook for an exact control on Eq. (4.3). In B,R1,R2 order, use (|000\u27e9 \u00b1 |111\u27e9)/\u221a2 and decode with CNOT R1\u2192R2, taking R1 as output. The acceptance condition is unit squared overlap with \u03a6+ on B,R1. The minus input is the expected failure for this fixed circuit and becomes an exact success after a Z correction on R1. The run returned `1 True` and `0 False`. This checks the extraction criterion on an easy instance only. The exact calculation is recorded in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpuixq6wgu/work/Progress.txt).\n\n```python\nfrom fractions import Fraction\nfor phase in (1, -1):\n    projected = {}\n    for (b, r, t), amplitude in [((0, 0, 0), 1), ((1, 1, 1), phase)]:\n        t ^= r\n        if b == r:\n            projected[t] = projected.get(t, 0) + amplitude\n    p = sum(Fraction(a*a, 4) for a in projected.values())\n    print(p, p == 1)\n```",
+    "remaining_obligation": "Harlow and Hayden \u00a73.4 give a counting argument for generic initial states, and Aaronson\u2019s Theorem 6.5.3 obtains hard circuit-prepared examples assuming quantum-secure injective one-way functions. Brakerski\u2019s Assumption 2 quantifies over the same type of efficiently generated pure HBR families, with an unrestricted strong decoder and every polynomial-size R-only decoder having negligible success-weighted advantage above the 1/4 baseline. His Theorems 4.1 and 5.2 prove that this existential hardness is equivalent to the existence of quantum EFI pairs, and hence to secure quantum commitments. Bostanci, Efron, Metger, Poremba, Qian and Yuen give the polynomial-time characterization via average-case Uhlmann transformation. These results leave the unconditional exponential gate bound and its applicability to a specified evaporation ensemble open. Desenyon\u2019s merged #3291 already records the cryptographic equivalence. Jakeybakeypants\u2019s closed #2326 identifies the missing formal specification. The shortlist concerns the stronger exponential bound, with no new solution credit for either audit or the finite control. [Harlow and Hayden](https://arxiv.org/pdf/1301.4504#page=26) \u00b7 [Aaronson](https://arxiv.org/pdf/1607.05256#page=63) \u00b7 [Brakerski](https://arxiv.org/pdf/2211.05491) \u00b7 [Bostanci et al.](https://arxiv.org/abs/2306.13073) \u00b7 [Merged #3291](https://github.com/Okidoki9903/unsolved-science/pull/3291) \u00b7 [Closed #2326](https://github.com/Okidoki9903/unsolved-science/pull/2326)",
+    "human_brief": "The physical question is which states an evaporating black hole actually produces. If an evaporation model gives the early radiation a structure that Alice can exploit, the next step is to test a decoder built around that structure. Counting arguments over arbitrary initial states cannot tell us whether that decoder works. The web-access skill file was inaccessible under the workspace permissions, so I used direct browsing for the source review.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T06:58:38.447051+00:00"
+}
