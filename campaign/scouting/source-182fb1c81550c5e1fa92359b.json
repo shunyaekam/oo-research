@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21515",
+    "title": "Empirical tests of the black hole no-hair conjecture using gravitational-wave observations",
+    "source": "https://doi.org/10.1103/physrevd.98.104020",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21515/jakeybakeypants-spec-audit-ringdown-mass-degeneracy.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Empirical tests of the black hole no-hair conjecture using gravitational-wave observations",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21515] Separate remnant mass from single-mode ringdown deviations",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1101",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21515, intake question 1, formulated from Carullo et al. (2018), Eqs. (1) and (7). For one exactly measured, labeled (2,2,0) ringdown mode at fixed dimensionless spin, does a perfect Kerr fit at some free positive detector-frame remnant mass imply zero fractional shifts in both frequency and damping time at the true mass? The proposed implication ranges over every admissible fixed spin with finite, nonzero mode scales, every true mass M > 0, and every pair of shifts \u03b4_\u03c9, \u03b4_\u03c4 > \u22121. The answer is no. [Original paper, Sec. V](https://pure.rug.nl/ws/files/76809883/PhysRevD.98.104020.pdf#page=2)",
+    "significance": "A free mass can absorb a correlated change in the mode frequency and damping time even with noiseless data. Carullo et al. already used inspiral and merger information to restrict the remnant mass and spin in Sec. V. Their six simulated signals constrained the dominant-mode frequency shift to about 1.5% at 90% credibility. The audit addresses a benchmark acceptance rule that omits this independent information. [Original paper](https://pure.rug.nl/ws/files/76809883/PhysRevD.98.104020.pdf#page=2) \u00b7 [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1101)",
+    "settlement_test": "One nonzero shift pair giving exactly the same measured frequency and damping time as Kerr at another positive mass refutes question 1. For the broader empirical test, the Kerr prediction is that for each remnant satisfying the Kerr and linear-ringdown hypotheses, there exists a single mass\u2013spin pair shared by every measured mode. A decisive event-level rejection would exclude every common pair under a prespecified decision rule, using independently constrained remnant parameters or enough independently measured mode observables to overconstrain the fit, with mode identification and waveform uncertainties accounted for.",
+    "aliases": "Black-hole spectroscopy, Kerr spectroscopy, ringdown tests of the no-hair theorem, quasinormal-mode consistency tests. The exact intake subquestion concerns single-mode mass\u2013deviation degeneracy.",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://journals.aps.org/prd/abstract/10.1103/PhysRevD.98.104020\",\"https://pure.rug.nl/ws/files/76809883/PhysRevD.98.104020.pdf#page=2\",\"https://arxiv.org/abs/1805.04760\",\"https://github.com/Okidoki9903/unsolved-science/pull/1101\",\"https://github.com/Okidoki9903/unsolved-science/pull/1101/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21515/jakeybakeypants-spec-audit-ringdown-mass-degeneracy.json\",\"https://journals.aps.org/prd/abstract/10.1103/PhysRevD.73.064030\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.34.905\",\"https://arxiv.org/abs/0806.0016\",\"https://journals.aps.org/prd/abstract/10.1103/PhysRevD.99.123029\",\"https://journals.aps.org/prd/abstract/10.1103/PhysRevD.100.089903\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.123.111102\",\"https://journals.aps.org/prl/abstract/10.1103/6c61-fm1n\"]",
+    "proof_or_witness": "Jakeybakeypants established the counterexample in PR #1101, which GitHub records as merged on November 30, 2026. At fixed spin write \u03c9_Kerr = W/M and \u03c4_Kerr = TM. For any positive real s \u2260 1, the shifts (s\u22121, 1/s\u22121) at M give precisely the Kerr pair at M/s. I replayed the published rational fixture. At M = 60 and shifts (1/4, \u22121/5), the scaled pair (\u03c9/W, \u03c4/T) is (1/48, 48), identical to Kerr at M = 48. Equal amplitude, phase and time origin give identical strain throughout the one-mode model in Eq. (1). Fixing M = 60 independently recovers both injected shifts exactly. Scope is noiseless, fixed-spin, one-mode algebra. [Merged report and executable fixture](https://github.com/Okidoki9903/unsolved-science/pull/1101/files)",
+    "remaining_obligation": "Question 1 is settled by the merged counterexample. The repository-wide submission search was inaccessible, so coverage beyond the verified PR is incomplete. For the broader empirical lead, Carullo, Del Pozzo and Veitch analyzed GW150914, Isi et al. reported an overtone-based test on the same event, and LIGO\u2013Virgo\u2013KAGRA used the quadrupolar fundamental and first overtone in GW250114 to constrain their spectral pattern to tens of percent. These results test Kerr consistency for particular events and models. Robinson\u2019s Kerr uniqueness theorem and the stationary vacuum classification by Chru\u015bciel and Costa apply to regular stationary vacuum exteriors under their geometric hypotheses, including a connected nondegenerate horizon and analyticity in the latter result. Applying uniqueness to the 2018 ringdown requires the remnant to have reached such a background and its measured signal to be described by linear perturbations. The paper title alone supplies no further precise unresolved claim. [GW150914 agnostic analysis](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.99.123029) \u00b7 [GW150914 overtone test](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.123.111102) \u00b7 [GW250114 spectroscopy](https://journals.aps.org/prl/abstract/10.1103/6c61-fm1n) \u00b7 [Robinson](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.34.905) \u00b7 [Chru\u015bciel and Costa](https://arxiv.org/abs/0806.0016)",
+    "human_brief": "At the same spin, a lighter black hole rings faster and fades sooner. If those two changes line up exactly, even a perfect recording of one tone leaves the mass ambiguous. That makes an independent mass estimate from the earlier signal, or a second clearly resolved tone tied to the same remnant, more informative than a more precise recording of the first tone alone.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T01:21:37.558401+00:00"
+}
