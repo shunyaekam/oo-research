@@ -1,0 +1,28 @@
+{
+  "slug": "noise-mpemba",
+  "title": "Noise-induced Mpemba reversal and a depolarization-proof witness on three IBM Heron processors",
+  "topic": "Live superconducting hardware",
+  "date": "2026-12-06",
+  "finding": "Entropy asymmetry reversed on three IBM processors while a one-site witness kept its ordering.",
+  "summary": "Two quantum states traded places when ranked by how much they break excitation-number symmetry. We observed the reversal on three 156-qubit IBM Heron chips. A separate one-site measure kept the same ordering at every measured endpoint.",
+  "source": "lab-network/evidence/noise-mpemba/REPORT.md",
+  "findings": [
+    "P1 used the same physical qubit pairs for both states and targeted an exact local depolarizing channel with retention 3/5. The live experiment implemented the target with a stratified mixture of Pauli gates across 50 pairs. Both the Rényi-2 and von Neumann entropy asymmetries reversed their ordering on every chip.",
+    "P2 reproduced both reversals with 120 native CZ echo cycles on Fez and Marrakesh and 240 on Kingston. Each cycle uses two CZ gates per pair and ideally cancels. The bare-X diagnostic passed on all three chips. With a deliberately added CZ, the fraction of positive X measurements rose from near one-half to 0.956–0.981.",
+    "Across the 12 protocol and processor endpoints, the smaller of the two signed entropy margins was 6.2σ–44.3σ, where σ is one whole-shot bootstrap standard error. The fixed-weight witness C⁽¹⁾ stayed strictly lower for state A than for state B at all 12 endpoints. Common uniform local depolarization scales both witness values by the same positive factor, so it preserves their ordering.",
+    "The six IBM Quantum jobs used the $0 Open Plan. Offline replay checked all three live count archives and passed 45 of 45 Toorus field comparisons in a single HTTP 200 response."
+  ],
+  "scope": "The measured reversal applies to these circuits, reconstructed marginals and early and late endpoints. The sampling errors condition on the recorded settings and do not quantify calibration drift or readout bias. The witness guarantee applies to common uniform local depolarization. The echo measurements leave the hardware noise mechanism and thermal relaxation open.",
+  "replay_note": "Run these commands from the repository root. The replay regenerates the report and results from the three archived IBM joint histograms.",
+  "commands": ".venv/bin/pytest lab-network/tests/test_noise_mpemba_discovery.py -q\n.venv/bin/python lab-network/evidence/noise-mpemba/replay.py",
+  "replay_detail": "Replay uses no live QPU calls and incurs no charges. The results file records the exact archive and source SHA-256 hashes, software versions and Toorus receipts.",
+  "replay_setup": "python3.12 -m venv .venv\n.venv/bin/python -m pip install pytest ./lab-network numpy==2.5.5 scipy==1.18.1 qiskit==2.6.3 qiskit-ibm-runtime==0.52.1",
+  "evidence": {
+    "Results, hashes and Toorus receipts": "lab-network/evidence/noise-mpemba/results.json",
+    "Raw IBM Fez data (jobs dcb3ivsaia7s73esbin0 and dcb3j3so36ts73d542a0)": "lab-network/evidence/noise-mpemba/raw_ibm_fez.json",
+    "Raw IBM Kingston data (jobs dcb3j7caia7s73esbjbg and dcb3jbo6hquc73a8gimg)": "lab-network/evidence/noise-mpemba/raw_ibm_kingston.json",
+    "Raw IBM Marrakesh data (jobs dcb3jgkaia7s73esbk10 and dcb3k7q47qes73bm3js0)": "lab-network/evidence/noise-mpemba/raw_ibm_marrakesh.json",
+    "Live acquisition code": "lab-network/evidence/noise-mpemba/run_live_mpemba_heron.py",
+    "Offline replay code": "lab-network/evidence/noise-mpemba/replay.py"
+  }
+}
