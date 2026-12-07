@@ -1,6 +1,6 @@
 # Worker solve efficiency
 
-Compared 11,488 method-run receipts. Worker revisions are classified by Git ancestry.
+Compared 11,499 method-run receipts. Worker revisions are classified by Git ancestry.
 [Daily serial began at `71dfc852`](https://github.com/shunyaekam/oo-research/commit/71dfc852a5dd8a6e3bf800037ba2ef46e7e0291d). [Daily parallel began at `965c4aa1`](https://github.com/shunyaekam/oo-research/commit/965c4aa18053a69ad981cf367a287d0f14488384).
 Hourly covers ancestors of the serial change. Daily serial runs descend from the serial change and predate the parallel change in ancestry. Daily parallel runs descend from the parallel change. Each change itself belongs to its new cohort.
 — indicates unavailable, unattributed, or insufficient observations. An empty cohort has zero recorded runs.
@@ -65,12 +65,12 @@ The phase follows the recorded stage, with method-specific labels for intake, ex
 | Daily serial | intake | 3 | completed 1, failed 2 | 141.6 (3/3) | 1/3 | 1/1 |
 | Daily serial | search | 43 | completed 43 | 135.2 (43/43) | 0/0 | 0/0 |
 | Daily serial | solve | 1 | completed 1 | 390.5 (1/1) | 1/1 | 1/1 |
-| Daily parallel | All phases | 5,751 | completed 5,564, failed 178, timeout 9 | 35,472.1 (5751/5751) | 126/128 | 120/126 |
+| Daily parallel | All phases | 5,762 | completed 5,574, failed 179, timeout 9 | 35,482.3 (5762/5762) | 126/128 | 120/126 |
 | Daily parallel | exploratory notebook | 2 | completed 2 | 382.6 (2/2) | 2/2 | 2/2 |
 | Daily parallel | independent review | 11 | completed 9, failed 2 | 1,323.8 (11/11) | 11/11 | 9/11 |
 | Daily parallel | intake | 113 | completed 107, failed 6 | 10,873.4 (113/113) | 111/113 | 107/111 |
 | Daily parallel | method evaluation | 1 | completed 1 | 63.2 (1/1) | 1/1 | 1/1 |
-| Daily parallel | search | 5,623 | completed 5,444, failed 170, timeout 9 | 22,631.1 (5623/5623) | 0/0 | 0/0 |
+| Daily parallel | search | 5,634 | completed 5,454, failed 171, timeout 9 | 22,641.3 (5634/5634) | 0/0 | 0/0 |
 | Daily parallel | solve | 1 | completed 1 | 198.0 (1/1) | 1/1 | 1/1 |
 | Unclassified | All phases | 0 | — | — (0/0) | 0/0 | 0/0 |
 
