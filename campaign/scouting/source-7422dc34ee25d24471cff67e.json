@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30060",
+    "title": "Structure and Evolution of Low-Mass Stars: An Overview and Some Open Problems",
+    "source": "http://arxiv.org/abs/astro-ph/0703724v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30060/phase-shift-lab-spec-audit-arxp-30060.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Structure and Evolution of Low-Mass Stars: An Overview and Some Open Problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30060] Spec audit (arXiv:astro-ph/0703724v1): astro-ph/0703724v1, 'Structure and Evolution of Low-Mass Stars: An Overview...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1606",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30060, Catelan \u00a73.4.1, ground-state E1 subquestion. At the helium-burning benchmark E_cm = 300 keV, do the amplitudes from the \u00b9\u2076O 1\u207b level about 45 keV below the \u03b1 threshold and the broad 1\u207b resonance about 2.42 MeV above it interfere constructively or destructively in \u00b9\u00b2C(\u03b1,\u03b3\u2080)\u00b9\u2076O? Catelan tentatively favored constructive interference. The question is extracted from a numbered section of the review. In the later empirical test, compare both sign branches after refitting the nuisance parameters in each branch, conditional on the specified multilevel R-matrix model, data, and transfer constraint.",
+    "significance": "The sign affects the extrapolated electric-dipole capture rate at helium-burning energies. That rate helps determine how much carbon becomes oxygen toward the end of core helium burning in low-mass stars.",
+    "settlement_test": "Fit both sign branches to the same capture data and independent transfer constraint, using the same treatment of systematic errors and allowing each branch its own best fit. A decisive result retains an acceptable constructive branch while the best destructive branch fails the stated fit criterion or requires a subthreshold asymptotic normalization coefficient incompatible with transfer measurements. For the published test, reproduce deBoer et al.'s Fig. 21 and Table XXIV under their fitting assumptions.",
+    "aliases": "\u00b9\u00b2C(\u03b1,\u03b3\u2080)\u00b9\u2076O ground-state E1 capture, low-energy E1 interference, and the strong versus weak E1 S-factor solutions. The two 1\u207b levels are also identified by their excitation energies near 7.12 and 9.59 MeV.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/astro-ph/0703724v1\",\"https://arxiv.org/abs/astro-ph/0703724\",\"https://arxiv.org/html/astro-ph/0703724\",\"https://arxiv.org/pdf/astro-ph/0703724\",\"https://github.com/Okidoki9903/unsolved-science/pull/1606\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30060/phase-shift-lab-spec-audit-arxp-30060.json\",\"https://www.iris.unina.it/handle/11588/510288\",\"https://arxiv.org/pdf/1709.03144\",\"https://arxiv.org/html/2605.07027\",\"https://journals.aps.org/prc/abstract/10.1103/hy6l-43l3\"]",
+    "proof_or_witness": "Published empirical witness. DeBoer et al. (2017) compared the same low-energy E1 sign alternatives identified by Catelan. With higher 1\u207b levels represented explicitly and the subthreshold normalization anchored to the independent transfer measurement, they report E1 \u03c7\u00b2 values of 259.8 for constructive interference and 583.8 for destructive interference. The arithmetic check gives \u0394\u03c7\u00b2 = 324.0, exceeding their stated benchmark of 169. They also found that freeing the normalization drove the destructive fit toward a value incompatible with transfer data. The result is a model- and data-conditioned empirical exclusion. The earlier Gialanella et al. measurement had left the destructive branch viable. Mukhamedzhanov's 2026 reanalysis with updated normalization inputs still finds enhancement of the E1 S factor, with values of 62 and 85 keV b at 300 keV for its two input sets. [Earlier measurement](https://www.iris.unina.it/handle/11588/510288), [deBoer et al., Fig. 21 and Table XXIV](https://arxiv.org/pdf/1709.03144), [Mukhamedzhanov, Table 5](https://arxiv.org/html/2605.07027).",
+    "remaining_obligation": "The selected E1 sign has a published empirical resolution within the stated fit. The exact stellar-energy S factor and the total capture rate remain separate questions. The intake arithmetic uses the published fit values. ArXiv lists only v1 for Catelan. The same-title AIP proceedings version, DOI 10.1063/1.2790333, was identified, and its full text could not be retrieved through the web tool.",
+    "human_brief": "Both oxygen levels feed the same capture channel, so their amplitudes can add or cancel even though one level lies below the energy needed to come in as carbon plus helium. That makes an independent measurement of how strongly the below-threshold state couples to carbon and helium especially valuable. Otherwise, a fit can make that state artificially weak and conceal the cancellation. Phase-shift-lab's merged PR #1606 correctly identified the catalogue entry as a broad review and supplied no E1 result. Credit for settling the E1 sign in the published fit goes to deBoer and colleagues. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1606), [deBoer et al.](https://arxiv.org/pdf/1709.03144).",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T12:56:19.681900+00:00"
+}
