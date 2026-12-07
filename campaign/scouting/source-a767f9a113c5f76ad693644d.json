@@ -1,0 +1,52 @@
+{
+  "lead": {
+    "id": "ARXP-30061",
+    "title": "Open Problem: Separating Geometric and Algorithmic Compression via Cayley-Table Completion",
+    "source": "http://arxiv.org/abs/2605.29885v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30061/jakeybakeypants-spec-audit-cayley-completion-oracle.json",
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30061/noeloo6-random-isotope-identification.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open Problem: Separating Geometric and Algorithmic Compression via Cayley-Table Completion",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 3,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30061] Decode solvable group isotopes in polynomial time at the sharp random sample order",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3004",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30061] Sharp sampling orders for identifying a group isotope",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2016",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30061] Spec audit: exact Cayley-table completion oracle",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/490",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30061, Huh\u2019s Open Problem 2, asks whether a global minimizer of the flatness-regularized empirical loss recovers an entire order-n group table with high probability from O(n log n) uniformly sampled entries. Section 3 gives the HyperCube factorization T_abc = Tr(A_a B_b C_c)/n and describes empirical Hessian-trace flatness. The paper leaves the sampling unit and decoding rule implicit. I shortlisted the full-product, unique-argmax version and fixed the precise loss below. [Original paper, \u00a7\u00a73\u20134](https://arxiv.org/html/2605.29885v1)",
+    "significance": "NOELOO6\u2019s merged report #2016 proves sharp identification orders among all labeled group isotopes, including unknown group type and independent labelings. The orders are \u0398(n log n) for full product labels and \u0398(n\u00b2 log n) for individual tensor bits. Its lower bounds already apply to genuine relabelings of a known group. Its constrained recovery corollary uses Huh, Horesh, and Jeong\u2019s Theorem 10, which requires a fully specified Latin target and exact factorization of that target. The report also proves that positive soft regularization precludes literal exact tensor interpolation. Jakeybakeypants\u2019s merged #490 supplies a finite group-table oracle. NOELOO6\u2019s open #3004 gives a separate expected-polynomial-time decoder for solvable groups and recovers the maximal solvable quotient in general. [Merged theorem and proof](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30061/artifacts/noeloo6-random-isotope-identification/README.md), [Merged oracle](https://github.com/Okidoki9903/unsolved-science/pull/490), [Open decoder submission](https://github.com/Okidoki9903/unsolved-science/pull/3004/files)",
+    "settlement_test": "Fix \u03bb = 7/8 using the normalized sensitivity of arXiv:2511.23152v5, Eq. (2). For each of m independent uniformly sampled input pairs, reveal the full noiseless product label c, charge squared error on its entire one-hot vector, and add \u03bb times the sensitivity summand for the positive triple (a,b,c). Minimize over all complex n\u00d7n factor slices. Does there exist an absolute C such that, for m = \u2308C n log n\u2309, uniformly over every group law on n labels, with probability 1\u2212o(1) every global minimizer gives the true product as the unique maximizer of Re T_abc in every cell? A proof of this bound settles the specified claim. A family with failure probability bounded away from zero for every candidate C refutes it. [Sensitivity definition and Lemma 5](https://arxiv.org/html/2511.23152v5)",
+    "aliases": "Algebraic completion, reconstruction of partial group multiplication tables, group-isotope identification, and HyperCube sensitivity or flatness minimization. The quadrangle-criterion reconstruction literature treats worst-case holes in nearly complete tables. Huh\u2019s ICLR paper gives empirical recovery from partial observations. The intake preprint\u2019s arXiv history lists v1 only. The November companion revision, Functional Compression as Occam\u2019s Razor, explicitly leaves partial-data recovery rates open. Hoyos et al.\u2019s October revision starts with a finite symmetry group defining the tensor algebra and proves symmetry-preserving approximation results. [Quadrangle criterion](https://www.sciencedirect.com/science/article/pii/S0195669801905487), [ICLR paper](https://proceedings.iclr.cc/paper_files/paper/2025/hash/09d320a5b92d74bbde3d0c4f52e680a9-Abstract-Conference.html), [Version history](https://arxiv.org/abs/2605.29885), [November revision](https://arxiv.org/html/2511.23152v5), [October revision](https://arxiv.org/abs/2605.20440)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/html/2605.29885v1\",\"https://arxiv.org/abs/2605.29885\",\"https://arxiv.org/abs/2511.23152\",\"https://arxiv.org/html/2511.23152v5\",\"https://arxiv.org/abs/2605.20440\",\"https://proceedings.iclr.cc/paper_files/paper/2025/hash/09d320a5b92d74bbde3d0c4f52e680a9-Abstract-Conference.html\",\"https://www.sciencedirect.com/science/article/pii/S0195669801905487\",\"https://github.com/Okidoki9903/unsolved-science/pull/490\",\"https://github.com/Okidoki9903/unsolved-science/pull/2016\",\"https://github.com/Okidoki9903/unsolved-science/pull/3004\",\"https://github.com/Okidoki9903/unsolved-science/pull/3004/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30061/jakeybakeypants-spec-audit-cayley-completion-oracle.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30061/noeloo6-random-isotope-identification.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30061/artifacts/noeloo6-random-isotope-identification/README.md\"]",
+    "proof_or_witness": "Finite counterexample to the implication from unique isotope completion to correct unrestricted decoding. Use C\u2082 with both diagonal cells observed, each labeled 0. Its two distinct labeled isotopes are XOR and flipped XOR, so the diagonal selects XOR uniquely. Set A\u2080=A\u2081=B\u2080=B\u2081=C\u2080=I\u2082 and C\u2081=diag(1,\u22121). The scores are (1,0) in every cell. These unitary factors attain the hard-interpolation sensitivity floor of 3 per observed cell by Lemma 5 and decode both off-diagonal cells incorrectly. For the specified soft loss, scale all factors by 1/2. For positive score t, Lemma 5 bounds the per-cell objective below by (1\u2212|t|)\u00b2+3\u03bb|t|^(4/3), whose unique scalar minimum is at |t|=1/8 for \u03bb=7/8. The scaled factors attain this bound exactly, give zero negative-score loss, and still strictly predict 0 everywhere. The exact Python check returned isotope counts 1 and 2 for the diagonal and empty masks respectively, unscaled scores (1,0), scaled positive score 1/8, and soft objective 119/128 per observed cell. [Replay script](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmp7fpg6xuj/work/cayley_check.py), [Progress log](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmp7fpg6xuj/work/Progress.txt)",
+    "remaining_obligation": "Establish or refute high-probability rigidity for unrestricted minimizers on random masks at the stated sample scale. The order-two witness concerns a specific mask and uses the positive-support sensitivity convention from the companion paper. The full Hessian trace over all observed one-hot coordinates is a separate objective whose minimizers require their own analysis.",
+    "human_brief": "Think of the two labels as rotations by zero and 180 degrees. The observed diagonal tests only a rotation composed with itself. Both tests return zero, so a model can give the two rotations identical internal representations and still win on the training loss. That suggests checking whether random observations force the model to distinguish different rotations through mixed compositions before trying to prove recovery.",
+    "evidence_kind": "new_claim"
+  },
+  "completed_at": "2026-12-07T14:00:48.603435+00:00"
+}

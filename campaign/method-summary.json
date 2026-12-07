@@ -136,6 +136,15 @@
       "outcome": "prior_resolution"
     },
     {
+      "problem": "ARXP-30061",
+      "runs": 1,
+      "seconds": "248.3",
+      "tokens": "864,868 / 5,103",
+      "coverage": "1/1",
+      "stage": "scout",
+      "outcome": "shortlist"
+    },
+    {
       "problem": "ARXP-30064",
       "runs": 2,
       "seconds": "278.6",
@@ -1145,8 +1154,8 @@
     },
     {
       "problem": "e27-schmidt",
-      "runs": 1097,
-      "seconds": "2,807.0",
+      "runs": 1098,
+      "seconds": "2,808.3",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1154,8 +1163,8 @@
     },
     {
       "problem": "gagatsos-2026-c1",
-      "runs": 3661,
-      "seconds": "11,116.6",
+      "runs": 3665,
+      "seconds": "11,123.4",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1163,8 +1172,8 @@
     },
     {
       "problem": "golay43",
-      "runs": 2195,
-      "seconds": "19,247.6",
+      "runs": 2197,
+      "seconds": "19,248.1",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1316,8 +1325,8 @@
     },
     {
       "problem": "refined-bmv",
-      "runs": 1107,
-      "seconds": "977.0",
+      "runs": 1108,
+      "seconds": "977.2",
       "tokens": "727,597 / 9,879",
       "coverage": "7/10",
       "stage": "search",
@@ -1361,8 +1370,8 @@
     },
     {
       "problem": "thomson-13",
-      "runs": 244,
-      "seconds": "107.5",
+      "runs": 245,
+      "seconds": "107.8",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1379,8 +1388,8 @@
     },
     {
       "problem": "werner-endpoint",
-      "runs": 1953,
-      "seconds": "2,326.4",
+      "runs": 1955,
+      "seconds": "2,327.9",
       "tokens": "67,096 / 624",
       "coverage": "1/1",
       "stage": "search",
@@ -1628,6 +1637,11 @@
       "samples": 1,
       "output_tokens": 2119,
       "hosted_seconds": 65.875876
+    },
+    "ARXP-30061": {
+      "samples": 1,
+      "output_tokens": 5103,
+      "hosted_seconds": 247.630767
     },
     "ARXP-30064": {
       "samples": 2,
@@ -2270,5 +2284,5 @@
       "hosted_seconds": 25.834953
     }
   },
-  "hosted_rates_updated_at": "2026-12-07T13:44:43.209+00:00"
+  "hosted_rates_updated_at": "2026-12-07T13:56:40.453+00:00"
 }
