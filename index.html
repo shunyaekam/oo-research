@@ -2,17 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Discoveries · oo research</title>
 <meta name="description" content="Explore the lab’s published findings, one interactive experiment at a time.">
 <meta property="og:title" content="Discoveries · oo research"><meta property="og:description" content="Quantum error checks, sphere packings and other published results, with interactive figures and evidence.">
 <meta property="og:image" content="https://shunyaekam.github.io/oo-research/site/assets/research-preview.png?v=map4">
 <link rel="icon" href="site/assets/oo-mark.png?v=torus"><link rel="stylesheet" href="site/discoveries.css?v=white-view">
 <script defer src="site/discovery-exhibits.js?v=gallery3"></script><script src="site/discoveries.js?v=gallery3" defer></script><script src="site/sphere.js" defer></script>
-<link rel="stylesheet" href="site/flowly.css?v=edition3"><link rel="stylesheet" href="site/navigation.css?v=glass2"><script defer src="site/navigation.js?v=metrics"></script><script defer src="site/flowly.js"></script><link rel="stylesheet" href="site/discovery-exhibits.css?v=gallery3"><link rel="stylesheet" href="site/gallery.css?v=gallery3"></head>
-<body>
+<link rel="stylesheet" href="site/flowly.css?v=edition3"><link rel="stylesheet" href="site/navigation.css?v=glass2"><script defer src="site/navigation.js?v=metrics"></script><script defer src="site/flowly.js"></script><link rel="stylesheet" href="site/discovery-exhibits.css?v=gallery3"><link rel="stylesheet" href="site/gallery.css?v=gallery3"><link rel="stylesheet" href="site/empirical.css"></head>
+<body class="research-home">
 <header class="lab-header"><a class="lab-mark" href="./" aria-label="oo research home"><img width="42" height="42" src="site/assets/torus.png" alt=""></a>
 <nav aria-label="Lab navigation"><a href="catalogue.html">Research map</a></nav>
 </header>
+<!-- Empirical Studies: begin -->
+<section class="home-studies" aria-labelledby="empirical-studies-title">
+<h2 id="empirical-studies-title"><a href="papers/empirical/">Empirical Studies <span aria-hidden="true">↗</span></a></h2>
+<ul>
+<li><a href="papers/quantum-thermalization/">We measured 12-qubit entanglement on three IBM processors.</a></li>
+<li><a href="papers/battery-scaling/">A fitted power law forecast battery fade best across 990 papers.</a></li>
+</ul>
+</section>
+<!-- Empirical Studies: end -->
 <main id="discoveries" aria-label="Research discoveries" aria-roledescription="carousel">
 <section class="result" data-result="code" data-label="Quantum error checks" aria-labelledby="code-title">
 <div class="description"><p class="field">Quantum error correction · Exact optimum</p>
@@ -45,7 +55,7 @@
 <div class="measurement"><span>Weight enumerator</span><output class="polynomial">1 + 90z⁶ + 135z⁸ + 30z¹⁰</output></div>
 <a class="source" href="papers/distance-four/">Read paper <span aria-hidden="true">↗</span></a></div>
 <figure><div class="histogram" role="img" aria-label="Counts of stabilizers by weight. Weight zero: 1. Six: 90. Eight: 135. Ten: 30. All other weights have zero.">
-<div style="--h:0.75%"><b>1</b><i></i><small>0</small></div><div style="--h:66.67%"><b>90</b><i></i><small>6</small></div><div style="--h:100%"><b>135</b><i></i><small>8</small></div><div style="--h:22.22%"><b>30</b><i></i><small>10</small></div></div>
+<div class="census-bar-1"><b>1</b><i></i><small>0</small></div><div class="census-bar-2"><b>90</b><i></i><small>6</small></div><div class="census-bar-3"><b>135</b><i></i><small>8</small></div><div class="census-bar-4"><b>30</b><i></i><small>10</small></div></div>
 <figcaption><span>Stabilizer weight</span><a class="record" href="certificates/wei-10-2-4.json">Census certificate ↗</a></figcaption></figure></section>
 <noscript><p class="fallback">Browse the <a href="catalogue.html">papers and research notes</a>.</p></noscript>
 </main>

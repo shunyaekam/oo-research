@@ -88,3 +88,23 @@ Althoff’s announcement points to a task-level map across disciplines. Use it w
 The Gaupenov–Guyon–Venier post is an intake control. Its Lean definition makes every orbit stationary by construction. Every starting integer refutes the assertion that all orbits eventually depart or descend. The repository encodes Rick Astley lyrics and links to the music video. Intake disposition is **parody / exclude from research queue**. A formally correct proof can establish a trivial proposition invented by its author. [Announcement](https://x.com/stutxo/status/2125321602753855891) · [Definitions](https://github.com/stutxo/gaupenov-guyon-venier/blob/main/GaupenovGuyonVenier/Definitions.lean) · [Text certificates](https://github.com/stutxo/gaupenov-guyon-venier/blob/main/GaupenovGuyonVenier/TextCertificates.lean)
 
 OpenAI reported a Lean-verified finite-time singularity for smoothly forced Navier–Stokes. Clay described the problem as apparently settled. After Levent Alpöge released his Claude-assisted Riemann Hypothesis proof, the Lean FRO and Mathlib Initiative reported reproducing the build, matching the exact target statement and checking the exported proof. Clay’s prize process separately requires a qualifying publication, elapsed time and community acceptance. Status checked November 25, 2026. [OpenAI](https://openai.com/index/navier-stokes-solution/) · [Clay announcement](https://www.claymath.org/news/navier-stokes-announcement/) · [Alpöge’s account](https://alpo.ge/remark.pdf) · [Lean verification](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Clay rules](https://www.claymath.org/millennium-problems/rules/)
+
+## Publish an empirical working paper
+
+The [Empirical Studies index](papers/empirical/) lists studies with data, methods, and replay instructions. Use the [Heron metadata](papers/quantum-thermalization/paper.json) or [battery metadata](papers/battery-scaling/paper.json) as a starting point. Set a unique slug, ISO date, homepage finding, plain-English summary and scope, replay commands, and links to the public receipts. Put the report and exact replay inputs under version control. Evidence and source paths in the metadata are relative to this repository. Links inside the Markdown are relative to the Markdown file.
+
+The builder uses Python 3.10+ and the `md2html` executable from md4c 0.6.0. To typeset LaTeX in Markdown, install Node.js and KaTeX 0.16.21 once. The example places the package in the ignored runtime directory.
+
+```sh
+npm install --prefix .runtime/paper-tools --no-save katex@0.16.21
+```
+
+From the repository root, publish or update the paper in one command.
+
+```sh
+./scripts/publish_paper.py --katex .runtime/paper-tools/node_modules/katex/dist/katex.mjs papers/PAPER-SLUG/paper.json
+```
+
+The command writes `papers/PAPER-SLUG/index.html`, updates `papers/index.json` and the public study index, and shows the two most recent studies on the homepage. For reports that use plain Markdown, omit `--katex`. Add `--check` to test for stale outputs without rewriting them. Run `./scripts/verify_publication.py` to check the published paths. Commit the report, receipts, metadata and generated files to the site’s publication branch for GitHub Pages.
+
+For the Toorus replays, use Python 3.12 and install `requirements.txt`, `pytest` and `./lab-network` in the repository's `.venv`. The [Heron replay](papers/quantum-thermalization/#replay) uses the archived IBM counts. The [battery replay](papers/battery-scaling/#replay) uses the exact Starrydata CSV archives. Run the refit in a fresh checkout or a separate copy.

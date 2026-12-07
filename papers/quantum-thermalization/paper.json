@@ -1,0 +1,28 @@
+{
+  "slug": "quantum-thermalization",
+  "title": "Thermalization and 12-qubit entanglement on three IBM Heron processors",
+  "topic": "Live superconducting hardware",
+  "date": "2026-12-06",
+  "finding": "We measured 12-qubit entanglement on three IBM processors.",
+  "summary": "We ran six jobs on three 156-qubit processors. Hardware noise pushed a thermalization measure below the bound for random pure states. A separate test confirmed 12-qubit entanglement on all three chips.",
+  "source": "lab-network/evidence/quantum-thermalization/REPORT.md",
+  "findings": [
+    "At circuit depth 8, the measured second frame potential was 0.3181 to 0.3225. The lower bound for random pure states is 1/3. The noiseless prediction was 0.3687. A nearly equal loss of polarization in every direction, called isotropic Bloch-ball contraction, explains how mixed states can fall below the pure-state bound.",
+    "The 12-qubit GHZ fidelity cleared the genuine multipartite entanglement threshold of 0.5 by more than 25 standard errors on each processor. The live calibration model overpredicted every held-out result, by roughly 13–19 percentage points at 12 qubits.",
+    "An exponential fit to sizes 3, 4 and 6 forecast sizes 8, 10 and 12 with lower error than either comparison model on all three chips. On ibm_fez it predicted 73.57% fidelity at 12 qubits, compared with 73.84% measured. The gap is 0.27 percentage points (0.36% relative). The report’s quoted 0.27% and 0.84% are absolute gaps in percentage points.",
+    "Toorus 0.3.0 replayed all six recorded field comparisons and reproduced the two-processor stopping decision. The third processor reproduced the below-bound measurement as a holdout."
+  ],
+  "scope": "The thermalization test used one fixed circuit seed at five depths on ibm_kingston, ibm_fez and ibm_marrakesh. The campaign used illustrative likelihoods. The hardware results apply to these circuits and runs.",
+  "replay_note": "From the repository root, run pytest to check the archived packet. Run the replay script in a fresh checkout or separate copy to regenerate results.json.",
+  "commands": ".venv/bin/pytest lab-network/tests/test_quantum_heron_discovery.py -q\n.venv/bin/python lab-network/evidence/quantum-thermalization/replay.py",
+  "replay_detail": "The offline replay checks raw count hashes and applies the Toorus checks and campaign to the archived hardware estimates. It submits no IBM jobs. For the code that extracts the estimates from the raw counts, read the live acquisition script.",
+  "replay_setup": "python3.12 -m venv .venv\n.venv/bin/python -m pip install -r requirements.txt pytest ./lab-network",
+  "evidence": {
+    "Results, hashes and Toorus receipts": "lab-network/evidence/quantum-thermalization/results.json",
+    "Raw IBM Kingston counts and calibration": "lab-network/evidence/quantum-thermalization/raw_ibm_kingston.json",
+    "Raw IBM Fez counts and calibration": "lab-network/evidence/quantum-thermalization/raw_ibm_fez.json",
+    "Raw IBM Marrakesh counts and calibration": "lab-network/evidence/quantum-thermalization/raw_ibm_marrakesh.json",
+    "Offline replay code": "lab-network/evidence/quantum-thermalization/replay.py",
+    "Live acquisition code": "lab-network/evidence/quantum-thermalization/run_live_heron_experiment.py"
+  }
+}

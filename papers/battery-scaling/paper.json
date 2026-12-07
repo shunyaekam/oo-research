@@ -1,0 +1,24 @@
+{
+  "slug": "battery-scaling",
+  "title": "Battery degradation forecasts across 990 published papers",
+  "topic": "Battery aging from published curves",
+  "date": "2026-12-06",
+  "finding": "A fitted power law forecast battery fade best across 990 papers.",
+  "summary": "A power law fitted to early battery data gave the most accurate late-capacity forecasts in the primary comparison. We fit each curve on the first 40% of its cycle span and tested the forecast on the remaining 60%.",
+  "source": "lab-network/evidence/battery-scaling/REPORT.md",
+  "findings": [
+    "A square-root law, N⁰·⁵, beat the linear law, N¹, in 27 of 27 populated settings. A power law with a free exponent beat the fixed square-root law in all 27. It reduced median paper-level normalized root-mean-square error by 37% in the primary comparison, from 0.1133 to 0.0712.",
+    "The solid-state versus liquid comparison found no robust shift in the degradation exponent. One tight match gave a small positive shift with an interval that touched zero. The log-fit check and a narrower recipe audit both gave a median difference of zero."
+  ],
+  "scope": "Starrydata at NIMS digitized the published curves. Each paper is one statistical cluster. The settings reuse data, and the architecture groups overlap mainly in nominal lithium–sulfur chemistry. These forecasts do not establish a universal exponent or an aging mechanism.",
+  "replay_note": "Download the input ZIP below. From the repository root, unpack it into .runtime/toorus-discovery-data, then run the offline refit and the replay test in the Toorus Python environment.",
+  "commands": "unzip papers/battery-scaling/replay-inputs.zip -d .runtime/toorus-discovery-data\n.venv/bin/python lab-network/evidence/battery-scaling/run_toorus_discovery.py\n.venv/bin/pytest lab-network/tests/test_battery_scaling_discovery.py -q",
+  "replay_detail": "Use a fresh checkout or a separate copy. The first command expects an empty destination, and the refit writes REPORT.md and results.json. The nine compressed tables match the original SHA-256 receipts. The public manifest keeps stable source URLs and replaces the original local manifest’s temporary download links, so its own hash differs. New Toorus receipt IDs and times also differ.",
+  "replay_setup": "python3.12 -m venv .venv\n.venv/bin/python -m pip install -r requirements.txt pytest ./lab-network",
+  "evidence": {
+    "Exact source tables and public replay manifest (ZIP, 8.5 MB)": "papers/battery-scaling/replay-inputs.zip",
+    "Results, source hashes and Toorus receipts (JSON, 14 MB)": "lab-network/evidence/battery-scaling/results.json",
+    "Offline analysis and replay code": "lab-network/evidence/battery-scaling/run_toorus_discovery.py",
+    "Replay test": "lab-network/tests/test_battery_scaling_discovery.py"
+  }
+}
