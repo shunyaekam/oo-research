@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21517",
+    "title": "Weak gravity conjecture in the AdS/CFT correspondence",
+    "source": "https://doi.org/10.1103/physrevd.92.126006",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Weak gravity conjecture in the AdS/CFT correspondence",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21517 is a paper-level lead. I select Nakayama and Nomura\u2019s \u00a7IV A, Eq. (11), the small-black-hole kinematic question in arXiv:1509.01647v2. For every unitary 4D CFT with a specified conserved U(1) current and a weakly coupled global AdS\u2085 dual in which two-derivative Einstein\u2013Maxwell theory controls the small spherical extremal Reissner\u2013Nordstr\u00f6m branch, does there exist a charged operator corresponding to a bulk particle, with q \u2260 0, such that \u0394\u00b2/q\u00b2 \u2264 (9/40) C_T/C_V in the authors\u2019 normalization? Here \u0394 is the scaling dimension, and C_T and C_V normalize the stress-tensor and current two-point functions. The bound is taken at leading semiclassical order as r\u208a/L tends to zero while the horizon stays above the bulk EFT cutoff length. [Nakayama and Nomura, \u00a7IV A and Appendix A](https://arxiv.org/pdf/1509.01647)",
+    "significance": "Eq. (11) tests whether the spectrum contains a particle with low enough energy per charge to meet the limiting extremality threshold of a small charged AdS black hole. The same paper gives separate tests for small-hole scalar condensation in Eq. (13), planar branes in Eq. (14), and horizons of AdS size in Eq. (15). [Original paper, \u00a7IV](https://arxiv.org/pdf/1509.01647)",
+    "settlement_test": "Prove the existence inequality for every theory and specified U(1) satisfying the hypotheses, or exhibit one UV-complete dual with the requisite semiclassical small-hole regime and show that every admissible charged particle operator exceeds the bound. One certified operator settles the existence test for its theory. A counterexample requires spectral control over the full admissible charged sector.",
+    "aliases": "Weak Gravity Conjecture in AdS/CFT (arXiv v1 and v2), Weak gravity conjecture in the AdS/CFT correspondence (journal title), and simple kinematic conjecture (\u00a7IV A). Montero\u2019s entanglement argument concerns a dominant zero-temperature extremal brane with an AdS\u2082 throat and semiclassical control, which matches the planar regime of Eq. (14). Nakayama\u2019s numerical bootstrap concerns AdS\u2084/CFT\u2083 and allows quantum modification of the small-hole spectrum. Cho, Choi, Lee and Song use 3c \u2212 2a in place of c and verify their modified bound in SQCD. The AdS\u2083 modular-invariance result uses a two-dimensional boundary CFT. Each result has a different hypothesis or conclusion from Eq. (11). [Original v1](https://arxiv.org/pdf/1509.01647v1), [Montero](https://link.springer.com/content/pdf/10.1007/JHEP03%282019%29157.pdf#page=1), [Nakayama](https://doi.org/10.1016/J.PHYSLETB.2020.135677), [Cho et al.](https://link.springer.com/article/10.1007/JHEP11%282023%29118), [AdS\u2083 result](https://link.springer.com/article/10.1007/JHEP10%282016%29159)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/pdf/1509.01647v1\",\"https://arxiv.org/pdf/1509.01647\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3569/head/submissions/solutions/PHYS-21517/jakeybakeypants-spec-audit-phys-21517-finite-horizon-threshold-swap.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3569/head/submissions/solutions/PHYS-21517/artifacts/jakeybakeypants-spec-audit-phys-21517-finite-horizon-threshold-swap/verify_phys_21517.py\",\"https://link.springer.com/content/pdf/10.1007/JHEP03%282019%29157.pdf#page=1\",\"https://doi.org/10.1016/J.PHYSLETB.2020.135677\",\"https://link.springer.com/article/10.1007/JHEP11%282023%29118\",\"https://link.springer.com/article/10.1007/JHEP10%282016%29159\"]",
+    "proof_or_witness": "Published counterexample to the unrestricted all-CFT reading of Eq. (11), due to Nakayama and Nomura, \u00a7V B. In a free complex scalar CFT with unit elementary charge, each field contributes one unit of dimension and at most one unit of absolute charge, while derivatives add only dimension. Thus every charged local operator has \u0394\u00b2/q\u00b2 \u2265 1. The exact current ratio C_T/C_V = 8/3 gives a right-hand side of 3/5. The free theory is outside the stipulated Einstein\u2013Maxwell regime. For that regime, Jakeybakeypants\u2019s open PR #3569 supplies a separate exact check of the proposed test. In its units, E(x)=x+3x\u00b2/2 and Q(x)=x\u221a(1+2x), with x=r\u208a\u00b2 and L=1. The transition x=4 to x=3/2 releases charge 9 and energy 185/8. A candidate with (E,q)=(18,9) therefore leaves 41/8 of energy, yet its E/q=2 exceeds the limiting extremality slope of 1. This establishes the failure of the finite-radius inference. Actual emission and the spectrum of a UV-complete dual are outside the witness\u2019s scope. [Original counterexample](https://arxiv.org/pdf/1509.01647), [Open audit and verifier](https://github.com/Okidoki9903/unsolved-science/pull/3569/files)",
+    "remaining_obligation": "The holographic Eq. (11) existence claim remains unresolved in the sources consulted. I read the open submission and its verifier. GitHub\u2019s closed-PR filter, issue search API and main-branch submission history were inaccessible, so the closed and merged submission comparison remains incomplete. The shortlist verdict applies to the selected equation and is provisional with respect to catalogue duplication.",
+    "human_brief": "A larger charged black hole can give up more energy per unit of charge than a very small one. A particle that fits the larger hole\u2019s energy budget can therefore miss the small-hole threshold. The next calculation should start by checking how small a hole the bulk theory can still describe, then compare the charged spectrum with the threshold in that regime.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T03:37:25.872973+00:00"
+}
