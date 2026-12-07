@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21518",
+    "title": "Repulsive forces and the weak gravity conjecture",
+    "source": "https://doi.org/10.1007/jhep10(2019)055",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Repulsive forces and the weak gravity conjecture",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21446, PHYS-21447, PHYS-21448, PHYS-21449, PHYS-21452 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3569",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Shortlist the four-dimensional, single-U(1) restriction of Provisional Repulsive Force Conjecture 1 in \u00a72.2 of Heidenreich, Reece and Rudelius (2019). For every asymptotically flat, UV-complete four-dimensional quantum gravity vacuum with one massless photon, Einstein gravity in the infrared, neutral massless moduli and only massive electrically charged particles, does there exist a particle of nonzero electric charge whose leading static self-force coefficient is nonnegative? The paper counts equality and admits long-lived resonances where they are well defined. [Original paper, \u00a72.2](https://arxiv.org/html/1906.02206)",
+    "significance": "The conjecture tests whether electric repulsion can balance gravitational and scalar attraction between two copies of a charged particle. The scalar contribution depends on how the particle mass changes with the moduli, so the answer can differ from a black-hole charge-to-mass comparison. [Original paper, \u00a72.2](https://arxiv.org/html/1906.02206)",
+    "settlement_test": "A proof must supply at least one eligible charged species with F_II \u2265 0 in every vacuum in scope, using the leading 1/r\u00b2 force with all massless exchanges included. A counterexample must establish UV completeness and show F_II < 0 for every eligible charged species in one such vacuum, including charged bound states and any long-lived resonances admitted by the formulation.",
+    "aliases": "Provisional Repulsive Force Conjecture 1, the single-photon RFC, and Palti\u2019s force-based scalar version of the Weak Gravity Conjecture. The 2019 paper\u2019s working RFC for multiple photons requires a strongly self-repulsive multiparticle state in every rational charge direction. [Original paper, \u00a72.2](https://arxiv.org/html/1906.02206)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/html/1906.02206\",\"https://link.springer.com/content/pdf/10.1007/JHEP10%282019%29055.pdf\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569\",\"https://github.com/Okidoki9903/unsolved-science/pull/3569/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3569/head/submissions/solutions/PHYS-21518/jakeybakeypants-spec-audit-phys-21518-extremality-misses-scalar-force.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3569/head/submissions/solutions/PHYS-21518/artifacts/jakeybakeypants-spec-audit-phys-21518-extremality-misses-scalar-force/verify_phys_21518.py\",\"https://arxiv.org/html/2401.14449\",\"https://arxiv.org/html/2605.03525\",\"https://link.springer.com/article/10.1007/JHEP11%282020%29029\",\"https://link.springer.com/article/10.1007/JHEP03%282022%29013\"]",
+    "proof_or_witness": "The 2019 authors already show at the level of force data that Provisional Conjecture 2\u2019s averaged force test can pass with self-attractive constituents. In four-dimensional Einstein\u2013Maxwell theory with a canonical massless scalar and reduced Planck mass one, take two species with q = m = 2 and scalar charges +2 and \u22122. Their diagonal coefficients are both 4 \u2212 2 \u2212 4 = \u22122 and their off-diagonal coefficient is 4 \u2212 2 + 4 = 6. One particle of each species gives an averaged-test sum of 8. This is a two-species effective-theory control for the implication from an averaged force to constituent self-repulsion. Jakeybakeypants\u2019s open PR #3569 tests a different implication. Its two positive mass profiles agree at five sampled moduli values and have the same Reissner\u2013Nordstr\u00f6m margin of +2, but slopes 0 and 2 at the vacuum give self-force coefficients +2 and \u22122. Both calculations concern specified force data. The conjecture quantifies over the complete spectrum of a UV-complete vacuum. [Original example](https://arxiv.org/html/1906.02206) [Submission and exact-arithmetic artifact](https://github.com/Okidoki9903/unsolved-science/pull/3569/files)",
+    "remaining_obligation": "The four-dimensional UV-complete claim remains unresolved in the sources reviewed. Heidenreich and Lotito prove the sublattice RFC at bosonic string tree level in \u00a73.3. A finite-index sublattice supplies a charged self-repulsive string mode for each photon in the charge lattice covered by their argument. This settles the corresponding tree-level test, while the shortlist asks for the full spectrum in four-dimensional quantum gravity. Lotito\u2019s 2026 account describes the superstring extension as forthcoming. Heidenreich\u2019s 2020 theorem establishes vanishing leading self-force for identical charged, spherically symmetric black holes with vanishing surface gravity or horizon area in the two-derivative theories considered. That theorem establishes a classical black-hole statement, and the later higher-derivative calculation finds that either sign can occur. I read the open submission and its artifact. The closed and merged PR queries and the main-branch submission directory were inaccessible, so prior catalogue coverage remains unverified. [Tree-level theorem](https://arxiv.org/html/2401.14449) [2026 account](https://arxiv.org/html/2605.03525) [Black-hole theorem](https://link.springer.com/article/10.1007/JHEP11%282020%29029) [Higher-derivative results](https://link.springer.com/article/10.1007/JHEP03%282022%29013)",
+    "human_brief": "When a charged particle looks like a counterexample, check what happens to two copies of it. In four dimensions a long-range attraction can bind them. The bound state can have a different scalar coupling, so it may pass the force test even when the original particle fails it.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-07T04:41:46.145505+00:00"
+}
