@@ -132,8 +132,8 @@ def main():
         paths = [ROOT / "index.html", ROOT / "papers/empirical/index.html"]
         for row in manifest:
             paths.append(ROOT / row["url"] / "index.html")
-        strict = set(paths)
         paths.append(ROOT / "toorus/index.html")
+        strict = set(paths)
         verify_pages({p: p.read_text(encoding="utf-8") for p in paths}, strict)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"{error}\n")
