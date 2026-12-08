@@ -1,6 +1,15 @@
 {
   "problems": [
     {
+      "problem": "ARXP-30001",
+      "runs": 1,
+      "seconds": "137.4",
+      "tokens": "320,407 / 2,446",
+      "coverage": "1/1",
+      "stage": "scout",
+      "outcome": "prior_resolution"
+    },
+    {
       "problem": "ARXP-30006",
       "runs": 1,
       "seconds": "70.7",
@@ -1298,8 +1307,8 @@
     },
     {
       "problem": "e27-schmidt",
-      "runs": 1182,
-      "seconds": "2,923.2",
+      "runs": 1183,
+      "seconds": "2,924.7",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1307,8 +1316,8 @@
     },
     {
       "problem": "gagatsos-2026-c1",
-      "runs": 3980,
-      "seconds": "11,684.4",
+      "runs": 3984,
+      "seconds": "11,691.9",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1316,8 +1325,8 @@
     },
     {
       "problem": "golay43",
-      "runs": 2365,
-      "seconds": "19,289.6",
+      "runs": 2367,
+      "seconds": "19,290.2",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1469,8 +1478,8 @@
     },
     {
       "problem": "refined-bmv",
-      "runs": 1192,
-      "seconds": "995.8",
+      "runs": 1193,
+      "seconds": "996.1",
       "tokens": "727,597 / 9,879",
       "coverage": "7/10",
       "stage": "search",
@@ -1496,8 +1505,8 @@
     },
     {
       "problem": "thomson-10",
-      "runs": 265,
-      "seconds": "104.7",
+      "runs": 266,
+      "seconds": "105.1",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1532,8 +1541,8 @@
     },
     {
       "problem": "werner-endpoint",
-      "runs": 2123,
-      "seconds": "2,570.8",
+      "runs": 2125,
+      "seconds": "2,572.8",
       "tokens": "67,096 / 624",
       "coverage": "1/1",
       "stage": "search",
@@ -1707,6 +1716,11 @@
     }
   ],
   "hosted_rates": {
+    "ARXP-30001": {
+      "samples": 1,
+      "output_tokens": 2446,
+      "hosted_seconds": 136.689959
+    },
     "ARXP-30006": {
       "samples": 1,
       "output_tokens": 2208,
@@ -2508,5 +2522,5 @@
       "hosted_seconds": 25.834953
     }
   },
-  "hosted_rates_updated_at": "2026-12-08T07:12:38.427+00:00"
+  "hosted_rates_updated_at": "2026-12-08T07:24:55.214+00:00"
 }

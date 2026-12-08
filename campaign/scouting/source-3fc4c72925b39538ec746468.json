@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30001",
+    "title": "Open Problems in Cosmology",
+    "source": "http://arxiv.org/abs/astro-ph/0311435v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30001/jakeybakeypants-spec-audit-open-problems-cosmology.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open Problems in Cosmology",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30001] Spec audit: Open Problems in Cosmology (formalizing ARXP-30001-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1082",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30001, Peebles \u00a72.1, conclusion 2, \u201cSystematize tests of gravity physics.\u201d Peebles proposes starting from a Robertson\u2013Walker background, parameterizing how matter sources the expansion and departures from homogeneity, and checking whether observational constraints include the general-relativistic values. The paper specifies no model class, dataset, or threshold. I scoped the verdict to two questions with explicit quantifiers. Does there exist a cosmological analogue of the parametrized post-Newtonian framework that covers both the background and perturbations? For every pair consisting of a modified-gravity model and a GR model with unrestricted effective dark stress, do the expansion history and linear scalar metric perturbations distinguish the pair? The first answer is yes. The second is no. [Peebles \u00a72.1](https://arxiv.org/pdf/astro-ph/0311435v1)",
+    "significance": "Hu and Sawicki and, separately, Baker, Ferreira and Skordis developed parameterized post-Friedmann frameworks. Sanghai and Clifton constructed parameterized post-Newtonian cosmology, connecting a weak-field description on small scales to cosmological expansion and perturbations. These constructions answer the existence question under their respective hypotheses. Ishak and the DESI Collaboration then implemented the observational comparison proposed in the merged B1 audit using flat \u039bCDM and w\u2080w\u2090CDM backgrounds, specified \u03bc and \u03a3 parameterizations, and joint data. Their tested \u03bc and \u03a3 parameterizations were consistent with GR. [Hu and Sawicki](https://arxiv.org/abs/0708.1190), [Baker, Ferreira and Skordis](https://arxiv.org/abs/1209.2117), [Sanghai and Clifton](https://arxiv.org/abs/1610.08039), [DESI published version](https://arxiv.org/abs/2411.12026)",
+    "settlement_test": "One explicit framework relating the Robertson\u2013Walker expansion and perturbations to their sources, with an identifiable GR limit, settles existence. One distinct pair with identical H(a), \u03a6(a,k), and \u03a8(a,k) throughout the stipulated linear scalar regime refutes universal distinguishability. An empirical test of the GR point requires a fixed background and perturbation model, data and covariance, nuisance treatment, and a stated confidence or credibility criterion.",
+    "aliases": "ARXP-30001-B1 is Jakeybakeypants\u2019s label for the \u00a72.1 benchmark. Relevant literature terms are parameterized post-Friedmann (PPF), parameterized post-Newtonian cosmology (PPNC), cosmological tests of GR, and the dark-energy\u2013modified-gravity degeneracy. The arXiv record lists only v1. The proceedings article appeared in Nuclear Physics B \u2013 Proceedings Supplements 138 (2005), pp. 5\u20139. [arXiv version history](https://arxiv.org/abs/astro-ph/0311435)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/astro-ph/0311435\", \"https://arxiv.org/pdf/astro-ph/0311435v1\", \"https://github.com/Okidoki9903/unsolved-science/pull/1082\", \"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30001/jakeybakeypants-spec-audit-open-problems-cosmology.json\", \"https://arxiv.org/abs/0708.1190\", \"https://arxiv.org/abs/1209.2117\", \"https://arxiv.org/abs/1610.08039\", \"https://arxiv.org/pdf/astro-ph/0612452\", \"https://arxiv.org/abs/2411.12026\"]",
+    "proof_or_witness": "Known counterexample to universal distinguishability, credited to Martin Kunz and Domenico Sapone. Take the expanding, spatially flat DGP background with conserved dust and constant crossover scale r_c > 0. Its equation is H\u00b2 \u2212 H/r_c = (8\u03c0G/3)\u03c1_m. In GR set \u03c1_DE = 3H/(8\u03c0G r_c) and p_DE = \u2212\u03c1_DE \u2212 \u1e22/(8\u03c0G r_c). Substitution reproduces the DGP Friedmann equation and gives d\u03c1_DE/dt + 3H(\u03c1_DE + p_DE) = 0 identically. For linear scalar perturbations in the regime of their DGP potential equations, Kunz and Sapone give the effective anisotropic stress and comoving density perturbation in Eqs. (12)\u2013(13). Substituting those sources into the GR scalar constraints reproduces both DGP potentials. The exact checks apply to the background and the formal linear scalar source matching. Their illustrative fluid prescription approximates that matching, and a stable microscopic realization is a separate condition. [Kunz and Sapone, Eqs. (1)\u2013(2), (9)\u2013(13)](https://arxiv.org/pdf/astro-ph/0612452)",
+    "remaining_obligation": "The verdict covers the \u00a72.1 framework construction and the scoped identifiability claim. The other five numbered challenges in the essay remain unassessed here. PR #1082 is confirmed merged, and its pinned report credits Jakeybakeypants with the B1 specification audit and the illustrative single-redshift FLRW distance comparison. The audit proposes a joint test and leaves the datasets and likelihood details open. The repository-wide PR query was inaccessible, and exact-ID searches surfaced no additional report I could verify. [Merged PR #1082](https://github.com/Okidoki9903/unsolved-science/pull/1082)",
+    "human_brief": "Two models can predict how far away a supernova looks because they make the universe expand at the same rate. That tells you to add measurements of how galaxies clump and how light bends. If the allowed dark component can also reproduce both gravitational potentials, those measurements lose their power to tell the models apart. The physical next step is to ask what kinds of stress a viable dark component can actually sustain.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T07:27:12.507269+00:00"
+}
