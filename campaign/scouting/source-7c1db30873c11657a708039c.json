@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20839",
+    "title": "Luminescence Properties of Defects in GaN: Solved and Unsolved Problems",
+    "source": "https://doi.org/10.3390/solids6030052",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Luminescence Properties of Defects in GaN: Solved and Unsolved Problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20811, PHYS-20813, PHYS-20815, PHYS-20816, PHYS-20817 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3555",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20839, Reshchikov \u00a73.2.1, asks which microscopic defect produces RL1 in nominally undoped, conductive n-type GaN grown by hydride vapor phase epitaxy (HVPE). The sharpened question is whether there exists a single chemically and structurally specified deep acceptor that accounts for the dominant RL1 component across independent samples in this class that exhibit its fingerprint. The fingerprint is a peak near 1.75\u20131.8 eV, nonexponential decay below about 50 K, and slow electron-to-acceptor decay above that crossover with lifetime inversely proportional to free-electron density. The inferred acceptor ionization energy is about 1.0\u20131.2 eV. [Source review](https://doi.org/10.3390/solids6030052)",
+    "significance": "Reshchikov and colleagues established the deep-acceptor recombination assignment with time-resolved photoluminescence and related measurements. The unresolved part is the acceptor\u2019s chemical identity and lattice configuration. Chlorine is a candidate because of its association with the relevant growth conditions. [Primary measurements](https://www.nature.com/articles/srep37511) [Photoluminescence and mass spectrometry](https://pmc.ncbi.nlm.nih.gov/articles/PMC7010669/)",
+    "settlement_test": "Identify the same defect configuration independently in matched HVPE samples and link it causally to the full RL1 fingerprint. For a chlorine-bearing candidate, look for a chlorine-isotope-dependent hyperfine pattern in magnetic resonance detected through the time-isolated RL1 band, together with site and symmetry evidence that distinguishes the proposed configuration from other chlorine complexes. Verify that changing the population of that center changes the RL1 component with carrier density and competing bands controlled. Two independently identified centers producing the full fingerprint in qualifying samples would refute the single-center formulation.",
+    "aliases": "RL1, red luminescence band 1, slow red photoluminescence near 1.8 eV in undoped HVPE GaN, and RL1-related deep acceptor. The similarly colored RL2 band has a different time-resolved signature and is assigned to an internal transition of a deep donor. [RL2 primary study](https://www.sciencedirect.com/science/article/pii/S0022231325003102)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://doi.org/10.3390/solids6030052\",\"https://www.mdpi.com/2673-6497/6/3/52/notes\",\"https://www.nature.com/articles/srep37511\",\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7010669/\",\"https://www.sciencedirect.com/science/article/pii/S0022231325003102\",\"https://github.com/Okidoki9903/unsolved-science/pull/3555\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3555/head/submissions/solutions/PHYS-20839/jakeybakeypants-spec-audit-phys-20839-exact-luminescence-fit-degeneracy.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3555/head/submissions/solutions/PHYS-20839/artifacts/jakeybakeypants-spec-audit-phys-20839-exact-luminescence-fit-degeneracy/verify_phys_20839.py\"]",
+    "proof_or_witness": "Credit Jakeybakeypants, open PR #3555, for the exact two-state rate-model control. With active-center count N, radiative rate kr, nonradiative rate knr, and any common nonnegative piecewise-continuous pump u(t), the photon rate from initially empty centers satisfies J\u2032 = uNkr \u2212 (u + kr + knr)J and J(0) = 0. The triples (100, 9, 1) and (900, 1, 9) share Nkr = 900 and kr + knr = 10. Uniqueness of the scalar initial-value problem gives identical photon traces for every such pump, while the internal yields are 9/10 and 1/10. The witness establishes nonidentifiability of yield in the submitted model. Its scope is the model and its photon observables. The RL1 chemical assignment remains open. [Submission and artifact listing](https://github.com/Okidoki9903/unsolved-science/pull/3555/files)",
+    "remaining_obligation": "Obtain a chemical and structural fingerprint tied to RL1 in qualifying samples. The publisher lists HTML updates through September 2026, and the current text retains the open assignment. The November 2025 issue article with a near-matching title studies RL2 in Ga-rich molecular-beam-epitaxy GaN. Targeted closed and merged catalogue lookups were inaccessible, so catalogue coverage remains incomplete. The accessible submission concerns rate-model identifiability and addresses a different claim. [Version history](https://www.mdpi.com/2673-6497/6/3/52/notes) [RL2 study](https://www.sciencedirect.com/science/article/pii/S0022231325003102) [Catalogue submission](https://github.com/Okidoki9903/unsolved-science/pull/3555)",
+    "human_brief": "Two defects can glow the same shade of red while using different routes to emit light. Separate the slow RL1 signal by timing first, then look for a chlorine isotope signature in that signal. Chlorine can track a growth recipe even when a different defect produces the light.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T01:25:54.656391+00:00"
+}
