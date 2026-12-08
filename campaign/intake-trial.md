@@ -5,7 +5,7 @@ Enrollment runs from 2 December at 07:00 UTC through 16 December at 07:00 UTC (e
 | Arm | Distinct problems | Starts | Finished | Timed out | Median finished seconds | Fully metered starts | Measured input + output tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | web-only | 66 | 68 | 66 | 0 | 79.1 | 66 | 23,227,995 |
-| compute | 62 | 67 | 62 | 1 | 113.0 | 62 | 32,146,856 |
+| compute | 63 | 68 | 63 | 1 | 113.3 | 63 | 32,648,964 |
 
 ## Seven-day outcomes
 
@@ -14,7 +14,7 @@ Grade one outcome per problem, including failed starts. The primary endpoint is 
 | Arm | Still within seven days | Mature, awaiting judgment | Reproduced | Judged without reproduction | Mature yield if all missing fail |
 |---|---:|---:|---:|---:|---:|
 | web-only | 66 | 0 | 0 | 0 | — |
-| compute | 62 | 0 | 0 | 0 | — |
+| compute | 63 | 0 | 0 | 0 | — |
 
 ### Adjudication queue
 
@@ -88,6 +88,7 @@ Grade one outcome per problem, including failed starts. The primary endpoint is 
 - ARXP-30004 · compute · [completed](method-runs/77fe52d874374d37962148729151a793.json)
 - ARXP-30005 · compute · [failed](method-runs/9b0da5ec6ff649e8a894d2fd4943477a.json), [failed](method-runs/82667510deed45628539d8b384058d7a.json), [timeout](method-runs/3b47d8d0080949b2825d7eca22a413bb.json), [completed](method-runs/f86f94f62d1940258877dee65c009a5f.json)
 - ARXP-30006 · compute · [completed](method-runs/a75a86cf959b4d1a9934c6a6e10843c6.json)
+- ARXP-30007 · compute · [completed](method-runs/f3bd626d7fc34a2c9140955d34e40728.json)
 - ARXP-30023 · compute · [completed](method-runs/e7e404d43fa9444ea070ab53e60b94ff.json)
 - ARXP-30025 · compute · [completed](method-runs/686df4de264640758156649e1d3ac3f7.json)
 - ARXP-30036 · compute · [completed](method-runs/c9246e5b7fa3445ab12fa8aae4a94938.json)

@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30007",
+    "title": "Open problems on classical de Sitter solutions",
+    "source": "http://arxiv.org/abs/1902.10093v3",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30007/jakeybakeypants-spec-audit-classical-de-sitter.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems on classical de Sitter solutions",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30007] Spec audit: Open problems on classical de Sitter solutions (formalizing ARXP-30007-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1203",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Andriot\u2019s Conjecture 1 states, \u201cThere is no classical de Sitter solution with parallel sources.\u201d Shortlist the restricted case in \u00a73.3, eq. (3.30). For every compact six-dimensional group-manifold compactification in the paper\u2019s smeared, unwarped, constant-dilaton and constant-flux ansatz, with a single parallel set of space-filling O6/D6 sources, F4 = F6 = 0 and purely transverse H, the full classical type IIA equations admit no solution with R4 > 0. This is an existence question and includes unstable de Sitter solutions. [Andriot, v3](https://arxiv.org/html/1902.10093v3)",
+    "significance": "This restricted case eliminates several flux variables while retaining the directional Einstein equations. It tests whether the internal geometry can supply the curvature required by an expanding four-dimensional spacetime with just one source orientation.",
+    "settlement_test": "Prove that the full equations have no real solution with R4 > 0 for any admissible compact internal geometry in this class, or give one exact solution. A counterexample must exhibit a compact quotient with a compatible orientifold action, give the Lie brackets and fluxes, and verify Jacobi, the orientifold projections, all flux equations and Bianchi identities including the smeared source term, the dilaton equation, and every Einstein component. In \u00a73.3, eqs. (3.36), (3.40) and (3.41) give a starting system. The internal Einstein tensor equations are the decisive additional check. [Andriot, \u00a73.3](https://arxiv.org/html/1902.10093v3#S3.SS3)",
+    "aliases": "Conjecture 1, the parallel-source de Sitter no-go conjecture, and the one-set-of-sources case. ARXP-30007-B1 is the catalogue audit label. Andriot\u2019s 2026 review also discusses the stronger conjecture that at least three intersecting source sets are needed in the group-manifold ansatz. [Andriot, 2026, \u00a7\u00a72.2.1 and 4.1.3](https://arxiv.org/html/2603.25797)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1902.10093v3\",\"https://arxiv.org/html/1902.10093v3\",\"https://github.com/Okidoki9903/unsolved-science/pull/1203\",\"https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30007/jakeybakeypants-spec-audit-classical-de-sitter.json\",\"https://arxiv.org/abs/1609.00385\",\"https://arxiv.org/html/1807.09698\",\"https://arxiv.org/abs/1812.04147\",\"https://link.springer.com/article/10.1007/JHEP06(2022)131\",\"https://link.springer.com/article/10.1007/JHEP06(2024)101\",\"https://arxiv.org/html/2603.25797\"]",
+    "proof_or_witness": "Published control, replayed with exact Python fractions from the supplied notebook instructions. Andriot\u2019s eqs. (3.42)\u2013(3.44) give F0 = 2, h = \u22121, f3 = 4, f4 = \u22123/2 and f1\u00b2 = 27/4. The scalar checks passed, with R4 = 2 and \u03bb = 3/8. In direction 2 the flux contractions vanish and the given brackets yield Ric22 = \u2212f1\u00b2/2. The parallel Einstein equation requires Ric22 = R4/4. Short replay:\n\n```python\nfrom fractions import Fraction as Q\nm, h, f1_sq = 2, -1, Q(27, 4)\nr4 = Q(2, 3) * (m*m - h*h)\nresidual = -f1_sq/2 - r4/4\nprint(r4, residual, r4 > 0 and residual == 0)\n```\n\nExpected output `2 -31/8 False`. This rejects the published candidate at the local tensor-equation stage. Andriot already identified its failure in \u00a73.3. The check is recorded in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpiyuq8mvb/work/Progress.txt). [Andriot, \u00a73.3](https://arxiv.org/html/1902.10093v3#S3.SS3)",
+    "remaining_obligation": "The universal claim for the \u00a73.3 class remains unresolved in the sources consulted. Andriot and Bl\u00e5b\u00e4ck excluded p = 3, 7 and 8 under their parallel-source hypotheses. Andriot\u2019s group-manifold theorem excludes \u03bb \u2264 0 and \u03bb \u2265 1 with parallel sources and constant fluxes, so it applies to this ansatz but leaves the interior window. Andriot, Horer and Marconnet\u2019s 2022 search and Andriot\u2019s 2026 review retain the one-set claim as a conjecture. C\u00f3rdova, De Luca and Tomasiello\u2019s localized, backreacted O8 solutions fall outside the smeared O6 class. PR #1203 was merged and credits Jakeybakeypants with a specification audit that proposes choosing between Conjectures 1 and 3. It supplies no settlement of \u00a73.3. The pinned report and PR were readable, while the live repository search and submission directory were inaccessible, so additional submissions could not be ruled out. [Andriot and Bl\u00e5b\u00e4ck](https://arxiv.org/abs/1609.00385) \u00b7 [Andriot\u2019s \u03bb bounds](https://arxiv.org/html/1807.09698) \u00b7 [2022 search](https://link.springer.com/article/10.1007/JHEP06(2022)131) \u00b7 [2026 review](https://arxiv.org/html/2603.25797) \u00b7 [Localized O8 solutions](https://arxiv.org/abs/1812.04147) \u00b7 [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1203)",
+    "human_brief": "The example gets the average curvature right but bends one of the directions along the orientifold the wrong way. The physics says each of those directions needs positive curvature. That changes the next search step. Screen the geometry direction by direction before tuning the fluxes or trying to construct a compact quotient.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T23:26:55.100698+00:00"
+}
