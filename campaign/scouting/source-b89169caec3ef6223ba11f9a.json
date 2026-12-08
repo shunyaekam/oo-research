@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20319",
+    "title": "The Elastic Vacuum Revisited: Classical Foundations, Historical Vindication, and Open Problems in Vacuum Mechanics",
+    "source": "https://doi.org/10.5281/zenodo.19198648",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20319/unbowedgod-spec-audit-elastic-vacuum-strain-circularity.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "The Elastic Vacuum Revisited: Classical Foundations, Historical Vindication, and Open Problems in Vacuum Mechanics",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-20305..PHYS-20331)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/807",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20319, \u00a78.2 item 5, as reported by the merged audit. For a specified condensate action, vacuum background, and canonical normalization of the strain vertex, do the dynamics fix a unique coupling g = M_K\u221a\u03c0 independently of the measured electron-to-tau mass ratio? With the action and allowed inputs held fixed, the proposed test asks whether every admissible solution on the specified vacuum branch gives the same g and whether its predicted \u03b4_L(g) agrees with m_e/m_\u03c4. This is an operational reconstruction from the audit. The original manuscript was inaccessible.",
+    "significance": "The measured electron-to-tau mass ratio can calibrate the coupling or test an independently derived coupling. The distinction determines whether agreement provides evidence for the condensate dynamics.",
+    "settlement_test": "Specify the action, vacuum branch, field normalization, matching prescription, and permitted inputs. Derive g and compute \u03b4_L(g) with controlled errors before comparing with the measured ratio. To refute uniqueness, exhibit two admissible solutions or an unconstrained coefficient that changes the canonically normalized g while preserving the stated hypotheses.",
+    "aliases": "Elastic-vacuum strain coupling and electron\u2013tau mass-ratio calibration are descriptive search terms. Vacuum supersolid strain coupling and elastic derivations of Koide\u2019s formula are related topics. Their equivalence to \u00a78.2 item 5 could not be verified.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://github.com/Okidoki9903/unsolved-science/pull/807\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20319/unbowedgod-spec-audit-elastic-vacuum-strain-circularity.json\",\"https://www.researchgate.net/publication/404083254_Koide%27s_Formula_Derived_from_the_Elastic_Properties_of_Spacetime\",\"https://www.researchgate.net/publication/411029090_The_Vacuum_Supersolid_Hypothesis_A_Complete_Mathematical_Framework_for_the_Emergence_of_Spacetime_Gauge_Fields_and_Quantum_Mechanics_from_a_Single_Elastic_Order_Parameter\",\"https://www.academia.edu/165590236/Volume_II_The_consistent_universe_Singularities_resolved_dark_sector_dissolved_parameters_derived_A_dark_sector_free_cosmology_Local_gravity_of_quantum_vacuum_%CE%B1LGQV_Theory_Monograph_\"]",
+    "proof_or_witness": "Calibration control. Put r = m_e/m_\u03c4. For every fitted root g* of \u03b4_L(g*) = r, the residual \u03b4_L(g*) \u2212 r is exactly zero by substitution, even if the root is unique. This check requires only the equation reported by unbowedgod and reproduces the circularity identified in the audit merged through PR #807. Its scope is the evidentiary value of the fitted residual. It gives no conclusion about the existence or uniqueness of an independently derived coupling. Sinclair\u2019s elastic Koide derivation targets a combination of three lepton masses, and the supersolid preprint\u2019s scaling-operator construction could not be mapped to the audited vertex.",
+    "remaining_obligation": "Retrieve and compare the original DOI record 10.5281/zenodo.19198648 and the audit\u2019s versioned reference 10.5281/zenodo.19198702. Neither yielded the manuscript in this session. Verify the exact item, its hypotheses, and the scope of the historical notice reported by the audit. The broader repository submission search could not be independently verified. No matching theorem was verified in the related literature consulted.",
+    "human_brief": "Imagine measuring how much a material stretches to work out its stiffness. Reproducing that same stretch with the fitted stiffness checks the calculation. To test the model, first get the stiffness from an independent measurement or from the material\u2019s microscopic dynamics. Here the electron-to-tau mass ratio plays the role of the stretch.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T00:34:24.367910+00:00"
+}
