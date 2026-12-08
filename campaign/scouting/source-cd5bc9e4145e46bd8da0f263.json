@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "ARXP-30004",
+    "title": "Open Problems in Mathematical Biology",
+    "source": "http://arxiv.org/abs/2206.09516v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30004/jakeybakeypants-spec-audit-open-problems-mathematical-biology.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open Problems in Mathematical Biology",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30004] Spec audit: Open Problems in Mathematical Biology (formalizing ARXP-30004-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1146",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30004] Dead end: even a 2-exponential model is sloppy, fit quality cannot certify hypotheses",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/501",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Vittadello and Stumpf\u2019s \u00a73.2, \u201cInverse Problems and Parameter Sensitivity,\u201d asks which parameter combinations can be learned from data and prior knowledge. It gives no separately numbered conjecture or fixed experimental model. The smallest exact instance I checked comes from Jakeybakeypants\u2019s merged audit #1146. For every two positive parameter triples (a,b,g) and (\u00e3,b\u0303,g\u0303), consider x\u2081\u2032=\u2212ax\u2081, x\u2082\u2032=ax\u2081\u2212bx\u2082, (x\u2081(0),x\u2082(0))=(1,0), and noiseless observation y=gx\u2082. The two output trajectories agree for all t\u22650 if and only if their triples (a+b,ab,ga) agree. [Original \u00a73.2](https://arxiv.org/html/2206.09516v1#S3.SS2) \u00b7 [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1146)",
+    "significance": "For distinct positive rates, the full ideal output leaves exactly two possible parameter triples. The ambiguity is global and discrete. Jakeybakeypants\u2019s merged #501 instead measures local, practical sensitivity through the Fisher information of a different four-parameter two-exponential fit. The journal version appeared in Mathematical Biosciences in 2022, and the arXiv history lists only v1. [Merged sensitivity report](https://github.com/Okidoki9903/unsolved-science/pull/501/files) \u00b7 [Journal article](https://www.sciencedirect.com/science/article/pii/S0025556422001158)",
+    "settlement_test": "For the fixed cascade, prove both directions of the coefficient criterion. One pair of distinct admissible triples with equal coefficients refutes global uniqueness. A claim for a broader model class would need to specify that class, the admissible parameters, the inputs and initial conditions, the observation map, and whether the target is global uniqueness, generic local uniqueness, or a finite-noise bound.",
+    "aliases": "ARXP-30004-B1 is the catalogue audit\u2019s label. Related search terms are structural identifiability, identifiable parameter combinations, input\u2013output coefficient map, observational equivalence, practical identifiability, and parameter sloppiness.",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://arxiv.org/abs/2206.09516v1\",\"https://arxiv.org/html/2206.09516v1\",\"https://www.sciencedirect.com/science/article/pii/S0025556422001158\",\"https://github.com/Okidoki9903/unsolved-science/pull/1146\",\"https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30004/jakeybakeypants-spec-audit-open-problems-mathematical-biology.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/501\",\"https://github.com/Okidoki9903/unsolved-science/pull/501/files\",\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8934029/\",\"https://www.sciencedirect.com/science/article/abs/pii/S0196885823000088\",\"https://epubs.siam.org/doi/10.1137/23M1614663\"]",
+    "proof_or_witness": "The Laplace transform is ga/(s\u00b2+(a+b)s+ab). Positivity gives a nonzero constant numerator, so equality of the transforms is equivalent to equality of that numerator and the two coefficients of the monic denominator. The rates are the two roots of z\u00b2\u2212(a+b)z+ab, and each choice of first rate fixes g. Credit Jakeybakeypants #1146 for the rate-swap counterexample. The supplied notebook\u2019s exact Python check passed with the corrected gain 10/17. Interpreted literally, the report\u2019s printed decimal 0.588235 gives a numerator smaller by 1/2000000.\n\n```python\nfrom fractions import Fraction as F\n\ndef c(a, b, g):\n    a, b, g = map(F, (a, b, g))\n    return a+b, a*b, g*a\n\np = c('2/5', '17/10', '5/2')\nq = c('17/10', '2/5', '10/17')\nr = c('17/10', '2/5', '0.588235')\nprint(p, p == q, p == r, r[2]-p[2])\n```\nExpected output is `(Fraction(21, 10), Fraction(17, 25), Fraction(1, 1)) True False -1/2000000`. The check applies to the fixed cascade with the stated initial condition and output. The result is recorded in Progress.txt.",
+    "remaining_obligation": "The duplicate verdict applies to the cascade counterexample. The paper-level research direction still needs a precise claim. Bortner, Gross, Meshkat, Shiu and Sullivant\u2019s 2023 Theorem 5.2 classifies generic local identifiability for bidirectional tree models with one input and one output. The audited cascade has a one-way edge, an unknown observation gain, and a fixed initial pulse. Bortner and Meshkat\u2019s 2024 paper studies graph-based indistinguishability between models with detours. I found no later theorem settling \u00a73.2 as stated. GitHub\u2019s broader pull-request filter was inaccessible, so the catalogue comparison is limited to the submissions I could verify. [Tree theorem](https://www.sciencedirect.com/science/article/abs/pii/S0196885823000088) \u00b7 [Indistinguishability paper](https://epubs.siam.org/doi/10.1137/23M1614663)",
+    "human_brief": "The downstream trace blends two waiting times and leaves their order ambiguous. If you can measure the upstream amount once at a known positive time after a calibrated pulse, its decay tells you which rate comes first. Every extra downstream measurement under the same setup gives the same prediction for the two assignments.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T10:33:44.412694+00:00"
+}
