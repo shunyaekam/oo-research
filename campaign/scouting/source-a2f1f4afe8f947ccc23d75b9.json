@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20933",
+    "title": "A realist view of the electron: recent advances and unsolved problems",
+    "source": "https://doi.org/10.48550/arxiv.quant-ph/9910036",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "A realist view of the electron: recent advances and unsolved problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20875, PHYS-20877, PHYS-20879, PHYS-20881, PHYS-20882 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3557",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20933, narrowed to Hofer\u2019s \u00a7V, Eq. (11). The paper has numbered equations and sections, so I use Eq. (11) as the numbered target. For an initially resting electron, one-dimensional acceleration, and a fixed positive source frequency \u03c9\u2080 in the lab, Hofer assumes that each increment in model energy is reduced by the time-dilation factor and writes E\u2099 = m\u2091u\u2099\u00b2. Put \u03b5 = \u210f\u03c9\u2080/(m\u2091c\u00b2) and x\u2099 = E\u2099/(m\u2091c\u00b2). Using the printed indexing gives x\u2080 = \u03b5 and x\u2099\u208a\u2081 = x\u2099 + \u03b5\u221a(1\u2212x\u2099). The precise question is whether there exists \u03b5\u2080 > 0 such that for every 0 < \u03b5 < \u03b5\u2080 and every finite n, x\u2099 < 1, with x\u2099 \u2192 1 as n \u2192 \u221e. The corresponding physical claim is that the electron\u2019s kinetic energy stays below m\u2091c\u00b2/2 as its speed approaches c.",
+    "significance": "Hofer uses the finite-energy limit to motivate a cutoff for the electron self-energy. The recurrence already fails at the level of the proposed acceleration law. Separately, the physical energy cap can be tested by measuring the energy delivered by an electron beam.",
+    "settlement_test": "For Eq. (11), prove that all finite iterates stay strictly subluminal for every sufficiently small fixed \u03b5, or show finite exit for arbitrarily small \u03b5. For the physical cap, a direct kinetic-energy measurement above m\u2091c\u00b2/2 for an electrostatically accelerated electron suffices. The mathematical test holds \u03b5 fixed while n increases.",
+    "aliases": "Extended electron model, intrinsic properties of the electron, photon-absorption acceleration, virtual relativistic mass enhancement. arXiv lists only v1 of the 1999 paper. Hofer\u2019s cited 1998 precursor, Electron acceleration due to photon absorption, has a v2 and gives the same recurrence in Eq. (4). Hofer\u2019s later orbital-free density functional theory paper and Pope and Hofer\u2019s Spin in the extended electron model address other parts of the model.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/quant-ph/9910036\",\"https://arxiv.org/pdf/quant-ph/9910036\",\"https://arxiv.org/abs/quant-ph/9805061\",\"https://arxiv.org/pdf/quant-ph/9805061\",\"https://github.com/Okidoki9903/unsolved-science/pull/3557\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145979-50/submissions/solutions/PHYS-20933/jakeybakeypants-spec-audit-phys-20933-target-free-exact-verifier-trivial.json\",\"https://fourmilab.ch/etexts/einstein/specrel/www/\",\"https://portal.tpu.ru/SHARED/s/SHUROLE/Education/ETO/FAQ/Bertozzi_experiment.pdf#page=5\",\"https://arxiv.org/abs/1108.5977\",\"https://arxiv.org/abs/1002.3468\",\"https://arxiv.org/abs/1703.08076\"]",
+    "proof_or_witness": "Exact recurrence result. For every fixed 0 < \u03b5 < 1, let y\u2099 = \u221a(1\u2212x\u2099) while x\u2099 < 1. If the next step stays at or below 1, then y\u2099\u00b2\u2212y\u2099\u208a\u2081\u00b2 = \u03b5y\u2099, so y\u2099\u2212y\u2099\u208a\u2081 = \u03b5y\u2099/(y\u2099+y\u2099\u208a\u2081) \u2265 \u03b5/2. Thus every fixed positive step size reaches or exceeds 1 in finitely many steps. Exact equality is a fixed point with zero subsequent increment. A strict overshoot makes the next square root nonreal. For a replayable strict overshoot take \u03b5 = 1/10000. With D = 10\u00b2\u2074, start integer enclosure endpoints L = U = D/10000 for Dx\u2080. Update simultaneously by L\u2032 = L + floor(isqrt(D(D\u2212U))/10000) and U\u2032 = U + floor(isqrt(D(D\u2212L))/10000) + 1, where isqrt is the integer square root. The exact upper bound at n = 19993 is 999999996775213247997724 < D. The exact lower bound at n = 19994 is 1000000002453933769670511 > D. This witness concerns the printed fixed-frequency recurrence. For the physical claim, Einstein\u2019s 1905 \u00a710 gives K = m\u2091c\u00b2[(1\u2212u\u00b2/c\u00b2)^\u22121/2\u22121] for a massive electron accelerated from rest in an electrostatic field with negligible radiation. The shared hypotheses are the initially resting electron and longitudinal electrostatic acceleration. Einstein\u2019s Lorentz-covariant dynamics supplies the competing physical law and gives K \u2192 \u221e as u \u2192 c. Bertozzi\u2019s 1964 calorimetry on accelerated electrons measured kinetic energies well above the proposed cap of about 0.256 MeV. Marvel and Vineyard later tested the relativistic energy\u2013momentum relation with independent measurements on beta electrons.",
+    "remaining_obligation": "The verdict applies to the extracted finite-energy claim. Jakeybakeypants\u2019s PR #3557 already identified the catalogue\u2019s missing verification target and demonstrated the vacuity of a literal verifier. Its report does not analyze Eq. (11). GitHub\u2019s closed-PR search and main-branch submission path were inaccessible, so coverage of closed and merged submissions remains unverified. A continuum limit with \u03b5 tending to zero would require a separate statement about how the number of steps scales.",
+    "human_brief": "Near light speed, a large energy gain can produce a barely measurable change in speed. That makes deposited beam energy the decisive observable. Bertozzi measured the heat left by stopped electrons, which directly tests the proposed energy ceiling.",
+    "evidence_kind": "new_claim"
+  },
+  "completed_at": "2026-12-08T03:39:11.292583+00:00"
+}
