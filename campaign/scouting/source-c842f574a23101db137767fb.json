@@ -1,0 +1,48 @@
+{
+  "lead": {
+    "id": "ARXP-30005",
+    "title": "Open problems in mathematical physics",
+    "source": "http://arxiv.org/abs/1710.02105v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30005/desenyon-spec-audit-kerr-scc-status.json",
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30005/jakeybakeypants-spec-audit-open-problems-mathematical-physics.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in mathematical physics",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "previous_timeouts": 1,
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30005] Spec audit: Kerr stability proved for slow rotation; C\u2070 strong cosmic censorship refuted given exterior stability",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3302",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30005] Spec audit: Open problems in mathematical physics (formalizing ARXP-30005-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1162",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30005, Problem P5 in \u00a73.4 of Alan A. Coley\u2019s 2017 survey: \u201cProve the stability of the Kerr black hole.\u201d On the standard nonlinear vacuum exterior interpretation, for every fixed Kerr background with mass m\u2080 > 0 and |a\u2080| < m\u2080, there is a smallness threshold such that every admissible asymptotically flat, vacuum constraint-satisfying perturbation below it has complete future null infinity and converges in its causal past to a nearby Kerr spacetime. Coley\u2019s numbered wording leaves the norm, decay rate, and spin range implicit. The surrounding discussion mentions exponential decay. [Coley, arXiv v1](https://arxiv.org/pdf/1710.02105v1)",
+    "significance": "The result explains why a small gravitational disturbance can radiate away while the black hole exterior settles to a Kerr solution with slightly different mass and spin.",
+    "settlement_test": "A nonlinear vacuum theorem giving complete future null infinity and exterior convergence for all sufficiently small admissible data at every fixed subextremal spin settles this formulation. A counterexample would require admissible vacuum data arbitrarily close to one fixed background whose development fails either conclusion.",
+    "aliases": "Kerr stability conjecture, nonlinear asymptotic stability of Kerr, full subextremal Kerr exterior stability",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/pdf/1710.02105v1\",\"https://arxiv.org/abs/1710.02105\",\"https://github.com/Okidoki9903/unsolved-science/pull/3302\",\"https://github.com/Okidoki9903/unsolved-science/pull/1162\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30005/desenyon-spec-audit-kerr-scc-status.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30005/jakeybakeypants-spec-audit-open-problems-mathematical-physics.json\",\"https://arxiv.org/abs/2205.14808\",\"https://arxiv.org/abs/2609.40068\",\"https://arxiv.org/pdf/2609.40068v2\",\"https://arxiv.org/abs/2606.28253\",\"https://arxiv.org/pdf/2606.28253v2\",\"https://arxiv.org/abs/1710.01722\"]",
+    "proof_or_witness": "J\u00e9r\u00e9mie Szeftel\u2019s 2026 preprint v2 gives the full subextremal result in Theorems 1.2 and 1.4. The precise theorem requires a sufficiently regular and small admissible initial data layer at |a\u2080| < m\u2080. The rough statement gives complete future null infinity and exterior convergence for asymptotically flat perturbations with O(\u03b5\u2080r^{\u22123/2\u2212\u03b4}) falloff. Peter Hintz\u2019s earlier 2026 preprint v2 independently covers every fixed subextremal spin in Theorems 1.1 and 13.1, with a different data class that includes smooth Sobolev-small vacuum data equal to Kerr outside a compact set. The merged desenyon audit credits the slow-rotation work of Klainerman, Szeftel, Giorgi and Shen but leaves full subextremality open. The merged Jakeybakeypants audit checks a Schwarzschild curvature example under B1. [Szeftel v2](https://arxiv.org/pdf/2609.40068v2) [Hintz v2](https://arxiv.org/pdf/2606.28253v2) [Slow-rotation paper](https://arxiv.org/abs/2205.14808) [PR #3302](https://github.com/Okidoki9903/unsolved-science/pull/3302) [PR #1162](https://github.com/Okidoki9903/unsolved-science/pull/1162)\n\nThe notebook check used m=1 and tested d=m\u00b2\u2212a\u00b2>0. Replay with `python3 -c 'from fractions import Fraction as F; print([(1-a*a, 1-a*a>0) for a in (F(99,100),F(1))])'`. The near-extremal input a=99/100 gave 199/10000 and passed. The extremal control a=1 gave 0 and failed. This verifies the spin hypothesis only. The cited theorems supply the stability result.",
+    "remaining_obligation": "The arithmetic leaves the initial-data smallness and admissibility conditions to be checked for any individual perturbation. Extremal Kerr remains outside this verdict, and no threshold uniform up to extremality was established here. The cited convergence results allow polynomial tails, so exponential decay in Coley\u2019s surrounding prose would require a separate formulation and assessment. Interior regularity and stronger versions of cosmic censorship remain outside this intake. Hintz v2 explicitly derives C\u2070 Cauchy-horizon stability from its decay estimates and the Dafermos\u2013Luk theorem for its rotating Kerr data class. Intake compared theorem statements and did not independently verify the preprint proofs. [Hintz v2](https://arxiv.org/pdf/2606.28253v2) [Dafermos\u2013Luk](https://arxiv.org/abs/1710.01722)",
+    "human_brief": "A disturbance can carry away energy and angular momentum, so look for the exterior to settle to a Kerr black hole with slightly different parameters. If the question is what happens at the inner horizon, switch to measuring tidal distortion there. Exterior settling and a continuous metric at the inner horizon leave room for large tidal forces.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T23:13:14.956046+00:00"
+}
