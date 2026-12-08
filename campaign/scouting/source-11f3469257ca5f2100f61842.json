@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21156",
+    "title": "Exchange bias and interface-related effects in two-dimensional van der Waals magnetic heterostructures: Open questions and perspectives",
+    "source": "https://doi.org/10.1016/j.jallcom.2022.168375",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21156/davegoldblatt-crcl3-critical-thickness.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Exchange bias and interface-related effects in two-dimensional van der Waals magnetic heterostructures: Open questions and perspectives",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "15 humanities and physical-science contributions (HUM-20002 through PHYS-21232)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1947",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-21156, question (v) in Phan et al. asks whether there is an antiferromagnet thickness limit for inducing exchange bias in van der Waals ferromagnet/antiferromagnet stacks. Shortlisted instance: does exactly one CrCl\u2083 sheet on approximately 30 nm of Fe\u2083GeTe\u2082 give detectable exchange bias at 2.5 K in an oxide-controlled, single-interface stack under a fixed out-of-plane field-cooling protocol? Define n_min as the smallest positive CrCl\u2083 layer count that gives a reproducible cooling-field-dependent loop shift above a prespecified detection threshold. The hypotheses are n_min = 1 and n_min \u2265 2, conditional on a positive thicker reference. This is a material- and protocol-specific question. [Phan et al., question (v)](https://arxiv.org/pdf/2201.00479)",
+    "significance": "A one-sheet result would establish that CrCl\u2083 interlayer antiferromagnetic alignment is unnecessary for detectable exchange bias in this stack. A resolved onset at two sheets would locate the thickness limit under the stated conditions and motivate a direct test of interlayer pinning.",
+    "settlement_test": "Measure saturated anomalous Hall hysteresis loops after matched positive and negative out-of-plane field cooling. Hold Fe\u2083GeTe\u2082 thickness, cooling-field magnitude, sweep range, temperature and loop index fixed. Compare replicated, independently layer-counted one-sheet and two-sheet devices against bare Fe\u2083GeTe\u2082 and a thicker CrCl\u2083 positive control, with a measured bound on interfacial oxidation. Extract the loop center as (H\u208a + H\u208b)/2 and predefine the minimum detectable cooling-field-dependent shift. A reproducible one-sheet signal above that threshold settles n_min = 1. A one-sheet upper bound below threshold together with a positive two-sheet signal settles n_min = 2 for that protocol. If both fall below threshold, the result places the onset above two sheets and leaves its exact value open.",
+    "aliases": "Question (v), minimum antiferromagnet thickness for exchange bias, single-layer limit, monolayer limit, exchange-bias onset, CrCl\u2083/FGT or FGT/CrCl\u2083. The reported critical thickness near 20 nm refers to the peak of the bias magnitude in the measured series. Phan et al.\u2019s 2022 arXiv v1 precedes the 2023 journal version. [Preprint record](https://arxiv.org/abs/2201.00479) [Journal version](https://www.sciencedirect.com/science/article/pii/S0925838822047661)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/2201.00479\",\"https://arxiv.org/pdf/2201.00479\",\"https://www.sciencedirect.com/science/article/pii/S0925838822047661\",\"https://github.com/Okidoki9903/unsolved-science/pull/1947\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21156/davegoldblatt-crcl3-critical-thickness.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21156/artifacts/davegoldblatt-crcl3-critical-thickness/evidence.md\",\"https://pubs.acs.org/doi/10.1021/acs.nanolett.0c01149\",\"https://https-pubs-acs-org-443.webvpn1.xju.edu.cn/nalefd/article/20/7/5030/601392/Exchange-Bias-in-van-der-Waals-CrCl3-Fe3GeTe2\",\"https://pubmed.ncbi.nlm.nih.gov/32330042/\",\"https://arxiv.org/abs/2303.13167\",\"https://pubs.acs.org/doi/full/10.1021/acsaelm.4c02156\",\"https://www.nature.com/articles/s41565-019-0565-0\"]",
+    "proof_or_witness": "Known experimental counterexample to monotonicity on the sampled thickness series. At fixed Fe\u2083GeTe\u2082 thickness and measurement conditions, the reported bias magnitude near 20 nm exceeds the values on both the thinner and thicker sides. The rising pair rules out a nonincreasing curve and the falling pair rules out a nondecreasing curve through those observations. Credit Zhu et al. (2020), Fig. 3a, for the measurements and davegoldblatt, merged PR #1947, for the same inequality check. The review\u2019s Fig. 3e shows endpoint and bare-FGT loops. The witness concerns the sampled thickness trend and gives no atomic-layer onset. [Zhu et al.](https://pubs.acs.org/doi/10.1021/acs.nanolett.0c01149) [Merged report](https://github.com/Okidoki9903/unsolved-science/pull/1947)",
+    "remaining_obligation": "Resolve the one- and two-sheet CrCl\u2083 measurements in the stated single-interface geometry. Srivastava et al. already found detectable bias at two CrPS\u2084 sheets and disappearance at one under their Fe\u2083GeTe\u2082/CrPS\u2084 protocol, an experimental answer to question (v) for that material pair. Xue et al. (2025) observed bias in a CrCl\u2083/Fe\u2083GeTe\u2082/CrCl\u2083 sandwich with two interfaces. Balan et al. (2024) found oxide-associated bias modulated by CrPS\u2084, supporting the need to check the interface chemistry. The consulted sources provide no theorem or matched layer-count result settling the shortlisted CrCl\u2083 geometry. The temperature, reference thickness and detection rule define this intake\u2019s operational scope. [Srivastava et al.](https://pubmed.ncbi.nlm.nih.gov/32330042/) [Xue et al.](https://pubs.acs.org/doi/full/10.1021/acsaelm.4c02156) [Balan et al.](https://arxiv.org/abs/2303.13167)",
+    "human_brief": "One CrCl\u2083 sheet removes the neighboring sheet that its spins would normally align against. That makes the one-to-two-sheet comparison the cleanest next test. Check for iron oxide at the same time, since pinned spins in an oxide can also shift the loop.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T06:43:55.681431+00:00"
+}
