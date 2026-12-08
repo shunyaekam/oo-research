@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30002",
+    "title": "Open problems in hot QCD",
+    "source": "http://arxiv.org/abs/1007.1223v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30002/jakeybakeypants-spec-audit-open-problems-hot-qcd.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in hot QCD",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30002] Spec audit: Open problems in hot QCD (formalizing ARXP-30002-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1108",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30002 is a paper-level lead. M\u00f6ller and Schr\u00f6der\u2019s 2010 paper contains numbered equations and sections. I used Eq. (1) as the numbered target: for every T > 0, evaluate the massless bosonic three-loop basketball sum-integral B_N in d = 3 \u2212 2\u03b5 spatial dimensions through \u03b5\u2070, with Matsubara energies 2\u03c0nT for n \u2208 \u2124 and the authors\u2019 unrescaled measure T \u03a3_n \u222bd^dq/(2\u03c0)^d per loop. The denominator is (Q\u00b2)^N(P\u2212Q)\u00b2R\u00b2(P\u2212R)\u00b2. The paper evaluates N = 2 and 3. The merged audit proposes the extension to every integer N \u2265 4, whose first instance is N = 4. A second target proposed by the audit, the four-loop hard pressure, has a prior resolution in the pure-gauge case. [Original paper](https://arxiv.org/pdf/1007.1223v1) [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1108)",
+    "significance": "Eq. (1) tests whether the subtraction method survives a higher propagator power, which makes the static infrared sector more singular. The four-loop hard-pressure calculation addresses a separate physical observable and provides a concrete example of the broader computational progress sought in the 2010 paper.",
+    "settlement_test": "For N = 4, give the Laurent coefficients through \u03b5\u2070 for T^{2+6\u03b5}B\u2084 in the Eq. (1) convention, with a derivation that handles the zero-frequency sectors and proves convergence of any remainder evaluated at \u03b5 = 0. To settle the audit\u2019s closed-form proposal at N = 4, give an exact analytic expression for the finite coefficient. A result restricted to N = 4 settles that instance. The all-N proposal requires a derivation valid for every integer N \u2265 4. For the pure-gauge pressure target, a decisive test is to compute the finite hard matching coefficient from the four-loop diagrams and show that the analytic poles cancel when the effective-theory contributions are included. [Original subtraction setup](https://arxiv.org/pdf/1007.1223v1) [Four-loop results](https://arxiv.org/html/2610.23675#S4)",
+    "aliases": "B_N is the massless bosonic three-loop basketball-type vacuum sum-integral. B\u2082 is S\u2081 in Gynther, Laine, Schr\u00f6der, Torrero and Vuorinen\u2019s scalar-pressure calculation. The later pressure target is also called the order-g\u2076 hard-scale pressure of hot Yang\u2013Mills theory or the four-loop hard matching correction to the gluon-plasma pressure. The original arXiv record lists only v1 and identifies the published proceedings article. [Scalar-pressure paper](https://arxiv.org/abs/hep-ph/0703307) [Original version history](https://arxiv.org/abs/1007.1223) [Gluon-plasma pressure](https://arxiv.org/abs/2610.23676)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/1007.1223\",\"https://arxiv.org/pdf/1007.1223v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/1108\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30002/jakeybakeypants-spec-audit-open-problems-hot-qcd.json\",\"https://arxiv.org/abs/hep-ph/0703307\",\"https://arxiv.org/abs/1207.5666\",\"https://arxiv.org/abs/1207.6214\",\"https://link.springer.com/article/10.1007/JHEP11(2024)037\",\"https://arxiv.org/html/2610.23675\",\"https://arxiv.org/abs/2610.23676\"]",
+    "proof_or_witness": "Known-case exact check. Fix N = 3 in Eq. (1). In the normalization of \u00a77, set F\u2083 = \u221212(4\u03c0)\u2076(4\u03c0T\u00b2)^{3\u03b5}B\u2083. Equations (27)\u2013(28) give [\u03b5\u207b\u00b2]F\u2083 = 1 and [\u03b5\u207b\u00b9]F\u2083 = 9/2 + 3\u03b3_E \u2212 6\u03b6(3) exactly, with the finite term given using a numerically evaluated remainder. Thus lim_{\u03b5\u21920} \u03b5\u00b2B\u2083 = \u22121/[12(4\u03c0)\u2076] for every T > 0. M\u00f6ller and Schr\u00f6der obtained B\u2083 in the original paper and reproduced the earlier B\u2082 = S\u2081 evaluation in Eqs. (25)\u2013(26). [Original calculation](https://arxiv.org/pdf/1007.1223v1) [Earlier B\u2082 calculation](https://arxiv.org/abs/hep-ph/0703307)\n\nLater prior resolution. For equilibrium pure SU(N_c) Yang\u2013Mills at asymptotically high T, with integer N_c \u2265 2 and no dynamical quarks, Kajantie, Navarrete, Paatelainen, Sandbote, Schr\u00f6der, Sepp\u00e4nen and Vuorinen evaluated the four-loop hard contribution. Equation (9) reports \u03b2\u0303_E1 = 6236 \u00b1 40 following analytic evaluation of the poles and numerical evaluation of the finite remainders. Combining the hard result with the electric and magnetic sectors gives the full order-g\u2076 pressure for pure SU(3) in Eq. (10). Chala, Gil and L\u00f3pez Miras independently computed the gluon-plasma hard matching correction. These calculations settle the pure-gauge pressure branch at the stated numerical precision. [Kajantie et al.](https://arxiv.org/html/2610.23675) [Chala, Gil and L\u00f3pez Miras](https://arxiv.org/abs/2610.23676)",
+    "remaining_obligation": "The verdict covers the published B\u2082 and B\u2083 evaluations and the pure-gauge pressure branch. I found no matched evaluation of B\u2084 through \u03b5\u2070 in the sources reviewed. The audit\u2019s exact B\u2084 finite coefficient, its all-N extension, and the pressure with dynamical quarks require separate evidence. PR #1108 was closed after merge and contributed the specification audit. The public GitHub search endpoint was inaccessible, so submission coverage beyond the merged report and indexed results could not be verified. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1108) [Scope of the pressure calculation](https://arxiv.org/html/2610.23675#S5)",
+    "human_brief": "Start B\u2084 by separating the zero-frequency contribution. The nonzero thermal frequencies give propagators a minimum energy, but the static mode can still reach arbitrarily small momentum. Raising the fourth power of the propagator makes that small-momentum region more important, so derive its subtraction before applying the three-dimensional integration formula. [Original zero-mode decomposition](https://arxiv.org/pdf/1007.1223v1)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T08:29:47.354047+00:00"
+}
