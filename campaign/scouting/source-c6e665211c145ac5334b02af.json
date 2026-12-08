@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-21436",
+    "title": "Motion of Magnetic Flux Quanta in Type-II Superconductors \u2013 Some Open Questions",
+    "source": "https://doi.org/10.1515/nsm-2015-0003",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Motion of Magnetic Flux Quanta in Type-II Superconductors \u2013 Some Open Questions",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-21334, PHYS-21336, PHYS-21337, PHYS-21338, PHYS-21339 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3567",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Section 4, Experiments with NCCO Films, of Huebener (2015). Does a second intervortex quasiparticle miniband cause the upper flux-flow voltage step in current-biased, epitaxial c-axis-oriented Nd\u2082\u208b\u2093Ce\u2093CuO\u1d67 films cooled in superfluid helium at T \u226a Tc and Bc1 \u226a B < Bc2? The paper numbers its sections and equations. This intake question narrows the alternatives discussed in \u00a74 to the upper step. The claim is existential over reproducible film and field conditions in the reported regime, with an ordered vortex lattice and sufficient quasiparticle coherence for the miniband mechanism. [Huebener full text](https://www.researchgate.net/publication/282637656_Motion_of_Magnetic_Flux_Quanta_in_Type-II_Superconductors_-_Some_Open_Questions)",
+    "significance": "Stoll, Huebener, Kaiser and Naito measured the two resistance steps and gave two explanations for the upper step. A higher-energy subband could cause it, or quasiparticle scattering could increase sharply near the superconducting gap edge. The transport step alone fits both interpretations. [Original transport study](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.60.12424)",
+    "settlement_test": "On the same NCCO film, map subgap tunneling spectra across verified ordered vortex arrays at several fields spanning the upper-step regime. Independently measure the upper transport threshold, vortex spacing, quasiparticle relaxation, and local heating. A positive witness would resolve a second dispersive subgap band linked to neighboring vortices and show that its independently constrained threshold tracks the upper step as the intervortex overlap changes, with a quantitative comparison to the gap-edge scattering prediction. To reject the miniband explanation over the tested range, bound its spectral weight and dispersion below what the transport model requires while the upper step persists and follows the gap-edge prediction. A single null spectrum cannot settle the existential claim.",
+    "aliases": "Intrinsic NCCO flux-flow resistance steps, upper voltage step V\u2082 or threshold E\u2082, intervortex Andreev-state hybridization, quasiparticle minibands, Bloch oscillations, gap-edge density-of-states upturn.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://www.researchgate.net/publication/282637656_Motion_of_Magnetic_Flux_Quanta_in_Type-II_Superconductors_-_Some_Open_Questions\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.81.2994\",\"https://journals.aps.org/prb/abstract/10.1103/PhysRevB.60.12424\",\"https://cpb.iphy.ac.cn/article/doi/10.1088/1674-1056/ad362d\",\"https://journals.aps.org/prb/abstract/10.1103/PhysRevB.104.L020503\",\"https://arxiv.org/abs/2212.00645\",\"https://github.com/Okidoki9903/unsolved-science/pull/3567\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796146650-50/submissions/solutions/PHYS-21436/jakeybakeypants-spec-audit-phys-21436-exact-vortex-hall-ambiguity.json\"]",
+    "proof_or_witness": "Exact control for the numbered \u00a72 model, Eqs. (9)\u2013(10). For every \u03c1\u2080 > 0 and E* > 0, the branch j(E) = E/[\u03c1\u2080(1 + (E/E*)\u00b2)] on E \u2265 0 has derivative [1 \u2212 (E/E*)\u00b2]/[\u03c1\u2080(1 + (E/E*)\u00b2)\u00b2]. Its unique maximum is j(E*) = E*/(2\u03c1\u2080), and the derivative is negative for every E > E*. This verifies the constitutive curve's turning point. The \u00a74 shortlist still requires a material-specific test. Separately, Jakeybakeypants's PR #3567 gives a rational force-balance witness for signed Hall ambiguity. At drive F = 25, the two Hall coefficients give the same longitudinal field 3 and dissipated power 75, with Hall fields +4 and \u22124. Its scope is signed-motion identifiability from scalar transport in that model. [Huebener full text](https://www.researchgate.net/publication/282637656_Motion_of_Magnetic_Flux_Quanta_in_Type-II_Superconductors_-_Some_Open_Questions) [PR #3567](https://github.com/Okidoki9903/unsolved-science/pull/3567)",
+    "remaining_obligation": "The sources consulted yielded neither a later revision of Huebener's paper nor a theorem or matched NCCO spectroscopy and transport result settling the upper-step mechanism. Later NbSe\u2082 tunneling work probes field-dependent vortex spectra in a different material. Later cuprate and FeSe microwave studies measure the Hall response, a different observable. The open submission was readable, but the repository's closed-PR search and merged-report directory were inaccessible, leaving that history unverified. [NbSe\u2082 tunneling study](https://cpb.iphy.ac.cn/article/doi/10.1088/1674-1056/ad362d) [Cuprate Hall study](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.104.L020503) [FeSe Hall study](https://arxiv.org/abs/2212.00645)",
+    "human_brief": "If the upper step comes from quasiparticles hopping between neighboring vortices, bringing those vortices closer should change the subgap spectrum as well as the voltage threshold. That makes a field sweep with both measurements on the same film more informative than another voltage trace at a single field.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T07:00:40.492129+00:00"
+}
