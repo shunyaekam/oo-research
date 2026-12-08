@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20173",
+    "title": "Open problems in applying random-matrix theory to nuclear reactions",
+    "source": "https://doi.org/10.1088/0954-3899/41/9/094010",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in applying random-matrix theory to nuclear reactions",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20097, PHYS-20098, PHYS-20123, PHYS-20125, PHYS-20129 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3543",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20173, Weidenm\u00fcller\u2019s question (ii) in \u00a71, sharpened from \u00a74, Eqs. (4)\u2013(5). Determine the exact bulk-limit autocovariance C(s) = lim[N\u2192\u221e] Cov(|S\u2081\u2082(\u2212sd/2)|\u00b2, |S\u2081\u2082(sd/2)|\u00b2) for every fixed real unfolded lag s \u2260 0. Take H from the time-reversal-invariant GOE with band centre 0 and mean spacing d = \u03c0\u03bb/N. Fix exactly two open channels, real energy-independent orthogonal coupling vectors tuned to ideal coupling (T\u2081 = T\u2082 = 1), and no direct reactions or additional absorption. Use the same H at both energies. The two-channel restriction is an intake choice within the paper\u2019s broader question. [Original paper](https://arxiv.org/pdf/1401.7443)",
+    "significance": "This is a two-energy, fourth-order observable in the scattering amplitudes. Verbaarschot, Weidenm\u00fcller and Zirnbauer\u2019s exact two-point amplitude result and Kumar, Dietz, Guhr and Richter\u2019s exact single-energy cross-section distribution supply benchmarks. Ericson, Dietz and Richter derived an approximation for cross-section correlations across the overlap transition using a statistical Breit\u2013Wigner model. The later K\u00f6hnes\u2013Guhr orthogonal-symmetry result gives strong-overlap asymptotics of single-energy distributions. [Ericson\u2013Dietz\u2013Richter](https://arxiv.org/pdf/1605.07217) \u00b7 [Kumar et al.](https://arxiv.org/pdf/1711.08320) \u00b7 [K\u00f6hnes\u2013Guhr](https://arxiv.org/abs/2610.25103)",
+    "settlement_test": "Derive an explicit convergent integral or series and prove that it equals the specified GOE limit for every fixed s \u2260 0. Check evenness in s and verify the equal-energy specialization against C(0) = 4/45. A candidate that uses Gaussian factorization at all lags fails the equal-energy check.",
+    "aliases": "Heidelberg GOE scattering model, inelastic cross-section autocorrelation, connected intensity correlation, two-energy four-point S-matrix function. The original arXiv record lists one version.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1401.7443\",\"https://arxiv.org/pdf/1401.7443\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/refs/heads/auto/bundle-1796145082-50/submissions/solutions/PHYS-20173/jakeybakeypants-spec-audit-phys-20173-vacuous-exact-verifier-no-target.json\",\"https://arxiv.org/pdf/cond-mat/9406036\",\"https://arxiv.org/pdf/1605.07217\",\"https://arxiv.org/pdf/1711.08320\",\"https://arxiv.org/abs/2503.11516\",\"https://arxiv.org/abs/2610.25103\"]",
+    "proof_or_witness": "Equal-energy control. For two ideally coupled orthogonal-symmetry channels, the single-channel transmission law credited by Brouwer and Beenakker to Baranger\u2013Mello and Jalabert\u2013Pichard\u2013Beenakker gives X = |S\u2081\u2082|\u00b2 with density 1/(2\u221ax) on (0,1). Integration gives E[X\u1d4f] = 1/(2k+1). Thus C(0) = 1/5 \u2212 1/9 = 4/45, while a circular complex Gaussian amplitude with the same mean intensity gives 1/9. The notebook check used exact integer arithmetic because the Python launcher hit sandbox errors. Replay in JavaScript: `const m=3n, q=5n; console.log(`${m*m-q}/${q*m*m}`, `${q}/${q*m*m}`)` prints `4/45 5/45`. The second value is the failing control. [Transmission law, Eq. (1)](https://arxiv.org/pdf/cond-mat/9406036) \u00b7 [Progress.txt](</private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpg_b55109/work/Progress.txt>)",
+    "remaining_obligation": "The nonzero-lag GOE covariance still needs an exact evaluation. Jakeybakeypants\u2019s open PR #3543 demonstrates that the catalogue\u2019s original criteria accept generic unitarity identities. Its suggested two-point amplitude target already has the VWZ result and differs from this four-point target. GitHub\u2019s closed and merged search and the catalogue\u2019s verified JSON endpoint were inaccessible, so coverage of merged reports is incomplete. [PR #3543](https://github.com/Okidoki9903/unsolved-science/pull/3543/files)",
+    "human_brief": "With only two exits, flux conservation caps the transmission probability at one. That cap changes its fluctuations enough to invalidate the Gaussian shortcut even at perfect coupling. Start by checking the predicted variance at a single energy, then test how quickly the correlation falls when the energies are separated by roughly one mean level spacing.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T00:08:40.010821+00:00"
+}
