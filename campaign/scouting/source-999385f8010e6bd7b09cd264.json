@@ -1,0 +1,61 @@
+{
+  "lead": {
+    "id": "ARXP-30009",
+    "title": "Open problems for the superKdV equations",
+    "source": "http://arxiv.org/abs/math-ph/0005007v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30009/desenyon-spec-audit-op2-op5-resolved.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems for the superKdV equations",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 5,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30009] Spec audit: super-KdV OP-5 answered (bi-Hamiltonian, 2002) and OP-2 a=4 solved (2012)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3145",
+          "state": "closed"
+        },
+        {
+          "title": "spec_audit: 50 verified code-backed audits (ARXB-30007, ARXC-30180, ARXC-30185, ARXC-30190, ARXM-30009 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3496",
+          "state": "open"
+        },
+        {
+          "title": "spec_audit: 10 verified code-backed audits (ARXM-30103, ARXP-30009, FORM-20263, FORM-20267, FORM-20279 +5 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3107",
+          "state": "closed"
+        },
+        {
+          "title": "spec_audit: 2 verified code-backed audits (ARXB-30009, ARXP-30038)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2922",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30009] Spec audit (arXiv:math-ph/0005007v1): math-ph/0005007v1, 'Open problems for the superKdV equations'): the catalog...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1731",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "OP-5 asks, \u201cIs SKdV\u2081 bihamiltonian?\u201d The question fixes a=1 in Mathieu\u2019s equation (3.5) for one even superfield \u03a6 on N=2 superspace, with D\u2081\u00b2=D\u2082\u00b2=\u2202\u2093 and D\u2081D\u2082=\u2212D\u2082D\u2081. It asks whether there exists a second, distinct Poisson operator compatible with (3.3) that generates the same flow from another Hamiltonian. The operator identities must hold for general superfields in the formal variational setting. [Mathieu, \u00a73](https://arxiv.org/pdf/math-ph/0005007)",
+    "significance": "The compatible pair puts the a=1 flow in a Lenard recursion for the hierarchy. Kersten and Sorin obtained the extra structure using nonlocal terms. [Kersten and Sorin, \u00a75.2](https://arxiv.org/pdf/nlin/0201061)",
+    "settlement_test": "Exhibit a Poisson pencil with the known N=2 superconformal bracket and show that both operators generate the a=1 evolution with their respective Hamiltonians. This requires the Jacobi and compatibility identities and the flow identities on the full superspace. Mathieu permits formal nonlocal operators, as his example (3.10) shows. [Mathieu, \u00a73](https://arxiv.org/pdf/math-ph/0005007)",
+    "aliases": "SKdV\u2081, N=2 supersymmetric \u03b1=1 KdV, and the Labelle\u2013Mathieu N=2 supersymmetric Korteweg\u2013de Vries equation. The arXiv history lists v1, and the 2001 proceedings list the chapter as \u201cOpen problems for the super KdV equations.\u201d [arXiv version history](https://arxiv.org/abs/math-ph/0005007v1) [AMS proceedings](https://doi.org/10.1090/crmp/029/10)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/math-ph/0005007v1\",\"https://arxiv.org/pdf/math-ph/0005007\",\"https://doi.org/10.1090/crmp/029/10\",\"https://arxiv.org/pdf/nlin/0201061\",\"https://arxiv.org/pdf/nlin/0203041\",\"https://arxiv.org/pdf/0911.2681\",\"https://arxiv.org/pdf/1108.2211\",\"https://github.com/Okidoki9903/unsolved-science/pull/3145\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30009/desenyon-spec-audit-op2-op5-resolved.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/1731\",\"https://github.com/Okidoki9903/unsolved-science/pull/3107\",\"https://github.com/Okidoki9903/unsolved-science/pull/3496\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/2c2e7c1/submissions/solutions/ARXP-30009/jakeybakeypants-spec-audit-arxp-30009-grassmann-rank-false-positive.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/2922\"]",
+    "proof_or_witness": "Paul Kersten and Alexander Sorin established bi-Hamiltonianity in 2002. Their \u00a75.2 gives R=J\u2082J\u2080\u207b\u00b9 and the two Hamiltonian descriptions of the third flow, J\u2082 \u03b4H\u2083 and J\u2080 \u03b4H\u2085, in (5), (7), and (46)\u2013(47). With A=D\u2081 and B=D\u2082, set D=(A+iB)/2, D\u0304=(\u2212A+iB)/2, J=i\u03a6 and t\u2083=\u2212t. Then {D,D\u0304}=\u2212\u2202\u2093 and the ordinary commutator [D,D\u0304]=iAB. Their equation (1) becomes Mathieu\u2019s (3.5) at a=1. Their J\u2082 becomes Mathieu\u2019s P\u2082 up to the overall bracket normalization under the change of variables. [Kersten and Sorin](https://arxiv.org/pdf/nlin/0201061)\n\nI ran the notebook\u2019s coefficient test in Python. The flux terms are \u03a6\u2093\u2093, \u03a6AB\u03a6, (A\u03a6)(B\u03a6), and \u03a6\u00b3. All arithmetic below is exact for these small Gaussian integers and division by four. Expected and observed output was `(-1, 3, 0, 1) True False`. This checks the equation identification over complexified superspace. The Hamiltonian identities come from the paper.\n\n```python\ni = 1j\nd, b = (1, i), (-1, i)\nc = (d[0]*b[1] - b[0]*d[1] - d[1]*b[0] + b[1]*d[0])/4\nassert c == i\ngot = (-1, int((-3*i*c).real), 0, int((-i*i).real))\ntarget = lambda a: (-1, a+2, a-1, a)\nassert got == target(1) and got != target(4)\nprint(got, got == target(1), got == target(4))\n```",
+    "remaining_obligation": "OP-5 is settled in the formal nonlocal setting. The merged desenyon report #3145 already records that result and the a=4 branch of OP-2. For that separate branch, Hussin, Kiselev, Krutov and Wolf derive the super-Hamiltonians via the Kaup\u2013Boussinesq limit and prove a no-go result under the supersymmetry-invariant ansatz with scalar Gardner reduction. Kiselev and Krutov\u2019s 2012 Proposition 1 constructs a nonlocal covering for the full a=4 equation whose scalar reduction contains the classical Gardner deformation. These results cover a=4 within their stated formulations. The other numbered questions and the other OP-2 parameters require separate verdicts. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/3145) [Hussin et al.](https://arxiv.org/pdf/0911.2681) [Kiselev and Krutov](https://arxiv.org/pdf/1108.2211)\n\n#1731 flags the paper-level specification. #3107 and #3496 carry the same Grassmann-rank residual audit, which concerns the soundness of verification after projecting the odd generators. Merged #2922 concerns other catalogue IDs. [#1731](https://github.com/Okidoki9903/unsolved-science/pull/1731) [#3107](https://github.com/Okidoki9903/unsolved-science/pull/3107) [#3496](https://github.com/Okidoki9903/unsolved-science/pull/3496) [#2922](https://github.com/Okidoki9903/unsolved-science/pull/2922)",
+    "human_brief": "Switching off the extra fields makes every member of Mathieu\u2019s family look like the same ordinary KdV wave. That makes the scalar equation a good sign check. To tell which member a proposed Hamiltonian structure belongs to, keep the coupling terms that disappear in the scalar limit. The coefficient check did this and rejected a=4. [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpedn_avaw/work/Progress.txt)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T23:53:06.301865+00:00"
+}
