@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20943",
+    "title": "Unsolved problem of long-range interactions: dipolar spin-ice study",
+    "source": "https://doi.org/10.1088/1361-648x/ad1ca6",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Unsolved problem of long-range interactions: dipolar spin-ice study",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20875, PHYS-20877, PHYS-20879, PHYS-20881, PHYS-20882 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3557",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20943, intake question 1. Are periodic boundaries necessary for cutoff-induced layering in Yonetani\u2019s pyrochlore dipolar-spin model? The necessity claim quantifies over every finite open-boundary sample and every hard-cutoff radius under the reported Monte Carlo protocol. A single open-boundary run exhibiting layers refutes that claim at the simulation level. This numbering is assigned for intake. The original article\u2019s abstract was accessible, and its full text could not be retrieved. [Yonetani, 2024](https://pubmed.ncbi.nlm.nih.gov/38270229/)",
+    "significance": "The 2024 paper reports that layers broaden as the cutoff increases and that the truncated simulations differ from the Ewald calculation. Testing open boundaries separates the role of periodic images from the effect of dropping distant interactions. [Yonetani, 2024](https://pubmed.ncbi.nlm.nih.gov/38270229/)",
+    "settlement_test": "For question 1, reproduce one of the 2025 open-boundary pyrochlore runs with its reported box size, cutoff and simulation protocol. Check that the spatial dipole profile shows multiple layers with alternating orientation in the interior. A thermodynamic claim would require a separate test at fixed cutoff and temperature as box size tends to infinity, with a specified layer-order observable and controlled equilibration.",
+    "aliases": "Cutoff-induced layer formation, cutoff-induced dipole ordering, strange layer structure of dipolar spins, and antiparallel layers from truncated long-range interactions.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://pubmed.ncbi.nlm.nih.gov/38270229/\", \"https://ndlsearch.ndl.go.jp/books/R000000025-I011160006907273\", \"https://www.sciencedirect.com/science/article/pii/S0301010425002551\", \"https://github.com/Okidoki9903/unsolved-science/pull/3557\", \"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145979-50/submissions/solutions/PHYS-20943/jakeybakeypants-spec-audit-phys-20943-dipolar-boundary-order-flip.json\", \"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145979-50/submissions/solutions/PHYS-20943/artifacts/jakeybakeypants-spec-audit-phys-20943-dipolar-boundary-order-flip/verify_phys_20943.py\"]",
+    "proof_or_witness": "Yoshiteru Yonetani\u2019s 2025 follow-up retained the pyrochlore lattice and finite-distance dipolar cutoff and reported layered states with periodic boundaries removed. It also reported that layer width tracked cutoff length across the tested box sizes. This resolves question 1 as a finite-simulation existence question. [Yonetani, 2025](https://www.sciencedirect.com/science/article/pii/S0301010425002551)\n\nIntake question 2 gives an exact control. Is the pairwise energy ranking of periodic two-in/two-out states invariant under vacuum slab orientation? Jakeybakeypants\u2019s open PR #3557 refutes the universal claim. In the local-axis order (+++), (+\u2212\u2212), (\u2212+\u2212), (\u2212\u2212+), repeat sign patterns (1,1,\u22121,\u22121) and (1,\u22121,1,\u22121) on each primitive cell. The x\u2013y symmetry gives equal cubic bulk energies. The cell moments are 4\u03bc/\u221a3 along x and y, respectively. Adding the vacuum slab energy per cell \u03bc\u2080Vcell(M\u00b7n)\u00b2/2 gives an energy difference of +8/3 for an x-normal slab and \u22128/3 for a y-normal slab, in units of \u03bc\u2080\u03bc\u00b2/Vcell. The witness concerns two prescribed states in the macroscopic slab limit. [PR #3557](https://github.com/Okidoki9903/unsolved-science/pull/3557)",
+    "remaining_obligation": "The original full text and the targeted closed and merged submission searches were inaccessible, so original section numbering and catalogue duplication across all submission states remain unverified. The 2025 result is numerical. A theorem about equilibrium layering or convergence to a specified Ewald ensemble would still need an explicit Hamiltonian, temperature, order parameter, boundary convention and order of limits.",
+    "human_brief": "A magnetized sample pays an energy cost when its moment points through the broad faces of a slab. That can reverse which of two spin patterns has lower energy. To test whether the cutoff itself drives layers, compare truncated and Ewald runs under a fixed boundary convention and check the layer pattern in the interior as the box grows.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T04:51:48.162406+00:00"
+}
