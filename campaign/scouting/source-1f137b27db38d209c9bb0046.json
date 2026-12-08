@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20873",
+    "title": "Diffusion in Semiconductors - Unsolved Problems",
+    "source": "https://doi.org/10.4028/www.scientific.net/ddf.83.189",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Diffusion in Semiconductors - Unsolved Problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20811, PHYS-20813, PHYS-20815, PHYS-20816, PHYS-20817 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3555",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20873 identifies U. M. G\u00f6sele and T. Y. Tan\u2019s 1992 review in Defect and Diffusion Forum 83, pp. 189\u2013206. The accessible publisher preview and book contents confirm the citation. I could not access the article body to verify a numbered question, its hypotheses, or its quantifiers. [Publisher preview](https://www.researchgate.net/publication/250353381_Diffusion_in_Semiconductors_-_Unsolved_Problems)",
+    "significance": "Later silicon experiments show why the temperature window matters. Bracht, Haller, and Clark-Phelps measured isotope self-diffusion from 855 to 1388 \u00b0C and found a single Arrhenius fit consistent with self-interstitial dominance. Shimizu, Uematsu, and Itoh extended measurements down to 735 \u00b0C and reported a two-mechanism fit with a crossover near 900 \u00b0C. These results constrain silicon self-diffusion in their experimental regimes. A match to a numbered question in the 1992 review remains unverified. [1998 experiment](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.81.393), [2007 experiment](https://www.appi.keio.ac.jp/Itoh_group/publications/pdf/PhysRevLett_98_095901.pdf)",
+    "settlement_test": "For the submission\u2019s binary model, the universal claim that a composition profile uniquely determines both positive intrinsic diffusivities fails if two distinct admissible pairs yield the same profile under identical initial and boundary conditions. To recover both diffusivities over a target composition range, measure the interdiffusivity and the marker velocity at a known nonzero gradient at each composition. These give the weighted mean and the difference of the two diffusivities, which determine them uniquely in this model. The original paper\u2019s settlement test requires its numbered question and stated regime. [Submission audit](https://github.com/Okidoki9903/unsolved-science/pull/3555)",
+    "aliases": "The publisher\u2019s book contents list the same contribution in Diffusion in Solids \u2013 Unsolved Problems, p. 189. Related searches used silicon self-diffusion, vacancy-mediated diffusion, and self-interstitial-mediated diffusion. I found no verified revised statement of a numbered question. [Publisher\u2019s book contents](https://www.scientific.net/book/diffusion-in-solids-unsolved-problems/978-3-0357-0295-8_toc.pdf)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.researchgate.net/publication/250353381_Diffusion_in_Semiconductors_-_Unsolved_Problems\",\"https://www.scientific.net/book/diffusion-in-solids-unsolved-problems/978-3-0357-0295-8_toc.pdf\",\"https://github.com/Okidoki9903/unsolved-science/pull/3555\",\"https://github.com/Okidoki9903/unsolved-science/pull/3555/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145867-50/submissions/solutions/PHYS-20873/jakeybakeypants-spec-audit-phys-20873-diffusion-observable-aliasing.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145867-50/submissions/solutions/PHYS-20873/artifacts/jakeybakeypants-spec-audit-phys-20873-diffusion-observable-aliasing/verify_phys_20873.py\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.81.393\",\"https://www.appi.keio.ac.jp/Itoh_group/publications/pdf/PhysRevLett_98_095901.pdf\"]",
+    "proof_or_witness": "Credit Jakeybakeypants, open PR #3555, for the exact binary-model witness. For s = \u00b11 and every composition x \u2208 [0,1], let D_A = 1 + sx/2 and D_B = 1 \u2212 s/2 + sx/2. Both diffusivities stay positive, and direct substitution gives (1\u2212x)D_A + xD_B = 1 for both signs. With the same periodic initial data the two models give x(z,t) = 1/2 + exp(\u2212t) sin(z)/4. At z = t = 0, I reproduced the exact A flux of \u22121/4 and opposite marker velocities of +1/8 and \u22121/8. The scope is a normalized binary diffusion model with constant total concentration and a lattice-marker velocity given by the negative sum of intrinsic fluxes. [Audit code](https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145867-50/submissions/solutions/PHYS-20873/artifacts/jakeybakeypants-spec-audit-phys-20873-diffusion-observable-aliasing/verify_phys_20873.py)",
+    "remaining_obligation": "Obtain pp. 189\u2013206 and verify the numbered wording before testing a claim from the paper or assigning prior-resolution credit. The closed-PR query and main-branch submission history were inaccessible, so the closed and merged submission check remains incomplete.",
+    "human_brief": "If two models predict the same spreading of a concentration profile but disagree on which way the crystal lattice moves, a sharper concentration profile still leaves the choice open. Track a marker in the lattice while measuring the local concentration gradient. The direction of marker motion distinguishes the two models at that composition.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T02:27:13.546431+00:00"
+}
