@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30003",
+    "title": "Open problems in gravitational physics",
+    "source": "http://arxiv.org/abs/1409.3370v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30003/jakeybakeypants-spec-audit-open-problems-gravitational-physics.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in gravitational physics",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30003] Spec audit: Open problems in gravitational physics (formalizing ARXP-30003-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1132",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Section 2 of Capozziello and Lambiase\u2019s 2014 paper asks whether an independently varied torsion-free connection must be the Levi-Civita connection of the metric. The paper numbers its sections and leaves this question qualitative. I tested the following vacuum specialization of the merged ARXP-30003-B1 audit. For every real \u03b1 and \u039b and every smooth vacuum solution on a connected four-dimensional Lorentzian domain of the torsion-free Palatini action with f(R)=R+\u03b1R\u00b2\u22122\u039b and R=g\u2071\u02b2Ric\u1d62\u2c7c(\u0393), must \u0393=LC(g) and Ric(g)=\u039bg? The answer is yes when 1+8\u03b1\u039b\u22600. At 1+8\u03b1\u039b=0, the field equations require only R=4\u039b, and a conformally compatible counterexample exists.",
+    "significance": "The vacuum trace fixes R=4\u039b for every \u03b1, while the connection equation fixes \u0393 only when f\u2032(4\u039b) is nonzero. This is the missing hypothesis in the merged audit\u2019s extrapolation from its trace calculation to universal GR equivalence.",
+    "settlement_test": "Evaluate both vacuum field equations at the trace root. A proof of the universal claim would have to force \u0393=LC(g) for every allowed parameter pair. One smooth Lorentzian pair with torsion-free \u0393, the same unparameterized null rays as g, all vacuum field equations satisfied, and \u0393\u2260LC(g) falsifies it. The exact negative control uses the same geometry and \u039b with \u03b1=0.",
+    "aliases": "Palatini f(R) vacuum universality, universality of Einstein equations, degenerate Palatini branch, Ehlers\u2013Pirani\u2013Schild (EPS) compatibility. The arXiv record lists only v1. Jakeybakeypants\u2019s merged PR #1132 introduced the catalogue label ARXP-30003-B1 and proposed a broader non-vacuum PPN and equivalence-principle benchmark.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/1409.3370v1\",\"https://arxiv.org/html/1409.3370v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/1132\",\"https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30003/jakeybakeypants-spec-audit-open-problems-gravitational-physics.json\",\"https://arxiv.org/pdf/gr-qc/9303007\",\"https://www.emis.de/journals/SIGMA/2016/006/sigma16-006.pdf#page=2\",\"https://link.springer.com/article/10.1140/epjp/s13360-023-03676-0\",\"https://arxiv.org/abs/2209.15487\"]",
+    "proof_or_witness": "Ferraris, Francaviglia and Volovich\u2019s universality theorem, cases (2.1) and (2.3), already covers this split. Its analytic Lagrangian, dimension greater than two, independent torsion-free connection, vacuum and discrete trace-root hypotheses hold here. The trace is \u2212R+4\u039b. At a root with f\u2032\u22600 their theorem yields \u0393=LC(g) and Ric(g)=(R/4)g. At a root with f\u2032=0 one also has f=0, so the metric equation and the covariant derivative of \u221a|g| f\u2032g\u2071\u02b2 both vanish. The paper also treats quadratic Lagrangians explicitly. [Ferraris, Francaviglia and Volovich](https://arxiv.org/pdf/gr-qc/9303007)\n\nExact witness on \u211d\u2074. Set g=diag(\u22121,1,1,1), \u0393=LC(e\u00b2\u1d57g), \u039b=3/2 and \u03b1=\u22121/12. \u0393 is torsion-free, preserves the unparameterized null rays of g by conformal invariance, and has \u0393\u2070\u2081\u2081=1 while LC(g) vanishes in these coordinates. Ric(\u0393)=diag(0,2,2,2), hence R=6 and f(6)=f\u2032(6)=0 everywhere. With \u03b1=0 the same pair fails the metric equation, whose 00 residual is 3/2. This witnesses the known exceptional branch. The merged audit gets credit for identifying the vacuum trace degeneracy and proposing B1. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1132)\n\nNotebook replay, using exact Python arithmetic. The executed check returned Ric(\u0393)=diag(0,2,2,2), R=6, exceptional case True, negative control False.\n\n```python\nfrom fractions import Fraction as Q\nI = range(4)\ns = (-1, 1, 1, 1)\ndef G(a, b, c):\n    return int(a == b and c == 0) + int(a == c and b == 0) + s[b]*int(a == 0 and b == c)\nD = [[sum(G(a,a,k)*G(k,b,c) - G(a,c,k)*G(k,b,a)\n          for a in I for k in I) for c in I] for b in I]\nR = sum(s[i]*D[i][i] for i in I)\nassert D == [[0,0,0,0],[0,2,0,0],[0,0,2,0],[0,0,0,2]] and R == 6\nalpha = Q(-1,12)\nassert R + alpha*R**2 - 3 == 1 + 2*alpha*R == 0\nassert G(0,1,1) == 1 and D[0][0] - Q(R-3,2)*s[0] == Q(3,2)\n```",
+    "remaining_obligation": "The verdict covers the vacuum specialization. A decision on the audit\u2019s broader B1 proposal would require a specific matter model, a choice of which metric governs clocks and massive probes, and a predicted observable in a specified experimental regime. The repository-wide pull-request query was inaccessible, so coverage beyond the confirmed merged audit remains unverified. The sandbox also prevented reading the web-access skill file, so sources were retrieved directly.",
+    "human_brief": "Light follows the same paths under a conformal change of metric. To look for a measurable split, I would first ask what an actual clock or falling body couples to, then choose a region where the matter distribution makes the conformal factor vary. A more precise test of two materials falling together can still miss a change shared by both. MICROSCOPE measured a titanium\u2013platinum differential acceleration consistent with zero at the 10\u207b\u00b9\u2075 scale. [EPS analysis](https://www.emis.de/journals/SIGMA/2016/006/sigma16-006.pdf#page=2) [MICROSCOPE final results](https://arxiv.org/abs/2209.15487)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T09:44:06.768909+00:00"
+}
