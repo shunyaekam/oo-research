@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-20819",
+    "title": "Solved and unsolved problems in surface structure determination",
+    "source": "https://doi.org/10.1016/s0039-6028(01)01534-5",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Solved and unsolved problems in surface structure determination",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20811, PHYS-20813, PHYS-20815, PHYS-20816, PHYS-20817 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3555",
+          "state": "open"
+        },
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (FORM-21938..SOC-20819)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/995",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20819, Woodruff \u00a73.3, clean Si(111)-(7\u00d77). Can quantitative diffraction refine the atomic coordinates of the dimer\u2013adatom\u2013stacking-fault (DAS) reconstruction beyond the earlier LEED refinement? The scoped question asks whether there exists a diffraction dataset and a quantitative refinement of the clean 7\u00d77 surface that estimates coordinates within the DAS model. \u00a73.3 is Woodruff\u2019s section number. The question is extracted from that section\u2019s discussion.",
+    "significance": "The 7\u00d77 periodicity and the visible adatoms constrain the model, while the subsurface coordinates require quantitative structural data. Refining those coordinates within DAS and establishing uniqueness across all candidate reconstructions are different inverse problems.",
+    "settlement_test": "For the scoped question, a quantitative fit to measured diffraction data with symmetry constraints, refined coordinates and fit statistics is decisive. For a stronger uniqueness claim, first fix the admissible structures, equivalences, forward model and error criterion. Then require that every pair of admissible structures consistent with the data be equivalent, or exhibit one inequivalent pair that passes the same criterion.",
+    "aliases": "Si(111) 7\u00d77 semiconductor surface reconstruction, Takayanagi DAS model, dimer\u2013adatom\u2013stacking-fault reconstruction. The exact control concerns kinematic diffraction phase retrieval, also called Patterson homometry.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://www.sciencedirect.com/science/article/abs/pii/S0039602801015345\",\"https://fliphtml5.com/mcipc/jlqz/Woodruff2002_Surf.Sci._Solved_and_unsolved_problems_in_surface_structure_determination/\",\"https://www.numis.northwestern.edu/Research/Articles/1997/97_SurfSci_Gilmore.pdf#page=1\",\"https://www.ucl.ac.uk/~ucapikr/Ciston_PhysRevB_79_193302.pdf#page=1\",\"https://pubs.rsc.org/en/content/articlelanding/2021/cp/d0cp05431c\",\"https://journals.aps.org/pr/abstract/10.1103/PhysRev.65.195\",\"https://github.com/Okidoki9903/unsolved-science/pull/3555\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145867-50/submissions/solutions/PHYS-20819/jakeybakeypants-spec-audit-phys-20819-exact-diffraction-structure-ambigui.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/995\"]",
+    "proof_or_witness": "Gilmore et al. reported direct solutions from diffraction data in 1997. In 2009, Ciston, Subramanian, Robinson and Marks performed the later quantitative refinement on the same clean Si(111)-(7\u00d77) DAS reconstruction. They combined surface X-ray and high-energy electron diffraction, fitting 114 positional parameters for 49 atoms against 1,131 independent data points and publishing refined coordinates. This is an experimental resolution of the scoped refinement question. \n\nExact control, periodic row of equal scatterers in the kinematic approximation. In Z/12, A={0,1,4,6} and B={0,1,3,7} both give ordered-pair difference counts [4,1,1,1,1,1,2,1,1,1,1,1] at lags 0 through 11. Their cyclic gap multisets differ, {1,2,3,6} and {1,2,4,5}, ruling out a shift or reflection. Expanding the squared Fourier amplitude gives the Fourier transform of these counts, so the intensities agree for every integer reciprocal order. This replays Patterson\u2019s 1944 homometry obstruction in a small control. Open PR #3555 by Jakeybakeypants reports the same noninjectivity claim with a six-site, period-40 control. The overlap is with the control's claim. Its hypotheses concern an idealized row and intensity-only kinematic data, whereas the empirical refinement used a three-dimensional DAS model and combined diffraction data.",
+    "remaining_obligation": "The verdict is scoped to the existence of a quantitative DAS refinement. Demuth\u2019s 2021 reanalysis proposed competing polymorphs, so a claim of global uniqueness would require a defined model class and a discriminating test. GitHub confirms that PR #995 merged, and its 20-entry list includes SOC-20819. PHYS-20819 is absent from that list. I read the relevant report in open PR #3555. GitHub\u2019s search and main-branch submission directory were inaccessible, leaving the broader merged-report search incomplete.",
+    "human_brief": "Atoms that sit at similar positions when viewed from above can still sit at different heights. Ciston and colleagues found that their out-of-plane diffraction data constrained the structure less well. To compare two proposed structures, I would first look for diffraction measurements that are especially sensitive to the heights where the models disagree.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T01:01:05.519540+00:00"
+}
