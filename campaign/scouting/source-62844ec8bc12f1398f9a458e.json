@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20699",
+    "title": "Grand challenges in condensed matter physics: from knowledge to innovation",
+    "source": "https://doi.org/10.3389/fphy.2013.00032",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Grand challenges in condensed matter physics: from knowledge to innovation",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20667, PHYS-20669, PHYS-20670, PHYS-20672, PHYS-20673 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3552",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20699 names Tsymbal and Dowben\u2019s 2013 perspective, which presents its challenges in prose without numbered questions. Q1 (number assigned for this intake, from \u201cFrom knowledge\u201d): Can growth conditions be chosen in advance to produce single-crystal graphene at different specified layer counts? A bounded formulation is: for every N in {2, 3, 4, 5}, does there exist a chemical vapor deposition recipe on atomically flat Cu(111)\u2013Cu\u2082O(111) that grows a 2-inch single-crystalline graphene film of N layers? The substrate, size, and finite range are intake choices drawn from the later experiment. [Original article](https://doi.org/10.3389/fphy.2013.00032)",
+    "significance": "Layer count and stacking affect graphene\u2019s electronic properties. Controlling both across a wafer makes those properties accessible for device studies.",
+    "settlement_test": "For each specified N, select the recipe before growth and verify both the layer count and crystallinity over the film. A documented success at each N supplies the four existential witnesses. A failed run rules out only that attempt. The paper supplies no universal claim about arbitrary layer counts or substrates.",
+    "aliases": "Layer-controlled single-crystalline graphene growth, wafer-scale few-layer graphene epitaxy, and synchronous and unidirectional epitaxy. The University of Nebraska\u2013Lincoln repository identifies its copy as the December 2013 article. I found no later version of the perspective. [Repository copy](https://digitalcommons.unl.edu/physicsdowben/259/)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://doi.org/10.3389/fphy.2013.00032\",\"https://digitalcommons.unl.edu/physicsdowben/259/\",\"https://github.com/Okidoki9903/unsolved-science/pull/3552\",\"https://github.com/Okidoki9903/unsolved-science/pull/3552/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3552/head/submissions/solutions/PHYS-20699/jakeybakeypants-spec-audit-phys-20699-unbound-exact-verification-target.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3552/head/submissions/solutions/PHYS-20699/artifacts/jakeybakeypants-spec-audit-phys-20699-unbound-exact-verification-target/verify_phys_20699.py\",\"https://www.nature.com/articles/s41565-020-0743-0\",\"https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75580?af=R\"]",
+    "proof_or_witness": "Chen, Wu, Gao et al. (2026) report 2-inch single-crystalline films with tunable counts from two through five layers on Cu(111)\u2013Cu\u2082O(111). This is prior experimental evidence for bounded Q1. Nguyen, Duong, Lee et al. (2020) earlier reported wafer-scale thickness control from one to four layers via Cu\u2013Si alloy formation and described the multilayer samples as single-crystalline or uniformly oriented. [Chen et al.](https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.75580?af=R) [Nguyen et al.](https://www.nature.com/articles/s41565-020-0743-0)\n\nJakeybakeypants\u2019s open PR #3552 supplies an exact control for the catalogue specification. With a fixed unit cell and open cut, the dimerized chains with hoppings (1,2) and (2,1) both have squared periodic dispersion 5 + 4 cos k for every k. The zeros of v + wz are \u22121/2 and \u22122, giving windings 1 and 0. For eight open cells, the triangular hopping block has diagonal v, so the full Hamiltonian determinant is v\u00b9\u2076, giving 1 and 65,536. The witness shows that periodic band energies alone cannot determine those two observables under the stated conventions. Its scope is the dimerized-chain model and the submission\u2019s specification audit. [PR #3552](https://github.com/Okidoki9903/unsolved-science/pull/3552)",
+    "remaining_obligation": "The paper-level entry still lacks a source-defined, precise unresolved claim. Bounded Q1 has a published experimental answer. I read the open audit and its verifier source, but GitHub\u2019s closed and merged searches and the main-branch report path were inaccessible, so merged-report coverage remains unverified.",
+    "human_brief": "Graphene islands can grow in the same direction and still leave boundaries where they meet. That makes the joins the place to check next. A uniform thickness map can verify the layer count while missing those boundaries.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-08T00:47:45.011432+00:00"
+}
