@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-21050",
+    "title": "Microwave Surface Impedance and Complex Conductivity of High-T c Single Crystals: Current State and Unsolved Problems",
+    "source": "https://doi.org/10.1007/s10948-006-0212-5",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21050/jakeybakeypants-spec-audit-absolute-reactance-conductivity-inversion.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Microwave Surface Impedance and Complex Conductivity of High-T c Single Crystals: Current State and Unsolved Problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-21050] Require an absolute reactance anchor for conductivity recovery",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2983",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-21050, Eq. (4) on pp. 583\u2013584. Does violating the residual-resistance inequality force the broad peak in the real microwave conductivity to disappear? I formalized the paper\u2019s claim as follows. At fixed frequency, for every smooth local bulk impedance curve Z(T)=R(T)+iX(T) with calibrated R and X, 0<R\u226aX on the interval of interest, and X\u2032(0)>0, if R(0)\u2265X(0)R\u2032(0)/(3X\u2032(0)), then the real conductivity given by Eq. (3) has no interior maximum in that interval. The paper distinguishes the broad peak from a separate narrow peak near Tc. [Original paper, author-posted full text](https://www.researchgate.net/publication/225338082_Microwave_Surface_Impedance_and_Complex_Conductivity_of_High-Tc_Single_Crystals_Current_State_and_Unsolved_Problems)",
+    "significance": "The inequality comes from the initial slope of the low-loss approximation \u03c3\u2081\u22482\u03c9\u03bc\u2080R/X\u00b3. A global peak also depends on how R and X curve at warmer temperatures. Trunin, Nefyodov, and Fink already derived the low-temperature criterion in their Eq. (9), the precursor cited as Ref. 26. [Earlier derivation](https://arxiv.org/pdf/cond-mat/9911211#page=1)",
+    "settlement_test": "For the Eq. (3)-only implication, find one smooth low-loss pair that violates Eq. (4) and gives \u03c3\u2081 at an interior point strictly above both endpoints. Continuity then forces an interior maximum. For a claim about actual crystals, require the same inequalities with uncertainties on calibrated R and X for a specified crystal, current direction, and frequency, across a temperature interval away from the narrow transition peak. A universal proof for a specified material model would need to control the conductivity over the entire interval.",
+    "aliases": "Broad microwave \u03c3\u2081(T) peak, residual surface-resistance criterion, modified two-fluid model, and Eq. (9) in Trunin\u2013Nefyodov\u2013Fink\u2019s earlier phenomenological paper. The merged catalogue report concerns absolute reactance calibration and conductivity identifiability.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.researchgate.net/publication/225338082_Microwave_Surface_Impedance_and_Complex_Conductivity_of_High-Tc_Single_Crystals_Current_State_and_Unsolved_Problems\",\"https://doczz.net/doc/8034457/microwave-surface-impedance-and-complex-conductivity-of-high\",\"https://arxiv.org/pdf/cond-mat/9911211#page=1\",\"https://arxiv.org/abs/cond-mat/0302511\",\"https://arxiv.org/abs/cond-mat/0605434\",\"https://arxiv.org/abs/0810.3217\",\"https://github.com/Okidoki9903/unsolved-science/pull/2983\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-21050/jakeybakeypants-spec-audit-absolute-reactance-conductivity-inversion.json\"]",
+    "proof_or_witness": "Exact counterexample at the level of the local constitutive law. Normalize \u03c9\u03bc\u2080=1 and let t span a subinterval below Tc, rescaled to [0,1]. Set X=1+t and R=X\u00b3(10\u2212t+10t\u00b2\u221210t\u00b3)/1000. The polynomial in parentheses is at least 9 and at most 10+40/27, so 0<R/X<0.046 throughout. Eq. (4) fails because R(0)=30/3000 and X(0)R\u2032(0)/(3X\u2032(0))=29/3000. Replay with exact Python fractions:\n\nfrom fractions import Fraction as F\ndef s(t):\n    x = 1+t\n    r = x**3*(10-t+10*t*t-10*t**3)/1000\n    return 2*r*x/(r*r+x*x)**2\n\na,b,c = map(s, (F(0), F(1,2), F(1)))\npeak = lambda a,b,c: b > max(a,c)\nprint(F(1,100)>F(29,3000), peak(a,b,c), peak(a,a,a))\n\nExpected output is `True True False`. The last entry tests the flat negative control. The equivalent exact integer cross-products passed in JavaScript after the system Python launcher hit a sandbox cache restriction. The witness uses synthetic impedance curves and resolves the implication from Eq. (3) alone.",
+    "remaining_obligation": "A physical settlement requires a specified crystal class and either a material model with global constraints or calibrated measurements meeting the decisive test. Harris et al. measured axis-resolved conductivity in two highly ordered YBCO compositions. Huttema et al. used 0.1\u201320 GHz conductivity and penetration depth to constrain nodal excitations in underdoped YBCO. Their reported results concern quasiparticle dynamics and do not establish the global peak-disappearance criterion. Jakeybakeypants\u2019s merged PR #2983 independently established the additive-reactance ambiguity with a two-point exact fixture. The catalogue search could not be independently enumerated beyond the verified merged report. [Harris et al.](https://arxiv.org/abs/cond-mat/0605434) [Huttema et al.](https://arxiv.org/abs/0810.3217) [Merged PR #2983](https://github.com/Okidoki9903/unsolved-science/pull/2983)",
+    "human_brief": "A conductivity curve can fall just above zero temperature and still rise into a broad peak later. That changes where to look in the lab. Measure both resistance and absolute reactance across the middle of the superconducting range, where the two curves can bend enough to reverse the trend seen near zero.",
+    "evidence_kind": "new_claim"
+  },
+  "completed_at": "2026-12-08T06:04:21.644087+00:00"
+}
