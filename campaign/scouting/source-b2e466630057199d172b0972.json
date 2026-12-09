@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30022",
+    "title": "Open Problems within Nonextensive Statistical Mechanics",
+    "source": "http://arxiv.org/abs/2401.02977v2",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30022/phase-shift-lab-spec-audit-arxp-30022.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open Problems within Nonextensive Statistical Mechanics",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30022] Spec audit (arXiv:2401.02977v2): 2401.02977v2, 'Open Problems within Nonextensive Statistical Mechanics'): t...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1527",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Nelson\u2019s Open Problem 1 in \u00a72 of arXiv:2401.02977v2 asks whether the survival function is the more natural starting point for the generalized algebra of nonextensive statistical mechanics, with the shape \u03ba as the fundamental parameter. Its smallest exact check concerns the zero-location Pareto Type II law: for every \u03ba>0, \u03c3>0, and x\u22650, the survival function is the reciprocal of E\u03ba(x/\u03c3), where E\u03ba(z)=(1+\u03baz)^(1/\u03ba) on the positive-base domain. [Original paper](https://arxiv.org/pdf/2401.02977v2) \u00b7 [Journal version](https://www.mdpi.com/1099-4300/26/2/118)",
+    "significance": "The survival and density formulas encode the same Pareto II law. The exact check distinguishes taking a reciprocal from changing the sign of the argument while keeping the deformation fixed. It also shows why equality of the fitted distributions cannot decide which parameterization is physically more informative.",
+    "settlement_test": "For the exact subclaim, prove the identity for all \u03ba>0, \u03c3>0, and x\u22650, and test the proposed same-\u03ba sign substitution at any 0<x<\u03c3/\u03ba. For Problem 1 as a whole, specify a class of physical models and a criterion that can distinguish the formulations, then prove that the criterion holds throughout that class or exhibit an admissible counterexample. For example, a criterion could require the deformation parameter to be predicted from independently measured physical quantities.",
+    "aliases": "Pareto Type II survival function, generalized Pareto survivor, coupled exponential, Tsallis q-exponential, additive duality q \u2194 2\u2212q when \u03ba=1\u2212q. That algebraic q convention differs from the Pareto density index q=1+\u03ba/(1+\u03ba).",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://arxiv.org/abs/2401.02977\",\"https://arxiv.org/pdf/2401.02977v2\",\"https://www.mdpi.com/1099-4300/26/2/118\",\"https://github.com/Okidoki9903/unsolved-science/pull/1527\",\"https://github.com/Okidoki9903/unsolved-science/pull/1527/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30022/phase-shift-lab-spec-audit-arxp-30022.json\",\"https://arxiv.org/abs/cond-mat/0304545\",\"https://arxiv.org/abs/2105.01549\",\"https://arxiv.org/html/2511.17684v2\",\"https://arxiv.org/html/2605.04493v5\"]",
+    "proof_or_witness": "For z=x/\u03c3, E\u03ba(z)\u207b\u00b9=(1+\u03baz)^(-1/\u03ba)=E\u208b\u03ba(-z). On 0<z<1/\u03ba, the substitution E\u03ba(-z)=E\u03ba(z)\u207b\u00b9 would imply (1\u2212\u03baz)(1+\u03baz)=1, which fails. Differentiating the survival gives f(x)=\u03c3\u207b\u00b9(1+\u03bax/\u03c3)^(-1/\u03ba\u22121). With q=1+\u03ba/(1+\u03ba) and \u03b2=(1+\u03ba)/\u03c3, the q-exponential density has the same base and exponent. I ran the supplied notebook\u2019s exact-check procedure in Python 3.12. Replay:\n\n```python\nfrom fractions import Fraction as F\nk, s, x = F(1, 2), F(2), F(1)\nz = x / s\nq, b = 1 + k / (1 + k), (1 + k) / s\nv = ((1+k*z)**-2, 1/(1+k*z)**2, (1-k*z)**2,\n     (1+k*z)**-3/s, (1+(q-1)*b*x)**-3/s)\nassert v == (F(16,25), F(16,25), F(9,16), F(32,125), F(32,125))\n```\n\nThe first two values agree, the third is the failing same-index substitution, and the last two agree. Scope is an exact Pareto II control. Nelson gives the survival formula and flags the sign issue in the original paper. Borges supplies the earlier q-deformed algebra. [Nelson, \u00a72](https://arxiv.org/pdf/2401.02977v2) \u00b7 [Borges](https://arxiv.org/abs/cond-mat/0304545)",
+    "remaining_obligation": "Credit phase-shift-lab\u2019s merged PR #1527 for identifying the catalogue truncation and proposing a split into individual problems. Its report contains a specification audit. No additional ARXP-30022 submission surfaced in indexed search, and the direct repository search could not be verified. ArXiv lists v2 as the latest revision of the original paper. Nelson\u2019s later work adds an informational-scale criterion. In 2605.04493v5, Definition 1 and Table 1 map the Pareto II case to the density-slope condition \u2212d ln f/dx=1/\u03c3 at x=\u03c3. The q-density\u2019s scale under that same condition is 1/[(2\u2212q)\u03b2]=\u03c3 after the original parameter mapping. This supplies a scale criterion within the model. A criterion that decides the broader choice of algebra is still needed. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1527) \u00b7 [ArXiv history](https://arxiv.org/abs/2401.02977) \u00b7 [Nelson\u2019s later scale analysis](https://arxiv.org/html/2605.04493v5)",
+    "human_brief": "If the experiment records how often a measurable quantity exceeds a threshold, start by asking whether the shape parameter can be predicted from the mechanism that produces those exceedances. The two formulas fit the same Pareto curve, so the fit alone gives no way to choose between them.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T02:29:11.082563+00:00"
+}

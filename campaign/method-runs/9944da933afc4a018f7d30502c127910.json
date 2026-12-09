@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "9944da933afc4a018f7d30502c127910",
+  "problem_id": "ARXP-30022",
+  "stage": "scout",
+  "method": "benchmark-paper-intake",
+  "model": "gpt-6.2-sol",
+  "contract_hash": null,
+  "revision": "a1f6131dbf34ea50c8e9f6121d5132e8be353dfb",
+  "started_at": "2026-12-09T02:27:26.820+00:00",
+  "elapsed_seconds": 104.429598,
+  "status": "completed",
+  "outcome": "insufficient_evidence",
+  "evidence": "campaign/scouting/source-b2e466630057199d172b0972.json",
+  "usage": {
+    "input_tokens": 523053,
+    "cached_input_tokens": 461824,
+    "output_tokens": 3219
+  },
+  "usage_complete": true,
+  "hosted_invoked": true,
+  "reasoning_effort": "low",
+  "trial": "intake-computation-v1",
+  "trial_arm": "compute",
+  "planned_receipt": "source-b2e466630057199d172b0972.json",
+  "hosted_elapsed_seconds": 103.917161,
+  "evidence_kind": "control_only"
+}
