@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "ARXP-30024",
+    "title": "The Cosmic Microwave Background anisotropies: open problems",
+    "source": "http://arxiv.org/abs/astro-ph/0510003v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "The Cosmic Microwave Background anisotropies: open problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30024] Spec audit (arXiv:astro-ph/0510003v1): astro-ph/0510003v1, 'The Cosmic Microwave Background anisotropies: open pro...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1694",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30024, \u00a75, first bullet (unnumbered within the numbered section). Mart\u00ednez-Gonz\u00e1lez and Vielva report low power and a coincidence of quadrupole and octopole orientations in WMAP. I selected the narrower orientation question: does the \u2113=2 and \u2113=3 alignment reflect a physical departure from statistical isotropy? The paper specifies neither a statistic nor a rejection threshold for that question. ArXiv lists only v1. Springer published a chapter under the same title. [Original paper, \u00a75](https://arxiv.org/pdf/astro-ph/0510003v1) [Published chapter](https://link.springer.com/chapter/10.1007/1-4020-4526-3_1)",
+    "significance": "The alignment persists across WMAP and Planck releases, which supports its robustness to instrument and mapmaking differences. Those releases observe the same sky. Persistence across releases therefore leaves open whether the alignment is a rare draw from an isotropic universe. [Patel, Aluri and Ralston, 2025](https://arxiv.org/abs/2405.03024)",
+    "settlement_test": "For the ideal null, quantify over every centered, statistically isotropic Gaussian full-sky temperature field with C\u2082,C\u2083>0 and every angle \u03b8\u2208[0,\u03c0/2]. The probability that the two maximum-angular-momentum-dispersion axes are separated by at most \u03b8 is 1\u2212cos \u03b8. For the physical question, specify a competing model and an observable it predicts beyond the temperature alignment used to motivate it. Fix the statistic, foreground and noise treatment, search correction and decision threshold before testing that prediction. A topology model could, for example, be tested on the matched-circle locations it predicts.",
+    "aliases": "CMB quadrupole\u2013octopole alignment, low-multipole alignment, large-angle CMB alignment anomaly. \u201cAxis of evil\u201d is a broader search term that can also include alignment with the dipole or ecliptic.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://arxiv.org/abs/astro-ph/0510003v1\",\"https://arxiv.org/abs/astro-ph/0510003\",\"https://arxiv.org/pdf/astro-ph/0510003v1\",\"https://link.springer.com/chapter/10.1007/1-4020-4526-3_1\",\"https://github.com/Okidoki9903/unsolved-science/pull/1694\",\"https://journals.aps.org/prd/abstract/10.1103/PhysRevD.69.063516\",\"https://www.aanda.org/articles/aa/pdf/2014/11/aa21534-13.pdf#page=21\",\"https://arxiv.org/abs/1906.02552\",\"https://arxiv.org/abs/2405.03024\"]",
+    "proof_or_witness": "Exact full-sky control. At each \u2113, maximize \u2211\u2098 m\u00b2|a\u2113\u2098|\u00b2 over choices of polar axis. The maximizing unoriented axis is the top eigenline of a real symmetric quadratic form in the axis direction. Its top eigenvalue is simple almost surely for \u2113=2,3. Repeated eigenvalues lie in the zero set of a polynomial in the harmonic coefficients that is nonzero, as seen on a pure m=0 mode where the lowest two eigenvalues coincide but the top eigenvalue is separated. More directly, the locus of a repeated top eigenvalue has measure zero because a generic perturbation of the mode splits the eigenvalues. Isotropy makes each axis uniform and Gaussianity with block-diagonal covariance makes the two axes independent. Conditional on the first, the absolute dot product is uniform on [0,1]. For an exact threshold, |n\u2082\u00b7n\u2083|\u226549/50 therefore has probability 1/50 for a prespecified test under this ideal null. De Oliveira-Costa, Tegmark, Zaldarriaga and Hamilton reported about 1 in 66 for their WMAP map and ruled out the specific small toroidal model they tested. Planck later applied the same axis statistic, and Patel, Aluri and Ralston confirmed persistence across releases with their analysis. These findings establish the scope of the observation and the null calculation. The physical cause remains undetermined. [WMAP analysis](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.69.063516) [Planck analysis](https://www.aanda.org/articles/aa/pdf/2014/11/aa21534-13.pdf#page=21) [Cross-release analysis](https://arxiv.org/abs/2405.03024)",
+    "remaining_obligation": "The review and subsequent observations leave the physical alternative unspecified, so the selected question does not qualify for a shortlist as stated. PR #1694 is an open specification audit and proposes extracting a precise subquestion. It supplies no result on the alignment. The public catalogue and indexed repository searches surfaced no closed or merged report for this entry. GitHub's all-state query and repository tree were inaccessible, so closed and merged coverage remains incomplete. [Specification audit](https://github.com/Okidoki9903/unsolved-science/pull/1694)",
+    "human_brief": "WMAP and Planck are two cameras pointed at the same sky. Their agreement makes a camera artifact less plausible, but it cannot tell us how often skies line up this way. If the suspected cause is that space wraps around, the next test should look for the repeated circles that a specific wraparound model predicts.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T03:41:47.671536+00:00"
+}
