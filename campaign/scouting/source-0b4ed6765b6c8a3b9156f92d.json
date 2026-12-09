@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "ARXP-30043",
+    "title": "Spin-density-functional theory: some open problems and application to inhomogeneous Heisenberg models",
+    "source": "http://arxiv.org/abs/cond-mat/0506167v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30043/phase-shift-lab-spec-audit-arxp-30043.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Spin-density-functional theory: some open problems and application to inhomogeneous Heisenberg models",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30043] Classify compatible Heisenberg fields and reduce the exact two-spin exchange functional to a scalar test",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3220",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30043] Spec audit: cond-mat/0506167v1, 'Spin-density-functional theory: some open problems and... (arXiv:cond-mat/0506167v1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1285",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Question 1 for this intake, drawn from \u00a72.3 and instantiated in Eq. (6) of Capelle and L\u00edbero v1. Fix a finite lattice, its site spin lengths and its Heisenberg exchange Hamiltonian. For every pair of real site-vector fields B and B\u2032 whose Hamiltonians each have a unique ground state, does equality of all three local spin expectations at every site imply B = B\u2032? The paper discusses potential nonuniqueness in \u00a72.3. This numbered question is the finite-model formulation used for intake. [Original paper](https://arxiv.org/pdf/cond-mat/0506167v1)",
+    "significance": "The local moments can determine the unique ground-state ray and its observables while allowing several external fields. The dimer exhibits this ambiguity with inhomogeneous fields and nonzero, unsaturated local moments. [Heisenberg spin-distribution theorem](https://arxiv.org/abs/cond-mat/0305690)",
+    "settlement_test": "One fixed exchange model and two distinct fields with strictly nondegenerate ground energies and identical site-vector expectations refute injectivity. A proof of injectivity would have to cover every such field pair. For the dimer below, the decisive test compares the lowest energy in the zero-total-Sz sector with both polarized energies.",
+    "aliases": "Systematic potential nonuniqueness, spin-density-to-potential inversion, inverse Hohenberg\u2013Kohn map, and compatible Heisenberg fields. The arXiv record lists only v1 and links to the 2005 journal version. [Version history](https://arxiv.org/abs/cond-mat/0506167v1) [Journal version](https://onlinelibrary.wiley.com/doi/abs/10.1002/qua.20740)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/cond-mat/0506167v1\",\"https://arxiv.org/pdf/cond-mat/0506167v1\",\"https://onlinelibrary.wiley.com/doi/abs/10.1002/qua.20740\",\"https://arxiv.org/abs/cond-mat/0305690\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.86.5546\",\"https://arxiv.org/abs/cond-mat/0503384\",\"https://arxiv.org/pdf/cond-mat/0510199\",\"https://journals.aps.org/pra/abstract/10.1103/PhysRevA.76.012508\",\"https://arxiv.org/abs/2611.32370\",\"https://github.com/Okidoki9903/unsolved-science/pull/1285\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30043/phase-shift-lab-spec-audit-arxp-30043.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/3220/files\",\"https://raw.githubusercontent.com/NOELOO6/unsolved-science/noeloo6/heisenberg-density-fibers/submissions/solutions/ARXP-30043/artifacts/noeloo6-heisenberg-density-fibers/README.md\"]",
+    "proof_or_witness": "Capelle and Vignale established systematic nonuniqueness. In a finite collinear Heisenberg model, total Sz commutes with H, so a uniform longitudinal shift adds hM to each magnetization sector. A unique gapped ground vector stays the ground vector until a sector crossing. NOELOO6's open PR #3220 gives the stronger classification for connected Marshall-signable graphs with collinear input fields. The antiferromagnetic two-site graph meets those hypotheses through a \u03c0 rotation about z on one site. [Capelle\u2013Vignale](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.86.5546) [NOELOO6 proof](https://raw.githubusercontent.com/NOELOO6/unsolved-science/noeloo6/heisenberg-density-fibers/submissions/solutions/ARXP-30043/artifacts/noeloo6-heisenberg-density-fibers/README.md)\n\nExact notebook control. Take two spin-\u00bd sites, J=1, and longitudinal fields (h+3/8,h\u22123/8). The zero-magnetization block in the (\u2191\u2193, \u2193\u2191) basis has diagonal (1/8,\u22125/8) and off-diagonal 1/2. Its lower eigenvector is proportional to (1,\u22122). The polarized energies are 1/4\u00b1h. At h=0 and h=1 the unique ground state has z moments (\u22123/10,3/10) and zero transverse moments. At h=2 the polarized state wins. The exact Python replay printed `[True, True, False] -3/10 3/10`. [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpw34xynbm/work/Progress.txt)\n\n```python\nfrom fractions import Fraction as F\na, b, d, E = F(1,8), F(1,2), F(-5,8), F(-7,8)\nassert (a-2*b, b-2*d) == (E, -2*E)\nm = F(1-4, 2*(1+4))\nchecks = [E < min(a+d-E, F(1,4)+h, F(1,4)-h) for h in (0,1,2)]\nassert checks == [True, True, False]\nprint(checks, m, -m)\n```",
+    "remaining_obligation": "The finite injectivity claim is settled. The merged phase-shift-lab audit identifies the catalogue's specification gap. Its replacement would need to state a separate quantified question for any broader classification. Ullrich's electronic lattice examples and Marques, D\u2019Amico and Pittalis's common-sign hopping results concern fermionic lattice Hamiltonians. Gidopoulos's continuum commutator argument uses the electronic kinetic term to rule out a spatially rotating conserved spin axis. Those hypotheses do not apply to Eq. (6). GitHub's repository-wide search was inaccessible, so the review confirms the two located submissions without certifying an exhaustive inventory. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1285) [Ullrich](https://arxiv.org/abs/cond-mat/0503384) [Gidopoulos](https://arxiv.org/pdf/cond-mat/0510199) [Marques, D\u2019Amico and Pittalis](https://arxiv.org/abs/2611.32370)",
+    "human_brief": "A uniform field shifts levels according to their total magnetization. If the ground state has zero total magnetization, that field leaves its energy and spin pattern unchanged until another level drops below it. For a larger cluster, compare the lowest energies in each magnetization sector before trying to infer a field from the local moments.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T11:52:36.948456+00:00"
+}
