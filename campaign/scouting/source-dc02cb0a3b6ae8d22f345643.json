@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "ARXP-30051",
+    "title": "An Overview of Compact Star Populations and Some of Its Open Problems",
+    "source": "http://arxiv.org/abs/2301.07780v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "An Overview of Compact Star Populations and Some of Its Open Problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30051] Dead end: mass cutoff alone cannot identify the EOS (TOV polytrope)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/535",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30051, \u00a72.2, \u201cNeutron Star Mass Distribution.\u201d De S\u00e1 et al. suggest that the statistical upper mass boundary approaches the physical maximum in a large, unbiased sample. The precise empirical question is whether the intrinsic mass distribution of cold, effectively nonrotating Galactic neutron stars reaches the Tolman\u2013Oppenheimer\u2013Volkoff limit M_TOV for a shared equation of state. Assuming masses are bounded above by M_TOV, does P(M > M_TOV \u2212 \u03b5) > 0 hold for every \u03b5 > 0? The paper numbers the section and states the convergence claim in prose. The probability formulation and the restriction on rotation are intake choices. [Original paper, \u00a72.2](https://arxiv.org/html/2301.07780#S2.SS2)",
+    "significance": "If the Galactic population reaches M_TOV, its mass endpoint can constrain the physical stability limit. If its endpoint lies lower, the difference measures how far this population falls short of what dense matter can support.",
+    "settlement_test": "Write \u0394 = M_TOV \u2212 ess sup M for the specified population. A robust positive lower bound on \u0394 from selection-corrected mass data and an EOS analysis that allows the endpoints to differ would refute equality. Establishing exact equality requires showing that every interval immediately below M_TOV has positive intrinsic population probability. Finite data can instead test a prespecified tolerance for \u0394, with measurement error and rotational support propagated.",
+    "aliases": "Galactic neutron-star upper mass cutoff; population maximum mass M_pop,EM; population endpoint versus the nonrotating maximum mass M_TOV; astrophysical versus nuclear-physics mass limit.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/2301.07780v1\",\"https://arxiv.org/html/2301.07780\",\"https://www.mdpi.com/2075-4434/11/1/19\",\"https://github.com/Okidoki9903/unsolved-science/pull/535\",\"https://github.com/Okidoki9903/unsolved-science/pull/535/files\",\"https://doi.org/10.1093/MNRAS/STY1065\",\"https://iopscience.iop.org/article/10.3847/1538-4357/ac43bc\",\"https://arxiv.org/html/2410.14597\",\"https://arxiv.org/abs/2605.00437\",\"https://iopscience.iop.org/article/10.3847/2041-8213/ae771e\"]",
+    "proof_or_witness": "Exact order-statistics control. For independent, identically distributed exact masses X_i bounded above by T = M_TOV, let X_(n) be the sample maximum. For every \u03b5 > 0, P(X_(n) \u2264 T \u2212 \u03b5) = [1 \u2212 P(X_1 > T \u2212 \u03b5)]^n. If the tail probability is positive for every \u03b5, the sample maximum converges almost surely to T. If it vanishes for some \u03b5, every sample maximum stays at least \u03b5 below T almost surely. For a concrete unbiased counterexample, set T = 2.4 solar masses and draw uniformly on [1.2, 2.0] solar masses. At x = 1.9 solar masses, P(X_(n) \u2264 x) = (7/8)^n, and the limit is 2.0 solar masses. This refutes the sufficiency of unbiased sampling in the idealized model. Jakeybakeypants\u2019s merged PR #535 studied EOS identification with a \u0393 = 2 TOV polytrope. Its runs vary K and produce different maximum masses. They supply neither an equal-maximum EOS pair nor a test of population support near M_TOV. [Merged report and code](https://github.com/Okidoki9903/unsolved-science/pull/535/files)",
+    "remaining_obligation": "Determine whether the Galactic population actually reaches its stability limit. Golomb, Legred, Chatziioannou and Landry explicitly allowed separate population endpoints under a shared EOS. Their revised analysis gives \u0394 < 0.53 solar masses for the Galactic sample at 90% credibility, with zero compatible with the posterior. Kasza and Wolf\u2019s 2026 revision constrains the EOS stability endpoint, while LVK\u2019s GWTC-4.0 analysis concerns merging binaries. The arXiv record for the original review shows v1, and the Galaxies version contains the same endpoint argument. PR #535 is marked merged on GitHub despite the supplied search label. The bounded public search surfaced no additional matching report, and GitHub\u2019s filtered results were inaccessible, so submission coverage remains unverified. [Direct joint inference](https://arxiv.org/html/2410.14597), [Kasza and Wolf](https://arxiv.org/abs/2605.00437), [LVK population analysis](https://iopscience.iop.org/article/10.3847/2041-8213/ae771e)",
+    "human_brief": "A star can be light because it never gained enough mass to approach collapse. That changes the next measurement. Compare the heavy end of populations with different histories of gaining mass, and use radius and tidal measurements to constrain how much mass a cold, slowly spinning star can support.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T23:14:34.666308+00:00"
+}
