@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "ARXP-30018",
+    "title": "Euclidean random matrices: solved and open problems",
+    "source": "http://arxiv.org/abs/cond-mat/0512004v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30018/phase-shift-lab-spec-audit-arxp-30018.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Euclidean random matrices: solved and open problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30018] Determine both spectral-tail constants and support of Poisson Euclidean Hessians",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3225",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30018] Spec audit (arXiv:cond-mat/0512004v1): cond-mat/0512004v1, 'Euclidean random matrices: solved and open problems'):...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1284",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Question 1 (intake numbering, from Parisi \u00a76.3\u20136.4 and Eqs. (2), (8)). For every spatial dimension d \u2265 1, intensity \u03c1 > 0, component dimension b \u2265 1, and continuous, even, real symmetric matrix kernel B with integrable norm and B(x) \u2192 0 at infinity, what are the support and logarithmic tail rates of the limiting eigenvalue measure \u03bd of the free-boundary Poisson Euclidean Laplacian (Lu)\u1d62 = \u03a3\u2c7c\u2260\u1d62 B(x\u1d62\u2212x\u2c7c)(u\u1d62\u2212u\u2c7c)? Take the growing-cube limit at fixed intensity before taking the energy E \u2192 \u221e. The paper discusses the tails in numbered sections without assigning this question a number. [Parisi\u2019s original paper](https://arxiv.org/pdf/cond-mat/0512004v1)",
+    "significance": "Parisi\u2019s self-consistent approximation omits rare modes. Their exact spectral weight determines whether an apparent band edge is a genuine edge of the limiting spectrum. The phonon\u2013saddle transition also raises a question about which modes extend through the system. [Parisi, \u00a76.3\u20136.4](https://arxiv.org/pdf/cond-mat/0512004v1)",
+    "settlement_test": "Let M\u208a = sup\u2093 max(0, \u03bbmax(B(x))) and M\u208b = sup\u2093 max(0, \u2212\u03bbmin(B(x))). For each sign with M\u00b1 > 0, prove matching upper and lower bounds giving log \u03bd({\u03bb : \u00b1\u03bb \u2265 E})/(E log E) \u2192 \u22121/M\u00b1, and prove positive \u03bd-mass in every open interval on that half-line. For a sign with M\u00b1 = 0, prove absence of mass on the corresponding open half-line. One admissible kernel violating any of these conclusions would disprove the formulation.",
+    "aliases": "Poisson Euclidean Laplacian, row-sum-zero Euclidean random matrix, Poisson Euclidean Hessian, high-energy tails of the integrated density of states. The arXiv record lists v1 only. The 2006 Les Houches chapter is the published version. [arXiv version history](https://arxiv.org/abs/cond-mat/0512004) \u00b7 [Springer chapter](https://link.springer.com/chapter/10.1007/1-4020-4531-X_7)",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://arxiv.org/pdf/cond-mat/0512004v1\",\"https://arxiv.org/abs/cond-mat/0512004\",\"https://link.springer.com/chapter/10.1007/1-4020-4531-X_7\",\"https://github.com/Okidoki9903/unsolved-science/pull/1284\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30018/phase-shift-lab-spec-audit-arxp-30018.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/3225\",\"https://github.com/Okidoki9903/unsolved-science/pull/3225/files\",\"https://raw.githubusercontent.com/NOELOO6/unsolved-science-solutions/main/solutions/ARXP-30018/poisson-spectral-tails/README.md\",\"https://arxiv.org/pdf/cond-mat/0006342\",\"https://arxiv.org/pdf/math/0606624\",\"https://arxiv.org/pdf/1011.2798\",\"https://arxiv.org/abs/2604.26852\"]",
+    "proof_or_witness": "Credit NOELOO6\u2019s open PR #3225 for the matching tail and support theorem under the hypotheses above. Its upper bound uses local Poisson counts and a truncation estimate. Its lower bound uses two dense groups of points and a spectral projection estimate. The map to Parisi is B=f for Eq. (2), and B equal to the pair-potential Hessian for Eq. (8) when that Hessian meets the kernel assumptions. The submission also treats exactly \u230a\u03c1V\u230b independent uniform points for convergence of the empirical measure. Merged PR #1284 by phase-shift-lab identified the catalogue specification defect. Zee and Affleck study hopping-matrix tails, Bordenave studies the pair-kernel matrix, and Grigera, Mart\u00edn-Mayor, Parisi, Urbani and Verrocchio study the high-density perturbation expansion. [Open proof submission](https://github.com/Okidoki9903/unsolved-science/pull/3225/files) \u00b7 [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1284) \u00b7 [Zee and Affleck](https://arxiv.org/pdf/cond-mat/0006342) \u00b7 [Bordenave](https://arxiv.org/pdf/math/0606624) \u00b7 [Grigera et al.](https://arxiv.org/pdf/1011.2798)\n\nExact notebook control, using an isolated four-point configuration. The rational calculation corrected the preliminary target from 15/4 to 7/2. It verifies the finite configuration used to illustrate the submitted lower-bound mechanism.\n\n```python\nfrom fractions import Fraction as F\nv = (1, 1, -1, -1)\ndef check(x):\n    return all(sum(max(0, 1-abs(abs(a-b)-2))*(v[i]-v[j])\n                   for j, b in enumerate(x)) == F(7, 2)*v[i]\n               for i, a in enumerate(x))\nprint(check((0, F(1,4), 2, F(9,4))),\n      check((0, F(1,4), F(5,2), F(9,4))))\n```\n\nObserved output `True False`. [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpnqg1c6a5/work/Progress.txt)",
+    "remaining_obligation": "The duplicate verdict records overlap with an open submission. The exact computation checks one ingredient. Independent verification of the full submission would require checking the thermodynamic limit and the estimates controlling interactions with points outside the two groups. Correlated fluid configurations and eigenvector localization fall outside the stated theorem.",
+    "human_brief": "Two tight groups of particles can move against each other and create a rare mode at the separation where their bonds are strongest. If the goal is to pin down the phonon\u2013saddle transition, that picture suggests checking how many particles share the motion as the box grows. A few rare modes can fill in an apparent spectral edge even while motion through the bulk changes sharply.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T01:00:15.160792+00:00"
+}
