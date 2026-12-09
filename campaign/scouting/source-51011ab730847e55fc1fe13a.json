@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "ARXP-30010",
+    "title": "Gamma Ray Bursts: open problems",
+    "source": "http://arxiv.org/abs/astro-ph/0301256v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Gamma Ray Bursts: open problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30010] Spec audit (arXiv:astro-ph/0301256v1): astro-ph/0301256v1, 'Gamma Ray Bursts: open problems'): the catalog stateme...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1692",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Gabriele Ghisellini\u2019s numbered \u00a71 asks, \u201cAre internal shocks efficient enough?\u201d A testable per-burst formulation is whether there exists a physically admissible history of relativistic shell collisions that supplies the measured prompt gamma-ray energy through shock radiation and leaves the kinetic energy inferred from the afterglow. The history must include bulk Compton drag from photons produced in earlier collisions. The paper specifies neither a burst sample nor a universal efficiency threshold. [Original paper, \u00a71](https://arxiv.org/pdf/astro-ph/0301256v1)",
+    "significance": "A large initial contrast in shell speeds creates a larger energy reservoir for shocks. Scattering photons from earlier collisions can brake the fastest shells before they collide, reducing that reservoir. The required efficiency also depends on the kinetic energy inferred from afterglow data. [Lazzati, Ghisellini and Celotti](https://arxiv.org/abs/astro-ph/9907070), [Beniamini, Nava and Piran](https://arxiv.org/abs/1606.00311)",
+    "settlement_test": "Fix a burst, a common energy and beaming convention, observational uncertainty intervals, and an independently constrained family of shell histories covering masses, widths, separations, Lorentz factors, photon fields and radiative microphysics. A positive witness is one history whose escaping shock-produced gamma-ray energy and residual kinetic energy both match the data after including drag and photon escape. A negative result must exclude every history in that family, for example by bounding the maximum shock-produced prompt efficiency below the observational lower bound while enforcing the residual kinetic-energy constraint. A population claim additionally needs a specified sample and required fraction of successful bursts.",
+    "aliases": "GRB internal-shock efficiency problem, prompt gamma-ray radiative efficiency, bulk Compton drag or inverse-Compton braking of fast shells. The original arXiv record lists only v1. [Version history](https://arxiv.org/abs/astro-ph/0301256v1)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://arxiv.org/abs/astro-ph/0301256v1\",\"https://arxiv.org/pdf/astro-ph/0301256v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/1692\",\"https://arxiv.org/abs/astro-ph/0004360\",\"https://arxiv.org/pdf/astro-ph/0101006\",\"https://arxiv.org/abs/astro-ph/9907070\",\"https://arxiv.org/abs/1606.00311\",\"https://arxiv.org/abs/2309.16327\",\"https://arxiv.org/abs/2412.06372\"]",
+    "proof_or_witness": "Exact control for \u00a71. Take two cold, equal-rest-mass shells moving outward along one line, with the faster shell behind. Assume an isolated, perfectly inelastic merger with complete isotropic radiation of the generated heat in the merger frame. Write D = \u0393(1+\u03b2), E = \u0393\u2081+\u0393\u2082 in units of one shell\u2019s rest energy, and r = \u221a(D\u2082/D\u2081). The incoming four-momentum gives invariant mass r+1/r in shell-mass units. Isotropic emission preserves the merger velocity, so the maximal lab-frame radiation fraction of initial kinetic energy is E(1\u22122/(r+1/r))/(E\u22122). The notebook test uses an illustrative 1/2 cutoff. D\u2081=20 and D\u2082=45 give 901/10993 and fail. D\u2081=20 and D\u2082=320 give 57609/107537 and pass. Python was unavailable on PATH, so I ran the check with JavaScript BigInt and recorded it in Progress.txt. Runnable replay, with output `false` then `true`:\n\n```js\nfor (const [b,s,t] of [[45n,3n,2n],[320n,4n,1n]]) {\n  const E = 401n*b + 20n*(b*b+1n), D = 40n*b;\n  console.log(2n*E*(s-t)**2n >= (E-2n*D)*(s*s+t*t));\n}\n```\n\nKobayashi and Sari \u00a74 give the corresponding ultrarelativistic merger calculation. Their separate many-shell simulation reached about 60% overall efficiency with Lorentz factors from 10 to 10\u2074 and 10% electron allocation per collision. Beloborodov had also shown that large initial fluctuations can yield high efficiency in an internal-shock model. Those prior results establish model feasibility under their assumptions. Lazzati, Ghisellini and Celotti analyzed the omitted drag mechanism. Later, Rahaman, Granot and Beniamini showed that finite shell widths and rarefaction can limit dissipation, and spherical simulations extended the hydrodynamic treatment. These studies leave the per-burst joint energy test open. [Kobayashi and Sari](https://arxiv.org/pdf/astro-ph/0101006), [Beloborodov](https://arxiv.org/abs/astro-ph/0004360), [Compton drag](https://arxiv.org/abs/astro-ph/9907070), [Finite-width shells](https://arxiv.org/abs/2309.16327), [Spherical simulations](https://arxiv.org/abs/2412.06372)",
+    "remaining_obligation": "A research shortlist entry needs a fixed burst or sample, admissible parameter bounds, and an observational acceptance criterion. The accessible submission, open PR #1692, credits phase-shift-lab with identifying the truncated catalogue text and the missing acceptance criterion. It contains a specification audit rather than a \u00a71 efficiency result. Repository-wide and closed-PR queries and the submission directory were inaccessible, and indexed searches surfaced no relevant closed or merged report. Duplicate status therefore remains unverified. [PR #1692](https://github.com/Okidoki9903/unsolved-science/pull/1692)",
+    "human_brief": "Before asking whether the shells can radiate enough, check how much energy the burst actually requires. The X-ray afterglow can look faint even when the outflow still carries substantial energy, because electrons can lose energy through inverse Compton scattering. Beniamini, Nava and Piran inferred a typical prompt efficiency near 15% for one weak-field assumption. A burst with broadband afterglow measurements would give a better target for the shell calculation. [Afterglow efficiency analysis](https://arxiv.org/abs/1606.00311)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T00:06:28.090134+00:00"
+}
