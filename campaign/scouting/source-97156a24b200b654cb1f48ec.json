@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30052",
+    "title": "Sandpiles and absorbing-state phase transitions: recent results and open problems",
+    "source": "http://arxiv.org/abs/cond-mat/0011447v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30052/phase-shift-lab-spec-audit-arxp-30052.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Sandpiles and absorbing-state phase transitions: recent results and open problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30052] Spec audit (arXiv:cond-mat/0011447v1): cond-mat/0011447v1, 'Sandpiles and absorbing-state phase transitions: recen...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1595",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30052, Question 2 by position in the five unnumbered bullets under Conclusions and Open Problems. Can the fixed-energy sandpile Langevin theory in Eq. (1) be mapped to elastic-interface depinning in quenched disorder? The resolved subclaim concerns the continuum theory with nonnegative activity \u03c6, a conserved background E satisfying \u2202tE = \u03bb\u0394\u03c6, no drive or dissipation, positive b, D, w, and \u03bb, and Gaussian white noise with amplitude \u03c3\u221a\u03c6. For every such coefficient choice, the transformation to integrated activity gives an interface equation. On the line w\u03bb = bD, its pinning force evolves as an Ornstein\u2013Uhlenbeck process in the interface displacement, with an initial-condition transient. [Original paper](https://arxiv.org/pdf/cond-mat/0011447v1)",
+    "significance": "The mapping connects the absorbing-state description of stochastic sandpiles to a depinning theory with short-range quenched force correlations. It gives a theoretical connection for the continuum model examined in the original paper.",
+    "settlement_test": "Set u(x,0) = 0 and \u2202tu = \u03c6. Integrate the background equation to obtain E = E\u2080 + \u03bb\u0394u. Substitute into the activity equation and show that, for all admissible field histories, the force equation closes as an Ornstein\u2013Uhlenbeck process in u when w\u03bb = bD. For general coefficients, derive the additional history term explicitly. A claim of equal large-scale exponents away from that line also requires showing that the history term leaves the depinning fixed point unchanged.",
+    "aliases": "Manna class, conserved directed percolation (C-DP), fixed-energy sandpile (FES), linear interface depinning, quenched Edwards\u2013Wilkinson (qEW).",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/cond-mat/0011447\",\"https://arxiv.org/pdf/cond-mat/0011447v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/1595\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30052/phase-shift-lab-spec-audit-arxp-30052.json\",\"https://arxiv.org/pdf/1410.1930\",\"https://link.aps.org/accepted/10.1103/PhysRevLett.114.110601\",\"https://journals.aps.org/pre/abstract/10.1103/PhysRevE.69.045105\",\"https://arxiv.org/pdf/cond-mat/0101381\",\"https://journals.aps.org/pre/abstract/10.1103/PhysRevE.82.031121\"]",
+    "proof_or_witness": "Pierre Le Doussal and Kay J\u00f6rg Wiese derived the exact continuum mapping in Phys. Rev. Lett. 114, 110601 (2015). Set their dissipation parameter m to zero and identify their activity \u03c1 with \u03c6, their background field with E, and their diffusion coefficients with D and \u03bb. In the original normalization, set F = \u03c6 \u2212 D\u0394u. Its deterministic time derivative is \u03c6[\u03bc + wE\u2080 \u2212 bF + (w\u03bb \u2212 bD)\u0394u]. On the cancellation line, shifting F by (\u03bc + wE\u2080)/b removes the constant drift. The noise has quadratic variation proportional to du = \u03c6 dt, giving the published Ornstein\u2013Uhlenbeck force in displacement. The notebook check replayed the cancellation with `for w, lam, b, D in [(3,2,2,3),(3,2,2,2)]: print(w*lam-b*D)`. Python printed `0` and `2`. The second input rejects cancellation as an identity for general interface histories. This is a control for the published mapping. [Accepted paper](https://link.aps.org/accepted/10.1103/PhysRevLett.114.110601) \u00b7 [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpbsk2aigl/work/Progress.txt)",
+    "remaining_obligation": "The verdict covers the continuum mapping. Off the cancellation line, Le Doussal and Wiese derive a memory term and argue for its irrelevance at large scales. A microscopic derivation establishing that the lattice Manna model has Eq. (1) as its critical scaling theory is a separate obligation. The arXiv record lists only v1 of the original survey. The merged phase-shift-lab submission identified the catalogue\u2019s missing problem specification and supplied no depinning result. The broader GitHub PR query was inaccessible, so coverage of additional closed submissions remains unverified. [arXiv record](https://arxiv.org/abs/cond-mat/0011447) \u00b7 [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1595)",
+    "human_brief": "The interface height counts how much activity has passed through a site. If a site barely moves, the force can retain a memory of its initial state for a long time. That makes accumulated motion the quantity to track in the next comparison of the two models, especially near the point where activity dies out.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T23:28:24.852965+00:00"
+}
