@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30029",
+    "title": "The Statistical Model of Nuclear Reactions: Open Problems",
+    "source": "http://arxiv.org/abs/1810.13385v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30029/ihatesas-spec-audit-nuclear-statistics-power.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "The Statistical Model of Nuclear Reactions: Open Problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit(ARXP-30029): the nuclear statistical-model deviation needs a sample size and a power statement",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/372",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30029, \u00a71 item (iii), narrowed to the strong-channel question in \u00a75 of Fanto, Alhassid and Weidenm\u00fcller (2018). The paper numbers the experimental anomalies and poses the follow-up in prose. For isolated 2\u207a and 3\u207a resonances in \u2079\u2075Mo(n,\u03b3)\u2079\u2076Mo, does there exist a single set of enhanced couplings to low-lying \u03b3 final states, consistent with independently measured transition strengths, that accounts for the excess mean and spread of the total radiative widths and produces a detectable change in the reduced neutron-width distribution? Use the paper\u2019s fixed-spin/parity GOE effective Hamiltonian with an entrance neutron channel, a weak radiative background and no direct reactions. The same coupling prescription must pass in both spin classes. [Original paper](https://arxiv.org/pdf/1810.13385v1)",
+    "significance": "The joint test asks whether the mechanism that broadens the total radiative widths also changes the neutron-width statistics. Koehler\u2019s 2022 analysis of combined 2\u207a and 3\u207a resonances found a fitted \u03c7\u00b2 shape of \u03bd = 0.76 \u00b1 0.21, compatible with Porter\u2013Thomas, and flagged potentially sizeable systematic error from uncertain parity assignments. [Koehler 2022, Sec. VI](https://link.aps.org/accepted/10.1103/PhysRevC.105.054306)",
+    "settlement_test": "Fix the low-lying final-state list, strength bounds, resonance energy window, detection model and minimum detectable neutron-width effect before fitting. For each admissible coupling set, predict the joint neutron-width and total radiative-width distribution by spin class, including missed resonances and uncertain assignments in the measurement model. One independently constrained set that reproduces both radiative-width distributions and correctly predicts a powered departure from Porter\u2013Thomas on held-out resonances would settle the positive claim. A uniform exclusion over the admissible sets, using radiative-width data and a neutron-width test with adequate power for their predicted effects, would settle the negative claim within that model.",
+    "aliases": "\u2079\u2075Mo neutron-resonance total radiation-width anomaly, \u2079\u2076Mo total \u03b3-decay width fluctuations, low-lying \u03b3-channel enhancement, doorway model, Porter\u2013Thomas deviation, generalized Brink\u2013Axel hypothesis.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1810.13385v1\",\"https://arxiv.org/pdf/1810.13385v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/372\",\"https://github.com/Okidoki9903/unsolved-science/pull/372/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30029/ihatesas-spec-audit-nuclear-statistics-power.json\",\"https://journals.aps.org/prc/abstract/10.1103/PhysRevC.88.041305\",\"https://arxiv.org/pdf/1504.06771\",\"https://arxiv.org/html/1909.06250\",\"https://doi.org/10.1103/PhysRevC.101.014607\",\"https://link.aps.org/accepted/10.1103/PhysRevC.105.054306\",\"https://ncsp.llnl.gov/sites/ncsp/files/2023-03/72_koehler_ncsp_tpr_2023_laur2321360.pdf#page=8\"]",
+    "proof_or_witness": "Exact control for the Sec. 4 averaging argument. Let a\u1d62 \u2265 0 with \u03a3a\u1d62 > 0, and let Y\u1d62 be independent unit-mean Porter\u2013Thomas variables. For T = \u03a3a\u1d62Y\u1d62, independence gives Var(T)/E[T]\u00b2 = 2\u03a3a\u1d62\u00b2/(\u03a3a\u1d62)\u00b2, exactly 2/K for K equal branches. Keep the same marginal distributions and instead set every Y\u1d62 equal to one shared Porter\u2013Thomas variable Y. Then T/E[T] = Y exactly and the relative variance is 2 for every K. This illustrative counterexample isolates the independence assumption in the averaging argument. It supplies no fitted \u2079\u2076Mo mechanism or neutron-width prediction. [Original paper, Sec. 4](https://arxiv.org/pdf/1810.13385v1)",
+    "remaining_obligation": "The original arXiv record lists only v1. Fanto, Alhassid and Weidenm\u00fcller\u2019s 2020 follow-up supplies a numerical negative result for many nonequivalent weak channels and the conventional strength functions they tested. Its hypotheses leave the few-strong-channel regime open. Koehler, Larsen, Guttormsen, Siem and Guber\u2019s 2013 doorway simulation improved the radiative-width fit, and Koehler\u2019s 2023 presentation shows the doorway comparison across all six spin/parity classes. Volya, Weidenm\u00fcller and Zelevinsky\u2019s 2015 schematic calculation already shows that nonstatistical \u03b3 loss can modify neutron-width statistics. The remaining obligation is a joint, independently constrained test on the same \u2079\u2076Mo resonances. The merged ihateSAS PR #372 supplied KS power controls for synthetic width tilts and a spacing benchmark. Its simulations do not use the joint molybdenum observables. The repository-wide PR query was inaccessible, so catalogue coverage beyond the checked merged report is unverified. [2020 follow-up](https://arxiv.org/html/1909.06250) [2013 doorway study](https://journals.aps.org/prc/abstract/10.1103/PhysRevC.88.041305) [2023 comparison](https://ncsp.llnl.gov/sites/ncsp/files/2023-03/72_koehler_ncsp_tpr_2023_laur2321360.pdf#page=8) [2015 calculation](https://arxiv.org/pdf/1504.06771) [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/372)",
+    "human_brief": "Measure where the individual gamma rays land before fitting the total width again. If a few final states carry much of the extra decay strength, those branches give a direct check on the proposed mechanism. Measuring neutron widths on those same resonances then tests whether the extra gamma decay also changes how the nucleus couples to neutrons.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T06:05:01.849283+00:00"
+}
