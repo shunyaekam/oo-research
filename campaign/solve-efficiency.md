@@ -1,6 +1,6 @@
 # Worker solve efficiency
 
-Compared 14,375 method-run receipts. Worker revisions are classified by Git ancestry.
+Compared 14,386 method-run receipts. Worker revisions are classified by Git ancestry.
 [Daily serial began at `71dfc852`](https://github.com/shunyaekam/oo-research/commit/71dfc852a5dd8a6e3bf800037ba2ef46e7e0291d). [Daily parallel began at `965c4aa1`](https://github.com/shunyaekam/oo-research/commit/965c4aa18053a69ad981cf367a287d0f14488384).
 Hourly covers ancestors of the serial change. Daily serial runs descend from the serial change and predate the parallel change in ancestry. Daily parallel runs descend from the parallel change. Each change itself belongs to its new cohort.
 — indicates unavailable, unattributed, or insufficient observations. An empty cohort has zero recorded runs.
@@ -65,12 +65,12 @@ The phase follows the recorded stage, with method-specific labels for intake, ex
 | Daily serial | intake | 3 | completed 1, failed 2 | 141.6 (3/3) | 1/3 | 1/1 |
 | Daily serial | search | 43 | completed 43 | 135.2 (43/43) | 0/0 | 0/0 |
 | Daily serial | solve | 1 | completed 1 | 390.5 (1/1) | 1/1 | 1/1 |
-| Daily parallel | All phases | 8,638 | completed 8,187, failed 441, timeout 10 | 44,767.5 (8638/8638) | 175/177 | 166/175 |
+| Daily parallel | All phases | 8,649 | completed 8,197, failed 442, timeout 10 | 44,788.4 (8649/8649) | 175/177 | 166/175 |
 | Daily parallel | exploratory notebook | 2 | completed 2 | 382.6 (2/2) | 2/2 | 2/2 |
 | Daily parallel | independent review | 12 | completed 10, failed 2 | 1,456.9 (12/12) | 12/12 | 10/12 |
 | Daily parallel | intake | 161 | completed 152, failed 8, timeout 1 | 16,664.1 (161/161) | 159/161 | 152/159 |
 | Daily parallel | method evaluation | 1 | completed 1 | 63.2 (1/1) | 1/1 | 1/1 |
-| Daily parallel | search | 8,461 | completed 8,021, failed 431, timeout 9 | 26,002.7 (8461/8461) | 0/0 | 0/0 |
+| Daily parallel | search | 8,472 | completed 8,031, failed 432, timeout 9 | 26,023.5 (8472/8472) | 0/0 | 0/0 |
 | Daily parallel | solve | 1 | completed 1 | 198.0 (1/1) | 1/1 | 1/1 |
 | Unclassified | All phases | 0 | — | — (0/0) | 0/0 | 0/0 |
 
