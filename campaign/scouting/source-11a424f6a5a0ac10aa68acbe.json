@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30030",
+    "title": "Modeling social resilience: Questions, answers, open problems",
+    "source": "http://arxiv.org/abs/2301.00183v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30030/phase-shift-lab-spec-audit-arxp-30030.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Modeling social resilience: Questions, answers, open problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30030] Spec audit (arXiv:2301.00183v1): 2301.00183v1, 'Modeling social resilience: Questions, answers, open problem...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1532",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30030, \u00a75, fourth listed question, answered under \u201cA functional form\u201d on p. 34 of arXiv:2301.00183v1. \u201cHow is resilience composed of robustness and adaptivity?\u201d The paper proposes S(r,p) = r(1\u2212p) + p(1\u2212r) for every normalized robustness r \u2208 [0,1] and normalized propensity to change p \u2208 [0,1], with p serving as a proxy for adaptivity. The question\u2019s number refers to its position in the \u00a75 list. [Original paper, \u00a75 and Figure 20](https://www.sg.ethz.ch/publications/2022/schweitzer2022modeling-social-resilience/2301.00183.pdf#page=34)",
+    "significance": "The score makes the effect of change depend on the current state. Greater propensity to change raises the score for a fragile collective and lowers it for a robust one. That distinction matters when interpreting a resilience score before a shock.",
+    "settlement_test": "For every r \u2208 [0,1] and 0 \u2264 p\u2081 < p\u2082 \u2264 1, require S(r,p\u2082)\u2212S(r,p\u2081) to be positive for r < 1/2, zero for r = 1/2, and negative for r > 1/2. One admissible triple with the wrong sign would refute this reading of Figure 20. Factoring the difference as (p\u2082\u2212p\u2081)(1\u22122r) settles the test for the proposed score.",
+    "aliases": "Social resilience of collectives. Adaptivity is proxied by propensity to change, which the original paper estimates from network-ensemble potentiality. Zingg, Casiraghi, Vaccario, and Schweitzer operationalized potentiality through Shannon entropy of a generalized hypergeometric graph ensemble. [What Is the Entropy of a Social Organization?](https://www.mdpi.com/1099-4300/21/9/901)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/2301.00183v1\",\"https://arxiv.org/abs/2301.00183\",\"https://www.sg.ethz.ch/publications/2022/schweitzer2022modeling-social-resilience/2301.00183.pdf\",\"https://github.com/Okidoki9903/unsolved-science/pull/1532\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30030/phase-shift-lab-spec-audit-arxp-30030.json\",\"https://journals.sagepub.com/doi/10.1177/17456916231192052\",\"https://www.mdpi.com/1099-4300/21/9/901\"]",
+    "proof_or_witness": "The original authors gave the functional form and its four regimes in Figure 20. Schweitzer, Zingg, and Casiraghi reproduced the same score in their later paper\u2019s Eq. (1) and Fig. 3 by setting both scale maxima to 1 and identifying their R and \u00c2 with r and p. They also fitted coupled dynamics to Gentoo data, using changes in the number of active task assigners as the propensity proxy. The merged phase-shift-lab audit in PR #1532 identified the truncated catalogue abstract and requested a precise extraction. Its contribution was the specification audit. [Original paper](https://www.sg.ethz.ch/publications/2022/schweitzer2022modeling-social-resilience/2301.00183.pdf#page=34) \u00b7 [Later model and Gentoo application](https://journals.sagepub.com/doi/10.1177/17456916231192052) \u00b7 [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1532)\n\nThe supplied notebook\u2019s rational-arithmetic check returned 5/8, 5/8, 3/8, 3/8. The high\u2013high input fails the high-score criterion S > 1/2. This is a control for the published score. The inputs and result are recorded in `Progress.txt`.\n\n```python\nfrom fractions import Fraction as F\nh, l = F(3, 4), F(1, 4)\ndef s(r, p):\n    return r * (1 - p) + p * (1 - r)\na, b, c, d = [s(r, p) for r, p in ((h, l), (l, h), (h, h), (l, l))]\nassert a == b == F(5, 8) > F(1, 2) > F(3, 8) == c == d\nassert s(h, F(1, 2)) == F(1, 2)\n```",
+    "remaining_obligation": "The verdict covers the published composition rule. Predicting actual recovery would require a specified class of collectives, a shock, a recovery endpoint, and a time horizon. ArXiv lists v1 alone. I verified the linked merged audit, and the broader GitHub pull-request search was inaccessible, so coverage of other submissions is bounded. [ArXiv version history](https://arxiv.org/abs/2301.00183)",
+    "human_brief": "A team can have several backup task assigners and still stall if none can take over quickly. That distinction changes the next test. After the lead assigner leaves, measure how long it takes backups to pick up the work as well as how many backups are available.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T06:30:34.596534+00:00"
+}
