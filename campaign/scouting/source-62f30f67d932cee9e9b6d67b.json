@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "ARXP-30044",
+    "title": "Remarks on some open problems in phase-field modelling of solidification",
+    "source": "http://arxiv.org/abs/1004.4502v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Remarks on some open problems in phase-field modelling of solidification",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30044] Spec audit: 1004.4502v1, 'Remarks on some open problems in phase-field modelling of... (arXiv:1004.4502v1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1702",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30044, Plapp \u00a72, Eqs. (7) and (13)\u2013(19). Can a two-sided phase-field model for a pure substance with any pair of positive, finite, unequal thermal diffusivities remove both leading finite-width temperature jumps? The model may depend on the diffusivity pair, but it must cancel the coefficients of interface velocity and through-interface heat flux independently for all small velocities and fluxes in the linear thin-interface regime. This includes a stationary planar interface carrying nonzero heat flux. Plapp presents the question in numbered \u00a72 rather than as a separately numbered conjecture. [Original paper](https://arxiv.org/pdf/1004.4502)",
+    "significance": "Making the diffuse interface wider for computation amplifies both artificial jumps. A correction calibrated on a moving front can leave an artificial thermal resistance when the front is stationary.",
+    "settlement_test": "At first order in interface width, recover a single extrapolated interface temperature and the prescribed Gibbs\u2013Thomson and Stefan conditions. Check the velocity and heat-flux coefficients independently, including the stationary nonzero-flux case. A construction for arbitrary positive diffusivity pairs must establish these identities without imposing a bound on their ratio.",
+    "aliases": "Two-sided asymmetric thermal diffusion, thin-interface temperature jump, velocity-driven trapping, Kapitza resistance or jump, kinetic cross coupling, and tensor diffusivity. The arXiv history lists v1 only and links the journal version. [arXiv record](https://arxiv.org/abs/1004.4502v1)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/1004.4502v1\",\"https://arxiv.org/pdf/1004.4502\",\"https://github.com/Okidoki9903/unsolved-science/pull/1702\",\"https://github.com/Okidoki9903/unsolved-science/pull/1702/files\",\"https://arxiv.org/pdf/1402.2484\",\"https://arxiv.org/pdf/1411.0523\",\"https://journals.aps.org/pre/abstract/10.1103/PhysRevE.93.012802\",\"https://eprints.lib.hokudai.ac.jp/repo/huscap/all/67510/PhysRevE.96.033311.pdf\"]",
+    "proof_or_witness": "Boussinot and Brener (2014), Eqs. (17)\u2013(25), cancel the flux coefficient with an odd interpolation of inverse diffusivity and the velocity coefficient with reciprocal kinetic cross coupling. Their construction for full equilibrium kinetics is subject to a model-dependent contrast bound. Boussinot, Brener, H\u00fcter and Spatschek extend the treatment to artificial surface diffusion. Ohno, Takaki and Shibuta (2017), \u00a7III and \u00a7IV.B, give the broader thin-interface result. Their pure-substance specialization has one conserved thermal field, harmonic normal conductivity, arithmetic tangential conductivity, and cross coupling. Taking equal constant volumetric heat capacities gives \u03bb\u209a = C D\u209a for either phase, so any positive finite pair in Plapp's formulation maps to positive bulk conductivities. The odd interpolants make H\u207a = H\u207b and G\u207a = G\u207b in Eqs. (76)\u2013(78), cancelling the velocity and flux contributions separately. Eqs. (102)\u2013(104) recover the thermal free-boundary conditions. [2014 construction](https://arxiv.org/pdf/1402.2484) [Surface-diffusion extension](https://arxiv.org/pdf/1411.0523) [2017 derivation](https://eprints.lib.hokudai.ac.jp/repo/huscap/all/67510/PhysRevE.96.033311.pdf)\n\nExact control for Plapp's stationary calculation. Set D\u209b = 1, D\u2097 = 2 and D(x) = (3 + tanh(x/(\u221a2 W)))/2 on the prescribed equilibrium profile. For signed heat flux \u2212j, with j > 0, pair the x and \u2212x integrands in Eq. (17) and substitute t = tanh(x/(\u221a2 W)) for x \u2265 0. The extrapolated liquid-minus-solid jump is \u2212(3\u221a2 Wj/2) \u222b\u2080\u00b9 dt/(9\u2212t\u00b2) = \u2212\u221a2 Wj log(2)/4. Every bounded antitrapping current proportional to \u2202\u209c\u03c6 vanishes in this control. This reproduces Plapp's obstruction for a fixed arithmetic diffusivity interpolation and a stationary planar profile. [Plapp, Eqs. (13)\u2013(19)](https://arxiv.org/pdf/1004.4502)",
+    "remaining_obligation": "The verdict covers the selected first-order question in \u00a72. The closed and merged GitHub searches and the merged submission path were inaccessible, so repository overlap remains unverified. PR #1702 and its diff were readable and contain a catalog specification audit. [PR #1702](https://github.com/Okidoki9903/unsolved-science/pull/1702) [Submitted diff](https://github.com/Okidoki9903/unsolved-science/pull/1702/files)",
+    "human_brief": "Heat can cross a solid\u2013liquid boundary even while the boundary stands still. That makes a stationary front between a hot wall and a cold wall the first test for a simulation. Compare the temperatures extrapolated from each side as you vary the simulated interface width. A jump that changes linearly with that width reveals the artificial resistance Plapp identified.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T13:05:11.074611+00:00"
+}
