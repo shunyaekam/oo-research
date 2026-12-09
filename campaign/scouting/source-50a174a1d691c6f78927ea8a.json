@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "ARXP-30017",
+    "title": "Open Problems in Heavy Quarkonium Physics",
+    "source": "http://arxiv.org/abs/hep-ph/0412331v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30017/jakeybakeypants-spec-audit-arxp-30017-exact-tier-mismatch-review-spec.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open Problems in Heavy Quarkonium Physics",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 10 verified code-backed audits (ARXP-30013, ARXP-30017, ARXP-30040, ARXP-30050, BIO-10075 +5 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3084",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30017] Spec audit (arXiv:hep-ph/0412331v1): hep-ph/0412331v1, 'Open Problems in Heavy Quarkonium Physics'): the catalog...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1734",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30017, intake question 1, anchored to Table 1 and the Spectroscopy\u2013Masses subsection of Antonio Vairo\u2019s review. What is the full three-loop term in the short-distance color-singlet static potential for a fundamental heavy quark and antiquark? Vairo identifies the missing calculation in prose. The question number is assigned here. The perturbative formulation fixes static sources, SU(3) QCD, n_l massless light flavors, and the MS-bar coupling and minimal infrared subtraction conventions of Eq. (1) in the later analytic paper. It asks for the coefficient of relative order (\u03b1_s/4\u03c0)^3 for every n_l in that formal flavor expansion and every momentum transfer in the perturbative regime. [Vairo v1](https://arxiv.org/pdf/hep-ph/0412331v1) \u00b7 [Analytic result, v2](https://arxiv.org/pdf/1608.02603v2)",
+    "significance": "The coefficient was a missing input to the NNNLO perturbative quarkonium mass analyses summarized in Table 1. Computing it completes that input while leaving the uncertainty from long-distance physics relevant to mass extraction. [Vairo v1](https://arxiv.org/pdf/hep-ph/0412331v1)",
+    "settlement_test": "Derive the color-singlet matching coefficient in a fixed scheme, giving the coefficients of n_l^0 through n_l^3 and the accompanying infrared subtraction logarithm. A discrepancy in any one coefficient under the same conventions would refute a proposed formula.",
+    "aliases": "Three-loop static QCD potential, three-loop static quark potential, color-singlet static potential, and the singlet matching coefficient a\u2083^[1]. Vairo\u2019s arXiv history lists only v1. AIP published the proceedings version in 2005. [arXiv submission history](https://arxiv.org/abs/hep-ph/0412331v1) \u00b7 [AIP proceedings](https://pubs.aip.org/aip/acp/article-abstract/756/1/101/1011765/Open-Problems-in-Heavy-Quarkonium-Physics)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/hep-ph/0412331v1\",\"https://arxiv.org/pdf/hep-ph/0412331v1\",\"https://pubs.aip.org/aip/acp/article-abstract/756/1/101/1011765/Open-Problems-in-Heavy-Quarkonium-Physics\",\"https://github.com/Okidoki9903/unsolved-science/pull/3084\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30017/jakeybakeypants-spec-audit-arxp-30017-exact-tier-mismatch-review-spec.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/1734\",\"https://github.com/Okidoki9903/unsolved-science/pull/1734/files\",\"https://raw.githubusercontent.com/phase-shift-lab/unsolved-science/spec-audit-arxp-30017/submissions/solutions/ARXP-30017/phase-shift-lab-spec-audit-arxp-30017.json\",\"https://arxiv.org/abs/0911.4335\",\"https://arxiv.org/abs/0911.4742\",\"https://arxiv.org/pdf/1608.02603v2\"]",
+    "proof_or_witness": "Anzai, Kiyo and Sumino, and independently Alexander V. Smirnov, Vladimir A. Smirnov and Steinhauser, completed the three-loop calculation in work published in 2010. Roman N. Lee, both Smirnovs and Steinhauser subsequently gave the exact analytic result. Their Eq. (1) specifies the singlet momentum-space potential and its subtraction logarithm. Section III, Eqs. (12)\u2013(14), supplies all four finite flavor coefficients. These equations apply to the static singlet input identified by Vairo after setting N_c=3. As an exact arithmetic control, take the cubic flavor coefficient from Eq. (12) and substitute T_F=1/2 from Eq. (15). This gives \u2212(20/9)^3(1/2)^3 = \u22121000/729 multiplying n_l^3 in a\u2083^[1]. The replay checks one published coefficient. [Anzai, Kiyo and Sumino](https://arxiv.org/abs/0911.4335) \u00b7 [Smirnov, Smirnov and Steinhauser](https://arxiv.org/abs/0911.4742) \u00b7 [Lee et al., analytic result](https://arxiv.org/pdf/1608.02603v2)",
+    "remaining_obligation": "The verdict covers the static matching coefficient. Vairo\u2019s broader spectroscopy, decay and production questions require separate intake. Jakeybakeypants\u2019 merged PR #3084 documents the catalogue\u2019s verifier and specification mismatch, and phase-shift-lab\u2019s open PR #1734 documents the missing standalone question and classification issue. Neither audit gives the three-loop coefficient. GitHub\u2019s repository-wide PR filter was inaccessible, so submission coverage beyond the two verified records is uncertain. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/3084) \u00b7 [Open audit](https://github.com/Okidoki9903/unsolved-science/pull/1734)",
+    "human_brief": "Heavy quarks in a bound state still move and interact with gluons at longer time scales. If the goal is a better bottom-quark mass, that changes the next check. Compare the estimated long-distance shift of the \u03a5(1S) level with the precision gained from the exact static coefficient. [Vairo\u2019s discussion of mass uncertainties](https://arxiv.org/pdf/hep-ph/0412331v1)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T00:45:59.711073+00:00"
+}
