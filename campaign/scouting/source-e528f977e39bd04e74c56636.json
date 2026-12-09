@@ -1,0 +1,31 @@
+{
+  "lead": {
+    "id": "ARXP-30019",
+    "title": "Confinement of color: open problems and perspectives",
+    "source": "http://arxiv.org/abs/hep-lat/0602011v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Confinement of color: open problems and perspectives",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "unavailable": "HTTPError"
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30019 is a paper-level lead. Di Giacomo\u2019s 2006 review lists four numbered research directions without posing a formally numbered conjecture. Item 3 asks what pure gauge theory with the centerless group G\u2082 can reveal about the role of the center in confinement. The exact subquestion selected here is whether a single static source in the defining representation 7 of compact G\u2082 can form a color singlet with adjoint gluons in representation 14, and what the minimum number is. For every integer n \u2265 0, the test is whether Hom_G\u2082(1, 7 \u2297 14^\u2297n) is nonzero. [Di Giacomo, v1](https://arxiv.org/pdf/hep-lat/0602011v1)",
+    "significance": "The screening channel distinguishes an approximately linear potential at intermediate separation from an unbreakable string at arbitrarily large separation. This distinction matters when using a centerless theory to test explanations of confinement.",
+    "settlement_test": "Compute the trivial-representation multiplicity for n = 0, 1, 2, 3. The result (0, 0, 0, 1) establishes three as the minimum. The n = 2 input must fail the singlet test.",
+    "aliases": "Exceptional confinement; confinement without a center; gluon screening of a defining G\u2082 source; G\u2082 gluelump formation and string breaking.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/hep-lat/0602011v1\",\"https://arxiv.org/pdf/hep-lat/0602011v1\",\"https://arxiv.org/pdf/hep-lat/0302023\",\"https://arxiv.org/pdf/1006.2305\",\"https://journals.aps.org/prd/abstract/10.1103/PhysRevD.83.016001\",\"https://unsolvedscience.org/graveyard/\",\"https://unsolvedscience.org/verified/\"]",
+    "proof_or_witness": "Holland, Minkowski, Pepe and Wiese identified three-gluon screening before the review. Their compact G\u2082 gauge group, defining static source and adjoint gluons match item 3. Equation (10) of Wellegehausen, Wipf and Wozar gives 7 \u2297 14 = 7 \u2295 27 \u2295 64 and 14 \u2297 14 = 1 \u2295 14 \u2295 27 \u2295 77 \u2295 77\u2032. The relevant irreps are self-dual. Schur\u2019s lemma gives the n = 2 multiplicity by counting 14 in the first product and the n = 3 multiplicity by counting common irreps across both products, with 27 the sole match. The later paper also reports lattice evidence of string breaking. [Holland et al.](https://arxiv.org/pdf/hep-lat/0302023) [Wellegehausen et al.](https://arxiv.org/pdf/1006.2305)\n\nThe notebook\u2019s exact check returned [0,0,0,1] in JavaScript because Python 3 was unavailable on PATH. Replay: `const a=[7,27,64], b=[1,14,27,77,\"77\u2032\"]; console.log([0,0,Number(a.includes(14)),a.filter(r=>b.includes(r)).length])`. The first two zeros follow from 7 being a nontrivial irrep inequivalent to 14. Scope is the exact color-singlet selection rule.",
+    "remaining_obligation": "The review\u2019s broader question about the dynamical mechanism of confinement remains outside this result. ArXiv lists only v1 of the review. The public graveyard report by @Jakeybakeypants found the catalogue abstract too broad for an exact verifier and did not test G\u2082 screening. I found no matching merged resolution in the accessible catalogue search. The supplied submission endpoint returned an HTTP error, so closed and merged coverage is incomplete. [ArXiv version history](https://arxiv.org/abs/hep-lat/0602011v1) [Catalogue graveyard](https://unsolvedscience.org/graveyard/)",
+    "human_brief": "The color algebra says each end of the string can become neutral by binding three gluons. That changes what you measure next. At large separation, include a lattice operator for two separately screened sources so the calculation can detect the broken string even when an operator built to see the intact string barely overlaps with that state.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T01:13:18.333832+00:00"
+}
