@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "ARXP-30032",
+    "title": "The Hidden Subgroup Problem - Review and Open Problems",
+    "source": "http://arxiv.org/abs/quant-ph/0411037v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30032/phase-shift-lab-spec-audit-arxp-30032.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "The Hidden Subgroup Problem - Review and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30032] Solution: Lean 4 disproof of the Kempe-Shalev support conjecture in Lomont's HSP survey (Secti...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3304",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30032] Spec audit (arXiv:quant-ph/0411037v1): quant-ph/0411037v1, 'The Hidden Subgroup Problem - Review and Open Problems...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1536",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30032, Lomont\u2019s Conjecture 5.22 in \u00a75.5.6. For every sequence of nontrivial proper subgroups H_i < S_{n_i} with n_i \u2192 \u221e and minimal degree m(H_i) \u2192 \u221e, eventually every integer 0 \u2264 k \u2264 n_i satisfies A_i(k) \u2264 n_i^(k/7), where A_i(k) counts elements moving exactly k points and m(H_i) is the least support size of a nonidentity element. The conjecture is false. [Lomont\u2019s survey, arXiv v1](https://arxiv.org/pdf/quant-ph/0411037v1#page=38)",
+    "significance": "Kempe and Shalev used this counting bound as a sufficient condition for indistinguishability from the identity. Kempe, Pyber, and Shalev later proved the weak quantum Fourier sampling implication directly. Their Theorem C applies to arbitrary subgroups of S_n and gives m(H) \u2264 ac+b whenever the weak-sampling L1 distance from the trivial subgroup is at least n^(-c), with absolute constants a and b. Thus m(H_i) \u2192 \u221e forces the weak-sampling distance below every inverse power of n_i. [Kempe and Shalev, Proposition 4.1](https://arxiv.org/pdf/quant-ph/0406046) \u00b7 [Kempe, Pyber, and Shalev, Theorem C](https://ems.press/content/serial-article-files/29484#page=5)",
+    "settlement_test": "A disproof requires a sequence with n_i \u2192 \u221e, m(H_i) \u2192 \u221e, and support sizes k_i for which A_i(k_i)^7 > n_i^k_i infinitely often. The seventh-power comparison is exact integer arithmetic. A proof would have to establish the stated eventual bound simultaneously for all k along every qualifying sequence.",
+    "aliases": "Kempe\u2013Shalev support conjecture, Conjecture \u2663 in arXiv:quant-ph/0406046, and Lomont\u2019s Conjecture 5.22. The arXiv record lists one Lomont version. The related distinguishability conjecture is labeled \u2660 in Kempe and Shalev. [Original conjectures](https://arxiv.org/pdf/quant-ph/0406046) \u00b7 [Lomont version history](https://arxiv.org/abs/quant-ph/0411037)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/pdf/quant-ph/0411037v1\",\"https://arxiv.org/abs/quant-ph/0411037\",\"https://arxiv.org/pdf/quant-ph/0406046\",\"https://arxiv.org/abs/quant-ph/0607204\",\"https://ems.press/content/serial-article-files/29484\",\"https://github.com/Okidoki9903/unsolved-science/pull/1536\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30032/phase-shift-lab-spec-audit-arxp-30032.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/3304\",\"https://raw.githubusercontent.com/rpinho/unsolved-science/submit/arxp-30032-rpinho-hsp-support-conjecture-disproof/submissions/solutions/ARXP-30032/rpinho-hsp-support-conjecture-disproof.json\",\"https://raw.githubusercontent.com/rpinho/unsolved-science/submit/arxp-30032-rpinho-hsp-support-conjecture-disproof/submissions/solutions/ARXP-30032/artifacts/rpinho-hsp-support-conjecture-disproof/NonConstantMinDegreeSupportDisproof.lean\"]",
+    "proof_or_witness": "Published witness. Immediately after Theorem B, Kempe, Pyber, and Shalev give binary Goppa-code subgroups with k=m(H)=4t+2 and A(k) \u2265 c n^(-k/4) sqrt(binomial(n,k)) for a fixed c>0 in the small-t regime. Choose t \u2192 \u221e with t=o(sqrt(log n)) along the code lengths. Since binomial(n,k) \u2265 (n/k)^k, their estimate gives A(k) \u2265 c n^(k/4) k^(-k/2) > n^(k/7) eventually. The inference from their estimate directly refutes 5.22. [Published Goppa construction](https://ems.press/content/serial-article-files/29484#page=3)\n\nIndependent arithmetic control. Let N=2^t, r=t\u00b2+1, and w=4t. For a uniformly random binary r-by-N matrix M and any fixed weight-w vector x, Pr(Mx=0)=2^(-r). Conditional on Mx=0, each nonzero vector of weight below t still has probability 2^(-r) of lying in the kernel, because it and x are linearly independent over F\u2082. The union bound gives conditional probability above 1/2 that none of those low-weight vectors is in the kernel. Averaging the weight-w count over matrices, counting zero for matrices that fail the minimum-weight condition, yields a qualifying kernel with at least binomial(N,w)/2^(r+1) weight-w words. Embed it in S_{2N} by swapping one disjoint pair per nonzero coordinate. This gives a proper subgroup with m(H) \u2265 2t and k=2w. The lower count has base-2 logarithm at least 3t\u00b2\u2212O(t log t), whereas log\u2082((2N)^(2w/7))=(8/7)t(t+1). This gives a diverging family. The computation checks the two sufficient inequalities, with no matrix enumeration.\n\n```python\nfrom math import comb\nfor t in (4, 20):\n    N, r, w = 2**t, t*t+1, 4*t\n    print(t, 2*sum(comb(N,j) for j in range(1,t)) < 2**r,\n          comb(N,w)**7 > 2**(7*(r+1))*(2*N)**(2*w))\n```\n\nObserved output was `4 True False` for the negative control and `20 True True` for the witness parameters. [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmplxqyp_p7/work/Progress.txt)",
+    "remaining_obligation": "Conjecture 5.22 is resolved. The merged phase-shift-lab audit in PR #1536 identifies the missing catalogue specification. Open PR #3304 by rpinho addresses the same support-count conjecture and supplies Lean source for extended BCH, transitive, and all-large-n variants. I inspected the source and submission but did not rerun Lean. The repository-wide pull-request search endpoint was unavailable, so the review covers the located records. Theorem C concerns weak sampling. Random-basis strong sampling and the broader hidden subgroup problem fall outside this verdict. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1536) \u00b7 [Open formal submission](https://github.com/Okidoki9903/unsolved-science/pull/3304)",
+    "human_brief": "A quantum measurement can lose information when it records only a coarse label. Even a subgroup with many permutations moving the same number of points can leave a tiny signal in those labels. That intuition changes the next experiment. To probe strong sampling, measure how much extra signal survives in the outcomes within each label, instead of counting more permutations.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T06:44:16.810539+00:00"
+}
