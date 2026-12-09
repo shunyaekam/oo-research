@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "ARXP-30035",
+    "title": "Open Problems in Hydrodynamical Approach to Relativistic Heavy Ion Collisions",
+    "source": "http://arxiv.org/abs/hep-ph/0606161v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Open Problems in Hydrodynamical Approach to Relativistic Heavy Ion Collisions",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30035] Spec audit: ARXP-30035's statement describes its source and poses no question.",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3711",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30035] Dead end: first-order Bjorken flow gives negative P_L",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/507",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30035, \u00a74, \u201cViscosity and Causality,\u201d Eqs. (24) and (37). The catalogue gives the paper title, so I selected this numbered section and extracted a precise subquestion. In units with c=1, consider the original exponential-memory bulk closure linearized about homogeneous, neutral equilibrium at rest in 1+1 dimensions, with shear and diffusion absent. For every equilibrium with enthalpy density w=\u03b5+p>0 and squared sound speed 0\u2264a=dp/d\u03b5<1, and every bulk viscosity \u03b6>0 and relaxation time \u03c4_R>0, when do all characteristic speeds lie in [\u22121,1]?",
+    "significance": "The test determines how much relaxation the bulk stress needs to keep its signal front inside the light cone. It isolates a condition that can be checked before simulating an expanding fluid.",
+    "settlement_test": "Derive the characteristic polynomial of the linearized evolution system and bound every root in absolute value by 1. For an unconditional claim that every positive relaxation time works, a single admissible parameter tuple with a root outside [\u22121,1] settles it negatively.",
+    "aliases": "Exponential-memory constitutive law, bulk-pressure relaxation, minimal causal dissipative hydrodynamics. The original arXiv record lists only v1 and gives the 2007 journal publication. The developed formulation appears in hep-ph/0609117v2, Relativistic Dissipative Hydrodynamics: A Minimal Causal Theory.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/hep-ph/0606161v1\",\"https://arxiv.org/pdf/hep-ph/0606161v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/507\",\"https://github.com/Okidoki9903/unsolved-science/pull/507/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/3711\",\"https://github.com/Okidoki9903/unsolved-science/pull/3711/files\",\"https://arxiv.org/pdf/hep-ph/0609117v2\",\"https://arxiv.org/pdf/0807.3120\",\"https://arxiv.org/abs/0808.3170\"]",
+    "proof_or_witness": "Denicol, Kodama, Koide and Mota (2008), Eq. (21), give v_front\u00b2=a+1/b with b=w\u03c4_R/\u03b6. This maps to the original Eq. (37) because differentiating its exponential convolution gives \u03c4_R\u2202t\u03b4\u03a0+\u03b4\u03a0=\u2212\u03b6\u2202x\u03b4u at homogeneous rest equilibrium. Linearized energy and momentum conservation give \u2202t\u03b4\u03b5+w\u2202x\u03b4u=0 and w\u2202t\u03b4u+a\u2202x\u03b4\u03b5+\u2202x\u03b4\u03a0=0. The principal determinant is \u03bb[\u03bb\u00b2\u2212a\u2212\u03b6/(w\u03c4_R)]. Thus the front is causal exactly when \u03c4_R\u2265\u03b6/[w(1\u2212a)]. The notebook check used Python Fraction with w=\u03b6=1. Replay: `from fractions import Fraction as F; print([(v, v <= 1) for v in (F(1,3)+1/t for t in (F(1), F(3,2), F(6)))])`. The squared speeds were 4/3, 1 and 1/2, giving False, True and True. The first input reproduces the authors\u2019 b=1 counterexample. The check is recorded in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpjjy_p0zi/work/Progress.txt). [Denicol et al., Eq. (21) and Fig. 3](https://arxiv.org/pdf/0807.3120)",
+    "remaining_obligation": "The verdict covers the equilibrium bulk-only question. A claim for the full closure in Eqs. (37)\u2013(39) would need a specified state and transport domain and a characteristic analysis with shear and diffusion included. The 2009 follow-up changes the bulk evolution law by adding a nonlinear term. The catalogue search beyond the two supplied PRs was incomplete because GitHub\u2019s filtered listings and API search were inaccessible, and public indexing yielded no further matches. [Denicol et al., nonlinear extension](https://arxiv.org/abs/0808.3170)",
+    "human_brief": "PR #3711 flags that the catalogue title leaves the question unspecified. PR #507 was merged as a graveyard report and deserves credit for showing negative longitudinal pressure in first-order Bjorken flow. That calculation measures the stress during expansion, while \u00a74 asks how fast a disturbance can travel. The physical intuition is that a bulk stress that reacts too quickly can push a compression front past light speed. That makes the relaxation time the first parameter to check before spending time on an expanding-flow simulation. [Spec audit](https://github.com/Okidoki9903/unsolved-science/pull/3711) [Merged Bjorken report and code](https://github.com/Okidoki9903/unsolved-science/pull/507/files)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T07:01:24.227481+00:00"
+}
