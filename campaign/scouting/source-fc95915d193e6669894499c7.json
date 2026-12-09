@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "ARXP-30038",
+    "title": "Major open problems in chaos theory and nonlinear dynamics",
+    "source": "http://arxiv.org/abs/1305.2864v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30038/jakeybakeypants-spec-audit-arxp-30038-enrichment-model-selection.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Major open problems in chaos theory and nonlinear dynamics",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 2 verified code-backed audits (ARXB-30009, ARXP-30038)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2922",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30038] Spec audit: 1305.2864v1, 'Major open problems in chaos theory and nonlinear dynamics'): the... (arXiv:1305.2864v1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1799",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30038, question 4 in Li\u2019s abstract and \u00a75 in both the arXiv and journal versions, is the paradox of enrichment. Li asks whether enrichment-induced extinction can be observed experimentally. The smallest exact subclaim is the stability threshold in his own equations (5.3)\u2013(5.4). Fix h>0, k>0 and 0<r<1, vary only prey carrying capacity b, and write H=h/b. For every b>U*=hr/(1\u2212r), the system has a unique positive equilibrium. It becomes linearly unstable exactly when b>h+2U*.",
+    "significance": "The threshold determines when more resources destabilize coexistence in Li\u2019s model. For each fixed b above the threshold, the deterministic model approaches a positive periodic orbit from every positive initial state except the coexistence equilibrium itself. Population minima on that orbit and observed extinction are distinct outcomes. [Dalziel et al., Theorem 5](https://arxiv.org/pdf/1906.05960) \u00b7 [Lundstr\u00f6m and S\u00f6derbacka](https://arxiv.org/abs/1702.04403)",
+    "settlement_test": "For the exact ODE, verify a positive equilibrium and positive Jacobian determinant throughout the coexistence range, then determine the sign of the trace for every admissible b. A single admissible counterexample would refute the threshold. Use the global theorem to classify trajectories at and above the crossing. For Li\u2019s literal joint-extinction question, one replicated enrichment experiment with matched controls and verified loss of both populations would establish that it can occur.",
+    "aliases": "Paradox of enrichment, enrichment paradox, Rosenzweig\u2019s enrichment paradox, Rosenzweig\u2013MacArthur predator\u2013prey model, Holling type II functional response. The later 2013 journal version is titled Major open problems in chaos theory, turbulence and nonlinear dynamics. The arXiv record lists one version. [arXiv record](https://arxiv.org/abs/1305.2864v1) \u00b7 [Journal version](https://www.intlpress.com/site/pub/files/_fulltext/journals/dpde/2013/0010/0004/DPDE-2013-0010-0004-a005.pdf#page=1)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/1305.2864v1\",\"https://arxiv.org/pdf/1305.2864v1\",\"https://www.intlpress.com/site/pub/files/_fulltext/journals/dpde/2013/0010/0004/DPDE-2013-0010-0004-a005.pdf#page=1\",\"https://github.com/Okidoki9903/unsolved-science/pull/2922\",\"https://github.com/Okidoki9903/unsolved-science/pull/1799\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30038/jakeybakeypants-spec-audit-arxp-30038-enrichment-model-selection.json\",\"https://pubmed.ncbi.nlm.nih.gov/5538935/\",\"https://arxiv.org/abs/1104.4355\",\"https://arxiv.org/pdf/1906.05960\",\"https://arxiv.org/abs/1702.04403\",\"https://sites.pitt.edu/~phase/bard/bardware/classes/3380/elner.pdf#page=1\"]",
+    "proof_or_witness": "Write p(u)=u/(u+H) and G(u)=(1\u2212u)(u+H). Li\u2019s ODE is u\u2032=p(u)(G(u)\u2212v), v\u2032=k(p(u)\u2212r)v. At coexistence u*=U*/b and v*=G(u*)>0. The determinant is k r p\u2032(u*)v*>0 and the trace is rG\u2032(u*)=r[1\u2212(2U*+h)/b]. Dalziel, Thomann, Medlock and De Leenheer\u2019s Theorem 5 summarizes the classical global result. Map their carrying capacity K to b, half-saturation 1/(sh) to Li\u2019s h, and break-even prey density N* to U*. For b>h their interior-nullcline-maximum hypothesis holds and that maximum is at (b\u2212h)/2. The theorem gives global asymptotic stability in the positive quadrant up to and including b=h+2U*, then a unique attracting cycle for all positive non-equilibrium initial states above it. [Theorem 5](https://arxiv.org/pdf/1906.05960)\n\nExact notebook replay, with h=1, r=1/2 and k=1. The b=2 control must fail the instability test. The run checked zero equilibrium residuals and returned (b, trace, determinant) = (2,\u22121/4,1/8), (3,0,1/6), (4,1/8,3/16).\n\n```python\nfrom fractions import Fraction as Q\nfor b in (2, 3, 4):\n    H = u = Q(1, b)\n    v = (1-u)*(u+H)\n    p, dp = u/(u+H), H/(u+H)**2\n    trace, det = 1-2*u-dp*v, p*dp*v\n    assert u > 0 and v > 0 and u*(1-u)-p*v == (p-Q(1,2))*v == 0\n    assert det > 0 and (trace > 0) == (b > 3) and (trace == 0) == (b == 3)\n    print(b, trace, det)\n```\n\nThe computation is a control for the known local threshold. Jakeybakeypants\u2019s merged #2922 audit already demonstrated model dependence by comparing linear and saturating feeding at b=2 and b=4, including the same saturating-model endpoint traces. The present check keeps Li\u2019s response fixed and includes the exact crossing. Phase-shift-lab\u2019s open #1799 audits the paper-level catalogue wording. Rosenzweig identified the destabilization, and Feng and Li had already explained the shared role of enrichment and half-saturation through H=h/b. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/2922) \u00b7 [Open audit](https://github.com/Okidoki9903/unsolved-science/pull/1799) \u00b7 [Rosenzweig](https://pubmed.ncbi.nlm.nih.gov/5538935/) \u00b7 [Feng and Li](https://arxiv.org/abs/1104.4355)",
+    "remaining_obligation": "The verdict covers the model threshold. Fussmann, Ellner, Shertzer and Hairston observed predator extinction in all four high-nitrogen chemostat trials after prey density fell very low. That result establishes observed predator loss in the tested system. Verified loss of both populations under a controlled enrichment contrast would settle Li\u2019s stronger wording. I could verify the two named submissions, including the merge, but an independent all-state GitHub search was unavailable. The sandbox also denied access to the web-access skill file, so I used the web tool directly. [Fussmann et al., Fig. 2A](https://sites.pitt.edu/~phase/bard/bardware/classes/3380/elner.pdf#page=1)",
+    "human_brief": "A smooth population model can let a fraction of an animal survive and rebound. A real tank can lose its last animal. That changes what to measure next: count how low each population gets in a known volume, and check whether either species recovers after it drops below detection.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T08:35:12.980741+00:00"
+}
