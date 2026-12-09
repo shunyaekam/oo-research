@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "ARXP-30020",
+    "title": "Confinement in QCD: Results and Open Problems",
+    "source": "http://arxiv.org/abs/hep-lat/0510065v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Confinement in QCD: Results and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30020] Spec audit (arXiv:hep-lat/0510065v1): hep-lat/0510065v1, 'Confinement in QCD: Results and Open Problems'): the ca...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1735",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30020, Di Giacomo \u00a74.2 and \u00a75. Does first-order thermal chiral restoration persist at arbitrarily small positive quark mass in four-dimensional continuum SU(3) QCD at zero chemical potential with exactly two degenerate dynamical quarks? More precisely, for every \u03b5 > 0, does there exist a common renormalized mass 0 < m < \u03b5 in a fixed scheme at which the infinite-volume free-energy density has a nonzero entropy jump across the thermal chiral-restoration transition? This quantifier is an intake sharpening of the paper\u2019s first-order versus crossover question. ArXiv lists only v1, and the journal version retains the question. [Original paper](https://arxiv.org/pdf/hep-lat/0510065v1), [arXiv version history](https://arxiv.org/abs/hep-lat/0510065), [journal version](https://www.actaphys.uj.edu.pl/R/36/12/3723/pdf)",
+    "significance": "The answer determines whether a first-order region reaches the two-flavor chiral limit from positive mass. Di Giacomo used this distinction to test a proposed connection between thermal chiral restoration and a symmetry-based mechanism for confinement.",
+    "settlement_test": "At fixed renormalized m and temperature, control the thermodynamic and continuum limits before drawing conclusions as m approaches zero. Establishing a nonzero continuum latent heat along any sequence m\u2099 \u2192 0\u207a settles the quantified claim affirmatively. Establishing analyticity in temperature through the restoration region for every m in some interval 0 < m < \u03b5 settles it negatively and establishes a crossover there. Excluding an entropy jump throughout such an interval suffices to refute the first-order claim, while leaving other singular behavior possible.",
+    "aliases": "Order of the N_f=2 thermal chiral transition, two-flavor chiral corner of the Columbia plot, first-order region versus analytic crossover near the two-flavor chiral limit.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/pdf/hep-lat/0510065v1\",\"https://arxiv.org/abs/hep-lat/0510065\",\"https://www.actaphys.uj.edu.pl/R/36/12/3723/pdf\",\"https://github.com/Okidoki9903/unsolved-science/pull/1735\",\"https://github.com/Okidoki9903/unsolved-science/pull/1735/files\",\"https://arxiv.org/abs/hep-lat/0503030\",\"https://arxiv.org/abs/2107.12739\",\"https://arxiv.org/abs/2501.19251\",\"https://link.springer.com/article/10.1140/epjc/s10052-026-15947-y\"]",
+    "proof_or_witness": "Exact control for the finite-size test in \u00a74.2. In an equal-weight two-phase model with distinct energy densities e\u2081 and e\u2082 and energies E\u1d62 = Ve\u1d62, direct evaluation gives Var(E) = V\u00b2(e\u2082\u2212e\u2081)\u00b2/4. The specific heat per volume at coexistence is therefore \u03b2\u00b2V(e\u2082\u2212e\u2081)\u00b2/4. This reproduces the volume scaling used to diagnose first order and identifies the quantity that must survive the continuum limit. Its scope is an illustrative two-phase model. [Section 4.2](https://arxiv.org/pdf/hep-lat/0510065v1)",
+    "remaining_obligation": "D\u2019Elia, Di Giacomo and Pica found first-order scaling with two staggered flavors at N\u03c4 = 4. Cuteri, Philipsen and Sciarra included N_f = 2 at zero chemical potential and traced the first-order region as the cutoff decreased. Their results favor a second-order continuum chiral limit. Klinger, Kaiser and Philipsen extended the cutoff analysis, and D\u2019Ambrosio et al. found similar behavior at fixed imaginary chemical potential while explicitly conditioning the continuum inference on what finer lattices and chiral discretizations reveal. These results give numerical evidence against persistence of the observed coarse-lattice region. The quantified continuum claim still needs a controlled settlement. The visible catalogue submission, open PR #1735, audits the survey-level specification and proposes extracting a precise question. It supplies no result on \u00a74.2. The closed-PR search and main-branch submission history were inaccessible, so merged or closed coverage remains unverified. [Original numerical study](https://arxiv.org/abs/hep-lat/0503030), [zero-density cutoff study](https://arxiv.org/abs/2107.12739), [later cutoff analysis](https://arxiv.org/abs/2501.19251), [2026 follow-up](https://link.springer.com/article/10.1140/epjc/s10052-026-15947-y), [catalogue audit](https://github.com/Okidoki9903/unsolved-science/pull/1735)",
+    "human_brief": "Two peaks in the energy distribution suggest that hot and cold phases coexist. A coarse simulation grid can produce that signal even if it disappears as the grid gets finer. That makes the next check concrete. Hold the physical quark mass fixed and see whether the separation between the peaks survives both a larger box and a finer grid.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T01:26:11.416887+00:00"
+}
