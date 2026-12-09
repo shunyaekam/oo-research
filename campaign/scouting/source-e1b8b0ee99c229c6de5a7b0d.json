@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30047",
+    "title": "Status, open problems and prospects of the decay B^+ -> l^+ nu_l",
+    "source": "http://arxiv.org/abs/1012.1224v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30047/ihatesas-spec-audit-btau-no-current-anomaly.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Status, open problems and prospects of the decay B^+ -> l^+ nu_l",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit(PHYS-10061, ARXP-30047, PHYS-21110): lithium joint budget, B->tau nu pull, Prandtl-Tomlinson threshold",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/361",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Q1 (intake numbering, P\u00e9rez \u00a73). Does the measured branching fraction for the purely leptonic decay B\u207a\u2192\u03c4\u207a\u03bd\u03c4 still differ from an indirect Standard Model CKM prediction by at least 2.6\u03c3, the lower of the two historical pulls? P\u00e9rez reported 2.6\u03c3 for CKMfitter and 3.2\u03c3 for UTfit, while the direct Standard Model estimate in \u00a71 agreed with the 2010 measurement. The paper is a SuperB proceedings contribution with a 75 ab\u207b\u00b9 projection. Its arXiv history contains v1 only. [Original paper](https://arxiv.org/pdf/1012.1224v1) \u00b7 [Version history](https://arxiv.org/abs/1012.1224)",
+    "significance": "The historical tension concerned how the CKM prediction was obtained. Belle II measured (1.24 \u00b1 0.41 stat \u00b1 0.19 syst) \u00d7 10\u207b\u2074. Its reported 3.0\u03c3 significance tests the presence of the decay against background alone. The separate Standard Model comparison uses the measured branching fraction and an independently predicted nonzero rate. [Belle II measurement](https://journals.aps.org/prd/abstract/10.1103/dcwd-5tg4)",
+    "settlement_test": "Fix the channel to \u2113 = \u03c4 and the inputs to the published experimental combination and indirect Standard Model prediction. Assume independent Gaussian errors, charge-conjugate equivalence for this comparison, and a prediction formed without the tested rate. The claim holds for this fixed pair exactly when |B_exp \u2212 B_SM|/sqrt(\u03c3_exp\u00b2 + \u03c3_SM\u00b2) \u2265 2.6. The threshold is an intake choice anchored to P\u00e9rez\u2019s lower historical pull. The claim makes no universal assertion over CKM fits, lepton flavors, or new-physics models.",
+    "aliases": "B\u2192\u03c4\u03bd, B\u03c4\u03bd, tauonic B decay, purely leptonic charged-B decay, B\u207b\u2192\u03c4\u207b\u03bd\u0304\u03c4 for the charge-conjugate mode, and the B\u2192\u03c4\u03bd CKM or unitarity-triangle tension.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/1012.1224v1\",\"https://arxiv.org/abs/1012.1224\",\"https://arxiv.org/pdf/1012.1224v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/361\",\"https://github.com/Okidoki9903/unsolved-science/pull/361/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30047/ihatesas-spec-audit-btau-no-current-anomaly.json\",\"https://arxiv.org/html/2502.04885\",\"https://journals.aps.org/prd/abstract/10.1103/dcwd-5tg4\",\"https://arxiv.org/abs/2505.05552\",\"https://arxiv.org/pdf/2505.05552#page=4\",\"https://docs.belle2.org/pub_data/documents/4593/\"]",
+    "proof_or_witness": "Crivellin, Iguro and Kitahara already reported agreement at about 1.5\u03c3 in arXiv:2505.05552 v3, Eqs. (19)\u2013(21). They use |Vub| = 0.00355 \u00b1 0.00015 and lattice fB = 190.0 \u00b1 1.3 MeV to obtain (0.80 \u00b1 0.06) \u00d7 10\u207b\u2074, then compare with (1.12 \u00b1 0.21) \u00d7 10\u207b\u2074 including Belle II. This updates the same indirect-prediction comparison discussed in P\u00e9rez \u00a73. ihateSAS independently audited the same anomaly question in PR #361, merged as 8176075, using the older 1.09 \u00b1 0.24 average and a similar SM benchmark. The notebook replay uses units of 10\u207b\u2076 and exact integer threshold arithmetic. Run `from math import sqrt; v=21**2+6**2; print([(round(sqrt((x-80)**2/v),3),25*(x-80)**2<169*v) for x in (112,150)])`. It prints `[(1.465, True), (3.205, False)]`. The second input is a synthetic failure control. The result is a fixed-input statistical comparison. [Published comparison](https://arxiv.org/pdf/2505.05552#page=4) \u00b7 [Merged audit and code](https://github.com/Okidoki9903/unsolved-science/pull/361/files)",
+    "remaining_obligation": "Q1 has an empirical resolution at the stated benchmark. A model-specific charged-Higgs exclusion would require its own likelihood, parameter assumptions and confidence criterion. The computation is logged in Progress.txt. GitHub\u2019s filtered PR listing was inaccessible, so coverage beyond the verified merged submission is uncertain. Local web-access skill instructions were inaccessible and the source review used direct browsing.",
+    "human_brief": "The predicted tau rate depends on how often a bottom quark turns into an up quark. A sharper tau measurement can still leave room for disagreement about that input. Comparing the tau and muon rates would cancel that shared factor at leading order, so improving the muon measurement would make a cleaner test. The 2026 Belle and Belle II muon analysis reached 2.35\u03c3 and set a 90% frequentist upper limit of 6.25 \u00d7 10\u207b\u2077. [Muon-channel analysis](https://docs.belle2.org/pub_data/documents/4593/)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T14:18:16.669616+00:00"
+}
