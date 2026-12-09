@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30011",
+    "title": "On Some Open Problems in Many-Electron Theory",
+    "source": "http://arxiv.org/abs/1406.4475v4",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30011/jakeybakeypants-spec-audit-truncated-many-electron.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "On Some Open Problems in Many-Electron Theory",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30011] Spec audit: truncated many-electron statement, formalization B1",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/564",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30011, question 2 (Levy\u2019s second bullet in Bach and Delle Site, arXiv v4, pp. 2\u20133). For every fixed finite configuration of Coulomb nuclei and every integer N \u2265 1, is I[N] > I[N+1]? In atomic units, E(M) is the spectral infimum on antisymmetric spin-\u00bd M-electron states in three dimensions, with kinetic energy \u2212\u00bd\u03a3\u0394\u1d62, electron repulsion \u03a3\u1d62<\u2c7c1/|r\u1d62\u2212r\u2c7c|, and the same external potential V(r)=\u2212\u03a3\u2c7cZ\u2c7c/|r\u2212R\u2c7c| for every M. Here E(0)=0 and I[M]=E(M\u22121)\u2212E(M). The source says \u201cCoulomb systems\u201d and gives no explicit integrality condition on Z\u2c7c. [Original paper](https://arxiv.org/pdf/1406.4475v4)",
+    "significance": "The difference I[N]\u2212I[N+1] is the fundamental charge gap at fixed nuclear geometry. Levy\u2019s question asks for a strictly positive gap. The later counterexample gives a negative gap, which also disproves the weaker claim of nonnegative discrete curvature.",
+    "settlement_test": "Prove E(N\u22121)+E(N+1)\u22122E(N)>0 throughout the stated class, or exhibit one fixed potential and N for which this second difference is \u22640. A strictly negative value also settles the usual weak convexity conjecture in the negative. For a counterexample with physical nuclei, require every Z\u2c7c to be a positive integer. If an attained N-electron ground state is required, verify binding separately.",
+    "aliases": "Convexity of ground-state energy in the number of electrons, monotonicity of successive ionization energies, ionization energy versus electron affinity, and nonnegative absolute hardness. Strict positivity is the stronger version asked in Levy\u2019s bullet.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/1406.4475v4\",\"https://arxiv.org/pdf/1406.4475v4\",\"https://github.com/Okidoki9903/unsolved-science/pull/564\",\"https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30011/jakeybakeypants-spec-audit-truncated-many-electron.json\",\"https://arxiv.org/abs/2409.08632\",\"https://arxiv.org/html/2409.08632\",\"https://arxiv.org/pdf/2409.08632\",\"https://pubs.acs.org/doi/full/10.1021/acs.jpclett.5c03648\",\"https://arxiv.org/html/2611.20206\",\"https://arxiv.org/abs/2611.40980\"]",
+    "proof_or_witness": "Di Marino, Lewin and Nenna, Theorem 5 and Appendix B (2024, arXiv v3), use six nuclei at \u2113R\u2c7c with charges \u221a(2|v\u2c7c|/\u2113), where R\u2c7c and v\u2c7c are given by equations (22) and (27). This is a fixed external Coulomb potential at each \u2113, with full electron\u2013electron Coulomb repulsion. For all sufficiently large \u2113, E(3)=E(2)>E(4), so I[3]=0<I[4]. The three-electron spectral infimum is a dissociation threshold. [Theorem 5](https://arxiv.org/html/2409.08632#S5)\n\nFollowing the supplied notebook, I ran the Python replay saved in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmp0ccd70_j/work/Progress.txt). It enumerates all subsets of up to four sites and uses integer square roots to enclose each inverse distance. Inputs are the six sites of (22) and well depths (\u22122.1665, \u22122.1665, \u22121.4109, \u22121.4109, \u22121.9934, \u22121.9934). For the running minima over at most 2, 3, and 4 occupants, it encloses the second difference in [\u22122632349, \u22122632340] \u00d7 10\u207b\u2078. A negative upper endpoint is the acceptance condition. The zero-well control returns [0,0] and fails it. This reproduces the sign of the published leading coefficient. Appendix B supplies the continuum limit.\n\nJakeybakeypants\u2019s merged PR #564 established that the catalogue abstract was truncated and proposed splitting it into precise subquestions under B1. The report gives no specific inequality or mathematical resolution. The live directory and PR search were inaccessible, so catalogue coverage is limited to the supplied report, verified merge, and indexed search. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/564)",
+    "remaining_obligation": "The verdict applies to Levy\u2019s second bullet read as a statement about Coulomb spectral energies allowing positive fractional nuclear charges. An integer-charge example with a certified negative second difference remains unresolved in the sources consulted. A bound-state-only reading also requires a different witness. Mart\u00ednez Gonz\u00e1lez and Ayers report Coulomb-particle examples and propose candidate molecules in 2026. Carvalho Corso proves weak convexity for one-dimensional fermions under a convex, nonincreasing interaction. Neither result settles the three-dimensional integer-charge question. [Molecular candidates](https://pubs.acs.org/doi/full/10.1021/acs.jpclett.5c03648) [Later molecular estimates](https://arxiv.org/html/2611.20206) [One-dimensional theorem](https://arxiv.org/abs/2611.40980)",
+    "human_brief": "Adding an electron can make the others rearrange. In the published example, a third electron can drift away, while four electrons can bind in a different arrangement. That makes the next check for a candidate molecule concrete: compare the best arrangements at all three electron counts, including the energy when one electron escapes.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T00:19:51.701108+00:00"
+}
