@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30039",
+    "title": "Infinity in string cosmology: A review through open problems",
+    "source": "http://arxiv.org/abs/1610.01802v2",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30039/phase-shift-lab-spec-audit-arxp-30039.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Infinity in string cosmology: A review through open problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30039] Spec audit (arXiv:1610.01802v2): 1610.01802v2, 'Infinity in string cosmology: A review through open problems...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1589",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30039, \u00a74.2, \u201cRW branes with perfect fluid.\u201d Does there exist a flat Robertson\u2013Walker brane in a five-dimensional Einstein bulk, with a single fluid analogue whose pressure and density depend only on the extra coordinate, such that the bulk is regular at every finite distance from the brane, satisfies the bulk null energy condition everywhere, and localizes gravity? I selected the Minkowski member of the Robertson\u2013Walker family and allowed a nonlinear barotropic equation of state, as a scoped test of the review\u2019s single-fluid obstruction. [Original review, \u00a74.2](https://arxiv.org/pdf/1610.01802v2)",
+    "significance": "The review used the single-fluid obstruction to motivate adding a second interacting component in \u00a74.3. A nonlinear single fluid can meet all three requirements in the flat case, so those requirements alone do not force an interaction.",
+    "settlement_test": "An affirmative answer requires one warped metric ds\u00b2 = a(Y)\u00b2\u03b7 + dY\u00b2 and one fluid solving the bulk Einstein equations on both sides of the brane. Check the thin-brane junction condition at Y = 0, regularity at every finite bulk Y, \u03c1(Y) + p(Y) \u2265 0 throughout the bulk, and 0 < \u222b\u211d a(Y)\u00b2 dY < \u221e. A negative answer would have to rule out every admissible single-fluid configuration in this scope.",
+    "aliases": "Flat or Minkowski braneworld with a nonlinear bulk fluid, regular bulk support, gravity localization, finite induced four-dimensional Planck mass, and graviton zero-mode normalizability.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/1610.01802v1\",\"https://arxiv.org/abs/1610.01802v2\",\"https://arxiv.org/pdf/1610.01802v2\",\"https://github.com/Okidoki9903/unsolved-science/pull/1589\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30039/phase-shift-lab-spec-audit-arxp-30039.json\",\"https://arxiv.org/abs/1606.09453\",\"https://arxiv.org/abs/2106.15669\",\"https://link.springer.com/article/10.1140/epjc/s10052-021-09558-y\",\"https://link.springer.com/article/10.1140/epjc/s10052-022-10758-3\",\"https://arxiv.org/abs/1206.0090\"]",
+    "proof_or_witness": "Antoniadis, Cotsakis and Klaoudatou (2021), \u00a7\u00a75\u20137, construct matched flat-brane solutions with p = \u03b3\u03c1^\u03bb for \u03b3 < 0 and \u03bb > 1, with finite-distance bulk regularity, the bulk null energy condition and finite induced Planck mass. Their \u00a75 case supplies the existential witness. Set \u03bb = 3/2, \u03b3 = \u22121, c\u2081 = 1 and \u03ba\u2085 = \u221a6. The matched warp factor satisfies |Y| = (1 \u2212 a\u00b2)/2 \u2212 ln a, with 0 < a \u2264 1 and a(0) = 1. The endpoint a = 0 occurs only at infinite |Y|. The density is \u03c1 = (1 + a\u00b2)\u207b\u00b2, so \u03c1 + p = a\u00b2/(1 + a\u00b2)\u00b3 \u2265 0. The paper supplies the thin-brane matching. Applying the supplied notebook\u2019s exact-arithmetic check, |dY/da| = a + 1/a gives \u222b\u211d a\u00b2 dY = 2\u222b\u2080\u00b9(a\u00b3 + a) da = 3/2. Replay in Python with `from fractions import Fraction as F` followed by `assert 2*(F(1,4)+F(1,2)) == F(3,2)`. The growing branch is the failure control: its integral up to a = R is 2[(R\u2074\u22121)/4 + (R\u00b2\u22121)/2], which diverges. The executed check and inputs are recorded in Progress.txt. [Published construction, \u00a75](https://link.springer.com/article/10.1140/epjc/s10052-021-09558-y)",
+    "remaining_obligation": "The verdict covers the flat, nonlinear, single-fluid existence question only. General time-dependent Robertson\u2013Walker geometry and \u00a74.3\u2019s explicit graviton\u2013dilaton and fluid interaction remain outside its scope. The 2012 scalar\u2013fluid mixture paper supplies prior finite-distance regularity results, while the 2022 bifurcation paper studies reduced bulk dynamics and provides numerical localization examples. ArXiv v2 matches the published review and is its latest listed version. Merged PR #1589 by phase-shift-lab correctly identifies the catalog\u2019s truncated abstract and missing acceptance criterion. Its contribution is a specification audit. The repository-wide pull-request query was inaccessible, so coverage beyond the supplied merged report and indexed search is incomplete. [Mixture paper](https://arxiv.org/abs/1206.0090) \u00b7 [Bifurcation paper](https://link.springer.com/article/10.1140/epjc/s10052-022-10758-3) \u00b7 [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1589)",
+    "human_brief": "A smooth extra dimension can still let gravity spread too far. The same bulk fluid gives a decreasing and a growing warp-factor branch. The decreasing branch makes the graviton\u2019s total weight finite, while the growing branch makes it infinite. For a time-dependent brane, that intuition changes the next step: check whether the graviton remains localized as the brane expands.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T09:50:33.399777+00:00"
+}
