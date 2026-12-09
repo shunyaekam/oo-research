@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "ARXP-30040",
+    "title": "Selected results and open problems in a semiclassical theory of dense matter",
+    "source": "http://arxiv.org/abs/cond-mat/0411423v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30040/jakeybakeypants-spec-audit-arxp-30040-unanchored-phase-energy-offset.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Selected results and open problems in a semiclassical theory of dense matter",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 10 verified code-backed audits (ARXP-30013, ARXP-30017, ARXP-30040, ARXP-30050, BIO-10075 +5 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3084",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30040] Spec audit (arXiv:cond-mat/0411423v1): cond-mat/0411423v1, 'Selected results and open problems in a semiclassical ...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1793",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Q1, numbered for this intake, is the first question in \u010celebonovi\u0107\u2019s unnumbered future-work section. What physical mechanism determines the nonintegral exponent \u03c6 in the Savi\u0107 density relation \u03c1 = \u03c1\u2609\u00b72^\u03c6? The relation is Eq. (3) in the review, although the future-work section calls it Eq. (1), its number in the companion paper. The narrow exact question tested here is whether, for every body b in Table 3, there exists a rational \u03c6_b such that \u03c1_b/\u03c1\u2609 = 2^\u03c6_b, treating the printed densities and the common solar reference as exact. [Original review](https://arxiv.org/pdf/cond-mat/0411423), [companion paper](https://arxiv.org/pdf/astro-ph/0405032)",
+    "significance": "An unrestricted real exponent exists uniquely for every positive density ratio. The equation therefore gains predictive content only if independent physics constrains or predicts \u03c6 before the target density is used. \u010celebonovi\u0107\u2019s companion paper already treated the tabulated exponents as rounded fits and explicitly left their physical interpretation open. [Companion paper](https://arxiv.org/pdf/astro-ph/0405032)",
+    "settlement_test": "One table row with a positive rational density ratio that is not an integer power of two refutes the exact rational-exponent claim. To settle Q1 as a physical question, specify the class of bodies and a rule that predicts \u03c6 from independent inputs for each body in that class. Fix the error tolerance before testing against held-out density measurements and propagate the measurement uncertainties. A body within the stated class that violates the tolerance falsifies the resulting quantified prediction.",
+    "aliases": "Savi\u0107\u2013Ka\u0161anin theory, SK theory, semiclassical theory of dense matter, Savi\u0107 planetary-density relation, and \u201cthe density problem\u201d in astro-ph/0405032. The arXiv record lists only v1. The proceedings version appeared in AIP Conference Proceedings 731, 269\u2013279. [arXiv version history](https://arxiv.org/abs/cond-mat/0411423v1), [proceedings record](https://doi.org/10.1063/1.1828413)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://arxiv.org/abs/cond-mat/0411423v1\",\"https://arxiv.org/pdf/cond-mat/0411423\",\"https://doi.org/10.1063/1.1828413\",\"https://arxiv.org/pdf/astro-ph/0405032\",\"https://arxiv.org/pdf/1603.08614\",\"https://doi.org/10.3847/0004-637x/825/1/19\",\"https://github.com/Okidoki9903/unsolved-science/pull/1793\",\"https://github.com/Okidoki9903/unsolved-science/pull/3084\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30040/jakeybakeypants-spec-audit-arxp-30040-unanchored-phase-energy-offset.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30040/artifacts/jakeybakeypants-spec-audit-arxp-30040-unanchored-phase-energy-offset/verify_arxp_30040.py\"]",
+    "proof_or_witness": "Exact counterexample for the printed data. Table 3 gives Mars 3933 and the Sun 1408 in the same units. Suppose 3933/1408 = 2^(m/n), with m an integer and n a positive integer. Raising both sides to n gives (3933/1408)^n = 2^m. The power of 3 in the prime factorization of the left side is n, since 3933 = 3\u00b71311 = 9\u00b7437 and 3 does not divide 437 or 1408. More precisely it is 2n, while the right side has power zero. Thus the exact exponent for this printed ratio is irrational. The witness concerns the tabulated numbers treated as exact and leaves the approximate fit and physical interpretation open. [Table 3](https://arxiv.org/pdf/cond-mat/0411423)",
+    "remaining_obligation": "The source supplies a physical question without a specified predictive rule or tolerance, so the exact table counterexample leaves no precise unresolved claim to shortlist. \u010celebonovi\u0107\u2019s companion paper has priority for the rounded fit and the open interpretation question. The merged Jakeybakeypants audit in #3084 proves a different result about free-energy offsets and phase coexistence, and phase-shift-lab\u2019s open #1793 audits the catalogue\u2019s lack of a standalone specification. Later work by Wolfgang, Rogers and Ford and by Chen and Kipping models mass\u2013radius distributions and their scatter. Those studies supply no rule for assigning the Savi\u0107 exponent from independent physical inputs. The repository-wide PR filter was inaccessible, so submission coverage beyond the inspected records is unverified. [Companion paper](https://arxiv.org/pdf/astro-ph/0405032), [merged audit](https://github.com/Okidoki9903/unsolved-science/pull/3084), [open audit](https://github.com/Okidoki9903/unsolved-science/pull/1793), [Wolfgang, Rogers and Ford](https://doi.org/10.3847/0004-637x/825/1/19), [Chen and Kipping](https://arxiv.org/pdf/1603.08614)",
+    "human_brief": "A planet\u2019s density depends on what it is made of and how strongly gravity compresses it. That intuition changes the next test. Use composition and compression estimates to predict the exponent before looking at the measured density. If the exponent is chosen afterward, the formula can fit any positive density.",
+    "evidence_kind": "new_claim"
+  },
+  "completed_at": "2026-12-09T10:39:18.870251+00:00"
+}
