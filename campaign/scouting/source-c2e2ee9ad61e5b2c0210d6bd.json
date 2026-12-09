@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "ARXP-30037",
+    "title": "Brane Supersymmetry Breaking and the Cosmological Constant: Open Problems",
+    "source": "http://arxiv.org/abs/hep-th/0104131v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Brane Supersymmetry Breaking and the Cosmological Constant: Open Problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30037] Solution (v2.0.0): Full Formal Lean 4 Closure of Brane SUSY-Breaking CC Obstructions (502 decls)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2773",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30037] Dead end: naive n=2 brane SUSY-breaking scale check",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/421",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Schmidhuber\u2019s \u00a73, numbered step 3, asks for the quadratic bulk mass supertrace of each compactification from steps 1\u20132. The narrow existential question is whether at least one string compactification with a stable non-BPS 3-brane of transverse codimension at least two has a tree-level bulk supergravity zero-mode spectrum with Str M\u00b2 = 0. The trace sums over all physical zero-mode degrees of freedom, with a minus sign for fermions. The paragraph before the numbered steps also asks for cancellation in the excited Kaluza\u2013Klein sector. I selected the zero-mode condition as the smallest test. [Original paper](https://arxiv.org/pdf/hep-th/0104131v1)",
+    "significance": "In the paper\u2019s one-loop estimate, a nonzero quadratic supertrace gives a cutoff-sensitive contribution that overwhelms the proposed small vacuum energy. A zero supertrace passes that filter. The full tower can still produce a finite vacuum energy.",
+    "settlement_test": "A positive answer requires one explicit string compactification satisfying the brane, codimension, and stability hypotheses, together with its complete tree-level physical bulk zero-mode spectrum and an exact signed mass-squared sum of zero. A negative answer requires a theorem excluding cancellation for every compactification satisfying those hypotheses. A nonzero sum rules out the individual candidate tested. The broader proposal also requires a calculation of the excited tower\u2019s renormalized one-loop contribution.",
+    "aliases": "Bulk quadratic mass supertrace cancellation, Str M\u00b2 = 0, absence of the quadratic one-loop vacuum-energy divergence. Related literature uses supersymmetric large extra dimensions (SLED), rugby-ball compactification, and distributed SUSY breaking. The arXiv record lists only v1 and identifies the published version as Nuclear Physics B 619, 603\u2013614. [Version record](https://arxiv.org/abs/hep-th/0104131)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/pdf/hep-th/0104131v1\",\"https://arxiv.org/abs/hep-th/0104131\",\"https://github.com/Okidoki9903/unsolved-science/pull/421\",\"https://github.com/Okidoki9903/unsolved-science/pull/2773\",\"https://github.com/Okidoki9903/unsolved-science/pull/2773/files\",\"https://github.com/sntntHb/arxp-30037-brane-cc\",\"https://zenodo.org/records/24715244\",\"https://arxiv.org/abs/hep-th/9405188\",\"https://arxiv.org/pdf/1205.4711\",\"https://arxiv.org/abs/1210.5405\",\"https://arxiv.org/abs/1311.3911\",\"https://arxiv.org/html/2507.02339v1\"]",
+    "proof_or_witness": "Known-case control reproduced from Dall\u2019Agata and Zwirner\u2019s T\u00b3/Z\u2083 short tower, Table 2 and equations (4.20)\u2013(4.22). For x = 3p and shifts s = \u22124,\u2026,4, enter signed weights w = [1,-8,28,-56,70,-56,28,-8,1]. Runnable Python coefficient check: `from math import comb` followed by `def c(n): return [comb(n,k)*sum(a*s**(n-k) for a,s in zip(w,range(-4,5))) for k in range(n+1)]`. For n = 0, 2, 4, 6 every coefficient is zero. For n = 8 the constant is 40320 and all other coefficients vanish, in the paper\u2019s units of (\u03c0/R\u2081)\u2078. Increasing w[5] by one gives c(2) = [1,2,1], so the altered spectrum fails. The exact cancellation holds at every reindexed short-tower level of this smooth compactification. The authors still obtain a negative finite one-loop potential. This spectrum has no stable non-BPS 3-brane whose presence supplies the breaking required by the intake question. The executed check is recorded in Progress.txt. [Spectrum and one-loop calculation](https://arxiv.org/html/2507.02339v1)",
+    "remaining_obligation": "Supply an admissible brane spectrum or a no-go theorem covering the specified brane class. Ferrara, Kounnas and Zwirner already found quadratic cancellation in effective string supergravities with other breaking mechanisms. Dall\u2019Agata and Zwirner proved Str M\u00b2 = Str M\u2074 = 0 in the four-dimensional gauged N=8 Minkowski setting with spontaneous breaking. Their theorem would evaluate the zero-mode trace if a qualifying brane reduction were shown to satisfy its hypotheses. Burgess and collaborators verified loop cancellation for BPS-like brane flux and tension in a six-dimensional rugby-ball model, and computed suppressed vacuum energy for distributed breaking with locally supersymmetric conditions and a global obstruction. These results establish cancellation or suppression under their respective hypotheses. The needed match to Schmidhuber\u2019s stable non-BPS string 3-brane hypotheses remains unverified. [Ferrara, Kounnas and Zwirner](https://arxiv.org/abs/hep-th/9405188) [Dall\u2019Agata and Zwirner](https://arxiv.org/pdf/1205.4711) [Accidental SUSY](https://arxiv.org/abs/1210.5405) [Distributed SUSY breaking](https://arxiv.org/abs/1311.3911)\n\nJakeybakeypants\u2019s merged PR #421 documents a radius and scale estimate and credits its limits as a verifier. The open PR #2773 by sntntHb reports conditional effective-theory obstructions, including bounds for uniform KK splittings and specific four-dimensional supergravity mass formulas. Its reported results do not supply an admissible spectrum or an exclusion over the full string-compactification class. I reviewed the submission and release descriptions. I did not independently compile the Lean formalization, and the broader GitHub PR search was unavailable, so additional submissions could have been missed. [Merged dead end](https://github.com/Okidoki9903/unsolved-science/pull/421) [Open formalization](https://github.com/Okidoki9903/unsolved-science/pull/2773) [Versioned release](https://zenodo.org/records/24715244)",
+    "human_brief": "Ask whether a short-wavelength bulk mode can tell that supersymmetry is broken just by looking near one brane. If it can, inspect the local brane boundary conditions for large loop contributions. If it takes a trip around the compact space to detect the breaking, compute the tower\u2019s finite vacuum energy before trusting an estimate based on the lightest mode.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T07:32:33.528144+00:00"
+}
