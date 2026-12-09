@@ -1,0 +1,54 @@
+{
+  "lead": {
+    "id": "ARXP-30028",
+    "title": "Geometry of Tensors: Open problems and research directions",
+    "source": "http://arxiv.org/abs/2304.10570v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Geometry of Tensors: Open problems and research directions",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 4,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30028] Solution: Complete Resolution of Problem 5 on Regularity of Irredundant Apolar Schemes (Lean 4)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/4134",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30028] Solution: Exact Bombieri-Weyl ED Degree of Secant Variety of Rational Normal Curves (Part 2, Problem 14)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2628",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30028] Gesmundo Problem 19, equations for arbitrary tensor network varieties",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3614",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30028] Spec audit: 2304.10570v1, 'Geometry of Tensors: Open problems and research directions'): the... (arXiv:2304.10570v1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1798",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Gesmundo, Part 1, \u00a71.2, Problem 5 asks for the largest regularity of an irredundant apolar scheme for a given form. Fix a nonzero degree-d form f over \u2102 and write n = dim V \u2212 1. Range over finite schemes X \u2282 \u2119(V) with I_X \u2286 Ann(f) such that every proper subscheme fails apolarity. With regularity measured by the first degree at which the Hilbert function reaches length(X), the answer for d \u2265 1 is 0 if n = 0, d if n = 1, and unbounded if n \u2265 2. For d = 0 the answer is 0.",
+    "significance": "Even after fixing the tensor, its degree, and its ambient dimension, inclusion-minimal apolar schemes can require arbitrarily high degrees for their Hilbert functions to stabilize. Bernardi, Oneto, and Taufer proved d-regularity under the additional length bound length(X) \u2264 2d+1 in Proposition 5.12 and gave counterexamples to unrestricted d-regularity in Examples 5.8 and 5.10. [Their paper](https://arxiv.org/pdf/2309.12961)",
+    "settlement_test": "For each fixed f in dimension n \u2265 2 and every integer cutoff R \u2265 0, exhibit a finite apolar X such that every proper subscheme fails apolarity and H_X(R) < length(X). For n = 1, prove the upper bound for every such X and give an attaining scheme for each fixed f.",
+    "aliases": "AGATES Problem 5, regularity of irredundant or non-redundant apolar schemes, inclusion-minimal apolar schemes, and index of regularity. Gesmundo\u2019s arXiv record lists v1 only, and the AGATES-hosted copy retains the same question. Dave Goel\u2019s later preprint addresses the related length-minimum cactus-rank questions. [Survey](https://arxiv.org/pdf/2304.10570v1), [Goel preprint](https://hexagonmath.org/2612.00669v1)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/2304.10570\",\"https://arxiv.org/pdf/2304.10570v1\",\"https://agates.mimuw.edu.pl/images/notes_and_reports/Gesmundo_Geometry_of_Tensors_Open_Problems_and_Research_Directions.pdf\",\"https://arxiv.org/pdf/2309.12961\",\"https://arxiv.org/abs/2510.25681\",\"https://hexagonmath.org/2612.00669v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/4134\",\"https://github.com/Okidoki9903/unsolved-science/issues/4185\",\"https://github.com/Okidoki9903/unsolved-science/issues/4187\",\"https://github.com/Okidoki9903/unsolved-science/pull/1798\",\"https://github.com/Okidoki9903/unsolved-science/pull/2628\",\"https://github.com/Okidoki9903/unsolved-science/pull/3614\",\"https://unsolvedscience.org/verified/\"]",
+    "proof_or_witness": "Credit sntntHb for the curvilinear construction in PR #4134 and rpinho for the fixed-form extension in issue #4185. Choose dual coordinates with D_n^d f \u2260 0. For an integer B > d set L = dB^(n\u22121) and embed Spec \u2102[t]/(t^(L+1)) in the chart D_0 \u2260 0 by D_i/D_0 = t^(B^(i\u22121)). Through degree d, distinct monomials have distinct base-B exponents at most L, so the homogeneous ideal vanishes in those degrees and apolarity follows. Every nonzero ideal of the local algebra contains t^L, the image of D_n^d. Every proper subscheme therefore has D_n^d in its ideal and fails apolarity. For fixed R the degree-R rank is at most binom(n+R,n), while length(X) = L+1 grows without bound. On \u2119\u00b9 a scheme of length greater than d+1 contains a subdivisor of length d+1 that is automatically apolar. The divisor V(D^(d+1)) attains regularity d whenever D^d f \u2260 0, since each proper subdivisor has D^d in its ideal. On \u2119\u2070 the sole nonempty scheme is a point. For a nonzero constant, every point is apolar and every nonempty finite scheme contains a point. Exact replay of the prior quartic witness for f = x_0x_1x_2x_3 and B = 5 gives length 101 and ranks 35, 100, and 101 in degrees 4, 10, and 11, respectively. To reproduce, count distinct integers i+5j+25k \u2264 100 for nonnegative i,j,k with i+j+k \u2264 r. This certifies quotient regularity 11 for that one scheme. [Original construction](https://github.com/Okidoki9903/unsolved-science/pull/4134), [fixed-form proof and quartic witness](https://github.com/Okidoki9903/unsolved-science/issues/4185)",
+    "remaining_obligation": "No mathematical obligation remains for the stated complex fixed-form question. PR #4134 is open, and the fixed-form proof is credited to issue #4185. PR #1798 audits the catalogue entry, #2628 treats Part 2 Problem 14, and #3614 treats Problem 19. The verified-results listing and targeted searches surfaced no merged or closed report on Problem 5. GitHub\u2019s filtered history was inaccessible, so closed and merged coverage could not be verified exhaustively.",
+    "human_brief": "Think of the form as a fixed low-order measurement and the scheme as a model with many internal degrees of freedom. The final internal degree of freedom can still be essential to that measurement. If the practical goal is a reconstruction cutoff, that intuition directs the next step toward bounding the size of the smallest model instead of testing whether each piece of a chosen model is essential.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T04:52:53.569484+00:00"
+}
