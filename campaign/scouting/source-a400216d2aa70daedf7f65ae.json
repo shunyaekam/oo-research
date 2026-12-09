@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "ARXP-30053",
+    "title": "Jet tomography in heavy-ion collisions -- Challenges, Results, and Open Problems",
+    "source": "http://arxiv.org/abs/1602.04607v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Jet tomography in heavy-ion collisions -- Challenges, Results, and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30053] Dead end: no measurable spec in review abstract",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/567",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30053, question 1 for this intake, from Betz\u2019s \u00a77. Can the nuclear modification factor R_AA(p_T) and high-p_T elliptic flow v\u2082(p_T) distinguish perturbative-QCD jet energy loss from AdS/CFT-inspired jet energy loss in heavy-ion collisions? The review numbers sections and equations. It poses this question in prose. In \u00a74, the concrete ambiguity is between loss rates with linear and quadratic path-length factors once the jet\u2013medium coupling can run.",
+    "significance": "The inferred path-length dependence can change with the assumed temperature dependence of the coupling and with the evolving plasma background. Betz and Gyulassy found that several prescriptions fit RHIC and LHC data, while excluding particular fixed-coupling prescriptions. That result already establishes the ambiguity for the models and data they tested. [Betz and Gyulassy, 2014](https://link.springer.com/article/10.1007/JHEP08%282014%29090)",
+    "settlement_test": "For an exact version, fix the collision systems, observable bins, forward model, and admissible coupling and medium parameter sets for both prescriptions. Ask whether for every admissible parameter choice in the linear class and every admissible choice in the quadratic class, the joint (R_AA, v\u2082) vectors differ in at least one bin. One admissible cross-class pair with identical vectors refutes universal separation. A proof that the two prediction sets are disjoint establishes it. For empirical discrimination, predeclare the covariance and rejection threshold, calibrate both classes on the same data, and require held-out measurements to exclude every admissible prediction of one class while retaining an acceptable prediction of the other.",
+    "aliases": "Azimuthal jet tomography. Jet-quenching path-length dependence. Weak-coupling versus holographic jet energy loss. arXiv lists only v1. Springer lists the proceedings chapter on pp. 199\u2013208. [arXiv record](https://arxiv.org/abs/1602.04607) [Proceedings contents](https://link.springer.com/book/10.1007/978-3-319-44165-8)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://arxiv.org/abs/1602.04607v1\",\"https://arxiv.org/abs/1602.04607\",\"https://arxiv.org/pdf/1602.04607\",\"https://link.springer.com/book/10.1007/978-3-319-44165-8\",\"https://github.com/Okidoki9903/unsolved-science/pull/567\",\"https://github.com/Okidoki9903/unsolved-science/pull/567/files\",\"https://link.springer.com/article/10.1007/JHEP08%282014%29090\",\"https://link.springer.com/article/10.1140/epjc/s10052-025-14629-5\",\"https://link.springer.com/article/10.1140/epjc/s10052-026-16574-3\",\"https://arxiv.org/abs/2602.21325\",\"https://arxiv.org/abs/2606.20463\"]",
+    "proof_or_witness": "Exact control for \u00a76 Eq. (7). Give two events equal weight, with soft v\u2082 values 1/10 and 7/10, hard v\u2082 = 1/5 in both, and soft\u2013hard plane correlation cosines +1 and \u22121. The soft RMS is 1/2. The scalar product is \u22123/25, while the hard arithmetic mean is 1/5. The equality check fails as expected. Replay with Python: `from fractions import Fraction as F\n\na, b, h, d = F(1,10), F(7,10), F(1,5), F(1,2)\nassert d*d == (a*a + b*b)/2\ns = h*(a-b)/(2*d)\nassert s == F(-3,25) and s != h\nprint(s, h)`. Verified output is `-3/25 1/5`. This witness concerns the estimator for illustrative inputs. It leaves the physical discrimination question open. [Betz, Eq. (7)](https://arxiv.org/pdf/1602.04607)",
+    "remaining_obligation": "A shortlist entry still needs fixed admissible model families, observable bins, and a decision criterion. Later analyses constrain path-length dependence within chosen parametrizations, and CMS and ATLAS add system-size and dijet measurements. I found no theorem or empirical comparison that establishes the quantified separation test above. GitHub\u2019s broader PR search was inaccessible, so the submission audit is bounded by public search and the merged report I could verify. [2025 jet and photon\u2013jet study](https://link.springer.com/article/10.1140/epjc/s10052-025-14629-5) [2026 Bayesian analysis](https://link.springer.com/article/10.1140/epjc/s10052-026-16574-3) [CMS](https://arxiv.org/abs/2602.21325) [ATLAS](https://arxiv.org/abs/2606.20463)",
+    "human_brief": "Jakeybakeypants\u2019s PR #567 was merged into the graveyard. It established that the truncated catalogue abstract had no measurable specification, a different question from whether the full paper\u2019s observables can distinguish energy-loss models. Physical intuition changes the next test because a jet can lose the same energy by crossing more plasma or by interacting more strongly with hotter plasma. Changing the size of the colliding nuclei gives the two explanations another chance to make different predictions after both have been calibrated on the same data. [Merged report](https://github.com/Okidoki9903/unsolved-science/pull/567/files) [CMS system-size measurement](https://arxiv.org/abs/2602.21325)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-09T23:54:14.102773+00:00"
+}
