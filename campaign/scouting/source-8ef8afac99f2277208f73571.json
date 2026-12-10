@@ -1,0 +1,51 @@
+{
+  "lead": {
+    "id": "ARXP-30056",
+    "title": "Resolving Open Problems on the Hyper-Zagreb Index and its Chemical Applications",
+    "source": "http://arxiv.org/abs/2605.00044v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30056/jakeybakeypants-spec-audit-hyper-zagreb-tree-extremes.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Resolving Open Problems on the Hyper-Zagreb Index and its Chemical Applications",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 3,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30056] Solution: Minimum hyper-Zagreb index for connected graphs of order n with vertex- or edge-conn...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2133",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30056] Partial solution: Lean 4 formalization of the published vertex-connectivity bound for the hyper-Zagreb index (Theorem 2.5)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1794",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30056] Spec audit: exact hyper-Zagreb extremal verifier for trees",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/495",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30056, first of the two problems listed in the introduction of Das and Bera\u2019s arXiv v1, lower-bound part. For every integer n \u2265 2 and 1 \u2264 k \u2264 n\u22121, determine the minimum of HM(G) = \u03a3_{uv\u2208E(G)}(d(u)+d(v))\u00b2 over connected simple n-vertex graphs with vertex connectivity exactly k. Do the same for edge connectivity exactly k, and characterize every equality graph in each class. Das and Bera list the questions without numbers. Their numbered Theorems 2.5 and 2.6 answer the corresponding maximum questions. [arXiv v1](https://arxiv.org/html/2605.00044v1)",
+    "significance": "Das and Bera\u2019s journal version still identifies the minimum as open. Their Theorems 2.5 and 2.6 give the same unique maximizer for both connectivity classes, the join of K_k with the disjoint union of K_1 and K_{n\u2212k\u22121}. ZMlinaric\u2019s later catalogue submission supplies the lower bound and equality classification for precisely those two classes. [Journal version](https://hrcak.srce.hr/file/501429) [Submission #2133](https://github.com/Okidoki9903/unsolved-science/pull/2133/files)",
+    "settlement_test": "Prove a lower bound for every graph in each exact-connectivity class, exhibit an attaining graph for every admissible (n,k), and prove the equality classification in both directions. A valid graph below the stated bound, or an admissible graph that violates the stated equality classification, would refute the submitted result.",
+    "aliases": "Hyper-Zagreb index HM, first hyper-Zagreb index HM\u2081, and general sum-connectivity index at exponent 2. [First hyper-Zagreb terminology](https://arxiv.org/abs/1612.02361) [General sum-connectivity terminology](https://arxiv.org/abs/1707.00733)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/2605.00044v1\",\"https://arxiv.org/abs/2605.00044\",\"https://arxiv.org/html/2605.00044v1\",\"https://hrcak.srce.hr/file/501429\",\"https://expert.ubd.edu.bn/en/publications/extremal-hyper-zagreb-index-of-trees-of-given-segments-with-appli-2/\",\"https://github.com/Okidoki9903/unsolved-science/pull/2133\",\"https://github.com/Okidoki9903/unsolved-science/pull/2133/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/1794\",\"https://github.com/Okidoki9903/unsolved-science/pull/495\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30056/jakeybakeypants-spec-audit-hyper-zagreb-tree-extremes.json\",\"https://pmc.ncbi.nlm.nih.gov/articles/PMC220921/?page=-1\",\"https://arxiv.org/abs/1612.02361\",\"https://arxiv.org/abs/1707.00733\"]",
+    "proof_or_witness": "Credit ZMlinaric\u2019s minimum-connectivity theorem in open PR #2133. For k=1 and n\u22653 the minimum is 16n\u221230, attained only by P_n. The n=2 case is K\u2082 with HM=4. For k\u22652 the minimum is 2nk\u00b3 when nk is even, attained exactly by the admissible k-regular graphs. When nk is odd the minimum is 2nk\u00b3+(2k+1)(3k+1), attained exactly by the admissible graphs with one degree k+1 and all others k. Either specified connectivity forces minimum degree at least k. With X=\u03a3_v(d(v)\u2212k), the submitted expansion gives HM\u22652nk\u00b3+(2k+1)(3k+1)X. Handshake parity forces X\u22651 in the odd case, and substitution gives equality for X=0 or X=1 in the respective cases. Harary\u2019s minimum-edge construction has both connectivities k and the required degrees. For k=1 the submission proves HM\u226558m\u221242n+14p with m edges and p leaves. For m\u2265n this exceeds the path value, and for m=n\u22121 equality forces the tree to have two leaves. [Proof artifact](https://github.com/Okidoki9903/unsolved-science/pull/2133/files) [Harary\u2019s construction](https://pmc.ncbi.nlm.nih.gov/articles/PMC220921/?page=-1)\n\nNotebook control at (n,k)=(5,3). I enumerated all 1,024 labeled simple graphs and computed vertex connectivity by deletion and edge connectivity by bipartition cuts. In each class 25 graphs qualified and 15 attained 340, all with degrees (3,3,3,3,4). The wheel is a positive input. K\u2085 minus one edge has both connectivities 3 and fails the equality test with HM=486. Compact Python replay for the witness scores, with the wheel rim labeled 0,1,2,3 and hub 4:\n\n```python\nfrom itertools import combinations\nW = [(0,1),(1,2),(2,3),(0,3)] + [(i,4) for i in range(4)]\nF = list(combinations(range(5),2))[:-1]\nfor edges in (W,F):\n    d = [sum(v in e for e in edges) for v in range(5)]\n    print(sum((d[u]+d[v])**2 for u,v in edges))\n# 340, then 486\n```\n\nThe wheel stays connected after any two vertex deletions and has minimum degree 3. The same holds for K\u2085 minus an edge. Thus both have vertex and edge connectivity 3 by \u03ba\u2264\u03bb\u2264\u03b4. The computation is a known-case control. [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpdnnbd0_y/work/Progress.txt)",
+    "remaining_obligation": "The exact minimum problem has a prior proof in an open catalogue PR. Catalogue acceptance is pending, and the search located no later journal theorem settling both minimum branches. The arXiv history shows only v1. The 2023 publisher full text was inaccessible, so the question\u2019s wording and attribution were checked against Das and Bera\u2019s explicit restatement. The merged Jakeybakeypants audit #495 verifies tree extremes for n=4\u20138. Raidwaleed\u2019s open #1794 reports a Lean formalization of the already published vertex-connectivity maximum. Neither supplies the full minimum-connectivity result. The separate diameter and matching-number question falls outside this verdict. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/495) [Lean submission](https://github.com/Okidoki9903/unsolved-science/pull/1794) [arXiv history](https://arxiv.org/abs/2605.00044)",
+    "human_brief": "The minimum-connectivity question already has a proof in ZMlinaric\u2019s submission. For the paper\u2019s nonane application, chemistry changes which graphs to test next. Nonane carbon skeletons are trees because alkanes of this formula have no rings, and a carbon can have at most four carbon neighbors. A comparison with measured vaporization enthalpies should therefore use those realizable skeletons. The five-vertex wheel checks the graph theorem and has rings. [Chemical application](https://hrcak.srce.hr/file/501429)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T00:08:15.233667+00:00"
+}
