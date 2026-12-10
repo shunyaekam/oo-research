@@ -541,6 +541,15 @@
       "outcome": "prior_resolution"
     },
     {
+      "problem": "ARXP-30075",
+      "runs": 1,
+      "seconds": "103.4",
+      "tokens": "559,201 / 3,243",
+      "coverage": "1/1",
+      "stage": "scout",
+      "outcome": "prior_resolution"
+    },
+    {
       "problem": "PHYS-0001",
       "runs": 8,
       "seconds": "1,397.6",
@@ -1676,8 +1685,8 @@
     },
     {
       "problem": "e27-schmidt",
-      "runs": 1411,
-      "seconds": "3,279.1",
+      "runs": 1412,
+      "seconds": "3,280.3",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1685,17 +1694,17 @@
     },
     {
       "problem": "gagatsos-2026-c1",
-      "runs": 4839,
-      "seconds": "13,190.6",
+      "runs": 4842,
+      "seconds": "13,197.9",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
-      "outcome": "bounded_result"
+      "outcome": "search_receipt"
     },
     {
       "problem": "golay43",
-      "runs": 2823,
-      "seconds": "19,419.9",
+      "runs": 2825,
+      "seconds": "19,420.5",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1847,8 +1856,8 @@
     },
     {
       "problem": "refined-bmv",
-      "runs": 1421,
-      "seconds": "1,050.6",
+      "runs": 1422,
+      "seconds": "1,050.8",
       "tokens": "727,597 / 9,879",
       "coverage": "7/10",
       "stage": "search",
@@ -1865,8 +1874,8 @@
     },
     {
       "problem": "support-enumeration",
-      "runs": 161,
-      "seconds": "4,136.6",
+      "runs": 162,
+      "seconds": "4,144.3",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1901,8 +1910,8 @@
     },
     {
       "problem": "thomson-14",
-      "runs": 322,
-      "seconds": "136.9",
+      "runs": 323,
+      "seconds": "137.3",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1910,8 +1919,8 @@
     },
     {
       "problem": "werner-endpoint",
-      "runs": 2581,
-      "seconds": "3,171.0",
+      "runs": 2583,
+      "seconds": "3,179.0",
       "tokens": "67,096 / 624",
       "coverage": "1/1",
       "stage": "search",
@@ -2384,6 +2393,11 @@
       "samples": 1,
       "output_tokens": 3097,
       "hosted_seconds": 86.455729
+    },
+    "ARXP-30075": {
+      "samples": 1,
+      "output_tokens": 3243,
+      "hosted_seconds": 102.993003
     },
     "PHYS-0001": {
       "samples": 8,
@@ -3096,5 +3110,5 @@
       "hosted_seconds": 25.834953
     }
   },
-  "hosted_rates_updated_at": "2026-12-10T06:18:36.925+00:00"
+  "hosted_rates_updated_at": "2026-12-10T06:31:01.585+00:00"
 }

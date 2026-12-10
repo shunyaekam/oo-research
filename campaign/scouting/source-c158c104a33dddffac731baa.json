@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "ARXP-30075",
+    "title": "The puzzle of global Double Field Theory: open problems and the case for a Higher Kaluza-Klein perspective",
+    "source": "http://arxiv.org/abs/2007.04969v3",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30075/phase-shift-lab-spec-audit-arxp-30075.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "The puzzle of global Double Field Theory: open problems and the case for a Higher Kaluza-Klein perspective",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 10 verified code-backed audits (ARXM-30075, ARXP-30021, BIO-10031, FAIR-10041, FORM-20280 +5 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3083",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30075] Spec audit (arXiv:2007.04969v3): 2007.04969v3, 'The puzzle of global Double Field Theory: open problems and ...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1614",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30075, \u00a72.9, \u201cCan DFT actually recover bosonic supergravity?\u201d The smallest precise question is whether every smooth d-dimensional spacetime M with a Kalb\u2013Ramond gerbe with connection admits the ordinary doubled-manifold realization used in equations (2.9.7)\u2013(2.9.16). That realization requires a smooth leaf-space projection, a global fundamental two-form, local B-fields that descend to M, and real additive dual-coordinate shifts satisfying a strict triple-overlap cocycle. Under these hypotheses, every realization forces the de Rham class of H to vanish. Thus any background with a nonzero real flux class refutes the universal existence claim. [Alfonsi, \u00a72.9](https://arxiv.org/html/2007.04969v3)",
+    "significance": "The obstruction identifies a specific global failure of the ordinary coordinate patching rules. Local B-potentials exist even when the physical spacetime carries quantized flux, but the strict patching conditions would force those potentials, after gauge adjustment, to assemble into a global primitive.",
+    "settlement_test": "For the scoped universal claim, one admissible spacetime and gerbe with a nonzero H-period on a closed three-cycle suffices to disprove existence under the stated patching rules. To overturn the obstruction itself, exhibit such a background together with transition maps satisfying the strict real triple-overlap identity and the required B-field descent. A zero period on the chosen cycle passes that necessary check only.",
+    "aliases": "Papadopoulos\u2019 puzzle, revised Papadopoulos obstruction, strong-section-condition patching, Kalb\u2013Ramond H-flux exactness obstruction. The arXiv record lists v3 as the latest revision and identifies the 2021 journal version. [Version history](https://arxiv.org/abs/2007.04969)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/html/2007.04969v3\",\"https://arxiv.org/pdf/2007.04969v3\",\"https://arxiv.org/abs/2007.04969\",\"https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/prop.202000102\",\"https://arxiv.org/html/1402.2586\",\"https://arxiv.org/abs/1912.07089\",\"https://arxiv.org/html/2102.10970\",\"https://arxiv.org/pdf/2108.10297\",\"https://link.springer.com/article/10.1007/JHEP06%282021%29059\",\"https://arxiv.org/abs/2204.01783\",\"https://github.com/Okidoki9903/unsolved-science/pull/1614\",\"https://github.com/Okidoki9903/unsolved-science/pull/3083\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30075/phase-shift-lab-spec-audit-arxp-30075.json\"]",
+    "proof_or_witness": "Papadopoulos\u2019 \u00a7\u00a73.2\u20133.3 prove exactness under strong-section patching with strict additive shifts. Alfonsi\u2019s equation (2.9.13) places the corrected overlap forms \u039b\u03b1\u03b2 \u2212 d\u03b7\u03b1\u03b2 in that setting. They form a \u010cech cocycle of smooth one-forms, so a partition of unity gives local \u03c4\u03b1 with \u039b\u03b1\u03b2 \u2212 d\u03b7\u03b1\u03b2 = \u03c4\u03b1 \u2212 \u03c4\u03b2. The forms B\u03b1 + d\u03c4\u03b1 then glue by (2.9.16), yielding a global primitive for H. I ran the notebook check on the oriented unit three-torus with normalized flux H/(2\u03c0) = N dx\u2227dy\u2227dz. The fundamental cube decomposes into six positively oriented tetrahedra of volume 1/6. Replay in Python with `from fractions import Fraction` followed by `print(*(sum(Fraction(n, 6) for _ in range(6)) for n in (1, 0)))`. The result was `1 0`. By Stokes, unit flux fails the necessary exactness condition. Zero flux is the passing control. This is a known torus case already studied by Papadopoulos, and the check is recorded in Progress.txt. [Papadopoulos, \u00a7\u00a73\u20134](https://arxiv.org/html/1402.2586) \u00b7 [Alfonsi, \u00a72.9](https://arxiv.org/html/2007.04969v3)",
+    "remaining_obligation": "The verdict covers the strict-patching subquestion. Alfonsi\u2019s later theorem in \u00a73.2 starts with a gerbe with connection and constructs a para-Hermitian atlas with \u03c0*H = \u2212d\u03c9 on the atlas. The distinction is where exactness holds. The strict-patching obstruction requires a primitive on physical spacetime itself. Kim and Saemann\u2019s later T-duality construction uses higher groupoid bundles with adjusted connections. A paper-wide resolution would require a separately specified class of global models and a proof that their reduction recovers the required supergravity fields, gauge data and dynamics. The current catalogue submission directory could not be verified directly. [Alfonsi, \u00a73.2](https://arxiv.org/html/2102.10970) \u00b7 [Kim and Saemann, v3](https://arxiv.org/abs/2204.01783)",
+    "human_brief": "A string can detect a unit of flux through a closed three-cycle even though each local patch has an ordinary B-field. That makes a flux-carrying background the first test for a proposed global model. Check that its gauge data retain the flux after reduction to physical spacetime. The merged phase-shift-lab audit identified the catalogue\u2019s truncated statement and missing acceptance criterion. PR #3083 was also merged and its matching ID is ARXM-30075, a separate entry. [Audit #1614](https://github.com/Okidoki9903/unsolved-science/pull/1614) \u00b7 [Merged batch #3083](https://github.com/Okidoki9903/unsolved-science/pull/3083)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T06:32:44.875587+00:00"
+}
