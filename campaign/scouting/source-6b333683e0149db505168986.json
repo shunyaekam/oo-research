@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20060",
+    "title": "Open problems in the microscopic theory of large-amplitude collective motion",
+    "source": "https://doi.org/10.1088/0954-3899/37/6/064018",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20060/cubejerry-lacm-closure-audit.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in the microscopic theory of large-amplitude collective motion",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20060] Spec audit: exact fermionic closure obstruction and a precise acceptance contract",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/780",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20060 is a paper-level lead. The numbered question selected for intake is Matsuyanagi et al. \u00a76.5, \u201cMicroscopic derivation of the Bohr-Mottelson collective Hamiltonian.\u201d The authors propose extending a one-dimensional collective path to a two-dimensional intrinsic shape surface and adding three rotational degrees of freedom. A precise benchmark is whether, for the fixed pairing-plus-quadrupole Hamiltonian including quadrupole pairing used in their \u2076\u2078Se example, there exists a smooth two-dimensional HFB surface containing the regular triaxial segment of the published oblate\u2013prolate path, with a regular local (\u03b2, \u03b3) chart and canonical collective generators satisfying the full moving-frame ASCC equations through quadratic order in collective momenta at every point of the surface. This is an intake formulation of the self-consistency question. The source presents it as a research objective. [Original paper, \u00a7\u00a75.2 and 6.4\u20136.5](https://arxiv.org/html/1001.2956)",
+    "significance": "A self-consistent extension would establish that the two intrinsic shape directions used in the five-dimensional Hamiltonian come from one microscopic surface. The original figure combines a self-consistent one-dimensional path with an approximate two-dimensional CHFB plus local QRPA calculation. Hinohara, Sato, Nakatsukasa, Matsuo and Matsuyanagi developed that approximation for selenium isotopes. Washiyama, Hinohara and Nakatsukasa later computed all six inertial functions for \u00b9\u00b9\u2070Pd using constrained HFB and local QRPA with SkM*. Sato's higher-order ASCC equations were tested in the two-level Lipkin model. These results establish practical reductions in their respective settings. I found no construction satisfying the full \u2076\u2078Se benchmark above. [Original figure](https://arxiv.org/pdf/1001.2956), [selenium calculation, revised v2](https://arxiv.org/abs/1004.5544), [\u00b9\u00b9\u2070Pd calculation](https://arxiv.org/html/2403.00214), [higher-order ASCC](https://academic.oup.com/ptep/article/2018/10/103D01/5145635?login=false), [2026 finite-amplitude update](https://link.springer.com/article/10.1140/epja/s10050-026-01862-z)",
+    "settlement_test": "Fix the published \u2076\u2078Se Hamiltonian, model space and regular triaxial path segment. The quantifier is existential over smooth surface extensions and canonical generator fields, and universal over points of the proposed surface and momentum coefficients through degree two. A positive certificate gives the embedding and generators, checks the canonical conditions and the rank-two quadrupole map, and verifies the full moving-frame variational residuals through that order throughout the patch. For a specified smooth candidate tangent field, a Lie bracket with a nonzero component normal to the candidate planes at a required point rules out that field. A negative answer to the existence question requires an obstruction covering every admissible extension. Rotational inertias on a successful patch would complete the corresponding local five-dimensional Hamiltonian.",
+    "aliases": "Large-amplitude collective motion (LACM), adiabatic self-consistent collective coordinate method (ASCC), two-dimensional collective submanifold, five-dimensional quadrupole collective Hamiltonian (5DCH), Bohr\u2013Mottelson collective Hamiltonian. CHFB+LQRPA is the related constrained HFB plus local QRPA approximation. The original preprint has one arXiv version, v1. [Version history](https://arxiv.org/abs/1001.2956)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/html/1001.2956\",\"https://arxiv.org/pdf/1001.2956\",\"https://arxiv.org/abs/1001.2956\",\"https://github.com/Okidoki9903/unsolved-science/pull/780\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20060/cubejerry-lacm-closure-audit.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20060/artifacts/cubejerry-lacm-closure/audit.md\",\"https://arxiv.org/abs/1004.5544\",\"https://arxiv.org/html/2403.00214\",\"https://academic.oup.com/ptep/article/2018/10/103D01/5145635?login=false\",\"https://link.springer.com/article/10.1140/epja/s10050-026-01862-z\",\"https://arxiv.org/abs/2503.01800\"]",
+    "proof_or_witness": "Exact synthetic control for the necessary tangent-plane test. Let X=\u2202x and Y=\u2202y+kx\u2202z. Their bracket is k\u2202z. At the origin the determinant of X, Y and their bracket must vanish if a surface is tangent to the field. The plane z=0 supplies the positive control at k=0. At k=1 the determinant is 1, so the candidate field admits no tangent surface there. Executed Python replay, expected output [0, 1].\n\n```python\ndef det(a, b, c):\n    return sum(a[i] * (b[(i+1)%3]*c[(i+2)%3] - b[(i+2)%3]*c[(i+1)%3]) for i in range(3))\nout = [det((1,0,0), (0,1,0), (0,0,k)) for k in (0,1)]\nassert out == [0,1]\nprint(out)\n```\n\nScope is an illustrative geometric control. No \u2076\u2078Se generator field was available for an exact nucleus-specific check. [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmp7jjc0epp/work/Progress.txt)",
+    "remaining_obligation": "Obtain or compute the \u2076\u2078Se moving-frame generators in a neighborhood of the triaxial path and test their compatibility and variational residuals. CubeJerry's merged PR #780 already gives an exact four-mode obstruction to instantaneous one-body closure for arbitrary fixed-particle-number states and a repaired three-observable closure in that model. Its correlated witness lies outside the pure HFB manifold, and its closure claim differs from the surface-existence question in \u00a76.5. The Deng\u2013Hani\u2013Ma theorem concerns a classical hard-sphere scaling limit, with different dynamics, states and limiting hypotheses. Repository-wide PR search and the live submission directory were inaccessible, so additional submissions could not be ruled out. [Merged PR #780](https://github.com/Okidoki9903/unsolved-science/pull/780), [Deng\u2013Hani\u2013Ma](https://arxiv.org/abs/2503.01800)",
+    "human_brief": "If a pairing vibration becomes soft near the shape-changing path, a small change in nuclear shape may also change how strongly the nucleons pair up. Near that point, follow the character of the modes as well as their energies. If the two shape modes mix strongly with the pairing vibration, test whether a third collective direction is needed before extending the two-dimensional surface.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T10:43:20.020708+00:00"
+}
