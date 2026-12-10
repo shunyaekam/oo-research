@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "ARXP-30065",
+    "title": "Measurement of Energy Spectrum and Elemental Composition of PeV Cosmic Rays: Open Problems and Prospects",
+    "source": "http://arxiv.org/abs/2202.11618v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Measurement of Energy Spectrum and Elemental Composition of PeV Cosmic Rays: Open Problems and Prospects",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30065] Spec audit (arXiv:2202.11618v1): 2202.11618v1, 'Measurement of Energy Spectrum and Elemental Composition of ...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1706",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30065, Section 7, knee-region item 3 of Giuseppe Di Sciascio\u2019s 2022 review. The item summarizes conflicting measurements. The narrow question extracted here is whether the primary proton spectrum measured at Earth steepens at a few PeV, at an energy compatible with the all-particle knee. A separate part of item 3 concerns the combined proton-plus-helium spectrum. The arXiv record lists only v1 and identifies the journal version as Applied Sciences 12(2), 705. [Original review](https://arxiv.org/html/2202.11618v1) [Version history](https://arxiv.org/abs/2202.11618)",
+    "significance": "A proton break near the all-particle knee identifies a spectral feature that models of Galactic acceleration and escape must explain. Coincidence in energy alone leaves the physical cause undetermined.",
+    "settlement_test": "Use proton-enriched air showers spanning both sides of the break and an all-particle spectrum on a calibrated primary-energy scale. Fit for the existence of a proton steepening and its location, accounting for energy migration, mass contamination, and shower-model uncertainty. The empirical comparison asks whether there is a steepening compatible with the all-particle knee for each tested shower model. The notebook check uses overlap of published marginal statistical bands as a narrower acceptance rule. A formal test of equal break energies would use the uncertainty on their difference, including correlations.",
+    "aliases": "Proton knee, proton spectral steepening, all-particle cosmic-ray knee, light-component knee (p+He, a distinct observable).",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/html/2202.11618v1\",\"https://arxiv.org/abs/2202.11618\",\"https://github.com/Okidoki9903/unsolved-science/pull/1706\",\"https://github.com/Okidoki9903/unsolved-science/pull/1706/files\",\"https://arxiv.org/abs/2403.10010\",\"https://arxiv.org/abs/2505.14447\",\"https://arxiv.org/html/2505.14447v2\",\"https://arxiv.org/abs/2511.05013\",\"https://arxiv.org/html/2511.05013v2\",\"https://arxiv.org/abs/2609.33364\"]",
+    "proof_or_witness": "Credit Zhen Cao and the LHAASO Collaboration with the empirical resolution of the proton subquestion. Their 0.15\u201312 PeV proton analysis reports break energies of 3.3 \u00b1 0.4 \u00b1 0.5, 3.4 \u00b1 0.5 \u00b1 0.7, and 3.3 \u00b1 0.5 \u00b1 0.5 PeV for EPOS-LHC, QGSJETII-04, and SIBYLL, respectively. Their all-particle result is 3.67 \u00b1 0.05 \u00b1 0.15 PeV. The uncertainties are statistical and systematic, in that order. The exact notebook check uses integer hundredths of a PeV: `print([max(362, e-d) <= min(372, e+d) for e,d in [(330,40),(340,50),(330,50),(70,10)]])`. Expected output is `[True, True, True, False]`. I reproduced it in JavaScript after the Python launcher hit a sandbox cache error. The last input is a hypothetical sub-PeV negative control. The witness checks only overlap of marginal statistical bands. This is a measurement result. [Proton analysis, Table 1](https://arxiv.org/html/2505.14447v2) [All-particle measurement](https://arxiv.org/abs/2403.10010)",
+    "remaining_obligation": "The verdict covers the proton subquestion. LHAASO\u2019s later helium analysis derives helium by subtracting proton flux from the combined light flux on a consistent energy scale. The broader questions about the cause of the knee and the origin of the historical cross-array discrepancy remain outside this verdict. Open PR #1706 documents the catalogue specification defect and proposes extracting a concrete question. I found no additional matching report in indexed searches. Direct GitHub queries and the merged submission directory were inaccessible, so closed and merged coverage remains unverified. [Helium analysis](https://arxiv.org/html/2511.05013v2) [Catalogue audit](https://github.com/Okidoki9903/unsolved-science/pull/1706)",
+    "human_brief": "A shortage of protons above the knee could mean their sources produce fewer of them or that they escape the Galaxy faster. Both can bend the spectrum measured at Earth. To distinguish those explanations, look for a matching change in where the particles arrive from, alongside the change in how many arrive. [Original review](https://arxiv.org/html/2202.11618v1) [Later analysis of the proton component](https://arxiv.org/abs/2609.33364)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T01:16:10.129777+00:00"
+}
