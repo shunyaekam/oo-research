@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30072",
+    "title": "A New Paradigm For Scattering Theory of Linear And Nonlinear Waves: Review And Open Problem",
+    "source": "http://arxiv.org/abs/2408.14269v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30072/jakeybakeypants-spec-audit-truncated-scattering-review.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "A New Paradigm For Scattering Theory of Linear And Nonlinear Waves: Review And Open Problem",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30072] Spec audit: truncated scattering-review statement, formalization B1",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/536",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Soffer\u2019s \u00a715.1, Problem 2, \u201cShort-Lived Potential,\u201d asks whether the scattering matrix determines W in V(x,t)=V\u2080(x)+W(x,t), with W(x,t)=0 for |t|>1. I selected the linear Schr\u00f6dinger case with V\u2080=0, n\u22653, and real smooth W compactly supported in space as well as time. For every pair W\u2081,W\u2082 in this class, does equality of the full incoming-to-outgoing scattering operators imply W\u2081=W\u2082? Qiuye Jia\u2019s Theorem 1.2 answers yes. The arXiv record lists only v1 of Soffer\u2019s review, and the journal version retains the same numbered question. [Original review](https://arxiv.org/html/2408.14269v1) [Journal version](https://link.springer.com/article/10.1186/s13662-024-03831-6)",
+    "significance": "The question tests whether incoming and outgoing waves contain enough information to distinguish two transient interactions. The distinction between a perturbation that is short-lived and one that is also spatially localized changes the uniqueness answer.",
+    "settlement_test": "Fix the same background and the same normalization of incoming and outgoing profiles for both potentials. Prove that equality on every incoming state implies equality of the perturbations, or exhibit two distinct admissible perturbations with identical operators. Jia\u2019s theorem meets the affirmative test for the selected class. The phase computation meets the negative test for the literal Schr\u00f6dinger class specified by time support alone.",
+    "aliases": "Short-Lived Potential, inverse scattering for time-dependent potentials, determination of a spacetime-compact Schr\u00f6dinger potential from its scattering map. Jakeybakeypants\u2019s ARXP-30072-B1 is a direct nonlinear scattering proposal and concerns a different question.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/2408.14269\",\"https://arxiv.org/html/2408.14269v1\",\"https://link.springer.com/article/10.1186/s13662-024-03831-6\",\"https://github.com/Okidoki9903/unsolved-science/pull/536\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30072/jakeybakeypants-spec-audit-truncated-scattering-review.json\",\"https://arxiv.org/abs/2606.26581\",\"https://arxiv.org/html/2606.26581v1\",\"https://www.math.purdue.edu/~stefanop/publications/Time_dependent_potentials.pdf#page=16\",\"https://link.springer.com/article/10.1007/s00023-025-01579-7\"]",
+    "proof_or_witness": "For the Schr\u00f6dinger case, take Jia\u2019s common metric to be Euclidean, which is nontrapping and admits the strictly convex function |x|\u00b2. With V\u2080=0, each W\u2c7c satisfies the theorem\u2019s real, smooth, spacetime-compact potential hypothesis. Equality of the scattering maps makes their difference the zero operator, hence compact at the critical regularity in Theorem 1.2. The theorem gives W\u2081=W\u2082. [Qiuye Jia, Theorem 1.2](https://arxiv.org/html/2606.26581v1)\n\nFor the wave equation, Plamen Stefanov\u2019s 1989 Theorem 1.1 gives uniqueness in odd n\u22653 for smooth potentials with common bounded spatial support and polynomial growth in time. When the full scattering operator exists, its kernel after subtraction of the identity supplies Stefanov\u2019s data. With a fixed background, equality of total potentials gives equality of W. Nursultanov, Oksanen and Stefanov later obtained uniqueness and stability from backscattering for sufficiently small smooth potentials with bounded spatial support. [Stefanov, Theorem 1.1](https://www.math.purdue.edu/~stefanop/publications/Time_dependent_potentials.pdf#page=16) [Nursultanov, Oksanen and Stefanov, Theorem 2.1](https://link.springer.com/article/10.1007/s00023-025-01579-7)\n\nExact phase-gauge control for the time-support-only Schr\u00f6dinger reading. Choose a nonzero smooth real bump \u03c7 supported in (\u22121,1), set V\u2080=0, and compare W\u2081=0 with W\u2082(x,t)=\u03c7\u2032(t). If u\u2081 is any free solution, u\u2082=e^(\u2212i\u03c7(t))u\u2081 solves the perturbed equation and equals u\u2081 for |t|\u22651. Thus both scattering operators are exactly the identity. This witness uses a spatially constant perturbation and applies when spatial localization is omitted.",
+    "remaining_obligation": "The verdict covers the stated compact-support Schr\u00f6dinger case and the wave cases under their cited hypotheses. The review leaves the spatial class and background assumptions implicit in Problem 2. A broader Schr\u00f6dinger result with a persistent nonzero background or weaker spatial decay would require a theorem for the corresponding scattering data. GitHub\u2019s repository-wide search was inaccessible, so submission coverage is limited to the supplied merged report and indexed results.",
+    "human_brief": "A pulse that shifts the energy everywhere by the same amount only turns the wave\u2019s overall phase. If that phase returns to its starting value, even perfect before-and-after measurements miss the pulse. For a moving object, the next step is to require the disturbance to vanish far from the object. Jia\u2019s theorem gives uniqueness for the compactly supported Schr\u00f6dinger model. The merged contribution from Jakeybakeypants identified the catalogue\u2019s truncated statement and proposed B1 without proving an inverse-scattering result. [Merged PR #536](https://github.com/Okidoki9903/unsolved-science/pull/536)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T03:42:07.846855+00:00"
+}
