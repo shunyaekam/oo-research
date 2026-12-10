@@ -1,0 +1,33 @@
+{
+  "lead": {
+    "id": "PHYS-20094",
+    "title": "Theoretical descriptions of compound-nuclear reactions: open problems and challenges",
+    "source": "https://doi.org/10.1088/0954-3899/41/9/094003",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Theoretical descriptions of compound-nuclear reactions: open problems and challenges",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 0,
+      "incomplete": false,
+      "recent": []
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Carlson, Escher and Hussein, \u00a74, item 2, ask how the highly excited states created by a direct surrogate reaction damp into an equilibrated compound nucleus. Their two-stage formulation assumes width-fluctuation corrections are neglected. The physical requirement is to bound or account for prompt decay before equilibration. The paper gives no universal quantifier, numerical tolerance, or fixed reaction domain for this item. [Original paper, \u00a74](https://arxiv.org/html/1403.0923)",
+    "significance": "If some doorway states emit particles before equilibrating, the spin-parity population of the surviving compound nucleus can differ from the population initially produced by the surrogate. That changes the weights in the coincidence analysis and can bias the inferred cross section. [Original paper, \u00a74](https://arxiv.org/html/1403.0923)",
+    "settlement_test": "For a specified surrogate reaction, excitation-energy window, ejectile gate, and tolerance \u03b5, test whether the probability of prompt decay before equilibration is at most \u03b5 in every populated spin-parity sector and every prespecified energy bin. A validated upper bound in all sectors and bins settles that bounded claim. One sector and bin with a validated lower bound above \u03b5 defeats it. The reaction domain and \u03b5 are required to turn item 2 into this quantitative test.",
+    "aliases": "Surrogate-reaction doorway damping, compound-nucleus formation probability, pre-equilibrium emission, and non-equilibrium decay. Spin-parity mismatch describes the related difference between the surrogate and desired entrance populations. The journal title uses \u201cand challenges\u201d and the arXiv title uses \u201c& challenges.\u201d The arXiv record lists only v1. [arXiv record](https://arxiv.org/abs/1403.0923)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://arxiv.org/abs/1403.0923\",\"https://arxiv.org/pdf/1403.0923\",\"https://arxiv.org/html/1403.0923\",\"https://link.aps.org/accepted/10.1103/PhysRevLett.121.052501#page=1\",\"https://arxiv.org/html/1812.08887\",\"https://inspirehep.net/files/5ec7ac8596a8c589cb98aafc9b4cdedd#page=5\",\"https://github.com/Okidoki9903/unsolved-science/pulls\"]",
+    "proof_or_witness": "Illustrative two-sector control. Let two doorway spin-parity sectors have equal initial weights and competing constant rates d for damping and p for prompt escape. The probability of damping first is the integral of d exp[\u2212(d+p)t] over t \u2265 0, which equals d/(d+p). Choose (d,p) = (1,0) and (1,1) in arbitrary common units. The total prompt loss is 1/4, and the surviving sector weights are (2/3,1/3) instead of their initial (1/2,1/2). Each damping event can conserve spin and parity while sector-dependent survival changes the population. This is a counterexample to population preservation from conservation alone in the rate model. It has no isotope-specific rate inputs.",
+    "remaining_obligation": "Escher et al. (2018) incorporated calculated surrogate spin-parity populations in their zirconium benchmark and yttrium extraction. Ratkiewicz et al. extended the benchmark evidence to \u2079\u2075Mo(d,p). Escher\u2019s 2025 account uses spin-parity conservation during damping to carry the doorway population into the compound-nucleus calculation. These results establish performance for specific analyses. The remaining source question is how much of each doorway population survives to equilibrate. I found no theorem bounding that fraction across the paper\u2019s reaction scope. Public searches by ID, title, and revision yielded no matching submission, and the filtered closed and merged GitHub listings were inaccessible, so duplicate status remains unverified. [Escher et al.](https://link.aps.org/accepted/10.1103/PhysRevLett.121.052501#page=1), [Ratkiewicz et al.](https://arxiv.org/html/1812.08887), [Escher 2025](https://inspirehep.net/files/5ec7ac8596a8c589cb98aafc9b4cdedd#page=5), [Catalogue pull requests](https://github.com/Okidoki9903/unsolved-science/pulls)",
+    "human_brief": "A nucleus can lose a particle while it is still redistributing the energy deposited by the collision. If one group of states loses particles more readily, the nuclei that survive to equilibrate will have a different mix of spins and parities. That makes an energy window just above a particle-emission threshold a useful place to look for selective losses before relying on agreement in the total capture cross section.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T23:57:39.215891+00:00"
+}
