@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20075",
+    "title": "Error-controllable and well-conditioned mom solutions in computational electromagnetics: ultimate surface integral-equation formulation [open problems in cem]",
+    "source": "https://doi.org/10.1109/map.2013.6781749",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Error-controllable and well-conditioned mom solutions in computational electromagnetics: ultimate surface integral-equation formulation [open problems in cem]",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-10066, PHYS-10073, PHYS-10075, PHYS-10076, PHYS-10078 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3541",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20075 is a paper-level lead. The 2013 abstract by Yl\u00e4-Oijala, Kiminki, Markkanen, and J\u00e4rvenp\u00e4\u00e4 calls for frequency-domain surface integral equation methods that deliver stable, accurate, error-controllable method-of-moments solutions over a wide range of frequencies, materials, geometries, and applications. I could retrieve the abstract and bibliographic record. The full text remained inaccessible, so the original question number, hypotheses, and quantifiers are unverified. [2013 abstract](https://www.researchgate.net/publication/261375772_Error-controllable_and_well-conditioned_mom_solutions_in_computational_electromagnetics_ultimate_surface_integral-equation_formulation_open_problems_in_cem)",
+    "significance": "The lead couples two requirements. The discretized system must stay sufficiently well conditioned to solve, and the computed currents or fields must come with a bound on their physical error. Either property can hold by itself.",
+    "settlement_test": "For a verified numbered question about both properties, first fix the allowed formulation, scatterers, material and frequency ranges, incident fields, discretizations, and norms. A positive result would exhibit a formulation and prove, for every admissible instance and every sufficiently fine admissible discretization, a condition-number bound uniform in each parameter named in the question and a computable bound on error in the stated physical norm. A singular mode or a sequence with unbounded condition numbers would refute a uniform claim for a specified formulation. Refuting an existence claim would require an obstruction covering every formulation allowed by the question. These are proposed tests pending the source wording.",
+    "aliases": "Ultimate surface integral-equation formulation. Open Problems in CEM. Frequency-domain electromagnetic surface integral equations discretized by the method of moments. The same authors' 2014 invited paper, Surface and Volume Integral Equation Methods for Time-Harmonic Solutions of Maxwell's Equations, is a related follow-up. [2014 paper](https://www.jpier.org/ac_api/download.php?id=14070105)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://researchportal.helsinki.fi/en/publications/error-controllable-and-well-conditioned-mom-solutions-in-computat/\",\"https://www.researchgate.net/publication/261375772_Error-controllable_and_well-conditioned_mom_solutions_in_computational_electromagnetics_ultimate_surface_integral-equation_formulation_open_problems_in_cem\",\"https://github.com/Okidoki9903/unsolved-science/pull/3541\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/refs/heads/auto/bundle-1796144970-50/submissions/solutions/PHYS-20075/jakeybakeypants-spec-audit-phys-20075-mom-benchmark-undefined-metric-gami.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/refs/heads/auto/bundle-1796144970-50/submissions/solutions/PHYS-20075/artifacts/jakeybakeypants-spec-audit-phys-20075-mom-benchmark-undefined-metric-gami/verify_phys_20075.py\",\"https://www.jpier.org/ac_api/download.php?id=14070105\",\"https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/mia2.12340\",\"https://biblio.ugent.be/publication/01M3432A8Q1M3PGAVHDKJWGGAW/file/01M3434A1AMDJBDMSZX24CDS2M.pdf\"]",
+    "proof_or_witness": "Exact linear-algebra control for the residual issue identified by Jakeybakeypants in open PR #3541. Take A = diag(1, 1/N), b = (1, 0), and x = (1, 1), for integers N \u2265 1. The exact solution is (1, 0). The relative Euclidean residual of x is 1/N, its relative solution error is 1, and \u03ba\u2082(A) = N. This reproduces the audit's residual-versus-error point in a two-dimensional model. For Maxwell scattering itself, Huynen, Okhmatovski, De Zutter, and Vande Ginste prove Mie equivalence for Galerkin DSA-EFIE on a homogeneous nonmagnetic dielectric sphere. Their spectral analysis gives conditioning bounded under harmonic refinement away from internal resonances, with internal resonances persisting. This addresses the refinement part of the lead for one geometry and formulation. [Catalogue audit](https://github.com/Okidoki9903/unsolved-science/pull/3541), [sphere analysis, Sections IV\u2013VII](https://biblio.ugent.be/publication/01M3432A8Q1M3PGAVHDKJWGGAW/file/01M3434A1AMDJBDMSZX24CDS2M.pdf)",
+    "remaining_obligation": "Recover pages 310\u2013331 of the 2013 article and identify the smallest numbered question with a decisive test. The closed-PR search and main-branch submission directory could not be retrieved, so closed and merged coverage remains incomplete. The accessible audit addresses the catalogue benchmark specification. Establishing a prior resolution requires matching a published theorem to the original question's exact hypotheses and conclusion.",
+    "human_brief": "A sphere gives you an exact answer for checking the computed scattered field. Near an internal resonance, a surface-current pattern can make the numerical equations nearly singular even when the physical scattering problem has a well-defined answer. That makes a frequency sweep around a resonance more informative than a single easy frequency. Check the computed field against the exact sphere solution and track the smallest singular value as you refine.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T14:23:40.234807+00:00"
+}
