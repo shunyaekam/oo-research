@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "ARXP-30073",
+    "title": "KASCADE measurements of energy spectra for elemental groups of cosmic rays: Results and open problems",
+    "source": "http://arxiv.org/abs/astro-ph/0505413v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "KASCADE measurements of energy spectra for elemental groups of cosmic rays: Results and open problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30073] Spec audit (arXiv:astro-ph/0505413v1): astro-ph/0505413v1, 'KASCADE measurements of energy spectra for elemental g...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1717",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30073, proposed Question 1, based on \u00a78.4 and Fig. 21 of Antoni et al. With the original KASCADE event cuts, detector response, and five primary templates (H, He, C, Si, Fe), does there exist one fixed post-LHC high-energy interaction model among QGSJet-II.04, EPOS-LHC, and Sibyll 2.3c, and one common set of nonnegative binned primary spectra, whose forward-folded predictions agree with the full joint distribution of log electron number and log truncated muon number, including the low-electron tail in the high-muon slice where SIBYLL 2.1 had difficulty? The paper numbers \u00a78.4, and Question 1 is this intake\u2019s formulation. [Antoni et al., \u00a7\u00a78.3\u20138.4](https://arxiv.org/pdf/astro-ph/0505413v1)",
+    "significance": "KASCADE infers primary mass from air-shower observables. A model can reproduce the all-particle knee while assigning substantially different fluxes to individual mass groups. Joint agreement, including the tail sensitive to heavy primaries, would test a stronger claim than agreement on the knee. [Antoni et al., \u00a79](https://arxiv.org/pdf/astro-ph/0505413v1)",
+    "settlement_test": "Fix the event selection, reconstructed binning, low-energy interaction model, detector calibration and simulation uncertainty model before fitting. For each of the three candidate models, publish its response matrix R and fit one nonnegative flux vector x over all five groups and energy bins under the count model with mean R x. Use a Poisson-deviance test over the full accepted histogram and a prespecified directional residual test in Fig. 21\u2019s low-electron tail at high truncated muon number. Calibrate both jointly at 5% with simulations that repeat the constrained fit and propagate response uncertainties. One model and fitted spectrum passing both checks on held-out data would meet the proposed empirical criterion. Rejection of the best admissible fit for every model would settle the negative for this finite model set, within the specified uncertainties.",
+    "aliases": "KASCADE elemental-group spectra, five-component mass unfolding, two-dimensional electron\u2013muon shower-size forward folding. The arXiv record lists only v1. The refereed 2005 article is the same work. Apel et al.\u2019s 2008 unfolding update and Kuznetsov et al.\u2019s post-LHC reanalysis are follow-ups. [arXiv version history](https://arxiv.org/abs/astro-ph/0505413v1) [Journal article](https://www.sciencedirect.com/science/article/abs/pii/S0927650505000691)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/astro-ph/0505413v1\",\"https://arxiv.org/pdf/astro-ph/0505413v1\",\"https://www.sciencedirect.com/science/article/abs/pii/S0927650505000691\",\"https://github.com/Okidoki9903/unsolved-science/pull/1717\",\"https://github.com/Okidoki9903/unsolved-science/pull/1717/files\",\"https://arxiv.org/pdf/0812.0322\",\"https://arxiv.org/html/2312.08279\",\"https://arxiv.org/abs/1306.6283\",\"https://arxiv.org/abs/2611.29363\"]",
+    "proof_or_witness": "Published control from W. D. Apel and the KASCADE Collaboration, \u00a73 and Fig. 5. With QGSJet 01 retained, changing the low-energy model from GHEISHA to FLUKA reduced the vertical-sample forward-folded \u03c7\u00b2 per degree of freedom from 2.38 to 1.34. The reported values give a decrease of 1.04, or approximately 43.7% relative to the baseline. This answers the narrower question of whether the low-energy model change improved that fit. Its scope is the published QGSJet comparison on the fitted data. [Apel et al.](https://arxiv.org/pdf/0812.0322)",
+    "remaining_obligation": "Obtain the observed counts and detector-folded response matrices for the original cuts, then run the joint and tail tests. Kuznetsov, Petrov, Plokhikh, and Sotnikov reconstructed the five spectra with the three proposed post-LHC models. Raje Ashiya and Malik checked the conditional mean muon size against proton-to-iron predictions. The consulted papers leave the specified full-histogram and tail test open. Catalogue PR #1717 credits phase-shift-lab with identifying the paper-level specification defect and supplies no test of this subquestion. The broader closed and merged catalogue search could not be verified because the GitHub search and main-branch submission path were inaccessible. [Kuznetsov et al.](https://arxiv.org/html/2312.08279) [Raje Ashiya and Malik](https://arxiv.org/abs/2611.29363) [PR #1717 diff](https://github.com/Okidoki9903/unsolved-science/pull/1717/files)",
+    "human_brief": "A shower with few electrons for its muon count can look like it came from a heavier nucleus. A simulator that produces too few such showers can push the fit toward extra iron. That is why I would check how often the model produces these rare showers before interpreting the inferred iron abundance. [Antoni et al., Fig. 21 and \u00a78.4](https://arxiv.org/pdf/astro-ph/0505413v1)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T04:55:24.468748+00:00"
+}
