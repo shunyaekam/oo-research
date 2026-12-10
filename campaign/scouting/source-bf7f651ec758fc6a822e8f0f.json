@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "ARXP-30071",
+    "title": "Challenges in Truncating the Hierarchy of Time-Dependent Reduced Density Matrices Equations: Open Problems",
+    "source": "http://arxiv.org/abs/1204.4395v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30071/phase-shift-lab-spec-audit-arxp-30071.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Challenges in Truncating the Hierarchy of Time-Dependent Reduced Density Matrices Equations: Open Problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30071] Classify exact fixed-sector fermion RDM closure and compute its optimal prediction error",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3185",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30071] Spec audit (arXiv:1204.4395v1): 1204.4395v1, 'Challenges in Truncating the Hierarchy of Time-Dependent Redu...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1613",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30071 is a paper-level lead. The source gives numbered equations and analyses rather than a numbered list of open questions. I used the following exact subquestion of Eq. (10), with the four-site open-chain Hubbard Hamiltonian of Eq. (29). Fix hopping t=1, on-site U=1/10, and two spin-up and two spin-down electrons. Does there exist a single instantaneous function of the 1- and 2-RDMs that returns the exact initial 2-RDM derivative for every density operator in that spin sector? The answer is no. The only arXiv version is v1. The journal title drops the subtitle \u201cOpen Problems.\u201d [Original paper](https://arxiv.org/pdf/1204.4395v1) \u00b7 [Journal version](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.85.235121)",
+    "significance": "Equation (10) uses a 3-RDM collision term. The witness shows that this term can change the exact derivative even when two physical states agree on all the retained data. A stable approximation can still be valuable. Lackner, B\u0159ezinov\u00e1, Sato, Ishikawa and Burgd\u00f6rfer developed contraction-consistent reconstruction with approximate N-representability enforcement. Donsa and colleagues tested TD2RDM on Hubbard quenches. Pescoller, Eder and B\u0159ezinov\u00e1 developed projective purification that maintains contraction consistency and specified conserved quantities while restoring selected representability conditions. Their results address approximate propagation and its constraints. [Lackner et al.](https://arxiv.org/abs/1411.0495) \u00b7 [Donsa et al.](https://arxiv.org/abs/2303.04576) \u00b7 [Pescoller et al.](https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.7.013211)",
+    "settlement_test": "At the fixed Hamiltonian and initial time, exhibit two positive trace-one states in the stated sector with identical expectation values for every one- and two-body observable and unequal values of Tr(\u03c1 i[H,O]) for a single Hermitian two-body O. This refutes even nonlinear instantaneous rules. An affirmative result would require every two-body derivative observable to lie in the retained observable span on that sector. Setting U=0 is the negative control and must eliminate the split.",
+    "aliases": "BBGKY truncation at second order, instantaneous 2-RDM closure, time-dependent two-particle reduced density matrix theory (TD2RDM), and time-dependent density-matrix theory (TDDM). Contraction consistency and N-representability are related constraints on approximate propagation.",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://arxiv.org/abs/1204.4395v1\",\"https://arxiv.org/pdf/1204.4395v1\",\"https://journals.aps.org/prb/abstract/10.1103/PhysRevB.85.235121\",\"https://github.com/Okidoki9903/unsolved-science/pull/1613\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30071/phase-shift-lab-spec-audit-arxp-30071.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/3185\",\"https://github.com/Okidoki9903/unsolved-science/pull/3185/files\",\"https://arxiv.org/abs/1310.2278\",\"https://arxiv.org/abs/1807.05299\",\"https://arxiv.org/abs/1411.0495\",\"https://arxiv.org/abs/2303.04576\",\"https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.7.013211\"]",
+    "proof_or_witness": "The earlier open submission by NOELOO6 proves that on the full fixed-N sector \u2227\u1d3a\u2102\u1d50, a number-preserving Hamiltonian of body rank at most two gives exact instantaneous k-RDM closure for every mixed state iff k \u2265 min(N,m\u2212N) or H restricts to a scalar plus a one-body operator. Here k=2, N=4, m=8. The Hubbard interaction is genuinely two-body on the full sector, so the prior theorem supplies the obstruction there. The following direct witness also keeps both spin populations fixed. The submission credits \u017dunkovi\u010d for full-Fock hierarchy closure and Bach and Rauch for the observable-space description. [Prior proof](https://github.com/Okidoki9903/unsolved-science/pull/3185/files) \u00b7 [\u017dunkovi\u010d](https://arxiv.org/abs/1310.2278) \u00b7 [Bach and Rauch](https://arxiv.org/abs/1807.05299)\n\nOrder spin-up orbitals before spin-down orbitals. Let L={0,1} and R={2,3} be the two spin-up occupation sets, and let A={0,1}, B={0,2} be spin-down occupation sets. Put \u03c8(d,s)=(|L,d\u27e9+is|R,d\u27e9)/\u221a2. For s=\u00b11, let \u03c1_s be the equal mixture of \u03c8(A,s) and \u03c8(B,\u2212s). The two mixtures have identical diagonal weights. A monomial that connects L to R must replace both spin-up orbitals and hence has the same matrix element for either down configuration. The opposite coherences cancel in all retained expectations. Let O be the Hermitian double hop exchanging L and R with matrix element +1. The hopping contribution to i[H,O] has body rank at most two, so its expectation agrees in the two states. The Hubbard interaction gaps E(R,d)\u2212E(L,d) are \u22122U and 0. Thus the difference of derivatives is \u22122U. The hopping contribution also vanishes individually because its commutator has zero entries within each occupied two-determinant block.\n\nThe notebook check enumerated 64 one-body and 784 two-body monomials in both directions. The shortest replay for the slopes uses the selection rule above and prints `1/10 -1/10 1/10` and `0 0 0`.\n\n```python\nfrom fractions import Fraction as F\nL, R = {0, 1}, {2, 3}\na, b = [len(R & d) - len(L & d) for d in ({0, 1}, {0, 2})]\nfor u in (F(1, 10), F(0)):\n    slope = u * F(a - b, 2)\n    assert (slope != -slope) == bool(u)\n    print(u, slope, -slope)\n```\n\nScope is the instantaneous exact derivative for arbitrary mixed initial states in the specified finite model. [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpcuisai9w/work/Progress.txt)",
+    "remaining_obligation": "Credit phase-shift-lab\u2019s merged PR #1613 for identifying the truncated catalog statement and missing acceptance criterion. Credit the open PR #3185 for the fixed-sector exact-closure theorem, minimax quotient-norm formula and controlled-hop calculation. The separate approximate-propagation direction in Sec. IV would need a specified closure, state class, time interval and accuracy criterion before it could be assessed as a standalone claim. The repository-wide PR query was inaccessible, so submission coverage is bounded to the records located. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1613) \u00b7 [Open submission](https://github.com/Okidoki9903/unsolved-science/pull/3185)",
+    "human_brief": "An up-spin pair picks up a different phase depending on where the down-spin electrons sit. The two-particle data average those phases together and lose the distinction, but the on-site interaction makes it visible immediately. For an approximate closure in this model, I would test a pair coherence conditioned on down-spin occupation before relying on site densities as a benchmark.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T02:30:15.417622+00:00"
+}
