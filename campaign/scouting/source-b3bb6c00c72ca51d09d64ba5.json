@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20021",
+    "title": "Open problems in understanding the nuclear chirality",
+    "source": "https://doi.org/10.1088/0954-3899/37/6/064025",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20021/jakeybakeypants-spec-audit-nuclear-chirality-electromagnetic.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in understanding the nuclear chirality",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20021] Spec audit: boilerplate & nuclear-chirality energy-only loophole",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/831",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20021, Meng and Zhang \u00a73.2, asks for a model-independent electromagnetic selection rule for nuclear chiral bands. Shortlisted subquestion, formulated here from the paper\u2019s high-spin E2 example: for every family of rotationally invariant, parity- and time-reversal-conserving nuclear Hamiltonians with isolated, same-parity chiral doublets at spins I and I\u22122, does the fraction of \u0394I=2 electric-quadrupole strength going to the other band tend to zero for both initial bands in the static-chirality limit? Require aplanar left- and right-handed intrinsic configurations at both spins, vanishing tunneling and cross-handed E2 amplitudes in the limit, band labels fixed by continuation from finite tunneling, and a nonzero limiting total E2 strength to the final doublet. [Meng and Zhang, \u00a73.2](https://arxiv.org/pdf/1002.0907)",
+    "significance": "If the limit follows from nuclear chirality under these hypotheses, suppressed interband E2 strength is a model-independent diagnostic in that regime. The energy spectrum alone can mimic a chiral fingerprint. [Meng and Zhang, \u00a7\u00a73\u20134](https://arxiv.org/pdf/1002.0907) [Merged specification audit](https://github.com/Okidoki9903/unsolved-science/pull/831)",
+    "settlement_test": "For each initial band s, compute B(E2; I_s\u2192(I\u22122)_other) divided by the sum of the strengths to both final bands. Prove this fraction tends to zero for both s in every qualifying family using the physical electric quadrupole tensor, or exhibit one qualifying family and one initial band with a positive limiting fraction. Verify handedness and band continuation independently of the E2 data. A calculation at one finite splitting can motivate a counterexample, but the limit is the decisive test.",
+    "aliases": "Nuclear rotational chirality, nuclear chiral doublet bands, aplanar rotation, electromagnetic fingerprints of chirality, and high-spin interband E2 suppression. The 2010 author preprint is arXiv:1002.0907v1. [Author preprint record](https://arxiv.org/abs/1002.0907)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1002.0907\",\"https://arxiv.org/pdf/1002.0907\",\"https://github.com/Okidoki9903/unsolved-science/pull/831\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20021/jakeybakeypants-spec-audit-nuclear-chirality-electromagnetic.json\",\"https://pubmed.ncbi.nlm.nih.gov/15525069/\",\"https://arxiv.org/pdf/1102.0163\",\"https://arxiv.org/pdf/2006.12062\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.112.202502\",\"https://journals.aps.org/prc/abstract/10.1103/3g4p-ncjn\"]",
+    "proof_or_witness": "The supplied computation notebook guided an exact two-sector control. Let X swap L and R, K conjugate, and H=E\u00b7Id+\u03b5X at each spin, with \u03b5>0 fixing the symmetric and antisymmetric eigenvectors as \u03b5\u21920. Both transition blocks T=diag(z,z*) with z=1 and z=1+i obey XT*X=T and have zero cross-handed entries. In the continued band basis the opposite-band amplitude is (z\u2212z*)/2. Minimal Python replay: `print([abs((z-z.conjugate())/2)**2 for z in (1+0j,1+1j)])` gives `[0.0, 1.0]`. The first input passes the proposed zero test and the second fails it under the same covariance. This establishes the scope of the abstract symmetry argument. The block was assigned algebraically and has no demonstrated realization as a physical nuclear E2 tensor. The check is recorded in Progress.txt.",
+    "remaining_obligation": "Determine whether the physical quadrupole tensor and rotational dynamics enforce the relative phase that the control leaves free. Koike, Starosta and Hamamoto derived selection rules in the ideal particle\u2013rotor case cited by \u00a73.2. Hamamoto\u2019s later derivation gives B(E2)=0 for equal A labels under the extra unitary symmetry A and a collective core E2 operator. That derivation uses a special shape and valence configuration. Wang et al. derive rules for an ideal reflection-asymmetric chirality\u2013parity quartet. Lieder et al. resolve the \u00b9\u2070\u2076Ag band assignment, and Sensharma et al. report \u00b9\u00b3\u2075Pr data and rotor calculations. These results cover narrower hypotheses or different observables. The original text was read through the author preprint because the publisher DOI endpoint was inaccessible. GitHub\u2019s broader PR search was inaccessible, so submission coverage is bounded. [Koike et al.](https://pubmed.ncbi.nlm.nih.gov/15525069/) [Hamamoto](https://arxiv.org/pdf/1102.0163) [Wang et al.](https://arxiv.org/pdf/2006.12062) [Lieder et al.](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.112.202502) [Sensharma et al.](https://journals.aps.org/prc/abstract/10.1103/3g4p-ncjn)",
+    "human_brief": "A weak transition between the bands can come from cancellation: the left- and right-handed shapes can each contribute a sizable amplitude, yet the two contributions cancel when combined. That makes their relative phase the next thing to calculate. Hold the rotation aplanar while varying the core away from the special symmetric shape, and check whether cancellation survives as tunneling weakens. Jakeybakeypants\u2019s merged PR #831 already showed why a flat energy staggering parameter is insufficient. The calculation here tests a different step, the electromagnetic cancellation, in an illustrative model. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/831) [Hamamoto\u2019s model](https://arxiv.org/pdf/1102.0163)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T07:37:18.189928+00:00"
+}
