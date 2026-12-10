@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "ARXP-30063",
+    "title": "A modified star formation law as a solution to open problems in galaxy evolution",
+    "source": "http://arxiv.org/abs/1107.4419v2",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30063/0jz-spec-audit-star-formation-solution-paper.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "A modified star formation law as a solution to open problems in galaxy evolution",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 8 untouched catalog entries already solved in their own source papers",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2405",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30063] dead end: empirical modelling claim, no exact target",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/441",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30063 reproduces the title of Wang, Weinmann and Neistein\u2019s 2012 paper. Intake question 1, formulated from \u00a7\u00a72.2\u20132.4 and 3.3: With the fiducial cooling and supernova feedback prescriptions fixed, does either published modified star-formation prescription, Model 2 or Model 3, improve the low-mass stellar mass function and bring the z = 0 cold-gas mass function into agreement with observations? The quantifier is existential over those two fixed prescriptions on the Millennium-II merger trees. The paper gives no formal acceptance threshold for observational agreement. [Original paper](https://arxiv.org/pdf/1107.4419v2)",
+    "significance": "A model can improve the predicted abundance of low-mass galaxies while leaving too much gas in them. The two measurements together test whether changing the star-formation law is sufficient with cooling and feedback held fixed.",
+    "settlement_test": "For the published comparison, inspect both fixed model curves against fiducial Model 1 and the observational reference in Fig. 6. Both worsen the cold-gas excess. For a quantitative replication, fix the stellar and gas datasets, sample definitions, mass bins, gas conversion and uncertainty model in advance. Require at least one of the two prescriptions to improve the stellar mass-function score over Model 1 and pass a prespecified cold-gas goodness-of-fit threshold. Reject the finite claim if both fail either requirement.",
+    "aliases": "Modified Kennicutt\u2013Schmidt prescription, threshold-free halo-mass-dependent star formation, and delayed low-mass galaxy assembly. The last term describes the broader empirical problem and also covers models with different gas-return prescriptions. ArXiv v1 was superseded by v2, and the paper appeared in MNRAS 421, 3450. [v1](https://arxiv.org/abs/1107.4419v1) [v2](https://arxiv.org/abs/1107.4419v2) [Journal copy](https://academic.oup.com/mnras/article-pdf/421/4/3450/3831379/mnras0421-3450.pdf#page=1)",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://arxiv.org/abs/1107.4419v1\",\"https://arxiv.org/abs/1107.4419v2\",\"https://arxiv.org/pdf/1107.4419v2\",\"https://academic.oup.com/mnras/article-pdf/421/4/3450/3831379/mnras0421-3450.pdf#page=1\",\"https://github.com/Okidoki9903/unsolved-science/pull/2405\",\"https://github.com/Okidoki9903/unsolved-science/pull/441\",\"https://github.com/Okidoki9903/unsolved-science/pull/441/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30063/0jz-spec-audit-star-formation-solution-paper.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/graveyard/ARXP-30063/jakeybakeypants-dead-end-sf-law-empirical-no-exact-target.json\",\"https://arxiv.org/pdf/1410.0365\",\"https://arxiv.org/pdf/2003.05944\"]",
+    "proof_or_witness": "Wang, Weinmann and Neistein report the empirical counterexample to sufficiency in \u00a73.3 and Fig. 6. On Millennium-II at z = 0, Models 2 and 3 both increase the amplitude of the cold-gas mass function relative to Model 1, which already exceeds the HIPASS-derived reference for H I + H\u2082 + helium. As an exact control on the prescription, Eq. (8), shared by Models 2 and 3 in quiescent mode, gives an efficiency ratio of 10^\u22121.84 between halo masses 10^10 and 10^11 h\u207b\u00b9 solar masses. Substituting M\u2081\u2082 = 0.01 and 0.1 gives exponents \u22123.08 and \u22121.24, with the common normalization cancelling. This is a check of the formula at fixed cold-gas mass. [Original paper](https://arxiv.org/pdf/1107.4419v2)",
+    "remaining_obligation": "Credit Jakeybakeypants\u2019s merged #441 for identifying the absence of an exact target and 0jz\u2019s merged #2405 for identifying the missing quantitative benchmark. A distinct empirical follow-up would need an explicit family of allowed prescriptions and a joint acceptance rule. Henriques et al. (2015) delayed dwarf assembly by changing the return of ejected gas. Henriques et al. (2020) jointly fit stellar and local H I mass functions with a recalibrated multiphase model. These results use different gas physics, and the latter fits H I directly rather than the original total cold-gas observable. Neither supplies a theorem for the fixed Model 2 or Model 3 comparison. [#441](https://github.com/Okidoki9903/unsolved-science/pull/441) [#2405](https://github.com/Okidoki9903/unsolved-science/pull/2405) [Henriques et al. 2015](https://arxiv.org/pdf/1410.0365) [Henriques et al. 2020](https://arxiv.org/pdf/2003.05944)",
+    "human_brief": "If gas keeps arriving while a galaxy turns less of it into stars, the unused gas can pile up. That makes gas measurements the next check. Measuring atomic and molecular gas separately helps tell whether the model keeps too much gas or puts too much of it in the wrong form.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T01:02:53.468611+00:00"
+}
