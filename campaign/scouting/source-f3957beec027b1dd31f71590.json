@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-20070",
+    "title": "An open problem on supernonlinear waves in a two-component Maxwellian plasma",
+    "source": "https://doi.org/10.1140/epjp/s13360-020-00816-8",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "An open problem on supernonlinear waves in a two-component Maxwellian plasma",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-10066, PHYS-10073, PHYS-10075, PHYS-10076, PHYS-10078 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3541",
+          "state": "open"
+        },
+        {
+          "title": "Add 6 code-backed spec audits (CS-10024, MATH-10001, MATH-10329, HLTH-20070, LIFE-20040, PHYS-20766)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2438",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20070, intake question 1 (number assigned here): Does there exist an admissible Mach number and a traveling supernonlinear wave in the two-component electron\u2013ion model with Maxwell-distributed electrons studied by Asit Saha, Prasanta Chatterjee and Santo Banerjee? One such wave refutes the historical assertion that every Maxwellian plasma supporting these waves must have at least three components. The original abstract states the existence question and the potential-energy criterion. The full text was inaccessible, so the ion closure, admissible Mach interval and any original question or theorem number could not be verified. [Original abstract reproduced in the citation record](https://www.researchgate.net/publication/354056860_Bifurcation_analysis_of_supernonlinear_waves_in_an_electron-positron-ion-dusty_plasma_having_nonthermal_distribution_of_electron_and_positron)",
+    "significance": "The existence question tests whether a third plasma component is necessary to produce the two potential wells associated with a supernonlinear traveling wave.",
+    "settlement_test": "For existence, give one admissible Mach number in the original model and verify that its traveling-wave potential has two strict minima separated by a strict maximum, all on the physical branch. Exhibit a bounded periodic energy contour enclosing both centers and the intervening saddle. A nonexistence result would have to rule out such a contour at every admissible Mach number.",
+    "aliases": "Supernonlinear waves (SNWs), super-nonlinear waves and superperiodic ion-acoustic waves for the periodic case. Supersoliton and supersolitary wave are related search terms for localized profiles.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://doi.org/10.1140/epjp/s13360-020-00816-8\",\"https://jksus.org/supernonlinear-wave-associated-analytical-solitons-and-sensitivity-analysis-in-a-two-component-maxwellian-plasma/\",\"https://github.com/Okidoki9903/unsolved-science/pull/3541\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796144970-50/submissions/solutions/PHYS-20070/jakeybakeypants-spec-audit-phys-20070-exact-screening-false-certificate.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/2438\"]",
+    "proof_or_witness": "The 2020 paper itself reports existence in the two-component electron\u2013ion model, a Mach-number range and analytical supernonlinear periodic profiles. Riaz, Jhangeer, Atangana, Awrejcewicz and Munawar explicitly take up Saha et al.\u2019s model in 2022 and report additional traveling-wave profiles from an auxiliary-equation method. The existence credit goes to Saha, Chatterjee and Banerjee. [Original abstract](https://www.researchgate.net/publication/354056860_Bifurcation_analysis_of_supernonlinear_waves_in_an_electron-positron-ion-dusty_plasma_having_nonthermal_distribution_of_electron_and_positron) [2022 follow-up](https://jksus.org/supernonlinear-wave-associated-analytical-solitons-and-sensitivity-analysis-in-a-two-component-maxwellian-plasma/)\n\nExact control, credited to Jakeybakeypants in open PR #3541. For the stationary response \u03c1(\u03c6)=exp(\u2212a\u03c6)\u2212exp(b\u03c6), the pairs (a,b)=(1,3) and (2,2) both give \u03c1(0)=0 and \u03c1\u2032(0)=\u22124. Direct differentiation gives \u03c1\u2033(0)=\u22128 and 0, respectively. Substitution at \u03c6=log 2 gives \u221215/2 and \u221215/4. This witness establishes that neutrality and linear screening fail to determine the finite-amplitude response in that stationary model. The closed PR #2438 concerns HLTH-20070, a sparse-view CT audit. [Open PR audit](https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796144970-50/submissions/solutions/PHYS-20070/jakeybakeypants-spec-audit-phys-20070-exact-screening-false-certificate.json) [Closed PR #2438](https://github.com/Okidoki9903/unsolved-science/pull/2438)",
+    "remaining_obligation": "The paper-level existence claim has a published answer. Full-text access is still needed to replay a specific Mach-number example against the original equations and verify any numbered subquestion. The merged-submission directory could not be inspected, so coverage of merged reports remains incomplete.",
+    "human_brief": "Two plasmas can screen a tiny electric disturbance in exactly the same way and respond differently to a large one. To check the published wave, inspect the full potential-energy curve and see whether the wave\u2019s trajectory can pass over the hill between the two wells and still turn back on both sides.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T13:10:39.791080+00:00"
+}
