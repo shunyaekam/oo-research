@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20010",
+    "title": "DOUBLY-SPECIAL RELATIVITY: FIRST RESULTS AND KEY OPEN PROBLEMS",
+    "source": "https://doi.org/10.1142/s021827180200302x",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20010/jakeybakeypants-spec-audit-dsr-coordinate-soccer-ball.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "DOUBLY-SPECIAL RELATIVITY: FIRST RESULTS AND KEY OPEN PROBLEMS",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20010] Spec audit: DSR coordinate-redefinition & soccer-ball loopholes",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/731",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20010, \u00a77.3 of Giovanni Amelino-Camelia\u2019s 2002 paper, asks \u201cWhich spacetimes are compatible with the DSR framework?\u201d The narrow question selected here is whether there exists an interacting spacetime model for the paper\u2019s \u03ba-Minkowski candidate, with observer-independent scales c and \u03ba, covariant momentum conservation and mass shells, and the ordinary special-relativistic limit as \u03ba tends to infinity. The existence claim needs one model. Within that model, covariance must hold for every allowed ordered vertex and inertial transformation on its domain. The paper presents v = dE/dp as an optional assumption. [Original paper, \u00a77.3](https://arxiv.org/pdf/gr-qc/0210063)",
+    "significance": "A nonlinear one-particle boost leaves open whether different inertial observers agree that a collision conserves energy and momentum. The interaction law supplies that test and gives the spacetime description physical content.",
+    "settlement_test": "Exhibit a spacetime or phase-space action for interacting particles, prove that boosts preserve its mass shells, vertex conservation laws and boundary equations, and recover ordinary relativistic kinematics as \u03ba tends to infinity. For the chosen ordered binary law, a decisive identity is \u039b(\u03be,p \u2295 q) = \u039b(\u03be,p) \u2295 \u039b(\u03be \u25c1 p,q) throughout the common domain. One admissible failure refutes a proposed transformation rule. [Gubitosi and Mercati, \u00a7\u00a75\u20137](https://arxiv.org/pdf/1106.5710)",
+    "aliases": "Doubly special relativity and deformed special relativity are both called DSR. The specific construction is indexed under \u03ba-Minkowski spacetime, \u03ba-Poincar\u00e9 in the bicrossproduct basis, and relative locality. Kowalski-Glikman and Nowak\u2019s 2003 paper describes the related de Sitter momentum-space formulation. Amelino-Camelia\u2019s 2010 follow-up explains why a nonlinear change of generators must account for the coproduct as well as the one-particle algebra. [De Sitter momentum space](https://arxiv.org/abs/hep-th/0304101) \u00b7 [2010 follow-up](https://www.mdpi.com/2073-8994/2/1/230)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/pdf/gr-qc/0210063\",\"https://github.com/Okidoki9903/unsolved-science/pull/731\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20010/jakeybakeypants-spec-audit-dsr-coordinate-soccer-ball.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20010/artifacts/jakeybakeypants-audit-phys-20010.py\",\"https://arxiv.org/abs/hep-th/0203040\",\"https://arxiv.org/abs/hep-th/0304101\",\"https://www.mdpi.com/2073-8994/2/1/230\",\"https://arxiv.org/abs/1003.3942\",\"https://arxiv.org/abs/1101.0931\",\"https://arxiv.org/pdf/1106.5710\",\"https://arxiv.org/pdf/1104.2019\",\"https://arxiv.org/pdf/gr-qc/0205067\"]",
+    "proof_or_witness": "Giulia Gubitosi and Flavio Mercati establish the restricted existence result in Relative Locality in \u03ba-Poincar\u00e9, arXiv:1106.5710v2. The translation coproduct realizes the ordered composition in \u00a77.3 Eq. (22), with \u03bb = \u22121/\u03ba in their convention. Their Eq. (52) proves binary boost covariance with momentum-dependent rapidity, Eq. (54) gives mass-shell preservation, and \u00a7\u00a76\u20137 extend the construction to the interacting equations and to 3+1 dimensions. Their construction uses point particles with relatively local vertices. [Published construction](https://arxiv.org/pdf/1106.5710)\n\nExact notebook replay in the collinear infinitesimal sector. Write (z,x) = (exp(\u2212E/\u03ba), p/\u03ba), so the ordered product is (zw,x+zy). The derivative of the product must agree with the boost of the total when the second input\u2019s boost is scaled by z. Scaling by 1 is the negative control.\n\n```python\nfrom fractions import Fraction as F\n(z,x),(w,y) = (F(3,4),F(1,8)), (F(1,2),F(1,4))\ndef B(z,x):\n    return -z*x, (1-z*z-x*x)/2\na,b = B(z,x)\nc,d = B(w,y)\ndef D(s):\n    return a*w+z*s*c, b+a*y+z*s*d\nassert D(z) == B(z*w,x+z*y) and D(1) != D(z)\nprint(D(z), D(1))\n```\n\nObserved output as rational pairs was (\u221215/128, 195/512) and (\u22129/64, 57/128). This reproduces one published-model check. The general result rests on the paper\u2019s proof. Inputs and results are recorded in Progress.txt.",
+    "remaining_obligation": "The verdict covers the existence subquestion selected from \u00a77.3. It leaves a classification of compatible spacetimes and the macroscopic-body question in \u00a77.1 outside its scope. The supplied closed PR #731 was merged. Jakeybakeypants reproduced the DSR2 one-particle coordinate equivalence, illustrated the failure of applying microscopic scaling directly to a macroscopic total, and proposed a separate numerical benchmark. That audit used a different composition question from the vertex covariance test here. The live catalogue directory and PR search could not be independently enumerated, so additional submissions remain unverified. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/731) \u00b7 [Separate macroscopic analysis](https://arxiv.org/pdf/1104.2019)",
+    "human_brief": "If two particles collide, start by asking whether a moving observer still sees the same momentum balance. In this model, the first particle\u2019s momentum changes how that observer must transform the second particle\u2019s momentum. Applying the same boost parameter to both particles makes the balance fail even in the simple example above.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T07:11:25.752217+00:00"
+}
