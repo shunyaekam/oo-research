@@ -1,0 +1,51 @@
+{
+  "lead": {
+    "id": "PHYS-20007",
+    "title": "Temperature in non-equilibrium states: a review of open problems and current proposals",
+    "source": "https://doi.org/10.1088/0034-4885/66/11/r03",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20007/jakeybakeypants-spec-audit-nonequilibrium-temperature-nonuniqueness.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Temperature in non-equilibrium states: a review of open problems and current proposals",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 3,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20007] Construct an equilibrium-looking probe with hidden heat flow",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2799",
+          "state": "open"
+        },
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (HUM-20007..PHYS-21380)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1065",
+          "state": "closed"
+        },
+        {
+          "title": "[PHYS-20007] Spec audit: survey boilerplate & NESS temperature non-uniqueness",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/695",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20007, Casas-V\u00e1zquez and Jou (2003), \u00a74.1.1, \u201cThe zeroth law,\u201d pp. 1960\u20131961. The review asks whether the zeroth law extends to nonequilibrium steady states and explicitly rejects the unrestricted implication. In operational terms, the claim tested here is that for every pair of steady systems A and B, every thermometer P that gives the same zero-net-heat reading on each, and every admissible heat-only contact C between them, the steady mean heat current through C is zero. The authors also discuss a restricted version in which the thermometer and the mutual contact couple to the same degrees of freedom. [Original review, \u00a74.1.1](https://www.physik.uni-augsburg.de/theo1/hanggi/Casas.pdf#page=24)",
+    "significance": "An equal reading identifies what a particular thermometer balances. A different contact can select a channel through which heat still flows. Specifying the thermometer and the contact is therefore part of specifying a zeroth-law claim.",
+    "settlement_test": "One pair of maintained steady states, one common thermometer with exactly equal zero-current readings, and one energy-conserving contact with a provably nonzero steady heat current refute the universal implication. A positive result for a restricted contact class would require a proof for every pair of states and every contact in that class, with the probe and contact couplings specified.",
+    "aliases": "Nonequilibrium zeroth law, operational temperature, contact temperature, zero-heat-current thermometry. Related measurement terms include effective temperature, fluctuation\u2013dissipation temperature, and floating thermoelectric probe. The authors\u2019 2008 follow-up revisits the broader temperature question from extended irreversible thermodynamics, fluctuation theory, and statistical mechanics. [Casas-V\u00e1zquez and Jou (2008)](https://riviste.unime.it/index.php/AAPP/it/article/view/C1S0801006)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://www.physik.uni-augsburg.de/theo1/hanggi/Casas.pdf#page=24\",\"https://riviste.unime.it/index.php/AAPP/it/article/view/C1S0801006\",\"https://github.com/Okidoki9903/unsolved-science/pull/695\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/PHYS-20007/jakeybakeypants-spec-audit-nonequilibrium-temperature-nonuniqueness.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/1065/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/2799/files\",\"https://arxiv.org/pdf/1104.1539\",\"https://arxiv.org/html/1603.00096\"]",
+    "proof_or_witness": "Casas-V\u00e1zquez and Jou give the prior counterexample mechanism using matter and radiation. An exact finite-state control makes the heat-current test replayable. Let A and B each contain two unit-gap bits. On each bit, independent thermal flips have rates up = p and down = 1\u2212p, with reservoir occupations (1/5, 3/7) for A and (1/4, 8/21) for B. All four occupations give positive temperatures under \u03b2 = log((1\u2212p)/p), with k_B = 1. A unit-gap thermometer bit is thermalized at the trial occupation q and exchanges excitations symmetrically with both bits of the measured system, each at rate \u03b5 > 0. If x_i and x_P are stationary occupations, the sample equations give x_i = (p_i+\u03b5x_P)/(1+\u03b5). Zero total sample-to-probe current requires x_P = (p_1+p_2)/2, and the probe balance then requires q = x_P. Both systems therefore read q = 11/35. Remove the thermometer and join only the first bits by symmetric excitation swaps at rate \u03b3 > 0. Their occupation difference obeys d(x_B\u2212x_A)/dt = 1/20\u2212(1+2\u03b3)(x_B\u2212x_A), so the steady heat current from B to A is \u03b3/[20(1+2\u03b3)] > 0. This control tests a thermometer that sums two channels and a contact that selects one. [Original review, \u00a74.1.1](https://www.physik.uni-augsburg.de/theo1/hanggi/Casas.pdf#page=24)",
+    "remaining_obligation": "The paper-level catalogue entry still needs a separately specified claim to support a shortlist. Shastry and Stafford\u2019s Theorem 2 settles uniqueness when a reading exists for a fixed weak thermoelectric coupling with transmission at more than one energy, by strict monotonicity of heat current along the zero-particle-current contour. Those hypotheses identify a specific electron exchange channel and a simultaneous zero-charge and zero-heat protocol. The theorem establishes uniqueness within that protocol. Merged PR #695 by Jakeybakeypants gives a harmonic active-particle control with different operational temperatures on one state and proposes a benchmark. The changed files in merged PR #1065 cover other entries. Open PR #2799 by siddsg7 gives an exact two-state example of identical unmarked probe laws under prescribed positive-gap protocols with adaptive rate prefactors, alongside nonzero reservoir heat currents. Fogedby and Imparato had already shown a related continuous-state effect for a harmonic oscillator driven by two baths. Those hidden-current results concern what a probe trajectory reveals about reservoir currents. The \u00a74.1.1 test here concerns heat flow when two systems with equal readings are put in contact. [Shastry and Stafford, Theorem 2](https://arxiv.org/html/1603.00096#S4.SS2), [merged PR #695](https://github.com/Okidoki9903/unsolved-science/pull/695), [merged PR #1065](https://github.com/Okidoki9903/unsolved-science/pull/1065/files), [open PR #2799](https://github.com/Okidoki9903/unsolved-science/pull/2799/files), [Fogedby and Imparato](https://arxiv.org/pdf/1104.1539)",
+    "human_brief": "A thermometer can receive heat through one channel and lose the same amount through another, so its reading stays steady. If the actual contact opens only one of those channels, heat can flow between systems that gave the same reading. The next measurement would use a thermometer that exchanges energy through the same channel as the intended contact.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T06:46:05.586735+00:00"
+}
