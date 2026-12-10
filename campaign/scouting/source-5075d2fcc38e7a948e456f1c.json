@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "ARXP-30070",
+    "title": "Symmetric functions in superspace: a compendium of results and open problems (including a SageMath worksheet)",
+    "source": "http://arxiv.org/abs/1903.07777v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30070/phase-shift-lab-spec-audit-arxp-30070.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Symmetric functions in superspace: a compendium of results and open problems (including a SageMath worksheet)",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30070] Solution: Complete Unconditional Resolution of the Second Duality Conjecture for Macdonald Superpolynomials (Exact Sign-Corrected Theorem & Structural Factorization)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2855",
+          "state": "open"
+        },
+        {
+          "title": "[ARXP-30070] Spec audit (arXiv:1903.07777v1): 1903.07777v1, 'Symmetric functions in superspace: a compendium of results a...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1612",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30070, Conjecture 4.1, equation (4.57) of arXiv:1903.07777v1. For every superpartition \u039b of every bidegree (n|m), over the rational-function field Q(q,t) with q,t indeterminate, the printed identity asserts \u03c1\u0302_{q,t}(P_\u039b(q,t)) = t^{|(\u039b\u2032)^a|} Q_{\u039b\u2032}(t,q). Here \u039b\u2032 is diagram conjugation, (\u039b\u2032)^a is its fermionic part, \u03c1\u0302 is the power-sum automorphism in (4.56), and Q uses the signed dual normalization in (4.53)\u2013(4.54). The arXiv record lists v1 as the sole revision. [Original compendium](https://arxiv.org/pdf/1903.07777v1)",
+    "significance": "The missing factor changes the identity in every fermionic sector with m \u2261 2 or 3 modulo 4. The merged phase-shift-lab audit #1612 identified the catalogue entry as a paper-level specification problem. The open s66lem submission #2855 addresses Conjecture 4.1 itself and gives both the counterexample and a proof of the corrected identity. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1612), [Second-duality submission](https://github.com/Okidoki9903/unsolved-science/pull/2855)",
+    "settlement_test": "Compare both sides in the ordered super-power-sum basis over Q(q,t). One nonzero coefficient of their difference refutes the printed universal assertion. A proof of the corrected identity must establish for every \u039b that the coefficient of Q_{\u039b\u2032}(t,q) is (\u22121)^{m(m\u22121)/2} t^{|(\u039b\u2032)^a|} and that every other Q-basis coefficient vanishes.",
+    "aliases": "Conjecture 4.1, second duality, equation (4.57), seconde dualit\u00e9, Macdonald superpolynomial duality under \u03c1\u0302. The compendium attributes the conjecture to Olivier Blondeau-Fournier\u2019s thesis. The same paper calls Conjecture 4.2 symmetry. Concha and Lapointe\u2019s Theorem 7 settles 4.2 through its negative evaluation u\u207b on the bisymmetric polynomial obtained by extracting the \u03b8\u2081\u22ef\u03b8\u2098 coefficient and dividing by the Vandermonde. Their evaluation points match (4.65) after inverting the sorting permutation, and both normalizations divide by the evaluation at (\u03b4\u2098; \u2205). This covers the original same-bidegree pairs of length at most N. [Concha and Lapointe, Theorem 7](https://arxiv.org/pdf/2307.02385)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/1903.07777\", \"https://arxiv.org/abs/1903.07777v1\", \"https://arxiv.org/pdf/1903.07777v1\", \"https://github.com/Okidoki9903/unsolved-science/pull/1612\", \"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30070/phase-shift-lab-spec-audit-arxp-30070.json\", \"https://github.com/Okidoki9903/unsolved-science/pull/2855\", \"https://github.com/Okidoki9903/unsolved-science/pull/2855/files\", \"https://raw.githubusercontent.com/s66lem/unsolved-science/s66lem/arxp-30070-macdonald-superpolynomials-second-d/submissions/solutions/ARXP-30070/artifacts/s66lem-macdonald-superpolynomials-second-duality-theorem/SOLUTION.md\", \"https://fr.scribd.com/document/848140623/Olivier-Blondeau-Fournier-Les-polynomes-de-Macdonald-dans-le-superespace-et-le-modele-Ruijsenaars-Schneider-supersymetrique-PhD-thesis-Universite\", \"https://arxiv.org/pdf/1808.04941\", \"https://arxiv.org/pdf/2307.02385\", \"https://arxiv.org/abs/2501.14714\"]",
+    "proof_or_witness": "Replay of the witness in #2855. Take \u039b = (1,0; \u2205), the sole superpartition of bidegree (1|2). It is self-conjugate and P_\u039b = p\u0303\u2081p\u0303\u2080 by monic triangularity. Its squared pairing at (t,q) is \u2212t by (4.1), so t Q_\u039b(t,q) = P_\u039b by (4.54). Equation (4.56) gives \u03c1\u0302(p\u0303\u2080) = p\u0303\u2080 and \u03c1\u0302(p\u0303\u2081) = \u2212p\u0303\u2081 + (1\u2212q)p\u0303\u2080p\u2081. Since p\u0303\u2080\u00b2 = 0, the left side is \u2212P_\u039b and the printed right side is +P_\u039b. At N = 2 the difference is \u22122\u03b8\u2081\u03b8\u2082(x\u2081\u2212x\u2082), which is nonzero. This single symbolic witness refutes the universal printed claim. The all-degree correction is Theorem 1 of s66lem\u2019s submission. Its proof factors \u03c1\u0302 through the adjoint of fermionic scaling and first duality, uses parameter inversion and orthogonality to eliminate off-diagonal coefficients, then reads the remaining coefficient from the elementary and dual monomial bases. Gonz\u00e1lez and Lapointe\u2019s Theorem 5 concerns the first duality operator \u03a9, whose odd-generator action differs from that of \u03c1\u0302. [Witness and corrected theorem](https://raw.githubusercontent.com/s66lem/unsolved-science/s66lem/arxp-30070-macdonald-superpolynomials-second-d/submissions/solutions/ARXP-30070/artifacts/s66lem-macdonald-superpolynomials-second-duality-theorem/SOLUTION.md), [Gonz\u00e1lez and Lapointe](https://arxiv.org/pdf/1808.04941)",
+    "remaining_obligation": "The printed Conjecture 4.1 is settled by exact refutation. The corrected all-degree theorem is credited to the open submission. This intake replayed the symbolic witness and did not run the submission\u2019s Python or Lean artifacts. Other numbered questions in the compendium require their own intake decisions.",
+    "human_brief": "Swapping two fermionic factors flips the sign, so the first place to test a suspected sign error is the smallest case with two such factors. Here that test fits in two variables and exposes the error before any large computation.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T01:29:32.654147+00:00"
+}
