@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30059",
+    "title": "Enabling and Emerging Technologies for Social Distancing: A Comprehensive Survey and Open Problems",
+    "source": "http://arxiv.org/abs/2005.02816v2",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30059/phase-shift-lab-spec-audit-arxp-30059.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Enabling and Emerging Technologies for Social Distancing: A Comprehensive Survey and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30059] Spec audit: 2005.02816v2, 'Enabling and Emerging Technologies for Social Distancing: A... (arXiv:2005.02816v2)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1602",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30059, arXiv v2 \u00a7V-B.2, Medical/Health Appointment Scheduling. Nguyen et al. ask for scheduling techniques that minimize or control the number of patients simultaneously coming to hospitals while maintaining a reasonable level of service. The same question appears in IEEE Access Part II \u00a7III-B.2. The survey leaves the clinic model, occupancy limit, and uncertainty criterion unspecified. [arXiv v2 full text](https://arxiv.org/html/2005.02816v2) \u00b7 [IEEE Access Part II](https://pmc.ncbi.nlm.nih.gov/articles/PMC8545305/)",
+    "significance": "A schedule can spread out appointment starts and still crowd a shared waiting room. Measuring simultaneous occupancy makes it possible to test whether a schedule preserves access while meeting a space limit.",
+    "settlement_test": "For the engineering question as written, an existential witness suffices within a stated scope. Fix a clinic, patient case mix, provider constraints, permissible remote visits, and waiting-area capacity C(t). Produce a feasible schedule that meets the service target and verify its occupancy against C(t) at every modeled time under a declared deterministic or statistical criterion. A stronger question would quantify over every instance in a specified class and require a proof or counterexample for a guarantee such as Pr[there exists a time t with occupancy above C(t)] \u2264 \u03b5.",
+    "aliases": "Medical/Health Appointment Scheduling, outpatient clinic scheduling with limited waiting area capacity, and outpatient appointment blueprint optimization. ArXiv v1 omits \u201cand Open Problems\u201d from the title. V2 is the latest arXiv revision listed. The IEEE Access publication splits the survey into Part I, Fundamentals and Enabling Technologies, and Part II, Emerging Technologies and Open Issues. [ArXiv v1](https://arxiv.org/abs/2005.02816v1) \u00b7 [ArXiv v2 record](https://arxiv.org/abs/2005.02816v2) \u00b7 [IEEE Access Part I](https://orbilu.uni.lu/handle/10993/45096) \u00b7 [IEEE Access Part II](https://pmc.ncbi.nlm.nih.gov/articles/PMC8545305/)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/2005.02816v1\",\"https://arxiv.org/abs/2005.02816v2\",\"https://arxiv.org/html/2005.02816v2\",\"https://arxiv.org/pdf/2005.02816\",\"https://orbilu.uni.lu/handle/10993/45096\",\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8545305/\",\"https://github.com/Okidoki9903/unsolved-science/pull/1602\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30059/phase-shift-lab-spec-audit-arxp-30059.json\",\"https://research.utwente.nl/en/publications/outpatient-clinic-scheduling-with-limited-waiting-area-capacity/\",\"https://ris.utwente.nl/ws/portalfiles/portal/277144737/Otten2021outpatient.pdf#page=19\",\"https://www.mdpi.com/2227-7390/14/16/3021\"]",
+    "proof_or_witness": "Prior result for the outpatient waiting-area case. Maarten Otten, Sander Dijkstra, Gr\u00e9anne Leeftink, Bas Kamphorst, Angelique Olde Meierink, Anouk Heinen, Rhod\u00e9 Bijlsma, and Richard J. Boucherie developed an integer program for appointment blueprints and used Monte Carlo simulation to account for variable arrivals and service durations. Their case studies scheduled the full case mix at both clinics under their simulated 95% occupancy confidence-interval criterion, with up to 12% and 22% of appointments scheduled digitally, respectively. The waiting-area count instantiates the survey\u2019s simultaneous-presence objective, and preserving the case mix instantiates the service requirement. This is a model and case-study result. Fu, Zhou, Jiang, and Tong later tested appointment spacing and waiting-capacity policies in a synthetic outpatient simulation. [Otten et al. full text](https://ris.utwente.nl/ws/portalfiles/portal/277144737/Otten2021outpatient.pdf#page=19) \u00b7 [Fu et al.](https://www.mdpi.com/2227-7390/14/16/3021)\n\nExact illustrative control. Two patients are booked at minutes 10 and 20 and arrive at minutes 0 and 5. Each leaves the waiting room when their appointment starts. Their waiting intervals are [0,10) and [5,20). The peak waiting occupancy is 2 throughout [5,10), so the schedule violates a cap of 1 despite distinct booking times. This witness applies to the two-patient deterministic model.",
+    "remaining_obligation": "The verdict covers only the selected numbered subquestion and the published outpatient scope. A hospital-wide or whole-day overflow guarantee would first require explicit zones, a service target, and an uncertainty model. The merged PR #1602 by phase-shift-lab gets credit for identifying the truncated, underspecified catalogue entry. Its audit supplies no scheduling result. Repository search surfaced no additional matching submission, and live GitHub listing access was unavailable, so coverage of newer submissions is unverified. [Merged PR #1602](https://github.com/Okidoki9903/unsolved-science/pull/1602)",
+    "human_brief": "People can arrive early or stay while waiting for a test. That changes what to measure. Track when each person enters and leaves the shared space, then check the busiest overlap. The appointment calendar alone misses that overlap.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T00:34:50.623054+00:00"
+}
