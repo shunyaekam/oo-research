@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20068",
+    "title": "Brain criticality beyond avalanches: open problems and how to approach them",
+    "source": "https://doi.org/10.1088/2632-072x/ac2071",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Brain criticality beyond avalanches: open problems and how to approach them",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-10066, PHYS-10073, PHYS-10075, PHYS-10076, PHYS-10078 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3541",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20068, Girardi-Schappo (2021), \u00a73.4, final paragraph, referring to Eq. (4). For every avalanche-generating system with asymptotic duration mass P(T=t)\u223cC\u209ct\u207b\u1d45, size mass P(S=s)\u223cC\u209bs\u207b\u1d57\u1d43\u1d58, and conditional mean E[S|T=t]\u223cCt\u1d5e, with positive constants and \u03b1,\u03c4>1, does \u03b3=(\u03b1\u22121)/(\u03c4\u22121) imply an underlying continuous phase transition? This formalization takes the three avalanche observables as hypotheses. Eq. (4) also expresses \u03b3 using independently defined critical exponents, which would require additional measurements or model assumptions. [Original paper](https://doi.org/10.1088/2632-072X/ac2071)",
+    "significance": "The three avalanche exponents can agree because size and duration inherit the same burst statistics. Their agreement alone cannot establish that activity propagates through a network poised at a critical point.",
+    "settlement_test": "One process with all three asymptotic laws and no underlying continuous transition disproves the unrestricted implication. A positive theorem would have to specify the allowed dynamics, the control parameter and the thermodynamic limit, then derive an independently defined critical singularity from the three laws.",
+    "aliases": "Crackling-noise scaling relation, Sethna\u2019s crackling relationship, avalanche exponent relation, exponent-consistency test.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://doi.org/10.1088/2632-072X/ac2071\",\"https://www.researchgate.net/publication/354108850_Brain_criticality_beyond_avalanches_Open_problems_and_how_to_approach_them\",\"https://github.com/Okidoki9903/unsolved-science/pull/3541\",\"https://github.com/Okidoki9903/unsolved-science/pull/3541/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3541/head/submissions/solutions/PHYS-20068/jakeybakeypants-spec-audit-phys-20068-no-target-exact-verifier-mismatch.json\",\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8059881/\",\"https://pmc.ncbi.nlm.nih.gov/articles/PMC9232560/\",\"https://elifesciences.org/reviewed-preprints/89337v1/pdf\",\"https://pmc.ncbi.nlm.nih.gov/articles/PMC10957169/\"]",
+    "proof_or_witness": "Destexhe and Touboul (2021) showed that noncritical simulations can pass the finite-sample exponent test. Mariani et al. (2022) reproduced the three fitted powers and their relation in externally driven, uncoupled units. Morrell et al. likewise obtained the relation from shared latent input to conditionally independent neurons. These results settle the diagnostic question at the level of fitted avalanche observables. [Destexhe and Touboul](https://pmc.ncbi.nlm.nih.gov/articles/PMC8059881/) [Mariani et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC9232560/) [Morrell et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC10957169/)\n\nExact witness for the unrestricted asymptotic reading. Alternate independent active runs with P(T\u2265t)=t\u207b\u00b3 for positive integers t and silent gaps with geometric parameter q\u2208(0,1). Emit one event per active bin, so S=T. The duration and size masses are both ((t+1)\u00b3\u2212t\u00b3)/(t\u00b3(t+1)\u00b3)\u223c3t\u207b\u2074, and E[S|T=t]=t. Thus \u03b1=\u03c4=4 and \u03b3=1. With \u03bc=E[T]<\u221e, the stationary active fraction is q\u03bc/(1+q\u03bc), analytic throughout the parameter interval. Drive removal at q=0 leaves silence absorbing and every seeded run ends almost surely. Independent copies have no spatial propagation and the same mean activity at every system size. The heavy tail is prescribed by the run-length law. This witness covers the observable equality in an externally driven renewal model.\n\nFollowing the notebook\u2019s exact-check protocol, system Python failed to initialize, so the check ran in JavaScript with BigInt arithmetic. Replay `console.log([3n,3n,1n].map(String), [1n,2n].map(g => 4n-1n === g*(4n-1n)))`. The first array gives the descending coefficients of (t+1)\u00b3\u2212t\u00b3. The second returns `[true,false]`, accepting \u03b3=1 and rejecting \u03b3=2. [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpz_txtc88/work/Progress.txt)",
+    "remaining_obligation": "The literature resolves the observable diagnostic and the renewal witness resolves its unrestricted asymptotic form. A narrower theorem requiring autonomous, locally interacting neural dynamics or independently measured cutoff and correlation-length exponents would need its own hypotheses. Jakeybakeypants\u2019s open PR #3541 audits the missing verifier and shows ambiguity in finite-window size fits. Its computation tests size alone, so it leaves the three-exponent implication untouched. I could not verify the closed and merged submission inventory through the available repository endpoints. No catalogue solution credit is claimed. [PR #3541 audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3541/head/submissions/solutions/PHYS-20068/jakeybakeypants-spec-audit-phys-20068-no-target-exact-verifier-mismatch.json)",
+    "human_brief": "A common input can make distant neurons burst together even when they barely influence each other. That changes the next measurement. Track the shared input and ask whether the remaining correlations reach farther as the recording area grows.",
+    "evidence_kind": "new_claim"
+  },
+  "completed_at": "2026-12-10T11:57:16.437879+00:00"
+}
