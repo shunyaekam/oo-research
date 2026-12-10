@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "ARXP-30074",
+    "title": "Open problems in forward-backward multiplicity correlations in hadron-hadron collisions in the TeV region",
+    "source": "http://arxiv.org/abs/hep-ph/0301173v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30074/noeloo6-forward-backward-leakage-identification.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in forward-backward multiplicity correlations in hadron-hadron collisions in the TeV region",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30074] Identify clan leakage from forward\u2013backward multiplicity histograms",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1968",
+          "state": "closed"
+        },
+        {
+          "title": "[ARXP-30074] Spec audit (arXiv:hep-ph/0301173v1): hep-ph/0301173v1, 'Open problems in forward-backward multiplicity correlati...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1718",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30074, intake Q1, based on Eqs. (2), (5), and (6) and the final paragraph of Giovannini and Ugoccioni\u2019s paper. Can a strict hump near n = 40 in V(n) = E[(n_F \u2212 n_B)\u00b2 | n_F + n_B = n] occur without a phase transition? The paper leaves the physical interpretation open and gives no numbered problem list. The exact model question asks whether there exist two symmetric negative-binomial clan classes with positive means and shapes, fixed positive mixing weights, and fixed same-hemisphere retention probabilities in [1/2, 1], for which V(39) < V(40) > V(41). The universal claim that such a hump requires a phase transition is false.",
+    "significance": "Conditioning on total multiplicity changes the proportions of soft and semi-hard events in each bin. A hump can therefore arise from a changing class mixture even when the two underlying classes have fixed parameters.",
+    "settlement_test": "For the model question, exhibit one admissible two-class law and verify both strict inequalities exactly. A negative answer would require ruling them out for every admissible parameter choice. For the collider question, compare the fixed-multiplicity joint counts with models under matched acceptance and event selection, and require an independently specified phase-transition observable that distinguishes the competing explanations.",
+    "aliases": "Forward\u2013backward multiplicity correlations (FBMC), conditional forward variance, fixed-total multiplicity variance, forward\u2013backward multiplicity asymmetry, symmetric clan leakage, weighted soft/semi-hard negative-binomial (Pascal) mixture, Chou\u2013Yang cluster comparison.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/pdf/hep-ph/0301173v1\",\"https://arxiv.org/abs/hep-ph/0301173\",\"https://arxiv.org/pdf/hep-ph/0205156\",\"https://arxiv.org/pdf/hep-ph/0410186\",\"https://arxiv.org/abs/1203.3100\",\"https://arxiv.org/abs/1502.00230\",\"https://arxiv.org/abs/1811.05818\",\"https://github.com/Okidoki9903/unsolved-science/pull/1718\",\"https://github.com/Okidoki9903/unsolved-science/pull/1968\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30074/noeloo6-forward-backward-leakage-identification.json\"]",
+    "proof_or_witness": "Credit NOELOO6\u2019s merged #1968 report for the existence result. It also reports leakage inversion and a sharp n \u2265 4h \u2212 2 threshold for blind recovery of up to h leakage contrasts with a known common shape. Those are separate inverse problems. Open #1718 audits the catalogue wording. The original arXiv record lists one version. Later work by Ugoccioni and Giovannini extends the scenarios, ALICE and ATLAS measure correlations in finite acceptance, and Bravina, Bleibel, and Zabrodin study a string-model explanation. I found no later theorem settling the collider interpretation. Independent exact replay of the prior existence result uses common NB shape k = 2 and NB fraction t = \u03bc/(\u03bc+k) equal to 1/8 and 1/2. Set prior odds of class 2 to class 1 to (49/16)\u00b74\u207b\u2074\u2070/30, giving posterior odds 4^(n\u221240)/30. Retention probabilities are 1 and 1/2. In each class the conditional origin fraction is U ~ Beta(1,1), so the squared conditional mean particle sign has expectation (2p\u22121)\u00b2/3. Summing sign squares and ordered pair products gives V_i(n) = n + n(n\u22121)(2p_i\u22121)\u00b2/3. Apply Eq. (5). Replay in Python with `from fractions import Fraction as F` followed by `v = [n + F(n*(n-1),3)/(1+F(4)**(n-40)/30) for n in (39,40,41)]; assert v[0] < v[1] > v[2]`. The exact values are 63999/121, 16840/31, and 8897/17. With both retentions set to 1/2 the control gives 39, 40, and 41 and fails the hump test. I followed the notebook\u2019s exact-check procedure and logged the inputs and results in Progress.txt. The sandbox blocked the Python launcher, so I verified the inequalities by integer cross-products in JavaScript. The merged report was readable, but its linked proof artifact was unavailable, so I did not verify its other theorems.",
+    "remaining_obligation": "The phase interpretation of the actual 1.8 TeV E735 observation remains unresolved by this witness. The source itself identifies an acceptance mismatch between the full-phase-space extrapolation and E735\u2019s |\u03b7| < 3.25 data. This intake credits the prior model result and assigns no new solution credit.",
+    "human_brief": "A bin with 40 tracks can contain a different mix of ordinary and mini-jet events than the bins on either side. That alone can make a bump. Comparing the same detector coverage and checking whether the bump survives within separately selected event classes would tell us whether the changing mix can account for it.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T06:07:05.654828+00:00"
+}
