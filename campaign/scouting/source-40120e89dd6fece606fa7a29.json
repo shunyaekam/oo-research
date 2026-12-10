@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "ARXP-30062",
+    "title": "Non-Supersymmetric (but) Extreme Black Holes, Scalar Hair and Other Open Problems",
+    "source": "http://arxiv.org/abs/hep-th/9705095v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30062/phase-shift-lab-spec-audit-arxp-30062.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Non-Supersymmetric (but) Extreme Black Holes, Scalar Hair and Other Open Problems",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30062] Spec audit (arXiv:hep-th/9705095v1): hep-th/9705095v1, 'Non-Supersymmetric (but) Extreme Black Holes, Scalar Hai...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1237",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "ARXP-30062, Ort\u00edn \u00a71.3.4, equation (21). For every positive-mass, asymptotically flat extremal black hole in classical four-dimensional N=8 supergravity, does M\u207b\u2076\u220f\u1d62\u208c\u2081\u2074(M\u00b2\u2212|Z\u1d62|\u00b2)=0? Here M is the ADM mass and the Z\u1d62 are the four skew eigenvalues of the N=8 central-charge matrix at the asymptotic scalar values, as defined in equation (4). The identity is false as printed. [Ort\u00edn, \u00a71.3.4](https://arxiv.org/pdf/hep-th/9705095v1#page=11)",
+    "significance": "Equation (21) asserts that geometric extremality forces at least one asymptotic Bogomol\u2019nyi bound to saturate. The counterexample has a regular degenerate horizon and a strict gap above all four bounds, even with constant scalars.",
+    "settlement_test": "A proof would have to establish that at least one factor vanishes for every black hole in the stated class. One regular extremal solution in the full N=8 theory with M\u00b2>|Z\u1d62|\u00b2 for all four eigenvalues refutes the identity. The static, single-centre dyon meets that test.",
+    "aliases": "Generalized duality-invariant Bogomol\u2019nyi identity, BPS saturation, non-BPS extremal dyonic Reissner\u2013Nordstr\u00f6m black hole, and the equal-charge D0\u2013D6 or Kaluza\u2013Klein dyon. The arXiv submission history lists only v1. A contemporaneous citation to the Karpacz lectures uses the longer title variant that includes Massless Black Holes. [arXiv history](https://arxiv.org/abs/hep-th/9705095v1) [Contemporaneous citation](https://arxiv.org/pdf/hep-th/9705067#page=7)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/hep-th/9705095v1\",\"https://arxiv.org/pdf/hep-th/9705095v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/1237\",\"https://github.com/Okidoki9903/unsolved-science/blob/8d9dae2b209316a83b3815da95d7df77185dd7d0/submissions/solutions/ARXP-30062/phase-shift-lab-spec-audit-arxp-30062.json\",\"https://arxiv.org/pdf/hep-th/9512178\",\"https://arxiv.org/abs/hep-th/9612142\",\"https://arxiv.org/pdf/hep-th/0603247\",\"https://arxiv.org/pdf/0710.4967\",\"https://arxiv.org/html/1801.01926\",\"https://arxiv.org/pdf/hep-th/9705067#page=7\"]",
+    "proof_or_witness": "Khuri and Ort\u00edn (1996), already cited as reference [12] in the intake paper, give an explicit constant-scalar dyonic embedding in four-dimensional N=8 supergravity and rule out Killing spinors in equation (11). For a single centre their metric has V=1+M/r, so the areal radius is R=r+M and the lapse is (1\u2212M/R)\u00b2. This gives a regular degenerate horizon with A/(4\u03c0)=M\u00b2. Ferrara and Kallosh (2006), \u00a73 and equation (3.17), identify this same solution, give four equal magnitudes |Z\u1d62|=\u03c1, and obtain A/(4\u03c0)=4\u03c1\u00b2. Constant scalars give the same dressed eigenvalues at the horizon and infinity. Thus equation (21) evaluates to 81\u03c1\u00b2/64>0 for every \u03c1>0 in this family. Gimon, Larsen and Sim\u00f3n (2007) independently construct a broader class of spherical extremal solutions with a strict BPS gap. The exact Python notebook check used `from fractions import Fraction; from math import prod; lhs=lambda m,z: Fraction(prod(m-x for x in z),m**3); print(lhs(4,(1,)*4),lhs(4,(4,0,0,0)))`. It returned `81/64 0`. Zero is the acceptance condition. The second tuple is an algebraic saturation control, and the first tuple is the physical counterexample in units with \u03c1=1. [Khuri\u2013Ort\u00edn](https://arxiv.org/pdf/hep-th/9512178) [Ferrara\u2013Kallosh](https://arxiv.org/pdf/hep-th/0603247#page=8) [Gimon\u2013Larsen\u2013Sim\u00f3n](https://arxiv.org/pdf/0710.4967) [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmps3kzx9f0/work/Progress.txt)",
+    "remaining_obligation": "Equation (21) needs no further settlement as printed. The separate scalar-hair and cosmic-censorship questions in \u00a7\u00a72\u20133 would require their own intake. The current GitHub directory and filtered pull-request listing were inaccessible, so additional submissions beyond the inspected record could not be ruled out.",
+    "human_brief": "Credit phase-shift-lab\u2019s merged PR #1237 for identifying that the catalogue bundled several questions into a truncated abstract. The exact question audited here is equation (21). The physical clue is that the same four-dimensional horizon geometry can come from different arrangements of gauge fields. That changes which supersymmetries survive, so the next calculation should use the charges in the full N=8 embedding as well as the horizon geometry. The web-access skill file was inaccessible under workspace permissions, so I consulted the sources directly with the web tool. [Merged specification audit](https://github.com/Okidoki9903/unsolved-science/pull/1237) [Khuri\u2013Ort\u00edn](https://arxiv.org/pdf/hep-th/9512178)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T00:49:44.693174+00:00"
+}
