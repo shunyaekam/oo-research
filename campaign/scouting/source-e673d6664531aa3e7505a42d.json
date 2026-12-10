@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-20059",
+    "title": "Homogeneous manifolds whose geodesics are orbits. Recent results and some open problems",
+    "source": "https://doi.org/10.33232/bims.0079.5.29",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Homogeneous manifolds whose geodesics are orbits. Recent results and some open problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-10066, PHYS-10073, PHYS-10075, PHYS-10076, PHYS-10078 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3541",
+          "state": "open"
+        },
+        {
+          "title": "PHYS-20059: three-step homogeneous geodesics do not reduce to two-step ones, Lean 4 reduction",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3409",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20059, Section 10, p. 25, using the definition in Section 9, equation (7). The survey does not number its individual questions. The smallest case of its three-step reduction conjecture asks whether, for every homogeneous Riemannian presentation (G/K,g) and every affinely parametrized geodesic \u03b3 through o=eK, the existence of X\u2081,X\u2082,X\u2083 in Lie(G) with \u03b3(t)=exp(tX\u2081)exp(tX\u2082)exp(tX\u2083)\u00b7o for all real t implies the existence of Y\u2081,Y\u2082 in the same Lie(G) with \u03b3(t)=exp(tY\u2081)exp(tY\u2082)\u00b7o for all real t. The fixed-G interpretation follows equation (7). [Arvanitoyeorgos, journal version](https://www.maths.tcd.ie/pub/ims/bull79/Arvanitoyeorgos.pdf)",
+    "significance": "The minimum number of one-parameter motions needed to generate free motion can depend on the transitive isometry group used to describe it.",
+    "settlement_test": "One geodesic with an exact three-factor formula and a proof excluding every pair of constant generators in the same Lie algebra refutes the implication. A positive result would have to construct or prove the existence of such a pair for every geodesic satisfying the premise.",
+    "aliases": "Three-step to two-step homogeneous geodesic reduction, minimum number of one-parameter subgroups, and products of one-parameter subgroups in compact homogeneous spaces.",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://www.maths.tcd.ie/pub/ims/bull79/Arvanitoyeorgos.pdf\",\"https://arxiv.org/pdf/1706.09618\",\"https://arxiv.org/pdf/1611.04325\",\"https://arxiv.org/pdf/1811.07876\",\"https://onlinelibrary.wiley.com/doi/10.1002/mana.202000282\",\"https://arxiv.org/pdf/2512.05553\",\"https://github.com/Okidoki9903/unsolved-science/pull/3409\",\"https://github.com/Okidoki9903/unsolved-science/pull/3409/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/3541\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/9b28385/submissions/solutions/PHYS-20059/jakeybakeypants-spec-audit-phys-20059-unspecified-geodesic-symmetry-group.json\"]",
+    "proof_or_witness": "Replay of unbowedgod\u2019s frequency obstruction in the three-factor case. Take G=SU(2)\u00b3 acting on three round unit-quaternion spheres by (p\u00b7x)\u1d63=p\u1d63x\u1d63p\u1d63\u208b\u2081\u207b\u00b9 with p\u2080=1. This action is isometric and simply transitive, so K is trivial. Put (q\u2081,q\u2082,q\u2083)=(exp(ti),exp(2tj),exp(4ti)) for perpendicular quaternion units i and j. The curve is a product of constant-speed great circles, hence a geodesic. Its lift is the product (1,1,q\u2083)(1,q\u2082,q\u2082)(q\u2081,q\u2081,q\u2081) of three one-parameter subgroups. The observable F(x)=x\u2083x\u2082x\u2081 telescopes to p\u2083 along p\u00b7o. For any two-factor lift, F therefore has at most four frequencies, since each SU(2) matrix exponential has at most two. On the stated geodesic, F=q\u2083q\u2082q\u2081 has all eight distinct frequencies \u00b14\u00b12\u00b11. In the two-dimensional complex matrix representation, each coefficient is a product of three rank-one spectral projections. The adjacent axes are perpendicular, so each adjacent pair of eigenlines has nonzero overlap and all eight coefficients are nonzero. Linear independence of the exponentials rules out two factors. This is the fixed-G result already submitted in #3409. [Prior submission](https://github.com/Okidoki9903/unsolved-science/pull/3409)",
+    "remaining_obligation": "The fixed-G implication is refuted. For a version using the full connected isometry group, this witness has a one-factor formula using independent rotations of the three spheres. Souris\u2019s preprint Theorems 4.2 and 4.4 give N-factor formulas under algebraic and subgroup-chain hypotheses, yielding upper bounds on the minimum. The later journal abstract and the subsequent application of its Theorem 1.1 likewise establish product formulas. The journal full text was unavailable. The separate #3541 audit flags the choice of symmetry group. Both visible PRs were open, and the closed and merged PR searches and main-branch submission directory were inaccessible, so the merged-report check remains incomplete. [Souris preprint](https://arxiv.org/pdf/1811.07876) [Journal version](https://onlinelibrary.wiley.com/doi/10.1002/mana.202000282) [Later application](https://arxiv.org/pdf/2512.05553) [Specification audit](https://github.com/Okidoki9903/unsolved-science/pull/3541)",
+    "human_brief": "Think of three freely moving points on three round spheres. If independent rotations are allowed, one steady rotation on each sphere generates the whole motion at once. That intuition changes the next test for the full-isometry version. First determine which continuous rotations the metric actually permits, then try to prove a lower bound using all of them.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T09:54:04.046792+00:00"
+}
