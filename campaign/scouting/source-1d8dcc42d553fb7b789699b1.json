@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "ARXP-30058",
+    "title": "Some results and open problems in research on low dimensional organic conductors",
+    "source": "http://arxiv.org/abs/cond-mat/0305544v1",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Some results and open problems in research on low dimensional organic conductors",
+    "source_intake": true,
+    "upstream_revision": "8d9dae2b209316a83b3815da95d7df77185dd7d0",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[ARXP-30058] Spec audit (arXiv:cond-mat/0305544v1): cond-mat/0305544v1, 'Some results and open problems in research on low dime...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1801",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "ARXP-30058, question extracted from numbered \u00a72 and Figure 3 of \u010celebonovi\u0107\u2019s survey. The paper has no separately numbered questions. For equilibrium single crystals of the Bechgaard salt (TMTSF)\u2082FSO\u2083 under hydrostatic pressure, which microscopic interactions account for the rise in the anion-ordering temperature reported in Figure 3? The scope is each pressure interval represented in the figure on which the rising anomaly can be assigned to one structurally identified equilibrium phase boundary. Where transitions split, distinguish the onset of tetrahedral order from the onset of long-range electric-dipole order. [Original paper](https://arxiv.org/pdf/cond-mat/0305544v1)",
+    "significance": "Jo et al. refined the pressure\u2013temperature phase diagram using resistance and thermopower. Satsukawa et al. used fluorine and selenium NMR and inferred that under pressure the tetrahedra can order before their dipoles do. Pashkin et al. proposed dipole\u2013vibration coupling to explain an infrared mode. These studies identify relevant degrees of freedom and narrow the mechanism question to the pressure dependence of a specific, structurally assigned boundary. [Jo et al.](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.67.014516) [Satsukawa et al.](https://arxiv.org/pdf/1609.05446) [Pashkin et al.](https://arxiv.org/abs/0704.0368)",
+    "settlement_test": "Identify the Figure 3 anomaly by matching transport with pressure-resolved diffraction and a dipole-sensitive probe on the same pressure path. Then use independently constrained microscopic parameters to predict the sign and magnitude of the slope across the assigned rising segment, within experimental uncertainty. Compare the full model with versions omitting the proposed coupling to test the attribution. On any first-order coexistence segment, independently measured volume and entropy jumps must also reproduce the slope through \u0394V/\u0394S.",
+    "aliases": "Pressure dependence of anion ordering in ditetramethyltetraselenafulvalenium fluorosulfonate. Also indexed as (TMTSF)\u2082FSO\u2083 or (TMTSeF)\u2082FSO\u2083, and under pressure\u2013temperature phase diagrams, tetrahedral orientational order, and dipolar ordering.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/cond-mat/0305544v1\",\"https://arxiv.org/pdf/cond-mat/0305544v1\",\"https://link.springer.com/article/10.1023/A:1026143523902\",\"https://github.com/Okidoki9903/unsolved-science/pull/1801\",\"https://github.com/Okidoki9903/unsolved-science/pull/1801/files\",\"https://journals.aps.org/prb/abstract/10.1103/PhysRevB.67.014516\",\"https://arxiv.org/pdf/1609.05446\",\"https://arxiv.org/abs/0704.0368\"]",
+    "proof_or_witness": "Exact thermodynamic control for a first-order segment. Define \u0394 as ordered minus disordered, and assume equilibrium coexistence with nonzero latent heat. Differentiating equality of the molar Gibbs free energies gives \u0394V dP \u2212 \u0394S dT = 0. The ordered phase is stable on cooling, so \u0394S < 0. Hence dT/dP > 0 if and only if \u0394V < 0. The rising boundary therefore requires a volume decrease on ordering wherever those hypotheses hold. This establishes a sign constraint. Its application to any particular Figure 3 segment requires an independent first-order assignment.",
+    "remaining_obligation": "Map the original Figure 3 points to the later structurally identified branches and establish the order of each transition before applying the control. The arXiv record lists one version, and the October 2003 journal version was located. The accessible submission, open PR #1801, is phase-shift-lab\u2019s catalog specification audit and gives no result on \u00a72. Repository searches for closed and merged work could not be verified because the all-state search and corresponding main-branch submission path were inaccessible. Duplicate status therefore remains provisional.",
+    "human_brief": "Pressure favors the phase that takes up less space. If the rising transition is first order, measure the tiny volume jump when the crystal orders and check which kind of order appears at that same temperature. A resistance change alone can miss the distinction between the ions lining up and their electric dipoles lining up.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-10T00:21:35.420454+00:00"
+}
