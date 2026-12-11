@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "PHYS-20156",
+    "title": "Porting an explicit time-domain volume-integral-equation solver on gpus with openacc [open problems in cem]",
+    "source": "https://doi.org/10.1109/map.2014.6837098",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20156/jakeybakeypants-spec-audit-openacc-tdvie-gpu.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Porting an explicit time-domain volume-integral-equation solver on gpus with openacc [open problems in cem]",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (LIFE-20151..PHYS-20581)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1330",
+          "state": "closed"
+        },
+        {
+          "title": "[PHYS-20156] Spec audit: OpenACC GPU porting false positive & MOT-TDVIE stability/scaling loopholes (PHYS-20156-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/906",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20156 asks whether an existing explicit predictor\u2013corrector marching-on-in-time solver for transient electromagnetic scattering from dielectric objects can be ported from CPU code to GPUs with OpenACC. The porting question is existential over implementations and tested configurations. Feki, Al-Jarro, Clo, and Ba\u011fc\u0131 report working CAPS and PGI implementations across nine test sizes in \u00a74, Table 2. The paper\u2019s numbered sections contain no numbered open question corresponding to the catalogue title. PHYS-20156-B1 is the numbered follow-up proposed by the merged catalogue audit. It asks for one FP64 FFT- or PWTD-accelerated MOT-TDVIE implementation that meets the stated accuracy and late-time criteria on the benchmark cases, demonstrates O(N log N) spatial work or better under a specified scaling regime, and reports GPU roofline utilization.",
+    "significance": "The GPU port is a completed engineering result. The follow-up benchmark combines three distinct requirements that must hold in the same implementation: fast history evaluation, accurate post-pulse waveforms, and measured GPU performance.",
+    "settlement_test": "Table 2 already settles the existential porting question with measured runtimes under the paper\u2019s CPU and GPU configurations. To settle B1 positively, fix the scatterers, excitation, observation points, mesh and time-step rules, waveform window, hardware baseline, and spatial scaling family. Then publish a reproducible FP64 GPU run that passes every specified case with relative waveform L2 error at most 1% against the Mie or high-order FDTD reference, shows no exponential growth for at least 1,000 steps after pulse exit, and supplies a work bound plus measured compute and bandwidth utilization. A failing case rejects the tested implementation for that benchmark. A finite waveform run checks the specified window, while a claim covering all later steps requires a stability argument for the actual discrete update.",
+    "aliases": "Explicit MOT-TDVIE, TD-VIE, time-domain electric-field volume integral equation (TD-EFVIE), OpenACC explicit volume-integral solver, MPI/OpenACC multi-GPU port, and PWTD-PC-EFVIE. MOT-JVIE denotes the related contrast-current-density formulation in the later FFT papers.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://www.researchgate.net/publication/263285591_Porting_an_explicit_time-domain_volume-integral-equation_solver_on_gpus_with_openacc_open_problems_in_cem\",\"https://repository.kaust.edu.sa/server/api/core/bitstreams/411dc772-14fa-4e82-897d-2215ffac3140/content#page=2\",\"https://github.com/Okidoki9903/unsolved-science/pull/906\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20156/jakeybakeypants-spec-audit-openacc-tdvie-gpu.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20156/artifacts/jakeybakeypants-audit-phys-20156.py\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20156/artifacts/jakeybakeypants-audit-phys-20156-results.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/1330/files\",\"https://www.researchgate.net/publication/299432533_Parallel_PWTD-Accelerated_Explicit_Solution_of_the_Time-Domain_Electric_Field_Volume_Integral_Equation\",\"https://aces-society.org/includes/downloadpaper.php?nf=ej-18-2-11&of=ACES_Express_Journal_February_2018_Paper_11#page=1\",\"https://arxiv.org/abs/2309.06321\",\"https://arxiv.org/abs/2407.03323\",\"https://arxiv.org/abs/2607.28309\"]",
+    "proof_or_witness": "Published benchmark control. For the 267,000-element row in 2014 Table 2, the reported sequential CPU time is 116,635 s and the PGI GPU time is 3,860 s. Their ratio is exactly 23,327/772, which rounds to the published 30.22\u00d7. The computation verifies that single published timing comparison. The port is settled by the implementation and measurements, so there is no theorem required for this verdict. Al-Jarro, Salem, Ba\u011fc\u0131, Benson, Sewell, and Vukovi\u0107 supplied the underlying predictor\u2013corrector scheme in 2012. Feki, Al-Jarro, and Ba\u011fc\u0131 extended the port to MPI/OpenACC in 2018 and reported 82\u201394% parallel efficiency for the tested two- and eight-GPU configurations. [2014 paper](https://www.researchgate.net/publication/263285591_Porting_an_explicit_time-domain_volume-integral-equation_solver_on_gpus_with_openacc_open_problems_in_cem) [2012 method](https://repository.kaust.edu.sa/server/api/core/bitstreams/411dc772-14fa-4e82-897d-2215ffac3140/content#page=2) [2018 extension](https://aces-society.org/includes/downloadpaper.php?nf=ej-18-2-11&of=ACES_Express_Journal_February_2018_Paper_11#page=1)\n\nJakeybakeypants had already identified the column-title ingestion error and proposed B1 in merged PR #906. Its 24-cell scalar retarded-recurrence example illustrates delayed growth in that model. Its N\u00b2/(N log\u2082 N) figures are operation-count ratios from a model. PR #1330\u2019s changed-file list contains no PHYS-20156 submission. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/906) [Audit code](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20156/artifacts/jakeybakeypants-audit-phys-20156.py) [PR #1330 file list](https://github.com/Okidoki9903/unsolved-science/pull/1330/files)",
+    "remaining_obligation": "B1 remains a proposed benchmark with case and measurement details to fix. Liu, Al-Jarro, Ba\u011fc\u0131, and Michielssen already demonstrated explicit PWTD acceleration on distributed-memory CPU clusters, reporting O(Ns Nt) computational work and O(Ns log Ns) memory for their formulation. The later FFT and large-time-step work uses an implicit contrast-current-density update. Those papers supply prior results for individual parts of B1. I found no run in the consulted sources that jointly meets its GPU, waveform-error, late-time, and scaling criteria. [Explicit PWTD paper](https://www.researchgate.net/publication/299432533_Parallel_PWTD-Accelerated_Explicit_Solution_of_the_Time-Domain_Electric_Field_Volume_Integral_Equation) [FFT stabilization paper](https://arxiv.org/abs/2407.03323) [Large-time-step paper](https://arxiv.org/abs/2607.28309)",
+    "human_brief": "A dielectric sphere can keep ringing after the incident pulse has passed because it stores electromagnetic energy and releases it gradually. That changes the benchmark: compare the late tail with the analytical sphere waveform so genuine ringing can be distinguished from numerical growth that a short run would miss.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T13:20:17.908239+00:00"
+}
