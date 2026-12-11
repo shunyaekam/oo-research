@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20142",
+    "title": "Phase noise, and phase models: Recent developments, new insights and open problems",
+    "source": "https://doi.org/10.1587/nolta.5.365",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20142/jakeybakeypants-spec-audit-phase-noise-models.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Phase noise, and phase models: Recent developments, new insights and open problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20142] Spec audit: boilerplate, tier1 mismatch & non-isochronous phase-noise loopholes (PHYS-20142-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/826",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20142 is a paper-level lead. I found no numbered open question in Bonnin, Corinto and Gilli\u2019s 2014 paper. The smallest testable numbered claim is in \u00a77, Eq. (54). For the Stuart\u2013Landau oscillator with white noise additive in the polar coordinates, the paper asserts that its stationary frequency integral can be evaluated numerically for any positive noise intensity \u03b5. With the normalized density in Eq. (50), the integral diverges for every \u03b5 > 0 and every nonzero shear \u03b2.",
+    "significance": "The divergence invalidates Eq. (54) as a finite stationary reference for the comparison in Fig. 3. Equation (50) also has a positive limit at zero, which conflicts with the zero-density boundary condition stated above it. The weak-noise phase reduction near the stable cycle is a separate limit. [Original paper, \u00a77](https://www.jstage.jst.go.jp/article/nolta/5/3/5_365/_pdf/-char/en#page=2)",
+    "settlement_test": "For each fixed \u03b5 > 0 and \u03b2 \u2260 0, integrate Eq. (54) from a positive lower cutoff a and take a down to zero. A finite limit would support the source claim. A lower bound on the magnitude that tends to infinity disproves it. The exact calculation below supplies that bound.",
+    "aliases": "Stochastic phase reduction, isochron phase, phase\u2013amplitude reduction, noise-induced frequency shift, and Stuart\u2013Landau phase diffusion. PHYS-20142-B1 is the catalogue benchmark proposed in the merged audit.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.jstage.jst.go.jp/article/nolta/5/3/5_365/_pdf/-char/en#page=2\",\"https://github.com/Okidoki9903/unsolved-science/pull/826\",\"https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20142/jakeybakeypants-spec-audit-phase-noise-models.json\",\"https://arxiv.org/pdf/1512.04436\",\"https://arxiv.org/pdf/1905.12994\",\"https://arxiv.org/pdf/1905.03186\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.101.154101\"]",
+    "proof_or_witness": "On 0 < r \u2264 1, r\u00b2 \u2212 r\u2074/2 \u2265 0, so Eq. (50) gives \u03c1_st(r) \u2265 \u03c1\u2080 > 0. The integral of \u03c1_st(r)/r\u00b2 from a to 1 is at least \u03c1\u2080(1/a \u2212 1). The integrand has one sign after multiplication by \u03b2, so the correction diverges with the sign of \u03b2. At \u03b5 = 1/5 and \u03b2 = 5, the paper\u2019s Fig. 3 parameters, the notebook\u2019s exact Python check used `from fractions import Fraction as F`, `a = [F(1, 2**n) for n in (1, 2, 3)]`, and `print([1/x-1 for x in a], [1-x for x in a])`. It returned lower bounds 1, 3, 7 after division by \u03c1\u2080. The constant-integrand control returned 1/2, 3/4, 7/8 and fails the divergence criterion. The proof concerns the literal integral with the printed density. The check is recorded in Progress.txt.",
+    "remaining_obligation": "The paper-level entry still needs a sourced unresolved claim before shortlisting. A corrected stationary-frequency statement would need to specify the radial dynamics at zero and define the frequency observable. The live GitHub listing was inaccessible, so the submission search remains bounded.",
+    "human_brief": "A rare dip toward zero amplitude can dominate this calculation because the phase formula weights it by the inverse square of the amplitude. I would test sensitivity to the smallest radii before trusting a smooth frequency curve. Jakeybakeypants\u2019s merged PR #826 already showed that ignoring amplitude changes underestimates diffusion in a Cartesian-noise simulation. Giacomin, Poquet and Shapira\u2019s Theorem 2.3 gives Brownian phase fluctuations with drift near a stable cycle as the noise goes to zero on the \u03b5\u207b\u00b2 time scale. That applies to the smooth dynamics near r = 1, while the integral checked here keeps \u03b5 fixed and extends to r = 0. Bonnin, Traversa and Bonani\u2019s later colored-noise work treats Ornstein\u2013Uhlenbeck forcing through stochastic averaging. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/826) [Weak-noise theorem](https://arxiv.org/pdf/1512.04436) [Colored-noise study](https://arxiv.org/pdf/1905.12994)",
+    "evidence_kind": "new_claim"
+  },
+  "completed_at": "2026-12-11T07:12:17.272544+00:00"
+}
