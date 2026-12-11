@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20138",
+    "title": "Accurate PMCHWT Solutions for Scattering from Arbitrarily-Shaped Penetrable Bodies of Revolution [Open Problems in CEM]",
+    "source": "https://doi.org/10.1109/map.2014.6971972",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20138/jakeybakeypants-spec-audit-bor-pmchwt-mie.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Accurate PMCHWT Solutions for Scattering from Arbitrarily-Shaped Penetrable Bodies of Revolution [Open Problems in CEM]",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20138] Spec audit: CEM column-tag false positive & BOR-PMCHWT Mie loopholes (PHYS-20138-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/813",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20138 is a paper-level lead. In Section 4, \u201cOpen Problems,\u201d Te-Kao Wu proposes applying his PMCHWT method to single or multiple penetrable bodies of revolution in optical scattering and radiation problems and suggests an efficiency advantage. Section 5 names biconcave red blood cells and optical Yagi\u2013Uda antennas. Section 4 contains no numbered question. Sections 2\u20133 report numerical sphere tests using Fourier modes, overlapping triangular basis functions and careful ring Green-function quadrature. Their evidence is specific to the tested geometries, materials and frequencies. Section 4 supplies no universal quantifier over shapes, contrasts or frequencies, and no error norm, conditioning bound or cost threshold. [Wu\u2019s author-posted full text](https://www.researchgate.net/publication/273391603_Accurate_PMCHWT_Solutions_for_Scattering_from_Arbitrarily-Shaped_Penetrable_Bodies_of_Revolution_Open_Problems_in_CEM)",
+    "significance": "Wu and Tsai already demonstrated the method on a dielectric sphere and a thick dielectric cylinder in 1977, for homogeneous bodies with axial plane-wave incidence in the cases studied. Epstein, Greengard and O\u2019Neil\u2019s 2017 preprint and 2019 paper give a high-order, static-limit-stable solver for rotationally symmetric dielectric scattering using generalized Debye sources and Nystr\u00f6m discretization. That result covers overlapping geometries while using different unknowns and a different discretization. Giunzioni, Scazzola, Merlini and Andriulli analyze low-frequency breakdown of the RWG-Galerkin PMCHWT matrix and stabilize it with quasi-Helmholtz projectors. Their analysis concerns a different matrix from Wu\u2019s Fourier and triangular-basis blocks. I found no revised version of Wu\u2019s article or later theorem with hypotheses that settle his implementation-specific efficiency suggestion. [Wu and Tsai](https://agupubs.onlinelibrary.wiley.com/doi/pdf/10.1029/RS012i005p00709), [Epstein, Greengard and O\u2019Neil](https://www.sciencedirect.com/science/article/abs/pii/S0021999119301585), [Giunzioni et al.](https://hal.science/hal-05087023/document#page=7)",
+    "settlement_test": "The smallest numbered source target suitable for a quantitative test is the Figure 6 benchmark in Section 3. Fix the homogeneous gold sphere of radius 200 nm, a 550 nm incident plane wave and relative permittivity \u22128\u22121.66i in Wu\u2019s time convention. Rebuild the stated 15 triangular basis functions per current component, reproduce the bistatic radar cross section against converged Lorenz\u2013Mie values, and report a specified angular error norm, quadrature convergence and the singular-value condition numbers of the retained mode matrices. This tests one published example. A test of the Section 4 application would fix a genuinely nonspherical profile, material pair and illumination, compare to an independently converged solution, and measure cost at equal error. A uniform claim would additionally need explicit quantifiers over geometry, material, frequency, mesh and Fourier truncation. A bound over that class or a counterexample within it would settle such a claim. [Wu, Sections 3\u20134 and Appendix 1](https://www.researchgate.net/publication/273391603_Accurate_PMCHWT_Solutions_for_Scattering_from_Arbitrarily-Shaped_Penetrable_Bodies_of_Revolution_Open_Problems_in_CEM)",
+    "aliases": "Poggio\u2013Miller\u2013Chang\u2013Harrington\u2013Wu\u2013Tsai (PMCHWT) surface integral equation, Wu\u2013Tsai dielectric body-of-revolution formulation, BOR-PMCHWT, and Fourier-mode method of moments for axisymmetric penetrable scatterers. PHYS-20138-B1 is Jakeybakeypants\u2019s later benchmark proposal. [Wu and Tsai](https://agupubs.onlinelibrary.wiley.com/doi/pdf/10.1029/RS012i005p00709), [Merged PR #813](https://github.com/Okidoki9903/unsolved-science/pull/813)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.researchgate.net/publication/273391603_Accurate_PMCHWT_Solutions_for_Scattering_from_Arbitrarily-Shaped_Penetrable_Bodies_of_Revolution_Open_Problems_in_CEM\",\"https://github.com/Okidoki9903/unsolved-science/pull/813\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20138/jakeybakeypants-spec-audit-bor-pmchwt-mie.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20138/artifacts/jakeybakeypants-audit-phys-20138.py\",\"https://agupubs.onlinelibrary.wiley.com/doi/pdf/10.1029/RS012i005p00709\",\"https://arxiv.org/html/1708.00056\",\"https://www.sciencedirect.com/science/article/abs/pii/S0021999119301585\",\"https://arxiv.org/abs/2408.01321\",\"https://hal.science/hal-05087023/document#page=7\",\"https://opg.optica.org/ao/abstract.cfm?uri=ao-38-25-5499\"]",
+    "proof_or_witness": "Known-case control for B1, with exact arithmetic in the electrostatic limit. For a homogeneous sphere with relative permittivity \u03b5r in vacuum and a uniform applied field, match the potential and normal electric displacement at radius a. The exterior dipole term is E\u2080a\u00b3 \u03b2 cos(\u03b8)/r\u00b2, where \u03b2=(\u03b5r\u22121)/(\u03b5r+2). Substitution gives \u03b2=1/61 at \u03b5r=1.05, \u03b2=35/38 at \u03b5r=36 and \u03b2=1+15i at \u03b5r=\u22122+0.2i. This reproduces the large separation in dipole response using the three B1 materials. Its scope is a sphere at zero frequency with fixed permittivity. It gives neither finite-ka efficiencies nor PMCHWT matrix conditioning. Credit Jakeybakeypants with the merged specification audit and its finite-ka Mie reference computation. The artifact computes Mie values and evaluates assumed scaling formulas. It assembles no Wu PMCHWT matrix. [Merged PR #813](https://github.com/Okidoki9903/unsolved-science/pull/813)",
+    "remaining_obligation": "A shortlist entry would require either a source-backed question with precise hypotheses or an explicitly new claim for Wu\u2019s discretization. The merged report already covers the column-header audit and the proposed B1 benchmark. Figure 6 was identified for replication, and its PMCHWT matrix was not rebuilt in this intake. GitHub\u2019s broader repository and PR searches were inaccessible, so the submission review is bounded to the verified merged report and its artifact.",
+    "human_brief": "A sphere is a good calibration target because its exact scattering solution is known. A biconcave disk still has an axis of rotation, but tilting it relative to the incoming wave changes which currents are excited. That makes an obliquely illuminated disk a useful next comparison against an independent solver for the same shape. [Published biconcave-disk scattering calculations](https://opg.optica.org/ao/abstract.cfm?uri=ao-38-25-5499)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T06:33:05.965493+00:00"
+}
