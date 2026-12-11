@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "PHYS-20128",
+    "title": "Open problems in nuclear structure near drip lines",
+    "source": "https://doi.org/10.1088/0954-3899/37/6/064017",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20128/jakeybakeypants-spec-audit-dripline-continuum-dft.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in nuclear structure near drip lines",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (FORM-21938..SOC-20819)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/995",
+          "state": "closed"
+        },
+        {
+          "title": "[PHYS-20128] Spec audit: boilerplate, tier1 mismatch & drip-line continuum truncation loopholes (PHYS-20128-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/735",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20128 is a paper-level lead. The numbered source question selected for intake is Matsuo and Nakatsukasa \u00a73.3. Can a self-consistent quasiparticle random-phase approximation (QRPA) describe the linear response of a deformed, weakly bound, paired nucleus with the physical outgoing continuum boundary condition? The hypotheses are small-amplitude response about a stationary Hartree\u2013Fock\u2013Bogoliubov (HFB) state, nonzero pairing, nonspherical deformation, and the same energy density functional for the equilibrium and residual response. The paper gives a research direction. The benchmark and quantifiers below are my intake formulation. [Original paper, \u00a73.3](https://arxiv.org/html/1001.4902#S3.SS3)",
+    "significance": "A finite box turns the continuum into discrete levels. Near neutron emission threshold, this can change the predicted strength distribution and obscure the part of a resonance width due to particles escaping.",
+    "settlement_test": "For the narrow existence test, fix one explicitly specified weakly bound, axially deformed, paired HFB solution, its regularized functional, one isoscalar monopole probe, and an energy interval crossing the first neutron-emission threshold. The test passes if there exists a reproducible self-consistent calculation of the retarded QRPA strength over that interval, with outgoing open channels and decaying closed channels, and an error check under mesh and channel refinement against an independent continuum calculation or a controlled infinite-volume limit. A counterexample to a claimed solver guarantee requires one case satisfying its stated hypotheses where the guarantee fails. A successful instance would settle this existence test for the fixed model. A universal claim across functionals and shapes would require separate hypotheses and validation.",
+    "aliases": "Continuum QRPA, coordinate-space Green\u2019s-function QRPA, linearized TDHFB, and finite-amplitude QRPA (FAM-QRPA) are relevant search terms. DRHBc-FAM is a later implementation to compare. The arXiv record lists only v1 and identifies the published DOI. PHYS-20128-B1 is the merged catalogue audit\u2019s static HFB benchmark for separation energies, drip-line placement, and radii. [arXiv version history](https://arxiv.org/abs/1001.4902) [Merged B1 audit](https://github.com/Okidoki9903/unsolved-science/pull/735)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://arxiv.org/abs/1001.4902\",\"https://arxiv.org/pdf/1001.4902\",\"https://arxiv.org/html/1001.4902\",\"https://github.com/Okidoki9903/unsolved-science/pull/735\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20128/jakeybakeypants-spec-audit-dripline-continuum-dft.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20128/artifacts/jakeybakeypants-audit-phys-20128-results.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/995\",\"https://github.com/Okidoki9903/unsolved-science/pull/995/files\",\"https://journals.aps.org/prc/abstract/10.1103/PhysRevC.80.024301\",\"https://journals.aps.org/prc/abstract/10.1103/PhysRevC.88.054305\",\"https://arxiv.org/pdf/2204.08677\"]",
+    "proof_or_witness": "Exact one-neutron control for the finite-basis concern in \u00a73.2. Set \u210f\u00b2/(2m)=1 and take the radial s-wave potential \u2212q\u00b2 on 0<r<1 fm and zero outside, with q=(\u03c0/2+0.001) fm\u207b\u00b9 and u(0)=0. On the half-line the first bound state appears at q=\u03c0/2, from zero-energy matching to a constant exterior. For a Dirichlet wall at R=50 fm, the zero-energy exterior is proportional to 50\u2212r, so the first crossing obeys q cot(q)=\u22121/49 in these units. At the chosen depth q cot(q)\u2248\u22120.001572>\u22121/49. By continuity and monotonic decrease of the lowest energy with depth, the half-line has a negative eigenvalue and the 50 fm box has none. Replacing 50 by any finite R>1 and choosing q sufficiently close to \u03c0/2 gives the same failure. This refutes a uniform fixed-box guarantee of the binding sign arbitrarily close to threshold in this one-body model. Jakeybakeypants\u2019s merged #735 already demonstrated the same physical failure numerically in a Woods\u2013Saxon control, with the 2s state shifting from \u22120.1612 MeV at 50 fm to +0.49078 MeV at 10 fm. The analytic control uses a different potential and supplies no QRPA result or many-body benchmark credit. [Source \u00a73.2](https://arxiv.org/html/1001.4902#S3.SS2) [Prior numerical witness](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20128/artifacts/jakeybakeypants-audit-phys-20128-results.json)",
+    "remaining_obligation": "Oba and Matsuo supplied outgoing boundary conditions for deformed, paired static HFB and illustrated them in \u00b3\u2078Mg. Zhang, Pei, and Xu quantified box dependence in static deformed Skyrme HFB. Sun and Meng supplied a deformed, paired monopole linear-response calculation for \u00b2\u2070\u2070Nd. Their calculation uses a 20 fm Dirac Woods\u2013Saxon basis and 1 MeV smearing for that case, so it supplies the deformation, pairing, and response ingredients while leaving the outgoing-boundary test unverified. The source search did not establish a theorem or computation meeting all the narrowed conditions. Merged #735 covers static observables and a one-body control. The files and declared scope of merged #995 show HUM-20128, a different entry. The journal DOI endpoint was inaccessible, so the source wording was checked against the authors\u2019 full arXiv manuscript. [Oba and Matsuo](https://journals.aps.org/prc/abstract/10.1103/PhysRevC.80.024301) [Zhang, Pei, and Xu](https://journals.aps.org/prc/abstract/10.1103/PhysRevC.88.054305) [Sun and Meng, \u00a7\u00a7III and V](https://arxiv.org/pdf/2204.08677) [#735](https://github.com/Okidoki9903/unsolved-science/pull/735) [#995 files](https://github.com/Okidoki9903/unsolved-science/pull/995/files)",
+    "human_brief": "A barely bound neutron spends much of its time far outside the nucleus. That makes the weakest-bound case the first one to test. Follow the response just above the energy where a neutron can escape and see whether the predicted peak changes when the outer wall moves. A peak that tracks the wall can come from the calculation\u2019s boundary.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T02:37:26.521120+00:00"
+}
