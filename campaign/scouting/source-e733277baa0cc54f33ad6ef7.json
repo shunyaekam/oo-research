@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20157",
+    "title": "Open problems in particle astrophysics",
+    "source": "https://doi.org/10.1016/j.nima.2012.02.002",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in particle astrophysics",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20097, PHYS-20098, PHYS-20123, PHYS-20125, PHYS-20129 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3543",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20157 is a paper-level lead. The closest verified locator in Paolo Lipari\u2019s 2012 RICAP proceedings is the section titled \u201cCosmic rays.\u201d I could not verify an author-numbered question in the available publisher preview. Intake question 1, formulated from the prior audit: For every pair of steady, lossless leaky-box models with the same fixed positive source and residence-time normalizations, Q(r)=Q\u2080r\u207b\u1d45 and \u03c4(r)=\u03c4\u2080r\u207b\u1d5f, does equality of the entire primary spectrum N(r)=Q(r)\u03c4(r) for all normalized rigidities r>0 imply equality of \u03b1 and \u03b4 separately?",
+    "significance": "The primary spectrum combines the effects of injection and escape. An exact fit to that spectrum can therefore leave different source spectra observationally indistinguishable within the model.",
+    "settlement_test": "For the universal uniqueness claim, one admissible pair with different indices and identical N(r) for every r>0 is decisive. For the physical inference, an independent observable must constrain escape under a specified transport model well enough to discriminate between source spectra that fit the same primary data.",
+    "aliases": "Galactic cosmic-ray source-spectrum inference, injection\u2013escape degeneracy, source\u2013propagation degeneracy, steady leaky-box non-identifiability. Lipari\u2019s same-title AIP proceedings contribution, DOI 10.1063/1.4715397, is a separate bibliographic record. I found no verified revised edition of the cited RICAP paper.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.sciencedirect.com/science/article/abs/pii/S0168900212001374\",\"https://pubs.aip.org/aip/acp/issue/1444/1\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145082-50/submissions/solutions/PHYS-20157/jakeybakeypants-spec-audit-phys-20157-source-escape-spectrum-degeneracy.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145082-50/submissions/solutions/PHYS-20157/artifacts/jakeybakeypants-spec-audit-phys-20157-source-escape-spectrum-degeneracy/verify_phys_20157.py\",\"https://arxiv.org/pdf/1608.02018\",\"https://arxiv.org/abs/2204.13085\",\"https://journals.aps.org/prd/abstract/10.1103/5kq1-gqhw\"]",
+    "proof_or_witness": "Jakeybakeypants\u2019s open PR #3543 already gives the counterexample. The index pairs (7/3, 1/3) and (13/6, 1/2) have the same sum, 8/3, so their primary spectra agree for every r>0. At r=10\u2076 the second model\u2019s injection rate is ten times the first\u2019s. The notebook replay used exact rational arithmetic and a negative control whose index sum differs. Runnable Python:\nfrom fractions import Fraction as F\na, b, c = (14, 2), (13, 3), (13, 2)\nx = F(10)\nprint(sum(a) == sum(b), sum(a) == sum(c), x**(-b[0]) / x**(-a[0]))\nExpected and observed output is `True False 10`. The tuples give exponent numerators with denominator 6, and r=x\u2076. The all-rigidity result follows from exponent addition. Its scope is the audit\u2019s steady, lossless power-law model. [Prior audit](https://github.com/Okidoki9903/unsolved-science/pull/3543)",
+    "remaining_obligation": "The publisher exposed the abstract, introduction and section previews. Full text and the closed and merged submission search could not be verified, so the intake still lacks an exact numbered claim from the original and a complete submission comparison. Lipari\u2019s 2017 paper uses a source-rate times characteristic-time relation and discusses secondary-to-primary ratios as an escape diagnostic. Lipari\u2019s 2022 isotope analysis and Lipari and Vernetto\u2019s 2026 diffuse-emission analysis constrain transport through additional observables under model assumptions. I found no theorem in those papers that settles the broader source inference. [2017 paper](https://arxiv.org/pdf/1608.02018) [2022 isotope analysis](https://arxiv.org/abs/2204.13085) [2026 diffuse-emission analysis](https://journals.aps.org/prd/abstract/10.1103/5kq1-gqhw)",
+    "human_brief": "A source spectrum that falls quickly and particles that escape quickly can both reduce the number of high-rigidity particles reaching us. That is why the next measurement should probe time spent in the Galaxy. Radioactive beryllium-10 can serve as a clock because some of it decays in transit. How much was produced in the first place matters, so production cross sections enter the test. [Lipari\u2019s beryllium analysis](https://arxiv.org/abs/2204.13085)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T14:33:28.829486+00:00"
+}
