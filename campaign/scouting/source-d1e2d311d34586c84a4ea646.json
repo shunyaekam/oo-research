@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20096",
+    "title": "Light scattering theory and programs: Discussion of latest advances and open problems",
+    "source": "https://doi.org/10.1016/j.jqsrt.2012.03.036",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Light scattering theory and programs: Discussion of latest advances and open problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-10066, PHYS-10073, PHYS-10075, PHYS-10076, PHYS-10078 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3541",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20096. The numbered source location is \u00a74, \u201cParticles on surfaces,\u201d in Wriedt\u2019s 2011 companion paper. It identifies multiple layers and optically anisotropic layers as open directions. The selected subquestion is the isotropic multilayer case, stated here as a precise existence question. Does there exist a discrete dipole formulation that works for every finite stack of homogeneous isotropic planar layers and every finite dipole discretization of a bounded particle in that background, with dipole centers off the interfaces, at fixed frequency with prescribed illumination and a well-defined outgoing Green tensor and nonsingular dipole system? Wriedt\u2019s 2012 publisher preview establishes the survey topic. I could verify the section numbering and wording in the 2011 paper only. [Wriedt 2011](https://riviste.unime.it/index.php/AAPP/it/article/download/C1V89S1P014/504) \u00b7 [Wriedt 2012](https://www.sciencedirect.com/science/article/abs/pii/S0022407312001835)",
+    "significance": "Reflections from several interfaces can reinforce or cancel one another before the field returns to the particle. A multilayer model must account for their combined effect on both particle excitation and dipole\u2013dipole coupling.",
+    "settlement_test": "A constructive resolution gives the outgoing layered Green tensor, uses the field of the illuminated bare stack to drive the dipoles, includes the reflected field of each dipole at its own location, and reconstructs the outgoing field from the solved dipoles. The exact notebook control tests the background reflection factor. For indices 1, 2, and 4 at normal incidence, accept amplitudes 0 and \u22123/5 for quarter-wave and half-wave film thicknesses respectively. Substituting a single interface of indices 1 and 4 must fail the quarter-wave check.",
+    "aliases": "Stratified-medium light scattering, layered-medium discrete dipole approximation (LM-DDA), coupled-dipole approximation with a layered dyadic Green tensor. Wriedt\u2019s 2011 companion is titled \u201cLight scattering theory and programs: Open problems and questions.\u201d",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://www.sciencedirect.com/science/article/abs/pii/S0022407312001835\",\"https://riviste.unime.it/index.php/AAPP/it/article/download/C1V89S1P014/504\",\"https://www.epfl.ch/labs/nam/wp-content/uploads/2023/05/047.pdf\",\"https://userpages.cs.umbc.edu/simsek/cps/cp029.pdf\",\"https://elib.dlr.de/203417/1/1-s2.0-S0022407324000712-main.pdf\",\"https://github.com/Okidoki9903/unsolved-science/pull/3541\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/refs/heads/auto/bundle-1796144970-50/submissions/solutions/PHYS-20096/jakeybakeypants-spec-audit-phys-20096-fixed-grid-scattering-alias.json\"]",
+    "proof_or_witness": "Paulus and Martin (2001) formulated scattering by embedded objects using a stratified-background Green tensor. Simsek and Sonmez (2011), \u00a7\u00a72\u20133, gave the direct LM-DDA construction for a finite planar stack with scalar layer permittivities and permeabilities. The particle is represented by polarizable dipoles. Each dipole is driven by the bare-stack incident field, the fields of the other dipoles through the full layered tensor, and its own reflected field through the regular reflected part. Solving the resulting finite system and summing the dipole fields gives the scattered field in the DDA model. An inclusion near a multilayer surface is covered by placing its dipoles in the incident half-space. Doicu, Efremenko, Wirth, and Wriedt (2024) later gave a multipole treatment for total internal reflection microscopy in a stratified medium, with stack composition in Appendix A. [Paulus and Martin](https://www.epfl.ch/labs/nam/wp-content/uploads/2023/05/047.pdf) \u00b7 [Simsek and Sonmez](https://userpages.cs.umbc.edu/simsek/cps/cp029.pdf) \u00b7 [Doicu et al.](https://elib.dlr.de/203417/1/1-s2.0-S0022407324000712-main.pdf)\n\nExact Python control, run successfully. Expected output `0 -3/5 -3/5`. The witness checks one plane-wave component of the planar background. Full particle scattering also requires the other angular components and the coupled-dipole solve.\n\n```python\nfrom fractions import Fraction as F\n\ndef r(a, b):\n    return F(a-b, a+b)\n\na, b = r(1, 2), r(2, 4)\nout = [(a+b*z)/(1+a*b*z) for z in (-1, 1)]\nassert out == [0, F(-3, 5)] and r(1, 4) != out[0]\nprint(*out, r(1, 4))\n```",
+    "remaining_obligation": "The verdict covers the isotropic planar multilayer formulation. Optically anisotropic layers and any uniform convergence or error guarantee for continuum Maxwell scattering require separate evidence. I read Jakeybakeypants\u2019s open PR #3541 and its audit, which establishes a fixed-angle benchmark loophole. Its observable and hypotheses concern sampled Rayleigh phase densities, so it provides no resolution of the layered-particle question. The GitHub history search and main-branch submission directory were inaccessible, leaving closed and merged coverage unverified. The full 2012 article was also inaccessible. The filesystem denied access to the web-access skill file, so I used the web tool directly. [PR #3541](https://github.com/Okidoki9903/unsolved-science/pull/3541) \u00b7 [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmprd_igpnj/work/Progress.txt)",
+    "human_brief": "A film can cancel reflection straight on because the waves reflected from its two surfaces arrive out of step. A nearby particle also sends fields toward the film at oblique angles and through components that decay with distance. That is why I would test the solver at small particle-to-film gaps even after the straight-on reflection check passes.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T00:24:59.328293+00:00"
+}
