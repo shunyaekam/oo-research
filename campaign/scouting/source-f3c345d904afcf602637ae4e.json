@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20145",
+    "title": "Chen\u2013Ricci Inequality for CR-Warped Products and Related Open Problems",
+    "source": "https://doi.org/10.1007/s00009-021-01722-8",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Chen\u2013Ricci Inequality for CR-Warped Products and Related Open Problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20097, PHYS-20098, PHYS-20123, PHYS-20125, PHYS-20129 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3543",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20145 is a paper-level lead. For Problem 1, Abdulqader Mustafa and Siraj Uddin identify their 2021 Theorem 4.1 as a Chen\u2013Ricci bound relating intrinsic Ricci curvature to the mean curvature vector for isometrically immersed CR-warped products in complex space forms. The publisher preview confirms that attribution and identifies Problems 3 and 4 as separate open questions. It does not expose their statements or the full formula and equality hypotheses of Theorem 4.1. [Mustafa and Uddin, 2021](https://link.springer.com/article/10.1007/s00009-021-01722-8)",
+    "significance": "An exact check of a pointwise Ricci bound must account for direction as well as location. The same immersed warped product can attain equality in one unit direction and have strict inequality in another at the same point.",
+    "settlement_test": "For the verified flat restriction of Problem 1, quantify over every isometric immersion of an n-dimensional CR-warped product into flat complex Euclidean space, every point p, and every unit X in T_pM. The claim is Ric_p(X,X) \u2264 n\u00b2\u2016H(p)\u2016\u00b2/4. B.-Y. Chen's 1999 Theorem 4 already proves it because flat complex Euclidean space is a real space form of sectional curvature zero. For either original open question, first recover the exact ambient class, immersion hypotheses, direction quantifiers and proposed conclusion. A theorem covering those hypotheses or an admissible exact counterexample to a universal formulation would settle it. [Chen, Theorem 4](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C2A2DF3383777584AE7F103A29356C99/S0017089599970271a.pdf/div-class-title-relations-between-ricci-curvature-and-shape-operator-for-submanifolds-with-arbitrary-codimensions-div.pdf#page=6)",
+    "aliases": "Chen\u2013Ricci inequality for CR-warped product submanifolds in complex space forms. Search variants included holomorphic-base, totally-real-fiber warped products and K\u00e4hler/Kaehler spellings. The later first Chen inequality uses a \u03b4-invariant and sectional curvature, and the cosymplectic paper treats contact CR-warped products in a different ambient class.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://link.springer.com/article/10.1007/s00009-021-01722-8\",\"https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C2A2DF3383777584AE7F103A29356C99/S0017089599970271a.pdf/div-class-title-relations-between-ricci-curvature-and-shape-operator-for-submanifolds-with-arbitrary-codimensions-div.pdf#page=6\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145082-50/submissions/solutions/PHYS-20145/jakeybakeypants-spec-audit-phys-20145-exact-probes-miss-directions.json\",\"https://arxiv.org/html/2605.19601v1\",\"https://pubmed.ncbi.nlm.nih.gov/43138373/\",\"https://dergipark.org.tr/en/pub/iejg/article/1770610\"]",
+    "proof_or_witness": "Flat-case control, using the immersion in Jakeybakeypants's open PR #3543. For z \u2260 0, F(z,t) = (z cos t, z sin t) induces |dz|\u00b2 + |z|\u00b2dt\u00b2. The base tangent plane is complex and J sends the fiber tangent to the normal. At z=1, t=0, differentiation gives the shape matrix A below in the radial, angular and fiber frame. The Gauss contraction is tr(A)A \u2212 A\u00b2, which is diagonal here. Exact Python replay:\n\n```python\nfrom fractions import Fraction\nA = ((0, 0, 0), (0, 0, 1), (0, 1, 0))\nt = sum(A[i][i] for i in range(3))\nr = tuple(t*A[i][i] - sum(x*x for x in A[i]) for i in range(3))\nb = Fraction(t*t, 4)\nassert r == (0, -1, -1) and max(r) == b and r[1] < b\nprint(r, b)\n```\n\nOutput was `(0, -1, -1) 0`. The largest eigenvalue equals the bound, covering every unit direction at that point. The angular direction fails the equality test. The audit's original counterexample concerns an illustrative comparison against fiber Ricci curvature and credits a gap in finite directional verification. [PR #3543](https://github.com/Okidoki9903/unsolved-science/pull/3543)",
+    "remaining_obligation": "Obtain the 2021 full text and verify closed and merged exact-item submissions. The available GitHub endpoints did not establish that history. The later paper by Mustafa, Sati, De, \u00d6zel and Pigazzini proves a first Chen inequality on CR-warped products in complex space forms. The paper by Mustafa, \u00d6zel, Sat\u0131 and Linker proves a contact Chen\u2013Ricci inequality in cosymplectic space forms. Neither comparison establishes a resolution of the unverified 2021 Problems 3 or 4. The calculation and source-access limits are recorded in Progress.txt. [First Chen paper](https://arxiv.org/html/2605.19601v1) [Cosymplectic paper](https://dergipark.org.tr/en/pub/iejg/article/1770610)",
+    "human_brief": "Picture a circle fiber whose radius grows as you move outward along the base. Moving outward and moving around the base probe different curvature. In this example, adding more sample points in the angular direction would keep missing the radial maximum. For the next exact check, compare the principal Ricci directions at each point.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T08:39:29.434237+00:00"
+}
