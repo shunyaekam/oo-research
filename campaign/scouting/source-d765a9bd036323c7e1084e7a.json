@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20132",
+    "title": "Asteroid families: open problems",
+    "source": "https://doi.org/10.1016/j.pss.2004.07.004",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20132/jakeybakeypants-spec-audit-asteroid-families-hcm.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Asteroid families: open problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20132] Spec audit: paywalled 2004 review, tier1 mismatch & HCM chaining/osculating loopholes (PHYS-20132-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/770",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20132. The 2004 abstract asks how much of present-day asteroid-family structure reflects the original collision and how much reflects subsequent orbital evolution. Item (2) of Cellino, Dell\u2019Oro and Tedesco\u2019s 2009 follow-up explicitly identifies initial fragment ejection velocities and later evolution as the competing contributions. The narrow question checked here is whether the exact present-day semimajor-axis V-border uniquely determines both contributions when they have the same inverse-diameter scaling. The 2004 full text was inaccessible, so the item number is verified only for the 2009 follow-up.",
+    "significance": "In the equal-scaling model, attributing the entire V-border width to thermal drift overestimates the drift contribution whenever ejection gives the family a nonzero initial width. This affects any age estimate that treats the family as initially narrow.",
+    "settlement_test": "Fix the family center and common normalization. For all nonnegative ejection and integrated-drift coefficients E and Y, assume their contributions to the border add and both scale as 1/D for every diameter D > 0. Unique recovery requires that equality of the complete border functions imply equality of the coefficient pairs. One pair of distinct admissible inputs with identical borders for every D > 0 refutes uniqueness.",
+    "aliases": "Initial ejection velocity versus Yarkovsky spreading, ejection\u2013drift degeneracy, initial velocity V-shapes, and semimajor-axis versus inverse-diameter V-border. The 2009 follow-up is titled Asteroid families: Current situation.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://doi.org/10.1016/j.pss.2004.07.004\",\"https://www.researchgate.net/publication/222793264_Asteroid_families_Open_problems\",\"https://www.academia.edu/113858126/Asteroid_families_Current_situation\",\"https://github.com/Okidoki9903/unsolved-science/pull/770\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20132/jakeybakeypants-spec-audit-asteroid-families-hcm.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20132/artifacts/jakeybakeypants-audit-phys-20132-results.json\",\"https://arxiv.org/html/1708.03662\",\"https://www.sciencedirect.com/science/article/pii/S001910350500504X\",\"https://arxiv.org/abs/1705.09226\",\"https://arxiv.org/abs/1804.00505\"]",
+    "proof_or_witness": "Bolin, Walsh, Morbidelli and Delb\u00f3 establish the V-border degeneracy in \u00a7II and Eq. (10) of Initial velocity V-shapes of young asteroid families. With a fixed center and normalization, equal exponents of one and additive widths give W(D) = (E+Y)/D. Thus (1,2) and (2,1) agree for every D > 0. The exact notebook check returned widths [3, 3/2, 3/5] at D = 1, 2, 5 for both pairs. The unequal-sum control (1,3) returned [4, 2, 4/5]. Replay in Python:\nfrom fractions import Fraction\ndef border(e, y):\n    return [Fraction(e+y, d) for d in (1, 2, 5)]\nassert border(1, 2) == border(2, 1) != border(1, 3)\nThe witness concerns the border alone. Vokrouhlick\u00fd and coauthors\u2019 Eos study used additional dynamical structure and obtained a family-specific fit. The merged PR #770 credits Jakeybakeypants with the B1 benchmark specification and synthetic controls, including a false merge of two planted families at 45 m/s and a reported 24.19-fold dispersion increase with osculating elements. Radovi\u0107, Novakovi\u0107, Carruba and Mar\u010deta had already demonstrated reducing HCM chaining by removing identified interlopers before reclustering. These results concern membership and benchmark design. The B1 age-dating requirement does not establish unique recovery of the two V-border contributions.",
+    "remaining_obligation": "The narrow equal-scaling model is a prior resolution. The catalogue entry remains insufficiently specified because the 2004 full text and its exact question numbering could not be verified, and the accessible abstract gives a broader empirical problem. Public searches found PR #770, whose maintainer explicitly confirmed the merge. Repository-wide PR search access was incomplete. The calculation is recorded in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpyt5k7nsi/work/Progress.txt).",
+    "human_brief": "A collision can throw small fragments farther, and sunlight can also push small fragments farther over time. When both effects have the same size dependence, a sharper picture of the same V still leaves their contributions ambiguous. For a family away from strong orbital resonances, check how fragment size relates to orbital tilt. The collision can change tilt immediately, while the dominant thermal drift mainly changes orbital size.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T05:05:03.944576+00:00"
+}
