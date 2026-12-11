@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20166",
+    "title": "Unfolding the Labyrinth: Open Problems in Mathematics, Physics, Astrophysics, and Other Areas of Science",
+    "source": "https://doi.org/10.48550/arxiv.math/0609238",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20166/jakeybakeypants-spec-audit-unfolding-labyrinth-anthology.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Unfolding the Labyrinth: Open Problems in Mathematics, Physics, Astrophysics, and Other Areas of Science",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20166] Spec audit: math.GM preprint peer-review contradiction & 4-discipline anthology loopholes (PHYS-20166-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1038",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20166, \u00a72.4, p. 26 of Unfolding the Labyrinth, asks whether the positive integers can be partitioned into infinitely many arbitrary classes with an \u2113-term arithmetic progression in one class, for integer \u2113 > 3, and asks for the maximum \u2113. Take the common difference to be a positive integer. The wording admits an existence reading, \u2200\u2113 > 3 \u2203 partition \u2203 class \u2203 progression, and an arbitrary-partition reading, asking for which \u2113 > 3 every such partition has a class containing such a progression. ArXiv v1 and v2 have the same wording on this point. [Anthology \u00a72.4](https://arxiv.org/pdf/math/0609238#page=26)",
+    "significance": "The answer depends on who chooses the partition. Under the existence reading, a single partition supports arbitrarily long progressions. Under the arbitrary-partition reading, the guarantee already fails at \u2113 = 4, the smallest requested length.",
+    "settlement_test": "For existence, exhibit a partition into infinitely many nonempty classes and give a progression for each requested length. A single partition meeting this test for all lengths proves that no finite maximum exists. For a universal guarantee, exhibit a partition into infinitely many nonempty classes in which every class lacks a progression of the requested length. One partition rules out all \u2113 > 3 if every class lacks even a two-term progression.",
+    "aliases": "Smarandache\u2019s Problem 15 in Thirty-Six Unsolved Problems in Number Theory is the earlier statement of the same question. The related established theorem is the Erd\u0151s\u2013Graham canonical van der Waerden theorem, stated in finite form by Pr\u00f6mel and Voigt in 1983. Restrict any partition of the positive integers to a sufficiently long initial interval and use class labels as colors. For each prescribed length, the theorem gives a progression whose labels are all equal or all distinct. Tom C. Brown\u2019s 2023 paper restates this dichotomy for colorings of the positive integers. [Problem 15](https://arxiv.org/pdf/math/0010143#page=14), [Pr\u00f6mel and Voigt](https://www.cs.umd.edu/users/gasarch/TOPICS/vdw/canhj.pdf#page=1), [Brown](https://math.colgate.edu/~integers/x54/x54.pdf#page=1)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/math/0609238\",\"https://arxiv.org/pdf/math/0609238v1\",\"https://arxiv.org/pdf/math/0609238\",\"https://arxiv.org/pdf/math/0010143\",\"https://github.com/Okidoki9903/unsolved-science/pull/1038\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20166/jakeybakeypants-spec-audit-unfolding-labyrinth-anthology.json\",\"https://www.cs.umd.edu/users/gasarch/TOPICS/vdw/canhj.pdf#page=1\",\"https://math.colgate.edu/~integers/x54/x54.pdf#page=1\"]",
+    "proof_or_witness": "Existence witness. Put all even positive integers in one class and give each odd positive integer its own singleton class. For every \u2113 \u2265 1, the even class contains 2, 4, \u2026, 2\u2113. Universal counterexample. Give every positive integer its own singleton class. With positive common difference, even a two-term progression needs two distinct elements. These constructions settle both readings of \u00a72.4 under its stated allowance of arbitrary classes.",
+    "remaining_obligation": "None for \u00a72.4 under the stated hypotheses. The verdict applies to this numbered question. Credit Jakeybakeypants for identifying the catalogue\u2019s anthology-level scope problem in merged PR #1038. The report\u2019s PHYS-20166-B1 concerns how to specify and verify catalogue entries. The repository-wide PR query was inaccessible, so submission coverage beyond the verified merged report is uncertain. [Merged PR #1038](https://github.com/Okidoki9903/unsolved-science/pull/1038)",
+    "human_brief": "Think of equally spaced marks along a ruler, each carrying a label. If the labeling apparatus can give every mark a fresh label, repeated spacing can never produce a same-label run. That makes the first thing to check the supply of labels. A fixed palette brings the classical finite-color theorem into play. An unlimited palette makes the singleton construction decisive.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T23:42:43.112741+00:00"
+}
