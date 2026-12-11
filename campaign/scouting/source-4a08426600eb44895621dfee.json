@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20095",
+    "title": "Error Controllable Solutions of Large-Scale Problems in Electromagnetics: MLFMA-Accelerated Locally Corrected Nystr\u00f6m Solutions of CFIE in 3D [Open Problems in CEM]",
+    "source": "https://doi.org/10.1109/map.2013.6586692",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Error Controllable Solutions of Large-Scale Problems in Electromagnetics: MLFMA-Accelerated Locally Corrected Nystr\u00f6m Solutions of CFIE in 3D [Open Problems in CEM]",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-10066, PHYS-10073, PHYS-10075, PHYS-10076, PHYS-10078 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3541",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20095 is a paper-level lead. The accessible abstract by Ian Jeffrey, Jonatan Aronsson, Mohammad Shafieipour, and Vladimir Okhmatovski identifies three themes: geometrically singular scatterers, well-conditioned operators, and fast iterative and direct solvers. The full text was inaccessible, so I could not verify a question number, exact wording, or original quantifiers. [Original authors\u2019 abstract](https://www.researchgate.net/publication/257137983_Error_Controllable_Solutions_of_Large-Scale_Problems_in_Electromagnetics_MLFMA-Accelerated_Locally_Corrected_Nystrom_Solutions_of_CFIE_in_3D_Open_Problems_in_CEM)",
+    "significance": "The authors report a maximum relative error of order 10\u207b\u2079 for a sphere. Extending error control to sharp-edged scatterers requires accounting for the surface-current approximation as well as the multipole and linear-solve errors. [Original authors\u2019 abstract](https://www.researchgate.net/publication/257137983_Error_Controllable_Solutions_of_Large-Scale_Problems_in_Electromagnetics_MLFMA-Accelerated_Locally_Corrected_Nystrom_Solutions_of_CFIE_in_3D_Open_Problems_in_CEM)",
+    "settlement_test": "Provisional test for the geometric-singularity theme, pending the paper\u2019s wording. Specify the admissible closed perfectly conducting surfaces, positive wavenumbers, incident fields, and error norm. For every admissible instance and every tolerance \u03b5 > 0, prove that the specified LCN\u2013CFIE method with MLFMA terminates with a certified error at most \u03b5. Include a work bound if the original question requires one, and state which parameters its constants may depend on. A certified admissible family violating a claimed bound would refute that bound. One isolated failed run would only test its particular implementation and settings.",
+    "aliases": "LCN\u2013CFIE, locally corrected Nystr\u00f6m combined-field integral equation, MLFMA-accelerated Nystr\u00f6m, and multilevel fast multipole algorithm. \u00d6zg\u00fcr Erg\u00fcl\u2019s companion introduction has the separate DOI 10.1109/MAP.2013.6586691. [Companion introduction](https://www.researchgate.net/publication/260583418_Open_problems_in_cem_introduction_to_error_controllable_solutions_of_large-scale_problems_in_electromagnetics_mlfma_accelerated_locally_corrected_nystrom_solutions_of_cfie_in_3d)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.researchgate.net/publication/257137983_Error_Controllable_Solutions_of_Large-Scale_Problems_in_Electromagnetics_MLFMA-Accelerated_Locally_Corrected_Nystrom_Solutions_of_CFIE_in_3D_Open_Problems_in_CEM\",\"https://www.researchgate.net/publication/260583418_Open_problems_in_cem_introduction_to_error_controllable_solutions_of_large-scale_problems_in_electromagnetics_mlfma_accelerated_locally_corrected_nystrom_solutions_of_cfie_in_3d\",\"https://github.com/Okidoki9903/unsolved-science/pull/3541\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796144970-50/submissions/solutions/PHYS-20095/jakeybakeypants-spec-audit-phys-20095-undefined-baseline-fixed-seed-cache.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796144970-50/submissions/solutions/PHYS-20095/artifacts/jakeybakeypants-spec-audit-phys-20095-undefined-baseline-fixed-seed-cache/verify_phys_20095.py\",\"https://web.ma.utexas.edu/users/og/PUBLICATIONS/paper_NystrConv.pdf\",\"https://usncursi.org/archive/aps-ursi/2015/URSI/3412.pdf\",\"https://open.metu.edu.tr/handle/11511/82894\",\"https://www.researchgate.net/publication/403598520_A_High-Order_Fast_Boundary_Element_Method_as_a_Benchmarking_Computational_Framework_for_RCS_Analysis_of_PEC_Targets\"]",
+    "proof_or_witness": "Exact conditioning control checked by integer arithmetic. Let A = diag(1, 2\u207b\u00b2\u2070), b = (1,0), x = (1,0), and x\u0303 = (1,1). Then Ax = b and Ax\u0303 \u2212 b = (0,2\u207b\u00b2\u2070). The relative Euclidean residual is 2\u207b\u00b2\u2070 and the relative solution error is 1. This witness has scope only as a finite-dimensional conditioning example. Independently, Jakeybakeypants\u2019s open PR #3541 supplies a 40-variable random-matrix surrogate at seed 12345 that compares cached answers and loose tolerances. Credit that report as a catalogue benchmark audit. [PR #3541](https://github.com/Okidoki9903/unsolved-science/pull/3541)\n\nGonzalez and Li\u2019s Theorem 3.1 proves convergence in the maximum norm for their weakly singular second-kind equations under (A0)\u2013(A8) and unique continuous solvability. It assumes a closed bounded C^{1,1} surface and gives O(h^{min(\u2113,p,m)}) for quadrature order \u2113 \u2265 1, correction degree p \u2265 1, surface regularity C^{m+1,1}, and solution regularity C^{m,1} with m \u2265 1. Those surface hypotheses exclude sharp edges. [Gonzalez and Li, Theorem 3.1](https://web.ma.utexas.edu/users/og/PUBLICATIONS/paper_NystrConv.pdf#page=12)\n\nKillian and coauthors retain LCN\u2013CFIE and use adaptive cross approximation with direct LU. Kalfa, Erg\u00fcl, and Ert\u00fcrk control the MLFMA translation operator with multiple-precision arithmetic. Babazadeh and coauthors benchmark sharp-edged conducting targets using a Chebyshev MFIE and hierarchical matrices. Each result covers a different part of the lead, and none establishes the provisional end-to-end claim above. [Killian et al.](https://usncursi.org/archive/aps-ursi/2015/URSI/3412.pdf) [Kalfa et al.](https://open.metu.edu.tr/handle/11511/82894) [Babazadeh et al.](https://www.researchgate.net/publication/403598520_A_High-Order_Fast_Boundary_Element_Method_as_a_Benchmarking_Computational_Framework_for_RCS_Analysis_of_PEC_Targets)",
+    "remaining_obligation": "Recover pp. 294\u2013308 and verify whether the authors number the questions. Then map the exact hypotheses to the later results. The targeted GitHub closed and merged searches and the main-branch submission directory were inaccessible, so the review of merged reports remains incomplete.",
+    "human_brief": "A sphere is a good calibration case because the surface is smooth and the scattered field has an analytic reference. At a sharp conducting edge, the surface current can change very rapidly. That makes a sharp-edge test with refinement concentrated near the edge a better next check for the geometry question. A far-field comparison alone can miss local current error.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T00:11:43.048367+00:00"
+}
