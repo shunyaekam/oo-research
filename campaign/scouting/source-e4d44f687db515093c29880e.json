@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-20098",
+    "title": "Imaging with LINC-NIRVANA, the Fizeau interferometer of the Large Binocular Telescope: state of the art and open problems",
+    "source": "https://doi.org/10.1088/0266-5611/27/11/113001",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Imaging with LINC-NIRVANA, the Fizeau interferometer of the Large Binocular Telescope: state of the art and open problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20097, PHYS-20098, PHYS-20123, PHYS-20125, PHYS-20129 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3543",
+          "state": "open"
+        },
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (PHYS-21398..SOC-20761)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/854",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20098, Bertero et al. (2011), \u00a78(iii), asks for mathematically sound and efficient acceleration and explicitly identifies scaled gradient projection (SGP) for multiple-image Richardson\u2013Lucy as work in progress. I selected its convergence subquestion. For every finite periodic grid, every finite collection of known nonnegative unit-sum point spread functions (PSFs), strictly positive known backgrounds, nonnegative Poisson counts, and every nonnegative starting image, do full-data SGP iterates converge to a minimizer of the summed generalized Kullback\u2013Leibler objective in equation (5), given the Armijo rule, bounded positive trial steps, and the scaling condition of Bonettini and Prato\u2019s Theorem 3.1? [Original review, \u00a78(iii)](https://person.dibris.unige.it/bertero-mario/papers-PDF/IP_LINCNIRVANA.pdf#page=29)",
+    "significance": "The result gives a convergence guarantee for fitting several exposures of the same sky scene, including when their PSFs share unobserved spatial modes. The 2012 implementation also reports timing gains on simulated LINC-NIRVANA images. [Prato et al., \u00a7\u00a72.3 and 4.2](https://arxiv.org/html/1210.2258)",
+    "settlement_test": "Show that the Poisson objective is smooth and convex on the feasible set, attains its minimum, and that the full-data update satisfies the SGP theorem\u2019s step and scaling conditions. A valid counterexample would be a nonconvergent sequence under all those hypotheses. For a uniform speed claim, a comparator, stopping criterion, and class of inputs would also need to be specified.",
+    "aliases": "Multiple-image Richardson\u2013Lucy (RL), multiple-image Poisson deconvolution, constrained generalized KL or Csisz\u00e1r I-divergence minimization, and scaled gradient projection (SGP). The review treats ordered-subsets expectation maximization (OSEM) as a separate update.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://person.dibris.unige.it/bertero-mario/papers-PDF/IP_LINCNIRVANA.pdf\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543/files\",\"https://github.com/Okidoki9903/unsolved-science/pull/854\",\"https://github.com/Okidoki9903/unsolved-science/pull/854/files\",\"https://arxiv.org/html/1210.2258\",\"https://arxiv.org/html/1406.6601\",\"https://arxiv.org/abs/1305.0421\",\"https://iris.unimo.it/retrieve/e31e124c-dcda-987f-e053-3705fe0a095a/PratoBlindHANDLE%2011380-1065549.pdf\"]",
+    "proof_or_witness": "Prato, Cavicchioli, Zanni, Boccacci and Bertero (2012) give the full-data multi-image SGP algorithm and GPU implementation. Bonettini and Prato (2015), Theorem 3.1, prove convergence of the entire iterate sequence when the scaling eigenvalues lie in [1/\u03bc\u2096, \u03bc\u2096] and \u03a3\u2096(\u03bc\u2096\u00b2\u22121) is finite. For the review\u2019s periodic model the feasible orthant is closed and convex, positive backgrounds give smoothness, and the Hessian in equation (7) is positive semidefinite. Unit-sum PSFs preserve flux, so the linear term grows with total object flux while the count-weighted log terms grow at most logarithmically. This gives coercivity and an attained minimum. Positive backgrounds also bound the Hessian on the orthant, so Theorem 3.2 gives an O(1/k) objective gap under the same algorithmic conditions. [Multi-image implementation](https://arxiv.org/html/1210.2258) [Theorems 3.1\u20133.2](https://arxiv.org/html/1406.6601)\n\nExact notebook check, scoped to a 2\u00d72 periodic model. Both PSFs are uniform, with backgrounds 1 and 2 and counts 4 and 5 at every pixel. The two strictly positive scenes below give identical means and zero gradient, hence both minimize the convex objective. The third scene fails the zero-gradient check. This verifies why the theorem applies without requiring a unique minimizer. Jakeybakeypants\u2019s open PR #3543 already demonstrates exact-fit ambiguity with a different toy PSF. Credit belongs to that submission for its catalog audit. [PR #3543](https://github.com/Okidoki9903/unsolved-science/pull/3543/files)\n\n```python\nfrom fractions import Fraction as F\n\ndef check(x):\n    means = tuple(F(sum(x), 4) + b for b in (1, 2))\n    return means, sum(1 - F(g) / m for g, m in zip((4, 5), means))\n\na, b, c = map(check, [(1, 2, 4, 5), (3, 3, 3, 3), (1, 2, 4, 4)])\nassert a == b == ((4, 5), 0)\nassert c == ((F(15, 4), F(19, 4)), F(-34, 285))\n```\n\nBoth assertions passed. Inputs and results are recorded in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpt76laexy/work/Progress.txt).",
+    "remaining_obligation": "This verdict covers the convergence subquestion of \u00a78(iii) for full-data SGP with the later scaling condition. Fixed scaling bounds alone do not imply that condition. Uniform speedup and convergence of multiplicatively relaxed OSEM remain outside this result. The blind-deconvolution follow-ups address \u00a78(iv) through inexact alternating minimization and stationary-point guarantees. Merged PR #854 covers SOC-20098 among its audited entries. GitHub\u2019s repository-wide and path-history queries were inaccessible, so coverage of other merged reports is unverified. The web-access skill file was inaccessible under the active filesystem permissions, and I used the available web search. [Merged PR #854](https://github.com/Okidoki9903/unsolved-science/pull/854) [Blind deconvolution follow-up](https://iris.unimo.it/retrieve/e31e124c-dcda-987f-e053-3705fe0a095a/PratoBlindHANDLE%2011380-1065549.pdf)",
+    "human_brief": "If the goal is to distinguish two nearby stars, first check whether any observed baseline angle preserves the detail that separates them. Rotating the baseline changes which directions the telescope resolves well. If every exposure loses that detail, more iterations can improve the fit while leaving the two stars indistinguishable.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T00:39:10.219196+00:00"
+}
