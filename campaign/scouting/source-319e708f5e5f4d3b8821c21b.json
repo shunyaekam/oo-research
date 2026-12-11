@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20147",
+    "title": "Open problems of magnetic island control by electron cyclotron current drive",
+    "source": "https://doi.org/10.1017/s0022377816001045",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems of magnetic island control by electron cyclotron current drive",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20097, PHYS-20098, PHYS-20123, PHYS-20125, PHYS-20129 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3543",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20147 is a paper-level lead. Grasso, Lazzaro, Borgogno and Comisso discuss several open issues in prose. The numbered item used here is the generalized Rutherford width equation, Eq. (0.1) in the author manuscript. Its smallest exact check is whether the mean, mean square, minimum and maximum of a nonnegative ECCD profile determine the sign of the normalized helical projection. They do not, even for smooth strictly positive profiles with a common radial deposition factor and uniform phase measure. This exact subclaim is already in PR #3543. [Author manuscript](https://www.osti.gov/servlets/purl/1364611#page=1) \u00b7 [Prior audit](https://github.com/Okidoki9903/unsolved-science/pull/3543)",
+    "significance": "A phase-blind diagnostic can report identical current statistics when the ECCD contribution to the width equation changes sign. The width equation assumes slow tearing relative to diffusion and loses validity when strong nonlinear effects such as mode coupling intervene. The paper separately discusses O-point/X-point interchange and secondary instabilities. Borgogno et al. (2014) demonstrated phase flips and secondary Kelvin\u2013Helmholtz instability in reduced resistive MHD. Grasso, Borgogno, Comisso and Lazzaro (2018) derived deposition limits for avoiding secondary instabilities in a converse forced-reconnection model and checked them numerically. Jin, Reiman and Fisch (2021) addressed thermal transport and RF current condensation in a two-fluid model. These results have model-specific hypotheses and observables. [2014 study](https://iris.cnr.it/handle/20.500.14243/261616) \u00b7 [2018 follow-up](https://doi.org/10.1017/S0022377818000569) \u00b7 [2021 two-fluid study](https://arxiv.org/abs/2102.11833)",
+    "settlement_test": "For every pair of admissible positive phase profiles with the same fixed radial factor and identical four phase-blind statistics, would the helical efficiencies have the same sign? One pair with opposite signs refutes that universal statement. The alignment predicate in the replay is efficiency > 0, with O-point phase zero and X-point phase \u03c0. To turn the separate topology issue into a claim about suppression, specify the evolution equations, admissible equilibria and initial data, current profile and duration, and a width threshold and observation interval. A guarantee over that regime requires a bound for every admissible input. One admissible trajectory crossing the failure threshold, with the flux topology resolving any claimed phase flip, refutes it.",
+    "aliases": "ECCD tearing-mode control; neoclassical tearing-mode (NTM) stabilization; generalized Rutherford equation (GRE); signed resonant helical projection; O-point/X-point alignment; island phase flip; converse forced reconnection.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://doi.org/10.1017/s0022377816001045\",\"https://www.osti.gov/servlets/purl/1364611#page=1\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3543/head/submissions/solutions/PHYS-20147/jakeybakeypants-spec-audit-phys-20147-phase-blind-drive-verification.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3543/head/submissions/solutions/PHYS-20147/artifacts/jakeybakeypants-spec-audit-phys-20147-phase-blind-drive-verification/verify_phys_20147.py\",\"https://iris.cnr.it/handle/20.500.14243/261616\",\"https://doi.org/10.1017/S0022377818000569\",\"https://arxiv.org/abs/2003.10896\",\"https://arxiv.org/abs/2102.11833\",\"https://doi.org/10.1088/0029-5515/49/5/055006\"]",
+    "proof_or_witness": "For J(\u03b8)=1+a cos \u03b8, the common radial factor cancels in the normalized projection. Uniform phase averaging gives \u27e8cos \u03b8\u27e9=0 and \u27e8cos\u00b2 \u03b8\u27e9=1/2, so the efficiency is a/2. I replayed the prior witness in Python with exact fractions. Both inputs give (mean, mean square, min, max)=(1, 9/8, 1/2, 3/2). Their efficiencies are +1/4 and \u22121/4, and the second input fails the positive-alignment test. Scope is the ECCD term at fixed geometry. Credit goes to Jakeybakeypants for the submitted witness. [Prior replay artifact](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3543/head/submissions/solutions/PHYS-20147/artifacts/jakeybakeypants-spec-audit-phys-20147-phase-blind-drive-verification/verify_phys_20147.py)\n\n```python\nfrom fractions import Fraction as F\n\ndef stats(a):\n    return (1, 1+a*a/2, 1-abs(a), 1+abs(a)), a/2\n\np, x = map(stats, (F(1, 2), F(-1, 2)))\nassert p[0] == x[0] and p[1] > 0 > x[1]\nprint(p, x)\n```",
+    "remaining_obligation": "The author manuscript supplies no numbered open question or quantified suppression claim, so the paper-level entry does not qualify for a shortlist. The exact alignment check duplicates the open audit, and the later studies give results within specified physical models. Searches for additional closed or merged reports yielded no accessible match, and GitHub\u2019s filtered views and path history were unavailable, leaving that catalogue check incomplete. The computation and its scope are recorded in Progress.txt.",
+    "human_brief": "If the island\u2019s center and edge swap places, a beam aimed at the old center can start reinforcing the disturbance even if the injected current stays the same. Near the point where the island almost disappears, I would track the magnetic pattern and its phase alongside width. Width alone can make a flip look like successful suppression.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T10:05:33.386469+00:00"
+}
