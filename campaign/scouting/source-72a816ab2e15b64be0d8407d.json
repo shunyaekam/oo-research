@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20158",
+    "title": "Realistic shell-model calculations: current status and open problems",
+    "source": "https://doi.org/10.1088/0954-3899/37/6/064044",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20158/jakeybakeypants-spec-audit-realistic-shell-model.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Realistic shell-model calculations: current status and open problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20158] Spec audit: boilerplate, tier1 mismatch & V_low-k/intruder loopholes (PHYS-20158-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/938",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "\u00a72.1.3 of Covello and Gargano (2010), following Eqs. (7)\u2013(9), asks about order-by-order convergence of the Q-box used to derive a two-valence-nucleon effective interaction. The paper numbers the subsection and equations. I use \u00a72.1.3 as the question identifier and propose this finite benchmark for intake. For the \u2076Li N\u00b3LOW setup of Coraggio et al. (2012), use the degenerate 0p valence space over a \u2074He core and the fixed Nmax = 18 intermediate-state cutoff of Fig. 5. In the J\u03c0 = 1\u207a sector, take the complement to be the span of all configurations admitted by that cutoff and retain all couplings within that span. With H(z) = H\u2080 + z(V \u2212 U) and starting energy \u03c9\u2080 = PH\u2080P on the valence space, does the Taylor series at z = 0 of the fixed-energy, projected Q-box converge in operator norm at z = 1? The question quantifies over all perturbative orders for this one Hamiltonian, cutoff, and sector. [Original paper](https://arxiv.org/pdf/1001.3520v2), [2012 benchmark](https://arxiv.org/pdf/1205.0383)",
+    "significance": "Agreement between second- and third-order predictions can coexist with a finite radius of convergence. Certifying the radius for one realistic valence-space Hamiltonian would distinguish a controlled expansion from low-order agreement in a case with two valence nucleons. [Covello and Gargano](https://arxiv.org/pdf/1001.3520v2)",
+    "settlement_test": "Publish the finite Hamiltonian blocks, the starting energy, and the intermediate-state basis. With W = V \u2212 U, form F(z) = zPWP + z\u00b2PWQ[\u03c9\u2080 \u2212 QH\u2080Q \u2212 zQWQ]\u207b\u00b9QWP and verify that the inverse exists at z = 0. Certify the nearest pole that survives projection into P, checking for cancellations. In this finite rational problem, a surviving pole at |z| \u2264 1 gives divergence at z = 1, including the boundary case. If every surviving pole has |z| > 1, the series converges to F(1). One certified pole inside or on the unit circle suffices for a negative answer. A positive answer requires checking every matrix entry, or an operator bound that covers them all.",
+    "aliases": "Order-by-order Q-box convergence, Q\u0302-box vertex-function perturbation series, and valence-space many-body perturbation theory. The intruder-state problem names a related failure mechanism. Lee\u2013Suzuki folded-diagram summation, the Z-box or EKKO method, and repartitioned Brillouin\u2013Wigner theory address related calculations.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1001.3520\",\"https://arxiv.org/pdf/1001.3520v1\",\"https://arxiv.org/pdf/1001.3520v2\",\"https://arxiv.org/html/1001.3520v2\",\"https://github.com/Okidoki9903/unsolved-science/pull/938\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20158/jakeybakeypants-spec-audit-realistic-shell-model.json\",\"https://www.sciencedirect.com/science/article/pii/0003491673900444\",\"https://arxiv.org/pdf/1012.5712\",\"https://arxiv.org/pdf/1205.0383\",\"https://www.sciencedirect.com/science/article/pii/S0370269324003071\",\"https://arxiv.org/abs/2401.12691\",\"https://journals.aps.org/prc/abstract/10.1103/PhysRevC.109.064318\"]",
+    "proof_or_witness": "Exact two-state control. In arbitrary energy units take P = span(e\u2081), H\u2080 = diag(0,1), \u03c9\u2080 = 0, and W with rows (0,1) and (1,\u22122). Then F(z) = z\u00b2/(2z\u22121) = \u2212\u2211\u2096\u2265\u2080 2\u1d4fz\u1d4f\u207a\u00b2 near zero. The terms at z = 1 fail to tend to zero, although the exact projected resolvent expression gives F(1) = 1. The omitted level crosses the starting energy at z = 1/2 and its coupling to P gives a surviving pole. This settles the two-state control only. Jakeybakeypants\u2019s merged PR #938 supplies a different two-state control based on second-order energy overshoot and proposes the broader B1 cutoff and three-nucleon benchmark. [Merged submission](https://github.com/Okidoki9903/unsolved-science/pull/938)",
+    "remaining_obligation": "Reconstruct and certify the fixed \u2076Li blocks. Coraggio et al. (2012) reported finite-order and intermediate-space cutoff studies and a no-core comparison. Schucan and Weidenm\u00fcller (1973) linked the radius of the effective-interaction expansion to its nearest complex singularity. Suzuki, Okamoto, Kumagai and Fujii (2011) showed how the Z-box regularizes energy poles in the exact-Q-box eigenvalue calculation. Li and Smirnova (2024) proved that a repartitioned Brillouin\u2013Wigner series can be made convergent for an open-shell target state whose energy lies below the lowest QHQ eigenvalue in its symmetry sector. Their result permits changing the partition and uses a state-dependent energy. The proposed test fixes the partition and uses the unperturbed starting energy. PR #938 was verified as merged. The live repository-wide PR query was inaccessible, so submission coverage is limited to the pinned report, the verified PR, and indexed search. [2012 benchmark](https://arxiv.org/pdf/1205.0383), [Schucan and Weidenm\u00fcller](https://www.sciencedirect.com/science/article/pii/0003491673900444), [Z-box paper](https://arxiv.org/pdf/1012.5712), [Open-shell convergence theorem](https://journals.aps.org/prc/abstract/10.1103/PhysRevC.109.064318)",
+    "human_brief": "An omitted configuration matters most when it sits close in energy and mixes with the states you kept. Inspect the omitted states with the same spin and parity and measure how strongly they couple to the valence space. A nearby state with strong mixing would be the first candidate to include explicitly in a follow-up calculation.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T23:28:48.833597+00:00"
+}
