@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20139",
+    "title": "Spin vectors of asteroids: Updated statistical properties and open problems",
+    "source": "https://doi.org/10.1016/j.pss.2012.02.017",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Spin vectors of asteroids: Updated statistical properties and open problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20097, PHYS-20098, PHYS-20123, PHYS-20125, PHYS-20129 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3543",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20139, intake Question 1, drawn from \u00a74 and Fig. 2 of Paolicchi and Kryszczy\u0144ska (2012). The paper raises this question in prose, so the numbering is assigned here. Does the observed main-belt prograde excess persist in the parent population after accounting for which poles can be recovered? At the paper\u2019s roughly 100 km onset, Fig. 2 counts objects above the diameter cutoff. For a prespecified main-belt parent frame and cutoff D \u2265 100 km, test whether the fraction p of prograde spins among all nonpolar members exceeds 1/2. Here prograde means that the directed spin angular momentum has positive dot product with the orbital normal. This is a claim about one population fraction, with unresolved poles included in the target population. The orbital-normal convention and fixed cutoff are intake specifications. [Original paper](https://www.academia.edu/31823724/Spin_vectors_of_asteroids_Updated_statistical_properties_and_open_problems)",
+    "significance": "A genuine excess near 100 km would constrain the rotational history of large main-belt asteroids. Paolicchi and Kryszczy\u0144ska argue that Yarkovsky delivery of retrograde rotators to near-Earth space cannot appreciably deplete main-belt bodies of that size. \u010eurech and Hanu\u0161 later confirmed small-body pole clustering and documented spin-dependent migration in Gaia DR3. Those results concern pole latitude and the sorting of spin senses by orbit, and leave the specified belt-wide fraction to be measured. [2012 paper](https://www.sciencedirect.com/science/article/pii/S0032063312000591), [Gaia DR3 study](https://arxiv.org/pdf/2305.10798)",
+    "settlement_test": "Freeze the parent frame and diameter cut before examining spin sense. Measure or independently bound recovery and classification probabilities for both spin senses across the relevant diameter, shape, rotation-period, and observing-geometry ranges. Propagate ambiguity and calibration uncertainty into an interval for p. A lower bound above 1/2 establishes an excess, while an upper bound at or below 1/2 rules it out for that frame. If the interval straddles 1/2, the test is inconclusive. The subsidiary universal claim that recovered sign counts and total completeness identify p under arbitrary sign-dependent recovery is settled by a single pair of observationally identical models with different p.",
+    "aliases": "Main-belt prograde excess, prograde\u2013retrograde asymmetry, spin-sense imbalance, pole-recovery selection bias. The ecliptic-plane pole deficit and YORP-driven obliquity clustering are related observables.",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://www.sciencedirect.com/science/article/pii/S0032063312000591\",\"https://www.academia.edu/31823724/Spin_vectors_of_asteroids_Updated_statistical_properties_and_open_problems\",\"https://www.sciencedirect.com/science/article/abs/pii/S001910350700276X\",\"https://www.sciencedirect.com/science/article/abs/pii/S0032063317304567\",\"https://www.aanda.org/articles/aa/pdf/2013/11/aa21993-13.pdf#page=1\",\"https://arxiv.org/pdf/2305.10798\",\"https://arxiv.org/html/2610.06082v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145082-50/submissions/solutions/PHYS-20139/jakeybakeypants-spec-audit-phys-20139-spin-selection-nonidentifiability.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145082-50/submissions/solutions/PHYS-20139/artifacts/jakeybakeypants-spec-audit-phys-20139-spin-selection-nonidentifiability/verify_phys_20139.py\"]",
+    "proof_or_witness": "Credit Jakeybakeypants, open PR #3543, for the exact counterexample to identification. With perfect classification upon recovery, let q\u208a and q\u208b be the two recovery probabilities. The observed probabilities are (p q\u208a, (1\u2212p)q\u208b, 1\u2212p q\u208a\u2212(1\u2212p)q\u208b). Substitution of (p,q\u208a,q\u208b) = (9/10,1/18,1/2) and (1/10,1/2,1/18) gives (1/20,1/20,9/10) in both cases. The identical one-target law implies identical count laws for every number of independent targets, including the missing-pole count. The two intrinsic fractions fall on opposite sides of 1/2. Scope is the abstract catalogue-selection model, with the same hypotheses as the submitted audit. The witness leaves the actual asteroid recovery probabilities and intrinsic fraction undetermined. [Submission](https://github.com/Okidoki9903/unsolved-science/pull/3543/files), [Verification code](https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145082-50/submissions/solutions/PHYS-20139/artifacts/jakeybakeypants-spec-audit-phys-20139-spin-selection-nonidentifiability/verify_phys_20139.py)",
+    "remaining_obligation": "The duplicate verdict applies to the exact catalogue-identification result. The physical excess still needs a population estimate with calibrated selection. The original study used the 2011 Pozna\u0144 release. Later family studies and Gaia DR3 supply related evidence, and \u010eurech and Hanu\u0161\u2019s 2026 multi-survey preprint supplies a much larger spin catalogue. I found no theorem in those sources that settles the specified population inequality. The GitHub closed-PR query and main-branch submission history were inaccessible, so I could verify the open audit and its code but could not establish whether a separate closed or merged report exists. [Family study](https://www.aanda.org/articles/aa/pdf/2013/11/aa21993-13.pdf#page=1), [2026 survey preprint](https://arxiv.org/html/2610.06082v1)",
+    "human_brief": "An asteroid\u2019s brightness can vary less when we see it nearly pole-on, making its spin harder to recover. Before treating a bigger catalogue as a better census, put synthetic asteroids spinning in both directions through the same observing schedule and fitting pipeline. That tests whether the survey could create or hide the excess.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T06:46:32.997944+00:00"
+}
