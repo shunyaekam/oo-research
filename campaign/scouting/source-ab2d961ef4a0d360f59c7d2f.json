@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20122",
+    "title": "MLFMM-Accelerated Integral-Equation Modeling of Reverberation Chambers [Open Problems in CEM]",
+    "source": "https://doi.org/10.1109/map.2013.6735541",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20122/jakeybakeypants-spec-audit-rc-mlfmm-conditioning.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "MLFMM-Accelerated Integral-Equation Modeling of Reverberation Chambers [Open Problems in CEM]",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20122] Spec audit: CEM column-tag ambiguity & high-Q RC ill-conditioning loopholes (PHYS-20122-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/703",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20122 is a paper-level lead. Huapeng Zhao\u2019s 2013 paper gives four unnumbered research directions in Section 4. The first, developing an effective preconditioner for MLFMM-accelerated integral equations in electrically large reverberation chambers, is the direction addressed by the merged submission\u2019s numbered benchmark PHYS-20122-B1. B1 asks whether there exists a preconditioned MLFMM surface-integral-equation solver that, for every pair in a fixed test suite of at least 20 near-resonance frequencies in 1\u20132 GHz and at least 12 paddle angles, achieves a relative residual of at most 10\u207b\u2074 within 100 matrix-vector products and relative L\u00b2 field error of at most 2%. The proposed chamber is 3.0 m \u00d7 2.5 m \u00d7 2.0 m with metallic wall losses corresponding to Q \u2265 5,000. The dimensions, thresholds, and finite-suite interpretation belong to the benchmark, with the quantifier order made explicit here for intake. [Zhao\u2019s full text](https://www.researchgate.net/publication/260521289_MLFMM-Accelerated_Integral-Equation_Modeling_of_Reverberation_Chambers_Open_Problems_in_CEM), [merged B1 proposal](https://github.com/Okidoki9903/unsolved-science/pull/703)",
+    "significance": "MLFMM makes each matrix-vector product cheaper. Near a physical cavity resonance, small errors in the discretized equation can still cause large errors in the computed field. B1 therefore tests both iteration cost and field accuracy.",
+    "settlement_test": "Fix the paddle geometry and axis, source, wall impedance and Q convention, angle list, frequency selection relative to resonance linewidth, field comparison volume, reference accuracy, and accounting for preconditioner setup and application. A reproducible solver that meets all three thresholds on every prescribed pair settles the finite existence question. One failing pair refutes a pass claim for that solver. Ruling out existence would require an obstruction for the entire allowed solver class.",
+    "aliases": "MLFMM or MLFMA reverberation-chamber modeling, preconditioned surface integral equations for high-Q mode-stirred cavities, and method-of-moments modeling of overmoded cavities. PHYS-20122-B1 is the catalogue submission\u2019s benchmark identifier. Cavity Green\u2019s function boundary elements and hybrid DSC\u2013MoM are related formulations.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.researchgate.net/publication/260521289_MLFMM-Accelerated_Integral-Equation_Modeling_of_Reverberation_Chambers_Open_Problems_in_CEM\",\"https://github.com/Okidoki9903/unsolved-science/pull/703\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20122/jakeybakeypants-spec-audit-rc-mlfmm-conditioning.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20122/artifacts/jakeybakeypants-audit-phys-20122.py\",\"https://www.ticra.com/wp-content/uploads/2018/03/reverb.pdf\",\"https://www.researchgate.net/publication/275365270_Fast_Wideband_Analysis_of_Reverberation_Chambers_Using_Hybrid_Discrete_Singular_Convolution-Method_of_Moments_and_Adaptive_Frequency_Sampling\",\"https://d-nb.info/1110015194/34\",\"https://www.jstage.jst.go.jp/article/ieejfms/139/12/139_679/_pdf/-char/en\"]",
+    "proof_or_witness": "Exact control for B1\u2019s mode-count premise. For nonnegative integers i, j, k, enumerate 299792458\u00b2[(10i)\u00b2+(12j)\u00b2+(15k)\u00b2] \u2264 (60f)\u00b2 with f in hertz. In the empty, vacuum-filled perfectly conducting box, count two transverse modes for each all-positive triple, one when exactly one index is zero, and zero otherwise. Enumeration gives 33, 4,642, and 37,272 modes at 0.2, 1.0, and 2.0 GHz, reproducing Jakeybakeypants\u2019s merged audit. The witness covers the empty-box spectrum. The same audit reports condition numbers of 18.58 and 15,359.02 at Q = 10 and Q = 10,000 in a separate two-dimensional boundary-integral example. [Merged audit and results](https://github.com/Okidoki9903/unsolved-science/pull/703)",
+    "remaining_obligation": "B1 still needs a reproducible instance specification and a solver result on that instance. No matching theorem or completed benchmark surfaced. Borries, Hansen, Meincke, S\u00f8rensen, and J\u00f8rgensen directly revisited Zhao\u2019s chamber with higher-order basis functions and reported improved MLFMM performance at 200 MHz. Gruber tested discretization sensitivity at Q = 10\u2074 across 12 angles at 100 MHz. Hamada improved iterative convergence in lossless method-of-moments cavity examples. Each has a different test regime from B1. Zhao and Zhongxiang Shen demonstrated adaptive frequency sampling with hybrid DSC\u2013MoM in 2015, addressing the separate fast-sweep direction in Section 4. [Borries et al.](https://www.ticra.com/wp-content/uploads/2018/03/reverb.pdf), [Gruber](https://d-nb.info/1110015194/34), [Hamada](https://www.jstage.jst.go.jp/article/ieejfms/139/12/139_679/_pdf/-char/en), [Zhao and Shen](https://www.researchgate.net/publication/275365270_Fast_Wideband_Analysis_of_Reverberation_Chambers_Using_Hybrid_Discrete_Singular_Convolution-Method_of_Moments_and_Adaptive_Frequency_Sampling)",
+    "human_brief": "A high-Q chamber rings for a long time, so a small shift in frequency can take the field from the top of a sharp peak to its shoulder. Choose test frequencies after locating the peaks at each paddle angle, then check the field error at those frequencies even if the solver reports a small residual.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T01:33:52.754791+00:00"
+}
