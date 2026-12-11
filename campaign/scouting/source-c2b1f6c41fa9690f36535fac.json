@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20137",
+    "title": "Preconditioning for Large-Scale Boundary Integral Equations in Electromagnetics [Open Problems in CEM]",
+    "source": "https://doi.org/10.1109/map.2014.7011082",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Preconditioning for Large-Scale Boundary Integral Equations in Electromagnetics [Open Problems in CEM]",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20097, PHYS-20098, PHYS-20123, PHYS-20125, PHYS-20129 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3543",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20137 is a paper-level lead. The closest numbered item is Carpentieri\u2019s \u00a73.2, which asks in prose whether incomplete LU preconditioning scales with frequency. The setup is exterior electromagnetic scattering, dense Method-of-Moments matrices, and incomplete factorization of a sparse approximation. The paper gives numbered sections and equations. It supplies no numbered conjecture, admissible scatterer class, frequency quantifier, or definition of scalability. [Original paper, \u00a7\u00a72\u20134](https://www.researchgate.net/profile/Bruno-Carpentieri/publication/273393801_Preconditioning_for_Large-Scale_Boundary_Integral_Equations_in_Electromagnetics_Open_Problems_in_CEM/links/55b9f22108aec0e5f43c62bc/Preconditioning-for-Large-Scale-Boundary-Integral-Equations-in-Electromagnetics-Open-Problems-in-CEM.pdf)",
+    "significance": "A useful frequency-scalability result would bound the work needed to reach a fixed accuracy as the wavelength shrinks and the mesh grows. A fast convergence result for one incident field leaves the performance for other excitations undetermined.",
+    "settlement_test": "One precise version for \u00a73.2 would fix a smooth closed perfectly conducting scatterer, a combined-field formulation, shape-regular quasi-uniform meshes with kh in a prescribed resolution interval, one operator-only near-field ILU rule, and a relative residual tolerance \u03b5. Ask whether there exists M(\u03b5), independent of k and h, such that for every sufficiently large k, every admissible mesh, and every nonzero discrete right-hand side, unrestarted right-preconditioned GMRES from zero reaches \u03b5 within M(\u03b5) steps. Fix the ILU fill and setup/apply cost budgets in the statement. A uniform proof would settle that version positively. An admissible sequence whose required iteration count tends to infinity at fixed \u03b5 would refute it. This is an intake formalization. A parallel scalability claim would additionally need a processor and communication model.",
+    "aliases": "Frequency scalability of incomplete LU for electromagnetic boundary-element systems, inverse-based multilevel ILU for EFIE/CFIE, and ILU\u2013MLFMA preconditioning. High-frequency breakdown and quasi-Helmholtz/Helmholtz regularization are related search terms for different preconditioner families.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.researchgate.net/profile/Bruno-Carpentieri/publication/273393801_Preconditioning_for_Large-Scale_Boundary_Integral_Equations_in_Electromagnetics_Open_Problems_in_CEM/links/55b9f22108aec0e5f43c62bc/Preconditioning-for-Large-Scale-Boundary-Integral-Equations-in-Electromagnetics-Open-Problems-in-CEM.pdf\",\"https://www.jpier.org/issues/volume.html?paper=12041006\",\"https://epubs.siam.org/doi/10.1137/060659107\",\"https://www.ursi.org/proceedings/procAT15/papers/ursi_paper1397.pdf\",\"https://arxiv.org/pdf/2004.09798\",\"https://arxiv.org/abs/2606.07427\",\"https://arxiv.org/html/2606.07427v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145082-50/submissions/solutions/PHYS-20137/jakeybakeypants-spec-audit-phys-20137-fixed-rhs-preconditioner-overfit.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145082-50/submissions/solutions/PHYS-20137/artifacts/jakeybakeypants-spec-audit-phys-20137-fixed-rhs-preconditioner-overfit/verify_phys_20137.py\"]",
+    "proof_or_witness": "Exact replay of Jakeybakeypants\u2019s PR #3543 benchmark audit. Set A=diag(1,128,1,2**20), b=(1,i,0,0), c=(0,0,1,i), and P=I+(A\u207b\u00b9b\u2212b)b*/(b*b), where * denotes conjugate transpose. Then APb=b, Pc=c, and det(P)=129/256. The last two coordinate vectors give a condition-number lower bound of 2**20 for AP. After removing the phases, a two-mode one-step GMRES residual has relative square (a\u2212d)\u00b2/[2(a\u00b2+d\u00b2)]. The public candidate meets the zero-residual test and the held-out candidate fails it. Runnable Python and observed output follow.\n\n```python\nfrom fractions import Fraction as F\nprint(*(F((1-d)**2, 2*(1+d*d)) for d in (128, 1, 2**20)))\n# 16129/32770 0 1099509530625/2199023255554\n```\n\nThe outputs are public baseline, public candidate, and held-out baseline and candidate. The witness applies to the four-mode surrogate and the fixed-excitation scoring rule. [Prior audit](https://github.com/Okidoki9903/unsolved-science/pull/3543) \u00b7 [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpenk4ntru/work/Progress.txt)",
+    "remaining_obligation": "No theorem settling \u00a73.2 was verified. Malas and G\u00fcrel studied ILU within MLFMA\u2019s work complexity, and Carpentieri and Bollh\u00f6fer demonstrated inverse-based multilevel ILU on exterior Maxwell discretizations. Carpentieri\u2019s 2015 follow-up still describes the broader optimization as open. D\u00e9ly, Merlini, Adrian and Andriulli analyzed Helmholtz operators and quasi-Helmholtz projectors using spherical harmonics. Ciciriello, Giunzioni, D\u00e9ly, Merlini, Adrian and Andriulli later analyzed and tested a shifted Helmholtz preconditioning block on canonical geometries. Those later results change the preconditioner family and supply no uniform near-field ILU convergence or parallel cost bound. PR #3543 was visible as open. GitHub\u2019s all-state search and the main-branch submission directory were inaccessible, so closed and merged coverage could not be verified. [ILU\u2013MLFMA](https://epubs.siam.org/doi/10.1137/060659107) \u00b7 [Inverse-based ILU](https://www.jpier.org/issues/volume.html?paper=12041006) \u00b7 [2015 follow-up](https://www.ursi.org/proceedings/procAT15/papers/ursi_paper1397.pdf) \u00b7 [D\u00e9ly et al.](https://arxiv.org/pdf/2004.09798) \u00b7 [Ciciriello et al.](https://arxiv.org/html/2606.07427v1)",
+    "human_brief": "Changing the direction or polarization of the incoming wave can excite surface currents that the first wave barely touched. For the next physical check, build the preconditioner once per matrix, hold the number of mesh points per wavelength fixed, and test independent incident fields as frequency rises. Compare the worst residual history at each frequency. The web-access skill file was outside the readable workspace, so the source review used built-in browsing.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T06:19:36.123576+00:00"
+}
