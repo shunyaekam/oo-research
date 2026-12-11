@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20105",
+    "title": "Discrete breathers in crystals: achievements and open problems",
+    "source": "https://doi.org/10.22226/2410-3535-2016-1-86-89",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20105/jakeybakeypants-spec-audit-discrete-breathers.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Discrete breathers in crystals: achievements and open problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit(PHYS-20105): formalize discrete breathers in crystals benchmark (PHYS-20105-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1077",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20105, Dmitriev (2016), \u00a74 Question 2, asks for properties of discrete breathers in various crystals at zero temperature, including their minimum energy. For the minimum-energy part I chose the infinite, defect-free, unforced, monatomic nearest-neighbor FPUT-\u03b2 chain with unit masses, zero background strain, and bond potential V(r)=r\u00b2/2+\u03b2r\u2074/4. For every \u03b2>0 and every \u03b5>0, there exists a nontrivial exact time-periodic breather with exponentially localized bond strain, frequency above the phonon band [0,2], and total energy 0<E<\u03b5. The energy infimum is zero. [Dmitriev, \u00a74](https://lettersonmaterials.com/Upload/Journals/1008/86-89.pdf)",
+    "significance": "A positive minimum energy would rule out arbitrarily weak breathers even with carefully chosen initial data. This model has breathers at arbitrarily low total energy, and their spatial width grows as their frequency approaches the band edge. [S\u00e1nchez-Rey et al., \u00a7III.A](https://arxiv.org/pdf/nlin/0306025)",
+    "settlement_test": "For each fixed \u03b2>0, an exact branch of nonzero exponentially localized periodic solutions with energies tending to zero settles the question. The opposite result would require an \u03b5\u2080>0 that bounds the energy of every breather in the stated class from below. One finite-time trajectory or one fixed-width core measurement cannot distinguish these outcomes.",
+    "aliases": "Discrete breather (DB), intrinsic localized mode (ILM), bright breather, small-amplitude breather, breather energy threshold, FPU-\u03b2, FPUT-\u03b2.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://lettersonmaterials.com/en/Readers/Article.aspx?aid=1008\",\"https://lettersonmaterials.com/Upload/Journals/1008/86-89.pdf\",\"https://github.com/Okidoki9903/unsolved-science/pull/1077\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20105/jakeybakeypants-spec-audit-discrete-breathers.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20105/artifacts/jakeybakeypants-audit-phys-20105.py\",\"https://link.springer.com/article/10.1007/s00332-002-0525-x\",\"https://arxiv.org/pdf/nlin/0306025\",\"https://arxiv.org/pdf/nlin/0401038\",\"https://ufn.ru/ufn16/ufn16_5/ufn165b.pdf\",\"https://arxiv.org/abs/1604.06956\",\"https://arxiv.org/abs/2111.09167\"]",
+    "proof_or_witness": "Guillaume James's center-manifold result gives exact localized periodic branches for the infinite normalized FPU chain when B=V\u207d\u2074\u207e(0)/2\u2212[V\u2034(0)]\u00b2>0 and \u03c9 is sufficiently close to 2 from above. For the stated potential B=3\u03b2>0. S\u00e1nchez-Rey, James, Cuevas and Archilla give the vanishing-energy consequence in \u00a7III.A. With \u03bc=\u03c9\u00b2\u22124, the branch has strain amplitude of order \u221a\u03bc and width of order 1/\u221a\u03bc, giving energy of order \u221a\u03bc. Every positive harmonic lies above the phonon band. The notebook check replayed the exact hypothesis test in Python for V(r)=r\u00b2/2+K3*r\u00b3/3+\u03b2*r\u2074/4: `print(*(3*b-4*a*a for a,b in [(0,1),(0,0),(-1,1)]))` printed `3 0 -1`. Acceptance is B>0. The harmonic control and the asymmetric input fail that test. This calculation checks theorem applicability for a known case. [James (2003)](https://link.springer.com/article/10.1007/s00332-002-0525-x) [S\u00e1nchez-Rey et al. (2004)](https://arxiv.org/pdf/nlin/0306025)",
+    "remaining_obligation": "The verdict covers the infinite-chain minimum-energy subquestion. The rest of Question 2 includes other lattices, maximum energies, mobility, and stress fields. Jakeybakeypants's merged PR #1077 deserves credit for the PHYS-20105-B1 specification audit and its 64-site finite-time retention comparison. B1 also calls for a fixed-core criterion and Floquet checks, which the infinite-chain result does not evaluate. Later primary work by Kevrekidis, Cuevas-Maraver and Pelinovsky addresses spectral stability, and Duran et al. construct moving branches numerically. I found no additional PHYS-20105 submission in indexed searches, and GitHub's filtered pull-request listing was unavailable, so the submission search is incomplete. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1077) [Spectral stability](https://arxiv.org/abs/1604.06956) [Moving breathers](https://arxiv.org/abs/2111.09167)",
+    "human_brief": "A weaker breather spreads across more atoms. A test that watches only five sites can therefore reject a genuine low-energy breather. Near the edge of the vibration band, follow the solution on larger lattices and measure how quickly its tails decay. The exact coefficient check is recorded in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpuu01fh8x/work/Progress.txt).",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T00:53:06.603695+00:00"
+}
