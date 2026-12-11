@@ -1,6 +1,6 @@
 # Worker solve efficiency
 
-Compared 16,364 method-run receipts. Worker revisions are classified by Git ancestry.
+Compared 16,375 method-run receipts. Worker revisions are classified by Git ancestry.
 [Daily serial began at `71dfc852`](https://github.com/shunyaekam/oo-research/commit/71dfc852a5dd8a6e3bf800037ba2ef46e7e0291d). [Daily parallel began at `965c4aa1`](https://github.com/shunyaekam/oo-research/commit/965c4aa18053a69ad981cf367a287d0f14488384).
 Hourly covers ancestors of the serial change. Daily serial runs descend from the serial change and predate the parallel change in ancestry. Daily parallel runs descend from the parallel change. Each change itself belongs to its new cohort.
 — indicates unavailable, unattributed, or insufficient observations. An empty cohort has zero recorded runs.
@@ -65,12 +65,12 @@ The phase follows the recorded stage, with method-specific labels for intake, ex
 | Daily serial | intake | 3 | completed 1, failed 2 | 141.6 (3/3) | 1/3 | 1/1 |
 | Daily serial | search | 43 | completed 43 | 135.2 (43/43) | 0/0 | 0/0 |
 | Daily serial | solve | 1 | completed 1 | 390.5 (1/1) | 1/1 | 1/1 |
-| Daily parallel | All phases | 10,627 | completed 9,997, failed 620, timeout 10 | 51,156.2 (10627/10627) | 217/219 | 208/217 |
+| Daily parallel | All phases | 10,638 | completed 10,007, failed 621, timeout 10 | 51,165.2 (10638/10638) | 217/219 | 208/217 |
 | Daily parallel | exploratory notebook | 2 | completed 2 | 382.6 (2/2) | 2/2 | 2/2 |
 | Daily parallel | independent review | 12 | completed 10, failed 2 | 1,456.9 (12/12) | 12/12 | 10/12 |
 | Daily parallel | intake | 203 | completed 194, failed 8, timeout 1 | 20,607.5 (203/203) | 201/203 | 194/201 |
 | Daily parallel | method evaluation | 1 | completed 1 | 63.2 (1/1) | 1/1 | 1/1 |
-| Daily parallel | search | 10,408 | completed 9,789, failed 610, timeout 9 | 28,448.0 (10408/10408) | 0/0 | 0/0 |
+| Daily parallel | search | 10,419 | completed 9,799, failed 611, timeout 9 | 28,456.9 (10419/10419) | 0/0 | 0/0 |
 | Daily parallel | solve | 1 | completed 1 | 198.0 (1/1) | 1/1 | 1/1 |
 | Unclassified | All phases | 0 | — | — (0/0) | 0/0 | 0/0 |
 
