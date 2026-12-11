@@ -1,0 +1,46 @@
+{
+  "lead": {
+    "id": "PHYS-20107",
+    "title": "Open problems in \u03b1 particle condensation",
+    "source": "https://doi.org/10.1088/0954-3899/37/6/064012",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20107/jakeybakeypants-spec-audit-alpha-condensation.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in \u03b1 particle condensation",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit(PHYS-20107): formalize alpha particle condensation benchmark (PHYS-20107-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1103",
+          "state": "closed"
+        },
+        {
+          "title": "[Catalog Hygiene] 15 cross-domain source-verified spec audits (PHYS/SOC/FORM cluster)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/708",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20107, Funaki et al. (2010), \u00a72 and the conclusion. Does the specific observed \u00b9\u2076O 0\u2086\u207a resonance at about 15.1 MeV, roughly 0.7 MeV above the four-\u03b1 threshold, have a dilute four-\u03b1 structure dominated by a common lowest 0S orbital? The question concerns one identified resonance in a self-conjugate nucleus. It makes no universal claim about heavier nuclei. The source describes approximate common-orbital occupation and leaves the numerical cutoff unspecified. The arXiv record lists one version. [Original paper](https://arxiv.org/pdf/1003.1172)",
+    "significance": "A positive identification would extend the Hoyle-state interpretation from three \u03b1 clusters in \u00b9\u00b2C to four in \u00b9\u2076O. The state-specific question requires distinguishing a common-orbital structure from other clustered configurations that can produce similar decay signatures.",
+    "settlement_test": "For the physical question, identify the same 0\u207a resonance in the electromagnetic response and in invariant-mass-resolved four-\u03b1 data. Test whether its form factor, partial widths and decay correlations jointly discriminate a dilute common-0S structure from competing cluster descriptions, including sequential decay. For the proposed B1 computation, fix one Hamiltonian, one continuum and resonance-identification prescription, one intrinsic density-matrix convention with trace four, and explicit experimental acceptance intervals. For that fixed specification, test whether there exists a pole matched to the observed 0\u2086\u207a state with |E\u2212E\u2084\u03b1| \u2264 1 MeV, \u03bbmax/4 \u2265 0.70, RMS radius \u2265 3.5 fm, and compatible M(E0) and \u03b1 partial width. One qualifying pole settles the affirmative benchmark. A controlled exclusion for every eligible pole settles the negative benchmark. [Source question](https://arxiv.org/pdf/1003.1172) \u00b7 [B1 audit](https://github.com/Okidoki9903/unsolved-science/pull/1103)",
+    "aliases": "Four-\u03b1 condensate in \u00b9\u2076O, oxygen-16 Hoyle analogue, Hoyle-like structure in \u00b9\u2076O, \u00b9\u2076O 0\u2086\u207a at 15.1 MeV. The proposed model counterparts are (0\u2086\u207a)OCM and (0\u2084\u207a)THSR, with the latter numbered within the THSR calculation.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://doi.org/10.1088/0954-3899/37/6/064012\",\"https://arxiv.org/abs/1003.1172\",\"https://arxiv.org/pdf/1003.1172\",\"https://arxiv.org/pdf/0802.3246\",\"https://arxiv.org/abs/1004.2310\",\"https://arxiv.org/pdf/1004.2310\",\"https://arxiv.org/abs/1907.05471\",\"https://files.sciengine.com/pdfs/2095-9273/DCC4FEF6E5E5492284B3F408C4558DC4.pdf\",\"https://github.com/Okidoki9903/unsolved-science/pull/1103\",\"https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20107/jakeybakeypants-spec-audit-alpha-condensation.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/708\",\"https://github.com/Okidoki9903/unsolved-science/pull/708/files\"]",
+    "proof_or_witness": "Notebook replay in Python: `print([p >= 70 for p in (61, 64, 68, 69, 70)])` returned `[False, False, False, False, True]`. Inputs are integer percentage points. Funaki et al.'s four-body OCM gives 61%, and their later resonance-treated THSR study gives 64% and 68% under APR1 and APR2. The 69% failure and 70% boundary pass are controls. Each published estimate fails the merged B1 occupancy gate. Scope: exact comparisons of rounded, previously published model outputs. The computation determines how those outputs score and leaves the physical resonance identification and other B1 conditions open. The inputs and replay are recorded in Progress.txt. [OCM result](https://arxiv.org/pdf/0802.3246) \u00b7 [THSR result, \u00a7III E](https://arxiv.org/pdf/1004.2310)",
+    "remaining_obligation": "Credit Jakeybakeypants's merged #1103 for specifying B1 and demonstrating width sensitivity with a dilution scan. The audit offers alternative Hamiltonians and leaves the numerical experimental acceptance intervals open. Merged #708 contains the unrelated SOC-20107 audit. Credit Funaki and coauthors for the model results, the 2019 experimental team for its null result in the tested production channel, and Jiahao Chen and coauthors for four narrow resonances above the 15.1 MeV state in the \u03b1 + Hoyle decay channel. Those nearby resonances support the broader search while leaving the target's occupation unresolved. The sources consulted yielded no theorem establishing the physical identification. A fixed benchmark or a state-specific discriminating measurement remains outstanding. [Merged B1 report](https://github.com/Okidoki9903/unsolved-science/pull/1103) \u00b7 [#708 changed files](https://github.com/Okidoki9903/unsolved-science/pull/708/files) \u00b7 [2019 experiment](https://arxiv.org/abs/1907.05471) \u00b7 [Chen et al.](https://files.sciengine.com/pdfs/2095-9273/DCC4FEF6E5E5492284B3F408C4558DC4.pdf)",
+    "human_brief": "Four \u03b1 particles can reach the detector after a stepwise breakup through an intermediate nucleus. That makes their energy and angle correlations, tied to the same 15.1 MeV peak, more informative than an event count alone. An independent electromagnetic measurement would help test whether the parent state was as spatially extended as the condensate picture predicts.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T01:06:46.124456+00:00"
+}
