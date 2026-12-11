@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20150",
+    "title": "A note on an open problem about the first Painlev\u00e9 equation",
+    "source": "https://doi.org/10.1007/s10255-005-5153-4",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20150/jakeybakeypants-spec-audit-painleve-first-equation.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "A note on an open problem about the first Painlev\u00e9 equation",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20150] Spec audit: Fluid Dynamics misfiling, missing abstract & Painleve-I movable-pole loopholes (PHYS-20150-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/870",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20150, intake Question 1 (numbered here): For the unique real solution of y'' = 6y\u00b2 + x with y(0) = y\u2032(0) = 0, determine the exact amplitude and phase, modulo 2\u03c0 in a fixed cosine convention, of the leading oscillatory correction to \u2212\u221a(\u2212x/6) as x tends to \u2212\u221e along the real axis. This fixes one initial pair in Clarkson\u2019s broader question, which asks how the asymptotic behavior depends on every real pair (y(0), y\u2032(0)). [Clarkson\u2019s 2011 statement](https://math.nist.gov/~DLozier/SF21/SF21slides/Clarkson.pdf#page=24)",
+    "significance": "The zero-data case gives an exact check on both the oscillation amplitude and the logarithmic phase drift. Qin and Lu\u2019s publisher abstract reports a numerical study of oscillation conditions and claims to answer Clarkson\u2019s question. The publisher exposed only the abstract, so the note\u2019s internal numbering and exact hypotheses could not be verified. [Qin and Lu, 2008](https://link.springer.com/article/10.1007/s10255-005-5153-4)",
+    "settlement_test": "Identify the normalized Stokes multiplier for the specified initial pair, prove that its modulus lies strictly between zero and one, and substitute it into a proved negative-real-axis asymptotic formula with remainder o(|x|\u207b\u00b9\u2044\u2078). This determines both requested constants in the chosen convention.",
+    "aliases": "First Painlev\u00e9 equation, Painlev\u00e9 I, PI, Clarkson\u2019s real initial-value connection problem, and the regular symmetric PI solution for the zero-data case. The merged PHYS-20150-B1 audit by Jakeybakeypants identifies specification and movable-pole issues and proposes a broader benchmark. Its pole-location and separatrix certification targets differ from the exact zero-data amplitude and phase computed here. [Merged PR #870](https://github.com/Okidoki9903/unsolved-science/pull/870)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://link.springer.com/article/10.1007/s10255-005-5153-4\",\"https://math.nist.gov/~DLozier/SF21/SF21slides/Clarkson.pdf#page=24\",\"https://github.com/Okidoki9903/unsolved-science/pull/870\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20150/jakeybakeypants-spec-audit-painleve-first-equation.json\",\"https://www.mathnet.ru/php/archive.phtml?jrnid=znsl&option_lang=eng&paperid=4866&wshow=paper\",\"https://arxiv.org/html/2409.03313v1\",\"https://arxiv.org/pdf/1612.01350\",\"https://epubs.siam.org/doi/10.1137/21M1465251\",\"https://arxiv.org/html/2506.03648v1\",\"https://onlinelibrary.wiley.com/doi/10.1111/sapm.70234\"]",
+    "proof_or_witness": "Kitaev\u2019s symmetric-solution connection result gives, in the normalization quoted by Long and Xia, s\u2082 = 2i cos(2\u03c0/5) = i(\u221a5\u22121)/2 for exactly y(0) = y\u2032(0) = 0. Thus 0 < |s\u2082| < 1, as required by Long and Xia\u2019s Theorem 1.1. Set g = (1+\u221a5)/2 and a = log(g)/\u03c0, since 1\u2212|s\u2082|\u00b2 = 1/g. With t = \u2212x, their equations (1.9) and (1.11) give y(\u2212t) = \u2212\u221a(t/6) + d t\u207b\u00b9\u2044\u2078 cos((4/5)24\u00b9\u2044\u2074 t\u2075\u2044\u2074 \u2212 (5a/8)log t + \u03c6) + O(t\u207b\u00b3\u2044\u2074) as t \u2192 +\u221e, where d = 24\u207b\u00b9\u2044\u2078\u221aa and \u03c6 \u2261 \u03c0/4 \u2212 ((19/8)log 2 + (5/8)log 3)a \u2212 arg \u0393(\u2212ia/2) modulo 2\u03c0. This exact substitution verifies the single regular zero-data case. [Kitaev, 1991, English translation 1995](https://www.mathnet.ru/php/archive.phtml?jrnid=znsl&option_lang=eng&paperid=4866&wshow=paper), [Long and Xia, Theorem 1.1 and Remark 1.3](https://arxiv.org/html/2409.03313v1)",
+    "remaining_obligation": "Question 1 is settled. For the broader question, Long and Xia give amplitude and phase in terms of Stokes data. An explicit connection from arbitrary real initial pairs still needs a determination of those data across the full initial-value plane. Long, Li, Liu and Zhao treat large initial data, Long, Li and Wang treat Laurent data at poles, and Huang, Li and Long treat large slopes at real zeros and asymptotics for large positive zeros. Those hypotheses restrict the scope of the cited results. The exact formulation in Qin and Lu\u2019s 2008 full text remains unverified. [Large initial data](https://arxiv.org/pdf/1612.01350), [Pole-to-infinity connection](https://epubs.siam.org/doi/10.1137/21M1465251), [Zero-data asymptotic study, 2026](https://onlinelibrary.wiley.com/doi/10.1111/sapm.70234)",
+    "human_brief": "Think of the solution as a particle oscillating around the bottom of a moving potential well. The well gets steeper as you move farther along the negative axis, so the oscillations speed up. When checking the formula numerically, compare the timing of many peaks and include the logarithmic phase drift. A fit over a short stretch can hide that drift.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T10:54:24.659098+00:00"
+}

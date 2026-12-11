@@ -910,6 +910,15 @@
       "outcome": "insufficient_evidence"
     },
     {
+      "problem": "PHYS-20150",
+      "runs": 1,
+      "seconds": "103.9",
+      "tokens": "827,918 / 3,074",
+      "coverage": "1/1",
+      "stage": "scout",
+      "outcome": "prior_resolution"
+    },
+    {
       "problem": "PHYS-20167",
       "runs": 1,
       "seconds": "112.3",
@@ -1946,8 +1955,8 @@
     },
     {
       "problem": "e27-schmidt",
-      "runs": 1548,
-      "seconds": "3,599.5",
+      "runs": 1549,
+      "seconds": "3,601.2",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -1955,17 +1964,17 @@
     },
     {
       "problem": "gagatsos-2026-c1",
-      "runs": 5352,
-      "seconds": "14,098.9",
+      "runs": 5356,
+      "seconds": "14,104.6",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
-      "outcome": "search_receipt"
+      "outcome": "bounded_result"
     },
     {
       "problem": "golay43",
-      "runs": 3097,
-      "seconds": "19,531.7",
+      "runs": 3099,
+      "seconds": "19,532.2",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -2117,8 +2126,8 @@
     },
     {
       "problem": "refined-bmv",
-      "runs": 1558,
-      "seconds": "1,085.2",
+      "runs": 1559,
+      "seconds": "1,085.4",
       "tokens": "727,597 / 9,879",
       "coverage": "7/10",
       "stage": "search",
@@ -2153,8 +2162,8 @@
     },
     {
       "problem": "thomson-11",
-      "runs": 356,
-      "seconds": "138.1",
+      "runs": 357,
+      "seconds": "138.3",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -2180,8 +2189,8 @@
     },
     {
       "problem": "werner-endpoint",
-      "runs": 2855,
-      "seconds": "3,580.6",
+      "runs": 2857,
+      "seconds": "3,582.1",
       "tokens": "67,096 / 624",
       "coverage": "1/1",
       "stage": "search",
@@ -2855,6 +2864,11 @@
       "output_tokens": 3479,
       "hosted_seconds": 105.002652
     },
+    "PHYS-20150": {
+      "samples": 1,
+      "output_tokens": 3074,
+      "hosted_seconds": 103.396248
+    },
     "PHYS-20167": {
       "samples": 1,
       "output_tokens": 3402,
@@ -3516,5 +3530,5 @@
       "hosted_seconds": 25.834953
     }
   },
-  "hosted_rates_updated_at": "2026-12-11T10:40:46.300+00:00"
+  "hosted_rates_updated_at": "2026-12-11T10:52:40.866+00:00"
 }
