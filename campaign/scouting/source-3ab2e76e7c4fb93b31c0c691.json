@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20121",
+    "title": "Unphysical Moment-Method Solutions of an Approximate Integral Equation of Electrostatics [Open Problems in Computational EM]",
+    "source": "https://doi.org/10.1109/map.2017.2686318",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20121/jakeybakeypants-spec-audit-unphysical-mom.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Unphysical Moment-Method Solutions of an Approximate Integral Equation of Electrostatics [Open Problems in Computational EM]",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit(PHYS-20121): formalize thin-wire MoM regularization benchmark (PHYS-20121-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1192",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20121 concerns unphysical method-of-moments solutions for the approximate electrostatic integral equation of a finite conducting cylindrical wire. The 2017 abstract and George Fikioris\u2019s 2021 follow-up were accessible. The original full text was unavailable, so the paper\u2019s question number, exact statement, and hypotheses could not be verified. The numbered item I could verify is PHYS-20121-B1, Jakeybakeypants\u2019s later benchmark specification in merged PR #1192. Its baseline uses a wire on [-h,h], h=1, radius a=0.05, unit prescribed potential, the reduced kernel K(s)=1/\u221a(s\u00b2+a\u00b2), constant pulses on equal cells, and midpoint collocation. The checked baseline assertion is existential: at least one tested mesh has a residual below 10\u207b\u00b9\u00b2 and a negative charge coefficient.",
+    "significance": "A moment-method solve can match the prescribed potential at the collocation points to machine precision while predicting alternating charge signs. The audit adds a physical admissibility check and calls for comparison with a cylindrical surface-kernel reference.",
+    "settlement_test": "For the B1 baseline, form the cell-integrated matrix, solve Zq=1, and require both ||Zq\u22121||\u221e<10\u207b\u00b9\u00b2 and min(q)<0. Use N=81 as the witness and N=11 as the control expected to fail the negative-charge condition. For the proposed remedy, B1 calls for one method to pass positivity and reference-accuracy checks for every listed pair with h=1, a/h in {0.05,0.01}, N in {41,81,161,321}, and 2h/(Na)<1. That filter leaves four meshes at 0.05 and one at 0.01. A decisive remedy test requires explicit error tolerances and a definition of the total-variation criterion. One mesh at 0.01 cannot establish convergence.",
+    "aliases": "Reduced-kernel thin-wire electrostatics, approximate-kernel first-kind Fredholm equation, and unphysical or spurious MoM oscillations. PHYS-20121-B1 names the catalogue benchmark.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.researchgate.net/publication/317321122_Unphysical_Moment-Method_Solutions_of_an_Approximate_Integral_Equation_of_Electrostatics_Open_Problems_in_Computational_EM\",\"https://www.ursi.org/proceedings/procGA21/papers/URSIGASS2021-Fr-B25-PM1-3.pdf\",\"https://github.com/Okidoki9903/unsolved-science/pull/1192\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20121/jakeybakeypants-spec-audit-unphysical-mom.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20121/artifacts/jakeybakeypants-audit-phys-20121.py\",\"https://onlinelibrary.wiley.com/doi/pdfdirect/10.1049/mia2.12047\",\"https://www.sciencedirect.com/science/article/pii/S0304388626000367\",\"https://arxiv.org/html/2605.24653v1\"]",
+    "proof_or_witness": "Known finite-mesh control credited to Jakeybakeypants. I followed the computation notebook and independently reproduced the key outputs in Python using analytic cell integrals evaluated in floating point. With t=40/N and d=|i\u2212j|, set Z\u1d62\u2c7c=asinh((d+\u00bd)t)\u2212asinh((d\u2212\u00bd)t) and solve Zq=1 by partial-pivot elimination. At N=81 the minimum was \u22120.7919587714, with eight adjacent sign changes and residual 8.88\u00d710\u207b\u00b9\u2076. At N=11 the minimum was +0.1286782756, with zero sign changes and residual 3.33\u00d710\u207b\u00b9\u2076. Both assertions passed. The scope is midpoint collocation at two fixed meshes. [Runnable check](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpkfa3bop8/work/phys_20121_check.py) \u00b7 [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpkfa3bop8/work/Progress.txt)",
+    "remaining_obligation": "Obtain the 2017 full text and identify the original numbered question before assigning paper-level resolution or shortlist status. Fikioris\u2019s 2021 URSI follow-up confirms that the original work includes an integrable-function solvability theorem. His 2021 IET Theorems 1\u20132 establish row-scaling equivalence under eigenfunction Galerkin hypotheses. The benchmark uses pulse basis functions and midpoint point matching, so that theorem cannot be applied to the checked scheme. J. Ricardo de Sousa\u2019s 2026 work supplies a reference for a zero-thickness open conducting shell through the exact elliptic kernel and edge-weighted collocation. Peng and Schnitzer\u2019s 2026 end-effect scaling addresses a slenderness limit. The match between either later geometry and the exact numbered question remains unverified.",
+    "human_brief": "A positively biased isolated conductor can carry a sharp pile-up of charge at its rims. Alternating positive and negative cells are a different signal. For an open shell, I would check charge averaged over each cell against the exact surface-kernel solution and account for the expected rim singularity before judging convergence by raw total variation.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-11T01:20:26.600288+00:00"
+}
