@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20143",
+    "title": "An answer to the open problem of $$\\mathcal{L}_2 - \\mathcal{L}_\\infty$$ synchronization for time-delayed chaotic systems",
+    "source": "https://doi.org/10.1140/epjp/i2012-12022-2",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "An answer to the open problem of $$\\mathcal{L}_2 - \\mathcal{L}_\\infty$$ synchronization for time-delayed chaotic systems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (HLTH-20406, HLTH-20454, HUM-20067, PHYS-21089, PHYS-21095 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3582",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "1. Can one construct a controller for the paper\u2019s class of chaotic drive\u2013response systems with a constant delay and external disturbance that achieves asymptotic synchronization without disturbance and bounds peak output error by a prescribed multiple of disturbance energy norm? For a fixed admissible plant and target \u03b3>0 satisfying the synthesis criterion, the same controller must make the state error tend to zero for every admissible initial error history when w=0, and satisfy \u2016z\u2016\u221e\u2264\u03b3\u2016w\u2016\u2082 for every square-integrable disturbance w from zero error history. This is intake numbering and a reconstruction of the performance objective. Ahn\u2019s accessible abstract omits the exact plant, controller class, and theorem hypotheses.",
+    "significance": "The bound controls the largest synchronization excursion over time using the total energy of the disturbance. This matters when a brief excursion can exceed an operating limit.",
+    "settlement_test": "For the existence question, a sufficient synthesis theorem with a verified feasible instance in the original delayed chaotic class settles the claim. For a specific controller and \u03b3, an exact certificate must establish unforced convergence and the gain inequality for all admissible disturbances. One admissible finite-energy input from zero error history that exceeds \u03b3\u2016w\u2016\u2082 at a verified time refutes that controller\u2019s bound. A source-specific notebook check requires the original equations, criterion, and benchmark values.",
+    "aliases": "Energy-to-peak synchronization (EPS), L\u2082\u2013L\u221e chaos synchronization, induced L\u2082-to-L\u221e disturbance attenuation.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://link.springer.com/article/10.1140/epjp/i2012-12022-2\",\"https://academic.oup.com/ptp/article/123/3/421/1877846\",\"https://www.researchgate.net/publication/361322887_Energy-to-peak_synchronization_for_uncertain_reaction-diffusion_delayed_neural_networks\",\"https://www.aimspress.com/article/doi/10.3934/era.2024211\",\"https://www.aimspress.com/aimspress-data/era/2024/7/PDF/era-32-07-211.pdf#page=25\",\"https://github.com/Okidoki9903/unsolved-science/pull/3582\",\"https://github.com/Okidoki9903/unsolved-science/pull/3582/files\"]",
+    "proof_or_witness": "Published resolution, scoped to the paper-level existence of a criterion. Choon Ki Ahn\u2019s 2012 abstract explicitly reports a proved criterion for disturbed time-delayed chaotic systems. His 2010 paper treats the undelayed predecessor. Tai, Zhao, Guo, and Zhou\u2019s 2022 paper identifies Ahn\u2019s delay as time-invariant and gives sufficient conditions for a different model with reaction\u2013diffusion, uncertainty, and time-varying delay. Zuo, Wang, Zhang, Han, and Chen\u2019s 2024 Theorem 1 certifies a prescribed stochastic energy-to-peak bound for sampled-data Markov jump Lur\u2019e systems under a Lipschitz assumption and feasible matrix inequalities. Their single-mode, zero-gain-perturbation reduction still uses sampled feedback. Equivalence to Ahn\u2019s plant and controller class remains unverified. [Ahn 2012](https://link.springer.com/article/10.1140/epjp/i2012-12022-2) \u00b7 [Ahn 2010](https://academic.oup.com/ptp/article/123/3/421/1877846) \u00b7 [Tai et al. 2022](https://www.researchgate.net/publication/361322887_Energy-to-peak_synchronization_for_uncertain_reaction-diffusion_delayed_neural_networks) \u00b7 [Zuo et al. 2024](https://www.aimspress.com/aimspress-data/era/2024/7/PDF/era-32-07-211.pdf#page=25)",
+    "remaining_obligation": "The subscription preview prevented verification of Ahn\u2019s theorem number, full hypotheses, and benchmark inputs, so the supplied notebook yielded no source-specific computation. The visible conversation and diff of PR #3582 contained no exact ID match. Searches for closed and merged work did not establish complete coverage, so catalogue duplication remains unverified. No distinct numbered open claim was identified. [PR #3582 files](https://github.com/Okidoki9903/unsolved-science/pull/3582/files)",
+    "human_brief": "A disturbance can produce its largest mismatch after the pulse has passed, because the system is still responding to the delayed signal. In a benchmark replay, keep measuring after the pulse and compare pulses with equal total energy but different timing.",
+    "evidence_kind": "no_claim"
+  },
+  "completed_at": "2026-12-11T07:37:38.808396+00:00"
+}
