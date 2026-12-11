@@ -1,0 +1,51 @@
+{
+  "lead": {
+    "id": "PHYS-20154",
+    "title": "Nonlinear Dynamics of a New Class of Micro-Electromechanical Oscillators\u2014Open Problems",
+    "source": "https://doi.org/10.3390/sym16020253",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20154/jakeybakeypants-spec-audit-mems-cas-pullin.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Nonlinear Dynamics of a New Class of Micro-Electromechanical Oscillators\u2014Open Problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 3,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (LIFE-20151..PHYS-20581)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1330",
+          "state": "closed"
+        },
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (FORM-21468..SOC-20389)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1176",
+          "state": "closed"
+        },
+        {
+          "title": "[PHYS-20154] Spec audit: CAS-module tooling intent, misfiling & MEMS pull-in loopholes (PHYS-20154-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/888",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20154, Section 4, Problem 2. Kyurkchiev, Zaevski, Iliev, Kyurkchiev and Rahnev ask for residue evaluation of the homoclinic Melnikov function and an algorithm that automatically chooses a bound on |Im \u03c9|. Proposition 3 uses a preset |Im \u03c9| \u2264 2/3. For Eq. (2), fix any real polynomial coefficients and positive integer N for which the unperturbed system has a homoclinic orbit to the hyperbolic origin with b > 0. Write P(x) for the odd polynomial multiplying the harmonic forcing, d for its least nonzero degree, and J for the largest j with g_j \u2260 0. For every real phase shift t\u2080 and complex \u03c9, the ordinary Melnikov integral converges absolutely exactly when |Im \u03c9| < (d+1)\u221ab/J. If P vanishes identically or all g_j vanish, the damping integral converges for every \u03c9. This formulation treats the frequency bound as a condition for convergence of the defining integral.",
+    "significance": "The bound follows from the saddle\u2019s decay rate, the lowest nonzero power of displacement in the forcing, and the highest active harmonic. In the normalized cubic example with a nonzero linear forcing term and third harmonic, 2/3 is the sharp boundary. The endpoint is excluded.",
+    "settlement_test": "For the convergence-bound subquestion, prove absolute integrability for every frequency in the proposed strip and exhibit a nonintegrable tail at and beyond its boundary. For the broader residue-evaluation request, give an algorithm with explicit hypotheses that returns the same value as the defining integral for each supported homoclinic orbit and frequency in its convergence domain, or exhibit an admissible input on which the algorithm fails.",
+    "aliases": "Residue method for homoclinic Melnikov integrals, complex-frequency convergence strip, and parametrically forced Duffing separatrix for the normalized cubic case.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.mdpi.com/2073-8994/16/2/253\",\"https://github.com/Okidoki9903/unsolved-science/pull/888\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20154/jakeybakeypants-spec-audit-mems-cas-pullin.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/1176\",\"https://github.com/Okidoki9903/unsolved-science/pull/1330\",\"https://www.mdpi.com/1999-4893/17/3/121\",\"https://www.mdpi.com/2073-8994/16/8/938\",\"https://www.mdpi.com/2073-8994/17/7/1144\",\"https://www.ijpam.eu/en/index.php/ijdea/article/viewFile/6101/342#page=1\"]",
+    "proof_or_witness": "On the positive-time tail of the homoclinic orbit, x(t) ~ C exp(\u2212\u221ab t) and y(t) ~ \u2212\u221ab x(t), with C \u2260 0. This follows from the zero-energy equation y/x = \u2212\u221ab + O(x\u00b2) near the saddle. The negative-time tail has the same decay rate. Thus yP(x) has a nonzero leading term of decay rate (d+1)\u221ab. For nonreal \u03c9 the growing exponential in sin(J\u03c9(t+t\u2080)) dominates every lower active harmonic, with magnitude proportional to exp(J|Im \u03c9|t) on the positive tail. The integrand decays on both tails under the strict inequality. At equality or beyond, the growing harmonic yields a nondecaying or growing exponential, and the one-sided improper integral fails even when that exponential oscillates. For an exact witness take n=m=N=3, b=b\u2080=a=g\u2083=1, a\u2080=\u03b1=g\u2081=g\u2082=0 and t\u2080=0. With v=exp(\u2212t) and \u03c9=i\u03b7, the growing-exponential factor times xy is \u22128 v^(2\u22123\u03b7)(1\u2212v\u00b2)/(1+v\u00b2)\u00b3. It decays at \u03b7=1/3 and tends to \u22128 at \u03b7=2/3. The actual xy sin(3\u03c9t) tends to \u22124i at the endpoint, giving divergence. Notebook replay, run with exact integers in JavaScript after Python startup failed in the sandbox: `[1,2].map(n => [n, 2-n, 2-n === 0 ? -8 : 0])`. Here n is the numerator of \u03b7=n/3, and the output is `[[1,1,0],[2,0,-8]]`. The first input passes the exponential-tail condition and the second fails. The derivation supplies the exact tail factor checked by the replay.",
+    "remaining_obligation": "The bound is settled for homoclinic orbits to the hyperbolic origin. A general residue algorithm and its supported orbit class remain unverified, so the paper-level lead is not shortlisted. The original authors already give the cubic three-harmonic calculation in Proposition 3. Their later piecewise-smooth paper uses a strict bound of 1/6 for its own six-harmonic example, but its orbit and tail hypotheses differ from Eq. (2). The other later papers consulted develop Melnikov calculations for related models. I found no later theorem settling the exact residue-automation request or verified revised version of the original statement. The merged #888 audit by Jakeybakeypants credits the CAS tooling interpretation and supplies a separate rational-force pull-in benchmark. Neither merged batch #1176 nor #1330 lists PHYS-20154 among its covered entries. [Original paper](https://www.mdpi.com/2073-8994/16/2/253) \u00b7 [Piecewise-smooth follow-up](https://www.mdpi.com/2073-8994/17/7/1144) \u00b7 [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/888) \u00b7 [Batch #1176](https://github.com/Okidoki9903/unsolved-science/pull/1176) \u00b7 [Batch #1330](https://github.com/Okidoki9903/unsolved-science/pull/1330)",
+    "human_brief": "Near the saddle, displacement and velocity both fade exponentially. A complex drive frequency makes the highest active harmonic grow exponentially in one direction along the orbit. At the preset endpoint those rates can cancel, leaving a tail that adds up without bound. Check those rates before asking the software to integrate. The endpoint witness concerns complex-frequency convergence and leaves the real-frequency chaos examples intact.",
+    "evidence_kind": "new_claim"
+  },
+  "completed_at": "2026-12-11T12:07:28.122520+00:00"
+}
