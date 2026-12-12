@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20185",
+    "title": "Some open problems in the physics of disordered systems",
+    "source": "https://doi.org/10.1007/s12043-002-0002-4",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Some open problems in the physics of disordered systems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20097, PHYS-20098, PHYS-20123, PHYS-20125, PHYS-20129 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3543",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20185 is a paper-level lead. The accessible publisher record gives Ramakrishnan\u2019s abstract and references, but I could not retrieve the article body to verify a numbered question. A candidate identifiable from references 7\u201312 is the zero-field metal\u2013insulator transition in a disordered, interacting two-dimensional electron gas. An intake formulation is whether, for some fixed two-valley microscopic Hamiltonian and nonzero quenched disorder law, there exist a critical density n_c and \u03b5>0 such that the zero-temperature dc conductivity is zero for every density in (n_c\u2212\u03b5,n_c) and strictly positive for every density in (n_c,n_c+\u03b5). This formulation is provisional.",
+    "significance": "The conductivity question tests whether electron interactions can sustain metallic transport at zero temperature in two dimensions. It makes the density intervals and the infinite-volume transport limit explicit.",
+    "settlement_test": "Fix the Hamiltonian, interaction, disorder law, valley mixing and conductivity convention. For the proposed model, establish the two conductivity regimes with control of the thermodynamic limit before the zero-frequency and zero-temperature limits. A proof excluding a conducting interval for that model would answer its model-specific question in the negative. Excluding the existential claim across a class would require a theorem covering every admissible model in that class.",
+    "aliases": "Zero-field 2D metal\u2013insulator transition, density-driven 2D MIT, and two-parameter scaling of the interacting 2D electron gas.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://link.springer.com/article/10.1007/s12043-002-0002-4\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145082-50/submissions/solutions/PHYS-20185/jakeybakeypants-spec-audit-phys-20185-finite-exact-overlap-ambiguity.json\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145082-50/submissions/solutions/PHYS-20185/artifacts/jakeybakeypants-spec-audit-phys-20185-finite-exact-overlap-ambiguity/verify_phys_20185.py\",\"https://journals.aps.org/prb/abstract/10.1103/PhysRevB.50.8039\",\"https://arxiv.org/pdf/cond-mat/0511305\",\"https://arxiv.org/abs/cond-mat/0609181\"]",
+    "proof_or_witness": "Prior audit, finite-chain scope. Jakeybakeypants compares IID bond presence with a periodic repetition of a length-k IID presence template, with presence probability r=(k\u22121)/k and independent fair bond signs. Every open chain through k+1 spins has the same full bond law in both ensembles. For two independent uniform ground-state replicas of the same sample, the disorder-averaged squared overlap is N\u207b\u00b2 times the sum of pair connectivity probabilities. At separation d those probabilities are r^d and r^min(d,k). The corresponding limits are 0 and r^k. At k=16 the finite agreement extends through 17 spins. This resolves the audit\u2019s finite-data identifiability claim for that class of chains. Punnoose and Finkel\u2019stein separately found a transition in a two-loop renormalization-group treatment with many degenerate valleys and negligible intervalley scattering. Anissimova and coauthors reported experimental flows consistent with that prediction. The large-valley approximation leaves the proposed microscopic two-valley limit unproved. [Prior audit](https://github.com/Okidoki9903/unsolved-science/pull/3543), [Punnoose and Finkel\u2019stein](https://arxiv.org/pdf/cond-mat/0511305), [Anissimova et al.](https://arxiv.org/abs/cond-mat/0609181)",
+    "remaining_obligation": "Retrieve pages 149\u2013153 and verify the question number, wording and physical assumptions before routing a scientific claim. I read the open audit and its verifier source. The repository\u2019s closed-PR search and main-branch submission history were inaccessible, so merged or other closed reports remain unverified.",
+    "human_brief": "A sample can look more conducting as it cools and still turn insulating at a lower temperature. That possibility changes the next calculation. Track how resistance changes with sample size as well as temperature, then check whether the apparent metallic behavior survives as both limits are taken.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T01:44:59.250322+00:00"
+}
