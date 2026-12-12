@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20177",
+    "title": "Open problems in low energy antineutron interactions",
+    "source": "https://doi.org/10.1016/s0168-583x(03)01764-6",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in low energy antineutron interactions",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20097, PHYS-20098, PHYS-20123, PHYS-20125, PHYS-20129 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3543",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20177. Shortlist the empirical question in \u00a73.2 of Alessandra Filippi\u2019s 2026 follow-up, \u00a7II.2 in the arXiv v1. Does the unpolarized elastic cross section for an antineutron incident on a free proton have a local dip near 65\u201380 MeV/c in laboratory momentum? A finite-bin formulation for this intake asks whether the true bin-averaged elastic cross section in at least one of 59\u201370 or 70\u201390 MeV/c is lower than both flanking averages in 49\u201359 and 90\u2013110 MeV/c. The bins come from the OBELIX total-cross-section measurement. The finite-bin criterion is an intake choice. [Filippi \u00a73.2](https://www.frontiersin.org/journals/physics/articles/10.3389/fphy.2026.1924583/pdf#page=5) [Iazzi et al., Table 1 and \u00a74](https://www.bo.infn.it/herab/people/zoccoli/obelix/nbar_cross.pdf)",
+    "significance": "OBELIX inferred the elastic signal by subtracting the annihilation cross section from the total. Confirming the dip directly would establish a physical feature that models of the low-energy isovector antinucleon\u2013nucleon interaction must explain. [Iazzi et al.](https://www.bo.infn.it/herab/people/zoccoli/obelix/nbar_cross.pdf)",
+    "settlement_test": "Measure elastic antineutron\u2013proton angular distributions directly across all four laboratory momentum bins and integrate to obtain elastic cross sections. Account for angular acceptance, migration between momentum bins and correlated uncertainties. With a predeclared joint confidence criterion, establish that at least one interior bin lies below both flanks, or exclude that ordering for both interior bins. Identifying a spin-triplet pole as the cause would require additional spin and phase information and an amplitude analysis.",
+    "aliases": "OBELIX low-momentum antineutron\u2013proton elastic anomaly, antineutron\u2013proton dip\u2013bump, and anomalous isovector antinucleon\u2013nucleon scattering. Ramsauer\u2013Townsend interference and a near-threshold spin-triplet quasi-bound state are proposed explanations.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://doi.org/10.1016/S0168-583X(03)01764-6\",\"https://www.bo.infn.it/herab/people/zoccoli/obelix/nbar_cross.pdf\",\"https://arxiv.org/html/2601.11390v1\",\"https://www.frontiersin.org/journals/physics/articles/10.3389/fphy.2026.1924583/pdf\",\"https://arxiv.org/abs/1702.02065\",\"https://arxiv.org/html/2611.29141v1\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3543/head/submissions/solutions/PHYS-20177/jakeybakeypants-spec-audit-phys-20177-cross-section-phase-ambiguity.json\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3543/head/submissions/solutions/PHYS-20177/artifacts/jakeybakeypants-spec-audit-phys-20177-cross-section-phase-ambiguity/verify_phys_20177.py\"]",
+    "proof_or_witness": "The notebook check reproduced Jakeybakeypants\u2019s PR #3543 counterexample to unique amplitude recovery. In one absorptive S wave with S=(1\u2212ika)/(1+ika), a=1\u2212i and a=\u22121\u2212i give conjugate S for every real k>0. The three rates are invariant under conjugation and the real forward amplitude changes sign. Exact replay at k=1/10 used the following Python code.\n\nfrom fractions import Fraction as F\nk = F(1, 10)\ndef observables(x):\n    d = (1+k)**2 + (k*x)**2\n    r, e = 4*k/d, 4*k*k*(1+x*x)/d\n    return (r, e, r+e), -x/d\nu, v, w = map(observables, (1, -1, 2))\nassert u[0] == v[0] == tuple(F(n, 61) for n in (20, 4, 24))\nassert u[1] == -v[1] == F(-50, 61)\nassert w[0] != u[0]\n\nAll assertions passed. The scaled reaction, elastic and total rates are (20/61, 4/61, 24/61), in units of \u03c0/k\u00b2. The control a=2\u2212i produces (8/25, 4/25, 12/25). This is an exact result for a single scattering-length amplitude and addresses a distinct question from whether the physical elastic dip exists. [PR #3543 verifier](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3543/head/submissions/solutions/PHYS-20177/artifacts/jakeybakeypants-spec-audit-phys-20177-cross-section-phase-ambiguity/verify_phys_20177.py)",
+    "remaining_obligation": "The directly measured elastic ordering remains unresolved in the sources consulted. Xiao, Wen, Lu, Kim and Geng found no stable isovector triplet S\u2013D pole at NLO or NNLO within their covariant EFT fit to Nijmegen partial-wave amplitudes. That model result bears on one proposed explanation and leaves the elastic ordering to be tested. The 2004 article was accessible at abstract level only, so the numbering is verified in Filippi\u2019s follow-up. The closed and merged submission queries and main-branch report lookup were inaccessible. I verified the report and code in the open PR #3543, with any closed or merged prior result still unverified. The workspace log records the completed calculation. [Xiao et al., Table 3](https://arxiv.org/html/2611.29141v1) [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpeimiev3l/work/Progress.txt)",
+    "human_brief": "The old elastic curve came from subtracting two larger measurements. Small shifts in either measurement can change the leftover signal enough to make a dip appear or disappear. Count elastic scattering events directly before trying to explain the dip with a short-lived state.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T01:03:12.518084+00:00"
+}
