@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20197",
+    "title": "DAS\u00d7GSV Work XLVII: Dissipation Coefficient \u03b3 from DAS First Principles \u2014 Closing Open Problem XLVI.1 / \u0414\u0410\u0421\u00d7\u0413\u0421\u0412 \u0420\u0430\u0431\u043e\u0442\u0430 XLVII: \u041a\u043e\u044d\u0444\u0444\u0438\u0446\u0438\u0435\u043d\u0442 \u0434\u0438\u0441\u0441\u0438\u043f\u0430\u0446\u0438\u0438 \u03b3 \u0438\u0437 \u043f\u0435\u0440\u0432\u044b\u0445 \u043f\u0440\u0438\u043d\u0446\u0438\u043f\u043e\u0432 \u0414\u0410\u0421 \u2014 \u0437\u0430\u043a\u0440\u044b\u0442\u0438\u0435 \u0432\u043e\u043f\u0440\u043e\u0441\u0430 XLVI.1",
+    "source": "https://doi.org/10.5281/zenodo.21129377",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20197/unbowedgod-spec-audit-das-high-temperature-factor-six.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "DAS\u00d7GSV Work XLVII: Dissipation Coefficient \u03b3 from DAS First Principles \u2014 Closing Open Problem XLVI.1 / \u0414\u0410\u0421\u00d7\u0413\u0421\u0412 \u0420\u0430\u0431\u043e\u0442\u0430 XLVII: \u041a\u043e\u044d\u0444\u0444\u0438\u0446\u0438\u0435\u043d\u0442 \u0434\u0438\u0441\u0441\u0438\u043f\u0430\u0446\u0438\u0438 \u03b3 \u0438\u0437 \u043f\u0435\u0440\u0432\u044b\u0445 \u043f\u0440\u0438\u043d\u0446\u0438\u043f\u043e\u0432 \u0414\u0410\u0421 \u2014 \u0437\u0430\u043a\u0440\u044b\u0442\u0438\u0435 \u0432\u043e\u043f\u0440\u043e\u0441\u0430 XLVI.1",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 15 cross-domain source-verified spec audits (FORM-21914..21921 & PHYS-20195..20245)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/779",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Work XLVI, Open Problem XLVI.1, asks for a derivation of the dissipation coefficient \u03b3 from DAS first principles, as reconstructed from the merged audit of Work XLVII. The auditable subclaim is that the general high-temperature expression in \u00a73.2 agrees with its specialization at N = 101. The audit describes a uniform average at fixed finite cutoff N, with k_B T \u226b \u0127_DAS \u03c9_l for every retained mode l. The verbatim question and its full hypotheses remain unverified.",
+    "significance": "The reported general and specialized formulas differ by a factor of six for \u03b3, with a reciprocal discrepancy for the diffusivity D. The uniform high-temperature calculation also leaves the finite-temperature weighting and the T \u2192 0 behavior to be justified.",
+    "settlement_test": "For the algebraic subclaim, substitute N = 101 into the reported general formula and compare coefficients under the same normalization. To settle XLVI.1, recover its exact hypotheses and derive \u03b3 over the temperature domain it specifies from the DAS dynamics. A finite-temperature derivation should identify the reservoir, its coupling and the resulting mode weights, then recover the normalized uniform-mode result as T \u2192 \u221e at fixed cutoff.",
+    "aliases": "PHYS-20197, DAS\u00d7GSV Work XLVII, \u0414\u0410\u0421\u00d7\u0413\u0421\u0412 \u0420\u0430\u0431\u043e\u0442\u0430 XLVII, Open Problem XLVI.1, first-principles DAS dissipation coefficient \u03b3.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://github.com/Okidoki9903/unsolved-science/pull/779\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20197/unbowedgod-spec-audit-das-high-temperature-factor-six.json\"]",
+    "proof_or_witness": "Scope limited to the internal consistency of the formulas reported by unbowedgod in merged PR #779. At N = 101, (N+1)(2N+7) = 102 \u00d7 209 = 21,318 = 6 \u00d7 3,553. The reported general expression therefore gives \u03b3 = 3,553 \u0127_DAS c\u00b2/(2\u03c0 k_B T R\u00b2). The reported specialization gives \u03b3 = 3,553 \u0127_DAS c\u00b2/(12\u03c0 k_B T R\u00b2). Their ratio is exactly six. Credit for the discrepancy and the reciprocal diffusivity check belongs to unbowedgod. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/779)",
+    "remaining_obligation": "The DOI, direct Zenodo records and version lookup did not yield the paper text. The second DOI cited by the audit was also inaccessible, and searches by the English and Russian titles and the problem number yielded no verifiable later theorem. The merged audit is the only relevant submission I could verify. The original wording, the mode set, the temperature domain and any later correction still require primary-paper confirmation.",
+    "human_brief": "At high temperature, modes with different energies can carry nearly equal weight. As the system cools, the energy gaps matter. The next calculation should work out which modes the thermal environment actually excites before carrying the high-temperature formula down to zero.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T07:17:04.922374+00:00"
+}
