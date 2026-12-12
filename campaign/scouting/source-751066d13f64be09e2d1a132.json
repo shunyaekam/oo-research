@@ -1,0 +1,49 @@
+{
+  "lead": {
+    "id": "PHYS-20211",
+    "title": "Recent developments and some open problems in Finsler geometry",
+    "source": "https://doi.org/10.1007/bf02900677",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Recent developments and some open problems in Finsler geometry",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 3,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20097, PHYS-20098, PHYS-20123, PHYS-20125, PHYS-20129 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3543",
+          "state": "open"
+        },
+        {
+          "title": "PHYS-20211: the critical values of the Finsler Rayleigh quotient need not be discrete, Lean 4 reduction",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3436",
+          "state": "open"
+        },
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (FORM-20348..PHYS-21401)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1220",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20211 targets the nonlinear spectral assertion in Section 2, p. 1060, of Mo Xiaohuan and Zhongmin Shen\u2019s 2001 survey. The paper gives no numbered spectral question. It states that the critical values of \u03b5(u) = \u222b\u2098 F*(du)\u00b2 dm / \u222b\u2098 u\u00b2 dm on H\u2080\u00b9(M) \\ {0} form a discrete, strictly increasing list. On the full-spectrum reading, the quantifier is every compact Finsler manifold equipped with its Finsler volume. The paper does not impose reversibility in this paragraph. [Original paper](https://www.sciengine.com/doi/pdf/18bb72b35faa46eb88ad6f3218934b4f#page=2)",
+    "significance": "The full critical-value set includes every \u03bb admitting a nonzero weak solution of \u2212div\u2098(D\u03be(F*\u00b2/2)(du)) = \u03bbu. In the later journal version of arXiv:1907.01182, Krist\u00e1ly, Shen, Yuan and Zhao\u2019s Theorem 1.1 gives an unbounded min\u2013max sequence of such eigenvalues for compact reversible Finsler metric-measure manifolds, with zero boundary trace when a boundary is present. That theorem establishes the weaker sequence claim in its setting. Full-spectrum discreteness requires control of every weak eigenvalue. Ge and Shen\u2019s earlier paper establishes eigenfunction regularity and results on the first Dirichlet eigenvalue. [Later theorem](https://scholarworks.indianapolis.iu.edu/bitstreams/ec739a13-864d-4e64-b74f-66ff126fedf9/download#page=2) [Ge\u2013Shen](https://academic.oup.com/plms/article-abstract/82/3/725/1527789)",
+    "settlement_test": "A proof of discreteness must show that for every admissible (M,F) and every attained critical value \u03bb, some open interval about \u03bb contains no other critical value. The stronger increasing-enumeration claim can be established by proving finiteness below every finite bound and the existence of infinitely many values. One admissible fixed metric with an attained value \u03bb\u2080 and, for every \u03b4 > 0, a distinct weak eigenvalue in (\u03bb\u2080, \u03bb\u2080+\u03b4) refutes both claims. The metric and volume must stay fixed as \u03b4 tends to zero, and the weak equation must hold against every Sobolev test function.",
+    "aliases": "Discreteness of the full nonlinear Finsler\u2013Laplacian spectrum. Critical values of the canonical Finsler Rayleigh quotient. The Lusternik\u2013Schnirelmann and faithful-dimension-pair spectra are related min\u2013max spectra.",
+    "verdict": "duplicate",
+    "primary_sources": "[\"https://www.sciengine.com/doi/pdf/18bb72b35faa46eb88ad6f3218934b4f#page=2\",\"https://academic.oup.com/plms/article-abstract/82/3/725/1527789\",\"https://arxiv.org/abs/1907.01182\",\"https://link.springer.com/article/10.1007/s00209-021-02767-x\",\"https://scholarworks.indianapolis.iu.edu/bitstreams/ec739a13-864d-4e64-b74f-66ff126fedf9/download#page=2\",\"https://github.com/Okidoki9903/unsolved-science/pull/3436\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8dd01ad6c96f69d3a2754b9a2e09eb653ccce005/submissions/solutions/PHYS-20211/artifacts/unbowedgod-randers-torus-nondiscrete-spectrum/SOLUTION.md\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8dd01ad6c96f69d3a2754b9a2e09eb653ccce005/submissions/solutions/PHYS-20211/artifacts/unbowedgod-randers-torus-nondiscrete-spectrum/NondiscreteSpectrum.lean\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/508d6e5c22b26c35eb36a269671972651b4e1b88/submissions/solutions/PHYS-20211/jakeybakeypants-spec-audit-phys-20211-exact-samples-miss-convexity.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/1220\",\"https://github.com/Okidoki9903/unsolved-science/commit/a745def24f3bf1fb0c2aa34ebc8b49fcc8b60fc7\",\"https://www.sciencedirect.com/science/article/pii/S0022039606004724/pdf#page=1\",\"https://arxiv.org/pdf/1104.4326#page=2\"]",
+    "proof_or_witness": "Credit unbowedgod\u2019s open PR #3436 for the same claim. Its explicit closed Randers two-torus is smooth, strongly convex and nonreversible, with Busemann\u2013Hausdorff volume dx dy. For each fixed sufficiently small positive perturbation, `critical_values_accumulate` gives the critical value 1 and a value in (1,1+\u03b4) for every \u03b4 > 0. The proof matches the rising and falling phases of a periodic flux ODE, including the flux slopes at the joins. The resulting mean-zero functions satisfy the weak equation against C\u00b9 periodic variations. For these functions the fibre derivative has an L\u00b2 bound proportional to |du|, so the weak identity extends by density to H\u00b9 tests. The submission includes the metric formula and Lean theorem. I inspected the report and theorem source without rerunning Lean. [PR #3436](https://github.com/Okidoki9903/unsolved-science/pull/3436) [Construction](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/8dd01ad6c96f69d3a2754b9a2e09eb653ccce005/submissions/solutions/PHYS-20211/artifacts/unbowedgod-randers-torus-nondiscrete-spectrum/SOLUTION.md)",
+    "remaining_obligation": "The duplicate verdict applies to the full-spectrum assertion under the convention allowing nonreversible metrics. A reversible-only formulation or a Dirichlet-only formulation would require its own proof or counterexample. The merged #1220 file tree covers LIFE-20211, a different entry. PR #3543\u2019s PHYS-20211 audit exhibits a failure of finite-direction sampling to certify strong convexity. Its witness has a negative fibre Hessian eigenvalue and therefore falls outside the admissible metric class. [Merged file tree](https://github.com/Okidoki9903/unsolved-science/commit/a745def24f3bf1fb0c2aa34ebc8b49fcc8b60fc7) [PR #3543](https://github.com/Okidoki9903/unsolved-science/pull/3543)",
+    "human_brief": "Think of a single vibration traveling around a loop. In the submitted example, an uphill slope and a downhill slope obey different rules. To test a reversible version, first ask whether a vibration can still return to exactly the same shape and flux after one lap when the energy treats opposite slopes equally. That check targets the mechanism that produces the cluster.",
+    "evidence_kind": "no_claim"
+  },
+  "completed_at": "2026-12-12T10:57:01.834471+00:00"
+}
