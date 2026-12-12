@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20212",
+    "title": "A Cyclic Scalar-Field Toy Model with a Negative-Potential Turnaround and an Effective LQC Bounce: Expansion History and Open Problems",
+    "source": "https://doi.org/10.5281/zenodo.24109277",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20212/unbowedgod-spec-audit-cyclic-refuelling-density-sensitivity.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "A Cyclic Scalar-Field Toy Model with a Negative-Potential Turnaround and an Effective LQC Bounce: Expansion History and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 15 cross-domain source-verified spec audits (FORM-21914..21921 & PHYS-20195..20245)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/779",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20212, Rajendran v3 \u00a75, item 1, asks for scalar refuelling independent of the bounce density. Shortlist this precise one-cycle test. Fix the published \u00a72.1 frozen start, matter and radiation abundances, and \u00a74 two-wall potential. Include the walls in the classical evolution from z=1100, normalize V\u2080 by H(a=1)=H\u2080, and switch to the isotropic effective LQC equations at the first \u03c1=H=0 turnaround. For every \u03c1c/(H\u2080\u00b2Mpl\u00b2) in [300, 100000], does the solution have a first bounce followed by a crossing of \u03c6=0 with \u03c6\u0307<0 before the next recollapse, with the wall parameters and turnaround state fixed across the interval? The crossing recovers the bare potential at the frozen start. This is an operational definition of refuelling chosen for intake. [Rajendran v3, \u00a7\u00a72, 4\u20135](https://www.academia.edu/180870508/A_Cyclic_Scalar_Field_Toy_Model_with_a_Negative_Potential_Turnaround_and_an_Effective_LQC_Bounce_Expansion_History_and_Open_Problems)",
+    "significance": "The test asks whether the same potential can restore the scalar to its initial potential level across a continuous range of bounce densities. Table 3 measures the size of the next expansion. Its four turnaround radii cannot determine whether the scalar reaches \u03c6=0 across that range. [Rajendran v3, Table 3](https://www.academia.edu/180870508/A_Cyclic_Scalar_Field_Toy_Model_with_a_Negative_Potential_Turnaround_and_an_Effective_LQC_Bounce_Expansion_History_and_Open_Problems)",
+    "settlement_test": "A proof or validated integration covering the entire closed density interval must certify, in order, an H=0 event at \u03c1=\u03c1c with H\u0307>0 and a transverse \u03c6=0 crossing with \u03c6\u0307<0 before the next H=0 event at \u03c1=0. A single certified density at which recollapse occurs without the crossing refutes the universal claim. A proof that the required bounce or crossing never occurs at one density also refutes it.",
+    "aliases": "Cyclic scalar refuelling, scalar-field refueling, post-bounce scalar reversal, return to the high-potential region. Related search terms include ekpyrotic moduli turnaround and cosmological hysteresis.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://www.academia.edu/180870508/A_Cyclic_Scalar_Field_Toy_Model_with_a_Negative_Potential_Turnaround_and_an_Effective_LQC_Bounce_Expansion_History_and_Open_Problems\",\"https://github.com/Okidoki9903/unsolved-science/pull/779\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20212/unbowedgod-spec-audit-cyclic-refuelling-density-sensitivity.json\",\"https://arxiv.org/pdf/0907.5591\",\"https://arxiv.org/abs/1912.11490\",\"https://arxiv.org/abs/2602.08974\",\"https://www.academia.edu/180713744/Anisotropic_Scalar_Field_Dynamics_Modeling_Cosmic_Expansion_via_a_Structurally_Localized_Decaying_Quintessence_Source\"]",
+    "proof_or_witness": "Exact wall-free control for \u00a75(1). For every \u03c1c>0 and every regular forward trajectory with a>0, V\u2080>0, \u03b1>0 and \u03c6\u0307(t\u2080)\u22650, let p=a\u00b3\u03c6\u0307. The canonical scalar equation gives p\u0307=\u2212a\u00b3V\u2032(\u03c6)=(\u03b1V\u2080/Mpl)a\u00b3exp(\u2212\u03b1\u03c6/Mpl)>0. Integrating yields p(t)>0 for every t>t\u2080 in the trajectory, including across any regular bounce. Hence \u03c6 strictly increases and V strictly decreases. The frozen wall-free start can never recover its initial potential level. This proves the wall-free failure while retaining matter and radiation. Cailleteau, Singh and Vandersloot previously established a related isotropic reversal obstruction using a scalar-only negative-potential argument. The force-sign calculation here applies directly to Rajendran\u2019s wall-free potential. [Rajendran v3, \u00a7\u00a72 and 4](https://www.academia.edu/180870508/A_Cyclic_Scalar_Field_Toy_Model_with_a_Negative_Potential_Turnaround_and_an_Effective_LQC_Bounce_Expansion_History_and_Open_Problems), [Cailleteau, Singh and Vandersloot](https://arxiv.org/pdf/0907.5591)",
+    "remaining_obligation": "Certify the wall-model event sequence across the interval or find a certified counterexample. Credit unbowedgod\u2019s merged PR #779 for identifying the tuning loophole and the need to pin the equations, initial state, event convention and tolerances. The audit provides no interval result for the scalar crossing. Dupuy and Singh study spatially closed LQC with different potentials. Sengupta, Aich and Bhattacharya use an anisotropic braneworld and impose constant scalar velocity. Rajendran\u2019s companion anisotropic paper uses a spatially localized scalar source. Those hypotheses leave the fixed-wall question open. I read the full v3 author text through its mirror. The original DOI, direct v3 deposit and archived script were inaccessible, so I could not verify the version history or reproduce the code\u2019s initialization and switching convention. The convention in the statement defines the intake test. [Merged PR #779](https://github.com/Okidoki9903/unsolved-science/pull/779), [Merged audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20212/unbowedgod-spec-audit-cyclic-refuelling-density-sensitivity.json), [Dupuy and Singh](https://arxiv.org/abs/1912.11490), [Sengupta, Aich and Bhattacharya](https://arxiv.org/abs/2602.08974), [Rajendran\u2019s anisotropic model](https://www.academia.edu/180713744/Anisotropic_Scalar_Field_Dynamics_Modeling_Cosmic_Expansion_via_a_Structurally_Localized_Decaying_Quintessence_Source)",
+    "human_brief": "The universe can start expanding again while the scalar is still rolling downhill. The wall can turn the scalar back, so track how far uphill it gets before the next recollapse. The size of the next expansion is a separate measurement.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T12:11:23.378139+00:00"
+}
