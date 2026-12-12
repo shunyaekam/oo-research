@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20196",
+    "title": "An Open Problem: The Divergence of Two Rulers \u2014 K66 and Cpr=4",
+    "source": "https://doi.org/10.5281/zenodo.21748610",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20196/unbowedgod-spec-audit-two-rulers-unidentified-correction.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "An Open Problem: The Divergence of Two Rulers \u2014 K66 and Cpr=4",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 15 cross-domain source-verified spec audits (FORM-21914..21921 & PHYS-20195..20245)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/779",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20196 asks about the divergence between the K66 geometric proton-radius ruler and the Cpr = 4 mass-based ruler. The closest verifiable subquestion is the identifiability of a common electromagnetic correction \u03b4 in \u00a7\u00a75\u20136, as reported in the merged audit. For every positive geometric radius R, every collection of positive fitted radii r_j, and every \u03b4 > \u22121, there exists a vector of residuals \u03b7_j > \u22121 such that R/r_j = (1+\u03b4)(1+\u03b7_j) for every j, provided each residual is freely adjustable. The original paper was inaccessible, so its exact numbered question and any further hypotheses remain unverified.",
+    "significance": "Under the audited model, adding more fitted radii also adds one free residual per radius, leaving the common correction undetermined. Maisenbacher et al. independently obtained a proton charge radius of 0.8406(15) fm from the hydrogen 2S\u20136P transition using bound-state QED. That result supplies a measured charge radius. Its application to K66 requires a model connecting the geometric radius to the spectroscopic observable. [Nature paper](https://www.nature.com/articles/s41586-026-10124-3.pdf#page=1)",
+    "settlement_test": "For the derivation suggested by the audit, specify the electromagnetic response and the radius extraction procedure, then derive the sign and \u03b1/3 coefficient without fitting the observed gap. For the empirical comparison, freeze both candidate formulas and the mass-based input, constrain the residuals independently, and test a held-out observable with shared uncertainties included. The audit reports a candidate separation of about 6.7 ppm in G, implying about 2.2 ppm effective standard uncertainty for a nominal 3\u03c3 separation. [Merged audit](https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20196/unbowedgod-spec-audit-two-rulers-unidentified-correction.json)",
+    "aliases": "The Divergence of Two Rulers, K66 geometric radius, Cpr = 4 mass-based ruler, and unidentified electromagnetic correction. The proton radius puzzle is related experimental literature.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://github.com/Okidoki9903/unsolved-science/pull/779\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20196/unbowedgod-spec-audit-two-rulers-unidentified-correction.json\",\"https://www.nature.com/articles/s41586-026-10124-3.pdf#page=1\"]",
+    "proof_or_witness": "Credit unbowedgod in merged PR #779 for the identifiability argument. For any admissible \u03b4, choose \u03b7_j = (R/r_j)/(1+\u03b4) \u2212 1. Substitution gives every observed ratio exactly. I replayed the audit on the illustrative input R/r = 401/400 using exact JavaScript BigInt arithmetic after the Python launcher was blocked. Replay with `[400n, 401n].map(a => a * 401n * 400n === 401n * 400n * a)` for the adjusted pairs, where a/400 = 1+\u03b4 and 401/a = 1+\u03b7. The expected output is `[true, true]`. The unadjusted pair \u03b4 = \u03b7 = 0 fails because `400n === 401n` is false. The two passing pairs are (0, 1/400) and (1/400, 0). This control reproduces the prior audit under free residuals. [Merged PR #779](https://github.com/Okidoki9903/unsolved-science/pull/779)",
+    "remaining_obligation": "Recover the original Zenodo paper at 10.5281/zenodo.21748610 and the audit-linked Zenodo record at 10.5281/zenodo.23872520. The attempted DOI and repository routes yielded no text for either. Verify the exact numbered question, version history, and admissible residuals against the papers before assigning shortlist or prior_resolution. The merged audit was verified, but the broader closed-submission search could not be verified exhaustively. The computation was recorded in Progress.txt.",
+    "human_brief": "A spectrometer measures a transition frequency. The radius comes from interpreting that frequency with a physical model. That changes the next step. Check whether the proposed correction predicts a frequency shift that survives an independently calibrated analysis. A closer fit to an already extracted radius can simply reflect a change in the reconstruction.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T07:04:04.106532+00:00"
+}
