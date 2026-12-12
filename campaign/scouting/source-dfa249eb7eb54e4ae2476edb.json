@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20174",
+    "title": "Open problems in nuclear density functional theory",
+    "source": "https://doi.org/10.1088/0954-3899/37/6/064002",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20174/jakeybakeypants-spec-audit-nuclear-dft-five-questions.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in nuclear density functional theory",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20174] Spec audit: 5-question Giraud DFT umbrella & Skyrme/sqrt(rho) loopholes (PHYS-20174-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1088",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Giraud\u2019s \u00a75, \u201cConstructive models and their polynomial zoo,\u201d asks how to construct an algebraic density functional in a finite nuclear shell-model space. His proposed setup fixes neutron and proton numbers, uses a truncated spherical harmonic-oscillator basis coupled to total angular momentum zero, and constrains the radial neutron and proton density coefficients of a normalized pure state. For each coefficient vector C realized by such a state, the target F(C) is the least Hamiltonian expectation among all states realizing C. The verdict covers the smallest published instance of this construction, where C is one density moment in a four-state, two-fermion oscillator model. [Giraud, \u00a75](https://arxiv.org/pdf/0911.5654#page=6)",
+    "significance": "Polynomial elimination can return several energy branches, including values that no admissible state attains. Giraud and Karataglidis\u2019s 2011 revision of Algebraic Density Functionals, first posted in 2009, gives worked examples. Its configuration-mixing example uses the same finite-space quadratic constrained search as \u00a75, with one second-moment constraint in place of the full radial neutron and proton profiles. Eqs. (8)\u2013(10) and Fig. 1 give the algebraic envelope and identify its minimum at D=2 and E=\u22121. [Giraud and Karataglidis](https://arxiv.org/pdf/0908.0593v4#page=2)",
+    "settlement_test": "For every representable constraint vector in a specified finite model, certify that the selected algebraic energy is attained by a normalized state with those constraints and that every other normalized state with those constraints has energy at least as high. For the published D=2 check, the first basis state attains E=\u22121 and H+I is positive semidefinite. The candidate E=\u22122 must fail.",
+    "aliases": "Algebraic density functionals, polynomial elimination for density functionals, finite-basis Levy constrained search.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://arxiv.org/abs/0911.5654\",\"https://arxiv.org/pdf/0911.5654\",\"https://arxiv.org/abs/0908.0593\",\"https://arxiv.org/pdf/0908.0593v4\",\"https://arxiv.org/abs/0906.2668\",\"https://arxiv.org/abs/1106.4702\",\"https://github.com/Okidoki9903/unsolved-science/pull/1088\",\"https://github.com/Okidoki9903/unsolved-science/pull/1088/files\",\"https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20174/jakeybakeypants-spec-audit-nuclear-dft-five-questions.json\"]",
+    "proof_or_witness": "Published result credited to B. G. Giraud and S. Karataglidis. In their Eqs. (8)\u2013(9), the first basis state has moment 2 and energy \u22121. The remaining blocks of H+I have positive diagonals, and the 2\u00d72 block has determinant 10. This proves the global lower bound and thus the constrained minimum at D=2. Exact Python replay, which returned `True False`:\n\n```python\nfrom fractions import Fraction as Q\n\ndef cert(e):\n    a, b, c = Q(7,4)-e, Q(13,4)-e, Q(45,8)-e\n    return e == -1 and min(a, b, c, a*b-Q(27,16)) >= 0\n\nprint(cert(-1), cert(-2))\n```\n\nScope: one constraint value in the published four-state model. The inputs and result are recorded in [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpbhi6bhfd/work/Progress.txt). [Published matrices](https://arxiv.org/pdf/0908.0593v4#page=2)",
+    "remaining_obligation": "The broader \u00a75 program still calls for certified branch selection across both radial density profiles in a realistic truncated nuclear calculation and a controlled comparison across basis sizes. Jakeybakeypants\u2019s merged PR #1088 credits two benchmarks for \u00a71 and \u00a74 and warns against extrapolating a \u00a75 toy model to the five-question entry. I verified the merge and reviewed the pinned report and changed files. Repository access limited verification of additional submissions. The publisher DOI and local web-access skill file were inaccessible, so I used Giraud\u2019s arXiv full text and web search. [Merged audit and artifacts](https://github.com/Okidoki9903/unsolved-science/pull/1088/files)",
+    "human_brief": "Two nuclei can have the same overall size while their neutrons and protons are distributed differently. That is where physical intuition changes the next check. Keep the size fixed and vary a second feature, such as the difference between neutron and proton radii, then see whether the algebra still picks the true minimum.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T00:35:37.646935+00:00"
+}
