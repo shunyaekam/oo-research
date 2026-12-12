@@ -1,6 +1,6 @@
 # Worker solve efficiency
 
-Compared 17,882 method-run receipts. Worker revisions are classified by Git ancestry.
+Compared 17,892 method-run receipts. Worker revisions are classified by Git ancestry.
 [Daily serial began at `71dfc852`](https://github.com/shunyaekam/oo-research/commit/71dfc852a5dd8a6e3bf800037ba2ef46e7e0291d). [Daily parallel began at `965c4aa1`](https://github.com/shunyaekam/oo-research/commit/965c4aa18053a69ad981cf367a287d0f14488384).
 Hourly covers ancestors of the serial change. Daily serial runs descend from the serial change and predate the parallel change in ancestry. Daily parallel runs descend from the parallel change. Each change itself belongs to its new cohort.
 — indicates unavailable, unattributed, or insufficient observations. An empty cohort has zero recorded runs.
@@ -65,12 +65,12 @@ The phase follows the recorded stage, with method-specific labels for intake, ex
 | Daily serial | intake | 3 | completed 1, failed 2 | 141.6 (3/3) | 1/3 | 1/1 |
 | Daily serial | search | 43 | completed 43 | 135.2 (43/43) | 0/0 | 0/0 |
 | Daily serial | solve | 1 | completed 1 | 390.5 (1/1) | 1/1 | 1/1 |
-| Daily parallel | All phases | 12,145 | completed 11,378, failed 757, timeout 10 | 55,827.5 (12145/12145) | 245/247 | 236/245 |
+| Daily parallel | All phases | 12,155 | completed 11,387, failed 758, timeout 10 | 55,844.8 (12155/12155) | 245/247 | 236/245 |
 | Daily parallel | exploratory notebook | 2 | completed 2 | 382.6 (2/2) | 2/2 | 2/2 |
 | Daily parallel | independent review | 12 | completed 10, failed 2 | 1,456.9 (12/12) | 12/12 | 10/12 |
 | Daily parallel | intake | 231 | completed 222, failed 8, timeout 1 | 23,331.0 (231/231) | 229/231 | 222/229 |
 | Daily parallel | method evaluation | 1 | completed 1 | 63.2 (1/1) | 1/1 | 1/1 |
-| Daily parallel | search | 11,898 | completed 11,142, failed 747, timeout 9 | 30,395.7 (11898/11898) | 0/0 | 0/0 |
+| Daily parallel | search | 11,908 | completed 11,151, failed 748, timeout 9 | 30,413.1 (11908/11908) | 0/0 | 0/0 |
 | Daily parallel | solve | 1 | completed 1 | 198.0 (1/1) | 1/1 | 1/1 |
 | Unclassified | All phases | 0 | — | — (0/0) | 0/0 | 0/0 |
 
