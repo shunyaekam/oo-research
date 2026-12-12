@@ -1,6 +1,6 @@
 # Worker solve efficiency
 
-Compared 17,245 method-run receipts. Worker revisions are classified by Git ancestry.
+Compared 17,257 method-run receipts. Worker revisions are classified by Git ancestry.
 [Daily serial began at `71dfc852`](https://github.com/shunyaekam/oo-research/commit/71dfc852a5dd8a6e3bf800037ba2ef46e7e0291d). [Daily parallel began at `965c4aa1`](https://github.com/shunyaekam/oo-research/commit/965c4aa18053a69ad981cf367a287d0f14488384).
 Hourly covers ancestors of the serial change. Daily serial runs descend from the serial change and predate the parallel change in ancestry. Daily parallel runs descend from the parallel change. Each change itself belongs to its new cohort.
 — indicates unavailable, unattributed, or insufficient observations. An empty cohort has zero recorded runs.
@@ -13,7 +13,7 @@ Benchmark rows have PHYS or ARXP identifiers. Failure, timeout and running recei
 |---|---:|---|---:|---|
 | Hourly | 45 / 18 | completed 35, failed 5, timeout 5 | 44 / 45 | completed 35, failed 5, timeout 4 |
 | Daily serial | 5 / 2 | completed 3, failed 2 | 3 / 5 | completed 3 |
-| Daily parallel | 229 / 207 | completed 218, failed 10, timeout 1 | 227 / 229 | completed 218, failed 8, timeout 1 |
+| Daily parallel | 230 / 208 | completed 219, failed 10, timeout 1 | 228 / 230 | completed 219, failed 8, timeout 1 |
 | Unclassified | 0 / 0 | — | 0 / 0 | — |
 
 Stage wall time uses receipt start and duration. Calendar span includes gaps between observations. Occupied wall time merges overlapping intervals. Agent seconds sum the separate hosted durations and can include overlapping work. The receipts do not record the precise start of each hosted subprocess, so both wall fields use stage intervals for confirmed hosted calls.
@@ -22,7 +22,7 @@ Stage wall time uses receipt start and duration. Calendar span includes gaps bet
 |---|---|---|---:|---:|---:|---:|
 | Hourly | 2026-11-30T04:38:13.626000+00:00 | 2026-12-02T05:06:22.317295+00:00 | 48.47 | 5,321.1 (44/44) | 1 | 5,283.5 (44/44) |
 | Daily serial | 2026-12-02T05:32:28.928000+00:00 | 2026-12-02T06:27:17.617662+00:00 | 0.91 | 716.7 (3/3) | 1 | 713.9 (3/3) |
-| Daily parallel | 2026-12-02T06:38:12.804000+00:00 | 2026-12-12T00:35:37.707428+00:00 | 233.96 | 22,952.5 (227/227) | 3 | 23,411.4 (227/227) |
+| Daily parallel | 2026-12-02T06:38:12.804000+00:00 | 2026-12-12T00:49:06.903139+00:00 | 234.18 | 23,031.9 (228/228) | 3 | 23,490.3 (228/228) |
 | Unclassified | — | — | — | — (0/0) | — | — (0/0) |
 
 ## Benchmark tokens
@@ -33,7 +33,7 @@ Observed totals include valid partial usage when recorded. Complete totals use o
 |---|---:|---:|---:|
 | Hourly | 35 / 35 / 44 | 13,404,774 / 11,233,024 / 2,171,750 / 145,477 | 13,404,774 / 11,233,024 / 2,171,750 / 145,477 |
 | Daily serial | 3 / 3 / 3 | 3,126,290 / 2,884,480 / 241,810 / 20,786 | 3,126,290 / 2,884,480 / 241,810 / 20,786 |
-| Daily parallel | 218 / 218 / 227 | 101,139,494 / 86,565,376 / 14,574,118 / 686,723 | 101,139,494 / 86,565,376 / 14,574,118 / 686,723 |
+| Daily parallel | 219 / 219 / 228 | 101,565,814 / 86,923,136 / 14,642,678 / 689,551 | 101,565,814 / 86,923,136 / 14,642,678 / 689,551 |
 | Unclassified | 0 / 0 / 0 | — / — / — / — | — / — / — / — |
 
 ## Review turnaround
@@ -65,12 +65,12 @@ The phase follows the recorded stage, with method-specific labels for intake, ex
 | Daily serial | intake | 3 | completed 1, failed 2 | 141.6 (3/3) | 1/3 | 1/1 |
 | Daily serial | search | 43 | completed 43 | 135.2 (43/43) | 0/0 | 0/0 |
 | Daily serial | solve | 1 | completed 1 | 390.5 (1/1) | 1/1 | 1/1 |
-| Daily parallel | All phases | 11,508 | completed 10,798, failed 700, timeout 10 | 53,294.4 (11508/11508) | 228/230 | 219/228 |
+| Daily parallel | All phases | 11,520 | completed 10,809, failed 701, timeout 10 | 53,403.5 (11520/11520) | 229/231 | 220/229 |
 | Daily parallel | exploratory notebook | 2 | completed 2 | 382.6 (2/2) | 2/2 | 2/2 |
 | Daily parallel | independent review | 12 | completed 10, failed 2 | 1,456.9 (12/12) | 12/12 | 10/12 |
-| Daily parallel | intake | 214 | completed 205, failed 8, timeout 1 | 21,654.1 (214/214) | 212/214 | 205/212 |
+| Daily parallel | intake | 215 | completed 206, failed 8, timeout 1 | 21,733.4 (215/215) | 213/215 | 206/213 |
 | Daily parallel | method evaluation | 1 | completed 1 | 63.2 (1/1) | 1/1 | 1/1 |
-| Daily parallel | search | 11,278 | completed 10,579, failed 690, timeout 9 | 29,539.6 (11278/11278) | 0/0 | 0/0 |
+| Daily parallel | search | 11,289 | completed 10,589, failed 691, timeout 9 | 29,569.4 (11289/11289) | 0/0 | 0/0 |
 | Daily parallel | solve | 1 | completed 1 | 198.0 (1/1) | 1/1 | 1/1 |
 | Unclassified | All phases | 0 | — | — (0/0) | 0/0 | 0/0 |
 
@@ -89,7 +89,7 @@ Exact outputs require a typed deterministic check outside the proposing notebook
 |---|---|---|
 | Hourly | insufficient evidence 3, prior resolution 5, shortlist 27, unreported 10 | new claim 2 |
 | Daily serial | insufficient evidence 1, shortlist 2, unreported 2 | control only 2, new claim 1 |
-| Daily parallel | duplicate 19, insufficient evidence 59, prior resolution 79, shortlist 61, unreported 11 | control only 186, new claim 17, no claim 4 |
+| Daily parallel | duplicate 19, insufficient evidence 59, prior resolution 79, shortlist 62, unreported 11 | control only 187, new claim 17, no claim 4 |
 | Unclassified | — | — |
 
 - Hourly, golay43. 47-CNOT signed witness, above the 43-CNOT target. [Evidence](../campaign/method-trials/v1-2026-W48.json) and [run receipt](../campaign/method-runs/e0579a7492f74eda8d7bd1368d55c945.json).
@@ -98,7 +98,7 @@ Exact outputs require a typed deterministic check outside the proposing notebook
 - Hourly, refined-bmv. Exact bounded checker result. [Evidence](../campaign/proof-flow/refined-bmv-9258a40e5ab95cba.json) and [run receipt](../campaign/method-runs/46fa0dd8b5214f749d151ba127be9dd8.json).
 - ARXP-30016. Independently upheld transient reset result with no linked worker attempt. [Independent review](../campaign/quantum-control/reset/review.md).
 
-- Unsolved Science snapshot checked 2026-12-11T23:25:44.378600+00:00. 0 total credited full solutions and 160 points. [Leaderboard receipt](../campaign/unsolved-science/scorecard.json).
+- Unsolved Science snapshot checked 2026-12-12T00:32:25.502772+00:00. 0 total credited full solutions and 160 points. [Leaderboard receipt](../campaign/unsolved-science/scorecard.json).
 - Publication branch holds 3 replay certificate entries at [`206299f7`](https://github.com/shunyaekam/oo-research/blob/206299f7e2ce0144ccc198da391ee154dc28f7ac/certificates/index.json). Worker attribution requires the matching witness, contract and receipt in the certificate's research revision.
 - transport-polygon has a full editorial resolution with internal review. Internal AI-assisted mathematical review. The public-literature audit found no earlier proof of this exact result. External peer review and confirmation of priority are pending. [Publication decision](https://github.com/shunyaekam/oo-research/blob/206299f7e2ce0144ccc198da391ee154dc28f7ac/discovery/resolutions/transport-polygon.json).
 - Left to Solve accepted-entry snapshot by outcome. known 1. Board credit remains unattributed by policy. [Accepted-entry register](https://github.com/shunyaekam/oo-research/blob/206299f7e2ce0144ccc198da391ee154dc28f7ac/site/left-to-solve/accepted.json).

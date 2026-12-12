@@ -1,0 +1,39 @@
+{
+  "lead": {
+    "id": "PHYS-20175",
+    "title": "Mini-Proceedings ECT* Workshop Hadronic Atoms and Kaonic Nuclei - Solved Puzzles, Open Problems and Future Challenges in Theory and Experiment",
+    "source": "https://doi.org/10.48550/arxiv.1003.2328",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Mini-Proceedings ECT* Workshop Hadronic Atoms and Kaonic Nuclei - Solved Puzzles, Open Problems and Future Challenges in Theory and Experiment",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20097, PHYS-20098, PHYS-20123, PHYS-20125, PHYS-20129 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3543",
+          "state": "open"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20175, intake question 1, drawn from Suzuki, Esmaili and Akaishi\u2019s Fig. 1 on page 30 of the workshop proceedings. For K\u207b captured at rest on liquid deuterium, can the neutral \u03a3\u03c0 invariant-mass spectrum in K\u207bd \u2192 n(\u03a3\u03c0)\u2070 distinguish the two plotted resonance inputs, 1405 and 1420 MeV/c\u00b2, each with a width of 40 MeV? The proceedings number the figure. The intake question number is assigned here. [Workshop proceedings, v2](https://arxiv.org/pdf/1003.2328#page=31)",
+    "significance": "The 15 MeV separation probes where the antikaon\u2013nucleon interaction places the quasibound state. The workshop used that distinction to motivate different expectations for binding in kaonic nuclei.",
+    "settlement_test": "Compare both fixed Fig. 1 hypotheses against the same measured stopped-capture spectrum. Use the same acceptance, resolution, background and deuteron reaction treatment for both, and specify the allowed nuisance-parameter ranges and rejection criterion before comparing them. A decisive result requires one hypothesis to fit and the other to be rejected across those ranges. This test concerns two specified line-shape hypotheses for one reaction. Counting poles in the full coupled-channel amplitude requires additional information.",
+    "aliases": "\u039b(1405) versus \u039b*(1420), stopped-K\u207b absorption on deuterium, neutral \u03a3\u03c0 line shape, J-PARC P30. In later two-pole papers the lower and higher structures are also called \u039b(1380) and \u039b(1405), respectively.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://arxiv.org/abs/1003.2328\",\"https://arxiv.org/pdf/1003.2328v1\",\"https://arxiv.org/pdf/1003.2328\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543/files\",\"https://raw.githubusercontent.com/Jakeybakeypants/unsolved-science/auto/bundle-1796145082-50/submissions/solutions/PHYS-20175/jakeybakeypants-spec-audit-phys-20175-hadronic-atoms-vacuous-exact-verifi.json\",\"https://arxiv.org/abs/nucl-th/0303062\",\"https://arxiv.org/abs/0909.2573\",\"https://arxiv.org/pdf/0909.2573\",\"https://journals.aps.org/prc/abstract/10.1103/PhysRevC.83.055207\",\"https://arxiv.org/pdf/2209.08254\",\"https://arxiv.org/html/2307.10413\",\"https://journals.aps.org/prd/abstract/10.1103/ls4c-6f2y\"]",
+    "proof_or_witness": "Exact kinematic control. In units with c = 1, for free K\u207b and deuterium initially at rest let W = m_K + m_d. Four-momentum conservation gives M\u00b2(\u03a3\u03c0) = W\u00b2 + m_n\u00b2 \u2212 2WE_n. Since E_n \u2265 m_n, the endpoint is W \u2212 m_n, with equality at zero neutron recoil. This reproduces the approximately 1430 MeV/c\u00b2 edge discussed by Esmaili, Akaishi and Yamazaki. The endpoint is common to both Fig. 1 hypotheses, so any discrimination must come from the spectrum below it. Jido and coauthors had already obtained two poles in a chiral-unitary model. J-PARC E31 later extracted a complex pole with central value 1417.7 \u2212 26.1i MeV/c\u00b2 from in-flight reactions on deuterium. That favors the higher mass input, while the incident-kaon condition and fit differ from Fig. 1. Bulava and the BaSc collaboration obtained two poles at heavier-than-physical light-quark masses. Pittler and coauthors later obtained the two-pole pattern in combined chiral-unitary fits to lattice and experimental data. These results supply model, lattice and experimental evidence with distinct hypotheses. [Jido et al.](https://arxiv.org/abs/nucl-th/0303062) [Esmaili et al.](https://arxiv.org/pdf/0909.2573) [J-PARC E31](https://arxiv.org/pdf/2209.08254) [BaSc](https://arxiv.org/html/2307.10413) [Pittler et al.](https://journals.aps.org/prd/abstract/10.1103/ls4c-6f2y)",
+    "remaining_obligation": "Locate a stopped-deuterium spectrum and replay the two-hypothesis comparison, or acquire the spectrum if no suitable data exist. The literature search did not verify a published comparison under those capture conditions. PR #3543 credits Jakeybakeypants with identifying the catalogue\u2019s missing scientific target and vacuous exact-verifier criterion. Its submission addresses the catalogue specification. GitHub\u2019s closed-PR search and main-branch submission directory were inaccessible, so closed and merged coverage remains unverified. [PR #3543](https://github.com/Okidoki9903/unsolved-science/pull/3543)",
+    "human_brief": "A neutron that recoils faster takes more energy away from the measured pair. That can reshape the mass spectrum even when the resonance stays the same. I would check the predicted and observed spectra in separate neutron-recoil ranges before trusting a preference based on the peak alone.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T00:49:06.840475+00:00"
+}
