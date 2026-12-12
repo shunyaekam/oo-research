@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20178",
+    "title": "Physical properties of near-earth objects: open problems",
+    "source": "https://doi.org/10.1016/s0273-1177(01)00490-2",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20178/jakeybakeypants-spec-audit-neo-physical-properties.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Physical properties of near-earth objects: open problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20178] Spec audit: pre-NEOWISE 2001 note, zero abstract & NEO albedo/spin-barrier loopholes (PHYS-20178-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1148",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20178 cites Alberto Cellino\u2019s 2001 paper \u201cPhysical properties of near-Earth objects: Open problems.\u201d Its accessible abstract recommends space-based thermal-infrared radiometry combined with visible and near-infrared spectroscopy or spectrophotometry to characterize NEO sizes and compositions, and highlights Atens and Inner Earth Objects. I could not verify any numbered question or its hypotheses from the full text. The merged catalogue report proposes PHYS-20178-B1. Its first requirement asks for diameter bounds within 10% across visible geometric albedos from 0.03 to 0.45 using independent constraints on albedo or size.",
+    "significance": "Mainzer et al. demonstrated space-based thermal-infrared characterization of NEO sizes and albedos with WISE/NEOWISE in 2011. Their calibration used objects with independent size measurements and reported a diameter error scale of about 10% for the calibrated thermal model. That is an empirical calibration with a defined sample and model. It supplies no uniform guarantee over the proposed benchmark domain.",
+    "settlement_test": "Recover the full paper and identify the numbered question, its measurement assumptions, and its quantifiers. For the optical-only control, fix H_V and ask whether there exists one diameter estimate whose relative error is at most 10% for every albedo in the stated interval. A pair with identical H_V and disjoint acceptable diameter intervals refutes that guarantee. To test the proposed multisensor requirement, first specify the admissible observations, their error bounds, and the diameter convention. A uniform claim then requires a bound over all admissible cases. One admissible case exceeding 10% with adequate independent diameter precision refutes it.",
+    "aliases": "NEO physical characterization. Optical absolute magnitude\u2013albedo\u2013diameter degeneracy. Near-Earth Asteroid Thermal Model (NEATM). Cellino\u2019s later NERO observatory concept is a follow-on proposal. PHYS-20178-B1 is Jakeybakeypants\u2019s catalogue benchmark identifier.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.researchgate.net/publication/222743020_Physical_properties_of_near-Earth_objects_Open_problems\",\"https://github.com/Okidoki9903/unsolved-science/pull/1148\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20178/jakeybakeypants-spec-audit-neo-physical-properties.json\",\"https://www.sciencedirect.com/science/article/abs/pii/S0273117705009439\",\"https://arxiv.org/abs/1109.6400\",\"https://arxiv.org/abs/1105.0975\",\"https://www.sciencedirect.com/science/article/pii/S0019103506002776\",\"https://www.nature.com/articles/nature13632\"]",
+    "proof_or_witness": "Jakeybakeypants\u2019s merged PR #1148 already identifies the optical degeneracy at H_V = 20 with albedos 0.03 and 0.45. In the standard magnitude\u2013diameter relation, D is proportional to p_V^(-1/2) at fixed H_V, so the diameter ratio is \u221a15. The two 10% relative-error intervals overlap exactly when the diameter ratio is at most 11/9. The exact check `[[3n,3n],[3n,45n]].map(([lo,hi]) => 81n*hi <= 121n*lo)` returned `[true,false]`. The equal-albedo input verifies the overlap check. The benchmark endpoints refute any uniform 10% guarantee from H_V alone under this model. This is a replay of the prior optical-only example. On the report\u2019s separate spin branch, Holsapple developed cohesive spin limits and Rozitis et al. inferred cohesion for 1950 DA. Neither result can be mapped to a verified numbered Cellino question from the accessible text.",
+    "remaining_obligation": "Obtain pages 1103\u20131106 and verify the exact question before assigning shortlist, prior_resolution, or duplicate. The DOI, publisher route, and ADS full-text route did not yield the full paper. The repository-wide PR queries were inaccessible, so coverage beyond the verified merged submission is incomplete. The exact arithmetic and its scope are recorded in Progress.txt. The notebook\u2019s Python check was replayed with JavaScript BigInt because Python was unavailable on PATH.",
+    "human_brief": "A small shiny asteroid and a larger dark asteroid can look equally bright in visible light. That is why the next measurement should be thermal infrared, which adds information about size. An independent radar or spacecraft diameter would then let you test whether the thermal estimate really meets the 10% target.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T01:17:27.743104+00:00"
+}
