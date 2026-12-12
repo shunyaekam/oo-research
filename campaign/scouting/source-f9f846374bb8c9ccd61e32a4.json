@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20192",
+    "title": "Open Problems in Nuclear Structure Theory: Introduction",
+    "source": "https://doi.org/10.1088/0954-3899/37/6/060301",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20192/phase-shift-lab-spec-audit-phys-20192.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open Problems in Nuclear Structure Theory: Introduction",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20192] Spec audit: the entry wraps Dobaczewski's editorial introduction to a special issue on open...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1988",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20192 points to Jacek Dobaczewski\u2019s 2010 OPeNST preface. Items (i)\u2013(vi) are submission themes, so the entry supplies no quantified proposition. I selected a numbered question from the same issue for the computation. In \u00a72.2, Michel, Nazarewicz, Oko\u0142owicz and P\u0142oszajczak ask how to monitor branch-point effects and avoided crossings in the complex energy plane. They study an energy-dependent continuum shell-model Hamiltonian and use phase rigidity and complex eigenvalue separation. The smallest exact check takes a fixed energy and asks whether every nonzero eigenvector at a defective double eigenvalue of a two-state, one-channel complex-symmetric matrix has zero phase rigidity.",
+    "significance": "The distinction matters because a particle-emission threshold and an avoided crossing can both affect phase rigidity. In the companion paper\u2019s example, the minimum eigenvalue separation coincides with the phase-rigidity minimum at the avoided crossing. The minimum near the elastic threshold has no corresponding extremum in the separation. [Michel et al., \u00a72.2](https://arxiv.org/html/1002.0770#S2.SS2)",
+    "settlement_test": "The exact matrix check requires a repeated eigenvalue, a one-dimensional eigenspace and zero bilinear self-overlap for its nonzero eigenvector. A counterexample would satisfy the first two conditions and have nonzero overlap. A broader result on the \u00a72.2 diagnostic would require a specified class of energy-dependent Hamiltonians, an energy window and a rule that distinguishes a known channel-opening singularity from an avoided crossing throughout that class. A proof or one admissible misclassification would decide that formulation.",
+    "aliases": "OPeNST is the name of the focus issue. Search terms for the companion question include phase rigidity, exceptional points, threshold branch points, continuum shell model and Shell Model Embedded in the Continuum. Later papers also use continuum alignment and near-threshold clustering for the related physical mechanism.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://iopscience.iop.org/article/10.1088/0954-3899/37/6/060301/pdf#page=2\",\"https://iopscience.iop.org/article/10.1088/0954-3899/37/6/060301/pdf#page=3\",\"https://github.com/Okidoki9903/unsolved-science/pull/1988\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20192/phase-shift-lab-spec-audit-phys-20192.json\",\"https://arxiv.org/html/1002.0770\",\"https://journals.aps.org/prc/abstract/10.1103/PhysRevC.80.034619\",\"https://academic.oup.com/ptps/article/doi/10.1143/PTPS.196.230/1891007\",\"https://arxiv.org/html/1207.6225\",\"https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.124.042502\",\"https://arxiv.org/abs/2402.13305\"]",
+    "proof_or_witness": "For a complex-symmetric matrix H, let B=H\u2212\u03bbI. A defective double eigenvalue gives a Jordan chain Bu=v, Bv=0. Hence v\u1d40v=v\u1d40Bu=(Bv)\u1d40u=0, while v\u2020v>0. This is the finite-matrix form of the exceptional-point self-orthogonality used by Michel et al. I replayed Eq. (4) with H=diag(a,\u2212a)\u2212i[[1,1],[1,1]], \u03bb=\u2212i and v=(1,\u2212i). The shortest Python replay is `for a in (1, 2): print(1-a*a, (a-1, 1j*(a-1)), 1+(-1j)**2)`. It returns `(0, (0, 0j), 0j)` and `(-3, (1, 1j), 0j)`. At a=1, B has trace zero and rank one, so r=0 at the defective eigenvalue. At a=2 the shifted matrix is invertible, so the same zero bilinear overlap fails the eigenvector test. This control freezes the channel coupling and contains no energy-dependent threshold. [Companion paper](https://arxiv.org/html/1002.0770#S2.SS2) \u00b7 [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpvzxhejp8/work/Progress.txt)",
+    "remaining_obligation": "Phase-shift-lab\u2019s merged PR #1988 already identified the missing specification and proposed archiving the entry. The broader search yielded no additional verified PHYS-20192 submission. Oko\u0142owicz and P\u0142oszajczak\u2019s 2009 continuum-shell-model study predates the companion paper and gives model-based exceptional-point signatures. Oko\u0142owicz, P\u0142oszajczak and Nazarewicz subsequently studied common s-wave proton channels in \u00b9\u2076Ne and \u00b2\u2074S and a near-threshold resonance in \u00b9\u00b9B. Linares Fernandez, Michel and P\u0142oszajczak extended the correlation-energy analysis to selected states in \u2077Li and \u2077Be. These are results for specified models and nuclei. I found neither a general theorem settling \u00a72.2 nor a later version of the preface that selects a quantified claim. A separate intake would need to identify its precise target and match it against those results. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/1988) \u00b7 [2009 study](https://journals.aps.org/prc/abstract/10.1103/PhysRevC.80.034619) \u00b7 [2012 study](https://academic.oup.com/ptps/article/doi/10.1143/PTPS.196.230/1891007) \u00b7 [2020 study](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.124.042502) \u00b7 [2024 study](https://arxiv.org/abs/2402.13305)",
+    "human_brief": "When a decay channel opens, particles with more angular momentum face a larger barrier to escaping. That can shift the strongest mixing away from the opening energy. In a real nucleus I would check the emitted particle\u2019s angular momentum before taking a dip in phase rigidity as evidence that two states are about to merge.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T06:30:31.495856+00:00"
+}
