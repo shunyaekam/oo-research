@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20172",
+    "title": "A list of open problems in differential geometry",
+    "source": "https://doi.org/10.1007/s40863-019-00141-8",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20172/jakeybakeypants-spec-audit-differential-geometry-list.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "A list of open problems in differential geometry",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20172] Spec audit: Astrophysics misfiling, zero abstract & diff-geom list loopholes (PHYS-20172-B1)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1061",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "Morgan and Pansu, Question 4, proposed by Renato Bettiol. Does there exist a smooth Riemannian metric g on M = S\u00b2 \u00d7 T\u00b2 such that for every p \u2208 M and every two-plane \u03c3 \u2282 T\u209aM, the Levi-Civita sectional curvatures satisfy K_g^\u22a5(\u03c3) = (K_g(\u03c3) + K_g(\u03c3^{\u22a5_g}))/2 > 0? [Original paper](https://www.imo.universite-paris-saclay.fr/~pierre.pansu/problems_MTDG.pdf#page=1)",
+    "significance": "The product has fundamental group \u2124\u00b2. The affirmative answer shows that positive biorthogonal curvature on a closed four-manifold allows fundamental groups that are not virtually free. [Chen and Zhang](https://arxiv.org/html/2609.08119)",
+    "settlement_test": "An affirmative answer requires one smooth positive-definite metric on the specified product and a proof of strict positivity for every point and every two-plane. The minimum over the two-plane bundle is positive exactly when this pointwise condition holds, by compactness. A negative answer would require proving that every smooth metric has a point and plane with K_g^\u22a5 \u2264 0.",
+    "aliases": "Bettiol\u2019s question on positive biorthogonal curvature on S\u00b2 \u00d7 T\u00b2, also written sec^\u22a5 > 0 or k_g > 0. Chen and Zhang\u2019s September 2026 preprint was titled Positive biorthogonal curvature on S\u00b2 \u00d7 T\u00b2. The November revision is titled Positive biorthogonal curvature on S\u00b2-bundles over closed surfaces. Pigazzini\u2019s earlier preprint, initially titled An open problem no more?, uses an affine connection with torsion in its current version, whereas Question 4 uses the metric\u2019s Levi-Civita connection. [September version](https://arxiv.org/abs/2609.08119v1) [November revision](https://arxiv.org/html/2609.08119) [Pigazzini preprint](https://arxiv.org/abs/2502.11914)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://link.springer.com/article/10.1007/s40863-019-00141-8\",\"https://www.imo.universite-paris-saclay.fr/~pierre.pansu/problems_MTDG.pdf#page=1\",\"https://github.com/Okidoki9903/unsolved-science/pull/1061\",\"https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20172/jakeybakeypants-spec-audit-differential-geometry-list.json\",\"https://arxiv.org/abs/2502.11914\",\"https://arxiv.org/abs/2609.08119v1\",\"https://arxiv.org/html/2609.08119\",\"https://arxiv.org/html/2611.20037\"]",
+    "proof_or_witness": "Zhiqi Chen and Hui Zhang answer Question 4 affirmatively in Theorem 1.1 of arXiv:2609.08119v2. On the unit sphere write z = p\u2083 and X\u1d62(p) = e\u1d62 \u00d7 p. On T\u00b2 = \u211d\u00b2/\u2124\u00b2 take the descended coordinate one-forms dt\u2081 and dt\u2082. Their equation (1.4) gives the metric (1 + z\u00b2/6528)\u00b2 (|dp \u2212 X\u2081 dt\u2081/4 \u2212 X\u2082 dt\u2082/4|\u00b2 + dt\u2081\u00b2 + dt\u2082\u00b2). This is smooth and positive definite since a vector of zero norm would first have both torus components zero and then have its sphere component zero. Theorem 1.1 at \u03b5 = 1/4 certifies K^\u22a5 \u2265 (1/4)\u2074/384 = 1/98,304 at every point and plane. Theorem 1.2 also covers this product as the trivial oriented S\u00b2-bundle over the closed oriented torus. A follow-up by the same authors gives a second proof in Corollary 1.6(b), using Y = S\u00b2 \u00d7 S\u00b9 with its positive-scalar-curvature product metric. Scope is the full numbered Question 4. [Explicit construction](https://arxiv.org/html/2609.08119) [Surgery proof](https://arxiv.org/html/2611.20037)",
+    "remaining_obligation": "Question 4 is settled by the cited construction. The closed PR #1061 records the maintainer\u2019s merge confirmation, and the pinned submission is a specification audit that recommends splitting the anthology into individual problems. The audit supplies no resolution of Question 4. The broader GitHub query was inaccessible, so the submission comparison is bounded to the accessible PR and pinned report. This intake assigns no new solution credit. [PR #1061](https://github.com/Okidoki9903/unsolved-science/pull/1061) [Pinned audit](https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20172/jakeybakeypants-spec-audit-differential-geometry-list.json)",
+    "human_brief": "In the round-sphere and flat-torus product, a plane spanned by one direction from each factor is flat, and its perpendicular plane is flat too. That tells you where to look first when testing a candidate metric. Chen and Zhang couple motion around the torus to rotations of the sphere, then adjust the local scale to make the curvature average positive even at the poles. [Construction](https://arxiv.org/html/2609.08119)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T00:21:31.048336+00:00"
+}
