@@ -1,0 +1,44 @@
+{
+  "lead": {
+    "id": "PHYS-20194",
+    "title": "Open problems in the optics of crystals: The role of multiple scattering",
+    "source": "https://doi.org/10.1103/physreve.67.036616",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in the optics of crystals: The role of multiple scattering",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 2,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "spec_audit: 50 verified code-backed audits (PHYS-20097, PHYS-20098, PHYS-20123, PHYS-20125, PHYS-20129 +45 more)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/3543",
+          "state": "open"
+        },
+        {
+          "title": "0jz: more reductions & milestones (DM, Hubble, aging, folding, solved audits)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/390",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20194 is a paper-level lead. The accessible abstract of Ponti and Oldano (2003) reports that the transition-layer thickness b diverges at some critical crystal-cut orientations. I could not verify a source-numbered open question. Intake question 1, numbered here, is whether the angular threshold reported in their 2001 precursor follows from the exact interface equations. For a fixed short-period dielectric structure periodic in one direction q, with period p < \u03bb, average refractive index n, and 0 < np/\u03bb < 1, does b(\u03b8) tend to infinity as \u03b8 approaches arcsin(np/\u03bb) from above? Here \u03b8 is the angle between q and the boundary normal. The precursor gives the threshold as its own result. The accessible text leaves the exact illumination and termination hypotheses unverified. [2003 paper](https://journals.aps.org/pre/abstract/10.1103/PhysRevE.67.036616) [2001 precursor](https://www.researchgate.net/publication/252252995_Macroscopic_models_for_short-period_crystals_boundary_effects)",
+    "significance": "Close to a critical cut, a slowly decaying field can extend far into the crystal. That can invalidate the assumption that all interface corrections are confined to a thin layer.",
+    "settlement_test": "Recover the paper\u2019s definition of b and fix the dielectric profile, frequency, termination, and incident field. If b is defined through an excited evanescent mode, derive its normal decay rate from the exact interface problem. A proof must show that the rate tends to zero on the stated side of the threshold and that the mode is excited arbitrarily close to it. For a universal formulation, a single admissible configuration with bounded b on that approach would refute it.",
+    "aliases": "Transition boundary layer, short-period crystal boundary effects, spatial dispersion, and photonic-crystal interface homogenization are related search terms. Ponti and Oldano\u2019s 2001 conference paper is a precursor. Belov and Simovski\u2019s arXiv v4 is a later related result with a different interface model. [Precursor](https://www.researchgate.net/publication/252252995_Macroscopic_models_for_short-period_crystals_boundary_effects) [Later paper](https://arxiv.org/abs/cond-mat/0402146)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://journals.aps.org/pre/abstract/10.1103/PhysRevE.67.036616\",\"https://www.researchgate.net/publication/252252995_Macroscopic_models_for_short-period_crystals_boundary_effects\",\"https://pubmed.ncbi.nlm.nih.gov/11497605/\",\"https://arxiv.org/abs/cond-mat/0402146\",\"https://arxiv.org/pdf/cond-mat/0402146\",\"https://journals.aps.org/prb/abstract/10.1103/PhysRevB.93.224202\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543\",\"https://github.com/Okidoki9903/unsolved-science/pull/3543/files\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/refs/pull/3543/head/submissions/solutions/PHYS-20194/jakeybakeypants-spec-audit-phys-20194-coherence-blind-exact-verification.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/390\",\"https://github.com/Okidoki9903/unsolved-science/pull/390/files\"]",
+    "proof_or_witness": "Threshold control. With n = 3/2 and p/\u03bb = 1/10, sin \u03b8 = 3/20 satisfies the published precursor criterion and sin \u03b8 = 1/5 fails it. Exact replay in JavaScript: `console.log(3n*1n*20n === 3n*2n*10n, 3n*1n*5n === 1n*2n*10n)` prints `true false`. This checks threshold membership only. The Python launcher encountered sandbox errors, so I ran the exact cross-products in JavaScript. [Progress.txt](/private/var/folders/kp/0gn1clkj59g9nzk16977plmh0000gn/T/tmpxjtzny3k/work/Progress.txt)\n\nBelov and Simovski derive an infinite system relating incident plane waves, crystal eigenmodes, and scattered harmonics for semi-infinite orthorhombic crystals. They give closed-form amplitudes for fixed-direction point dipoles. Applying that result here would require showing that the tilted dielectric interface fits their geometry and scatterer hypotheses and deriving the limit of b from the modal solution. Markel and Tsukerman\u2019s higher-band homogenizability criterion concerns dispersion near \u0393 and establishes a different result. [Belov and Simovski](https://arxiv.org/pdf/cond-mat/0402146) [Markel and Tsukerman](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.93.224202)\n\nCredit Jakeybakeypants in open PR #3543 for the exact two-scatterer coherence audit, which shows that power conservation alone accepts both phase-sensitive and phase-averaged predictions. The audit addresses verifier adequacy. Closed PR #390 lists LIFE-20194 and its changed files show no PHYS-20194 submission. [Open audit](https://github.com/Okidoki9903/unsolved-science/pull/3543) [Closed PR files](https://github.com/Okidoki9903/unsolved-science/pull/390/files)",
+    "remaining_obligation": "The 2003 full text and GitHub\u2019s merged-report search were inaccessible. Verify the original numbering, exact hypotheses, and definition of b against the full paper, and confirm merged-report coverage before assigning a shortlist or prior-resolution verdict.",
+    "human_brief": "As the cut rotates, a scattered wave can start traveling almost parallel to the surface, so its field can reach much farther into the crystal. I would track both how far that field reaches and how strongly the incoming light excites it. A long reach can have little effect on reflection when the excitation is weak.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T06:49:02.922359+00:00"
+}
