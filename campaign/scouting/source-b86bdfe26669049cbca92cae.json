@@ -1,0 +1,33 @@
+{
+  "lead": {
+    "id": "PHYS-20205",
+    "title": "Observables and open problems for NICA",
+    "source": "https://doi.org/10.1140/epja/i2016-16219-6",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [],
+    "catalogue": "Unsolved Science",
+    "question": "Observables and open problems for NICA",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 0,
+      "incomplete": false,
+      "recent": []
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Q1 (intake numbering). In the transport configurations compared by Bratkovskaya, Cassing, Moreau, and Palmese, does central heavy-ion K\u207a/\u03c0\u207a production exhibit a horn near 30 GeV per nucleon only when the model includes both chiral symmetry restoration (CSR) in hadronic string decay and a transition to partonic degrees of freedom? This asks whether the peak exists in the combined configuration and is absent in each of the two cited controls, PHSD without CSR and hadronic HSD with CSR. The quantifier is over those configurations. The intake lead is a review title, and Q1 is my extraction from its published abstract. [Original review](https://link.springer.com/article/10.1140/epja/i2016-16219-6)",
+    "significance": "The comparison tests a specific interpretation of the excitation function. In PHSD, reduced effective quark masses enhance strange-quark production in hadronic strings on the rising side. At higher energies, partonic matter reduces the contribution of these strings. NA49 had already observed the horn in central Pb+Pb. [Transport calculation](https://arxiv.org/pdf/1510.04120), [NA49 energy scan](https://arxiv.org/abs/nucl-ex/0407004)",
+    "settlement_test": "For the model claim, compare the three configurations with fixed collision selection and acceptance. On a prespecified energy grid, require a rise into and fall out of the peak region with both effects active, and check whether either control reproduces that pattern within the simulation uncertainties. A reproducible horn in either control would refute the necessity claim for the compared configurations. The smallest check is the existence of a strict peak among three reported central Pb+Pb midrapidity values with both effects active.",
+    "aliases": "K\u207a/\u03c0\u207a horn, strangeness horn, charged kaon-to-pion excitation function, chiral symmetry restoration versus deconfinement. The earlier NICA White Paper v9.02 uses the same title for \u00a72.4, a broader survey of observables. [NICA White Paper](https://indico.cern.ch/event/275003/contributions/617623/attachments/497417/687193/WhitePaper_9.02.pdf)",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://link.springer.com/article/10.1140/epja/i2016-16219-6\",\"https://indico.cern.ch/event/275003/contributions/617623/attachments/497417/687193/WhitePaper_9.02.pdf\",\"https://arxiv.org/pdf/1510.04120\",\"https://arxiv.org/pdf/1607.04073\",\"https://arxiv.org/abs/nucl-ex/0407004\",\"https://arxiv.org/pdf/2009.03284\",\"https://arxiv.org/html/2608.28189v2\"]",
+    "proof_or_witness": "Cassing, Palmese, Moreau, and Bratkovskaya reported the transport comparison in 2015. PHSD with CSR produced the rise and fall, PHSD without CSR missed the steep rise, and HSD with CSR overshot the high-energy yields. Palmese, Cassing, Seifert, Steinert, Moreau, and Bratkovskaya extended the model study in 2016. These are published simulation results. Using the supplied notebook instructions, I checked the smaller existence claim against Neeraj and Sarkar v2 \u00a7VI.2. For central Pb+Pb at midrapidity, PHSD\u2013PHQMD v1.0 in PHSD mode with CSR and partons reports 0.199, 0.220, and 0.176 at 20, 30, and 158 GeV per nucleon. Runnable Python in exact thousandths follows.\n\n```python\nfor a,b,c in [(199,220,176),(199,176,220)]: print(b-a,b-c,a<b and c<b)\n```\n\nThe output is `21 44 True` and `-23 -44 False`. The second line is the negative control with the last two values swapped. This checks published nominal values at three energies. The ablation evidence comes from the original transport comparison. [2015 comparison](https://arxiv.org/pdf/1510.04120), [2016 extension](https://arxiv.org/pdf/1607.04073), [later PHSD calculation](https://arxiv.org/html/2608.28189v2#S6.SS2)",
+    "remaining_obligation": "The verdict covers Q1 as a model comparison. A claim that the measured horn uniquely identifies both mechanisms in real collisions would require additional discriminating data. Blaschke, Friesen, Kalinovsky, and Radzhabov obtain a horn in a different model through enhanced pion production. Springer exposed the review abstract and references only, so the exact wording and numbering in the full review remain unverified. The supplied submission search returned zero matches, public searches surfaced no matching catalogue report, and the workspace contained no submission archive. Closed and merged catalogue work could therefore not be verified. [Alternative model](https://arxiv.org/pdf/2009.03284)",
+    "human_brief": "The ratio can fall because fewer kaons are made or because more pions are made. That changes the next check. Compare the two yields separately as the beam energy changes, using the same event selection. The same peak in the ratio can hide different changes in the underlying yields.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T08:41:33.608604+00:00"
+}
