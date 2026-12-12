@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20213",
+    "title": "Gravity in Recognition Science: Results, Consistency Tests, and Open Problems \u2014 September 2026",
+    "source": "https://doi.org/10.5281/zenodo.22774528",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20213/unbowedgod-spec-audit-restricted-source-verification-gate.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Gravity in Recognition Science: Results, Consistency Tests, and Open Problems \u2014 September 2026",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 15 cross-domain source-verified spec audits (FORM-21914..21921 & PHYS-20195..20245)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/779",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20213 identifies a September 2026 paper by title and concept DOI. The accessible evidence does not establish a numbered question, its hypotheses, or its quantifiers.",
+    "significance": "The later papers use different lattice geometries and distinguish results at fixed lattice spacing from results in a continuum limit. Those choices determine whether a theorem or counterexample applies to the original question. [October preprint](https://recognitionphysics.org/publications/quantum-gravity-recognition-ledger/QuantumGravityRecognitionLedger.pdf) \u00b7 [November treatise](https://recognitionphysics.org/publications/quantum-gravity-from-the-recognition-ledger/QuantumGravityRecognitionLedger.pdf)",
+    "settlement_test": "Recover the numbered statement and its admissible inputs from the September note or an author-identified replacement. For a universal equality, an exact proof over the specified domain or one exact counterexample satisfying every hypothesis would settle it. For an existence claim, an admissible witness or an impossibility proof would settle it. The original quantifier and domain remain unverified.",
+    "aliases": "The merged audit identifies Zenodo 22850335 as version 1.1 of concept record 22774528. The public works titled Quantum Gravity from the Recognition Ledger and Gravity from the Recognition Ledger are related papers. Their equivalence to a numbered question in the September note could not be verified. [Merged audit](https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20213/unbowedgod-spec-audit-restricted-source-verification-gate.json)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://doi.org/10.5281/zenodo.22774528\",\"https://doi.org/10.5281/zenodo.22850335\",\"https://zenodo.org/api/records/22850335\",\"https://github.com/Okidoki9903/unsolved-science/pull/779\",\"https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20213/unbowedgod-spec-audit-restricted-source-verification-gate.json\",\"https://recognitionphysics.org/gravity/\",\"https://recognitionphysics.org/publications/quantum-gravity-recognition-ledger/QuantumGravityRecognitionLedger.pdf\",\"https://recognitionphysics.org/publications/quantum-gravity-from-the-recognition-ledger/QuantumGravityRecognitionLedger.pdf\",\"https://recognitionphysics.org/publications/gravity-from-the-recognition-ledger/GravityRecognitionLedger.pdf\"]",
+    "proof_or_witness": "Credit unbowedgod\u2019s merged PR #779 for documenting the restricted source and the lack of a public proposition in its metadata. Direct retrieval of the September note and the reported version 1.1 failed. Jonathan Washburn\u2019s later Theorem 4.1 proves agreement of the leading metric field-equation coefficient with the Einstein density for all symmetric first and second metric derivatives, assuming \u03ba > 1/2 and a Lorentzian interpolation with nondegenerate flat Kuhn simplices. Its scope is the coefficient on sampled metrics. The September source supplies no accessible hypotheses to match against it. The supplied notebook was reviewed. No decisive computation or mathematical witness was produced. [Merged PR](https://github.com/Okidoki9903/unsolved-science/pull/779) \u00b7 [Theorem 4.1](https://recognitionphysics.org/publications/gravity-from-the-recognition-ledger/GravityRecognitionLedger.pdf)",
+    "remaining_obligation": "Obtain the September text or a source that explicitly maps a public replacement to a numbered question in that text. The independent repository search was limited by inaccessible search and directory views, so additional submissions could remain undiscovered.",
+    "human_brief": "A lattice can favor some directions when a wave spans only a few cells. If the recovered question concerns wave propagation, its wavelength relative to the cell size determines the next check. At fixed spacing, compare waves along a lattice axis and a diagonal. For a continuum claim, check whether the difference survives as the cells shrink.",
+    "evidence_kind": "no_claim"
+  },
+  "completed_at": "2026-12-12T13:24:06.232915+00:00"
+}
