@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20208",
+    "title": "Open problems in color constancy: discussion",
+    "source": "https://doi.org/10.1364/josaa.31.000338",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20208/phase-shift-lab-spec-audit-phys-20208.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Open problems in color constancy: discussion",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20208] Spec audit: the entry wraps van Trigt's discussion of open problems in color constancy theory,...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2048",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "Van Trigt\u2019s question (1) asks, \u201cDo unique solutions of the estimation problem exist everywhere in the object-color solid belonging to the illuminant?\u201d For the reflectance branch, fix the illuminant S, observer, estimator E, basis or parameterization, and admissible class. Write T_S for the map from reflectance to XYZ and define the physical object-color solid C_S = T_S({\u03c1 : 0 \u2264 \u03c1 \u2264 1}). The claim is that for every q in C_S, including its boundary, there exists exactly one admissible solution of E at q. [Van Trigt, 2014, publisher abstract](https://opg.optica.org/josaa/abstract.cfm?uri=josaa-31-2-338)",
+    "significance": "A unique estimator can select a representative spectrum even when several physical surfaces share the same XYZ. This distinction matters because those surfaces can produce different XYZ under another lamp. [Logvinenko, Funt and Godau, Metamer mismatching](https://pubmed.ncbi.nlm.nih.gov/24108464/) [Logvinenko et al., Rethinking Colour Constancy](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0135029)",
+    "settlement_test": "For the fixed estimator, prove existence and uniqueness at every q in C_S, or certify one q in C_S with no admissible solution or two distinct admissible solutions. For an optimization estimator the two solutions must both be global minimizers. For Burns\u2019s Method 3, a single feasible physical target that cannot be represented at finite parameters is decisive.",
+    "aliases": "Smoothest reflectance reconstruction, smoothest metameric estimation, and spectral reflectance estimation from tristimulus values. Object-colour solid is a spelling variant. Metamer mismatching is a related problem involving a change of illuminant.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://opg.optica.org/josaa/abstract.cfm?uri=josaa-31-2-338\",\"https://www.researchgate.net/publication/260374959_Open_problems_in_color_constancy_discussion\",\"https://github.com/Okidoki9903/unsolved-science/pull/2048\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20208/phase-shift-lab-spec-audit-phys-20208.json\",\"https://www.wip.osapublishing.org/josaa/abstract.cfm?uri=josaa-7-10-1891\",\"https://scottburns.us/wp-content/uploads/2025/03/Numerical-Methods-for-Smoothest-Reflectance-Reconstruction-Burns-2020.pdf\",\"https://opg.optica.org/josaa/abstract.cfm?uri=josaa-41-11-2201\",\"https://pubmed.ncbi.nlm.nih.gov/24108464/\",\"https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0135029\",\"https://pmc.ncbi.nlm.nih.gov/articles/PMC11801397/\"]",
+    "proof_or_witness": "Known counterexample for Burns\u2019s 2020 Method 3, Eq. (18). Fix the sampled illuminant and observer so the Y weights w_i are nonnegative with positive sum. The physical target XYZ = (0,0,0) is attained by \u03c1 = 0 and lies on the supporting plane Y = 0. Every finite parameter vector gives \u03c1_i = (1 + tanh z_i)/2 > 0, hence Y = \u03a3w_i\u03c1_i > 0. There is no finite feasible point, so existence fails at black. Burns explicitly reports boundary failure in Section 4. This answers question (1) for that later estimator under the stated hypotheses. [Burns, Numerical Methods for Smoothest Reflectance Reconstruction](https://scottburns.us/wp-content/uploads/2025/03/Numerical-Methods-for-Smoothest-Reflectance-Reconstruction-Burns-2020.pdf)\n\nNotebook check, run in Python with exact rational inputs. The zero weight row must fail the sign hypothesis. The half-reflectance control is attainable at z = 0. Expected output was verified as True False 0 1/2. The two-bin inputs check the sign argument, which applies to any finite number of bins.\n\n```python\nfrom fractions import Fraction as F\nw = (F(1, 3), F(2, 3))\ndef cert(row):\n    return all(x >= 0 for x in row) and sum(row) > 0\ndef Y(r):\n    return sum(x * y for x, y in zip(w, r))\nprint(cert(w), cert((0, 0)), Y((0, 0)), Y((F(1, 2),) * 2))\n```",
+    "remaining_obligation": "The publisher abstract and first-page preview were accessible. Pages 339\u2013347 were unavailable, so the exact 2014 estimator hypotheses and any exceptions for desaturated spectra remain unverified. Phase-shift-lab\u2019s merged PR #2048 already documented the missing target. Van Trigt\u2019s 1990 paper reports 16 solution types for a squared-derivative estimator, and his 2024 follow-up reports a physically bounded smoothest metameric estimate from object and illuminant tristimuli. An exact all-boundary uniqueness match to a 2014 estimator remains unverified. [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/2048) [Van Trigt, 1990](https://www.wip.osapublishing.org/josaa/abstract.cfm?uri=josaa-7-10-1891) [Van Trigt, 2024](https://opg.optica.org/josaa/abstract.cfm?uri=josaa-41-11-2201)",
+    "human_brief": "A perfectly black surface reflects zero light. If a model forces even a tiny positive reflectance at every wavelength, it can get arbitrarily close to black while missing it exactly. That makes exact black the first case to check when a claim covers the entire color solid.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T10:08:05.597023+00:00"
+}
