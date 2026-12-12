@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20186",
+    "title": "Stationary solutions of the axially symmetric Einstein\u2013Vlasov system: present status and open problems",
+    "source": "https://doi.org/10.1088/1361-6382/ad29e7",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20186/phase-shift-lab-spec-audit-phys-20186.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Stationary solutions of the axially symmetric Einstein\u2013Vlasov system: present status and open problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20186] Spec audit: the entry wraps Ames-Andreasson's review of stationary axially symmetric...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2001",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "web-only"
+  },
+  "review": {
+    "statement": "PHYS-20186, Ames and Andr\u00e9asson \u00a73.1, Newtonian fixed-point subquestion. The review asks whether its mass-normalized density map T has a fixed point. In the isotropic polytropic case settled by Theorem 5.2, for every exponent \u22121 < k < 1/2 there exists a nonnegative, radially decreasing density \u03c1 of mass 1, supported in the closed unit ball and belonging to L\u1d56 for a suitable p > 3/2, such that T\u03c1 = \u03c1. The energy cutoff is E\u2080 = \u22121 and the microscopic ansatz is \u03a6(E,L) = (E\u2080\u2212E)\u1d4f for E < E\u2080 and zero otherwise. [Original review, \u00a73.1](https://arxiv.org/html/2310.00776)",
+    "significance": "The fixed point gives a self-consistent spherical Newtonian equilibrium using the same mass normalization that motivated the review\u2019s proposed approach to relativistic equilibria.",
+    "settlement_test": "For each k in the stated interval, prove existence of a density in the specified class whose decaying Newtonian potential produces a finite, positive raw density mass and whose velocity integral, rescaled to mass 1, reproduces the input density. The quantifiers are \u2200k \u2203\u03c1. The review specifies a suitable domain and ansatz, with no universal assertion over arbitrary \u03a6(E,L).",
+    "aliases": "Spherical Vlasov\u2013Poisson steady states as fixed points of a mass-preserving algorithm. Mass-normalized density iteration. Isotropic polytropic fixed-point problem.",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://iopscience.iop.org/article/10.1088/1361-6382/ad29e7\",\"https://arxiv.org/abs/2310.00776\",\"https://arxiv.org/html/2310.00776\",\"https://github.com/Okidoki9903/unsolved-science/pull/2001\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20186/phase-shift-lab-spec-audit-phys-20186.json\",\"https://arxiv.org/abs/2412.01544\",\"https://research.chalmers.se/publication/547670/file/547670_Fulltext.pdf\",\"https://journals.aps.org/prd/abstract/10.1103/PhysRevD.99.024012\"]",
+    "proof_or_witness": "Andr\u00e9asson, Kunze and Rein prove the stated \u2200k \u2203\u03c1 result in Theorem 5.2. Their \u00a72 uses the review\u2019s map R[\u03c1](x) = \u222b\u03a6(|v|\u00b2/2 + U\u03c1(x),L)dv and T\u03c1 = M R[\u03c1]/\u222bR[\u03c1]. Their \u00a73 specializes to spherical isotropy, M = 1 and E\u2080 = \u22121. They prove compactness and boundedness of the image and apply Schauder\u2019s fixed-point theorem. [2026 version of record, Theorem 5.2](https://research.chalmers.se/publication/547670/file/547670_Fulltext.pdf)\n\nExact control at k = \u22121/2. For 0 \u2264 r \u2264 1 set w(r) = sin(\u03c0r)/(\u03c0r), with w(0) = 1, and \u03c1 = (\u03c0/4)w. Extend \u03c1 by zero. Its mass is 1 since \u222b\u2080\u00b9 r sin(\u03c0r)dr = 1/\u03c0. Set U = \u22121\u2212w inside and U = \u22121/r outside. The radial identity \u0394w = \u2212\u03c0\u00b2w gives \u0394U = 4\u03c0\u03c1. The values and first derivatives match at r = 1, and U decays at infinity, so U is the Newtonian potential of \u03c1. The velocity integral is 2\u221a2 \u03c0\u00b2w inside and zero outside. Its total mass is 8\u221a2 \u03c0, so normalization returns (\u03c0/4)w exactly. This witness covers one spherical Newtonian exponent in the credited theorem.",
+    "remaining_obligation": "The verdict applies to the selected \u00a73.1 subquestion. The theorem establishes fixed-point existence. Convergence from a specified initial density and extension to stationary, genuinely nonspherical Einstein\u2013Vlasov equilibria remain outside its hypotheses. The merged phase-shift-lab submission identified the catalogue\u2019s lack of a single mathematical target and proposed archiving the umbrella entry. It supplied a specification audit. [Merged PR #2001](https://github.com/Okidoki9903/unsolved-science/pull/2001)",
+    "human_brief": "The exact spherical example works because the density drops to zero on a sphere, where the exterior gravity is determined by the total mass. A flattened body\u2019s exterior gravity also depends on how the mass is arranged. For the next step toward a rotating equilibrium, that makes it important to track where the particle cutoff turns the density off as the shape changes. [Review, \u00a7\u00a73.1 and 3.3](https://arxiv.org/html/2310.00776)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T02:46:40.953622+00:00"
+}
