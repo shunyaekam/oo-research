@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20201",
+    "title": "Aspects of Semiclassical Black Holes: Development and Open Problems",
+    "source": "https://doi.org/10.1155/2021/6628693",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20201/phase-shift-lab-spec-audit-phys-20201.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Aspects of Semiclassical Black Holes: Development and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20201] Spec audit: the entry wraps Yosifov's review of semiclassical aspects of black holes, which...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2047",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20201 is a paper-level lead. I selected the entropy-storage question in Yosifov\u2019s \u00a76.2, which asks how a Planck-mass remnant could retain the initial black hole\u2019s entropy while obeying the Bekenstein bound. For a precise intake formulation, take four-dimensional, asymptotically flat evaporation of an initially Schwarzschild black hole of mass M. Assume the remnant alone must encode the entire initial microstate space, with log dimension at least 4\u03c0M\u00b2 in Planck units. Can one fixed dynamical theory produce such remnants for arbitrarily large M, with their masses bounded by a fixed Planck-scale constant and with the applicable entropy bound satisfied? The microscopically complete storage requirement and the quantifier on M are explicit intake choices. [Yosifov, \u00a76.2](https://onlinelibrary.wiley.com/doi/10.1155/2021/6628693)",
+    "significance": "A remnant with bounded mass and bounded effective radius has a bounded entropy budget if the Bekenstein bound applies to its full storage space. The required capacity grows as M\u00b2. The physical issue is which degrees of freedom and which effective radius enter the bound for a gravitating endpoint. [Bekenstein\u2019s original bound](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.23.287)",
+    "settlement_test": "A positive result would give one specified theory and a family of evaporation solutions for unbounded initial M, with a Planck-scale remnant mass bound uniform in M, an isometric encoding of the initial microstate space into remnant degrees of freedom, and a derivation that the applicable entropy bound holds for those degrees of freedom. A negative result would prove a capacity upper bound for every admissible endpoint in the specified theory that falls below 4\u03c0M\u00b2 for all sufficiently large M. For the restricted model that assumes S_storage \u2264 2\u03c0mR and uniform bounds on m and R, the inequality already gives the negative result.",
+    "aliases": "Black hole remnant information capacity, Planck-mass relic entropy, and the remnant entropy-bound objection. White-hole remnants and black-to-white-hole transitions are candidate mechanisms. The exact-title search located Yosifov\u2019s 2021 journal review. The revised later paper closest to the selected question was Bianchi et al., arXiv:2605.03922v2. [Minimum lifetime of a black hole, v2](https://arxiv.org/abs/2605.03922v2)",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://onlinelibrary.wiley.com/doi/10.1155/2021/6628693\",\"https://github.com/Okidoki9903/unsolved-science/pull/2047\",\"https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20201/phase-shift-lab-spec-audit-phys-20201.json\",\"https://journals.aps.org/prd/abstract/10.1103/PhysRevD.23.287\",\"https://arxiv.org/abs/0804.2182\",\"https://arxiv.org/abs/1802.04264\",\"https://arxiv.org/pdf/1802.04264#page=9\",\"https://arxiv.org/abs/2505.15096\",\"https://arxiv.org/abs/2605.03922v2\",\"https://arxiv.org/html/2605.03922v2\"]",
+    "proof_or_witness": "Conditional capacity control. In Planck units, comparing the initial Schwarzschild entropy 4\u03c0M\u00b2 with the imposed storage cap 2\u03c0mR yields the necessary condition R \u2265 2M\u00b2/m for positive M and m. The exact integer replay is `const fits = (M,m,R) => 4n*M*M <= 2n*m*R; [fits(1n,1n,2n), fits(10n,1n,2n)]`. The executed result was `[true,false]`. The first input checks equality. The second requires 400\u03c0 and permits 4\u03c0. I followed the notebook\u2019s exact-arithmetic test using JavaScript BigInt because the system Python launcher could not create its cache in the sandbox. The calculation and scope are recorded in Progress.txt.",
+    "remaining_obligation": "The review leaves the endpoint dynamics, the storage entropy, and the effective radius unspecified, so the physical question lacks a fixed model for shortlisting. Bianchi, Christodoulou, D\u2019Ambrosio, Haggard, and Rovelli proposed a small exterior with a large interior and distinguished exterior horizon entropy from interior state capacity. Hergott, Husain, and Rastgoo supplied a later phenomenological bounce metric. Bianchi, Brandsema, Czuprynski, and Paraizo derived a purification-time lower bound scaling as M\u2074/\u210f\u00b3\u141f\u00b2 using asymptotically semiclassical evaporation, recovery at future null infinity, and flux and entropy formulas for a conformal-vacuum family. That result constrains release time under assumed recovery. The storage test still requires a state count and an applicable bound for the same degrees of freedom. [White Holes as Remnants](https://arxiv.org/abs/1802.04264), [Dynamical model](https://arxiv.org/abs/2505.15096), [Minimum lifetime, \u00a7IV](https://arxiv.org/html/2605.03922v2)",
+    "human_brief": "A tiny horizon can enclose a large interior in the white-hole models. That changes the next calculation. First identify which interior states the endpoint can actually preserve and what size the entropy bound assigns to those states. The merged phase-shift-lab report in PR #2047 identified the missing catalogue specification and supplied no result for this storage question. Repository-wide queries were inaccessible, so coverage of additional closed or merged submissions remains unverified. [White-hole interior entropy argument](https://arxiv.org/pdf/1802.04264#page=9), [Merged specification audit](https://github.com/Okidoki9903/unsolved-science/pull/2047)",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T07:43:48.172889+00:00"
+}
