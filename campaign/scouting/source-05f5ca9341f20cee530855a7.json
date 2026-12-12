@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20189",
+    "title": "Geometric and topological obstructions to various immersions in submanifold theory and some related open problems",
+    "source": "https://doi.org/10.5937/kgjmath1501093c",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20189/phase-shift-lab-spec-audit-phys-20189.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Geometric and topological obstructions to various immersions in submanifold theory and some related open problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[PHYS-20189] Spec audit: the entry wraps Chen's survey of obstructions to isometric immersions in submanifold...",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/2003",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20189 is a paper-level lead. The selected target is Bang-Yen Chen\u2019s Conjecture 7.2, a precise case of Problem 7.1. For every integer n \u2265 2 and every smooth isometric immersion X of a connected, compact, boundaryless Riemannian n-manifold into Euclidean R^(n+1), if X is of finite type, then its image is a round hypersphere. Finite type means there exist a constant vector c, finitely many distinct eigenvalues \u03bb\u1d62 and nonzero, nonconstant vector-valued eigenfunctions X\u1d62 of the induced Laplacian such that X = c + \u03a3X\u1d62 and \u0394X\u1d62 = \u03bb\u1d62X\u1d62. Connectedness and absence of boundary make the usual closed-hypersurface convention explicit. [Chen\u2019s survey, \u00a77.1](https://imi.pmf.kg.ac.rs/kjm/pdf/accepted-finished/6b8f437f058b86b8b261098f8fc75807_5_06012015_022419/KJM_518_final.pdf#page=12)",
+    "significance": "The conjecture asks whether finitely many intrinsic Laplace modes can encode the position of any closed Euclidean hypersurface besides a round sphere. The ambient codimension is part of the claim.",
+    "settlement_test": "A proof must cover every n \u2265 2 and every finite spectral type. A counterexample needs one connected closed nonspherical immersed hypersurface in R^(n+1), with its induced metric and a nonzero polynomial P satisfying P(\u0394)(X\u2212c) = 0 identically. On a closed manifold the spectral theorem makes this an exact finite-type certificate. [Dimitri\u0107, polynomial criterion](https://imar.ro/journals/Revue_Mathematique/pdfs/2020/4/4.pdf#page=2)",
+    "aliases": "Chen\u2019s compact finite-type hypersurface conjecture. Its n = 2 case is the compact finite Chen-type surface conjecture in Euclidean three-space. Chen\u2019s 2014 finite-type survey gives the same hypersurface formulation. [Chen\u2019s earlier formulation](https://journals.math.tku.edu.tw/index.php/TKJM/article/download/1564/1137/3950#page=6) [Arroyo, Garay and Menc\u00eda\u2019s surface formulation](https://projecteuclid.org/journals/kodai-mathematical-journal/volume-21/issue-1/On-a-family-of-surfaces-of-revolution-of-finite-Chen/10.2996/kmj/1138043836.pdf#page=1)",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://imi.pmf.kg.ac.rs/kjm/pdf/accepted-finished/6b8f437f058b86b8b261098f8fc75807_5_06012015_022419/KJM_518_final.pdf#page=12\",\"https://github.com/Okidoki9903/unsolved-science/pull/2003\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20189/phase-shift-lab-spec-audit-phys-20189.json\",\"https://journals.math.tku.edu.tw/index.php/TKJM/article/download/1564/1137/3950#page=6\",\"https://projecteuclid.org/journals/kodai-mathematical-journal/volume-21/issue-1/On-a-family-of-surfaces-of-revolution-of-finite-Chen/10.2996/kmj/1138043836.pdf#page=1\",\"https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BB20F99B56F48D2C27B5B33259A77BE9/S001708950003055Xa.pdf/the-chen-type-of-the-noncompact-cyclides-of-dupin.pdf#page=1\",\"https://imar.ro/journals/Revue_Mathematique/pdfs/2020/4/4.pdf#page=2\",\"https://arxiv.org/abs/2407.21158\"]",
+    "proof_or_witness": "Known-case control for Conjecture 7.2. The circular torus X(u,v) = ((2+cos v)cos u, (2+cos v)sin u, sin v) is a closed embedded nonspherical hypersurface. Its induced metric is dv\u00b2+(2+cos v)\u00b2du\u00b2. Put w = 2+cos v and h = sin v. On h times Laurent polynomials in w, the positive Laplacian acts by \u0394(h w^j) = h[3j\u00b2w^(j\u22122) \u2212 (2+6j+4j\u00b2)w^(j\u22121) + (j+1)(j+2)w^j]. The first iterate has a simple pole after division by h. For j < 0 the lowest exponent drops by two with nonzero coefficient at every step. Therefore the highest iterate in any polynomial relation has an uncancellable pole. A putative constant on the right vanishes by evaluating at v = 0, and the remaining rational identity on 1 < w < 3 would hold identically. Thus even the height has infinite type. The torus falls under Chen\u2019s earlier tube theorem in R\u00b3, which classifies finite-type tubes as right circular cylinders. [Primary paper citing Chen\u2019s tube theorem](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/BB20F99B56F48D2C27B5B33259A77BE9/S001708950003055Xa.pdf/the-chen-type-of-the-noncompact-cyclides-of-dupin.pdf#page=1)\n\nNotebook replay in Python. The torus fails the finite-type condition. The unit sphere height is the passing control, with \u0394z = 2z. Expected output is [(-1, -2), (-3, -6), (-5, -162), (-7, -12150)] {1: 2}.\n\n```python\nfrom collections import Counter\nf = {0: 1}\nlead = []\nfor _ in range(4):\n    g = Counter()\n    for j, c in f.items():\n        g[j-2] += 3*j*j*c\n        g[j-1] -= (2+6*j+4*j*j)*c\n        g[j] += (j+1)*(j+2)*c\n    f = {j: c for j, c in g.items() if c}\n    j = min(f)\n    lead.append((j, f[j]))\n\ndef sphere(j):\n    return {k: c for k, c in [(j-2, -j*(j-1)), (j, j*(j+1))] if c}\n\nassert lead == [(-1,-2), (-3,-6), (-5,-162), (-7,-12150)]\nassert sphere(1) == {1: 2}\nprint(lead, sphere(1))\n```",
+    "remaining_obligation": "The universal claim still needs a proof or a qualifying counterexample. Dimitri\u0107\u2019s 2020 paper records it as open. The 2024 classification concerns type 2 under specific curvature hypotheses in quaternionic space forms and uses a matrix-space immersion, so its hypotheses do not cover arbitrary closed Euclidean hypersurfaces. I found no full resolution in the sources consulted. The repository search was bounded. GitHub marks PR #2003 merged, and its author phase-shift-lab gets credit for identifying the missing target and verifier conditions in the catalogue. The submission contains no proposed solution to 7.2. The filesystem permission profile prevented reading the web-access and treg skill files, so I used the available web search. [Dimitri\u0107 2020](https://imar.ro/journals/Revue_Mathematique/pdfs/2020/4/4.pdf#page=2) [2024 classification](https://arxiv.org/abs/2407.21158) [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/2003)",
+    "human_brief": "Think of the Laplacian\u2019s eigenfunctions as vibration modes. A torus looks simple, but its inner and outer rings have different circumferences, and that variation keeps generating new structure when the Laplacian acts on its height. For the next candidate, test a single coordinate for an exact finite mode expansion before working through the whole surface.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T04:00:55.153564+00:00"
+}
