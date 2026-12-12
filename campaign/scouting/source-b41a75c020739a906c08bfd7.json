@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20169",
+    "title": "Self-Replication as the Precondition of Evolution: The Error Threshold, the Eigen Paradox and Open Problems",
+    "source": "https://doi.org/10.5281/zenodo.24056742",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20169/unbowedgod-spec-audit-review-is-not-baseline.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Self-Replication as the Precondition of Evolution: The Error Threshold, the Eigen Paradox and Open Problems",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (HUM-20007..PHYS-21380)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/1065",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20169 is a paper-level lead. In the author-hosted Version 1, Moskvin\u2019s Section 14 asks what physical law could predict when a chemical system begins to copy itself. The section leaves the class of systems, initial conditions, and observable that defines onset unspecified. Section 3 gives a separate, computable baseline. In the independent-site, single-peak model with equal mutant fitness, exponential growth, and negligible back mutation, for every integer L \u2265 1, error probability 0 < \u03bc < 1, and master-to-mutant growth-rate ratio \u03c3 > 1, the master has a strict growth advantage precisely when \u03c3(1\u2212\u03bc)^L > 1. [Moskvin, Version 1](https://www.innovator.website/samoreplikaciya-uslovie-evolyucii)",
+    "significance": "Predicting onset from a chemical system\u2019s initial conditions would explain when copying first becomes self-sustaining. The Eigen threshold instead quantifies how accurately an existing copying process must transmit a particular sequence under specified fitness assumptions.",
+    "settlement_test": "A universal version of Section 14 would need a stated class of chemical dynamics, admissible initial and boundary conditions, and an observable definition of sustained copying. A necessary-and-sufficient criterion proved for every admissible system and initial condition would settle that version. One admissible counterexample would refute a proposed universal criterion. A single emergence example establishes existence in its model class.",
+    "aliases": "\u0421\u0430\u043c\u043e\u0440\u0435\u043f\u043b\u0438\u043a\u0430\u0446\u0438\u044f \u2014 \u0443\u0441\u043b\u043e\u0432\u0438\u0435 \u044d\u0432\u043e\u043b\u044e\u0446\u0438\u0438: \u043f\u043e\u0440\u043e\u0433 \u043e\u0448\u0438\u0431\u043e\u043a, \u043f\u0430\u0440\u0430\u0434\u043e\u043a\u0441 \u042d\u0439\u0433\u0435\u043d\u0430 \u0438 \u043d\u0435\u0440\u0435\u0448\u0451\u043d\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438. Section 14 search terms include emergence of self-replication and thermodynamics of self-replication. Section 3 search terms include Eigen error threshold, error catastrophe, and single-peak quasispecies. Eigen\u2019s paradox is the broader origin-of-fidelity question.",
+    "verdict": "insufficient_evidence",
+    "primary_sources": "[\"https://www.innovator.website/samoreplikaciya-uslovie-evolyucii\",\"https://github.com/Okidoki9903/unsolved-science/pull/1065\",\"https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20169/unbowedgod-spec-audit-review-is-not-baseline.json\",\"https://link.springer.com/article/10.1007/BF00623322\",\"https://arxiv.org/abs/1209.1179\",\"https://arxiv.org/abs/2404.01130\",\"https://pmc.ncbi.nlm.nih.gov/articles/PMC6295724/\"]",
+    "proof_or_witness": "Section 3 control. Normalize mutant growth to 1. Independent copying gives exact-copy probability (1\u2212\u03bc)^L. With negligible back mutation, the two-class growth matrix is triangular and its diagonal entries are \u03c3(1\u2212\u03bc)^L and 1. At \u03bc=1/4 and \u03c3=2, the exact acceptance test gives 9/8 > 1 for L=2 and 27/32 < 1 for L=3. I ran the notebook\u2019s arithmetic check in JavaScript because Python was unavailable. Replay with `[2n,3n].map(L => 2n*3n**L > 4n**L)`, which returns `[true,false]`. This reproduces the known Eigen baseline credited by Moskvin. [Eigen (1971)](https://link.springer.com/article/10.1007/BF00623322)\n\nSection 14 prior work. England\u2019s bound relates entropy production to forward and reverse transition probabilities between specified macrostates. Those inputs already identify the copying transition. Kolchinsky subsequently showed that, under thermodynamically consistent kinetics, first-order replication cannot have first-order reversal into the original reactants. Decay to separate waste has independent kinetics. These results constrain how a specified replication process can operate. Published emergence models establish examples in specified reaction systems. [England (2013)](https://arxiv.org/abs/1209.1179), [Kolchinsky (2024)](https://arxiv.org/abs/2404.01130), [reaction-system emergence models](https://pmc.ncbi.nlm.nih.gov/articles/PMC6295724/)",
+    "remaining_obligation": "Define the system class and onset observable for Section 14 before assigning a checker or evaluating a proposed general resolution. The author-hosted Version 1 was readable. The supplied DOI and Zenodo record 24056743 cited by the audit were inaccessible, and I could not verify a later version. The catalogue search surfaced unbowedgod\u2019s merged specification audit in PR #1065. It already identified the distinction between the known Section 3 calculation and the open topics in Section 14. [Merged PR #1065](https://github.com/Okidoki9903/unsolved-science/pull/1065), [audit text](https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20169/unbowedgod-spec-audit-review-is-not-baseline.json)",
+    "human_brief": "When a copy disappears, it can either return to the starting ingredients or break down into other products. That distinction changes the next step. Track where the material goes before using a measured loss rate to test a prediction about copying.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T00:08:04.804140+00:00"
+}
