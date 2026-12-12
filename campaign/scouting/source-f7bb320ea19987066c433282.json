@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20215",
+    "title": "Derivation of \u03ba=Rsurf/Rtot\\kappa = R_{\\mathrm{surf}}/R_{\\mathrm{tot}} \u03ba=Rsurf/Rtot from the PDL Axioms: the Indifference Lemma and Partial Resolution of Open Problem OP1 (D36)",
+    "source": "https://doi.org/10.5281/zenodo.19354988",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20215/unbowedgod-spec-audit-pdl-d39-h3-followup.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Derivation of \u03ba=Rsurf/Rtot\\kappa = R_{\\mathrm{surf}}/R_{\\mathrm{tot}} \u03ba=Rsurf/Rtot from the PDL Axioms: the Indifference Lemma and Partial Resolution of Open Problem OP1 (D36)",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 15 cross-domain source-verified spec audits (PHYS-20053..20332 & FORM-21682..21923)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/701",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20215 is D39 \u00a78, OP1, also called H3 or the Indifference Lemma. For every admissible PDL proton closure P satisfying C1\u2013C4 with 11,017 relations, the measure induced by an external K\u2084 observer applying the (A) \u2227 (B) criterion must assign every relation p \u2208 P probability 1/11,017. The derivation must obtain this from C1\u2013C4 without assuming H3 or importing D36\u2019s symmetry result as an extra hypothesis.",
+    "significance": "H3 supplies the uniform weighting in Laubscher\u2019s D39 Theorem 6.1. Under that weighting, \u03ba = (930/11017)P(stable | valence), since the sea contributes zero. The value \u03ba = 310\u03c6/11017 also uses P(stable | valence) = \u03c6/3. Laubscher\u2019s D05 v2 and programme map v34 classify that second input as the independent hypothesis H\u03c6. [Author\u2019s account of D05 v2 and v34](https://cedriclaubscher.ch/#a-guided-journey)",
+    "settlement_test": "Define the observer\u2019s probability rule from C1\u2013C4 and prove that it forces equal singleton weights on all 11,017 proton relations in every admissible closure. One sufficient route is to derive a measure-preserving action on the proton relations and prove transitivity. A counterexample requires a full admissible proton closure and an observer law permitted by the axioms that assigns unequal weights. Relabelling the four observer vertices tests invariance of a count for a fixed relation.",
+    "aliases": "D39 OP1, H3, Indifference Lemma, observer-measure uniformity. The deposit title retains a D36 label. The author\u2019s current catalogue calls this paper D39 and uses D36 for the separate Gate 3 paper.",
+    "verdict": "shortlist",
+    "primary_sources": "[\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20215/unbowedgod-spec-audit-pdl-d39-h3-followup.json\",\"https://github.com/Okidoki9903/unsolved-science/pull/701\",\"https://www.academia.edu/165478908/Derivation_of_H_3_from_Axioms_C1_C4_The_Equiparticipation_Lemma_and_the_Closure_of_Causality_D42_Projective_Dynamic_Logo_Framework\",\"https://www.academia.edu/170639022/Projective_Dynamic_Logo_PDL_Global_Mapping_of_Structures_Results_and_Open_Problems_Version_33_A_Guide_for_Continuation_of_the_Programme\",\"https://cedriclaubscher.ch/\"]",
+    "proof_or_witness": "Credit C\u00e9dric Laubscher\u2019s D42 Theorem 5.1 as the published claim addressing the exact H3 quantifiers. It invokes proton coherence optimality, C3 non-decomposability, and cross-triangle symmetry. In the accessible text, Lemma 4.4 permutes observer vertices while holding the proton relation fixed. The proof then asserts equality across proton relations without exhibiting a transitive action on them or deriving equal sampling weights. The merged unbowedgod audit in PR #701 already identifies this distinction and credits D39\u2019s conditional theorem. The notebook check confirmed all 24,576 relabellings across 64 observer signings, 16 attachment signings, and 24 permutations. With all six observer edges positive, the shortest replay is `from itertools import combinations; print([sum(a == b for a,b in combinations(x,2)) for x in [(1,1,1,1),(1,1,1,-1)]])`, which gives `[6, 3]`. Each attachment passes the relabelling test. The unequal counts are a local control for the proposed inference. Full proton admissibility and unequal observer probabilities remain untested. I ran the enumeration in JavaScript because Python was unavailable and recorded the result in Progress.txt. [D42 full text](https://www.academia.edu/165478908/Derivation_of_H_3_from_Axioms_C1_C4_The_Equiparticipation_Lemma_and_the_Closure_of_Causality_D42_Projective_Dynamic_Logo_Framework) \u00b7 [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/701)",
+    "remaining_obligation": "Inspect D39 \u00a78 and the exact D42 Zenodo version 20041348 for a proton-side symmetry or an axiom-derived sampling rule that closes the identified step. The original D39 full text and that D42 deposit were inaccessible. I used the merged audit and Laubscher\u2019s catalogue for D39, and the accessible author text associated with 19397315 for the D42 proof. The author\u2019s v34 summary continues to mark H3 resolved. The shortlist is limited to verifying the inference in Theorem 5.1.",
+    "human_brief": "Imagine an outside probe with four contact points. Renaming those points leaves its reading unchanged, but moving the probe to a different relation can change which contacts agree. That physical distinction directs the next check toward what the probe actually couples to and whether the proton\u2019s constraints force every relation to be sampled equally.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T14:37:46.530911+00:00"
+}

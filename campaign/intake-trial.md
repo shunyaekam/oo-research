@@ -5,7 +5,7 @@ Enrollment runs from 2 December at 07:00 UTC through 16 December at 07:00 UTC (e
 | Arm | Distinct problems | Starts | Finished | Timed out | Median finished seconds | Fully metered starts | Measured input + output tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | web-only | 103 | 105 | 103 | 0 | 78.0 | 103 | 38,367,436 |
-| compute | 119 | 124 | 119 | 1 | 109.1 | 119 | 62,019,056 |
+| compute | 120 | 125 | 120 | 1 | 109.0 | 120 | 62,325,951 |
 
 ## Seven-day outcomes
 
@@ -14,7 +14,7 @@ Grade one outcome per problem, including failed starts. The primary endpoint is 
 | Arm | Still within seven days | Mature, awaiting judgment | Reproduced | Judged without reproduction | Mature yield if all missing fail |
 |---|---:|---:|---:|---:|---:|
 | web-only | 73 | 30 | 0 | 0 | 0/30 |
-| compute | 87 | 32 | 0 | 0 | 0/32 |
+| compute | 88 | 32 | 0 | 0 | 0/32 |
 
 ### Adjudication queue
 
@@ -196,6 +196,7 @@ Grade one outcome per problem, including failed starts. The primary endpoint is 
 - PHYS-20205 · compute · [completed](method-runs/7bcb13dd39784422a6443c8163822583.json)
 - PHYS-20208 · compute · [completed](method-runs/de81c36cbe4e4c02b33308010cec9cab.json)
 - PHYS-20213 · compute · [completed](method-runs/d161f85dd5ad4c9a8ed26e4e0beaecb6.json)
+- PHYS-20215 · compute · [completed](method-runs/515223ae7dbe496882d1605a7e02d816.json)
 - PHYS-20263 · compute · [completed](method-runs/4454edef64f84f5da15d23d55c551bf9.json)
 - PHYS-20271 · compute · [completed](method-runs/daeb7f8d2dc044a88aace69de5056a92.json)
 - PHYS-20275 · compute · [completed](method-runs/d1a88d36679e43da9a6b98a8bd1b0710.json)
