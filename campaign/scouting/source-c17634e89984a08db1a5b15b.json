@@ -1,0 +1,41 @@
+{
+  "lead": {
+    "id": "PHYS-20184",
+    "title": "Curvature computations for n-manifolds in and solution to an open problem proposed by R. Goldman",
+    "source": "https://doi.org/10.1016/j.cagd.2006.11.003",
+    "route": "read_primary_source",
+    "checker": false,
+    "prior_reports": [
+      "https://github.com/Okidoki9903/unsolved-science/blob/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20184/unbowedgod-spec-audit-implicit-curvature-formulas.json"
+    ],
+    "catalogue": "Unsolved Science",
+    "question": "Curvature computations for n-manifolds in and solution to an open problem proposed by R. Goldman",
+    "source_intake": true,
+    "upstream_revision": "158b582baf8524c489f8025c42cd0e3f1e61ef6f",
+    "submission_search": {
+      "matched": 1,
+      "incomplete": false,
+      "recent": [
+        {
+          "title": "[Catalog Hygiene] 20 source-verified spec audits (FORM-21938..SOC-20819)",
+          "url": "https://github.com/Okidoki9903/unsolved-science/pull/995",
+          "state": "closed"
+        }
+      ]
+    },
+    "intake_variant": "compute"
+  },
+  "review": {
+    "statement": "PHYS-20184 tracks Ron Goldman\u2019s 2005 \u00a77, Problem 3, which asks for curvature formulas for implicit surfaces in ambient dimension n+1 and codimension greater than one. For the two-dimensional surface case, the precise local question is whether, for every m \u2265 2, every C\u00b2 map F from an open subset of \u211d^(2+m) to \u211d^m, and every p with F(p)=0 and rank DF(p)=m, the mean curvature vector and Gaussian curvature can be computed explicitly from the first and second derivatives of F at p. Goldman\u2019s statement is brief. The differentiability and rank conditions make the regular-level-set interpretation explicit. [Goldman, \u00a77](https://u.math.biu.ac.il/~katzmik/goldman05.pdf#page=26)",
+    "significance": "The formulas compute curvature directly from the defining constraints. They apply even when the gradients of those constraints are oblique, as they generally can be when a surface has several independent normal directions.",
+    "settlement_test": "Derive local formulas from the gradients and Hessians that agree with the second fundamental form and the Gauss equation at every full-rank zero. In particular, replacing F by AF for any invertible constant matrix A must preserve both curvatures. A full-rank example where a candidate formula changes under that substitution disproves the formula.",
+    "aliases": "Goldman\u2019s Problem 3, curvature of higher-codimension implicit surfaces, curvature of regular level-set submanifolds, mean curvature vector and Gauss\u2013Kronecker curvature of n-manifolds in \u211d^(n+m).",
+    "verdict": "prior_resolution",
+    "primary_sources": "[\"https://u.math.biu.ac.il/~katzmik/goldman05.pdf#page=26\",\"https://www.sciencedirect.com/science/article/pii/S0167839606001014\",\"https://onlinelibrary.wiley.com/doi/abs/10.1002/mana.19680380302\",\"https://computmath.cjoe.ac.cn/jcm/CN/Y2003/V21/I5\",\"https://www.sciencedirect.com/science/article/abs/pii/S0167839620301412\",\"https://jjms.yu.edu.jo/index.php/jjms/article/download/439/43/1529\",\"https://github.com/Okidoki9903/unsolved-science/pull/995\",\"https://raw.githubusercontent.com/Okidoki9903/unsolved-science/158b582baf8524c489f8025c42cd0e3f1e61ef6f/submissions/solutions/PHYS-20184/unbowedgod-spec-audit-implicit-curvature-formulas.json\"]",
+    "proof_or_witness": "Qin Zhang and Guoliang Xu (2007, CAGD 24(2), 117\u2013123) derive explicit formulas for the mean curvature vector and Gauss\u2013Kronecker curvature of Euclidean n-manifolds and apply them to Goldman\u2019s higher-codimension question. Their manifold dimension specializes to 2 and their ambient dimension to 2+m, where the Gauss curvature in the surface case is the ordinary Gaussian curvature. \u00d6z\u00e7etin\u2019s 2024 paper explicitly credits this resolution. The 2021 \u00d6z\u00e7etin\u2013D\u00fcld\u00fcl paper addresses Goldman\u2019s separate Problem 1 on higher curvatures of implicit curves. Goldman already cites Dombrowski (1968) as an antecedent, and Xu and Bajaj (2003) gave earlier formulas for embedded 2-manifolds in arbitrary Euclidean dimension. Unbowedgod\u2019s merged PR #995 flags the same prior resolution and missing ambient-space notation. [Zhang\u2013Xu](https://www.sciencedirect.com/science/article/pii/S0167839606001014) [\u00d6z\u00e7etin 2024](https://jjms.yu.edu.jo/index.php/jjms/article/download/439/43/1529) [\u00d6z\u00e7etin\u2013D\u00fcld\u00fcl 2021](https://www.sciencedirect.com/science/article/abs/pii/S0167839620301412) [Xu\u2013Bajaj](https://computmath.cjoe.ac.cn/jcm/CN/Y2003/V21/I5) [Merged audit](https://github.com/Okidoki9903/unsolved-science/pull/995)\n\nIndependent derivation for the surface case. Write J=DF(p), G=JJ\u1d40, and b(u,v)=D\u00b2F(p)[u,v]. Differentiating F=0 twice gives J II(u,v)=\u2212b(u,v). Since II is normal and the normal space is im J\u1d40, II=\u2212J\u1d40G\u207b\u00b9b. For an orthonormal tangent pair e\u2081,e\u2082, H=(II\u2081\u2081+II\u2082\u2082)/2 and K=b\u2081\u2081\u1d40G\u207b\u00b9b\u2082\u2082\u2212b\u2081\u2082\u1d40G\u207b\u00b9b\u2081\u2082 by the Gauss equation. Under F\u21a6AF, b\u21a6Ab and G\u21a6AGA\u1d40, which cancels A from both formulas.\n\nNotebook control at one regular point in codimension two. At the origin take F=(z\u2212x\u00b2\u22122y\u00b2,w\u2212xy), then replace F\u2081 by F\u2081+F\u2082. The normal Gram matrix becomes [[2,1],[1,1]]. The following Python uses the negatives of the transformed tangential Hessians and recovers their components in the original orthonormal normal basis. The acceptance condition is K=7 by both routes. The negative control treats the transformed components as orthonormal and gives 6. Executed output was (7, 7, 6).\n\n```python\ndef k(a, b, c):\n    return sum(x*z-y*y for x, y, z in zip(a, b, c))\n\ndef recover(h):\n    u, v = h\n    return (u-v, v)\n\njets = ((2, 0), (1, 1), (4, 0))\nresult = (k((2, 0), (0, 1), (4, 0)), k(*map(recover, jets)), k(*jets))\nprint(result)\nassert result == (7, 7, 6)\n```",
+    "remaining_obligation": "The regular surface claim is resolved. The Zhang\u2013Xu full text was inaccessible, so its theorem numbering and exact conventions remain unverified. Attribution rests on the publisher\u2019s abstract and \u00d6z\u00e7etin\u2019s explicit later attribution. The repository-wide PR search was inaccessible, so the submission review is limited to the verified merged PR and its pinned report. The exact check is recorded in Progress.txt.",
+    "human_brief": "If you rewrite two equations while keeping the same sheet of points, the sheet bends exactly as before. That intuition makes mixing the equations the first test. Here, ignoring the angle between the two constraint gradients changes the computed curvature from 7 to 6, even though the surface itself stays fixed.",
+    "evidence_kind": "control_only"
+  },
+  "completed_at": "2026-12-12T01:31:26.664511+00:00"
+}
