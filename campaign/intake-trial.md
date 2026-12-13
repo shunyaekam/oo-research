@@ -4,7 +4,7 @@ Enrollment runs from 2 December at 07:00 UTC through 16 December at 07:00 UTC (e
 
 | Arm | Distinct problems | Starts | Finished | Timed out | Median finished seconds | Fully metered starts | Measured input + output tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| web-only | 104 | 116 | 103 | 0 | 78.0 | 103 | 38,367,436 |
+| web-only | 104 | 117 | 103 | 0 | 78.0 | 103 | 38,367,436 |
 | compute | 120 | 125 | 120 | 1 | 109.0 | 120 | 62,325,951 |
 
 ## Seven-day outcomes
@@ -62,7 +62,7 @@ Grade one outcome per problem, including failed starts. The primary endpoint is 
 - PHYS-20197 · web-only · [completed](method-runs/87ac2f07009a4fc98cd30fb48c911e78.json)
 - PHYS-20211 · web-only · [completed](method-runs/0b836c79f8e44a3d8bae7aba29e536d1.json)
 - PHYS-20212 · web-only · [completed](method-runs/a5eddf63b58d4a0aac611bd580fdd2e6.json)
-- PHYS-20216 · web-only · [failed](method-runs/487df0ef2ace4207abe8302d264d46ca.json), [failed](method-runs/4baf7bedeed5463cb817654212ba0481.json), [failed](method-runs/71d1ffc935c949349f6906acec5bf308.json), [failed](method-runs/36779125e91446d4a1452e6092af14e1.json), [failed](method-runs/385e89bdb11c4facb2f9cc7d34ab7ef3.json), [failed](method-runs/8650a0f6489b42ff8f1b804c4f4ed1ee.json), [failed](method-runs/3e62c0ff955e45aca9686ddadf83e586.json), [failed](method-runs/da0798de72de4c88af603a472882bd06.json), [failed](method-runs/3a9606f926dc4045b476812e6a0fcc24.json), [failed](method-runs/92c2c1a956b9438f943299e0db0bebfe.json), [failed](method-runs/2958a66080a248c58342d3ae17e33f9b.json)
+- PHYS-20216 · web-only · [failed](method-runs/487df0ef2ace4207abe8302d264d46ca.json), [failed](method-runs/4baf7bedeed5463cb817654212ba0481.json), [failed](method-runs/71d1ffc935c949349f6906acec5bf308.json), [failed](method-runs/36779125e91446d4a1452e6092af14e1.json), [failed](method-runs/385e89bdb11c4facb2f9cc7d34ab7ef3.json), [failed](method-runs/8650a0f6489b42ff8f1b804c4f4ed1ee.json), [failed](method-runs/3e62c0ff955e45aca9686ddadf83e586.json), [failed](method-runs/da0798de72de4c88af603a472882bd06.json), [failed](method-runs/3a9606f926dc4045b476812e6a0fcc24.json), [failed](method-runs/92c2c1a956b9438f943299e0db0bebfe.json), [failed](method-runs/2958a66080a248c58342d3ae17e33f9b.json), [failed](method-runs/bbaa84277e4a4cd8bf418c076ed8f472.json)
 - PHYS-20240 · web-only · [completed](method-runs/f016cc1302864f3c8da2dedbfa6a7966.json)
 - PHYS-20260 · web-only · [failed](method-runs/209f419979f147e1a4735a0a24ec4e0e.json), [failed](method-runs/9fdd6615402d42a8883f2464abaa8e16.json), [completed](method-runs/c521521f5467481db4a2b1afd2493927.json)
 - PHYS-20290 · web-only · [completed](method-runs/e807854ed53a44e39918a9f19d27937f.json)
