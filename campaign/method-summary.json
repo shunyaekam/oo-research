@@ -1199,10 +1199,10 @@
     },
     {
       "problem": "PHYS-20216",
-      "runs": 24,
-      "seconds": "200.6",
+      "runs": 26,
+      "seconds": "239.4",
       "tokens": "\u2014",
-      "coverage": "0/24",
+      "coverage": "0/26",
       "stage": "scout",
       "outcome": "failed"
     },
@@ -2207,8 +2207,8 @@
     },
     {
       "problem": "e27-schmidt",
-      "runs": 1834,
-      "seconds": "4,447.9",
+      "runs": 1837,
+      "seconds": "4,457.1",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -2216,8 +2216,8 @@
     },
     {
       "problem": "gagatsos-2026-c1",
-      "runs": 6425,
-      "seconds": "16,099.9",
+      "runs": 6436,
+      "seconds": "16,256.5",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -2225,8 +2225,8 @@
     },
     {
       "problem": "golay43",
-      "runs": 3669,
-      "seconds": "19,705.5",
+      "runs": 3675,
+      "seconds": "19,708.1",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -2378,8 +2378,8 @@
     },
     {
       "problem": "refined-bmv",
-      "runs": 1844,
-      "seconds": "1,152.6",
+      "runs": 1847,
+      "seconds": "1,154.9",
       "tokens": "727,597 / 9,879",
       "coverage": "7/10",
       "stage": "search",
@@ -2395,9 +2395,18 @@
       "outcome": "methods_memo"
     },
     {
+      "problem": "solver-methods-2026-W51",
+      "runs": 2,
+      "seconds": "47.9",
+      "tokens": "\u2014",
+      "coverage": "0/1",
+      "stage": "method_evaluation",
+      "outcome": "failed"
+    },
+    {
       "problem": "support-enumeration",
-      "runs": 214,
-      "seconds": "4,500.8",
+      "runs": 215,
+      "seconds": "4,510.8",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -2405,8 +2414,8 @@
     },
     {
       "problem": "thomson-10",
-      "runs": 428,
-      "seconds": "157.4",
+      "runs": 429,
+      "seconds": "158.0",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -2414,8 +2423,8 @@
     },
     {
       "problem": "thomson-11",
-      "runs": 428,
-      "seconds": "162.6",
+      "runs": 429,
+      "seconds": "163.0",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -2432,8 +2441,8 @@
     },
     {
       "problem": "thomson-14",
-      "runs": 428,
-      "seconds": "177.4",
+      "runs": 429,
+      "seconds": "178.6",
       "tokens": "\u2014",
       "coverage": "\u2014",
       "stage": "search",
@@ -2441,8 +2450,8 @@
     },
     {
       "problem": "werner-endpoint",
-      "runs": 3427,
-      "seconds": "4,373.2",
+      "runs": 3433,
+      "seconds": "4,390.7",
       "tokens": "67,096 / 624",
       "coverage": "1/1",
       "stage": "search",
@@ -2450,11 +2459,11 @@
     }
   ],
   "comparison": {
-    "week": "2026-W50",
-    "best": 46,
+    "week": "2026-W51",
+    "best": 47,
     "target": 43,
     "circuits": 48,
-    "seconds": 7.75,
+    "seconds": 18.07,
     "changed": false
   },
   "scored_cohort": [
@@ -3917,5 +3926,5 @@
       "hosted_seconds": 25.834953
     }
   },
-  "hosted_rates_updated_at": "2026-12-13T22:19:41.917+00:00"
+  "hosted_rates_updated_at": "2026-12-14T06:52:32.644+00:00"
 }
