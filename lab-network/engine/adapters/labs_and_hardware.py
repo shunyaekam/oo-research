@@ -20,6 +20,7 @@ from typing import get_args
 import httpx
 
 from ..catalog import AdapterResult, ExecutionContext
+from ..verify_receipt import build_receipt
 from . import (
     ROOT,
     ProviderAdapter,
@@ -396,6 +397,30 @@ def ibm_submit(params, context):
     return Job(job.job_id(), {"request": params, "device": device.name})
 
 
+def _quantum_summary(counts: dict[str, int], shots: int, qubits: int) -> dict:
+    """Compact measurement summary so agents avoid dumping thousands of raw shots into context."""
+    total = max(int(shots), 1)
+    probs = [c / total for c in counts.values() if c > 0]
+    entropy = -sum(p * math.log2(p) for p in probs)
+    even = sum(c for b, c in counts.items() if b.count("1") % 2 == 0)
+    parity = (2 * even - total) / total
+    space = 1 << max(int(qubits), 0)
+    uniform_p = 1.0 / space if space > 0 else 0.0
+    observed_mass_diff = sum(abs((c / total) - uniform_p) for c in counts.values())
+    unobserved_mass = max(space - len(counts), 0) * uniform_p
+    tvd = 0.5 * (observed_mass_diff + unobserved_mass)
+    top_counts = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:16]
+    return {
+        "shots": int(shots),
+        "qubits": int(qubits),
+        "unique_bitstrings": len(counts),
+        "shannon_entropy_bits": round(entropy, 6),
+        "parity_expectation": round(parity, 6),
+        "tvd_from_uniform": round(tvd, 6),
+        "top_counts": [{"bitstring": b, "count": c} for b, c in top_counts],
+    }
+
+
 def ibm_poll(job, context):
     service, _ = ibm_runtime(context)
     remote = service.job(job.ref)
@@ -412,6 +437,41 @@ def ibm_poll(job, context):
         raise ValueError("IBM job measurements differ from the requested dimensions.")
     if remote.backend().name != job.info["device"]:
         raise ValueError("IBM job backend differs from submission.")
+    counts = dict(Counter(bits))
+    raw_digest = sha256(("\n".join(bits) + "\n").encode()).hexdigest()
+    summary = _quantum_summary(counts, request["shots"], request["qubits"])
+    receipt = build_receipt(
+        endpoint_id="ibm.quantum.run",
+        claim_scope="hardware_qpu_measurement",
+        inputs=request,
+        outputs=summary,
+        evidence_kind="instrument",
+        claim_boundary={
+            "verified": f"Physical SamplerV2 execution on IBM QPU {job.info['device']} ({request['qubits']} qubits, {request['shots']} shots, raw_sha256={raw_digest}).",
+            "unverified": "Fault-tolerant error-corrected expectation without readout/gate error mitigation.",
+        },
+        provider_refs=[
+            {
+                "name": "IBM Quantum Runtime",
+                "url": "https://quantum.cloud.ibm.com/",
+                "job_id": job.ref,
+                "device": job.info["device"],
+                "raw_sha256": raw_digest,
+            }
+        ],
+        negative_controls=[
+            {
+                "name": "shot_count_exact_match",
+                "passed": len(bits) == request["shots"],
+                "detail": f"Received {len(bits)}/{request['shots']} shots.",
+            },
+            {
+                "name": "backend_identity_match",
+                "passed": remote.backend().name == job.info["device"],
+                "detail": f"Backend {remote.backend().name} matched submitted {job.info['device']}.",
+            },
+        ],
+    )
     return AdapterResult(
         {
             "provider": "IBM Quantum",
@@ -419,9 +479,11 @@ def ibm_poll(job, context):
             "provider_job_id": job.ref,
             "device": job.info["device"],
             "raw_shots": bits,
-            "counts": dict(Counter(bits)),
+            "counts": counts,
+            "summary": summary,
             "bit_order": "highest classical bit first",
-            "raw_sha256": sha256(("\n".join(bits) + "\n").encode()).hexdigest(),
+            "raw_sha256": raw_digest,
+            "empirical_receipt": receipt,
         },
         cost_micro=0,
     )
@@ -637,6 +699,42 @@ def braket_poll(job, context):
         )
     ):
         raise ValueError("Braket artifact does not match the hardware job.")
+    counts = dict(Counter("".join(map(str, row)) for row in readings))
+    raw_digest = sha256(raw).hexdigest()
+    summary = _quantum_summary(counts, job.info["shots"], job.info["qubits"])
+    cost_micro = 0 if context.secret else job.info["cost"]
+    receipt = build_receipt(
+        endpoint_id="braket.rigetti.run",
+        claim_scope="hardware_qpu_measurement",
+        inputs={"qubits": job.info["qubits"], "shots": job.info["shots"], "device": RIGETTI_ARN},
+        outputs=summary,
+        evidence_kind="instrument",
+        claim_boundary={
+            "verified": f"Physical AWS Braket QPU execution on {RIGETTI_ARN} ({job.info['qubits']} qubits, {job.info['shots']} shots, raw_sha256={raw_digest}).",
+            "unverified": "Fault-tolerant expectation value without hardware noise characterization.",
+        },
+        provider_refs=[
+            {
+                "name": "AWS Braket",
+                "url": f"s3://{bucket}/{key}",
+                "job_id": job.ref,
+                "device": RIGETTI_ARN,
+                "raw_sha256": raw_digest,
+            }
+        ],
+        negative_controls=[
+            {
+                "name": "task_arn_and_device_match",
+                "passed": metadata["id"] == job.ref and metadata["deviceId"] == RIGETTI_ARN,
+                "detail": f"Verified ARN {job.ref} on {RIGETTI_ARN}.",
+            },
+            {
+                "name": "shot_and_qubit_dimensions_match",
+                "passed": len(readings) == job.info["shots"] and sorted(qubits) == list(range(job.info["qubits"])),
+                "detail": f"Verified {len(readings)} shots over {len(qubits)} qubits.",
+            },
+        ],
+    )
     return AdapterResult(
         {
             "provider": "AWS Braket",
@@ -644,12 +742,14 @@ def braket_poll(job, context):
             "device": RIGETTI_ARN,
             "measurements": readings,
             "measured_qubits": qubits,
-            "counts": dict(Counter("".join(map(str, row)) for row in readings)),
-            "raw_sha256": sha256(raw).hexdigest(),
+            "counts": counts,
+            "summary": summary,
+            "raw_sha256": raw_digest,
             "s3_key": key,
             "provider_price_micro": job.info["cost"],
+            "empirical_receipt": receipt,
         },
-        cost_micro=0 if context.secret else job.info["cost"],
+        cost_micro=cost_micro,
     )
 
 
@@ -719,7 +819,36 @@ def lco_poll(job, context):
     if result["state"] == "failed":
         return failed()
     if result["state"] == "completed":
-        return AdapterResult(result["result"], cost_micro=job.info["cost"])
+        payload = dict(result["result"]) if isinstance(result.get("result"), dict) else {"result": result.get("result")}
+        payload["empirical_receipt"] = build_receipt(
+            endpoint_id="lco.telescope.observe",
+            claim_scope="robotic_telescope_observation",
+            inputs=job.info["request"],
+            outputs={
+                "group_id": job.ref,
+                "frame_count": len(payload.get("frames", [])) if isinstance(payload.get("frames"), list) else None,
+            },
+            evidence_kind="instrument",
+            claim_boundary={
+                "verified": f"Robotic optical telescope observation completed on Las Cumbres Observatory (group_id={job.ref}).",
+                "unverified": "Astrophysical classification without photometric/spectroscopic reduction.",
+            },
+            provider_refs=[
+                {
+                    "name": "Las Cumbres Observatory",
+                    "url": "https://observe.lco.global/",
+                    "group_id": job.ref,
+                }
+            ],
+            negative_controls=[
+                {
+                    "name": "lco_group_completed",
+                    "passed": True,
+                    "detail": f"LCO request group {job.ref} reached COMPLETED state.",
+                }
+            ],
+        )
+        return AdapterResult(payload, cost_micro=job.info["cost"])
     return pending(job.ref)
 
 

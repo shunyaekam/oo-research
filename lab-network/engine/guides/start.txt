@@ -1,5 +1,5 @@
-Toorus 0.3.0 — One wallet, zero API keys — give any AI agent hands in the physical world.
-Start free ($0, zero API keys) on live frontier science archives (ESA Gaia, NASA MAST/WISE/TESS/Roman, MPC NEOCP, USGS 3DEP LiDAR, NCBI GEO, OpenAlex, CERN, PDBe, PubChem, NOAA, Starrydata, live KiwiSDR RF antennas, IBM Quantum) — then escalate to robotic telescopes, commercial satellites, cloud QPUs, and physical lab quotes from one balance.
+Toorus 0.3.0 — Give any AI agent a capped wallet and real physical instruments (zero KYC, zero API keys, zero minimums).
+CLI-first ($0 guest start): pre-screen hypotheses fast via server-side reducers on live archives (ESA Gaia, CDS SIMBAD, CDS VizieR 26k+ catalogs, NASA MAST/WISE, MPC NEOCP, server-side FITS photometry, USGS 3DEP LiDAR, NCBI GEO, EBI ChEMBL, OpenAlex), then cross the physical air gap to live cloud QPUs (IBM Heron, AWS Braket) and robotic telescopes (LCO, MicroObservatory, iTelescope) from one balance — with tamper-evident verifiable lab receipts.
 
 One-line setup for any AI agent:
   set up toorus - https://research.shunyaekam.com/toorus/llms.txt
@@ -20,17 +20,18 @@ Empirical findings
 - Quantum thermalization and entanglement. Live runs on three 156-qubit IBM Heron processors (ibm_kingston, ibm_fez, and ibm_marrakesh) verified 12-qubit entanglement on all three and measured thermalization statistics below the pure-state Haar bound. The report records six IBM Quantum job IDs from the $0 Open Plan runs. https://research.shunyaekam.com/lab-network/evidence/quantum-thermalization/REPORT.md
 - Battery capacity forecasting. Across 3,082 published cycling curves and 990 DOIs, a square-root law beat a linear law on held-out late capacity. The power law fitted on early cycles had the lowest median normalized forecast error. https://research.shunyaekam.com/lab-network/evidence/battery-scaling/REPORT.md
 
-1. Choose access ($0 start, zero API keys).
-   Instant guest session: POST BASE/orgs/guest (or click "Instant Free Guest Session ($0)" at BASE/console) for a zero-friction $0 token.
-   Hosted assistant (MCP): connect to BASE/mcp/ with your token (Streamable HTTP, Accept: application/json, text/event-stream). Discover tools with tools/list.
-   Local coding agent (CLI): run curl -fsSL https://api.research.shunyaekam.com/install.sh | sh
+1. Start in 10 seconds (CLI-first, zero token bloat, zero API keys).
+   Local / coding agent (Recommended — CLI):
+     curl -fsSL https://api.research.shunyaekam.com/install.sh | sh
+     toorus login --guest
    Set TOORUS_TOKEN, run toorus login --guest, or run toorus login --token TOKEN. Use TOORUS_URL or toorus config set-url BASE for another deployment.
-   Sandboxed HTTP agent: send HTTPS calls to BASE with X-Toorus-Token (or Authorization: Bearer).
+   Direct HTTP agent: POST BASE/orgs/guest for an instant $0 token, then send HTTPS calls with X-Toorus-Token (or Authorization: Bearer).
+   No-shell desktop/web assistant (thin MCP fallback): connect to BASE/mcp/ with your token (Streamable HTTP; only core meta-tools exposed so context stays clean).
 
-2. Search, inspect, call, verify.
+2. Search, inspect, call, verify (CLI -> HTTP -> thin MCP).
    CLI   toorus catalog search "MEASUREMENT" -> toorus catalog get ENDPOINT -> toorus --json call ENDPOINT --data @params.json --max-cost 0 --await -> toorus verify receipt.json
-   MCP   catalog_search(query, filters, limit) -> catalog_get(endpoint_id) -> call(endpoint_id, params, headers, idempotency_key)
    HTTP  GET /catalog/search?query=MEASUREMENT -> GET /catalog/ENDPOINT -> POST /call/ENDPOINT -> POST /verify
+   MCP   (no-shell fallback) catalog_search -> catalog_get -> call -> verify_receipt
    URL-encode the query and endpoint ID. POST the parameter object as JSON with Content-Type: application/json and a random Idempotency-Key. Set X-Toorus-Route-Max-Cost in integer micro-USD (0 for $0 free routes, 500000 for $0.50). For a fresh live replicate, use a new key and --no-cache (Cache-Control: no-cache). Every call returns a verifiable lab receipt: provider job/call ID, raw untouched data file, and 1-command toorus verify (or POST /verify).
 
 3. Handle funding, async jobs, and approvals.

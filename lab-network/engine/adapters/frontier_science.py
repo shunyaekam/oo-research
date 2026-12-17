@@ -3,14 +3,19 @@
 from __future__ import annotations
 
 import csv
+import gzip
+import hashlib
 import io
 import json
 import math
 import re
+import statistics
+import struct
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from typing import Any
+from urllib.parse import urlparse
 
 import httpx
 from jsonschema import Draft202012Validator
@@ -34,6 +39,27 @@ NCBI_ESUMMARY_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi
 OPENALEX_WORKS_URL = "https://api.openalex.org/works"
 GTDB_SEARCH_URL = "https://gtdb-api.ecogenomic.org/search/gtdb"
 ITELESCOPE_URL = "https://www.itelescope.net/"
+SIMBAD_TAP_URL = "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync"
+VIZIER_ASU_URL = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
+CHEMBL_ACTIVITY_URL = "https://www.ebi.ac.uk/chembl/api/data/activity.json"
+FITS_ALLOWED_HOSTS = frozenset(
+    {
+        "archive.lco.global",
+        "archive-api.lco.global",
+        "science-archive.lco.global",
+        "archive-lco-global.s3.us-west-2.amazonaws.com",
+        "mast.stsci.edu",
+        "archive.stsci.edu",
+        "irsa.ipac.caltech.edu",
+        "data.sdss.org",
+        "dr18.sdss.org",
+        "archive.eso.org",
+        "gea.esac.esa.int",
+        "ps1images.stsci.edu",
+        "skyview.gsfc.nasa.gov",
+    }
+)
+FITS_MAX_BYTES = 64 * 1024 * 1024
 
 MAST_COLLECTIONS = ("TESS", "JWST", "HST", "KEPLER", "ROMAN")
 GAIA_RELEASES = ("dr3", "dr4")
@@ -664,6 +690,107 @@ class FrontierScienceAdapter(ProviderAdapter):
                     evidence="model",
                 ),
                 self.itelescope_quote,
+            ),
+            (
+                _schema_entry(
+                    "simbad.object.resolve",
+                    "CDS SIMBAD",
+                    "astro.simbad",
+                    {
+                        "anyOf": [
+                            obj(
+                                {
+                                    "ra": number(0, 360),
+                                    "dec": number(-90, 90),
+                                    "radius_arcsec": number(0.5, 600),
+                                    "limit": LIMIT,
+                                },
+                                ("ra", "dec"),
+                            ),
+                            obj(
+                                {
+                                    "identifier": QUERY,
+                                    "limit": LIMIT,
+                                },
+                                ("identifier",),
+                            ),
+                        ]
+                    },
+                    "Resolve astronomical coordinates or identifiers against CDS SIMBAD for canonical object type, spectral type, radial velocity, and citation count.",
+                    SIMBAD_TAP_URL,
+                ),
+                self.simbad_resolve,
+            ),
+            (
+                _schema_entry(
+                    "vizier.catalog.query",
+                    "CDS VizieR",
+                    "astro.vizier",
+                    obj(
+                        {
+                            "catalog": string(120, minimum=2, pattern=r"^[A-Za-z0-9_./+-]+$"),
+                            "ra": number(0, 360),
+                            "dec": number(-90, 90),
+                            "radius_arcsec": number(0.5, 3600),
+                            "limit": LIMIT,
+                        },
+                        ("catalog", "ra", "dec"),
+                    ),
+                    "Query any of 26,000+ CDS VizieR catalogs via cone search and return clean normalized JSON without VOTable parsing.",
+                    VIZIER_ASU_URL,
+                ),
+                self.vizier_query,
+            ),
+            (
+                _schema_entry(
+                    "astro.fits.reduce",
+                    "Toorus FITS Reducer",
+                    "astro.fits",
+                    obj(
+                        {
+                            "url": string(1000, minimum=12, pattern=r"^https://"),
+                            "max_sources": integer(1, 25),
+                        },
+                        ("url",),
+                    ),
+                    "Download and reduce a public astronomical FITS frame server-side into compact JSON (header, background RMS, peak SNR, bright centroids, SHA-256) with an empirical receipt.",
+                    "https://archive.lco.global/",
+                ),
+                self.astro_fits_reduce,
+            ),
+            (
+                _schema_entry(
+                    "chembl.bioassay.search",
+                    "EBI ChEMBL",
+                    "chem.bioassay",
+                    {
+                        "anyOf": [
+                            obj(
+                                {
+                                    "target_chembl_id": string(
+                                        40, minimum=6, pattern=r"^CHEMBL\d+$"
+                                    ),
+                                    "standard_type": choices("IC50", "Ki", "Kd", "EC50"),
+                                    "limit": LIMIT,
+                                },
+                                ("target_chembl_id",),
+                            ),
+                            obj(
+                                {
+                                    "molecule_chembl_id": string(
+                                        40, minimum=6, pattern=r"^CHEMBL\d+$"
+                                    ),
+                                    "standard_type": choices("IC50", "Ki", "Kd", "EC50"),
+                                    "limit": LIMIT,
+                                },
+                                ("molecule_chembl_id",),
+                            ),
+                        ]
+                    },
+                    "Query EBI ChEMBL experimental bioassays (IC50/Ki/Kd/EC50) and compress raw pharmacology records server-side into potency statistics and an empirical receipt.",
+                    CHEMBL_ACTIVITY_URL,
+                ),
+                self.chembl_bioassay,
             ),
         ]
 
@@ -1814,3 +1941,500 @@ class FrontierScienceAdapter(ProviderAdapter):
             },
             cost_micro=0,
         )
+
+    # --- 15. CDS SIMBAD Canonical Object Resolver ---
+    def simbad_resolve(
+        self, params: dict[str, Any], _context: ExecutionContext
+    ) -> AdapterResult:
+        limit = int(params.get("limit", 10))
+        if "identifier" in params:
+            ident = str(params["identifier"]).strip().replace("'", "''")
+            adql = (
+                f"SELECT TOP {limit} b.main_id, b.ra, b.dec, b.otype_txt, "
+                "b.sp_type, b.rvz_radvel, b.nbref "
+                "FROM basic AS b JOIN ident AS i ON i.oidref = b.oid "
+                f"WHERE i.id = '{ident}'"
+            )
+            query_mode = "identifier"
+        else:
+            ra = float(params["ra"])
+            dec = float(params["dec"])
+            radius_deg = float(params.get("radius_arcsec", 15.0)) / 3600.0
+            adql = (
+                f"SELECT TOP {limit} main_id, ra, dec, otype_txt, sp_type, "
+                "rvz_radvel, nbref, "
+                f"DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', {ra:.7f}, {dec:.7f})) AS sep_deg "
+                "FROM basic "
+                f"WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra:.7f}, {dec:.7f}, {radius_deg:.8f})) "
+                "ORDER BY sep_deg ASC"
+            )
+            query_mode = "cone"
+
+        data = self._request_json(
+            "GET",
+            SIMBAD_TAP_URL,
+            params={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "json", "QUERY": adql},
+        )
+        rows = _parse_tap_rows(data)
+        objects = []
+        for row in rows:
+            sep_deg = _finite_float(row.get("sep_deg"))
+            objects.append(
+                {
+                    "main_id": row.get("main_id"),
+                    "ra": _finite_float(row.get("ra")),
+                    "dec": _finite_float(row.get("dec")),
+                    "object_type": row.get("otype_txt"),
+                    "spectral_type": row.get("sp_type"),
+                    "radial_velocity_kms": _finite_float(row.get("rvz_radvel")),
+                    "reference_count": _clean_int(row.get("nbref")),
+                    "separation_arcsec": round(sep_deg * 3600.0, 4)
+                    if sep_deg is not None
+                    else None,
+                }
+            )
+        summary = {
+            "query_mode": query_mode,
+            "match_count": len(objects),
+            "known_in_simbad": len(objects) > 0,
+            "objects": objects,
+        }
+        receipt = build_receipt(
+            endpoint_id="simbad.object.resolve",
+            claim_scope="simbad_canonical_identification",
+            inputs=params,
+            outputs={"match_count": len(objects), "known_in_simbad": len(objects) > 0},
+            provider_refs=[{"name": "CDS SIMBAD TAP", "url": SIMBAD_TAP_URL}],
+            negative_controls=[
+                {
+                    "name": "not_previously_cataloged_in_simbad",
+                    "passed": len(objects) == 0,
+                    "detail": (
+                        f"Matched {len(objects)} SIMBAD object(s); primary={objects[0]['main_id']} ({objects[0]['object_type']})."
+                        if objects
+                        else "No canonical SIMBAD object within search radius."
+                    ),
+                }
+            ],
+            evidence_kind="archive",
+            claim_boundary={
+                "verified": "Live CDS SIMBAD TAP resolution for canonical object classification and literature reference count.",
+                "unverified": "Faint uncataloged transients or objects missing from SIMBAD.",
+            },
+        )
+        return AdapterResult(
+            payload={"source": "cds_simbad_tap", **summary, "empirical_receipt": receipt},
+            cost_micro=0,
+        )
+
+    # --- 16. CDS VizieR 26,000+ Obscure Catalog Cone Search ---
+    def vizier_query(
+        self, params: dict[str, Any], _context: ExecutionContext
+    ) -> AdapterResult:
+        catalog = str(params["catalog"]).strip()
+        ra = float(params["ra"])
+        dec = float(params["dec"])
+        radius_arcsec = float(params.get("radius_arcsec", 15.0))
+        limit = int(params.get("limit", 10))
+        coord = f"{ra:.6f}{dec:+.6f}"
+        text = self._request_text(
+            "GET",
+            VIZIER_ASU_URL,
+            params={
+                "-source": catalog,
+                "-c": coord,
+                "-c.rs": f"{radius_arcsec:.3f}",
+                "-out.max": str(limit),
+            },
+        )
+        rows = _parse_vizier_tsv(text, limit=limit)
+        columns = list(rows[0].keys()) if rows else []
+        receipt = build_receipt(
+            endpoint_id="vizier.catalog.query",
+            claim_scope="vizier_catalog_cone_search",
+            inputs=params,
+            outputs={"catalog": catalog, "row_count": len(rows), "columns": columns[:20]},
+            provider_refs=[{"name": "CDS VizieR CfA Mirror", "url": VIZIER_ASU_URL, "catalog": catalog}],
+            negative_controls=[
+                {
+                    "name": "vizier_matches_found",
+                    "passed": len(rows) > 0,
+                    "detail": f"Returned {len(rows)} row(s) from VizieR catalog {catalog}.",
+                }
+            ],
+            evidence_kind="archive",
+            claim_boundary={
+                "verified": f"Live CDS VizieR cone search on catalog {catalog} normalized from ASU-TSV to JSON.",
+                "unverified": "Systematic cross-catalog astrometric offsets or unindexed table partitions.",
+            },
+        )
+        return AdapterResult(
+            payload={
+                "source": "cds_vizier_asu",
+                "catalog": catalog,
+                "ra": ra,
+                "dec": dec,
+                "radius_arcsec": radius_arcsec,
+                "row_count": len(rows),
+                "columns": columns,
+                "rows": rows,
+                "empirical_receipt": receipt,
+            },
+            cost_micro=0,
+        )
+
+    # --- 17. Server-Side Astronomical FITS Reducer ---
+    def astro_fits_reduce(
+        self, params: dict[str, Any], _context: ExecutionContext
+    ) -> AdapterResult:
+        url = str(params["url"]).strip()
+        parsed = urlparse(url)
+        host = (parsed.hostname or "").lower()
+        if parsed.scheme != "https" or host not in FITS_ALLOWED_HOSTS:
+            raise ValueError(f"FITS host '{host}' is not in the scientific archive allowlist.")
+        max_sources = int(params.get("max_sources", 10))
+        raw = self._fetch_bytes(url, max_bytes=FITS_MAX_BYTES)
+        raw_sha256 = hashlib.sha256(raw).hexdigest()
+        fits_bytes = gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
+        reduced = _reduce_fits_image(fits_bytes, max_sources=max_sources)
+        receipt = build_receipt(
+            endpoint_id="astro.fits.reduce",
+            claim_scope="fits_server_side_photometry_reduction",
+            inputs={"url": url, "max_sources": max_sources},
+            outputs={
+                "raw_sha256": raw_sha256,
+                "raw_bytes": len(raw),
+                "shape": reduced["shape"],
+                "background_median": reduced["background_median"],
+                "background_rms": reduced["background_rms"],
+                "peak_snr": reduced["peak_snr"],
+                "source_count": len(reduced["bright_sources"]),
+            },
+            provider_refs=[{"name": host, "url": url, "raw_sha256": raw_sha256}],
+            negative_controls=[
+                {
+                    "name": "valid_2d_fits_image",
+                    "passed": len(reduced["shape"]) >= 2 and reduced["pixel_count"] > 0,
+                    "detail": f"Parsed FITS image shape={reduced['shape']} BITPIX={reduced['bitpix']}.",
+                },
+                {
+                    "name": "nonzero_background_rms",
+                    "passed": reduced["background_rms"] > 0.0,
+                    "detail": f"Robust sky median={reduced['background_median']}, MAD-sigma={reduced['background_rms']}.",
+                },
+            ],
+            evidence_kind="archive",
+            claim_boundary={
+                "verified": f"Deterministic server-side FITS reduction on {len(raw)} bytes (SHA-256={raw_sha256}).",
+                "unverified": "Calibrated absolute magnitude without zeropoint reference stars.",
+            },
+        )
+        return AdapterResult(
+            payload={
+                "source": "toorus_fits_reducer",
+                "url": url,
+                "raw_bytes": len(raw),
+                "raw_sha256": raw_sha256,
+                **reduced,
+                "empirical_receipt": receipt,
+            },
+            cost_micro=0,
+        )
+
+    # --- 18. EBI ChEMBL Experimental Bioassay Compressor ---
+    def chembl_bioassay(
+        self, params: dict[str, Any], _context: ExecutionContext
+    ) -> AdapterResult:
+        limit = int(params.get("limit", 25))
+        query_params: dict[str, Any] = {"limit": limit, "format": "json"}
+        if "target_chembl_id" in params:
+            query_params["target_chembl_id"] = params["target_chembl_id"]
+        if "molecule_chembl_id" in params:
+            query_params["molecule_chembl_id"] = params["molecule_chembl_id"]
+        if "standard_type" in params:
+            query_params["standard_type"] = params["standard_type"]
+        data = self._request_json("GET", CHEMBL_ACTIVITY_URL, params=query_params)
+        raw_activities = data.get("activities") or []
+        records = []
+        pchembl_vals: list[float] = []
+        for item in raw_activities:
+            pval = _finite_float(item.get("pchembl_value"))
+            if pval is not None:
+                pchembl_vals.append(pval)
+            records.append(
+                {
+                    "molecule_chembl_id": item.get("molecule_chembl_id"),
+                    "target_chembl_id": item.get("target_chembl_id"),
+                    "target_pref_name": item.get("target_pref_name"),
+                    "standard_type": item.get("standard_type"),
+                    "standard_relation": item.get("standard_relation"),
+                    "standard_value": _finite_float(item.get("standard_value")),
+                    "standard_units": item.get("standard_units"),
+                    "pchembl_value": pval,
+                    "assay_chembl_id": item.get("assay_chembl_id"),
+                    "document_chembl_id": item.get("document_chembl_id"),
+                }
+            )
+        records.sort(key=lambda r: -(r["pchembl_value"] if r["pchembl_value"] is not None else -1.0))
+        stats = {
+            "total_count": _clean_int((data.get("page_meta") or {}).get("total_count"))
+            or len(records),
+            "returned_count": len(records),
+            "pchembl_count": len(pchembl_vals),
+            "pchembl_median": round(statistics.median(pchembl_vals), 3)
+            if pchembl_vals
+            else None,
+            "pchembl_max": round(max(pchembl_vals), 3) if pchembl_vals else None,
+            "pchembl_min": round(min(pchembl_vals), 3) if pchembl_vals else None,
+        }
+        receipt = build_receipt(
+            endpoint_id="chembl.bioassay.search",
+            claim_scope="chembl_experimental_bioassay_summary",
+            inputs=params,
+            outputs=stats,
+            provider_refs=[{"name": "EBI ChEMBL REST API", "url": CHEMBL_ACTIVITY_URL}],
+            negative_controls=[
+                {
+                    "name": "standardized_pchembl_available",
+                    "passed": len(pchembl_vals) > 0,
+                    "detail": (
+                        f"{len(pchembl_vals)}/{len(records)} records have standardized pChEMBL values (median={stats['pchembl_median']})."
+                    ),
+                }
+            ],
+            evidence_kind="archive",
+            claim_boundary={
+                "verified": "Live EBI ChEMBL experimental bioassay retrieval compressed into pChEMBL potency statistics.",
+                "unverified": "Clinical efficacy, selectivity, or assay replication across labs.",
+            },
+        )
+        return AdapterResult(
+            payload={
+                "source": "ebi_chembl_api",
+                "summary": stats,
+                "activities": records,
+                "empirical_receipt": receipt,
+            },
+            cost_micro=0,
+        )
+
+    def _fetch_bytes(self, url: str, *, max_bytes: int) -> bytes:
+        if self.fetcher is not None:
+            result = self.fetcher("GET", url)
+            if isinstance(result, bytes):
+                if len(result) > max_bytes:
+                    raise ValueError("Response exceeds size limit.")
+                return result
+            if isinstance(result, str):
+                data = result.encode("latin-1")
+                if len(data) > max_bytes:
+                    raise ValueError("Response exceeds size limit.")
+                return data
+            raise ValueError("Custom fetcher returned unsupported FITS payload.")
+        if self.http_client is not None:
+            resp = self.http_client.get(url, follow_redirects=True)
+            resp.raise_for_status()
+            if len(resp.content) > max_bytes:
+                raise ValueError("Response exceeds size limit.")
+            return resp.content
+        with self._build_client() as client, client.stream(
+            "GET", url, follow_redirects=True
+        ) as resp:
+            resp.raise_for_status()
+            buf = bytearray()
+            for chunk in resp.iter_bytes():
+                buf.extend(chunk)
+                if len(buf) > max_bytes:
+                    raise ValueError("Response exceeds size limit.")
+            return bytes(buf)
+
+
+def _parse_vizier_tsv(text: str, *, limit: int = 10) -> list[dict[str, Any]]:
+    """Parse CDS VizieR ASU-TSV output (skipping comments, units, and dashed rules)."""
+    lines = [ln for ln in text.splitlines() if ln.strip() and not ln.startswith("#")]
+    if len(lines) < 3:
+        return []
+    headers = [h.strip() for h in lines[0].split("\t")]
+    # Locate the dashed separator line (usually index 2 after header + units)
+    data_start = 1
+    for idx in range(1, min(5, len(lines))):
+        if set(lines[idx].replace("\t", "").strip()) <= {"-"}:
+            data_start = idx + 1
+            break
+    rows: list[dict[str, Any]] = []
+    for raw_line in lines[data_start:]:
+        if set(raw_line.replace("\t", "").strip()) <= {"-"}:
+            continue
+        cells = raw_line.split("\t")
+        if len(cells) < 2:
+            continue
+        row: dict[str, Any] = {}
+        for col, cell in zip(headers, cells):
+            if not col:
+                continue
+            val_s = cell.strip()
+            if val_s == "":
+                row[col] = None
+                continue
+            fval = _finite_float(val_s)
+            row[col] = fval if fval is not None else val_s
+        if row:
+            rows.append(row)
+        if len(rows) >= limit:
+            break
+    return rows
+
+
+def _parse_fits_header_cards(block: bytes) -> tuple[dict[str, Any], bool]:
+    cards: dict[str, Any] = {}
+    ended = False
+    for offset in range(0, len(block), 80):
+        card = block[offset : offset + 80].decode("ascii", errors="ignore")
+        key = card[:8].strip()
+        if key == "END":
+            ended = True
+            break
+        if len(card) >= 10 and card[8:10] == "= ":
+            raw_val = card[10:].split("/", 1)[0].strip()
+            if raw_val.startswith("'") and raw_val.endswith("'"):
+                val: Any = raw_val[1:-1].strip()
+            elif raw_val in ("T", "F"):
+                val = raw_val == "T"
+            else:
+                try:
+                    val = int(raw_val)
+                except ValueError:
+                    try:
+                        val = float(raw_val)
+                    except ValueError:
+                        val = raw_val
+            if key:
+                cards[key] = val
+    return cards, ended
+
+
+def _reduce_fits_image(raw: bytes, *, max_sources: int = 10) -> dict[str, Any]:
+    """Pure-Python 2880-byte FITS image reducer (supports BITPIX 8, 16, 32, -32, -64)."""
+    if len(raw) < 2880 or not raw[:6] == b"SIMPLE":
+        raise ValueError("Input is not a valid FITS file.")
+    pos = 0
+    best_header: dict[str, Any] = {}
+    best_data: bytes = b""
+    while pos + 2880 <= len(raw):
+        header: dict[str, Any] = {}
+        ended = False
+        while pos + 2880 <= len(raw):
+            cards, ended = _parse_fits_header_cards(raw[pos : pos + 2880])
+            header.update(cards)
+            pos += 2880
+            if ended:
+                break
+        if not ended:
+            break
+        bitpix = int(header.get("BITPIX", 0))
+        naxis = int(header.get("NAXIS", 0))
+        dims = [int(header.get(f"NAXIS{i}", 0)) for i in range(1, naxis + 1)]
+        n_pix = math.prod(dims) if dims else 0
+        byte_len = n_pix * (abs(bitpix) // 8)
+        padded = ((byte_len + 2879) // 2880) * 2880
+        hdu_data = raw[pos : pos + byte_len]
+        pos += padded
+        if naxis >= 2 and n_pix > 0 and len(hdu_data) == byte_len:
+            best_header = header
+            best_data = hdu_data
+            break
+    if not best_data:
+        raise ValueError("No 2D image HDU found in FITS file.")
+
+    bitpix = int(best_header["BITPIX"])
+    nx = int(best_header["NAXIS1"])
+    ny = int(best_header["NAXIS2"])
+    bzero = float(best_header.get("BZERO", 0.0))
+    bscale = float(best_header.get("BSCALE", 1.0))
+    fmt_map = {8: "B", 16: "h", 32: "i", -32: "f", -64: "d"}
+    if bitpix not in fmt_map:
+        raise ValueError(f"Unsupported FITS BITPIX={bitpix}.")
+
+    n_frame = nx * ny
+    fmt = ">" + fmt_map[bitpix] * n_frame
+    pixels = struct.unpack_from(fmt, best_data, 0)
+    vals = [
+        p * bscale + bzero
+        for p in pixels
+        if not (isinstance(p, float) and (math.isnan(p) or math.isinf(p)))
+    ]
+    if not vals:
+        raise ValueError("FITS image contains no finite pixels.")
+
+    # Subsample up to 20,000 evenly spaced pixels for fast robust sky median & MAD-sigma
+    step = max(1, len(vals) // 20000)
+    sample = vals[::step]
+    med = statistics.median(sample)
+    mad = statistics.median(abs(v - med) for v in sample)
+    rms = 1.4826 * mad if mad > 0 else (statistics.pstdev(sample) if len(sample) > 1 else 0.0)
+    peak_val = max(vals)
+    min_val = min(vals)
+    peak_snr = ((peak_val - med) / rms) if rms > 0 else 0.0
+
+    # Fast local maxima detection above median + 5*rms (stride-safe for large frames)
+    thresh = med + 5.0 * rms if rms > 0 else peak_val
+    candidates: list[tuple[float, int, int]] = []
+    if nx >= 3 and ny >= 3 and rms > 0:
+        for y in range(1, ny - 1):
+            row_off = y * nx
+            for x in range(1, nx - 1):
+                raw_p = pixels[row_off + x]
+                if isinstance(raw_p, float) and (math.isnan(raw_p) or math.isinf(raw_p)):
+                    continue
+                v = raw_p * bscale + bzero
+                if v < thresh:
+                    continue
+                if (
+                    v >= pixels[row_off + x - 1] * bscale + bzero
+                    and v >= pixels[row_off + x + 1] * bscale + bzero
+                    and v >= pixels[row_off - nx + x] * bscale + bzero
+                    and v >= pixels[row_off + nx + x] * bscale + bzero
+                ):
+                    candidates.append((v, x, y))
+    candidates.sort(key=lambda t: -t[0])
+    sources = []
+    for v, x, y in candidates:
+        if any((x - s["x"]) ** 2 + (y - s["y"]) ** 2 < 25 for s in sources):
+            continue
+        sources.append(
+            {
+                "x": x,
+                "y": y,
+                "peak_flux": round(v, 3),
+                "snr": round((v - med) / rms, 2) if rms > 0 else 0.0,
+            }
+        )
+        if len(sources) >= max_sources:
+            break
+
+    keep_keys = (
+        "OBJECT",
+        "TELESCOP",
+        "INSTRUME",
+        "FILTER",
+        "EXPTIME",
+        "DATE-OBS",
+        "RA",
+        "DEC",
+        "AIRMASS",
+        "OBSERVER",
+        "SITE",
+    )
+    meta = {k.lower(): best_header[k] for k in keep_keys if k in best_header}
+    return {
+        "bitpix": bitpix,
+        "shape": [ny, nx],
+        "pixel_count": n_frame,
+        "header": meta,
+        "background_median": round(med, 4),
+        "background_rms": round(rms, 4),
+        "min_pixel": round(min_val, 4),
+        "max_pixel": round(peak_val, 4),
+        "peak_snr": round(peak_snr, 2),
+        "bright_sources": sources,
+    }

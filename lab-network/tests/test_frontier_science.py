@@ -41,6 +41,10 @@ EXPECTED_ENDPOINTS = {
     "openalex.works.search": ("literature.audit", "free", 0),
     "gtdb.taxon.lookup": ("bio.taxonomy", "free", 0),
     "itelescope.observe.quote": ("astro.observe", "quote", 0),
+    "simbad.object.resolve": ("astro.simbad", "free", 0),
+    "vizier.catalog.query": ("astro.vizier", "free", 0),
+    "astro.fits.reduce": ("astro.fits", "free", 0),
+    "chembl.bioassay.search": ("chem.bioassay", "free", 0),
 }
 
 
@@ -929,3 +933,151 @@ def test_server_guest_verify_skills_and_cli_integration(tmp_path, monkeypatch, c
         )
         ver_off = json.loads(capsys.readouterr().out)
         assert ver_off["verified"] is True
+
+
+def _synthetic_fits(nx: int = 16, ny: int = 16) -> bytes:
+    import struct
+
+    cards = [
+        "SIMPLE  =                    T / Standard FITS",
+        "BITPIX  =                  -32 / IEEE float",
+        "NAXIS   =                    2 / 2D image",
+        f"NAXIS1  = {nx:20d}",
+        f"NAXIS2  = {ny:20d}",
+        "OBJECT  = 'TEST_STAR'          / Target",
+        "TELESCOP= 'LCO 1m'             / Telescope",
+        "EXPTIME =                 60.0 / Exposure seconds",
+        "END",
+    ]
+    header = "".join(c.ljust(80) for c in cards).encode("ascii")
+    header += b" " * ((2880 - len(header) % 2880) % 2880)
+
+    pixels = []
+    for y in range(ny):
+        for x in range(nx):
+            base = 100.0 + ((x + y) % 3) * 1.5
+            if x == 8 and y == 7:
+                base += 250.0
+            pixels.append(base)
+    data = struct.pack(">" + "f" * len(pixels), *pixels)
+    data += b"\x00" * ((2880 - len(data) % 2880) % 2880)
+    return header + data
+
+
+def test_dark_archives_fits_reducer_and_quantum_summary():
+    from engine.adapters.labs_and_hardware import _quantum_summary
+
+    fits_blob = _synthetic_fits()
+
+    def fake_fetch(method, url, **kwargs):
+        if "simbad.cfa.harvard.edu" in url:
+            return {
+                "metadata": [
+                    {"name": "main_id"},
+                    {"name": "ra"},
+                    {"name": "dec"},
+                    {"name": "otype_txt"},
+                    {"name": "sp_type"},
+                    {"name": "rvz_radvel"},
+                    {"name": "nbref"},
+                    {"name": "sep_deg"},
+                ],
+                "data": [["V* Cyg X-1", 299.59, 35.20, "HMXB", "O9.7Iab", -5.1, 4200, 0.0002]],
+            }
+        if "vizier.cfa.harvard.edu" in url:
+            return (
+                "# VizieR mock\n"
+                "RAJ2000\tDEJ2000\tJmag\n"
+                "deg\tdeg\tmag\n"
+                "-------\t-------\t----\n"
+                "299.5903\t35.2016\t6.87\n"
+            )
+        if "archive.lco.global" in url:
+            return fits_blob
+        if "ebi.ac.uk/chembl" in url:
+            return {
+                "page_meta": {"total_count": 2},
+                "activities": [
+                    {
+                        "molecule_chembl_id": "CHEMBL1",
+                        "target_chembl_id": "CHEMBL203",
+                        "target_pref_name": "EGFR",
+                        "standard_type": "IC50",
+                        "standard_relation": "=",
+                        "standard_value": "12.5",
+                        "standard_units": "nM",
+                        "pchembl_value": "7.90",
+                        "assay_chembl_id": "CHEMBL100",
+                        "document_chembl_id": "CHEMBL200",
+                    },
+                    {
+                        "molecule_chembl_id": "CHEMBL2",
+                        "target_chembl_id": "CHEMBL203",
+                        "target_pref_name": "EGFR",
+                        "standard_type": "IC50",
+                        "standard_relation": "=",
+                        "standard_value": "100.0",
+                        "standard_units": "nM",
+                        "pchembl_value": "7.00",
+                        "assay_chembl_id": "CHEMBL101",
+                        "document_chembl_id": "CHEMBL201",
+                    },
+                ],
+            }
+        raise AssertionError(f"Unexpected URL: {url}")
+
+    adapter = fs.FrontierScienceAdapter(fetcher=fake_fetch)
+
+    r_sim = adapter.execute(
+        "simbad.object.resolve",
+        {"ra": 299.59, "dec": 35.20, "radius_arcsec": 10.0},
+        ctx("simbad.object.resolve"),
+    )
+    assert r_sim.state == "completed"
+    assert r_sim.payload["known_in_simbad"] is True
+    assert verify_receipt(r_sim.payload["empirical_receipt"])["verified"] is True
+
+    r_viz = adapter.execute(
+        "vizier.catalog.query",
+        {"catalog": "II/246/out", "ra": 299.59, "dec": 35.20, "radius_arcsec": 10.0},
+        ctx("vizier.catalog.query"),
+    )
+    assert r_viz.state == "completed"
+    assert r_viz.payload["row_count"] == 1
+    assert verify_receipt(r_viz.payload["empirical_receipt"])["verified"] is True
+
+    r_fits = adapter.execute(
+        "astro.fits.reduce",
+        {"url": "https://archive.lco.global/frame-test.fits"},
+        ctx("astro.fits.reduce"),
+    )
+    assert r_fits.state == "completed"
+    assert r_fits.payload["shape"] == [16, 16]
+    assert r_fits.payload["header"]["object"] == "TEST_STAR"
+    assert r_fits.payload["peak_snr"] > 50.0
+    assert r_fits.payload["bright_sources"][0]["x"] == 8
+    assert r_fits.payload["bright_sources"][0]["y"] == 7
+    assert verify_receipt(r_fits.payload["empirical_receipt"])["verified"] is True
+
+    # SSRF host guard rejects untrusted hosts
+    r_bad_host = adapter.execute(
+        "astro.fits.reduce",
+        {"url": "https://evil.example.com/frame.fits"},
+        ctx("astro.fits.reduce"),
+    )
+    assert r_bad_host.state == "failed"
+
+    r_chem = adapter.execute(
+        "chembl.bioassay.search",
+        {"target_chembl_id": "CHEMBL203", "standard_type": "IC50"},
+        ctx("chembl.bioassay.search"),
+    )
+    assert r_chem.state == "completed"
+    assert r_chem.payload["summary"]["pchembl_max"] == 7.9
+    assert verify_receipt(r_chem.payload["empirical_receipt"])["verified"] is True
+
+    qsum = _quantum_summary({"00": 512, "11": 512}, 1024, 2)
+    assert qsum["shannon_entropy_bits"] == 1.0
+    assert qsum["parity_expectation"] == 1.0
+    assert qsum["tvd_from_uniform"] == 0.5
+

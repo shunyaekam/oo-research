@@ -5,9 +5,9 @@ description: One wallet, zero API keys — give any AI agent hands in the physic
 
 # Toorus 0.3.0
 
-**One wallet, zero API keys — give any AI agent hands in the physical world.**
+**Give any AI agent a capped wallet and real physical instruments — zero KYC, zero API keys, zero minimums.**
 
-Start free (`$0`, zero API keys) on live frontier science archives (ESA Gaia, NASA MAST/WISE/TESS/Roman, MPC NEOCP, USGS 3DEP LiDAR, NCBI GEO, OpenAlex, CERN, PDBe, PubChem, NOAA, Starrydata, live KiwiSDR RF antennas, IBM Quantum) — then escalate to robotic telescopes, commercial satellites, cloud QPUs, and physical lab quotes from one balance.
+CLI-first (`$0` guest start, zero schema token bloat): pre-screen claims fast with server-side reducers over high-friction archives (ESA Gaia, CDS SIMBAD, CDS VizieR 26k+ catalogs, NASA MAST/WISE, MPC NEOCP, server-side FITS photometry, USGS 3DEP LiDAR, NCBI GEO, EBI ChEMBL, OpenAlex), then cross the physical air gap to live QPUs (IBM Heron, AWS Braket) and robotic telescopes (LCO, MicroObservatory, iTelescope) from one balance — every run returning a verifiable lab receipt.
 
 Start every task by stating the observable, unit, target/location, time window, and precision. Record what the primary evidence answers and what remains untested.
 
@@ -24,12 +24,11 @@ Start every task by stating the observable, unit, target/location, time window, 
 - Live runs on three 156-qubit IBM Heron processors (`ibm_kingston`, `ibm_fez`, and `ibm_marrakesh`) verified 12-qubit entanglement on all three and measured thermalization statistics below the pure-state Haar bound. The report records six IBM Quantum job IDs from the $0 Open Plan runs. [Quantum thermalization report](https://research.shunyaekam.com/lab-network/evidence/quantum-thermalization/REPORT.md)
 - Across 3,082 published battery cycling curves and 990 DOIs, a square-root law beat a linear law on held-out late capacity. The power law fitted on early cycles had the lowest median normalized forecast error. [Battery scaling report](https://research.shunyaekam.com/lab-network/evidence/battery-scaling/REPORT.md)
 
-## Connect ($0 start, zero API keys)
+## Connect (CLI-first — zero token bloat, zero API keys)
 
-- **Instant `$0` guest session:** Call `POST https://api.research.shunyaekam.com/orgs/guest` (or click **Instant Free Guest Session ($0)** at `https://api.research.shunyaekam.com/console`) for an immediate `$0` token.
-- **Hosted MCP:** Connect to `https://api.research.shunyaekam.com/mcp/` (or your operator's `BASE/mcp/`) with `X-Toorus-Token` or `Authorization: Bearer`. [Start guide](https://research.shunyaekam.com/toorus/start.txt)
-- **Local CLI:** Run `curl -fsSL https://api.research.shunyaekam.com/install.sh | sh`. Authenticate with `toorus login --guest`, `TOORUS_TOKEN`, or `toorus login --token TOKEN`. Use `TOORUS_URL` or `toorus config set-url BASE` for another deployment. `toorus --json` outputs one JSON line per request. [API guide](https://api.research.shunyaekam.com/llms.txt)
-- **Raw HTTP:** Use `GET /catalog/search`, `GET /catalog/{id}`, `POST /call/{id}`, and `POST /verify`. Send the token, a fresh `Idempotency-Key`, and the parameter object as JSON. Full route list: `GET /contracts`.
+- **Recommended — Local CLI (`$0` guest start):** Run `curl -fsSL https://api.research.shunyaekam.com/install.sh | sh`, then `toorus login --guest` (or `toorus login --token TOKEN`). Use `TOORUS_URL` or `toorus config set-url BASE` for another deployment. `toorus --json` emits one JSON line per command so you can pipe directly into Python, `jq`, or Lean 4. [Start guide](https://research.shunyaekam.com/toorus/start.txt) · [API guide](https://api.research.shunyaekam.com/llms.txt)
+- **Direct HTTP:** Call `POST https://api.research.shunyaekam.com/orgs/guest` for an instant `$0` token, then `GET /catalog/search`, `GET /catalog/{id}`, `POST /call/{id}`, and `POST /verify`. Full route list: `GET /contracts`.
+- **No-shell desktop/web fallback (thin MCP):** Connect to `https://api.research.shunyaekam.com/mcp/` with `X-Toorus-Token` or `Authorization: Bearer` (exposes only core meta-tools, never 160+ bloated schemas).
 
 Use `toorus whoami` to check the active identity. Check the live catalog and `balance` before spending on metered instruments or physical lab orders.
 

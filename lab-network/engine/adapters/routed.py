@@ -229,6 +229,22 @@ ROUTES = {
         "Check prokaryotic novelty and taxonomy against GTDB.",
         ("gtdb.taxon.lookup",),
     ),
+    "astro.simbad": (
+        "Resolve astronomical targets against CDS SIMBAD for canonical IDs and object type.",
+        ("simbad.object.resolve",),
+    ),
+    "astro.vizier": (
+        "Cone-search any of 26,000+ CDS VizieR catalogs and return normalized JSON.",
+        ("vizier.catalog.query",),
+    ),
+    "astro.fits": (
+        "Reduce a public FITS frame server-side into header, background RMS, peak SNR, and bright centroids.",
+        ("astro.fits.reduce",),
+    ),
+    "chem.bioassay": (
+        "Query EBI ChEMBL experimental bioassays and summarize potency statistics.",
+        ("chembl.bioassay.search",),
+    ),
 }
 
 
