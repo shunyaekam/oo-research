@@ -1,6 +1,6 @@
 # Worker solve efficiency
 
-Compared 22,746 method-run receipts. Worker revisions are classified by Git ancestry.
+Compared 22,757 method-run receipts. Worker revisions are classified by Git ancestry.
 [Daily serial began at `71dfc852`](https://github.com/shunyaekam/oo-research/commit/71dfc852a5dd8a6e3bf800037ba2ef46e7e0291d). [Daily parallel began at `965c4aa1`](https://github.com/shunyaekam/oo-research/commit/965c4aa18053a69ad981cf367a287d0f14488384).
 Hourly covers ancestors of the serial change. Daily serial runs descend from the serial change and predate the parallel change in ancestry. Daily parallel runs descend from the parallel change. Each change itself belongs to its new cohort.
 — indicates unavailable, unattributed, or insufficient observations. An empty cohort has zero recorded runs.
@@ -65,12 +65,12 @@ The phase follows the recorded stage, with method-specific labels for intake, ex
 | Daily serial | intake | 3 | completed 1, failed 2 | 141.6 (3/3) | 1/3 | 1/1 |
 | Daily serial | search | 43 | completed 43 | 135.2 (43/43) | 0/0 | 0/0 |
 | Daily serial | solve | 1 | completed 1 | 390.5 (1/1) | 1/1 | 1/1 |
-| Daily parallel | All phases | 17,009 | completed 15,705, failed 1,294, timeout 10 | 65,578.3 (17009/17009) | 343/348 | 238/343 |
+| Daily parallel | All phases | 17,020 | completed 15,715, failed 1,295, timeout 10 | 65,592.6 (17020/17020) | 343/348 | 238/343 |
 | Daily parallel | exploratory notebook | 2 | completed 2 | 382.6 (2/2) | 2/2 | 2/2 |
 | Daily parallel | independent review | 12 | completed 10, failed 2 | 1,456.9 (12/12) | 12/12 | 10/12 |
 | Daily parallel | intake | 330 | completed 224, failed 105, timeout 1 | 24,721.9 (330/330) | 326/330 | 224/326 |
 | Daily parallel | method evaluation | 3 | completed 1, failed 2 | 111.1 (3/3) | 2/3 | 1/2 |
-| Daily parallel | search | 16,661 | completed 15,467, failed 1,185, timeout 9 | 38,707.8 (16661/16661) | 0/0 | 0/0 |
+| Daily parallel | search | 16,672 | completed 15,477, failed 1,186, timeout 9 | 38,722.1 (16672/16672) | 0/0 | 0/0 |
 | Daily parallel | solve | 1 | completed 1 | 198.0 (1/1) | 1/1 | 1/1 |
 | Unclassified | All phases | 0 | — | — (0/0) | 0/0 | 0/0 |
 
@@ -99,9 +99,9 @@ Exact outputs require a typed deterministic check outside the proposing notebook
 - ARXP-30016. Independently upheld transient reset result with no linked worker attempt. [Independent review](../campaign/quantum-control/reset/review.md).
 
 - Unsolved Science snapshot checked 2026-12-17T05:57:11.189573+00:00. 0 total credited full solutions and 160 points. [Leaderboard receipt](../campaign/unsolved-science/scorecard.json).
-- Publication branch holds 3 replay certificate entries at [`206299f7`](https://github.com/shunyaekam/oo-research/blob/206299f7e2ce0144ccc198da391ee154dc28f7ac/certificates/index.json). Worker attribution requires the matching witness, contract and receipt in the certificate's research revision.
-- transport-polygon has a full editorial resolution with internal review. Internal AI-assisted mathematical review. The public-literature audit found no earlier proof of this exact result. External peer review and confirmation of priority are pending. [Publication decision](https://github.com/shunyaekam/oo-research/blob/206299f7e2ce0144ccc198da391ee154dc28f7ac/discovery/resolutions/transport-polygon.json).
-- Left to Solve accepted-entry snapshot by outcome. known 1. Board credit remains unattributed by policy. [Accepted-entry register](https://github.com/shunyaekam/oo-research/blob/206299f7e2ce0144ccc198da391ee154dc28f7ac/site/left-to-solve/accepted.json).
+- Publication branch holds 3 replay certificate entries at [`a3383f71`](https://github.com/shunyaekam/oo-research/blob/a3383f71affe65465cca88b0928d092d02845dd8/certificates/index.json). Worker attribution requires the matching witness, contract and receipt in the certificate's research revision.
+- transport-polygon has a full editorial resolution with internal review. Internal AI-assisted mathematical review. The public-literature audit found no earlier proof of this exact result. External peer review and confirmation of priority are pending. [Publication decision](https://github.com/shunyaekam/oo-research/blob/a3383f71affe65465cca88b0928d092d02845dd8/discovery/resolutions/transport-polygon.json).
+- Left to Solve accepted-entry snapshot by outcome. known 1. Board credit remains unattributed by policy. [Accepted-entry register](https://github.com/shunyaekam/oo-research/blob/a3383f71affe65465cca88b0928d092d02845dd8/site/left-to-solve/accepted.json).
 
 ## Limits
 
