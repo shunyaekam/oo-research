@@ -1083,11 +1083,16 @@ class LabsAndHardware(ProviderAdapter):
                     },
                     cost_micro=0,
                 )
-            if context.billing_mode == "test":
+            ibm_live_free = (
+                endpoint_id == "ibm.quantum.run"
+                and os.getenv("TOORUS_IBM_HOUSE_ENABLED") == "1"
+                and os.getenv("TOORUS_IBM_HOUSE_LIVE_FREE") == "1"
+            )
+            if context.billing_mode == "test" and not ibm_live_free:
                 job = self._fixture(endpoint_id, params, context)
             elif endpoint_id == ECL:
                 return AdapterResult(compile_ecl(params), cost_micro=0)
-            elif context.billing_mode == "live":
+            elif context.billing_mode == "live" or ibm_live_free:
                 job = SUBMIT[endpoint_id](params, context)
             else:
                 raise Rejected("unsupported_billing_mode")
@@ -1140,12 +1145,24 @@ class LabsAndHardware(ProviderAdapter):
         )
 
     def poll(self, provider_ref: str, context: ExecutionContext) -> AdapterResult:
-        if context.billing_mode == "test":
+        ibm_live_free = (
+            context.endpoint_id == "ibm.quantum.run"
+            and os.getenv("TOORUS_IBM_HOUSE_ENABLED") == "1"
+            and os.getenv("TOORUS_IBM_HOUSE_LIVE_FREE") == "1"
+            and not provider_ref.startswith("test-")
+        )
+        if context.billing_mode == "test" and not ibm_live_free:
             return self.jobs.finish_fixture(context, provider_ref, "completed")
         return POLL[context.endpoint_id](self.jobs.get(context, provider_ref), context)
 
     def cancel(self, provider_ref: str, context: ExecutionContext) -> AdapterResult:
-        if context.billing_mode == "test":
+        ibm_live_free = (
+            context.endpoint_id == "ibm.quantum.run"
+            and os.getenv("TOORUS_IBM_HOUSE_ENABLED") == "1"
+            and os.getenv("TOORUS_IBM_HOUSE_LIVE_FREE") == "1"
+            and not provider_ref.startswith("test-")
+        )
+        if context.billing_mode == "test" and not ibm_live_free:
             return self.jobs.finish_fixture(context, provider_ref, "cancelled")
         job = self.jobs.get(context, provider_ref)
         cancel = CANCEL.get(context.endpoint_id)
