@@ -1,39 +1,49 @@
-Toorus 0.3.0 quick start
-Start with the measurement you need.
-Use BASE=https://api.research.shunyaekam.com or the operator's base URL.
-Find public evidence at https://research.shunyaekam.com/toorus/
+Toorus 0.3.0 — One wallet, zero API keys — give any AI agent hands in the physical world.
+Start free ($0, zero API keys) on live frontier science archives (ESA Gaia, NASA MAST/WISE/TESS/Roman, MPC NEOCP, USGS 3DEP LiDAR, NCBI GEO, OpenAlex, CERN, PDBe, PubChem, NOAA, Starrydata, live KiwiSDR RF antennas, IBM Quantum) — then escalate to robotic telescopes, commercial satellites, cloud QPUs, and physical lab quotes from one balance.
 
-The catalog spans all six OECD research domains with 130 validated endpoints, including 32 routed toorus.* capabilities. It covers 3,548 re3data.org repositories. Use toorus.facilities.search to search 4,323 bundled lab records, 44,344 NOAA stations, and the live ROR facility directory. ROR reported 16,325 active facilities, and 439 records are bundled for offline use. Use toorus.facilities.rfq to stage a multi-lab request for quote.
+One-line setup for any AI agent:
+  set up toorus - https://research.shunyaekam.com/toorus/llms.txt
 
-Toorus 0.3.0 findings
+Use BASE=https://api.research.shunyaekam.com or your operator's base URL.
+Live console ($0 Instant Free Guest Session + Receipt Verifier): https://api.research.shunyaekam.com/console
+Public storefront & evidence: https://research.shunyaekam.com/toorus/
+
+Copy-paste agent skills
+- Audit any arXiv/DOI paper against primary raw datasets: https://research.shunyaekam.com/toorus/skills/audit-paper/SKILL.md
+- Hunt live $0 empirical frontiers with automated falsification: https://research.shunyaekam.com/toorus/skills/hunt-empirical/SKILL.md
+- Escalate to live RF antennas, QPUs, robotic telescopes & lab quotes: https://research.shunyaekam.com/toorus/skills/measure-live/SKILL.md
+
+Catalog reach
+130+ validated endpoints, including 32 routed toorus.* capabilities, span all six OECD research domains. It covers 3,548 re3data.org repositories. Use toorus.facilities.search to search 4,323 bundled lab records, 44,344 NOAA stations, and the live ROR facility directory (16,325 active facilities; 439 bundled offline). Use toorus.facilities.rfq to stage a multi-lab physical lab quote request.
+
+Empirical findings
 - Quantum thermalization and entanglement. Live runs on three 156-qubit IBM Heron processors (ibm_kingston, ibm_fez, and ibm_marrakesh) verified 12-qubit entanglement on all three and measured thermalization statistics below the pure-state Haar bound. The report records six IBM Quantum job IDs from the $0 Open Plan runs. https://research.shunyaekam.com/lab-network/evidence/quantum-thermalization/REPORT.md
 - Battery capacity forecasting. Across 3,082 published cycling curves and 990 DOIs, a square-root law beat a linear law on held-out late capacity. The power law fitted on early cycles had the lowest median normalized forecast error. https://research.shunyaekam.com/lab-network/evidence/battery-scaling/REPORT.md
 
-1. Choose access.
-   For a hosted assistant, connect to BASE/mcp/ with the buyer token. Use Streamable HTTP with Accept: application/json, text/event-stream. Discover tools with tools/list.
-   For a local coding agent, run curl -fsSL https://api.research.shunyaekam.com/install.sh | sh
-   Set TOORUS_TOKEN or use toorus login --token TOKEN. If signup is enabled, use toorus login --register "Lab name". Use TOORUS_URL or toorus config set-url BASE for an operator deployment. Install a specific build with sh install.sh --from WHEEL_OR_GIT.
-   For a sandboxed agent, send HTTPS calls to BASE with X-Toorus-Token. If you can only read public URLs, use the evidence links below.
+1. Choose access ($0 start, zero API keys).
+   Instant guest session: POST BASE/orgs/guest (or click "Instant Free Guest Session ($0)" at BASE/console) for a zero-friction $0 token.
+   Hosted assistant (MCP): connect to BASE/mcp/ with your token (Streamable HTTP, Accept: application/json, text/event-stream). Discover tools with tools/list.
+   Local coding agent (CLI): run curl -fsSL https://api.research.shunyaekam.com/install.sh | sh
+   Set TOORUS_TOKEN, run toorus login --guest, or run toorus login --token TOKEN. Use TOORUS_URL or toorus config set-url BASE for another deployment.
+   Sandboxed HTTP agent: send HTTPS calls to BASE with X-Toorus-Token (or Authorization: Bearer).
 
-2. Search, inspect, call.
-   CLI   toorus catalog search "MEASUREMENT" -> toorus catalog get ENDPOINT -> toorus --json call ENDPOINT --data @params.json --await
+2. Search, inspect, call, verify.
+   CLI   toorus catalog search "MEASUREMENT" -> toorus catalog get ENDPOINT -> toorus --json call ENDPOINT --data @params.json --max-cost 0 --await -> toorus verify receipt.json
    MCP   catalog_search(query, filters, limit) -> catalog_get(endpoint_id) -> call(endpoint_id, params, headers, idempotency_key)
-   HTTP  GET /catalog/search?query=MEASUREMENT -> GET /catalog/ENDPOINT -> POST /call/ENDPOINT
-   URL-encode the query and endpoint ID. POST the parameter object itself as JSON, with Content-Type: application/json and a random Idempotency-Key. Read the schema, price, and evidence source before calling. Set X-Toorus-Route-Max-Cost in integer micro-USD or CLI --max-cost (e.g. 0.50 for $0.50). Save the call ID and charge. For a fresh replicate use a new key, --no-cache or Cache-Control: no-cache, and a route that acquires new data.
+   HTTP  GET /catalog/search?query=MEASUREMENT -> GET /catalog/ENDPOINT -> POST /call/ENDPOINT -> POST /verify
+   URL-encode the query and endpoint ID. POST the parameter object as JSON with Content-Type: application/json and a random Idempotency-Key. Set X-Toorus-Route-Max-Cost in integer micro-USD (0 for $0 free routes, 500000 for $0.50). For a fresh live replicate, use a new key and --no-cache (Cache-Control: no-cache). Every call returns a verifiable lab receipt: provider job/call ID, raw untouched data file, and 1-command toorus verify (or POST /verify).
 
-3. Read the status.
-   On HTTP 402 insufficient_balance, show topup_url to the account owner. Confirm approved funding and reuse the same intent. On HTTP 402 route_max_cost, choose a cheaper route or obtain approval for a higher cap and use a new key. CLI exit 4 covers both.
-   On HTTP 202 with X-Toorus-Async, keep call_id. POST /calls/CALL_ID/poll, call MCP poll_call, or run toorus calls poll CALL_ID --await. CLI exits 0 on completion, 2 on confirmed provider failure, and 3 on local wait timeout. A pending call can complete after a timeout. Poll it with the same ID.
-   On HTTP 202 safety_require_approval, keep review_id. After operator approval, repeat the original request with the original key.
-   Read the API guide at https://api.research.shunyaekam.com/llms.txt
+3. Handle funding, async jobs, and approvals.
+   On HTTP 402 insufficient_balance, show topup_url to the account owner and reuse the same intent after funding. On HTTP 402 route_max_cost, choose a cheaper route or obtain approval for a higher cap and send a new key. CLI exit 4 covers both.
+   On HTTP 202 with X-Toorus-Async, keep call_id. POST /calls/CALL_ID/poll, call MCP poll_call, or run toorus calls poll CALL_ID --await. CLI exits 0 on completion, 2 on confirmed provider failure, and 3 on local wait timeout. Poll the same call_id after a timeout.
+   On HTTP 202 safety_require_approval, keep review_id. After operator approval, repeat the original request with the same key.
+   Full API guide: https://api.research.shunyaekam.com/llms.txt
 
 Public evidence routes
 - Science coverage — https://research.shunyaekam.com/toorus/routes/science-coverage.json
 - Public dataset searches and repositories — https://research.shunyaekam.com/toorus/routes/data-networks.json
 - Images, spectra, waveforms, and archive or instrument reads — https://research.shunyaekam.com/toorus/routes/observations.json
-- Future readings and specimen tests — https://research.shunyaekam.com/toorus/routes/experiment-verification.json
-- Free reads, supplier direct checkout, and operator wallet access — https://research.shunyaekam.com/toorus/routes/payment.json
+- Future readings and physical lab quotes — https://research.shunyaekam.com/toorus/routes/experiment-verification.json
+- Free reads, supplier direct checkout, and wallet access — https://research.shunyaekam.com/toorus/routes/payment.json
 
-Use the public site for free evidence and receipt replay. Some free services provide live readings. Check the returned source and observation date. With the compact connector, use run(action="list") and run(action="describe", args={"name":"OPERATION"}). Public table checks use check_questions. Public dataset searches use search_data_networks. Free instrument reads use read_free_research.
-
-The static public site has no wallet checkout. Hosted or operator paid routes require a configured provider or lab, a funded live wallet, and an accepted price. Test balances are sandbox balances. A lab quote establishes terms. An accepted order establishes a booking. Report the actual state, source, conditions, and limits with every result.
+The static public site has no wallet checkout. Paid routes and physical lab orders require a funded balance and an accepted price. A lab quote establishes terms; an accepted order establishes a booking. Always report the actual state, source, conditions, and limits with every verifiable lab receipt.

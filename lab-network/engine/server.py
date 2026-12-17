@@ -37,6 +37,7 @@ from .market import Market
 from .orders import Orders
 from .planner import plan_measurement
 from .safety import SafetyGate
+from .verify_receipt import verify_receipt as verify_empirical_receipt
 
 
 def _credential(headers):
@@ -310,6 +311,8 @@ def create_app(settings=None, adapters=None, stripe_client=None):
                     raise EngineError(422, "expected_object")
                 if label == "call":
                     body = {"params": body}
+                elif label == "verify_receipt" and "receipt" not in body:
+                    body = {"receipt": body}
                 if body.keys() & request.path_params.keys():
                     raise EngineError(422, "duplicate_path_parameter")
                 result = await run_in_threadpool(
@@ -702,7 +705,24 @@ def create_app(settings=None, adapters=None, stripe_client=None):
     )
     buyer("POST", "/calls/{call_id}/review", review, "review", "mutation", True)
     endpoint("POST", "/orgs", "public", auth.register, "mutation", "register")
+    endpoint("POST", "/orgs/guest", "public", auth.guest, "read", "guest_session")
     endpoint("POST", "/login", "public", auth.login, "mutation", "login")
+
+    def verify_receipt_endpoint(receipt: dict):
+        """Verify an empirical lab receipt's canonical integrity, claim boundary, and negative controls."""
+        if not isinstance(receipt, dict) or not receipt:
+            raise EngineError(422, "receipt_required")
+        return verify_empirical_receipt(receipt)
+
+    endpoint(
+        "POST",
+        "/verify",
+        "public",
+        verify_receipt_endpoint,
+        "read",
+        "verify_receipt",
+        mcp=True,
+    )
     endpoint(
         "GET",
         "/orgs/me",
@@ -1295,7 +1315,16 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         }
     )
     web = Path(__file__).with_name("web")
+    guides_dir = Path(__file__).with_name("guides")
+    toorus_dir = Path(__file__).resolve().parents[2] / "toorus"
     guides = ("start.txt", "llms.txt", "SKILL.md", "install.sh")
+
+    def _guide_file(relpath):
+        for root in (guides_dir, toorus_dir):
+            candidate = root / relpath
+            if candidate.is_file():
+                return candidate
+        return None
 
     async def static(request):
         name = request.url.path.lstrip("/")
@@ -1303,11 +1332,22 @@ def create_app(settings=None, adapters=None, stripe_client=None):
             # Uvicorn builds its access log from this scope at response start.
             request.scope["query_string"] = b""
         if name in guides:
-            return FileResponse(
-                Path(__file__).with_name("guides") / name, media_type="text/plain"
-            )
+            found = _guide_file(name)
+            if found is None:
+                return JSONResponse({"error": "not_found"}, status_code=404)
+            return FileResponse(found, media_type="text/plain")
         return FileResponse(web / ("console.html" if name == "app" else name + ".html"))
 
+    async def skill_file(request):
+        slug = request.path_params["slug"]
+        if not re.fullmatch(r"[a-z0-9_-]{1,64}", slug):
+            return JSONResponse({"error": "not_found"}, status_code=404)
+        found = _guide_file(f"skills/{slug}/SKILL.md")
+        if found is None:
+            return JSONResponse({"error": "not_found"}, status_code=404)
+        return FileResponse(found, media_type="text/plain")
+
+    routes.append(Route("/skills/{slug}/SKILL.md", skill_file))
     for path in [*guides, "pay", "supplier", "admin", "console", "app"]:
         routes.append(Route("/" + path, static))
     if web.is_dir():

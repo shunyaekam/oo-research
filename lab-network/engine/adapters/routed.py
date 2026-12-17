@@ -73,6 +73,7 @@ ROUTES = {
             "skynet.telescope.observe",
             "microobservatory.telescope.request",
             "itelescope.session.plan",
+            "itelescope.observe.quote",
             "telescopelive.observation.request",
         ),
     ),
@@ -175,6 +176,58 @@ ROUTES = {
     "facilities.rfq": (
         "Stage a multi-facility request for quote for review and supplier handoff.",
         ("facility_registry.rfq",),
+    ),
+    "astro.gaia": (
+        "Query ESA Gaia DR3/DR4 astrometry and photometry via TAP.",
+        ("gaia.tap.query",),
+    ),
+    "astro.mast": (
+        "Search NASA MAST archives (TESS, JWST, HST, Kepler, Roman).",
+        ("mast.archive.search",),
+    ),
+    "astro.wise": (
+        "Query NASA IRSA AllWISE infrared photometry and mid-IR excess.",
+        ("irsa.wise.query",),
+    ),
+    "astro.ephemeris": (
+        "Compute NASA JPL Horizons solar-system ephemerides.",
+        ("jpl.horizons.ephemeris",),
+    ),
+    "astro.neocp": (
+        "List unconfirmed Near-Earth Objects on the Minor Planet Center NEOCP.",
+        ("mpc.neocp.list",),
+    ),
+    "spectroscopy.lines": (
+        "Check wavelength spikes against NIST Atomic Spectra Database lines.",
+        ("nist.asd.lines",),
+    ),
+    "astro.falsify": (
+        "Run a multi-archive astronomy falsification battery (Gaia + WISE + MAST + NIST).",
+        ("astro.falsify.target",),
+    ),
+    "earth.lidar": (
+        "Search downloadable USGS 3DEP LiDAR elevation products.",
+        ("usgs.lidar.search",),
+    ),
+    "earth.exclusion": (
+        "Check OpenStreetMap Overpass for modern buildings, roads, or farms.",
+        ("osm.overpass.exclude",),
+    ),
+    "earth.archaeology": (
+        "Screen candidate coordinates with USGS 3DEP LiDAR and OSM exclusion.",
+        ("earth.archaeology.screen",),
+    ),
+    "bio.geo": (
+        "Search NCBI GEO/SRA functional genomics datasets and metadata.",
+        ("ncbi.geo.search",),
+    ),
+    "literature.audit": (
+        "Audit open scholarly metadata, citations, retractions, and OA links via OpenAlex.",
+        ("openalex.works.search",),
+    ),
+    "bio.taxonomy": (
+        "Check prokaryotic novelty and taxonomy against GTDB.",
+        ("gtdb.taxon.lookup",),
     ),
 }
 

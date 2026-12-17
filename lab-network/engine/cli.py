@@ -43,6 +43,7 @@ PLATFORM_COMMANDS = frozenset(
         "calls",
         "review",
         "feedback",
+        "verify",
         "serve",
         "mcp",
     ]
@@ -248,9 +249,21 @@ def _parser():
     login = commands.add_parser("login")
     login.add_argument("--token")
     login.add_argument("--register", metavar="ORG_NAME")
+    login.add_argument(
+        "--guest", action="store_true", help="Start an instant $0 guest session"
+    )
     login.add_argument("--email")
     login.add_argument("--password")
     login.add_argument("--idempotency-key")
+    verify_cmd = commands.add_parser(
+        "verify", help="Verify an empirical lab receipt JSON file or payload"
+    )
+    verify_cmd.add_argument("source", metavar="FILE|@FILE|JSON")
+    verify_cmd.add_argument(
+        "--offline",
+        action="store_true",
+        help="Verify canonical integrity locally without contacting the server",
+    )
     commands.add_parser("logout")
     _add_route(commands, "whoami", "GET", "/orgs/me")
     _add_route(commands, "balance", "GET", "/balance")
@@ -905,16 +918,24 @@ def _route(client, args, token):
 
 
 def _sign_in(client, config, args):
-    if args.token is not None and any(
+    if getattr(args, "guest", False):
+        if any(
+            value is not None
+            for value in (args.token, args.email, args.password, args.register)
+        ):
+            raise ValueError("--guest cannot be combined with other login flags")
+        response = client.post("/orgs/guest", json={}, headers=_headers())
+        payload = _payload(response)
+        token = _field(payload, "token")
+    elif args.token is not None and any(
         value is not None for value in (args.email, args.password, args.register)
     ):
         raise ValueError(
             "--token cannot be combined with email, password, or registration"
         )
-    if args.password is not None and not args.email:
+    elif args.password is not None and not args.email:
         raise ValueError("--password requires --email")
-
-    if args.register is not None or args.email:
+    elif args.register is not None or args.email:
         body = {"name": args.register} if args.register is not None else {}
         if args.email:
             password = args.password
@@ -934,7 +955,9 @@ def _sign_in(client, config, args):
         if not token and sys.stdin.isatty():
             token = getpass("Toorus token: ").strip()
         if not token:
-            raise ValueError("use login --token, login --email, or login --register")
+            raise ValueError(
+                "use login --guest, login --token, login --email, or login --register"
+            )
         response = client.get("/orgs/me", headers=_headers(token))
         payload = _payload(response)
 
@@ -947,6 +970,35 @@ def _sign_in(client, config, args):
         {key: value for key, value in payload.items() if key != "token"}, args.machine
     )
     return 0
+
+
+def _verify(client, args, token):
+    source = args.source
+    if source == "@-" or source == "-":
+        raw = sys.stdin.read()
+    elif source.startswith("@"):
+        raw = Path(source[1:]).read_text(encoding="utf-8")
+    elif Path(source).is_file():
+        raw = Path(source).read_text(encoding="utf-8")
+    else:
+        raw = source
+    receipt = json.loads(raw)
+    if not isinstance(receipt, dict):
+        raise TypeError("receipt must be a JSON object")
+    if isinstance(receipt.get("empirical_receipt"), dict) and "schema_version" not in receipt:
+        receipt = receipt["empirical_receipt"]
+    if args.offline:
+        from .verify_receipt import verify_receipt as verify_local
+
+        result = verify_local(receipt)
+        _display(result, args.machine)
+        return 0 if result.get("verified") else 2
+    response = client.post("/verify", json={"receipt": receipt}, headers=_headers(token))
+    payload = _payload(response)
+    if not response.is_success:
+        return _emit_error(response, payload, machine=args.machine)
+    _display(payload, args.machine)
+    return 0 if payload.get("verified") else 2
 
 
 def _mcp():
@@ -1008,6 +1060,8 @@ def main(argv=None, client_factory=None) -> int:
         ) as client:
             if args.command == "login":
                 return _sign_in(client, config, args)
+            if args.command == "verify":
+                return _verify(client, args, config.token)
             if args.command == "call":
                 return _call(client, args, config.token)
             return _route(client, args, config.token)

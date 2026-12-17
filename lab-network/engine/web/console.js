@@ -6,11 +6,13 @@ const sourceLabels = {labs: 'Bundled labs', stations: 'NOAA stations', ror: 'ROR
 const pending = new Map();
 const selectedFacilities = new Map();
 let token = '';
+let sessionKind = 'human';
 let catalogPage;
 let catalogSearch = 0;
 let endpoint;
 let endpointSelection = 0;
 let currentCall;
+let currentReceiptPayload = null;
 let staged;
 let facilitySearch;
 
@@ -228,7 +230,7 @@ submit(byId('binding'), async fields => {
 
 function badge(entry) {
   const mode = entry.kind === 'routed' ? 'routed' : entry.mode;
-  const label = {free: 'Live Free', metered: 'Live Metered', byok: 'BYOK', quote: 'Lab RFQ', routed: 'Routed'}[mode];
+  const label = {free: 'Live Free', metered: 'Live Metered', byok: 'BYOK', quote: 'Physical Lab Slot', routed: 'Routed'}[mode];
   const tag = el('span', label || words(mode), 'console-badge');
   tag.dataset.mode = mode;
   return tag;
@@ -274,7 +276,7 @@ async function selectEndpoint(id) {
   byId('runner-title').textContent = entry.id;
   byId('runner-title').focus();
   const price = entry.kind === 'routed' ? 'Price depends on selected route'
-    : entry.mode === 'quote' ? 'Supplier quote required'
+    : entry.mode === 'quote' ? 'Request Physical Lab Slot'
     : entry.mode === 'byok' ? 'Provider billing applies'
     : dollars(entry.price_micro) + (entry.price_unit ? ' / ' + entry.price_unit : ' listed price');
   byId('endpoint-summary').replaceChildren(badge(entry), ' ' + price, el('p', entry.description));
@@ -297,10 +299,30 @@ byId('endpoint-rfq').addEventListener('click', () => {
 
 function renderReceipt(run, record, raw) {
   if (run !== currentCall) return;
+  let parsedRaw;
+  if (raw) {
+    try { parsedRaw = JSON.parse(raw); } catch { parsedRaw = null; }
+  }
+  if (parsedRaw && typeof parsedRaw === 'object' && parsedRaw.empirical_receipt) {
+    currentReceiptPayload = parsedRaw.empirical_receipt;
+  } else if (parsedRaw && typeof parsedRaw === 'object' && parsedRaw.schema_version === 'toorus.empirical_receipt.v1') {
+    currentReceiptPayload = parsedRaw;
+  } else {
+    currentReceiptPayload = {
+      call_id: record.call_id,
+      endpoint_id: record.endpoint_id,
+      state: record.state,
+      served_by: record.served_by,
+      provider_ref: record.provider_ref ?? null,
+      charged_micro: record.charged_micro,
+      artifact_sha256: record.artifact_sha256 ?? null,
+      result: parsedRaw ?? record.result ?? null
+    };
+  }
   const rows = [
     ['Call ID', record.call_id], ['State', words(record.state)], ['Served by', record.served_by],
     ['Latency', record.latency_ms == null ? null : record.latency_ms + ' ms'],
-    ['Charge', dollars(record.charged_micro)], ['SHA-256', record.artifact_sha256]
+    ['Charge', dollars(record.charged_micro)], ['Raw data receipt', record.artifact_sha256]
   ];
   byId('call-receipt').replaceChildren(...rows.map(([label, value]) => {
     const field = el('div', el('dt', label));
@@ -314,6 +336,181 @@ function renderReceipt(run, record, raw) {
   byId('review').hidden = record.state !== 'completed';
 }
 
+function checkTag(value) {
+  if (value === true) {
+    const tag = el('span', 'PASS', 'console-badge');
+    tag.dataset.mode = 'free';
+    return tag;
+  }
+  if (value === false) {
+    const tag = el('span', 'FAIL', 'status');
+    tag.setAttribute('data-error', '');
+    return tag;
+  }
+  const tag = el('span', 'N/A', 'console-badge');
+  tag.dataset.mode = 'byok';
+  return tag;
+}
+
+function interpretCheck(entry) {
+  if (typeof entry === 'boolean') return {passed: entry, detail: entry ? 'Passed' : 'Failed'};
+  if (typeof entry === 'string') {
+    const normalized = entry.toLowerCase();
+    const passed = ['pass', 'passed', 'ok', 'valid', 'verified', 'true'].includes(normalized)
+      ? true
+      : ['fail', 'failed', 'invalid', 'error', 'false'].includes(normalized) ? false : null;
+    return {passed, detail: words(entry)};
+  }
+  if (entry && typeof entry === 'object') {
+    if (typeof entry.total === 'number' && typeof entry.failed === 'number' && typeof entry.passed === 'number') {
+      const ok = entry.failed === 0;
+      const summary = entry.total
+        ? `${entry.passed}/${entry.total} passed` + (entry.failed ? `, ${entry.failed} failed` : '')
+        : '0 controls recorded';
+      return {passed: ok, detail: summary};
+    }
+    const passed = typeof entry.passed === 'boolean' ? entry.passed
+      : typeof entry.ok === 'boolean' ? entry.ok
+      : typeof entry.valid === 'boolean' ? entry.valid
+      : typeof entry.verified === 'boolean' ? entry.verified
+      : typeof entry.status === 'string' ? interpretCheck(entry.status).passed
+      : null;
+    let detail = entry.detail ?? entry.message ?? entry.reason ?? entry.summary ?? entry.error;
+    if (!detail && Array.isArray(entry.missing) && entry.missing.length) {
+      detail = 'Missing: ' + entry.missing.join(', ');
+    } else if (!detail && typeof entry.total === 'number' && typeof entry.passed_count === 'number') {
+      detail = `${entry.passed_count}/${entry.total} passed` + (entry.failed_count ? `, ${entry.failed_count} failed` : '');
+    } else if (!detail && entry.expected != null && entry.actual != null) {
+      detail = passed ? 'Matches recorded value' : `Expected ${entry.expected}, got ${entry.actual}`;
+    } else if (!detail) {
+      detail = passed === true ? 'Passed' : passed === false ? 'Failed' : 'Checked';
+    }
+    return {passed, detail: String(detail)};
+  }
+  return {passed: null, detail: 'Not reported in receipt'};
+}
+
+function normalizeVerifyChecks(data) {
+  const byKey = new Map();
+  if (Array.isArray(data?.checks)) {
+    for (const item of data.checks) {
+      if (item && typeof item === 'object') {
+        const key = String(item.name ?? item.id ?? item.check ?? 'check').toLowerCase();
+        byKey.set(key, interpretCheck(item));
+      }
+    }
+  } else if (data?.checks && typeof data.checks === 'object') {
+    for (const [key, value] of Object.entries(data.checks)) {
+      byKey.set(key.toLowerCase(), interpretCheck(value));
+    }
+  }
+  if (typeof data?.integrity_ok === 'boolean' && !byKey.has('integrity_ok')) {
+    byKey.set('integrity_ok', {
+      passed: data.integrity_ok,
+      detail: data.integrity_ok ? 'Inputs, outputs, and receipt match recorded values' : 'Receipt data does not match recorded digest'
+    });
+  }
+  if (typeof data?.claim_scope === 'string' && data.claim_scope.trim()) {
+    byKey.set('claim_scope', {passed: true, detail: data.claim_scope.trim()});
+  } else if (data && Object.hasOwn(data, 'claim_scope') && !byKey.has('claim_scope')) {
+    byKey.set('claim_scope', {passed: false, detail: 'Claim scope missing'});
+  }
+  for (const key of ['integrity', 'raw_integrity', 'artifact_integrity', 'sha256_match', 'scope', 'negative_control', 'negative_controls', 'falsification']) {
+    if (data && Object.hasOwn(data, key) && !byKey.has(key)) {
+      byKey.set(key, interpretCheck(data[key]));
+    }
+  }
+  const pick = (keys, label) => {
+    for (const key of keys) {
+      if (byKey.has(key)) {
+        const result = byKey.get(key);
+        byKey.delete(key);
+        return {label, ...result};
+      }
+    }
+    return {label, passed: null, detail: 'Not reported by verifier'};
+  };
+  const rows = [
+    pick(['integrity_ok', 'integrity', 'raw_integrity', 'artifact_integrity', 'sha256_match', 'digest'], 'Raw data integrity'),
+    pick(['claim_scope', 'scope'], 'Claim scope'),
+    pick(['negative_controls', 'negative_control', 'falsification'], 'Negative controls')
+  ];
+  for (const [key, result] of byKey.entries()) {
+    rows.push({label: words(key), ...result});
+  }
+  return rows;
+}
+
+function renderVerification(data) {
+  const checks = normalizeVerifyChecks(data);
+  const explicit = data?.verified ?? data?.valid ?? data?.ok;
+  const passed = typeof explicit === 'boolean'
+    ? explicit
+    : typeof data?.verdict === 'string'
+      ? ['pass', 'passed', 'verified', 'valid', 'ok'].includes(data.verdict.toLowerCase())
+      : checks.some(row => row.passed === true) && !checks.some(row => row.passed === false);
+  const summary = el('dl', null, 'amounts');
+  const verdict = el('div', el('dt', 'Receipt verdict'));
+  verdict.append(el('dd', checkTag(passed)));
+  summary.append(verdict);
+  for (const row of checks.slice(0, 3)) {
+    const cell = el('div', el('dt', row.label));
+    cell.append(el('dd', checkTag(row.passed)));
+    summary.append(cell);
+  }
+  const container = byId('verify-result');
+  container.replaceChildren(summary);
+  if (data?.claim_boundary && typeof data.claim_boundary === 'object') {
+    if (data.claim_boundary.verified) {
+      container.append(el('p', 'Verified scope: ' + data.claim_boundary.verified, 'muted'));
+    }
+    if (data.claim_boundary.unestablished) {
+      container.append(el('p', 'Not established: ' + data.claim_boundary.unestablished, 'muted'));
+    }
+  } else if (data?.summary || data?.message) {
+    container.append(el('p', String(data.summary ?? data.message), passed ? 'muted' : 'status'));
+  }
+  const list = el('div');
+  table(list, ['Check', 'Result', 'Details'], checks.map(row => [
+    row.label, checkTag(row.passed), row.detail
+  ]), 'No check rows returned.');
+  container.append(list);
+  if (Array.isArray(data?.errors) && data.errors.length) {
+    const errors = el('ul');
+    for (const err of data.errors) errors.append(el('li', String(err)));
+    container.append(el('p', 'Issues detected', 'status'), errors);
+  }
+  container.append(inspect('Full verification JSON', data));
+  container.hidden = false;
+  status(
+    passed ? 'PASS · Verifiable lab receipt confirmed.' : 'FAIL · Receipt verification failed.',
+    !passed,
+    byId('verify-status')
+  );
+}
+
+submit(byId('verify-form'), async fields => {
+  const payload = object(fields.get('receipt'), 'Receipt JSON');
+  byId('verify-result').hidden = true;
+  const {data} = await request('/verify', {method: 'POST', body: payload});
+  renderVerification(data);
+}, byId('verify-status'));
+
+byId('verify-clear').addEventListener('click', () => {
+  byId('verify-form').reset();
+  byId('verify-result').hidden = true;
+  byId('verify-result').replaceChildren();
+  status('', false, byId('verify-status'));
+});
+
+byId('verify-current').addEventListener('click', () => {
+  if (!currentReceiptPayload) return;
+  const form = byId('verify-form');
+  form.elements.receipt.value = pretty(currentReceiptPayload);
+  byId('verify').scrollIntoView({block: 'start'});
+  form.requestSubmit();
+});
+
 async function finishCall(run, reply) {
   if (run !== currentCall) return;
   const path = '/calls/' + segment(run.id);
@@ -325,7 +522,7 @@ async function finishCall(run, reply) {
   renderReceipt(run, record, raw);
   status('Call ' + words(record.state) + '.', !['completed', 'pending', 'polling'].includes(record.state), byId('run-status'));
   const updates = await Promise.allSettled([refreshWallet(), refreshCalls()]);
-  if (updates.some(update => update.status === 'rejected')) {
+  if (updates.some(update => update.status === 'rejected' && !(sessionKind === 'guest' && update.reason?.httpStatus === 403))) {
     status('Could not refresh wallet or call history. Use Refresh account to retry.', true);
   }
 }
@@ -366,6 +563,7 @@ submit(byId('run'), async fields => {
   const cap = micro(fields.get('cap'));
   const run = {id: null};
   currentCall = run;
+  currentReceiptPayload = null;
   byId('call-result').hidden = true;
   let reply;
   try {
@@ -378,7 +576,7 @@ submit(byId('run'), async fields => {
     throw error;
   }
   run.id = reply.response.headers.get('X-Toorus-Call-Id') ?? reply.data?.call_id;
-  if (!run.id) throw new Error('The server did not return a call receipt.');
+  if (!run.id) throw new Error('The server did not return a verifiable lab receipt.');
   if (reply.response.status === 202) pollInBackground(run, reply);
   else await finishCall(run, reply);
 }, byId('run-status'));
@@ -441,7 +639,7 @@ function renderFacilityPage(source, page, offset, search) {
         if (selectedFacilities.size >= 100) throw new Error('Select up to 100 facilities.');
         selectedFacilities.set(row.id, {...row, liveRor: page.execution_mode === 'live_api'});
         syncRfqDraft();
-        status(row.name + ' added to the RFQ draft.', false, byId('facility-status'));
+        status(row.name + ' added to the physical lab slot draft.', false, byId('facility-status'));
       }));
     }
     item.append(el('p', [row.country, row.id].filter(Boolean).join(' · '), 'muted'), inspect('Directory record', row));
@@ -501,7 +699,7 @@ rfqForm.addEventListener('submit', async event => {
   const stage = event.submitter?.value === 'stage';
   rfqForm.setAttribute('aria-busy', 'true');
   byId('stage-rfq').disabled = byId('send-rfq').disabled = true;
-  status(stage ? 'Staging request…' : 'Sending RFQ…', false, output);
+  status(stage ? 'Staging request…' : 'Requesting physical lab slot…', false, output);
   try {
     const request = rfqRequest(fields);
     if (stage) {
@@ -517,7 +715,7 @@ rfqForm.addEventListener('submit', async event => {
       }
       staged = data;
       byId('staged-rfq').replaceChildren(inspect('Staged request receipt', data));
-      status('Request staged. Enter the supplier IDs or lab email, then select Send RFQ.', false, output);
+      status('Request staged. Enter the supplier IDs or lab email, then select Request Physical Lab Slot.', false, output);
       await refreshCalls();
     } else {
       const suppliers = [...new Set(splitList(fields.get('suppliers')))];
@@ -533,7 +731,7 @@ rfqForm.addEventListener('submit', async event => {
       rfqForm.reset();
       selectedFacilities.clear();
       syncRfqDraft();
-      status(ids.length === 1 ? 'RFQ recorded. Check its delivery status below.' : ids.length + ' RFQs recorded. Check their delivery status below.', false, output);
+      status(ids.length === 1 ? 'Physical lab slot request recorded. Check delivery status below.' : ids.length + ' physical lab slot requests recorded. Check delivery status below.', false, output);
       await refreshFulfillment(ids);
     }
   } catch (error) {
@@ -588,7 +786,7 @@ function rfqOutbox(outbox) {
 
 async function loadRfq(rfq, booked) {
   const detail = await get('/rfqs/' + segment(rfq.rfq_id));
-  const nodes = [el('p', 'Specification SHA-256 ' + detail.request_hash, 'muted'), inspect('Request details', detail.request), rfqOutbox(detail.outbox)];
+  const nodes = [el('p', 'Request receipt ' + detail.request_hash, 'muted'), inspect('Request details', detail.request), rfqOutbox(detail.outbox)];
   if (!detail.quotes.length) nodes.push(el('p', 'Awaiting a supplier quote.', 'muted'));
   for (const quote of detail.quotes) {
     const item = el('article', el('h3', dollars(quote.price_micro) + ' · ' + words(quote.sample_policy)));
@@ -598,7 +796,7 @@ async function loadRfq(rfq, booked) {
     else if (!expired) item.append(button('Book for ' + dollars(quote.price_micro), async () => {
       await post('/quotes/' + segment(quote.quote_id) + '/accept', {max_total_micro: quote.price_micro});
       await Promise.all([refreshWallet(), refreshFulfillment([detail.rfq_id])]);
-      status('Order booked.');
+      status('Physical lab slot booked.');
     }, 'primary'));
     nodes.push(item);
   }
@@ -612,12 +810,12 @@ async function loadOrder(order) {
   if (detail.artifact_sha256) {
     const {artifact} = await get(path + '/result');
     nodes.push(
-      el('p', 'SHA-256 ' + artifact.sha256, 'muted'),
+      el('p', 'Raw data receipt ' + artifact.sha256, 'muted'),
       secureLink('Download ' + artifact.filename, artifact.url, {sameOrigin: true}),
       el('p', 'Download link expires after 5 minutes. Reopen this order to generate a fresh link.', 'muted')
     );
   } else {
-    nodes.push(el('p', 'Awaiting uploaded evidence.', 'muted'));
+    nodes.push(el('p', 'Awaiting uploaded verifiable lab receipt.', 'muted'));
   }
   return nodes;
 }
@@ -630,7 +828,7 @@ async function refreshFulfillment(openIds = []) {
     const target = rfq.request.lab_email || rfq.supplier_id;
     const label = [rfq.request.capability || rfq.rfq_id, target].filter(Boolean).join(' · ');
     return recordDetails(label, () => loadRfq(rfq, orderedGroups.has(rfq.request_id)), openIds.includes(rfq.rfq_id));
-  }, 'No RFQs yet.');
+  }, 'No physical lab slot requests yet.');
   cards(byId('orders'), orders.reverse(), order => recordDetails(
     words(order.state) + ' · ' + order.order_id, () => loadOrder(order)
   ), 'No orders yet.');
@@ -642,14 +840,17 @@ async function refreshAccount() {
   ]);
   const wallet = results[0];
   if (wallet.status === 'fulfilled') {
-    byId('session-label').textContent = byId('session-label').textContent.split(' · ')[0] +
-      (wallet.value.mode === 'test' ? ' · Test mode' : ' · Live billing');
+    const suffix = sessionKind === 'guest'
+      ? ' · Guest session ($0)'
+      : wallet.value.mode === 'test' ? ' · Test mode' : ' · Live billing';
+    byId('session-label').textContent = byId('session-label').textContent.split(' · ')[0] + suffix;
   }
-  const failure = results.find(result => result.status === 'rejected');
+  const failure = results.find(result => result.status === 'rejected'
+    && !(sessionKind === 'guest' && result.reason?.httpStatus === 403));
   if (failure) throw failure.reason;
 }
 
-async function openSession(value) {
+async function openSession(value, {guest = false} = {}) {
   let identity;
   try {
     ({data: identity} = await request('/orgs/me', {credential: value}));
@@ -657,13 +858,14 @@ async function openSession(value) {
     if (error.httpStatus === 401) session('');
     throw error;
   }
-  if (identity.kind !== 'human') {
+  if (!['human', 'guest'].includes(identity.kind)) {
     session('');
     throw new Error('Sign in with your organization email and password.');
   }
+  sessionKind = guest || identity.kind === 'guest' ? 'guest' : 'human';
   token = value;
   session(value);
-  byId('session-label').textContent = identity.org_id;
+  byId('session-label').textContent = identity.org_id + (sessionKind === 'guest' ? ' · Guest session ($0)' : '');
   pending.clear();
   byId('sign-in').hidden = true;
   byId('workspace').hidden = false;
@@ -689,6 +891,33 @@ for (const [id, path] of [['login', '/login'], ['register', '/orgs']]) {
     }
   });
 }
+
+byId('guest-start').addEventListener('click', async () => {
+  if (signingIn) return;
+  const control = byId('guest-start');
+  signingIn = true;
+  control.disabled = true;
+  status('Starting $0 guest session…');
+  try {
+    let data;
+    try {
+      ({data} = await post('/orgs/guest', {}));
+    } catch (error) {
+      if (error.httpStatus === 404 || error.httpStatus === 405) {
+        ({data} = await post('/orgs', {name: 'Guest Session'}));
+      } else {
+        throw error;
+      }
+    }
+    await openSession(data.token, {guest: true});
+    status('Instant Free Guest Session ($0) ready. Pick any Live Free endpoint to run.');
+  } catch (error) {
+    status(error.message, true);
+  } finally {
+    signingIn = false;
+    control.disabled = false;
+  }
+});
 
 byId('refresh').addEventListener('click', async () => {
   const control = byId('refresh');

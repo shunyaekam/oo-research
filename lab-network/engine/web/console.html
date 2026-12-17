@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
@@ -23,9 +23,14 @@
 </header>
 <main>
 <h1>Customer console</h1>
-<p class="lead">Run scientific endpoints, inspect evidence and request measurements from labs.</p>
+<p class="lead">One wallet, zero API keys. Start free ($0) on live frontier science archives, verify lab receipts, and request physical lab slots.</p>
 <noscript>Enable JavaScript to use the customer console.</noscript>
 <section id="sign-in" class="panel grid" aria-label="Account">
+<div id="guest-session" class="console-card">
+<h2>Start free ($0)</h2>
+<p class="muted">Zero API keys, no email needed. Run live $0 science archives, KiwiSDR antennas, and verifiable lab receipts in one click.</p>
+<button id="guest-start" class="primary" type="button">Instant Free Guest Session ($0)</button>
+</div>
 <form id="login">
 <h2>Sign in</h2>
 <label>Email<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
@@ -46,11 +51,11 @@
 <button id="refresh" type="button">Refresh account</button><button id="disconnect" type="button">Log out</button>
 </div></div>
 <nav class="actions console-nav" aria-label="Console sections">
-<a href="#workbench">Workbench</a><a href="#wallet">Wallet</a><a href="#fulfillment">Labs &amp; RFQs</a><a href="#agents">Agent setup</a><a href="#vault">Key vault</a>
+<a href="#workbench">Workbench</a><a href="#verify">Verify receipt</a><a href="#wallet">Wallet</a><a href="#fulfillment">Physical lab slots</a><a href="#agents">Agent setup</a><a href="#vault">Key vault</a>
 </nav>
 <section id="workbench" class="panel" aria-labelledby="workbench-title">
 <h2 id="workbench-title">Science workbench</h2>
-<p class="muted">Catalog badges describe provider access. Check the response for provenance, fixture data or validation-only results.</p>
+<p class="muted">Start free ($0) on live science archives or run metered hardware from one balance. Every call returns a verifiable lab receipt with provider job ID and raw untouched data.</p>
 <div class="console-workbench">
 <div>
 <form id="catalog">
@@ -75,12 +80,15 @@
 <p class="muted">BYOK providers may bill your own account.</p>
 <button class="primary" type="submit">Run endpoint</button>
 </form>
-<a id="endpoint-rfq" href="#fulfillment" hidden>Request a lab quote</a>
+<a id="endpoint-rfq" href="#fulfillment" hidden>Request Physical Lab Slot</a>
 </div>
 <p id="run-status" class="status" role="status"></p>
 <div id="call-result" hidden>
 <dl id="call-receipt" class="amounts"></dl>
-<details open><summary>Response JSON</summary><pre id="response-json"></pre></details>
+<div class="actions">
+<button id="verify-current" type="button">Verify this receipt</button>
+</div>
+<details open><summary>Raw response JSON</summary><pre id="response-json"></pre></details>
 <form id="review" hidden>
 <label>Was this result useful?<select name="usefulness"><option value="yes">Yes</option><option value="no">No</option></select></label>
 <label>Review note (optional)<input name="reason" maxlength="4096"></label>
@@ -90,6 +98,19 @@
 </div>
 </div>
 <details class="console-history"><summary>Recent calls and pending jobs</summary><div id="calls"></div></details>
+</section>
+<section id="verify" class="panel" aria-labelledby="verify-title">
+<h2 id="verify-title">Verify lab receipt</h2>
+<p class="muted">Paste any verifiable lab receipt JSON to check raw data integrity, claim scope, and negative controls — or run <code>toorus verify receipt.json</code>.</p>
+<form id="verify-form">
+<label>Receipt JSON<textarea class="code-input" name="receipt" rows="8" spellcheck="false" required placeholder='{"call_id": "...", "endpoint_id": "..."}'></textarea></label>
+<div class="actions">
+<button class="primary" type="submit">Verify receipt</button>
+<button id="verify-clear" type="button">Clear</button>
+</div>
+</form>
+<p id="verify-status" class="status" role="status"></p>
+<div id="verify-result" class="receipt" hidden></div>
 </section>
 <section id="wallet" class="panel" aria-labelledby="wallet-title">
 <h2 id="wallet-title">Wallet &amp; billing</h2>
@@ -112,7 +133,7 @@
 </div>
 </section>
 <section id="fulfillment" class="panel" aria-labelledby="fulfillment-title">
-<h2 id="fulfillment-title">Labs &amp; RFQs</h2>
+<h2 id="fulfillment-title">Physical lab slots &amp; RFQs</h2>
 <p class="muted">Search 4,323 bundled lab records, 44,344 NOAA stations and ROR, which reported 16,325 facilities. The offline ROR bundle includes 439 records.</p>
 <div class="grid">
 <div>
@@ -127,7 +148,7 @@
 <div id="facilities" class="console-results"></div>
 </div>
 <div class="console-card">
-<h3>Request a quote</h3>
+<h3>Request Physical Lab Slot</h3>
 <p class="muted">Send to verified Toorus supplier IDs or invite a lab by email. Select facility records to stage a request first.</p>
 <div id="facility-selection"></div>
 <form id="rfq">
@@ -140,7 +161,7 @@
 <label>Lab email (optional)<input name="lab_email" type="email" maxlength="254"></label>
 <div class="actions">
 <button id="stage-rfq" type="submit" value="stage" disabled>Stage RFQ</button>
-<button id="send-rfq" class="primary" type="submit" value="send">Send RFQ</button>
+<button id="send-rfq" class="primary" type="submit" value="send">Request Physical Lab Slot</button>
 </div>
 </form>
 <p id="rfq-status" class="status" role="status"></p>
@@ -149,7 +170,7 @@
 </div>
 <div class="grid console-history">
 <div><h3>RFQs &amp; supplier quotes</h3><div id="rfqs"></div></div>
-<div><h3>Orders &amp; evidence</h3><div id="orders"></div></div>
+<div><h3>Orders &amp; verifiable lab receipts</h3><div id="orders"></div></div>
 </div>
 </section>
 <div class="grid">
@@ -176,7 +197,7 @@
 </section>
 <section id="vault" class="panel" aria-labelledby="vault-title">
 <h2 id="vault-title">BYOK key vault</h2>
-<p class="muted">Provider credentials are encrypted at rest. Bind a saved key to an endpoint to use it in the runner.</p>
+<p class="muted">Optional: provider credentials are encrypted at rest. Bind a saved key to an endpoint to bill your own provider account.</p>
 <form id="secret">
 <label>Key name<input name="name" maxlength="128" required></label>
 <label>Type<select name="kind"><option value="bearer">Bearer</option><option value="oauth">OAuth</option><option value="env">Environment value</option><option value="secret_file">Secret file contents</option></select></label>

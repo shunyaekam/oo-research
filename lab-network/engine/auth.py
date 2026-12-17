@@ -83,6 +83,23 @@ class Auth:
                 )
             return self._issue(c, org, "human")
 
+    def guest(self, name="Guest Session"):
+        string(name, "name", 160)
+        with self.db.transaction() as c:
+            if (
+                c.execute("SELECT count(*) FROM orgs").fetchone()[0]
+                >= self.db.settings.self_serve_limit
+            ):
+                raise EngineError(429, "registration_limit")
+            org = uid("org")
+            c.execute("INSERT INTO orgs VALUES(?,?,?)", (org, name, now()))
+            c.execute(
+                "INSERT INTO users VALUES(?,?,?,?,?)",
+                (uid("user"), org, None, None, None),
+            )
+            issued = self._issue(c, org, "human")
+            return {**issued, "guest": True, "balance_micro": 0}
+
     def login(self, email, password):
         with self.db.read() as c:
             row = c.execute(

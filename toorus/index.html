@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https: http:; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Toorus 0.3.0 · Measurements for science agents</title>
-<meta name="description" content="Give your agent one link to find physical measurements, check a result and plan a new experiment within budget.">
-<meta property="og:title" content="Toorus · Give your agent real measurements">
-<meta property="og:description" content="Bring a question. Your agent returns the reading, the source and a check you can repeat.">
+<title>Toorus 0.3.0 · One wallet, zero API keys for physical reality</title>
+<meta name="description" content="One key for physical reality. Give your agent real measurements, labs, and verified evidence. Start free ($0, zero API keys) on live frontier science archives.">
+<meta property="og:title" content="Toorus · One wallet, zero API keys — give any AI agent hands in the physical world">
+<meta property="og:description" content="Start free ($0, zero API keys) on live frontier science archives, then escalate to robotic telescopes, satellites, cloud QPUs, and physical lab quotes from one balance.">
 <meta property="og:url" content="https://research.shunyaekam.com/toorus/">
-<link rel="alternate" type="text/plain" title="Agent instructions" href="start.txt">
+<link rel="alternate" type="text/plain" title="Agent instructions" href="llms.txt">
 <link rel="icon" href="../site/assets/oo-mark.png?v=torus">
 <link rel="stylesheet" href="../site/discoveries.css?v=white-view">
 <link rel="stylesheet" href="../site/flowly.css?v=edition3">
@@ -23,27 +23,29 @@
 <body class="storefront">
 <header class="lab-header">
 <a class="lab-mark" href="../" aria-label="oo research home"><img src="../site/assets/torus.png" width="42" height="42" alt=""></a>
-<nav aria-label="Toorus"><a href="coverage.html">Coverage</a><a href="pricing.html" data-store-page>Pricing</a></nav>
+<nav aria-label="Toorus"><a href="#skills">Skills</a><a href="coverage.html">Coverage</a><a href="pricing.html" data-store-page>Pricing</a></nav>
 </header>
 <main id="discoveries">
 <section class="result product-result" aria-labelledby="title">
 <div class="description">
-<p class="field">Toorus 0.3.0 · Research tools</p>
-<h1 id="title">One key for physical reality.</h1>
-<p class="claim">Give your agent real measurements, labs, and verified evidence.</p>
-<div class="paper-links"><a class="source" id="console-link" href="https://api.research.shunyaekam.com/console">Open Live Console →</a></div>
+<p class="field">Toorus 0.3.0 · One key for physical reality.</p>
+<h1 id="title">One wallet, zero API keys — give any AI agent hands in the physical world.</h1>
+<p class="claim">Start free ($0, zero API keys) on live frontier science archives — ESA Gaia, NASA MAST/WISE/TESS/Roman, MPC NEOCP, USGS 3DEP LiDAR, NCBI GEO, OpenAlex, CERN, PDBe, PubChem, NOAA, Starrydata, live KiwiSDR RF antennas, and IBM Quantum — then escalate to robotic telescopes, commercial satellites, cloud QPUs, and physical lab quotes from one balance. Give your agent real measurements, labs, and verified evidence.</p>
+<div class="paper-links"><a class="source" id="console-link" href="https://api.research.shunyaekam.com/console">Open Live Console ($0 Guest) →</a><a class="record" href="llms.txt">Read llms.txt</a></div>
 <div class="handoff">
+<p class="field">One-line agent setup</p>
+<code>set up toorus - https://research.shunyaekam.com/toorus/llms.txt</code>
 <div class="paper-links" role="tablist" aria-label="Connect your agent" id="connection-tabs" hidden>
 <button class="record" type="button" role="tab" id="tab-mcp" aria-controls="connection" aria-selected="false" tabindex="-1" data-tab="mcp">Claude / ChatGPT</button>
 <button class="record" type="button" role="tab" id="tab-install" aria-controls="connection" aria-selected="false" tabindex="-1" data-tab="install">Coding Agent</button>
 <button class="record" type="button" role="tab" id="tab-prompt" aria-controls="connection" aria-selected="true" data-tab="prompt">Prompt</button>
 </div>
 <div id="connection">
-<code id="instruction" tabindex="0">Read https://research.shunyaekam.com/toorus/start.txt and find real measurements for my question. Return the values and their sources.</code>
+<code id="instruction" tabindex="0">set up toorus - https://research.shunyaekam.com/toorus/llms.txt</code>
 <div class="paper-links"><button hidden class="source" type="button" id="copy">Copy instruction</button><a class="record" href="https://research.shunyaekam.com/toorus/start.txt" id="agent-link">Open agent instructions</a></div>
 <p id="copy-status" class="feedback" role="status"></p>
 </div></div>
-<p class="feedback" data-host-mode>Public directory. Use a hosted Toorus address to connect MCP, open a wallet or search the live catalog.</p>
+<p class="feedback" data-host-mode>Public directory. Use the live console for a $0 guest session, MCP setup, or verifiable lab receipts.</p>
 <nav class="paper-links" aria-label="Hosted portals" data-host-links hidden>
 <a class="record" data-api-path="/pay" hidden>Open wallet</a>
 <a class="record" data-api-path="/supplier" hidden>Supplier portal</a>
@@ -54,10 +56,17 @@
 <div class="reading-caption"><p class="field" id="summit-label">Summit · Infrared surface temperature</p><output id="temperature" for="time-index">−14.06 °C</output></div>
 <canvas hidden id="trace" width="720" height="300" role="img" aria-label="Surface temperature on June 8, 2015. The first reading was minus 14.06 degrees Celsius at 10 a.m. local time."></canvas>
 <div class="trace-controls" hidden><label for="time-index">Local time <output id="local-time" for="time-index">10:00</output></label><input aria-label="Choose a reading by local time" id="time-index" type="range" min="0" max="27" step="1" value="0"></div>
-<figcaption>June 8, 2015 <a class="record" href="experiments/data-networks/arctic-receipt.json">Check the 10:00 reading</a></figcaption>
+<figcaption>June 8, 2015 <a class="record" href="experiments/data-networks/arctic-receipt.json">Inspect verifiable lab receipt</a></figcaption>
 </figure>
 </section>
-<section class="content-page lower" aria-labelledby="findings">
+<section class="content-page lower" aria-labelledby="skills">
+<h2 id="skills">Copy-paste skills for any agent</h2>
+<p>Drop one skill into Claude Code, Codex, Antigravity, Cursor, or any research agent. Every run returns a <strong>verifiable lab receipt</strong> — provider job ID, raw untouched data file, and 1-command <code>toorus verify</code>.</p>
+<div class="catalog-links">
+<a href="skills/audit-paper/SKILL.md"><strong>audit-paper</strong><span>Audit any arXiv or DOI paper against primary raw datasets (OpenAlex, NCBI GEO, Gaia, MAST, Starrydata, PDBe), run null checks, and emit a replayable <code>toorus verify</code> receipt</span></a>
+<a href="skills/hunt-empirical/SKILL.md"><strong>hunt-empirical</strong><span>Point spare tokens at live $0 frontiers — MPC NEOCP astronomy, USGS 3DEP LiDAR archaeology, NCBI GEO/GTDB genomics, and materials/CERN archives — with mandatory automated falsification</span></a>
+<a href="skills/measure-live/SKILL.md"><strong>measure-live</strong><span>Close the physical loop: escalate from archived candidates to live KiwiSDR RF antennas, IBM/IonQ QPUs, robotic telescopes, satellites, and physical lab quotes from one balance</span></a>
+</div>
 <h2 id="findings">What did Toorus 0.3.0 find?</h2>
 <details>
 <summary>Quantum thermalization and 12-qubit entanglement</summary>
@@ -69,8 +78,8 @@
 <p>Across 990 DOIs, a square-root law forecast late capacity better than a linear law. A power law whose exponent was fitted using early cycles had the lowest median normalized forecast error.</p>
 <a href="../papers/battery-scaling/">Read the battery scaling working paper</a>
 </details>
-<h2 id="catalog">What can my agent search?</h2>
-<p>130 validated endpoints, including 32 routed <code>toorus.*</code> capabilities, span all six OECD research domains. Agents can search 3,548 re3data.org repositories, 4,323 bundled lab records, 44,344 NOAA stations, and ROR’s live facility directory, which reported 16,325 active facilities. Toorus bundles 439 ROR records for offline search.</p>
+<h2 id="catalog">What can my agent reach?</h2>
+<p>130+ validated endpoints across all six OECD research domains — starting free ($0, zero API keys) on live science archives, 3,548 re3data.org repositories, 4,323 bundled lab records, 44,344 NOAA stations, and ROR’s live facility directory (16,325 active facilities; 439 bundled offline).</p>
 <div class="catalog-links">
 <a href="labs.html?q=Jal+Jeevan+Mission"><strong>Physical testing labs</strong><span>2,883 drinking-water labs listed in India, with a test page for each</span></a>
 <a href="topics.html?kind=topics"><strong>Research datasets</strong><span>11,446,538 catalog records across 4,385 topics</span></a>
@@ -89,16 +98,16 @@
 <p class="feedback" id="catalog-status" role="status"></p>
 <ul id="catalog-results"></ul>
 </section>
-<h2 id="evidence">What does an answer look like?</h2>
-<p>These four questions went to the same agent. Open one to see the measured value and the original source.</p>
+<h2 id="evidence">What does a verifiable lab receipt look like?</h2>
+<p>Every reading returns the provider job ID, the raw untouched source data, and a 1-command <code>toorus verify</code> check. Open any example below to inspect the source.</p>
 <div id="receipts"><details><summary>Earthquake magnitude · 7.8 moment magnitude</summary><p>Was the reviewed Pazarcik earthquake magnitude above 7.5? Yes.</p><a href="https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&amp;eventid=us6000jllz">Open the source data</a></details>
 <details><summary>Boston Harbor water level · 3.667 m above MLLW</summary><p>Was the Boston Harbor hourly level above 3 m at 16:00 UTC on 12 January 2024? Yes.</p><a href="https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20240112&amp;end_date=20240112&amp;station=8443970&amp;product=hourly_height&amp;datum=MLLW&amp;time_zone=gmt&amp;units=metric&amp;format=csv">Open the source data</a></details>
 <details><summary>Exoplanet orbital period · 4.0552941 days</summary><p>Does the archive report an orbital period below four days for WASP-39 b? No.</p><a href="https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Cpl_orbper%2Cpl_orbpererr1%2Cpl_orbpererr2+from+pscomppars+where+pl_name%3D%27WASP-39+b%27&amp;format=csv">Open the source data</a></details>
-<details><summary>Adélie penguin mass · 3750 g</summary><p>Did the recorded mass of adult Adélie penguin N1A1 at Torgersen in study PAL0708 exceed 3500 g? Yes.</p><a href="https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins_raw.csv">Open the source data</a></details></div><a class="record" href="experiments/cross-field/receipts.json">Read the four evidence records</a>
+<details><summary>Adélie penguin mass · 3750 g</summary><p>Did the recorded mass of adult Adélie penguin N1A1 at Torgersen in study PAL0708 exceed 3500 g? Yes.</p><a href="https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins_raw.csv">Open the source data</a></details></div><a class="record" href="experiments/cross-field/receipts.json">Read the four verifiable lab receipts</a>
 <h2>How can I use it?</h2>
-<details><summary>Can I bring my own question?</summary><p>Yes. Give the link to the agent you already use, together with a question from a paper, a leaderboard or your own work. It can use a web link, a terminal command or MCP. <a href="start.txt">Open the agent instructions</a>.</p></details>
-<details><summary>Can my agent get a new measurement?</summary><p>It can read supported instruments and plan an experiment when archived data is insufficient. Physical samples require a supplier quote and confirmation. <a href="routes/experiment-verification.json">See the experiment routes</a>.</p></details>
-<details><summary>What does it cost?</summary><p>Public evidence and quote planning are free. For new lab work, your agent compares the supplier’s total price with your budget. A hosted wallet can pay for its connected services. <a href="pricing.html" data-store-page>See pricing and payment</a>.</p></details>
+<details><summary>Can I start free without API keys?</summary><p>Yes. Paste <code>set up toorus - https://research.shunyaekam.com/toorus/llms.txt</code> into your agent or open an Instant Free Guest Session ($0) in the live console. <a href="start.txt">Open the quick start</a>.</p></details>
+<details><summary>Can my agent run a live instrument or book a physical lab?</summary><p>Yes. Start with live $0 KiwiSDR antennas and IBM Quantum, then escalate to robotic telescopes, commercial satellites, cloud QPUs, or physical lab quotes from one balance. Physical orders always require a quote and explicit confirmation. <a href="routes/experiment-verification.json">See the experiment routes</a>.</p></details>
+<details><summary>What does it cost?</summary><p>Frontier science archives, live free instruments, verifiable lab receipts, and quote requests are $0. Metered hardware and physical lab orders bill from one shared balance within your cap. <a href="pricing.html" data-store-page>See pricing and payment</a>.</p></details>
 <div class="paper-links"><a class="record" href="coverage.html">Coverage by field</a><a class="record" href="data.html">Browse data sources</a><a class="record" href="labs.html?q=wet+lab">Browse wet labs</a></div>
 </section>
 </main>

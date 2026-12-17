@@ -18,6 +18,8 @@ COPY lab-network/registry/ /app/lab-network/registry/
 COPY lab-network/evidence/ /app/lab-network/evidence/
 COPY lab-network/*.py /app/lab-network/
 COPY toorus/install.sh toorus/start.txt toorus/llms.txt toorus/SKILL.md /app/toorus/
+COPY toorus/skills/ /app/toorus/skills/
+RUN chmod -R a+rX /app/lab-network /app/toorus
 
 # Set container-specific listening defaults.
 COPY <<'PY' /app/toorus_web.py

@@ -235,6 +235,7 @@ def invoke(function, *args, **kwargs):
 
 def build_default_adapters(data_dir=None) -> list[Adapter]:
     from .free_science import build_free_science
+    from .frontier_science import FrontierScienceAdapter
     from .global_instruments import GlobalInstrumentsAdapter
     from .labs_and_hardware import build_labs_and_hardware
     from .routed import build_routed
@@ -248,5 +249,6 @@ def build_default_adapters(data_dir=None) -> list[Adapter]:
         build_labs_and_hardware(data_dir),
         GlobalInstrumentsAdapter(data_dir),
         UniversalScienceAdapter(),
+        FrontierScienceAdapter(),
     ]
     return [*adapters, build_routed(adapters)]

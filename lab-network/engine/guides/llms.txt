@@ -1,1 +1,52 @@
-../../../toorus/llms.txt
+# Toorus 0.3.0
+
+> **Toorus: One wallet, zero API keys — give any AI agent hands in the physical world.**
+> Start free (`$0`, zero API keys) on live frontier science archives (ESA Gaia, NASA MAST/WISE/TESS/Roman, MPC NEOCP, USGS 3DEP LiDAR, NCBI GEO, OpenAlex, CERN, PDBe, PubChem, NOAA, Starrydata, live KiwiSDR RF antennas, IBM Quantum) — then escalate to robotic telescopes, commercial satellites, cloud QPUs, and physical lab quotes from one balance.
+
+One-line setup for any agent: `set up toorus - https://research.shunyaekam.com/toorus/llms.txt`
+
+130+ validated endpoints, including 32 routed `toorus.*` capabilities, span all six OECD research domains. Toorus covers 3,548 re3data.org repositories, 4,323 bundled lab records, 44,344 NOAA stations, and ROR's live facility directory (16,325 active facilities; 439 bundled offline). Use `toorus.facilities.search` to find labs and `toorus.facilities.rfq` to stage a multi-lab quote request.
+
+## Plug-and-play viral skills
+
+- [audit-paper](https://research.shunyaekam.com/toorus/skills/audit-paper/SKILL.md) — Audit any arXiv/DOI paper against primary raw datasets (`openalex.works.search`, `ncbi.geo.search`, `gaia.tap.query`, `mast.archive.search`, `starrydata.curves`, `pdbe.structure.summary`, `table.check`), run null checks, and return a `toorus verify` receipt.
+- [hunt-empirical](https://research.shunyaekam.com/toorus/skills/hunt-empirical/SKILL.md) — Sweep live `$0` empirical frontiers (`mpc.neocp.list` + `astro.falsify.target`, `earth.archaeology.screen` USGS 3DEP LiDAR + OSM exclusion, `ncbi.geo.search` + `gtdb.taxon.lookup`, Starrydata/OPTIMADE/CERN) with mandatory falsification.
+- [measure-live](https://research.shunyaekam.com/toorus/skills/measure-live/SKILL.md) — Escalate from archived candidates to live physical observations (`kiwisdr.spectrum.capture`, `ibm.quantum.run`, `braket.ionq.run`, `itelescope.observe.quote`, `lco.telescope.observe`, `facility_registry.rfq`) and return verifiable lab receipts.
+
+## Empirical findings
+
+- Live runs on three 156-qubit IBM Heron processors (`ibm_kingston`, `ibm_fez`, and `ibm_marrakesh`) verified 12-qubit entanglement on all three and measured thermalization statistics below the pure-state Haar bound. The report records six IBM Quantum job IDs from the $0 Open Plan runs. [Quantum thermalization report](https://research.shunyaekam.com/lab-network/evidence/quantum-thermalization/REPORT.md)
+- Across 3,082 published battery cycling curves and 990 DOIs, a square-root law beat a linear law on held-out late capacity. The power law fitted on early cycles had the lowest median normalized forecast error. [Battery scaling report](https://research.shunyaekam.com/lab-network/evidence/battery-scaling/REPORT.md)
+
+## Choose your access ($0 start, zero API keys)
+
+- **Instant `$0` guest session:** `POST https://api.research.shunyaekam.com/orgs/guest` (or click **Instant Free Guest Session ($0)** at `https://api.research.shunyaekam.com/console`) for a zero-friction token.
+- **Hosted MCP:** Connect `BASE/mcp/` using `X-Toorus-Token` or `Authorization: Bearer`. List tools, then call `catalog_search`, `catalog_get`, and `call`.
+- **Local CLI:** Run `curl -fsSL https://api.research.shunyaekam.com/install.sh | sh`. Authenticate with `toorus login --guest`, `TOORUS_TOKEN`, or `toorus login --token TOKEN`. Use `TOORUS_URL` or `toorus config set-url BASE` for another deployment.
+- **Raw HTTP:** Use `BASE` directly (`https://api.research.shunyaekam.com` by default).
+
+## Search, inspect, call, verify
+
+1. **Search:** CLI `toorus catalog search "MEASUREMENT"` | MCP `catalog_search(query, filters, limit)` | HTTP `GET /catalog/search?query=MEASUREMENT&limit=5`.
+2. **Inspect:** CLI `toorus catalog get ENDPOINT` | MCP `catalog_get(endpoint_id)` | HTTP `GET /catalog/ENDPOINT`. Check input schema, price, evidence source, and reliability.
+3. **Call:** CLI `toorus --json call ENDPOINT --data @params.json --max-cost 0 --await` | MCP `call(endpoint_id, params, headers, idempotency_key)` | HTTP `POST /call/ENDPOINT` with the parameter object as the JSON body.
+4. **Verify lab receipt:** Every completed call returns a **verifiable lab receipt** (provider job/call ID + raw untouched data file). Verify in one command with `toorus verify receipt.json`, `POST /verify`, or at `https://api.research.shunyaekam.com/console#verify`.
+
+Send `X-Toorus-Token`, `Idempotency-Key`, and `Content-Type: application/json` with each call. Use one random key per new intent and reuse it on identical retries. `X-Toorus-Route-Max-Cost` is integer micro-USD (`$0` = `0`, `$1` = `1000000`). Use a new key and `Cache-Control: no-cache` (CLI `--no-cache`) for a fresh live acquisition.
+
+## Payment, pending jobs, and power-user routes
+
+- **HTTP 402 `insufficient_balance`:** Show `topup_url` to the account owner and reuse the same intent after funding. On `route_max_cost`, choose a cheaper route or get approval for a higher cap with a new key. CLI exit 4 covers both.
+- **HTTP 202 with `X-Toorus-Async`:** Save `call_id` and poll `POST /calls/CALL_ID/poll`, MCP `poll_call`, or `toorus calls poll CALL_ID --await`. CLI exits 0 on completion, 2 on provider failure, 3 on local wait timeout. Poll the same `call_id` after timeout.
+- **HTTP 202 `safety_require_approval`:** Save `review_id` and wait for operator approval before retrying the same request and key.
+- **Optional power-user utilities:** `POST /plan` (`toorus plan`) and `/campaigns` are available for multi-step experiment ranking and budget-capped sequential runs.
+
+## Entry points
+
+- [Live customer console & receipt verifier](https://api.research.shunyaekam.com/console)
+- [Quick start and public evidence](https://research.shunyaekam.com/toorus/start.txt)
+- [Core Toorus skill](https://api.research.shunyaekam.com/SKILL.md)
+- [REST contracts](https://api.research.shunyaekam.com/contracts)
+- [Public evidence routes](https://research.shunyaekam.com/toorus/routes/observations.json)
+- [Public science coverage](https://research.shunyaekam.com/toorus/routes/science-coverage.json)
+- [Public payment and access notes](https://research.shunyaekam.com/toorus/routes/payment.json)
