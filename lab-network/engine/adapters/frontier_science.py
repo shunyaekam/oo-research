@@ -11,6 +11,8 @@ import math
 import re
 import statistics
 import struct
+import threading
+import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -42,6 +44,22 @@ ITELESCOPE_URL = "https://www.itelescope.net/"
 SIMBAD_TAP_URL = "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync"
 VIZIER_ASU_URL = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
 CHEMBL_ACTIVITY_URL = "https://www.ebi.ac.uk/chembl/api/data/activity.json"
+UPSTREAM_MIRRORS: dict[str, tuple[str, ...]] = {
+    SIMBAD_TAP_URL: (
+        SIMBAD_TAP_URL,
+        SIMBAD_TAP_URL,
+        SIMBAD_TAP_URL,
+    ),
+    VIZIER_ASU_URL: (
+        VIZIER_ASU_URL,
+        VIZIER_ASU_URL,
+    ),
+    OSM_OVERPASS_URL: (
+        OSM_OVERPASS_URL,
+        "https://overpass.kumi.systems/api/interpreter",
+    ),
+}
+RETRYABLE_STATUS_CODES = frozenset({429, 502, 503, 504})
 FITS_ALLOWED_HOSTS = frozenset(
     {
         "archive.lco.global",
@@ -385,6 +403,8 @@ class FrontierScienceAdapter(ProviderAdapter):
         self.http_client = http_client
         self.fetcher = fetcher
         self.timeout = timeout
+        self._pool_lock = threading.Lock()
+        self._shared_client: httpx.Client | None = None
 
         operations = [
             (
@@ -840,8 +860,19 @@ class FrontierScienceAdapter(ProviderAdapter):
             timeout=self.timeout,
             trust_env=False,
             follow_redirects=True,
+            limits=httpx.Limits(
+                max_connections=64,
+                max_keepalive_connections=32,
+                keepalive_expiry=60.0,
+            ),
             headers={"Accept": "application/json", "User-Agent": USER_AGENT},
         )
+
+    def _get_pooled_client(self) -> httpx.Client:
+        with self._pool_lock:
+            if self._shared_client is None or self._shared_client.is_closed:
+                self._shared_client = self._build_client()
+            return self._shared_client
 
     def _request_raw(
         self,
@@ -874,12 +905,46 @@ class FrontierScienceAdapter(ProviderAdapter):
             response.raise_for_status()
             return response.content, response.text
 
-        with self._build_client() as client:
-            response = client.request(
-                method, url, params=params, data=data, headers=merged_headers
-            )
-            response.raise_for_status()
-            return response.content, response.text
+        if self.transport is not None:
+            with self._build_client() as client:
+                response = client.request(
+                    method, url, params=params, data=data, headers=merged_headers
+                )
+                response.raise_for_status()
+                return response.content, response.text
+
+        client = self._get_pooled_client()
+        candidates = UPSTREAM_MIRRORS.get(url, (url,))
+        attempts: list[str] = list(candidates)
+        if len(attempts) == 1:
+            attempts.append(url)
+        last_error: Exception | None = None
+        for idx, target_url in enumerate(attempts):
+            try:
+                response = client.request(
+                    method,
+                    target_url,
+                    params=params,
+                    data=data,
+                    headers=merged_headers,
+                )
+                if (
+                    response.status_code in RETRYABLE_STATUS_CODES
+                    and idx + 1 < len(attempts)
+                ):
+                    time.sleep(0.25 * (idx + 1))
+                    continue
+                response.raise_for_status()
+                return response.content, response.text
+            except httpx.RequestError as exc:
+                last_error = exc
+                if idx + 1 < len(attempts):
+                    time.sleep(0.25 * (idx + 1))
+                    continue
+                raise
+        if last_error is not None:
+            raise last_error
+        raise httpx.ConnectError("All upstream mirrors failed.")
 
     def _request_json(
         self,
@@ -1743,6 +1808,10 @@ class FrontierScienceAdapter(ProviderAdapter):
         self, params: dict[str, Any], _context: ExecutionContext
     ) -> AdapterResult:
         limit = int(params.get("limit", 10))
+        oa_select = (
+            "id,doi,display_name,title,publication_year,cited_by_count,"
+            "best_oa_location,open_access,is_retracted,datasets"
+        )
         if "doi" in params:
             clean_doi = re.sub(
                 r"^https?://(?:dx\.)?doi\.org/",
@@ -1753,9 +1822,14 @@ class FrontierScienceAdapter(ProviderAdapter):
             query_params = {
                 "filter": f"doi:https://doi.org/{clean_doi}",
                 "per-page": limit,
+                "select": oa_select,
             }
         else:
-            query_params = {"search": params["query"], "per-page": limit}
+            query_params = {
+                "search": params["query"],
+                "per-page": limit,
+                "select": oa_select,
+            }
 
         raw = self._request_json("GET", OPENALEX_WORKS_URL, params=query_params)
         if isinstance(raw, dict) and "results" in raw:

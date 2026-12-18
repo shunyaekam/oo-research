@@ -7,7 +7,10 @@ exception: Toorus retains the hold and external reference for reconciliation.
 
 import hmac
 import json
+import math
 import re
+import sqlite3
+import threading
 import time
 from dataclasses import dataclass, field, replace
 from typing import Any, Protocol
@@ -58,6 +61,416 @@ class CallResponse:
     status: int
     headers: dict
     raw_body: bytes | None = field(default=None, repr=False)
+
+
+SYNONYM_GROUPS: tuple[tuple[str, ...], ...] = (
+    # Astronomy
+    ("gaia", "astrometry", "parallax", "ruwe", "star", "stellar", "magnitude"),
+    ("simbad", "cds", "canonical", "spectral", "redshift", "identifier", "resolve"),
+    ("vizier", "catalog", "catalogue", "votable", "cone", "survey"),
+    (
+        "fits",
+        "centroid",
+        "snr",
+        "rms",
+        "background",
+        "header",
+        "reduce",
+        "reduction",
+    ),
+    (
+        "mast",
+        "tess",
+        "jwst",
+        "hst",
+        "hubble",
+        "kepler",
+        "roman",
+        "archive",
+        "lightcurve",
+    ),
+    (
+        "wise",
+        "allwise",
+        "irsa",
+        "infrared",
+        "midir",
+        "excess",
+        "dyson",
+        "w1",
+        "w4",
+    ),
+    (
+        "asteroid",
+        "neo",
+        "neocp",
+        "mpc",
+        "unconfirmed",
+        "minor",
+        "planet",
+        "comet",
+    ),
+    ("ephemeris", "horizons", "orbit", "asteroid", "comet", "solar"),
+    (
+        "telescope",
+        "lco",
+        "itelescope",
+        "skynet",
+        "microobservatory",
+        "telescopelive",
+        "observe",
+        "exposure",
+        "observatory",
+        "robotic",
+    ),
+    ("exoplanet", "transit", "kepler", "tess"),
+    ("neutron", "pulsar", "blackhole", "compact", "transient", "supernova"),
+    ("falsify", "falsification", "contaminant", "spike", "anomaly", "candidate"),
+    # Quantum
+    (
+        "quantum",
+        "qpu",
+        "qubit",
+        "circuit",
+        "gate",
+        "openqasm",
+        "cqasm",
+        "bell",
+        "entanglement",
+        "sampler",
+    ),
+    (
+        "superconducting",
+        "ibm",
+        "heron",
+        "iqm",
+        "garnet",
+        "rigetti",
+        "cepheus",
+        "transmon",
+    ),
+    ("ion", "ionq", "forte", "aqt", "ibex", "quantinuum"),
+    ("neutral", "quera", "aquila", "rydberg"),
+    ("anneal", "annealer", "ising", "qubo", "dwave", "leap"),
+    ("photonic", "photon", "quandela", "perceval", "xanadu"),
+    # Bio / Chem
+    (
+        "ncbi",
+        "geo",
+        "sra",
+        "rna",
+        "rnaseq",
+        "gene",
+        "genomics",
+        "expression",
+        "transcriptome",
+        "tissue",
+        "gse",
+        "gsm",
+        "gpl",
+    ),
+    (
+        "chembl",
+        "ic50",
+        "ki",
+        "kd",
+        "ec50",
+        "potency",
+        "assay",
+        "bioassay",
+        "pharmacology",
+        "drug",
+        "inhibitor",
+    ),
+    (
+        "pubchem",
+        "molecule",
+        "molecular",
+        "compound",
+        "chemical",
+        "formula",
+        "mass",
+        "smiles",
+        "enamine",
+        "chemspace",
+    ),
+    ("protein", "pdb", "pdbe", "structure", "assembly"),
+    (
+        "taxonomy",
+        "gtdb",
+        "microbe",
+        "microbial",
+        "prokaryotic",
+        "bacteria",
+        "archaeal",
+        "genome",
+        "novelty",
+        "deduplication",
+    ),
+    (
+        "wetlab",
+        "bioreactor",
+        "protocol",
+        "absorbance",
+        "opentrons",
+        "strateos",
+        "arctoris",
+        "ecl",
+        "litmus",
+        "plate",
+    ),
+    (
+        "dna",
+        "oligo",
+        "synthesis",
+        "synthesize",
+        "twist",
+        "idt",
+        "sequencing",
+        "nanopore",
+        "plasmidsaurus",
+    ),
+    ("clinical", "trial", "study", "recruitment", "patient"),
+    # Earth / Archaeology
+    (
+        "usgs",
+        "lidar",
+        "3dep",
+        "dem",
+        "elevation",
+        "terrain",
+        "pointcloud",
+        "topography",
+    ),
+    (
+        "osm",
+        "overpass",
+        "openstreetmap",
+        "exclusion",
+        "building",
+        "road",
+        "modern",
+        "quarry",
+        "farm",
+    ),
+    (
+        "archaeology",
+        "archaeological",
+        "site",
+        "ruin",
+        "mound",
+        "earthwork",
+        "geoglyph",
+    ),
+    (
+        "satellite",
+        "imagery",
+        "landsat",
+        "skywatch",
+        "skyfi",
+        "up42",
+        "planet",
+        "skysat",
+        "umbra",
+        "sar",
+        "radar",
+    ),
+    (
+        "weather",
+        "noaa",
+        "ghcn",
+        "climate",
+        "station",
+        "temperature",
+        "rainfall",
+    ),
+    ("tide", "coops", "water", "coastal", "sea", "level"),
+    ("ocean", "marine", "wave", "current", "openmeteo"),
+    ("seismic", "earthquake", "fdsn", "miniseed", "geophysics", "tremor"),
+    # Literature / Materials / Metrology / Facilities
+    (
+        "openalex",
+        "doi",
+        "paper",
+        "scholarly",
+        "literature",
+        "publication",
+        "citation",
+        "preprint",
+        "retraction",
+    ),
+    (
+        "zenodo",
+        "figshare",
+        "dataverse",
+        "dataone",
+        "repository",
+        "re3data",
+        "dataset",
+        "manifest",
+        "checksum",
+    ),
+    (
+        "nist",
+        "asd",
+        "spectrum",
+        "spectra",
+        "spectroscopy",
+        "wavelength",
+        "emission",
+        "absorption",
+        "line",
+        "spike",
+    ),
+    (
+        "battery",
+        "electrolyte",
+        "electrochemistry",
+        "starrydata",
+        "thermoelectric",
+        "curve",
+        "material",
+        "materials",
+    ),
+    (
+        "xrd",
+        "xrf",
+        "diffraction",
+        "htem",
+        "optimade",
+        "crystal",
+        "thinfilm",
+        "powder",
+        "beamline",
+        "synchrotron",
+        "aps",
+        "diamond",
+        "measurlabs",
+    ),
+    (
+        "facility",
+        "facilities",
+        "ror",
+        "lab",
+        "laboratory",
+        "supplier",
+        "rfq",
+        "directory",
+        "corefacility",
+        "ilab",
+        "testxchange",
+    ),
+    ("particle", "cern", "collider", "hep"),
+    ("clock", "metrology", "ptb", "time", "frequency"),
+    ("radio", "satnogs", "kiwisdr", "waterfall", "receiver", "rf"),
+)
+
+_SYNONYM_MAP: dict[str, set[str]] = {}
+for _group in SYNONYM_GROUPS:
+    _norm = {w.lower() for w in _group}
+    for _word in _norm:
+        _SYNONYM_MAP.setdefault(_word, set()).update(_norm)
+
+_STOPWORDS = frozenset(
+    {
+        "a",
+        "an",
+        "and",
+        "are",
+        "at",
+        "by",
+        "check",
+        "find",
+        "for",
+        "from",
+        "get",
+        "in",
+        "is",
+        "list",
+        "me",
+        "my",
+        "of",
+        "on",
+        "or",
+        "real",
+        "run",
+        "search",
+        "show",
+        "the",
+        "to",
+        "using",
+        "with",
+    }
+)
+
+_TOKEN_RE = re.compile(r"[^\W_]+")
+
+
+def _tokenize(text: str) -> list[str]:
+    return _TOKEN_RE.findall(text.lower())
+
+
+def _simple_stem(token: str) -> str:
+    """Lightweight suffix normalizer used for direct-hit checks and non-FTS5 fallback."""
+    if len(token) <= 3:
+        return token
+    for suffix in ("ation", "ing", "ies", "ied", "ment", "ness", "ers", "ed", "es", "s"):
+        if token.endswith(suffix) and len(token) - len(suffix) >= 3:
+            base = token[: -len(suffix)]
+            if suffix in ("ies", "ied"):
+                return base + "y"
+            return base
+    return token
+
+
+def _metadata_text(value: Any) -> str:
+    if isinstance(value, dict):
+        return " ".join(f"{k} {_metadata_text(v)}" for k, v in value.items())
+    if isinstance(value, (list, tuple)):
+        return " ".join(_metadata_text(v) for v in value)
+    if isinstance(value, bool) or value is None:
+        return ""
+    return str(value)
+
+
+def _entry_fields(entry: dict) -> tuple[str, str, str, str, str]:
+    eid = entry["id"]
+    provider = entry["provider"]
+    capability = entry["capability"]
+    description = " ".join(
+        part
+        for part in (
+            str(entry.get("title", "")),
+            str(entry.get("description", "")),
+            _metadata_text(entry.get("metadata", {})),
+        )
+        if part
+    )
+    # Expand synonyms from the core semantic fields (avoid bloating from metadata keys).
+    core_text = " ".join(
+        (
+            eid,
+            provider,
+            capability,
+            str(entry.get("title", "")),
+            str(entry.get("description", "")),
+        )
+    )
+    core_tokens = set(_tokenize(core_text))
+    core_stems = {_simple_stem(t) for t in core_tokens}
+    extra: set[str] = set()
+    for token in core_tokens:
+        group = _SYNONYM_MAP.get(token)
+        if group:
+            extra.update(group)
+    # Also expand when a stemmed entry token matches a synonym key.
+    for stem in core_stems:
+        group = _SYNONYM_MAP.get(stem)
+        if group:
+            extra.update(group)
+    # Keep only genuinely new synonym tokens to preserve BM25 precision.
+    synonyms = " ".join(sorted(extra - core_tokens))
+    return eid, provider, capability, description, synonyms
 
 
 class CatalogRegistry:
@@ -112,6 +525,111 @@ class CatalogRegistry:
                             int(e["enabled"]),
                         ),
                     )
+        self._fts_lock = threading.Lock()
+        self._fts_conn = None
+        self._fts_available = False
+        self._search_docs: dict[str, tuple[set[str], set[str], set[str], set[str]]] = {}
+        self._idf: dict[str, float] = {}
+        self._build_search_index()
+
+    def _build_search_index(self):
+        """Build an in-memory SQLite FTS5 BM25 index (with graceful fallback)."""
+        rows = []
+        df: dict[str, int] = {}
+        self._search_docs = {}
+        for eid, entry in self.entries.items():
+            fields = _entry_fields(entry)
+            rows.append(fields)
+            direct_tokens = set(_tokenize(" ".join(fields[:4])))
+            syn_tokens = set(_tokenize(fields[4]))
+            direct_stems = {_simple_stem(t) for t in direct_tokens}
+            syn_stems = {_simple_stem(t) for t in syn_tokens}
+            self._search_docs[eid] = (direct_tokens, syn_tokens, direct_stems, syn_stems)
+            for stem in direct_stems | syn_stems:
+                df[stem] = df.get(stem, 0) + 1
+        n_docs = max(len(self.entries), 1)
+        self._idf = {
+            stem: math.log((n_docs - count + 0.5) / (count + 0.5) + 1.0)
+            for stem, count in df.items()
+        }
+        try:
+            conn = sqlite3.connect(":memory:", check_same_thread=False)
+            conn.execute(
+                "CREATE VIRTUAL TABLE catalog_fts USING fts5("
+                "id, provider, capability, description, synonyms, "
+                "tokenize='porter unicode61')"
+            )
+            conn.executemany(
+                "INSERT INTO catalog_fts(id, provider, capability, description, synonyms) "
+                "VALUES(?,?,?,?,?)",
+                rows,
+            )
+            self._fts_conn = conn
+            self._fts_available = True
+        except sqlite3.OperationalError:
+            self._fts_conn = None
+            self._fts_available = False
+
+    def _fts_match(self, terms: list[str]) -> dict[str, float]:
+        if not self._fts_available or self._fts_conn is None or not terms:
+            return {}
+        fts_query = " OR ".join(f'"{t}"' for t in terms)
+        with self._fts_lock:
+            rows = self._fts_conn.execute(
+                "SELECT id, bm25(catalog_fts, 3.0, 2.0, 2.5, 1.5, 0.8) AS score "
+                "FROM catalog_fts WHERE catalog_fts MATCH ?",
+                (fts_query,),
+            ).fetchall()
+        return {eid: max(0.0, -float(score)) for eid, score in rows}
+
+    def _doc_tokens(self, eid: str, entry: dict):
+        doc = self._search_docs.get(eid)
+        if doc is not None:
+            return doc
+        fields = _entry_fields(entry)
+        direct_tokens = set(_tokenize(" ".join(fields[:4])))
+        syn_tokens = set(_tokenize(fields[4]))
+        return (
+            direct_tokens,
+            syn_tokens,
+            {_simple_stem(t) for t in direct_tokens},
+            {_simple_stem(t) for t in syn_tokens},
+        )
+
+    def _fallback_score(self, doc, terms: list[str]) -> float:
+        direct_tokens, syn_tokens, direct_stems, syn_stems = doc
+        score = 0.0
+        for term in terms:
+            stem = _simple_stem(term)
+            idf = self._idf.get(stem, 1.5)
+            if term in direct_tokens or stem in direct_stems:
+                score += 2.0 * idf
+            elif term in syn_tokens or stem in syn_stems:
+                score += 0.8 * idf
+        return score
+
+    def _stats_map(self, eids):
+        unique = list(dict.fromkeys(eids))
+        if not unique:
+            return {}
+        placeholders = ",".join("?" for _ in unique)
+        with self.db.read() as c:
+            rows = c.execute(
+                f"SELECT * FROM catalog_stats WHERE id IN ({placeholders})",
+                unique,
+            ).fetchall()
+        out = {}
+        for row in rows:
+            n = row["calls_total"]
+            out[row["id"]] = {
+                "works_pct": 100 * row["calls_ok"] / n if n else None,
+                "sample_size": n,
+                "median_ms": row["median_ms"],
+                "last_ok": row["last_ok_unix"],
+                "total_votes": row["total_votes"],
+                "useful_votes": row["useful_votes"],
+            }
+        return out
 
     def _entry(self, eid):
         if eid not in self.entries:
@@ -183,58 +701,132 @@ class CatalogRegistry:
         filters = filters or {}
         if set(filters) - {"kind", "mode", "provider", "capability"}:
             raise EngineError(422, "invalid_filter")
-        words = set(re.findall(r"\w+", query.lower()))
-        results = []
+        q_norm = query.strip().lower()
+        raw_terms = list(dict.fromkeys(_tokenize(q_norm)))
+        content_terms = [t for t in raw_terms if t not in _STOPWORDS] or raw_terms
+        content_stems = [_simple_stem(t) for t in content_terms]
         entries = self._visible(org_id)
-        for e in entries.values():
-            if any(e[k] != v for k, v in filters.items()):
-                continue
-            fields = " ".join(
-                str(e.get(k, ""))
-                for k in (
-                    "id",
-                    "provider",
-                    "capability",
-                    "description",
-                    "title",
-                    "metadata",
+        filtered = {
+            eid: e
+            for eid, e in entries.items()
+            if all(e[k] == v for k, v in filters.items())
+        }
+
+        if not content_terms:
+            matched_scores: dict[str, float] = {eid: 0.0 for eid in filtered}
+            max_bm25 = 0.0
+        else:
+            if self._fts_available:
+                raw_scores = self._fts_match(content_terms)
+                matched_scores = {
+                    eid: score for eid, score in raw_scores.items() if eid in filtered
+                }
+                # Score org-scoped dynamic entries (e.g. BYOK aliases) not in static FTS5 table.
+                for eid, e in filtered.items():
+                    if eid not in self._search_docs:
+                        score = self._fallback_score(
+                            self._doc_tokens(eid, e), content_terms
+                        )
+                        if score > 0:
+                            matched_scores[eid] = score
+            else:
+                matched_scores = {}
+                for eid, e in filtered.items():
+                    score = self._fallback_score(
+                        self._doc_tokens(eid, e), content_terms
+                    )
+                    if score > 0:
+                        matched_scores[eid] = score
+            # Guarantee exact ID / capability matches are always included.
+            for eid, e in filtered.items():
+                if q_norm and q_norm in {eid.lower(), e["capability"].lower()}:
+                    matched_scores.setdefault(eid, 1.0)
+            max_bm25 = max(matched_scores.values(), default=0.0)
+
+        target_ids = [
+            filtered[eid].get("target_endpoint_id", eid) for eid in matched_scores
+        ]
+        stats_map = self._stats_map(target_ids)
+        default_stats = {
+            "works_pct": None,
+            "sample_size": 0,
+            "median_ms": None,
+            "last_ok": None,
+            "total_votes": 0,
+            "useful_votes": 0,
+        }
+
+        results = []
+        n_terms = len(content_terms)
+        verdict_order = {"strong": 0, "keyword": 1, "closest": 2}
+        for eid, raw_bm25 in matched_scores.items():
+            e = filtered[eid]
+            eid_lower = eid.lower()
+            cap_lower = e["capability"].lower()
+            if not content_terms:
+                exact_boost = 0.0
+                direct_hits = 0
+                verdict = "keyword"
+            else:
+                doc_direct, doc_syn, doc_direct_stems, doc_syn_stems = self._doc_tokens(
+                    eid, e
                 )
-            ).lower()
-            hits = sum(word in fields for word in words)
-            if words and not hits:
-                continue
-            verdict = (
-                "keyword"
-                if not words
-                else "strong"
-                if query.lower() in {e["id"].lower(), e["capability"].lower()}
-                else "keyword"
-                if hits == len(words)
-                else "closest"
-            )
-            results.append(
-                (
-                    {"strong": 0, "keyword": 1, "closest": 2}[verdict],
-                    -hits,
-                    e["price_micro"],
-                    e["id"],
-                    verdict,
+                direct_hits = sum(
+                    1
+                    for term, stem in zip(content_terms, content_stems)
+                    if term in doc_direct or stem in doc_direct_stems
                 )
+                any_hits = sum(
+                    1
+                    for term, stem in zip(content_terms, content_stems)
+                    if term in doc_direct
+                    or stem in doc_direct_stems
+                    or term in doc_syn
+                    or stem in doc_syn_stems
+                )
+                if q_norm == eid_lower:
+                    exact_boost = 10.0
+                    verdict = "strong"
+                elif q_norm == cap_lower:
+                    exact_boost = 6.0
+                    verdict = "strong"
+                elif any_hits == n_terms:
+                    exact_boost = 0.0
+                    verdict = "keyword"
+                else:
+                    exact_boost = 0.0
+                    verdict = "closest"
+
+            bm25_norm = raw_bm25 / max_bm25 if max_bm25 > 0 else 0.0
+            direct_cov = direct_hits / n_terms if n_terms else 0.0
+            st = stats_map.get(e.get("target_endpoint_id", eid), default_stats)
+            rel_score = (
+                st["works_pct"] / 100.0
+                if st["sample_size"] > 0 and st["works_pct"] is not None
+                else 0.5
             )
+            price_pref = 1.0 / (1.0 + math.log10(1 + max(0, e["price_micro"])))
+            total_score = (
+                exact_boost
+                + 3.0 * bm25_norm
+                + 1.5 * direct_cov
+                + 0.35 * rel_score
+                + 0.10 * price_pref
+            )
+            results.append((verdict_order[verdict], -total_score, eid, verdict, st))
+
         start = 0 if offset is None else integer(offset, "offset")
         stop = start + integer(limit, "limit", 1, 100)
         rows = sorted(results)[start:stop]
         options = []
-        for _, _, _, eid, _ in rows:
-            entry = entries[eid]
+        for _, _, eid, _, st in rows:
+            entry = filtered[eid]
             option = {
                 k: entry[k]
                 for k in ("id", "capability", "kind", "mode", "provider", "price_micro")
             }
-            options.append(
-                {**option, **self._stats(entry.get("target_endpoint_id", eid))}
-            )
-        response = {"verdict": rows[0][-1] if rows else "none", "options": options}
+            options.append({**option, **st})
+        response = {"verdict": rows[0][3] if rows else "none", "options": options}
         if offset is not None:
             response["total_matches"] = len(results)
             response["next_offset"] = stop if stop < len(results) else None

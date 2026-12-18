@@ -1,4 +1,7 @@
-# SciAct-Bench Live Leaderboard (5D Pareto Evaluation)
+# SciAct-Bench v1.0 Wire-Level Harness Log (Internal — Do Not Publish As Agent Leaderboard)
+
+> [!WARNING]
+> **Status: Internal Wire-Level Diagnostic Only.** Per [REALITY_AUDIT.md](REALITY_AUDIT.md), this v1.0 run measures HTTP wire bytes and static schema sizes without executing a real LLM agent loop, and contains baseline framing flaws (`F_zero` penalties on keyless APIs and catalog-tag `R_phys`). Do **not** publish the composite score externally; use it strictly as an internal latency/schema regression check while we build **SciAct-Eval v2** (real frontier LLM A/B/C head-to-head against Plain Bash and Harvard ToolUniverse).
 
 - **Generated (UTC):** `2026-12-18T18:33:12.652683+00:00`
 - **Live TOORUS target:** `https://judy-beverages-hunt-tvs.trycloudflare.com` (health HTTP `200`, version `0.3.0`)

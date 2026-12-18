@@ -44,6 +44,7 @@ PLATFORM_COMMANDS = frozenset(
         "review",
         "feedback",
         "verify",
+        "bundle",
         "serve",
         "mcp",
     ]
@@ -263,6 +264,26 @@ def _parser():
         "--offline",
         action="store_true",
         help="Verify canonical integrity locally without contacting the server",
+    )
+    bundle_cmd = commands.add_parser(
+        "bundle", help="Export or verify a standalone reproducibility bundle"
+    )
+    bundle_cmd.add_argument("source", metavar="RECEIPT_JSON|BUNDLE_DIR")
+    bundle_cmd.add_argument(
+        "--out",
+        dest="out_dir",
+        metavar="DIR",
+        help="Output directory for the exported reproducibility bundle",
+    )
+    bundle_cmd.add_argument(
+        "--verify",
+        action="store_true",
+        help="Verify an existing reproducibility bundle directory",
+    )
+    bundle_cmd.add_argument(
+        "--allow-unverified",
+        action="store_true",
+        help="Export a bundle even if receipt verification fails",
     )
     commands.add_parser("logout")
     _add_route(commands, "whoami", "GET", "/orgs/me")
@@ -1001,6 +1022,56 @@ def _verify(client, args, token):
     return 0 if payload.get("verified") else 2
 
 
+def _bundle(args):
+    from .bundle import export_bundle, verify_bundle
+
+    source = args.source
+    if args.verify:
+        result = verify_bundle(source)
+        _display(result, args.machine)
+        return 0 if result.get("verified") else 1
+
+    if source == "@-" or source == "-":
+        raw = sys.stdin.read()
+        default_out = Path("toorus-bundle")
+    elif source.startswith("@"):
+        src_path = Path(source[1:])
+        raw = src_path.read_text(encoding="utf-8")
+        default_out = src_path.parent / f"{src_path.stem}-bundle"
+    elif Path(source).is_file():
+        src_path = Path(source)
+        raw = src_path.read_text(encoding="utf-8")
+        default_out = src_path.parent / f"{src_path.stem}-bundle"
+    else:
+        raw = source
+        default_out = Path("toorus-bundle")
+
+    payload = json.loads(raw)
+    if not isinstance(payload, dict):
+        raise TypeError("receipt must be a JSON object")
+
+    raw_payload = None
+    if (
+        isinstance(payload.get("empirical_receipt"), dict)
+        and "schema_version" not in payload
+    ):
+        receipt = payload["empirical_receipt"]
+        raw_payload = payload
+    else:
+        receipt = payload
+
+    out_dir = Path(args.out_dir) if args.out_dir else default_out
+    result = export_bundle(
+        receipt,
+        out_dir,
+        raw_payload=raw_payload,
+        base_url=os.getenv("TOORUS_URL", ""),
+        allow_unverified=args.allow_unverified,
+    )
+    _display(result, args.machine)
+    return 0
+
+
 def _mcp():
     if __package__ == "toorus.engine":
         from ..launcher import _path
@@ -1029,6 +1100,8 @@ def main(argv=None, client_factory=None) -> int:
         if args.command == "mcp":
             _mcp()
             return 0
+        if args.command == "bundle":
+            return _bundle(args)
         config = _Config(_config_path())
         if args.command == "config":
             if args.subcommand == "set-url":
