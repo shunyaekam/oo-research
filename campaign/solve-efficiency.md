@@ -1,6 +1,6 @@
 # Worker solve efficiency
 
-Compared 24,354 method-run receipts. Worker revisions are classified by Git ancestry.
+Compared 24,365 method-run receipts. Worker revisions are classified by Git ancestry.
 [Daily serial began at `71dfc852`](https://github.com/shunyaekam/oo-research/commit/71dfc852a5dd8a6e3bf800037ba2ef46e7e0291d). [Daily parallel began at `965c4aa1`](https://github.com/shunyaekam/oo-research/commit/965c4aa18053a69ad981cf367a287d0f14488384).
 Hourly covers ancestors of the serial change. Daily serial runs descend from the serial change and predate the parallel change in ancestry. Daily parallel runs descend from the parallel change. Each change itself belongs to its new cohort.
 — indicates unavailable, unattributed, or insufficient observations. An empty cohort has zero recorded runs.
@@ -65,12 +65,12 @@ The phase follows the recorded stage, with method-specific labels for intake, ex
 | Daily serial | intake | 3 | completed 1, failed 2 | 141.6 (3/3) | 1/3 | 1/1 |
 | Daily serial | search | 43 | completed 43 | 135.2 (43/43) | 0/0 | 0/0 |
 | Daily serial | solve | 1 | completed 1 | 390.5 (1/1) | 1/1 | 1/1 |
-| Daily parallel | All phases | 18,617 | completed 17,137, failed 1,470, timeout 10 | 67,665.0 (18617/18617) | 374/379 | 238/374 |
+| Daily parallel | All phases | 18,628 | completed 17,147, failed 1,471, timeout 10 | 67,669.5 (18628/18628) | 374/379 | 238/374 |
 | Daily parallel | exploratory notebook | 2 | completed 2 | 382.6 (2/2) | 2/2 | 2/2 |
 | Daily parallel | independent review | 12 | completed 10, failed 2 | 1,456.9 (12/12) | 12/12 | 10/12 |
 | Daily parallel | intake | 361 | completed 224, failed 136, timeout 1 | 24,908.9 (361/361) | 357/361 | 224/357 |
 | Daily parallel | method evaluation | 3 | completed 1, failed 2 | 111.1 (3/3) | 2/3 | 1/2 |
-| Daily parallel | search | 18,238 | completed 16,899, failed 1,330, timeout 9 | 40,607.4 (18238/18238) | 0/0 | 0/0 |
+| Daily parallel | search | 18,249 | completed 16,909, failed 1,331, timeout 9 | 40,612.0 (18249/18249) | 0/0 | 0/0 |
 | Daily parallel | solve | 1 | completed 1 | 198.0 (1/1) | 1/1 | 1/1 |
 | Unclassified | All phases | 0 | — | — (0/0) | 0/0 | 0/0 |
 
