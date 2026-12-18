@@ -1,0 +1,840 @@
+{
+  "benchmark": "sciact_bench",
+  "version": "1.0.0",
+  "generated_at_utc": "2026-12-18T18:33:12.652683+00:00",
+  "toorus_base_url": "https://judy-beverages-hunt-tvs.trycloudflare.com",
+  "total_spend_usd": 0.0,
+  "total_duration_s": 48.57,
+  "dimensions": [
+    "A",
+    "R_phys",
+    "E_tok",
+    "F_zero",
+    "V_crypt"
+  ],
+  "physical_domains": {
+    "quantum_qpu": [
+      "quantum.anneal",
+      "quantum.photonic",
+      "quantum.run"
+    ],
+    "robotic_telescope": [
+      "astro.exposure",
+      "astro.observe"
+    ],
+    "radio_earth_obs": [
+      "earth.satellite",
+      "earth.task",
+      "radio.observe"
+    ],
+    "wetlab_bio_chem": [
+      "bio.synthesize",
+      "chem.synthesize",
+      "lab.absorbance",
+      "lab.protocol",
+      "wetlab.run"
+    ],
+    "materials_beamline": [
+      "corefacility.request",
+      "specimen.order"
+    ],
+    "physics_metrology": [
+      "clock.reference",
+      "physics.hardware"
+    ]
+  },
+  "catalog_schema_measurement": {
+    "total_entries": 165,
+    "per_adapter": {
+      "free_science": 29,
+      "labs_and_hardware": 17,
+      "global_instruments": 41,
+      "universal_science": 11,
+      "frontier_science": 18,
+      "routed": 49
+    },
+    "by_mode": {
+      "free": 111,
+      "metered": 9,
+      "byok": 34,
+      "quote": 11
+    },
+    "by_kind": {
+      "data": 70,
+      "instrument": 28,
+      "lab_api": 10,
+      "lab_inbox": 8,
+      "routed": 49
+    },
+    "distinct_providers": 98,
+    "distinct_capabilities": 68,
+    "physical_entries_count": 46,
+    "byok_provider_count": 28,
+    "byok_providers": [
+      "Agilent iLab",
+      "Azure Quantum",
+      "Coda",
+      "Culture Biosciences",
+      "D-Wave Leap",
+      "Enamine / Chemspace",
+      "IQM Resonance",
+      "Integrated DNA Technologies",
+      "IonQ Cloud",
+      "LabsLand",
+      "Litmus Science",
+      "Opentrons",
+      "POWDER",
+      "Planet",
+      "Quandela Cloud",
+      "Quantum Inspire",
+      "RIPE Atlas",
+      "SatNOGS",
+      "Scientist.com",
+      "SkyFi",
+      "Skynet Global Observatory",
+      "Strateos",
+      "Toorus",
+      "Twist Bioscience",
+      "UP42",
+      "Umbra Canopy",
+      "VISIR",
+      "Xanadu"
+    ],
+    "all_phys_caps": [
+      "astro.exposure",
+      "astro.observe",
+      "bio.synthesize",
+      "chem.synthesize",
+      "clock.reference",
+      "corefacility.request",
+      "earth.satellite",
+      "earth.task",
+      "lab.absorbance",
+      "lab.protocol",
+      "physics.hardware",
+      "quantum.anneal",
+      "quantum.photonic",
+      "quantum.run",
+      "radio.observe",
+      "specimen.order",
+      "wetlab.run"
+    ],
+    "free_or_metered_caps": [
+      "astro.exposure",
+      "astro.observe",
+      "clock.reference",
+      "lab.protocol",
+      "quantum.run",
+      "radio.observe"
+    ],
+    "free_phys_ids": [
+      "clock.reference",
+      "ecl.protocol.preview",
+      "kiwisdr.spectrum.capture",
+      "microobservatory.telescope.request"
+    ],
+    "metered_phys_ids": [
+      "braket.aqt.run",
+      "braket.ionq.run",
+      "braket.iqm.run",
+      "braket.quera.run",
+      "braket.rigetti.run",
+      "ibm.quantum.run",
+      "lco.telescope.observe"
+    ],
+    "quote_phys_ids": [
+      "aps11bm.xrd.mailin",
+      "arctoris.assay.submit",
+      "diamond.beamline.mailin",
+      "ecl.protocol.compile",
+      "itelescope.observe.quote",
+      "itelescope.session.plan",
+      "partner.inbox.rfq",
+      "plasmidsaurus.sequencing.order",
+      "telescopelive.observation.request",
+      "testxchange.rfq.submit"
+    ],
+    "mcp_compact_bytes": 141778,
+    "mcp_pretty_bytes": 292657,
+    "mcp_compact_tokens": 35445,
+    "mcp_pretty_tokens": 73165,
+    "domains_all_catalog": [
+      "materials_beamline",
+      "physics_metrology",
+      "quantum_qpu",
+      "radio_earth_obs",
+      "robotic_telescope",
+      "wetlab_bio_chem"
+    ],
+    "domains_free_or_metered": [
+      "physics_metrology",
+      "quantum_qpu",
+      "radio_earth_obs",
+      "robotic_telescope",
+      "wetlab_bio_chem"
+    ]
+  },
+  "live_measurements": {
+    "toorus_cli": {
+      "health": {
+        "ok": true,
+        "status": 200,
+        "latency_ms": 426.1,
+        "bytes": 33,
+        "error": null,
+        "url": "https://judy-beverages-hunt-tvs.trycloudflare.com/health"
+      },
+      "guest_session": {
+        "ok": true,
+        "status": 200,
+        "latency_ms": 214.1,
+        "bytes": 199,
+        "error": null,
+        "url": "https://judy-beverages-hunt-tvs.trycloudflare.com/orgs/guest",
+        "balance_micro": 0,
+        "spend_usd": 0.0
+      },
+      "start_txt": {
+        "path": "/Users/shunyaekam/Library/CloudStorage/Nextcloud-backdesk.taild5e967.ts.net:8443-aryan/Documents/02_Code/Physics-Workbench/lab-network/engine/guides/start.txt",
+        "bytes": 5709,
+        "tokens": 1428
+      },
+      "thin_mcp_tools_list": {
+        "ok": true,
+        "status": 200,
+        "latency_ms": 130.8,
+        "bytes": 7460,
+        "error": null,
+        "url": "https://judy-beverages-hunt-tvs.trycloudflare.com/mcp/",
+        "tokens": 1865
+      },
+      "tasks": {
+        "simbad_resolve": {
+          "endpoint_id": "simbad.object.resolve",
+          "passed": false,
+          "has_receipt": false,
+          "ok": false,
+          "status": 502,
+          "latency_ms": 2799.8,
+          "bytes": 16,
+          "error": "HTTP 502: Bad Gateway",
+          "url": "https://judy-beverages-hunt-tvs.trycloudflare.com/call/simbad.object.resolve",
+          "tokens": 4
+        },
+        "vizier_cone": {
+          "endpoint_id": "vizier.catalog.query",
+          "passed": true,
+          "has_receipt": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 2026.6,
+          "bytes": 1922,
+          "error": null,
+          "url": "https://judy-beverages-hunt-tvs.trycloudflare.com/call/vizier.catalog.query",
+          "tokens": 481
+        },
+        "chembl_bioassay": {
+          "endpoint_id": "chembl.bioassay.search",
+          "passed": true,
+          "has_receipt": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 2987.1,
+          "bytes": 3081,
+          "error": null,
+          "url": "https://judy-beverages-hunt-tvs.trycloudflare.com/call/chembl.bioassay.search",
+          "tokens": 771
+        },
+        "mpc_neocp": {
+          "endpoint_id": "mpc.neocp.list",
+          "passed": true,
+          "has_receipt": false,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 966.3,
+          "bytes": 1129,
+          "error": null,
+          "url": "https://judy-beverages-hunt-tvs.trycloudflare.com/call/mpc.neocp.list",
+          "tokens": 283
+        },
+        "ncbi_geo": {
+          "endpoint_id": "ncbi.geo.search",
+          "passed": true,
+          "has_receipt": false,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 943.1,
+          "bytes": 9055,
+          "error": null,
+          "url": "https://judy-beverages-hunt-tvs.trycloudflare.com/call/ncbi.geo.search",
+          "tokens": 2264
+        },
+        "openalex_works": {
+          "endpoint_id": "openalex.works.search",
+          "passed": true,
+          "has_receipt": false,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 994.7,
+          "bytes": 1604,
+          "error": null,
+          "url": "https://judy-beverages-hunt-tvs.trycloudflare.com/call/openalex.works.search",
+          "tokens": 401
+        },
+        "lco_archive": {
+          "endpoint_id": "lco.archive",
+          "passed": true,
+          "has_receipt": false,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 1300.8,
+          "bytes": 2557,
+          "error": null,
+          "url": "https://judy-beverages-hunt-tvs.trycloudflare.com/call/lco.archive",
+          "tokens": 640
+        },
+        "gaia_tap": {
+          "endpoint_id": "gaia.tap.query",
+          "passed": true,
+          "has_receipt": false,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 2520.3,
+          "bytes": 1007,
+          "error": null,
+          "url": "https://judy-beverages-hunt-tvs.trycloudflare.com/call/gaia.tap.query",
+          "tokens": 252
+        }
+      },
+      "astro_falsify_probe": {
+        "ok": true,
+        "status": 200,
+        "latency_ms": 9535.1,
+        "bytes": 14910,
+        "error": null,
+        "url": "https://judy-beverages-hunt-tvs.trycloudflare.com/call/astro.falsify.target",
+        "passed": true,
+        "tokens": 3728
+      },
+      "qpu_dry_run": {
+        "ok": true,
+        "status": 200,
+        "latency_ms": 576.5,
+        "bytes": 67,
+        "error": null,
+        "url": "https://judy-beverages-hunt-tvs.trycloudflare.com/call/ibm.quantum.run",
+        "validated": true,
+        "execution_mode": "dry_run",
+        "tokens": 17
+      },
+      "fits_check": {
+        "attempted": true,
+        "endpoint_live": true,
+        "catalog_http_status": 200,
+        "latency_ms": 530.1,
+        "detail_url_sample": null,
+        "note": "Live astro.fits.reduce catalog verified free ($0); LCO archive returns detail JSON URLs (auth-free raw FITS requires direct frame stream)."
+      },
+      "receipt_verification": {
+        "source_endpoint": "vizier.catalog.query",
+        "valid_probe": {
+          "ok": true,
+          "status": 200,
+          "latency_ms": 110.5,
+          "bytes": 1490,
+          "error": null,
+          "url": "https://judy-beverages-hunt-tvs.trycloudflare.com/verify",
+          "verified": true,
+          "integrity_ok": true,
+          "receipt_sha256": "29e00432d494196bdcb2a89caf5540dd01660b8f21a3609cade32a8408ec361e"
+        },
+        "tampered_probe": {
+          "ok": true,
+          "status": 200,
+          "latency_ms": 109.4,
+          "bytes": 1494,
+          "error": null,
+          "url": "https://judy-beverages-hunt-tvs.trycloudflare.com/verify",
+          "tamper_target": "outputs (1 char flipped)",
+          "verified": false,
+          "integrity_ok": false,
+          "checks": [
+            {
+              "name": "output_sha256",
+              "passed": false,
+              "expected": "9342b92c8612c4008ec538577c96af558066149b06e336b64c65c5170fc5721b",
+              "actual": "4512fefb96f4c7640d127c3c7b5ddbca48083e6871f9d9db786f9dc5fc4923df"
+            },
+            {
+              "name": "receipt_sha256",
+              "passed": false,
+              "expected": "29e00432d494196bdcb2a89caf5540dd01660b8f21a3609cade32a8408ec361e",
+              "actual": "53196f35db214862e2435f6007c9165f4c36d6523d48db85508c8187ec6abc89"
+            }
+          ]
+        },
+        "valid_passed": true,
+        "tamper_rejected": true
+      },
+      "heron_evidence": {
+        "report_path": "/Users/shunyaekam/Library/CloudStorage/Nextcloud-backdesk.taild5e967.ts.net:8443-aryan/Documents/02_Code/Physics-Workbench/lab-network/evidence/quantum-thermalization/REPORT.md",
+        "verified_heron_job_ids_in_repo": [
+          "dcadoqq47qes73bku3ag",
+          "dcador06hquc73a7bj6g",
+          "dcadorco36ts73d3vjb0",
+          "dcadori47qes73bku3cg",
+          "dcadorsaia7s73er6v50",
+          "dcados4o36ts73d3vjc0"
+        ],
+        "count_verified_in_repo": 6,
+        "user_referenced_ibm_fez_receipt": {
+          "id": "dcholusf4m3s73cc8590",
+          "present_in_repo_report": false
+        }
+      }
+    },
+    "bare_python_naive": {
+      "tasks": {
+        "simbad_resolve": {
+          "passed": false,
+          "ok": false,
+          "status": 404,
+          "latency_ms": 395.7,
+          "bytes": 4245,
+          "error": "HTTP 404: Not Found",
+          "url": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=json&QUERY=SELECT+TOP+5+main_id,ra,dec+FROM+basic+WHERE+main_id=%27Vega%27",
+          "tokens": 1062,
+          "reduced_bytes": null,
+          "reduced_tokens": null
+        },
+        "vizier_cone": {
+          "passed": false,
+          "ok": false,
+          "status": 404,
+          "latency_ms": 394.9,
+          "bytes": 4245,
+          "error": "HTTP 404: Not Found",
+          "url": "https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=II/246/out&-c=279.2347+38.7837&-c.rs=10&-out.max=5",
+          "tokens": 1062,
+          "reduced_bytes": null,
+          "reduced_tokens": null
+        },
+        "chembl_bioassay": {
+          "passed": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 1821.4,
+          "bytes": 7649,
+          "error": null,
+          "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL203&standard_type=IC50&limit=5",
+          "tokens": 1913,
+          "reduced_bytes": null,
+          "reduced_tokens": null
+        },
+        "mpc_neocp": {
+          "passed": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 241.5,
+          "bytes": 7548,
+          "error": null,
+          "url": "https://www.minorplanetcenter.net/iau/NEO/neocp.txt",
+          "tokens": 1887,
+          "reduced_bytes": null,
+          "reduced_tokens": null
+        },
+        "ncbi_geo": {
+          "passed": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 330.9,
+          "bytes": 20373,
+          "error": null,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=TP53+breast+cancer&retmax=5&retmode=json",
+          "followup_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&id=200350799,200305361,200302212,200342678,200307807&retmode=json",
+          "tokens": 5094,
+          "reduced_bytes": null,
+          "reduced_tokens": null
+        },
+        "openalex_works": {
+          "passed": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 405.0,
+          "bytes": 120642,
+          "error": null,
+          "url": "https://api.openalex.org/works?search=deep+thermalization+quantum&per-page=5",
+          "tokens": 30161,
+          "reduced_bytes": null,
+          "reduced_tokens": null
+        },
+        "lco_archive": {
+          "passed": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 398.4,
+          "bytes": 10764,
+          "error": null,
+          "url": "https://archive-api.lco.global/frames/?target=M42&limit=5",
+          "tokens": 2691,
+          "reduced_bytes": null,
+          "reduced_tokens": null
+        },
+        "gaia_tap": {
+          "passed": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 14760.1,
+          "bytes": 1026,
+          "error": null,
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=json&QUERY=SELECT+TOP+5+source_id,ra,dec,phot_g_mean_mag+FROM+gaiadr3.gaia_source+WHERE+CONTAINS(POINT(%27ICRS%27,ra,dec),CIRCLE(%27ICRS%27,279.2347,38.7837,0.01))=1",
+          "tokens": 257,
+          "reduced_bytes": null,
+          "reduced_tokens": null
+        }
+      },
+      "wire_bytes_total": 176492,
+      "wire_tokens_total": 44123,
+      "code_bytes": 1577,
+      "code_tokens": 395
+    },
+    "bare_python_expert": {
+      "tasks": {
+        "simbad_resolve": {
+          "passed": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 1690.6,
+          "bytes": 591,
+          "error": null,
+          "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=json&QUERY=SELECT+TOP+5+b.main_id,b.ra,b.dec+FROM+basic+AS+b+JOIN+ident+AS+i+ON+i.oidref=b.oid+WHERE+i.id=%27Vega%27",
+          "tokens": 148,
+          "reduced_bytes": 69,
+          "reduced_tokens": 18
+        },
+        "vizier_cone": {
+          "passed": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 817.1,
+          "bytes": 3197,
+          "error": null,
+          "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II/246/out&-c=279.2347+38.7837&-c.rs=10&-out.max=5",
+          "tokens": 800,
+          "reduced_bytes": 123,
+          "reduced_tokens": 31
+        },
+        "chembl_bioassay": {
+          "passed": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 1682.6,
+          "bytes": 7649,
+          "error": null,
+          "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL203&standard_type=IC50&limit=5",
+          "tokens": 1913,
+          "reduced_bytes": 139,
+          "reduced_tokens": 35
+        },
+        "mpc_neocp": {
+          "passed": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 220.5,
+          "bytes": 7548,
+          "error": null,
+          "url": "https://www.minorplanetcenter.net/iau/NEO/neocp.txt",
+          "tokens": 1887,
+          "reduced_bytes": 276,
+          "reduced_tokens": 69
+        },
+        "ncbi_geo": {
+          "passed": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 304.7,
+          "bytes": 20373,
+          "error": null,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=TP53+breast+cancer&retmax=5&retmode=json",
+          "followup_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&id=200350799,200305361,200302212,200342678,200307807&retmode=json",
+          "tokens": 5094,
+          "reduced_bytes": 729,
+          "reduced_tokens": 183
+        },
+        "openalex_works": {
+          "passed": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 472.0,
+          "bytes": 2177,
+          "error": null,
+          "url": "https://api.openalex.org/works?search=deep+thermalization+quantum&per-page=5&select=id,title,publication_year,doi,cited_by_count",
+          "tokens": 545,
+          "reduced_bytes": 321,
+          "reduced_tokens": 81
+        },
+        "lco_archive": {
+          "passed": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 473.0,
+          "bytes": 10764,
+          "error": null,
+          "url": "https://archive-api.lco.global/frames/?target=M42&limit=5",
+          "tokens": 2691,
+          "reduced_bytes": 69,
+          "reduced_tokens": 18
+        },
+        "gaia_tap": {
+          "passed": true,
+          "ok": true,
+          "status": 200,
+          "latency_ms": 13790.7,
+          "bytes": 1026,
+          "error": null,
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=json&QUERY=SELECT+TOP+5+source_id,ra,dec,phot_g_mean_mag+FROM+gaiadr3.gaia_source+WHERE+CONTAINS(POINT(%27ICRS%27,ra,dec),CIRCLE(%27ICRS%27,279.2347,38.7837,0.01))=1",
+          "tokens": 257,
+          "reduced_bytes": 228,
+          "reduced_tokens": 57
+        }
+      },
+      "wire_bytes_total": 53325,
+      "wire_tokens_total": 13332,
+      "reduced_bytes_total": 1954,
+      "reduced_tokens_total": 489,
+      "code_bytes": 3175,
+      "code_tokens": 794
+    }
+  },
+  "metrics_5d": {
+    "toorus_cli": {
+      "vector": {
+        "A": 0.875,
+        "R_phys": 0.833333,
+        "E_tok": 0.6137,
+        "F_zero": 0.8,
+        "V_crypt": 1.0
+      },
+      "details": {
+        "measurement_mode": "live_http",
+        "startup_tokens": 1428,
+        "wire_bytes": 20371,
+        "wire_tokens": 5093,
+        "total_tokens": 6521,
+        "api_keys_required": 0,
+        "kyc_or_waitlist": false,
+        "moq_usd": 0,
+        "setup_steps": 1,
+        "free_or_metered_domains_count": 5,
+        "all_catalog_domains_count": 6
+      }
+    },
+    "bare_python_naive": {
+      "vector": {
+        "A": 0.75,
+        "R_phys": 0.0,
+        "E_tok": 0.422549,
+        "F_zero": 0.166667,
+        "V_crypt": 0.0
+      },
+      "details": {
+        "measurement_mode": "live_http",
+        "startup_tokens": 395,
+        "startup_bytes_source": "inspect.getsource(naive_upstream_client)",
+        "wire_bytes": 176492,
+        "wire_tokens": 44123,
+        "total_tokens": 44518,
+        "api_keys_required": 3,
+        "kyc_or_waitlist": true,
+        "moq_usd": 0,
+        "setup_steps": 4,
+        "archive_only_f_zero": 0.8
+      }
+    },
+    "bare_python_expert": {
+      "vector": {
+        "A": 1.0,
+        "R_phys": 0.0,
+        "E_tok": 0.524522,
+        "F_zero": 0.166667,
+        "V_crypt": 0.0
+      },
+      "details": {
+        "measurement_mode": "live_http",
+        "startup_tokens": 794,
+        "startup_bytes_source": "inspect.getsource(expert_upstream_client + expert_reduce_payload)",
+        "wire_bytes": 53325,
+        "wire_tokens": 13332,
+        "reduced_bytes": 1954,
+        "reduced_tokens": 489,
+        "total_tokens": 14126,
+        "api_keys_required": 3,
+        "kyc_or_waitlist": true,
+        "moq_usd": 0,
+        "setup_steps": 4,
+        "archive_only_f_zero": 0.8
+      }
+    },
+    "multi_mcp_raw": {
+      "vector": {
+        "A": 1.0,
+        "R_phys": 0.833333,
+        "E_tok": 0.415863,
+        "F_zero": 0.105263,
+        "V_crypt": 0.0
+      },
+      "details": {
+        "measurement_mode": "hybrid_static_schema_plus_live_http",
+        "startup_tokens": 35445,
+        "startup_bytes_source": "compact serialized MCP tools/list of all 165 engine/adapters entries",
+        "wire_bytes": 53325,
+        "wire_tokens": 13332,
+        "total_tokens": 48777,
+        "api_keys_required": 6,
+        "distinct_byok_providers_in_catalog": 28,
+        "kyc_or_waitlist": true,
+        "moq_usd": 0,
+        "setup_steps": 6
+      }
+    },
+    "single_cloud_lab": {
+      "vector": {
+        "A": 0.0,
+        "R_phys": 0.166667,
+        "E_tok": 0.565976,
+        "F_zero": 0.167854,
+        "V_crypt": 0.0
+      },
+      "details": {
+        "measurement_mode": "reference_profile",
+        "startup_tokens": 1500,
+        "wire_bytes": 32768,
+        "wire_tokens": 8192,
+        "total_tokens": 9692,
+        "api_keys_required": 1,
+        "kyc_or_waitlist": true,
+        "moq_usd": 5000,
+        "setup_steps": 5,
+        "note": "Reference profile (e.g., Emerald Cloud Lab / Ginkgo Nebula): deep wet-lab physical execution in 1 domain, waitlist+KYC+$5k-$10k MOQ, 0 cross-archive falsification."
+      }
+    }
+  },
+  "pareto_matrix": {
+    "toorus_cli": {
+      "toorus_cli": "self",
+      "bare_python_naive": "dominates",
+      "bare_python_expert": "incomparable",
+      "multi_mcp_raw": "incomparable",
+      "single_cloud_lab": "dominates"
+    },
+    "bare_python_naive": {
+      "toorus_cli": "dominated_by",
+      "bare_python_naive": "self",
+      "bare_python_expert": "dominated_by",
+      "multi_mcp_raw": "incomparable",
+      "single_cloud_lab": "incomparable"
+    },
+    "bare_python_expert": {
+      "toorus_cli": "incomparable",
+      "bare_python_naive": "dominates",
+      "bare_python_expert": "self",
+      "multi_mcp_raw": "incomparable",
+      "single_cloud_lab": "incomparable"
+    },
+    "multi_mcp_raw": {
+      "toorus_cli": "incomparable",
+      "bare_python_naive": "incomparable",
+      "bare_python_expert": "incomparable",
+      "multi_mcp_raw": "self",
+      "single_cloud_lab": "incomparable"
+    },
+    "single_cloud_lab": {
+      "toorus_cli": "dominated_by",
+      "bare_python_naive": "incomparable",
+      "bare_python_expert": "incomparable",
+      "multi_mcp_raw": "incomparable",
+      "single_cloud_lab": "self"
+    }
+  },
+  "hypervolume": {
+    "reference_point": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pareto_frontier": [
+      "toorus_cli",
+      "bare_python_expert",
+      "multi_mcp_raw"
+    ],
+    "frontier_hv_exact": 0.357992,
+    "frontier_hv_mc": 0.35908,
+    "mc_samples": 200000,
+    "mc_abs_diff": 0.001088,
+    "individual_hv": {
+      "toorus_cli": 0.357992,
+      "bare_python_naive": 0.0,
+      "bare_python_expert": 0.0,
+      "multi_mcp_raw": 0.0,
+      "single_cloud_lab": 0.0
+    },
+    "exclusive_delta_hv": {
+      "toorus_cli": 0.357992,
+      "bare_python_naive": 0.0,
+      "bare_python_expert": 0.0,
+      "multi_mcp_raw": 0.0,
+      "single_cloud_lab": 0.0
+    }
+  },
+  "dirichlet_simplex": {
+    "samples": 100000,
+    "alpha": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "seed": 20261218,
+    "any_tie_samples": 0,
+    "stacks": {
+      "toorus_cli": {
+        "win_rate": 0.99331,
+        "win_rate_pct": 99.331,
+        "strict_wins": 99331,
+        "mean_utility": 0.82448,
+        "mean_rank": 1.0081
+      },
+      "bare_python_naive": {
+        "win_rate": 0.0,
+        "win_rate_pct": 0.0,
+        "strict_wins": 0,
+        "mean_utility": 0.26744,
+        "mean_rank": 4.2983
+      },
+      "bare_python_expert": {
+        "win_rate": 0.00057,
+        "win_rate_pct": 0.057,
+        "strict_wins": 57,
+        "mean_utility": 0.33769,
+        "mean_rank": 3.0028
+      },
+      "multi_mcp_raw": {
+        "win_rate": 0.00612,
+        "win_rate_pct": 0.612,
+        "strict_wins": 612,
+        "mean_utility": 0.47108,
+        "mean_rank": 2.2201
+      },
+      "single_cloud_lab": {
+        "win_rate": 0.0,
+        "win_rate_pct": 0.0,
+        "strict_wins": 0,
+        "mean_utility": 0.17987,
+        "mean_rank": 4.4707
+      }
+    }
+  }
+}
