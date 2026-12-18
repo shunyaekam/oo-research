@@ -33,6 +33,7 @@ class ExecutionContext:
     secret: str | None = field(default=None, repr=False)
     max_cost_micro: int = 0
     billing_mode: str = "test"
+    no_cache: bool = False
 
 
 @dataclass(frozen=True)
@@ -570,6 +571,17 @@ class CatalogRegistry:
             self._fts_conn = None
             self._fts_available = False
 
+    def close(self) -> None:
+        with self._fts_lock:
+            conn = self._fts_conn
+            self._fts_conn = None
+            self._fts_available = False
+            if conn is not None:
+                try:
+                    conn.close()
+                except sqlite3.Error:
+                    pass
+
     def _fts_match(self, terms: list[str]) -> dict[str, float]:
         if not self._fts_available or self._fts_conn is None or not terms:
             return {}
@@ -701,9 +713,11 @@ class CatalogRegistry:
         filters = filters or {}
         if set(filters) - {"kind", "mode", "provider", "capability"}:
             raise EngineError(422, "invalid_filter")
-        q_norm = query.strip().lower()
-        raw_terms = list(dict.fromkeys(_tokenize(q_norm)))
-        content_terms = [t for t in raw_terms if t not in _STOPWORDS] or raw_terms
+        if not isinstance(query, str):
+            raise EngineError(422, "invalid_query")
+        q_norm = query[:512].strip().lower()
+        raw_terms = list(dict.fromkeys(_tokenize(q_norm)))[:24]
+        content_terms = ([t for t in raw_terms if t not in _STOPWORDS] or raw_terms)[:24]
         content_stems = [_simple_stem(t) for t in content_terms]
         entries = self._visible(org_id)
         filtered = {
@@ -766,6 +780,7 @@ class CatalogRegistry:
             if not content_terms:
                 exact_boost = 0.0
                 direct_hits = 0
+                any_hits = 0
                 verdict = "keyword"
             else:
                 doc_direct, doc_syn, doc_direct_stems, doc_syn_stems = self._doc_tokens(
@@ -798,7 +813,14 @@ class CatalogRegistry:
                     verdict = "closest"
 
             bm25_norm = raw_bm25 / max_bm25 if max_bm25 > 0 else 0.0
-            direct_cov = direct_hits / n_terms if n_terms else 0.0
+            any_cov = (any_hits / n_terms) if n_terms else 0.0
+            direct_cov = (direct_hits / n_terms) if n_terms else 0.0
+            intent_boost = 0.0
+            if content_terms and ({"run", "execute", "submit"} & set(content_terms)):
+                if eid_lower.endswith(".run") or ".run." in eid_lower:
+                    intent_boost = 0.6
+                elif "reference" in eid_lower:
+                    intent_boost = -0.4
             st = stats_map.get(e.get("target_endpoint_id", eid), default_stats)
             rel_score = (
                 st["works_pct"] / 100.0
@@ -808,7 +830,8 @@ class CatalogRegistry:
             price_pref = 1.0 / (1.0 + math.log10(1 + max(0, e["price_micro"])))
             total_score = (
                 exact_boost
-                + 3.0 * bm25_norm
+                + intent_boost
+                + 3.0 * bm25_norm * (0.35 + 0.65 * any_cov)
                 + 1.5 * direct_cov
                 + 0.35 * rel_score
                 + 0.10 * price_pref
@@ -1071,6 +1094,7 @@ class ExecutionEngine:
                 "attempt": index,
                 "campaign": campaign,
                 "evidence_kind": evidence_kind,
+                "no_cache": bool(fresh or age == 0),
                 "binding": endpoint_id if alias else e["id"],
                 "credential_tag": hmac.digest(
                     self._credential_key, secret.encode(), "sha256"
@@ -1181,6 +1205,7 @@ class ExecutionEngine:
             secret,
             row["reserved_micro"],
             self.db.settings.billing_mode,
+            no_cache=bool(row.get("options", {}).get("no_cache", False)),
         )
 
     def _validate_result(self, row, r, secret=None):

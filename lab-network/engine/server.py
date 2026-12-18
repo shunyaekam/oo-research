@@ -26,6 +26,7 @@ from starlette.staticfiles import StaticFiles
 
 from .adapters import build_default_adapters
 from .adapters.universal_science import FACILITY_RFQ
+from .approvals import Approvals
 from .auth import authorize
 from .browser import BrowserPolicy
 from .campaigns import Campaigns
@@ -57,9 +58,35 @@ def _error(exc):
         if exc.status == 402:
             headers["Link"] = "<" + exc.body["topup_url"] + '>; rel="payment"'
         return JSONResponse(exc.body, status_code=exc.status, headers=headers)
+    if isinstance(exc, jsonschema.ValidationError):
+        body = {
+            "error": "invalid_params",
+            "message": exc.message,
+            "path": list(exc.path),
+        }
+        if isinstance(exc.schema, dict):
+            if isinstance(exc.schema.get("required"), list):
+                body["required"] = sorted(str(k) for k in exc.schema["required"])
+            if isinstance(exc.schema.get("properties"), dict):
+                body["allowed_fields"] = sorted(
+                    str(k) for k in exc.schema["properties"]
+                )
+        return JSONResponse(
+            body,
+            status_code=422,
+            headers={"Cache-Control": "private, no-store"},
+        )
     if isinstance(exc, sqlite3.IntegrityError):
-        return JSONResponse({"error": "resource_conflict"}, status_code=409)
-    return JSONResponse({"error": "invalid_request"}, status_code=422)
+        return JSONResponse(
+            {"error": "resource_conflict"},
+            status_code=409,
+            headers={"Cache-Control": "private, no-store"},
+        )
+    return JSONResponse(
+        {"error": "invalid_request"},
+        status_code=422,
+        headers={"Cache-Control": "private, no-store"},
+    )
 
 
 def create_app(settings=None, adapters=None, stripe_client=None):
@@ -76,7 +103,8 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         stripe = StripeClient(db, transport=stripe_client)
     else:
         stripe = stripe_client or StripeClient(db)
-    orders = Orders(db, stripe)
+    approvals = Approvals(db)
+    orders = Orders(db, stripe, approvals=approvals)
     market = Market(db)
     campaigns = Campaigns(db)
     safety = SafetyGate(db)
@@ -227,9 +255,16 @@ def create_app(settings=None, adapters=None, stripe_client=None):
                 try:
                     result = fn(**body)
                 except EngineError as exc:
-                    if exc.body["error"].startswith("safety_"):
-                        # Commit the review while declining the mutation.
-                        return CallResponse(exc.body, exc.status, {})
+                    if exc.body["error"].startswith("safety_") or (
+                        exc.body["error"] == "price_exceeds_cap"
+                        and "approval_id" in exc.body
+                    ):
+                        # Commit the safety review or spend approval sheet while declining the mutation.
+                        return CallResponse(
+                            exc.body,
+                            exc.status,
+                            {"Cache-Control": "private, no-store"},
+                        )
                     raise
                 encrypted = envelope.encrypt(canonical(result).encode()).decode()
                 c.execute(
@@ -393,11 +428,13 @@ def create_app(settings=None, adapters=None, stripe_client=None):
 
     def catalog_search(
         query: str = "",
+        q: str | None = None,
         filters: dict | None = None,
         limit: int = 3,
         offset: int | None = None,
     ):
-        return registry.search(query, filters, limit, catalog_org(), offset)
+        effective_query = query if query else (q or "")
+        return registry.search(effective_query, filters, limit, catalog_org(), offset)
 
     def call(endpoint_id: str, params: dict, headers: dict | None = None):
         h = dict(headers_var.get())
@@ -448,10 +485,13 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         return orders.create_rfq(org(), supplier_id, request, lab_email)
 
     def place_order(
-        quote_id: str, max_total_micro: int, campaign_id: str | None = None
+        quote_id: str,
+        max_total_micro: int,
+        campaign_id: str | None = None,
+        approval_id: str | None = None,
     ):
         return orders.place_order(
-            org(), quote_id, max_total_micro, token_id(), campaign_id
+            org(), quote_id, max_total_micro, token_id(), campaign_id, approval_id
         )
 
     def get_order(order_id: str):
@@ -877,6 +917,44 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         "mutation",
     )
     buyer("GET", "/orders/{order_id}/result", get_result, "get_result", mcp=True)
+    def create_approval(
+        endpoint_id: str,
+        supplier: str,
+        amount_micro: int,
+        cap_micro: int | None = None,
+        reason: str = "price_exceeds_cap",
+        request_summary: dict | None = None,
+        eig_bits_per_usd: float | None = None,
+        agent_token_id: str | None = None,
+        ttl_seconds: int = 900,
+    ):
+        caller = actor_var.get()
+        if caller.kind != "human":
+            with db.read() as c:
+                authorize(c, org(), caller.token_id, endpoint_id)
+            effective_agent_token_id = caller.token_id
+        else:
+            effective_agent_token_id = (
+                agent_token_id if agent_token_id is not None else caller.token_id
+            )
+        return approvals.create_approval(
+            org_id=org(),
+            endpoint_id=endpoint_id,
+            supplier=supplier,
+            amount_micro=amount_micro,
+            cap_micro=cap_micro,
+            reason=reason,
+            request_summary=request_summary,
+            eig_bits_per_usd=eig_bits_per_usd,
+            agent_token_id=effective_agent_token_id,
+            ttl_seconds=ttl_seconds,
+        )
+
+    def list_approvals(limit: int = 50, offset: int = 0):
+        return approvals.list_approvals(org(), limit=limit, offset=offset)
+
+    buyer("POST", "/approvals", create_approval, "create_approval", "mutation")
+    buyer("GET", "/approvals", list_approvals, "list_approvals")
     buyer("GET", "/slots", market.list_slots, "list_slots", mcp=True)
     buyer("POST", "/slots/{slot_id}/bids", place_bid, "place_bid", "mutation", True)
     buyer("POST", "/feedback", feedback, "feedback", "mutation", True)
@@ -1347,6 +1425,113 @@ def create_app(settings=None, adapters=None, stripe_client=None):
             return JSONResponse({"error": "not_found"}, status_code=404)
         return FileResponse(found, media_type="text/plain")
 
+    def _reject_query_token(request):
+        has_token_query = (
+            "token" in request.query_params or "approval_token" in request.query_params
+        )
+        request.scope["query_string"] = b""
+        if has_token_query:
+            raise EngineError(
+                400,
+                "token_in_query_forbidden",
+                "Send approval token in X-Toorus-Approval-Token header, never in query string.",
+            )
+
+    async def approval_inspect(request):
+        try:
+            _reject_query_token(request)
+            token = request.headers.get("x-toorus-approval-token", "")
+            result = await run_in_threadpool(
+                approvals.inspect_approval,
+                request.path_params["approval_id"],
+                token,
+            )
+            return JSONResponse(result, headers={"Cache-Control": "private, no-store"})
+        except (ValueError, KeyError, TypeError) as exc:
+            return _error(exc)
+
+    async def approval_decide(request):
+        try:
+            _reject_query_token(request)
+            token = request.headers.get("x-toorus-approval-token", "")
+            principal = await run_in_threadpool(
+                authenticate, "human", dict(request.headers)
+            )
+            raw = bytearray()
+            async for chunk in request.stream():
+                if len(raw) + len(chunk) > 64 * 1024:
+                    raise EngineError(413, "request_too_large")
+                raw.extend(chunk)
+            body = json.loads(raw) if raw else {}
+            if not isinstance(body, dict):
+                raise EngineError(422, "expected_object")
+            result = await run_in_threadpool(
+                lambda: approvals.decide_approval(
+                    request.path_params["approval_id"],
+                    token,
+                    body.get("decision"),
+                    f"human:{principal.token_id}",
+                    expected_org_id=principal.org_id,
+                )
+            )
+            return JSONResponse(result, headers={"Cache-Control": "private, no-store"})
+        except (ValueError, KeyError, TypeError) as exc:
+            return _error(exc)
+
+    async def approve_page(request):
+        approval_id = request.path_params["approval_id"]
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", approval_id):
+            return JSONResponse({"error": "not_found"}, status_code=404)
+        request.scope["query_string"] = b""
+        return FileResponse(web / "approve.html")
+
+    routes.append(
+        Route(
+            "/api/approvals/{approval_id}",
+            approval_inspect,
+            methods=["GET"],
+            name="inspect_approval",
+        )
+    )
+    routes.append(
+        Route(
+            "/api/approvals/{approval_id}/decide",
+            approval_decide,
+            methods=["POST"],
+            name="decide_approval",
+        )
+    )
+    routes.append(
+        Route(
+            "/approve/{approval_id}",
+            approve_page,
+            methods=["GET"],
+            name="approve_page",
+        )
+    )
+    contracts.extend(
+        [
+            {
+                "method": "GET",
+                "path": "/approve/{approval_id}",
+                "role": "public",
+                "operation": "approve_page",
+            },
+            {
+                "method": "GET",
+                "path": "/api/approvals/{approval_id}",
+                "role": "X-Toorus-Approval-Token",
+                "operation": "inspect_approval",
+            },
+            {
+                "method": "POST",
+                "path": "/api/approvals/{approval_id}/decide",
+                "role": "X-Toorus-Approval-Token",
+                "operation": "decide_approval",
+            },
+        ]
+    )
+
     routes.append(Route("/skills/{slug}/SKILL.md", skill_file))
     for path in [*guides, "pay", "supplier", "admin", "console", "app"]:
         routes.append(Route("/" + path, static))
@@ -1363,8 +1548,18 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         first_lifespan = False
         app.state.mcp = active
         transport = active.streamable_http_app()
-        async with active.session_manager.run():
-            yield {"toorus_mcp_app": transport}
+        try:
+            async with active.session_manager.run():
+                yield {"toorus_mcp_app": transport}
+        finally:
+            registry.close()
+            for adapter in registry.adapters.values():
+                close_fn = getattr(adapter, "close", None)
+                if callable(close_fn):
+                    try:
+                        close_fn()
+                    except Exception:  # noqa: BLE001, S110
+                        pass
 
     app = Starlette(routes=routes, lifespan=lifespan)
     app.add_middleware(BrowserPolicy)
@@ -1379,6 +1574,7 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         "market": market,
         "campaigns": campaigns,
         "safety": safety,
+        "approvals": approvals,
         "stripe": stripe,
         "mcp": api,
     }.items():

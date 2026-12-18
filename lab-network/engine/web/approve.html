@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Spend approval · Toorus</title>
+<link rel="stylesheet" href="/web/portal.css">
+<script type="module" src="/web/approve.js"></script>
+</head>
+<body data-portal="approve">
+<header>
+<a class="brand" href="https://research.shunyaekam.com/toorus/"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15">
+<ellipse cx="22" cy="22" rx="19" ry="15" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="17" ry="12.7" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="14.8" ry="10.2" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="12.2" ry="7.6" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="9.4" ry="5" transform="rotate(-27 22 22)"/>
+</svg> Toorus</a>
+<nav aria-label="Toorus portals"><a href="/console">Console</a><a href="/pay">Wallet</a><a href="/supplier">Supplier</a></nav>
+</header>
+<main>
+<h1>Spend approval</h1>
+<p class="lead">Review this agent request before funds are authorized. Approval tokens stay in the URL fragment and are never sent in query strings.</p>
+<noscript>Enable JavaScript to review and authorize this spend approval.</noscript>
+<p id="status" class="status" role="status"></p>
+<section id="approval-sheet" class="panel" aria-labelledby="sheet-title" hidden>
+<div class="session-bar">
+<h2 id="sheet-title">Authorization request</h2>
+<span id="approval-status" class="console-badge">pending</span>
+</div>
+<dl class="amounts">
+<div><dt>Requested spend</dt><dd id="approval-amount">—</dd></div>
+<div><dt>Agent cap</dt><dd id="approval-cap">—</dd></div>
+<div><dt>EIG bits / $</dt><dd id="approval-eig">—</dd></div>
+<div><dt>Expires in</dt><dd id="approval-countdown">—</dd></div>
+</dl>
+<div class="console-card">
+<dl class="amounts">
+<div><dt>Endpoint</dt><dd id="approval-endpoint">—</dd></div>
+<div><dt>Supplier</dt><dd id="approval-supplier">—</dd></div>
+<div><dt>Reason</dt><dd id="approval-reason">—</dd></div>
+<div><dt>Expires at</dt><dd id="approval-expires-at">—</dd></div>
+</dl>
+<p id="approval-meta" class="muted"></p>
+<p id="approval-decision-info" class="receipt" hidden></p>
+<details open>
+<summary>Request &amp; safety summary</summary>
+<pre id="approval-summary">{}</pre>
+</details>
+<div class="field">
+<label for="owner-token">Human owner token (required to approve or deny)</label>
+<input id="owner-token" type="password" autocomplete="off" placeholder="Paste your human Toorus bearer token">
+</div>
+<div id="decision-actions" class="actions">
+<button id="btn-approve" class="primary" type="button">Approve &amp; Authorize</button>
+<button id="btn-deny" class="danger" type="button">Deny Request</button>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>

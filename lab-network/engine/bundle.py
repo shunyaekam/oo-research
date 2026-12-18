@@ -84,8 +84,11 @@ def _parse_manifest(manifest_path: Path) -> tuple[dict[str, str], list[str]]:
     errors: list[str] = []
     entries: dict[str, str] = {{}}
     raw = manifest_path.read_text(encoding="utf-8")
-    for lineno, line in enumerate(raw.splitlines(), start=1):
-        if not line.strip():
+    if "\\r" in raw:
+        errors.append("manifest must use LF line endings only")
+        return entries, errors
+    for lineno, line in enumerate(raw.split("\\n"), start=1):
+        if not line:
             continue
         if "  " not in line:
             errors.append(f"malformed manifest line {{lineno}}")
@@ -152,8 +155,8 @@ def main() -> int:
     errors: list[str] = []
     files_checked = 0
 
-    if not manifest_path.is_file():
-        print(f"FAIL: missing {{MANIFEST_FILENAME}}", file=sys.stderr)
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        print(f"FAIL: missing or symlinked {{MANIFEST_FILENAME}}", file=sys.stderr)
         return 1
 
     try:
@@ -167,10 +170,30 @@ def main() -> int:
         if req not in entries:
             errors.append(f"required file missing from manifest: {{req}}")
 
+    expected_names = set(entries) | {{MANIFEST_FILENAME}}
+    for child in sorted(bundle_dir.rglob("*")):
+        rel_child = child.relative_to(bundle_dir).as_posix()
+        if child.is_symlink():
+            errors.append(f"symlink not permitted in bundle: {{rel_child}}")
+            continue
+        if child.is_dir():
+            errors.append(f"unexpected directory in bundle: {{rel_child}}")
+            continue
+        if rel_child not in expected_names:
+            errors.append(f"unexpected unhashed file in bundle: {{rel_child}}")
+
     for rel, expected in sorted(entries.items()):
         target = bundle_dir / rel
-        if not target.is_file():
+        if target.is_symlink():
+            errors.append(f"symlink not permitted: {{rel}}")
+            continue
+        try:
+            resolved = target.resolve(strict=True)
+        except OSError:
             errors.append(f"missing file: {{rel}}")
+            continue
+        if not resolved.is_relative_to(bundle_dir) or not target.is_file():
+            errors.append(f"invalid or escaped file path: {{rel}}")
             continue
         try:
             actual = _sha256_file(target)
@@ -182,7 +205,8 @@ def main() -> int:
             errors.append(f"checksum mismatch: {{rel}}")
 
     receipt_path = bundle_dir / "receipt.json"
-    if not receipt_path.is_file():
+    receipt: Any = None
+    if receipt_path.is_symlink() or not receipt_path.is_file():
         errors.append("missing file: receipt.json")
     else:
         try:
@@ -192,8 +216,37 @@ def main() -> int:
         else:
             errors.extend(_verify_receipt_obj(receipt))
 
+    raw_path = bundle_dir / "raw_payload.json"
+    if "raw_payload.json" in entries and raw_path.is_file() and not raw_path.is_symlink() and isinstance(receipt, dict):
+        try:
+            raw_obj = json.loads(raw_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, ValueError) as exc:
+            errors.append(f"invalid raw_payload.json: {{exc}}")
+        else:
+            if isinstance(raw_obj, dict) and "empirical_receipt" in raw_obj:
+                try:
+                    if not hmac.compare_digest(
+                        _canonical_json(raw_obj["empirical_receipt"]),
+                        _canonical_json(receipt),
+                    ):
+                        errors.append("raw_payload.json empirical_receipt mismatch with receipt.json")
+                except (TypeError, ValueError) as exc:
+                    errors.append(f"raw_payload.json canonicalization error: {{exc}}")
+
+    controls_passed = True
+    if isinstance(receipt, dict) and isinstance(receipt.get("negative_controls"), list):
+        controls_passed = all(
+            not (isinstance(c, dict) and c.get("passed") is False)
+            for c in receipt["negative_controls"]
+        )
+
     if errors:
-        result = {{"verified": False, "files_checked": files_checked, "errors": errors}}
+        result = {{
+            "verified": False,
+            "controls_passed": controls_passed,
+            "files_checked": files_checked,
+            "errors": errors,
+        }}
         if "--json" in sys.argv[1:]:
             print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
         else:
@@ -202,11 +255,17 @@ def main() -> int:
                 print(f"  - {{err}}", file=sys.stderr)
         return 1
 
-    result = {{"verified": True, "files_checked": files_checked, "errors": []}}
+    result = {{
+        "verified": True,
+        "controls_passed": controls_passed,
+        "files_checked": files_checked,
+        "errors": [],
+    }}
     if "--json" in sys.argv[1:]:
         print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     else:
-        print(f"OK: verified {{files_checked}} files and receipt hashes.")
+        suffix = "" if controls_passed else " (note: negative controls recorded failure)"
+        print(f"OK: verified {{files_checked}} files and receipt hashes{{suffix}}.")
     return 0
 
 
@@ -245,13 +304,50 @@ def _md_cell(value: Any) -> str:
     return text.strip() or "—"
 
 
+def _controls_passed(receipt: dict[str, Any]) -> bool:
+    controls = receipt.get("negative_controls")
+    if not isinstance(controls, list):
+        return True
+    return all(
+        not (isinstance(item, dict) and item.get("passed") is False)
+        for item in controls
+    )
+
+
+def _safe_replay_argv(receipt: dict[str, Any]) -> list[str]:
+    """Construct a shell-safe argv strictly from structured receipt fields."""
+    endpoint_id = str(receipt.get("endpoint_id") or "").replace("\r", "").replace("\n", "").strip()
+    argv = ["toorus", "call", endpoint_id]
+    inputs = receipt.get("inputs")
+    if isinstance(inputs, dict) and inputs:
+        argv.extend(["--json", canonical_json(inputs)])
+    return argv
+
+
+def _safe_fence(text: str) -> str:
+    """Return a backtick fence strictly longer than any backtick run in text."""
+    longest = 0
+    current = 0
+    for ch in text:
+        if ch == "`":
+            current += 1
+            longest = max(longest, current)
+        else:
+            current = 0
+    return "`" * max(3, longest + 1)
+
+
 def _render_commands_sh(receipt: dict[str, Any], base_url: str = "") -> str:
-    endpoint_id = str(receipt.get("endpoint_id") or "")
+    safe_argv = _safe_replay_argv(receipt)
+    safe_exec_cmd = " ".join(shlex.quote(arg) for arg in safe_argv)
+
     raw_replay = receipt.get("replay_command")
     if isinstance(raw_replay, str) and raw_replay.strip():
-        replay_cmd = raw_replay.strip()
+        display_replay = " ".join(raw_replay.replace("\r", " ").replace("\n", " ").split())
     else:
-        replay_cmd = f"toorus call {shlex.quote(endpoint_id)}"
+        display_replay = safe_exec_cmd
+
+    clean_base = base_url.replace("\r", "").replace("\n", "").strip()
 
     lines = [
         "#!/bin/sh",
@@ -261,18 +357,18 @@ def _render_commands_sh(receipt: dict[str, Any], base_url: str = "") -> str:
         'cd "$BUNDLE_DIR"',
         "",
     ]
-    if base_url.strip():
-        lines.append(f"export TOORUS_URL=${{TOORUS_URL:-{shlex.quote(base_url.strip())}}}")
+    if clean_base:
+        lines.append(f"export TOORUS_URL=${{TOORUS_URL:-{shlex.quote(clean_base)}}}")
         lines.append("")
     lines.extend(
         [
-            "python3 verify.py",
+            "python3 -I verify.py",
             "",
             'if [ "${TOORUS_REPLAY:-0}" = "1" ]; then',
-            f"  {replay_cmd}",
+            f"  {safe_exec_cmd}",
             "else",
-            f"  printf 'Replay command: %s\\n' {shlex.quote(replay_cmd)}",
-            "  printf 'Set TOORUS_REPLAY=1 to execute live replay.\\n'",
+            f"  printf 'Replay command: %s\\n' {shlex.quote(display_replay)}",
+            "  printf 'Set TOORUS_REPLAY=1 to execute structured live replay.\\n'",
             "fi",
             "",
         ]
@@ -295,10 +391,17 @@ def _render_report_md(
     output_sha = _md_cell(receipt.get("output_sha256"))
     replay_cmd = str(
         receipt.get("replay_command")
-        or f"toorus call {shlex.quote(str(receipt.get('endpoint_id') or ''))}"
-    ).strip()
+        or " ".join(shlex.quote(arg) for arg in _safe_replay_argv(receipt))
+    ).replace("\r", " ").replace("\n", " ").strip()
+    fence = _safe_fence(replay_cmd)
 
-    status_label = "VERIFIED" if receipt_check.get("verified") else "UNVERIFIED"
+    controls_ok = _controls_passed(receipt)
+    if not receipt_check.get("verified"):
+        status_label = "UNVERIFIED"
+    elif not controls_ok:
+        status_label = "INTEGRITY_OK (NEGATIVE CONTROLS FAILED)"
+    else:
+        status_label = "VERIFIED"
     boundary = receipt.get("claim_boundary")
     if isinstance(boundary, dict):
         boundary_verified = _md_cell(boundary.get("verified"))
@@ -395,17 +498,19 @@ def _render_report_md(
             "",
             "## Verification & Replay",
             "",
-            "Verify bundle checksums and receipt integrity offline (zero dependencies):",
+            "For untrusted bundles, verify with your installed `toorus bundle --verify <dir>` or `sha256sum -c checksums.sha256` before running embedded scripts.",
+            "",
+            "Verify bundle checksums and receipt integrity offline (isolated mode, zero dependencies):",
             "",
             "```sh",
-            "python3 verify.py",
+            "python3 -I verify.py",
             "```",
             "",
             "Recorded replay command:",
             "",
-            "```sh",
+            f"{fence}sh",
             replay_cmd,
-            "```",
+            fence,
             "",
         ]
     )
@@ -413,7 +518,12 @@ def _render_report_md(
 
 
 def _write_text(path: Path, content: str, *, mode: int | None = None) -> None:
-    path.write_text(content, encoding="utf-8", newline="\n")
+    if path.is_symlink():
+        raise ValueError(f"Refusing to overwrite symlink: {path}")
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(path, flags, 0o644 if mode is None else mode)
+    with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(content)
     if mode is not None:
         os.chmod(path, mode)
 
@@ -505,8 +615,11 @@ def _parse_manifest(manifest_path: Path) -> tuple[dict[str, str], list[dict[str,
     entries: dict[str, str] = {}
     errors: list[dict[str, str]] = []
     raw = manifest_path.read_text(encoding="utf-8")
-    for lineno, line in enumerate(raw.splitlines(), start=1):
-        if not line.strip():
+    if "\r" in raw:
+        errors.append({"file": MANIFEST_FILENAME, "error": "manifest must use LF line endings only"})
+        return entries, errors
+    for lineno, line in enumerate(raw.split("\n"), start=1):
+        if not line:
             continue
         if "  " not in line:
             errors.append(
@@ -555,21 +668,27 @@ def verify_bundle(bundle_dir: str | Path) -> dict[str, Any]:
     mismatches: list[dict[str, str]] = []
     files_checked = 0
     receipt_check: dict[str, Any] | None = None
+    controls_passed = True
 
-    if not root.is_dir():
+    if root.is_symlink() or not root.is_dir():
         return {
             "verified": False,
+            "controls_passed": False,
             "files_checked": 0,
             "mismatches": [],
             "missing": [MANIFEST_FILENAME, *REQUIRED_BUNDLE_FILES],
             "receipt_check": None,
         }
 
+    resolved_root = root.resolve()
     manifest_path = root / MANIFEST_FILENAME
     manifest_ok = True
     entries: dict[str, str] = {}
 
-    if not manifest_path.is_file():
+    if manifest_path.is_symlink():
+        manifest_ok = False
+        mismatches.append({"file": MANIFEST_FILENAME, "error": "symlink not permitted"})
+    elif not manifest_path.is_file():
         missing.append(MANIFEST_FILENAME)
         manifest_ok = False
     else:
@@ -583,15 +702,36 @@ def verify_bundle(bundle_dir: str | Path) -> dict[str, Any]:
             mismatches.append({"file": MANIFEST_FILENAME, "error": str(exc)})
 
     for req in REQUIRED_BUNDLE_FILES:
-        if req not in entries and manifest_path.is_file():
+        if req not in entries and manifest_path.is_file() and not manifest_path.is_symlink():
             manifest_ok = False
             missing.append(req)
 
+    # Reject any unexpected/unhashed files, directories, or symlinks inside the bundle.
+    expected_names = set(entries) | {MANIFEST_FILENAME}
+    for child in sorted(root.rglob("*")):
+        rel_child = child.relative_to(root).as_posix()
+        if child.is_symlink():
+            mismatches.append({"file": rel_child, "error": "symlink not permitted in bundle"})
+            continue
+        if child.is_dir():
+            mismatches.append({"file": rel_child, "error": "unexpected directory in bundle"})
+            continue
+        if rel_child not in expected_names:
+            mismatches.append({"file": rel_child, "error": "unexpected unhashed file in bundle"})
+
     for rel, expected in sorted(entries.items()):
         target = root / rel
-        if not target.is_file():
+        if target.is_symlink():
+            mismatches.append({"file": rel, "error": "symlink not permitted"})
+            continue
+        try:
+            resolved_target = target.resolve(strict=True)
+        except OSError:
             if rel not in missing:
                 missing.append(rel)
+            continue
+        if not resolved_target.is_relative_to(resolved_root) or not target.is_file():
+            mismatches.append({"file": rel, "error": "path escapes bundle directory"})
             continue
         try:
             actual = _sha256_file(target)
@@ -605,12 +745,13 @@ def verify_bundle(bundle_dir: str | Path) -> dict[str, Any]:
             )
 
     receipt_path = root / "receipt.json"
-    if not receipt_path.is_file():
+    receipt_obj: Any = None
+    if receipt_path.is_symlink() or not receipt_path.is_file():
         if "receipt.json" not in missing:
             missing.append("receipt.json")
     else:
         try:
-            receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+            receipt_obj = json.loads(receipt_path.read_text(encoding="utf-8"))
         except (OSError, UnicodeDecodeError, ValueError) as exc:
             receipt_check = {
                 "verified": False,
@@ -618,7 +759,36 @@ def verify_bundle(bundle_dir: str | Path) -> dict[str, Any]:
                 "error": f"invalid receipt.json: {exc}",
             }
         else:
-            receipt_check = verify_receipt(receipt)
+            receipt_check = verify_receipt(receipt_obj)
+            if isinstance(receipt_obj, dict):
+                controls_passed = _controls_passed(receipt_obj)
+
+    raw_path = root / "raw_payload.json"
+    if (
+        "raw_payload.json" in entries
+        and raw_path.is_file()
+        and not raw_path.is_symlink()
+        and isinstance(receipt_obj, dict)
+    ):
+        try:
+            raw_obj = json.loads(raw_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, ValueError) as exc:
+            mismatches.append({"file": "raw_payload.json", "error": f"invalid JSON: {exc}"})
+        else:
+            if isinstance(raw_obj, dict) and "empirical_receipt" in raw_obj:
+                try:
+                    if not hmac.compare_digest(
+                        canonical_json(raw_obj["empirical_receipt"]),
+                        canonical_json(receipt_obj),
+                    ):
+                        mismatches.append(
+                            {
+                                "file": "raw_payload.json",
+                                "error": "empirical_receipt does not match receipt.json",
+                            }
+                        )
+                except (TypeError, ValueError) as exc:
+                    mismatches.append({"file": "raw_payload.json", "error": str(exc)})
 
     verified = bool(
         manifest_ok
@@ -630,6 +800,7 @@ def verify_bundle(bundle_dir: str | Path) -> dict[str, Any]:
 
     return {
         "verified": verified,
+        "controls_passed": controls_passed,
         "files_checked": files_checked,
         "mismatches": mismatches,
         "missing": missing,

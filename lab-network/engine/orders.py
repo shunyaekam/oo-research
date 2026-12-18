@@ -72,11 +72,12 @@ def _deliverables(spec):
 
 
 class Orders:
-    def __init__(self, db, stripe_client=None):
+    def __init__(self, db, stripe_client=None, approvals=None):
         self.db = db
         self.ledger = Ledger(db)
         self.safety = SafetyGate(db)
         self.stripe = stripe_client
+        self.approvals = approvals
         self.root = db.settings.data_dir / "artifacts"
         self.root.mkdir(mode=0o700, exist_ok=True)
         self._key = db.settings.key("artifact-v1")
@@ -342,7 +343,13 @@ class Orders:
             return unpack(one(c, "SELECT * FROM quotes WHERE quote_id=?", (qid,)))
 
     def place_order(
-        self, org_id, quote_id, max_total_micro, token_id=None, campaign_id=None
+        self,
+        org_id,
+        quote_id,
+        max_total_micro,
+        token_id=None,
+        campaign_id=None,
+        approval_id=None,
     ):
         integer(max_total_micro, "max_total_micro")
         with self.db.read() as c:
@@ -362,6 +369,7 @@ class Orders:
                 "supplier_id": q["supplier_id"],
             },
         )
+        needs_approval = False
         with self.db.transaction() as c:
             previous = c.execute(
                 "SELECT orders.* FROM orders JOIN rfqs USING(rfq_id) WHERE request_id=?",
@@ -370,38 +378,74 @@ class Orders:
             if previous:
                 if (
                     previous["quote_id"] != quote_id
-                    or previous["price_micro"] > max_total_micro
+                    or (previous["price_micro"] > max_total_micro and not approval_id)
                 ):
                     raise EngineError(409, "rfq_already_booked")
                 return self.get_order(org_id, previous["order_id"])
             if q["expires_at"] <= now():
                 raise EngineError(409, "quote_expired")
-            if q["price_micro"] > max_total_micro:
-                raise EngineError(409, "price_exceeds_cap")
             oid = uid("ord")
-            Campaigns(self.db).reserve(org_id, campaign_id, oid, q["price_micro"])
-            self.ledger.reserve_hold(
-                org_id, q["price_micro"], oid, token_id, "place_order"
+            if q["price_micro"] > max_total_micro:
+                if approval_id and self.approvals is not None:
+                    self.approvals.consume_approved_for_order(
+                        c,
+                        org_id,
+                        approval_id,
+                        quote_id,
+                        q["supplier_id"],
+                        q["price_micro"],
+                        oid,
+                    )
+                else:
+                    needs_approval = True
+            if not needs_approval:
+                Campaigns(self.db).reserve(org_id, campaign_id, oid, q["price_micro"])
+                self.ledger.reserve_hold(
+                    org_id, q["price_micro"], oid, token_id, "place_order"
+                )
+                c.execute(
+                    """INSERT INTO orders VALUES(?,?,?,?,?,NULL,?,?,?,?,?,NULL,?)""",
+                    (
+                        oid,
+                        org_id,
+                        q["supplier_id"],
+                        q["rfq_id"],
+                        quote_id,
+                        oid,
+                        q["price_micro"],
+                        q["payout_micro"],
+                        canonical(q["terms"]),
+                        "quoted",
+                        now(),
+                    ),
+                )
+                for state in ("quoted", "reserved", "dispatching"):
+                    _event(c, oid, state, {"quote_id": quote_id})
+                return self.get_order(org_id, oid)
+        if self.approvals is not None:
+            sheet = self.approvals.create_approval(
+                org_id=org_id,
+                endpoint_id="place_order",
+                supplier=q["supplier_id"],
+                amount_micro=q["price_micro"],
+                cap_micro=max_total_micro,
+                reason="price_exceeds_cap",
+                request_summary={
+                    "quote_id": quote_id,
+                    "rfq_id": q["rfq_id"],
+                    "price_micro": q["price_micro"],
+                    "max_total_micro": max_total_micro,
+                },
+                agent_token_id=token_id,
             )
-            c.execute(
-                """INSERT INTO orders VALUES(?,?,?,?,?,NULL,?,?,?,?,?,NULL,?)""",
-                (
-                    oid,
-                    org_id,
-                    q["supplier_id"],
-                    q["rfq_id"],
-                    quote_id,
-                    oid,
-                    q["price_micro"],
-                    q["payout_micro"],
-                    canonical(q["terms"]),
-                    "quoted",
-                    now(),
-                ),
+            raise EngineError(
+                409,
+                "price_exceeds_cap",
+                approval_id=sheet["approval_id"],
+                approve_url=sheet["approve_url"],
+                expires_at=sheet["expires_at"],
             )
-            for state in ("quoted", "reserved", "dispatching"):
-                _event(c, oid, state, {"quote_id": quote_id})
-            return self.get_order(org_id, oid)
+        raise EngineError(409, "price_exceeds_cap")
 
     def get_order(self, org_id, order_id):
         with self.db.read() as c:

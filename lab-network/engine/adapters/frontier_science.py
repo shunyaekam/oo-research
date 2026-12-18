@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import csv
-import gzip
 import hashlib
 import io
+import ipaddress
 import json
 import math
 import re
@@ -13,11 +13,12 @@ import statistics
 import struct
 import threading
 import time
+import zlib
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import httpx
 from jsonschema import Draft202012Validator
@@ -60,6 +61,9 @@ UPSTREAM_MIRRORS: dict[str, tuple[str, ...]] = {
     ),
 }
 RETRYABLE_STATUS_CODES = frozenset({429, 502, 503, 504})
+REDIRECT_STATUS_CODES = frozenset({301, 302, 303, 307, 308})
+MAX_ARCHIVE_RESPONSE_BYTES = 16 * 1024 * 1024
+MAX_FITS_PIXELS = 4_000_000
 FITS_ALLOWED_HOSTS = frozenset(
     {
         "archive.lco.global",
@@ -854,12 +858,94 @@ class FrontierScienceAdapter(ProviderAdapter):
                 state="failed", payload={"error": "upstream_unavailable"}
             )
 
+    def close(self) -> None:
+        with self._pool_lock:
+            if self._shared_client is not None and not self._shared_client.is_closed:
+                self._shared_client.close()
+                self._shared_client = None
+
+    @staticmethod
+    def _validate_redirect_target(url: str, *, allowed_hosts: frozenset[str] | None = None) -> str:
+        parsed = urlparse(url)
+        if parsed.scheme.lower() != "https":
+            raise ValueError(f"Non-HTTPS redirect target blocked: {parsed.scheme}")
+        if parsed.username is not None or parsed.password is not None:
+            raise ValueError("URL userinfo blocked.")
+        if parsed.port is not None and parsed.port != 443:
+            raise ValueError(f"Non-443 port blocked: {parsed.port}")
+        host = (parsed.hostname or "").lower().rstrip(".")
+        if not host or host == "localhost" or host.endswith((".local", ".internal", ".localhost")):
+            raise ValueError(f"Disallowed host: {host}")
+        try:
+            ip = ipaddress.ip_address(host)
+        except ValueError:
+            ip = None
+        if ip is not None:
+            raise ValueError(f"IP literal redirect blocked: {host}")
+        if allowed_hosts is not None and host not in allowed_hosts:
+            raise ValueError(f"Redirect host '{host}' is not in the scientific archive allowlist.")
+        return host
+
+    def _stream_bounded(
+        self,
+        client: httpx.Client,
+        method: str,
+        url: str,
+        *,
+        params: dict[str, Any] | None = None,
+        data: dict[str, Any] | str | None = None,
+        headers: dict[str, str] | None = None,
+        max_bytes: int = MAX_ARCHIVE_RESPONSE_BYTES,
+        allowed_hosts: frozenset[str] | None = None,
+    ) -> tuple[int, bytes, str]:
+        current_url = url
+        current_method = method
+        current_params = params
+        current_data = data
+        for _hop in range(4):
+            with client.stream(
+                current_method,
+                current_url,
+                params=current_params,
+                data=current_data,
+                headers=headers,
+                follow_redirects=False,
+            ) as response:
+                if response.status_code in REDIRECT_STATUS_CODES:
+                    location = response.headers.get("Location")
+                    if not location:
+                        response.raise_for_status()
+                    next_url = urljoin(current_url, location)
+                    self._validate_redirect_target(next_url, allowed_hosts=allowed_hosts)
+                    current_url = next_url
+                    if response.status_code in {301, 302, 303}:
+                        current_method = "GET"
+                        current_params = None
+                        current_data = None
+                    continue
+                if response.status_code in RETRYABLE_STATUS_CODES:
+                    return response.status_code, b"", ""
+                if response.status_code >= 400:
+                    response.read()
+                    response.raise_for_status()
+                buf = bytearray()
+                for chunk in response.iter_bytes():
+                    buf.extend(chunk)
+                    if len(buf) > max_bytes:
+                        raise ValueError("Response exceeds size limit.")
+                raw_bytes = bytes(buf)
+                encoding = response.encoding or "utf-8"
+                return response.status_code, raw_bytes, raw_bytes.decode(
+                    encoding, errors="replace"
+                )
+        raise ValueError("Too many redirects from upstream archive.")
+
     def _build_client(self) -> httpx.Client:
         return httpx.Client(
             transport=self.transport,
             timeout=self.timeout,
             trust_env=False,
-            follow_redirects=True,
+            follow_redirects=False,
             limits=httpx.Limits(
                 max_connections=64,
                 max_keepalive_connections=32,
@@ -899,19 +985,39 @@ class FrontierScienceAdapter(ProviderAdapter):
             return encoded, encoded.decode("utf-8")
 
         if self.http_client is not None:
-            response = self.http_client.request(
-                method, url, params=params, data=data, headers=merged_headers
+            status_code, raw_bytes, raw_text = self._stream_bounded(
+                self.http_client,
+                method,
+                url,
+                params=params,
+                data=data,
+                headers=merged_headers,
             )
-            response.raise_for_status()
-            return response.content, response.text
+            if status_code >= 400:
+                raise httpx.HTTPStatusError(
+                    f"HTTP {status_code}",
+                    request=httpx.Request(method, url),
+                    response=httpx.Response(status_code),
+                )
+            return raw_bytes, raw_text
 
         if self.transport is not None:
             with self._build_client() as client:
-                response = client.request(
-                    method, url, params=params, data=data, headers=merged_headers
+                status_code, raw_bytes, raw_text = self._stream_bounded(
+                    client,
+                    method,
+                    url,
+                    params=params,
+                    data=data,
+                    headers=merged_headers,
                 )
-                response.raise_for_status()
-                return response.content, response.text
+                if status_code >= 400:
+                    raise httpx.HTTPStatusError(
+                        f"HTTP {status_code}",
+                        request=httpx.Request(method, url),
+                        response=httpx.Response(status_code),
+                    )
+                return raw_bytes, raw_text
 
         client = self._get_pooled_client()
         candidates = UPSTREAM_MIRRORS.get(url, (url,))
@@ -921,21 +1027,24 @@ class FrontierScienceAdapter(ProviderAdapter):
         last_error: Exception | None = None
         for idx, target_url in enumerate(attempts):
             try:
-                response = client.request(
+                status_code, raw_bytes, raw_text = self._stream_bounded(
+                    client,
                     method,
                     target_url,
                     params=params,
                     data=data,
                     headers=merged_headers,
                 )
-                if (
-                    response.status_code in RETRYABLE_STATUS_CODES
-                    and idx + 1 < len(attempts)
-                ):
-                    time.sleep(0.25 * (idx + 1))
-                    continue
-                response.raise_for_status()
-                return response.content, response.text
+                if status_code in RETRYABLE_STATUS_CODES:
+                    if idx + 1 < len(attempts):
+                        time.sleep(0.25 * (idx + 1))
+                        continue
+                    raise httpx.HTTPStatusError(
+                        f"HTTP {status_code}",
+                        request=httpx.Request(method, target_url),
+                        response=httpx.Response(status_code),
+                    )
+                return raw_bytes, raw_text
             except httpx.RequestError as exc:
                 last_error = exc
                 if idx + 1 < len(attempts):
@@ -2169,7 +2278,17 @@ class FrontierScienceAdapter(ProviderAdapter):
         max_sources = int(params.get("max_sources", 10))
         raw = self._fetch_bytes(url, max_bytes=FITS_MAX_BYTES)
         raw_sha256 = hashlib.sha256(raw).hexdigest()
-        fits_bytes = gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
+        if raw[:2] == b"\x1f\x8b":
+            decompressor = zlib.decompressobj(16 + zlib.MAX_WBITS)
+            fits_bytes = decompressor.decompress(raw, FITS_MAX_BYTES + 1)
+            if len(fits_bytes) > FITS_MAX_BYTES or decompressor.unconsumed_tail:
+                raise ValueError("Decompressed FITS exceeds size limit.")
+            tail = decompressor.flush()
+            if len(fits_bytes) + len(tail) > FITS_MAX_BYTES:
+                raise ValueError("Decompressed FITS exceeds size limit.")
+            fits_bytes += tail
+        else:
+            fits_bytes = raw
         reduced = _reduce_fits_image(fits_bytes, max_sources=max_sources)
         receipt = build_receipt(
             endpoint_id="astro.fits.reduce",
@@ -2306,21 +2425,35 @@ class FrontierScienceAdapter(ProviderAdapter):
                 return data
             raise ValueError("Custom fetcher returned unsupported FITS payload.")
         if self.http_client is not None:
-            resp = self.http_client.get(url, follow_redirects=True)
-            resp.raise_for_status()
-            if len(resp.content) > max_bytes:
-                raise ValueError("Response exceeds size limit.")
-            return resp.content
-        with self._build_client() as client, client.stream(
-            "GET", url, follow_redirects=True
-        ) as resp:
-            resp.raise_for_status()
-            buf = bytearray()
-            for chunk in resp.iter_bytes():
-                buf.extend(chunk)
-                if len(buf) > max_bytes:
-                    raise ValueError("Response exceeds size limit.")
-            return bytes(buf)
+            status_code, raw_bytes, _ = self._stream_bounded(
+                self.http_client,
+                "GET",
+                url,
+                max_bytes=max_bytes,
+                allowed_hosts=FITS_ALLOWED_HOSTS,
+            )
+            if status_code >= 400:
+                raise httpx.HTTPStatusError(
+                    f"HTTP {status_code}",
+                    request=httpx.Request("GET", url),
+                    response=httpx.Response(status_code),
+                )
+            return raw_bytes
+        with self._build_client() as client:
+            status_code, raw_bytes, _ = self._stream_bounded(
+                client,
+                "GET",
+                url,
+                max_bytes=max_bytes,
+                allowed_hosts=FITS_ALLOWED_HOSTS,
+            )
+            if status_code >= 400:
+                raise httpx.HTTPStatusError(
+                    f"HTTP {status_code}",
+                    request=httpx.Request("GET", url),
+                    response=httpx.Response(status_code),
+                )
+            return raw_bytes
 
 
 def _parse_vizier_tsv(text: str, *, limit: int = 10) -> list[dict[str, Any]]:
@@ -2430,6 +2563,10 @@ def _reduce_fits_image(raw: bytes, *, max_sources: int = 10) -> dict[str, Any]:
         raise ValueError(f"Unsupported FITS BITPIX={bitpix}.")
 
     n_frame = nx * ny
+    if n_frame <= 0 or n_frame > MAX_FITS_PIXELS:
+        raise ValueError(
+            f"FITS frame pixel count ({n_frame}) exceeds limit ({MAX_FITS_PIXELS})."
+        )
     fmt = ">" + fmt_map[bitpix] * n_frame
     pixels = struct.unpack_from(fmt, best_data, 0)
     vals = [

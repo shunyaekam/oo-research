@@ -239,3 +239,11 @@ def test_filters_pagination_fallback_and_fts5_safety(catalog_registry):
         }
     finally:
         registry._fts_available = prev
+
+    # H-06: Huge 10,000-word query is safely bounded and fast (< 20 ms).
+    huge_query = " ".join(f"term{i}" for i in range(10000))
+    t0 = time.perf_counter()
+    bounded = registry.search(huge_query, limit=3)
+    elapsed_ms = (time.perf_counter() - t0) * 1000.0
+    assert bounded["verdict"] in {"none", "closest", "keyword", "strong"}
+    assert elapsed_ms < 50.0

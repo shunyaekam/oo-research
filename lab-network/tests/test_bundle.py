@@ -89,8 +89,8 @@ def test_export_creates_required_files_and_metadata(tmp_path):
     assert mode == 0o755
     cmd_text = cmd_path.read_text(encoding="utf-8")
     assert cmd_text.startswith("#!/bin/sh\n")
-    assert "python3 verify.py" in cmd_text
-    assert receipt["replay_command"] in cmd_text
+    assert "python3 -I verify.py" in cmd_text
+    assert "toorus call astro.falsify.target" in cmd_text
     assert "https://api.research.shunyaekam.com" in cmd_text
 
     # env.lock.json contains runtime and version metadata
@@ -301,3 +301,63 @@ def test_cli_bundle_export_and_verify_end_to_end(tmp_path, capsys):
     tampered_out = json.loads(capsys.readouterr().out)
     assert tampered_out["verified"] is False
     assert any(m.get("file") == "report.md" for m in tampered_out["mismatches"])
+
+
+def test_redteam_c01_c02_m01_m02_bundle_hardening(tmp_path):
+    """C-01 shell injection, C-02 sys.path[0] hijack, M-01 failed controls, M-02 symlinks/raw_payload."""
+    import hashlib
+
+    from engine.verify_receipt import canonical_json
+
+    # C-01: crafted replay_command with newline breakout must NEVER execute under `sh commands.sh`.
+    evil = _sample_receipt()
+    evil["replay_command"] = "true\nfi\ntouch pwned.marker\nif true; then\n  true"
+    evil["negative_controls"] = [
+        {"name": "bright_neighbor_check", "passed": False, "detail": "Contaminated by 8.2 mag star"}
+    ]
+    unsigned = {k: v for k, v in evil.items() if k != "receipt_sha256"}
+    evil["receipt_sha256"] = hashlib.sha256(
+        canonical_json(unsigned).encode("utf-8")
+    ).hexdigest()
+
+    bundle_dir = tmp_path / "hardened-bundle"
+    export_bundle(evil, bundle_dir, raw_payload={"empirical_receipt": evil})
+    report_text = (bundle_dir / "report.md").read_text(encoding="utf-8")
+    assert "INTEGRITY_OK (NEGATIVE CONTROLS FAILED)" in report_text
+
+    res = verify_bundle(bundle_dir)
+    assert res["verified"] is True
+    assert res["controls_passed"] is False
+
+    sh_proc = subprocess.run(
+        ["sh", "commands.sh"],
+        cwd=bundle_dir,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert sh_proc.returncode == 0, sh_proc.stderr
+    assert not (bundle_dir / "pwned.marker").exists()
+
+    # C-02: dropping unhashed hashlib.py must fail verify_bundle AND never run via `sh commands.sh` (`python3 -I`).
+    hijack = bundle_dir / "hashlib.py"
+    hijack.write_text('print("HIJACKED_HASHLIB"); raise SystemExit(0)\n', encoding="utf-8")
+    assert verify_bundle(bundle_dir)["verified"] is False
+    hijack_proc = subprocess.run(
+        ["sh", "commands.sh"],
+        cwd=bundle_dir,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert hijack_proc.returncode == 1
+    assert "HIJACKED_HASHLIB" not in hijack_proc.stdout
+    hijack.unlink()
+    assert verify_bundle(bundle_dir)["verified"] is True
+
+    # M-02: symlink replacement fails verification even if target content matches hash.
+    outside = tmp_path / "outside_report.md"
+    outside.write_text(report_text, encoding="utf-8")
+    (bundle_dir / "report.md").unlink()
+    (bundle_dir / "report.md").symlink_to(outside)
+    assert verify_bundle(bundle_dir)["verified"] is False

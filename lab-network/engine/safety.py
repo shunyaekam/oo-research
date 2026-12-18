@@ -26,7 +26,16 @@ class SafetyGate:
 
     def screen(self, org_id, request):
         raw = canonical(request)
-        text = re.sub(r"[^\w]+|_", " ", unicodedata.normalize("NFKC", raw).casefold())
+        screen_target = (
+            request["params"]
+            if isinstance(request, dict) and "params" in request
+            else request
+        )
+        text = re.sub(
+            r"[^\w]+|_",
+            " ",
+            unicodedata.normalize("NFKC", canonical(screen_target)).casefold(),
+        )
         reasons = [k for k, p in _BLOCK.items() if re.search(p, text)]
         decision, risk = "block", "high"
         if not reasons:

@@ -1,0 +1,1423 @@
+{
+  "license": "Apache-2.0",
+  "schema_version": "toorus.declarative_rest_pack.v1",
+  "source": "harvard-tooluniverse-apache-2.0",
+  "tool_count": 25,
+  "tools": [
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "protein.structure",
+      "description": "Fetch AlphaFold Protein Structure Database predicted 3D model metadata, pLDDT confidence, and mmCIF/PDB URLs by UniProt accession.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.alphafold.prediction",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "uniprot_id": {
+            "description": "UniProt accession (e.g. P04637).",
+            "maxLength": 32,
+            "minLength": 4,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uniprot_id"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {
+        "uniprot_id": "uniprot_id"
+      },
+      "provider": "AlphaFold DB",
+      "query_params": {},
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "fields": [
+          "entryId",
+          "gene",
+          "uniprotAccession",
+          "uniprotId",
+          "uniprotDescription",
+          "organismScientificName",
+          "globalMetricValue",
+          "fractionPlddtVeryLow",
+          "fractionPlddtLow",
+          "fractionPlddtConfident",
+          "fractionPlddtVeryHigh",
+          "cifUrl",
+          "pdbUrl",
+          "paeImageUrl",
+          "latestVersion"
+        ],
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 10
+      },
+      "source_name": "AlphaFold_get_prediction",
+      "static_query_params": {},
+      "url": "https://alphafold.ebi.ac.uk/api/prediction/{uniprot_id}"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "chemistry.ontology",
+      "description": "Search EMBL-EBI ChEBI 2.0 chemical ontology for small molecules, metabolites, formulas, masses, and ChEBI identifiers.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.chebi.search",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "page": {
+            "description": "1-based result page number.",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "size": {
+            "description": "Maximum ChEBI hits to return.",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "term": {
+            "description": "Chemical name or synonym query (e.g. aspirin).",
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "term"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {},
+      "provider": "EMBL-EBI ChEBI",
+      "query_params": {
+        "page": "page",
+        "size": "size",
+        "term": "term"
+      },
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 15,
+        "root_path": "results"
+      },
+      "source_name": "ChEBI_search_compounds",
+      "static_query_params": {},
+      "url": "https://www.ebi.ac.uk/chebi/backend/api/public/es_search/"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "clinical.trials",
+      "description": "Search ClinicalTrials.gov API v2 for registered interventional and observational studies by condition, drug, or keyword.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.clinicaltrials.search",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "page_size": {
+            "description": "Number of studies to return.",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Search term for trials (condition, intervention, or NCT ID).",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {},
+      "provider": "ClinicalTrials.gov",
+      "query_params": {
+        "page_size": "pageSize",
+        "query": "query.term"
+      },
+      "rate_limit_rps": 3.0,
+      "response_format": "json",
+      "response_projection": {
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 10,
+        "root_path": "studies"
+      },
+      "source_name": "ClinicalTrials_search_studies",
+      "static_query_params": {
+        "fields": "NCTId,BriefTitle,OverallStatus,Phase,Condition"
+      },
+      "url": "https://clinicaltrials.gov/api/v2/studies"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "literature.audit",
+      "description": "Resolve scholarly works and bibliographic metadata from Crossref by DOI filter (e.g. doi:10.1038/nature12373) or title query.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.crossref.work",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "filter": {
+            "description": "Crossref filter expression such as doi:10.1038/nature12373.",
+            "maxLength": 200,
+            "minLength": 3,
+            "type": "string"
+          },
+          "query": {
+            "description": "Bibliographic search text (title, author, or journal).",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "rows": {
+            "description": "Number of works to return.",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {},
+      "provider": "Crossref",
+      "query_params": {
+        "filter": "filter",
+        "query": "query.bibliographic",
+        "rows": "rows"
+      },
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "fields": [
+          "DOI",
+          "title",
+          "type",
+          "publisher",
+          "published",
+          "is-referenced-by-count",
+          "container-title",
+          "URL"
+        ],
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 10,
+        "root_path": "message.items"
+      },
+      "source_name": "Crossref_search_works",
+      "static_query_params": {},
+      "url": "https://api.crossref.org/works"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "literature.doi",
+      "description": "Search DataCite DOI metadata for datasets, software releases, Zenodo records, and research outputs.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.datacite.doi",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "page_size": {
+            "description": "Maximum DOI records to return.",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "DOI string or keyword search query.",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {},
+      "provider": "DataCite",
+      "query_params": {
+        "page_size": "page[size]",
+        "query": "query"
+      },
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "fields": [
+          "id",
+          "type",
+          "attributes"
+        ],
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 10,
+        "root_path": "data"
+      },
+      "source_name": "DataCite_lookup_doi",
+      "static_query_params": {},
+      "url": "https://api.datacite.org/dois"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "genomics.ensembl",
+      "description": "Look up genomic coordinates, biotype, strand, assembly, and canonical symbol by Ensembl gene, transcript, or protein ID.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.ensembl.gene.lookup",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "ensembl_id": {
+            "description": "Ensembl stable identifier (e.g. ENSG00000141510).",
+            "maxLength": 40,
+            "minLength": 6,
+            "pattern": "^[A-Za-z0-9._-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ensembl_id"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {
+        "ensembl_id": "ensembl_id"
+      },
+      "provider": "Ensembl",
+      "query_params": {},
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 20
+      },
+      "source_name": "Ensembl_lookup_gene",
+      "static_query_params": {
+        "content-type": "application/json"
+      },
+      "url": "https://rest.ensembl.org/lookup/id/{ensembl_id}"
+    },
+    {
+      "body_params": {
+        "hgvs_notations": "hgvs_notations"
+      },
+      "cache_ttl_seconds": 300,
+      "capability": "genomics.variant",
+      "description": "Annotate human genetic variants in HGVS notation using the Ensembl Variant Effect Predictor (VEP) REST POST API.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "id": "tu.ensembl.vep.hgvs",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "hgvs_notations": {
+            "description": "List of HGVS variant strings (e.g. ['9:g.22125504G>C']).",
+            "items": {
+              "maxLength": 128,
+              "minLength": 3,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "hgvs_notations"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "POST",
+      "path_params": {},
+      "provider": "Ensembl",
+      "query_params": {},
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "fields": [
+          "id",
+          "input",
+          "assembly_name",
+          "seq_region_name",
+          "start",
+          "end",
+          "allele_string",
+          "most_severe_consequence",
+          "transcript_consequences",
+          "colocated_variants"
+        ],
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 10
+      },
+      "source_name": "Ensembl_vep_hgvs",
+      "static_query_params": {},
+      "url": "https://rest.ensembl.org/vep/human/hgvs"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "literature.search",
+      "description": "Search Europe PMC biomedical publications, PubMed Central full-text articles, and life-science preprints.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.europepmc.search",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "page_size": {
+            "description": "Maximum number of articles to return.",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Europe PMC search query (keywords, author, PMID, or DOI).",
+            "maxLength": 240,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {},
+      "provider": "EMBL-EBI Europe PMC",
+      "query_params": {
+        "page_size": "pageSize",
+        "query": "query"
+      },
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "fields": [
+          "id",
+          "source",
+          "pmid",
+          "pmcid",
+          "doi",
+          "title",
+          "authorString",
+          "journalTitle",
+          "pubYear",
+          "citedByCount",
+          "isOpenAccess"
+        ],
+        "max_bytes": 16384,
+        "max_depth": 4,
+        "max_list_items": 15,
+        "root_path": "resultList.result"
+      },
+      "source_name": "EuropePMC_search_articles",
+      "static_query_params": {
+        "format": "json"
+      },
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "protein.domain",
+      "description": "Retrieve InterPro protein family, domain, repeat, and conserved site annotations by InterPro accession.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.interpro.entry",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "accession": {
+            "description": "InterPro accession (e.g. IPR000001).",
+            "maxLength": 24,
+            "minLength": 5,
+            "pattern": "^IPR\\d+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "accession"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {
+        "accession": "accession"
+      },
+      "provider": "EMBL-EBI InterPro",
+      "query_params": {},
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 20,
+        "root_path": "metadata"
+      },
+      "source_name": "InterPro_get_entry",
+      "static_query_params": {},
+      "url": "https://www.ebi.ac.uk/interpro/api/entry/interpro/{accession}"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "bio.pathway",
+      "description": "Search KEGG genes database by gene symbol or keyword and return matching KEGG entry identifiers and descriptions.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "text/plain"
+      },
+      "id": "tu.kegg.find.gene",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Gene symbol or single keyword token (e.g. p53 or TP53).",
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9._+-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {
+        "query": "query"
+      },
+      "provider": "KEGG",
+      "query_params": {},
+      "rate_limit_rps": 2.0,
+      "response_format": "text",
+      "response_projection": {
+        "max_bytes": 8192,
+        "max_depth": 4,
+        "max_list_items": 25
+      },
+      "source_name": "KEGG_find_genes",
+      "static_query_params": {},
+      "url": "https://rest.kegg.jp/find/genes/{query}"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "bio.pathway",
+      "description": "Retrieve a flat-file KEGG entry record (gene, pathway, drug, or compound) by KEGG identifier such as hsa:7157.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "text/plain"
+      },
+      "id": "tu.kegg.get.entry",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "entry_id": {
+            "description": "KEGG entry identifier (e.g. hsa:7157 or hsa04115).",
+            "maxLength": 64,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9._:+-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entry_id"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {
+        "entry_id": "entry_id"
+      },
+      "provider": "KEGG",
+      "query_params": {},
+      "rate_limit_rps": 2.0,
+      "response_format": "text",
+      "response_projection": {
+        "max_bytes": 12288,
+        "max_depth": 4,
+        "max_list_items": 20
+      },
+      "source_name": "KEGG_get_entry",
+      "static_query_params": {},
+      "url": "https://rest.kegg.jp/get/{entry_id}"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "chemistry.properties",
+      "description": "Query MyChem.info unified chemical annotation service for drug identifiers, InChIKey, PubChem, ChEMBL, and DrugBank records.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.mychem.query",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated dot paths to project (e.g. pubchem.molecular_formula,chembl.molecule_chembl_id).",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "q": {
+            "description": "Chemical name, InChIKey, SMILES, or DrugBank/ChEMBL query.",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "size": {
+            "description": "Maximum chemical hits to return.",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {},
+      "provider": "MyChem.info",
+      "query_params": {
+        "fields": "fields",
+        "q": "q",
+        "size": "size"
+      },
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 15,
+        "root_path": "hits"
+      },
+      "source_name": "MyChem_query",
+      "static_query_params": {
+        "fields": "chembl,pubchem,drugbank.name,drugbank.indication,unii"
+      },
+      "url": "https://mychem.info/v1/query"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "genomics.gene",
+      "description": "Query MyGene.info gene annotation API for Entrez/Ensembl IDs, symbols, aliases, genomic position, and functional summaries.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.mygene.query",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated gene annotation fields to return.",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "q": {
+            "description": "Gene symbol, Entrez ID, or keyword query (e.g. TP53).",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "size": {
+            "description": "Maximum gene hits to return.",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "species": {
+            "description": "Species name or taxonomy ID (e.g. human or 9606).",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {},
+      "provider": "MyGene.info",
+      "query_params": {
+        "fields": "fields",
+        "q": "q",
+        "size": "size",
+        "species": "species"
+      },
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 15,
+        "root_path": "hits"
+      },
+      "source_name": "MyGene_query",
+      "static_query_params": {},
+      "url": "https://mygene.info/v3/query"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "genomics.variant",
+      "description": "Query MyVariant.info aggregated human genetic variant annotations (ClinVar, dbSNP, CADD, gnomAD) by rsID or HGVS.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.myvariant.query",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated annotation paths (e.g. clinvar,dbnsfp.genename).",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "q": {
+            "description": "rsID, HGVS string, or field query (e.g. rs121913529).",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "size": {
+            "description": "Maximum variant hits to return.",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {},
+      "provider": "MyVariant.info",
+      "query_params": {
+        "fields": "fields",
+        "q": "q",
+        "size": "size"
+      },
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 15,
+        "root_path": "hits"
+      },
+      "source_name": "MyVariant_query",
+      "static_query_params": {},
+      "url": "https://myvariant.info/v1/query"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "drug.targets",
+      "description": "Search Open Targets Platform v4 for drug targets, diseases, and therapeutic drugs via structured GraphQL POST.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "id": "tu.opentargets.search",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Target gene, disease, or drug name (e.g. TP53 or Alzheimer).",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "size": {
+            "description": "Maximum number of Open Targets hits to return.",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "json_body_template": {
+        "query": "query($q: String!, $size: Int!) { search(queryString: $q, page: {index: 0, size: $size}) { total hits { id name entity description } } }",
+        "variables": {
+          "q": "$query",
+          "size": "$size|5"
+        }
+      },
+      "license": "Apache-2.0",
+      "method": "POST",
+      "path_params": {},
+      "provider": "Open Targets",
+      "query_params": {},
+      "rate_limit_rps": 4.0,
+      "response_format": "json",
+      "response_projection": {
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 15,
+        "root_path": "data.search.hits"
+      },
+      "source_name": "OpenTargets_search",
+      "static_query_params": {},
+      "url": "https://api.platform.opentargets.org/api/v4/graphql"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "materials.structure",
+      "description": "Query Materials Project OPTIMADE v1 REST API for inorganic crystal structures, chemical formulas, and lattice metadata.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.optimade.mp.structures",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "filter": {
+            "description": "OPTIMADE filter expression (e.g. elements HAS ALL \"Li\", \"O\").",
+            "maxLength": 240,
+            "minLength": 1,
+            "type": "string"
+          },
+          "page_limit": {
+            "description": "Maximum crystal structures to return.",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "response_fields": {
+            "description": "Comma-separated OPTIMADE attribute names.",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {},
+      "provider": "Materials Project OPTIMADE",
+      "query_params": {
+        "filter": "filter",
+        "page_limit": "page_limit",
+        "response_fields": "response_fields"
+      },
+      "rate_limit_rps": 3.0,
+      "response_format": "json",
+      "response_projection": {
+        "fields": [
+          "id",
+          "type",
+          "attributes"
+        ],
+        "max_bytes": 16384,
+        "max_depth": 4,
+        "max_list_items": 10,
+        "root_path": "data"
+      },
+      "source_name": "OPTIMADE_MP_structures",
+      "static_query_params": {},
+      "url": "https://optimade.materialsproject.org/v1/structures"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "protein.structure",
+      "description": "Fetch PDBe (Protein Data Bank in Europe) experimental summary metadata for a 4-character PDB entry ID.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.pdbe.summary",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "pdb_id": {
+            "description": "4-character PDB identifier (e.g. 4hhb).",
+            "maxLength": 8,
+            "minLength": 4,
+            "pattern": "^[A-Za-z0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pdb_id"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {
+        "pdb_id": "pdb_id"
+      },
+      "provider": "EMBL-EBI PDBe",
+      "query_params": {},
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 10
+      },
+      "source_name": "PDBe_get_summary",
+      "static_query_params": {},
+      "url": "https://www.ebi.ac.uk/pdbe/api/pdb/entry/summary/{pdb_id}"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "chemistry.properties",
+      "description": "Resolve a chemical compound name to PubChem Compound IDs (CIDs) using NCBI PUG REST.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.pubchem.compound.name",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "description": "Chemical compound name (single token/hyphenated, e.g. aspirin or caffeine).",
+            "maxLength": 120,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9._:+-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {
+        "name": "name"
+      },
+      "provider": "PubChem",
+      "query_params": {},
+      "rate_limit_rps": 4.0,
+      "response_format": "json",
+      "response_projection": {
+        "max_bytes": 8192,
+        "max_depth": 4,
+        "max_list_items": 20,
+        "root_path": "IdentifierList"
+      },
+      "source_name": "PubChem_name_to_cid",
+      "static_query_params": {},
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{name}/cids/JSON"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "chemistry.properties",
+      "description": "Retrieve PubChem molecular formula, molecular weight, canonical SMILES, InChIKey, and IUPAC name for a compound CID.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.pubchem.compound.props",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cid": {
+            "description": "Numeric PubChem Compound ID (e.g. 2244).",
+            "maxLength": 20,
+            "minLength": 1,
+            "pattern": "^\\d+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cid"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {
+        "cid": "cid"
+      },
+      "provider": "PubChem",
+      "query_params": {},
+      "rate_limit_rps": 4.0,
+      "response_format": "json",
+      "response_projection": {
+        "max_bytes": 8192,
+        "max_depth": 4,
+        "max_list_items": 10,
+        "root_path": "PropertyTable.Properties"
+      },
+      "source_name": "PubChem_cid_properties",
+      "static_query_params": {},
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{cid}/property/MolecularFormula,MolecularWeight,CanonicalSMILES,InChIKey,IUPACName/JSON"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "protein.structure",
+      "description": "Retrieve core structural, experimental method, resolution, and citation metadata from RCSB PDB for a PDB entry ID.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.rcsb.pdb.entry",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "pdb_id": {
+            "description": "4-character PDB entry ID (e.g. 4HHB).",
+            "maxLength": 8,
+            "minLength": 4,
+            "pattern": "^[A-Za-z0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pdb_id"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {
+        "pdb_id": "pdb_id"
+      },
+      "provider": "RCSB PDB",
+      "query_params": {},
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "fields": [
+          "rcsb_id",
+          "struct",
+          "exptl",
+          "rcsb_entry_info",
+          "rcsb_accession_info",
+          "rcsb_primary_citation",
+          "cell"
+        ],
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 10
+      },
+      "source_name": "RCSB_get_entry",
+      "static_query_params": {},
+      "url": "https://data.rcsb.org/rest/v1/core/entry/{pdb_id}"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "bio.pathway",
+      "description": "Fetch curated Reactome biological pathway, reaction, or complex metadata by stable Reactome identifier.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.reactome.pathway",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "pathway_id": {
+            "description": "Reactome stable identifier (e.g. R-HSA-109581).",
+            "maxLength": 40,
+            "minLength": 4,
+            "pattern": "^[A-Za-z0-9._-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pathway_id"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {
+        "pathway_id": "pathway_id"
+      },
+      "provider": "Reactome",
+      "query_params": {},
+      "rate_limit_rps": 4.0,
+      "response_format": "json",
+      "response_projection": {
+        "fields": [
+          "dbId",
+          "stId",
+          "stIdVersion",
+          "displayName",
+          "speciesName",
+          "schemaClass",
+          "isInDisease",
+          "isInferred",
+          "summation",
+          "compartment"
+        ],
+        "max_bytes": 16384,
+        "max_depth": 4,
+        "max_list_items": 10
+      },
+      "source_name": "Reactome_get_pathway",
+      "static_query_params": {},
+      "url": "https://reactome.org/ContentService/data/query/{pathway_id}"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "facilities.global",
+      "description": "Search the Research Organization Registry (ROR v2) for universities, national labs, institutes, and persistent ROR IDs.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.ror.org.search",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "Organization name or keyword (e.g. MIT or CERN).",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {},
+      "provider": "ROR",
+      "query_params": {
+        "query": "query"
+      },
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "fields": [
+          "id",
+          "names",
+          "types",
+          "status",
+          "locations",
+          "links"
+        ],
+        "max_bytes": 16384,
+        "max_depth": 4,
+        "max_list_items": 10,
+        "root_path": "items"
+      },
+      "source_name": "ROR_search_organizations",
+      "static_query_params": {},
+      "url": "https://api.ror.org/v2/organizations"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "protein.interaction",
+      "description": "Retrieve protein-protein interaction (PPI) network edges and confidence scores from STRING DB for target proteins.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.stringdb.interactions",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "identifiers": {
+            "description": "Protein symbol(s) or STRING IDs separated by newline or carriage return (e.g. TP53).",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "limit": {
+            "description": "Maximum interaction edges per protein.",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "required_score": {
+            "description": "Minimum STRING combined score (0-1000).",
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "species": {
+            "description": "NCBI taxon ID (e.g. 9606 for human).",
+            "maximum": 9999999,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "identifiers"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {},
+      "provider": "STRING DB",
+      "query_params": {
+        "identifiers": "identifiers",
+        "limit": "limit",
+        "required_score": "required_score",
+        "species": "species"
+      },
+      "rate_limit_rps": 2.0,
+      "response_format": "json",
+      "response_projection": {
+        "fields": [
+          "stringId_A",
+          "stringId_B",
+          "preferredName_A",
+          "preferredName_B",
+          "ncbiTaxonId",
+          "score",
+          "nscore",
+          "fscore",
+          "pscore",
+          "ascore",
+          "escore",
+          "dscore",
+          "tscore"
+        ],
+        "max_bytes": 16384,
+        "max_depth": 4,
+        "max_list_items": 20
+      },
+      "source_name": "STRING_get_interactions",
+      "static_query_params": {},
+      "url": "https://string-db.org/api/json/network"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "protein.uniprot",
+      "description": "Fetch full UniProtKB protein entry metadata, organism, gene names, sequence length, and functional comments by accession.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.uniprot.entry",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "accession": {
+            "description": "UniProtKB accession (e.g. P04637).",
+            "maxLength": 32,
+            "minLength": 4,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "accession"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {
+        "accession": "accession"
+      },
+      "provider": "UniProt",
+      "query_params": {},
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "fields": [
+          "primaryAccession",
+          "uniProtkbId",
+          "entryType",
+          "proteinDescription",
+          "genes",
+          "organism",
+          "sequence",
+          "annotationScore"
+        ],
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 10
+      },
+      "source_name": "UniProt_get_entry",
+      "static_query_params": {},
+      "url": "https://rest.uniprot.org/uniprotkb/{accession}.json"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "protein.uniprot",
+      "description": "Search UniProtKB reviewed and unreviewed protein records by gene name, keyword, organism, or query expression.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.uniprot.search",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "description": "UniProtKB query string (e.g. TP53 AND organism_id:9606).",
+            "maxLength": 240,
+            "minLength": 1,
+            "type": "string"
+          },
+          "size": {
+            "description": "Maximum number of protein entries to return.",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {},
+      "provider": "UniProt",
+      "query_params": {
+        "query": "query",
+        "size": "size"
+      },
+      "rate_limit_rps": 5.0,
+      "response_format": "json",
+      "response_projection": {
+        "fields": [
+          "primaryAccession",
+          "uniProtkbId",
+          "entryType",
+          "proteinDescription",
+          "genes",
+          "organism",
+          "sequence"
+        ],
+        "max_bytes": 16384,
+        "max_depth": 5,
+        "max_list_items": 10,
+        "root_path": "results"
+      },
+      "source_name": "UniProt_search",
+      "static_query_params": {
+        "format": "json"
+      },
+      "url": "https://rest.uniprot.org/uniprotkb/search"
+    }
+  ]
+}
