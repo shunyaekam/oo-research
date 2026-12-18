@@ -13,7 +13,7 @@ Grade one outcome per problem, including failed starts. The primary endpoint is 
 
 | Arm | Still within seven days | Mature, awaiting judgment | Reproduced | Judged without reproduction | Mature yield if all missing fail |
 |---|---:|---:|---:|---:|---:|
-| web-only | 12 | 92 | 0 | 0 | 0/92 |
+| web-only | 11 | 93 | 0 | 0 | 0/93 |
 | compute | 15 | 105 | 0 | 0 | 0/105 |
 
 ### Adjudication queue
