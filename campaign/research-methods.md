@@ -249,9 +249,9 @@ Elapsed seconds sum the measured duration of recorded jobs. Input tokens include
 | PHYS-21526 | 1 | 0 | 70.1 | 277,693 / 2,345 | 1/1 |
 | PHYS-21527 | 1 | 0 | 122.1 | 699,444 / 3,886 | 1/1 |
 | bernasconi-table2 | 198 | 0 | 207.6 | — | — |
-| e27-schmidt | 2424 | 0 | 6,052.3 | — | — |
-| gagatsos-2026-c1 | 8637 | 0 | 20,920.6 | — | — |
-| golay43 | 4849 | 1715 | 20,152.5 | — | — |
+| e27-schmidt | 2425 | 0 | 6,054.4 | — | — |
+| gagatsos-2026-c1 | 8641 | 0 | 20,924.6 | — | — |
+| golay43 | 4851 | 1716 | 20,153.0 | — | — |
 | lts-Arxiv.2607.27197.maxwell_conjecture.variants.three_charges.R1.H1 | 1 | 0 | 88.7 | 337,260 / 3,220 | 1/1 |
 | lts-Arxiv.2607.27197.maxwell_conjecture.variants.three_equal_magnitudes | 11 | 11 | 1,753.6 | — | 0/8 |
 | lts-Erdos1164.erdos_1164.R1.H2.R1.H1 | 3 | 1 | 489.7 | 878,620 / 8,904 | 2/3 |
@@ -268,15 +268,15 @@ Elapsed seconds sum the measured duration of recorded jobs. Input tokens include
 | oqp:A27 | 1 | 0 | 66.6 | 233,142 / 2,077 | 1/1 |
 | oqp:A42 | 1 | 0 | 109.2 | 360,540 / 2,654 | 1/1 |
 | oqp:A43 | 3 | 0 | 227.3 | 1,115,826 / 6,460 | 3/3 |
-| refined-bmv | 2434 | 3 | 1,310.9 | 727,597 / 9,879 | 7/10 |
+| refined-bmv | 2435 | 3 | 1,311.1 | 727,597 / 9,879 | 7/10 |
 | solver-methods-2026-W50 | 1 | 0 | 63.2 | 358,764 / 2,177 | 1/1 |
 | solver-methods-2026-W51 | 2 | 2 | 47.9 | — | 0/1 |
 | support-enumeration | 288 | 0 | 5,080.5 | — | — |
 | thomson-10 | 576 | 0 | 203.7 | — | — |
-| thomson-11 | 575 | 0 | 234.4 | — | — |
+| thomson-11 | 576 | 0 | 234.6 | — | — |
 | thomson-13 | 576 | 0 | 232.2 | — | — |
 | thomson-14 | 576 | 0 | 229.0 | — | — |
-| werner-endpoint | 4607 | 0 | 6,186.8 | 67,096 / 624 | 1/1 |
+| werner-endpoint | 4609 | 0 | 6,187.6 | 67,096 / 624 | 1/1 |
 
 ## Time to certificate
 
@@ -292,6 +292,17 @@ The endpoint is the first public commit containing a full target certificate. Ca
 
 | Started (UTC) | Problem | Stage | Method | Model / effort | Status / outcome | Job seconds | Input / output tokens |
 |---|---|---|---|---|---|---:|---:|
+| [2026-12-19T23:52:33.506+00:00](method-runs/38850e775c6c46e6955b1371bf30c3bb.json) | thomson-11 | search | sphere_bounds.experiment | — | completed / bound_checked | 0.2 | — |
+| [2026-12-19T23:52:32.378+00:00](method-runs/010d6a3a3c944b63b809068a7058e43c.json) | werner-endpoint | search | complex_search.search-5-copies | — | completed / bounded_result | 0.4 | — |
+| [2026-12-19T23:52:31.949+00:00](method-runs/3df45a30e92f4ed3a5212304052c9ef0.json) | werner-endpoint | search | complex_search.search-4-copies | — | completed / bounded_result | 0.4 | — |
+| [2026-12-19T23:52:31.746+00:00](method-runs/96cee85ef54a4169b2b2018abf010aff.json) | gagatsos-2026-c1 | search | wigner_search.search | — | completed / bounded_result | 0.3 | — |
+| [2026-12-19T23:52:28.299+00:00](method-runs/c36d6f6da6a6469391e75eb2582ae4c0.json) | gagatsos-2026-c1 | search | coherent_band_search.py | — | completed / search_receipt | 1.3 | — |
+| [2026-12-19T23:52:26.847+00:00](method-runs/8ba8ebcc8519490a9b124ccde1077b3e.json) | gagatsos-2026-c1 | search | three_level_search.py | — | completed / search_receipt | 1.4 | — |
+| [2026-12-19T23:52:25.748+00:00](method-runs/570288f751cc4a36bdcac961db9b52d6.json) | gagatsos-2026-c1 | search | excited_pairs.py | — | completed / no_new_receipt | 1.1 | — |
+| [2026-12-19T23:52:13.076+00:00](method-runs/ea1082f6dc334111a1136f65abe032ad.json) | refined-bmv | search | checks/bmv_search.py | — | completed / no_new_receipt | 0.2 | — |
+| [2026-12-19T23:52:12.837+00:00](method-runs/fe45e4521da548e194eb1dd64b713e8c.json) | golay43 | search | checks/golay/advance.py | — | failed / CalledProcessError | 0.2 | — |
+| [2026-12-19T23:52:12.504+00:00](method-runs/4b2afd0930014d46997693f41a38fad5.json) | golay43 | search | checks/golay43.py | — | completed / no_new_receipt | 0.3 | — |
+| [2026-12-19T23:52:10.516+00:00](method-runs/a7a605ff256b49d8967ae8effbfe31f5.json) | e27-schmidt | search | checks/schmidt7/pair_search.py | — | completed / search_receipt | 2.1 | — |
 | [2026-12-19T23:40:29.467+00:00](method-runs/666b6812458e41c5867da12aba596f78.json) | thomson-14 | search | sphere_bounds.experiment | — | completed / bound_checked | 0.5 | — |
 | [2026-12-19T23:40:25.857+00:00](method-runs/3bf92a79dc3149658c02f264a0abfeda.json) | werner-endpoint | search | complex_search.search-5-copies | — | completed / bounded_result | 2.2 | — |
 | [2026-12-19T23:40:23.226+00:00](method-runs/9c80acaa49cd41b7b42c14897dba5604.json) | werner-endpoint | search | complex_search.search-4-copies | — | completed / bounded_result | 2.7 | — |
@@ -321,17 +332,6 @@ The endpoint is the first public commit containing a full target certificate. Ca
 | [2026-12-19T23:16:33.070+00:00](method-runs/1e8a369f76f243119ac4af0e0a39b873.json) | gagatsos-2026-c1 | search | three_level_search.py | — | completed / search_receipt | 1.5 | — |
 | [2026-12-19T23:16:32.162+00:00](method-runs/08fc486b21884cf9b471dd7489d4be23.json) | gagatsos-2026-c1 | search | excited_pairs.py | — | completed / no_new_receipt | 0.8 | — |
 | [2026-12-19T23:16:22.604+00:00](method-runs/9bcac86c182d406bb9a50c80dbe68e3f.json) | refined-bmv | search | checks/bmv_search.py | — | completed / no_new_receipt | 0.2 | — |
-| [2026-12-19T23:16:22.508+00:00](method-runs/bc7b4201af774d529f6960ba3814edcf.json) | golay43 | search | checks/golay/advance.py | — | failed / CalledProcessError | 0.1 | — |
-| [2026-12-19T23:16:22.297+00:00](method-runs/bb1df35dc7bb4132a0bea8e4d3836183.json) | golay43 | search | checks/golay43.py | — | completed / no_new_receipt | 0.2 | — |
-| [2026-12-19T23:16:21.221+00:00](method-runs/2edee65e931248648af1581d90382430.json) | e27-schmidt | search | checks/schmidt7/pair_search.py | — | completed / search_receipt | 1.1 | — |
-| [2026-12-19T23:04:09.263+00:00](method-runs/5837a5f56b84411bb4b8be56f8617860.json) | thomson-11 | search | sphere_bounds.experiment | — | completed / bound_checked | 0.4 | — |
-| [2026-12-19T23:04:07.996+00:00](method-runs/91c9fc11cd4f464890145b8771d10b8c.json) | werner-endpoint | search | complex_search.search-5-copies | — | completed / bounded_result | 0.5 | — |
-| [2026-12-19T23:04:07.278+00:00](method-runs/d166013f0ae74447852094f425f6cc1d.json) | werner-endpoint | search | complex_search.search-4-copies | — | completed / bounded_result | 0.7 | — |
-| [2026-12-19T23:04:07.095+00:00](method-runs/b8edbbee483940229dc550e32a16b3da.json) | gagatsos-2026-c1 | search | wigner_search.search | — | completed / bounded_result | 0.2 | — |
-| [2026-12-19T23:04:03.075+00:00](method-runs/99fd55d50e6a4fa7a8618aaae1e85b19.json) | gagatsos-2026-c1 | search | coherent_band_search.py | — | completed / search_receipt | 1.8 | — |
-| [2026-12-19T23:04:00.959+00:00](method-runs/9f00949038654296b3f8393c43c221f7.json) | gagatsos-2026-c1 | search | three_level_search.py | — | completed / search_receipt | 2.0 | — |
-| [2026-12-19T23:03:59.541+00:00](method-runs/2b05f30a111c48c4876b76c09ed24a93.json) | gagatsos-2026-c1 | search | excited_pairs.py | — | completed / no_new_receipt | 1.4 | — |
-| [2026-12-19T23:03:47.583+00:00](method-runs/d9e00504ec6d4bc399a4e97eb16b16c2.json) | refined-bmv | search | checks/bmv_search.py | — | completed / no_new_receipt | 0.2 | — |
 
 ## Search policy experiments
 
