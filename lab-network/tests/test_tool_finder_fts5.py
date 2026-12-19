@@ -247,3 +247,64 @@ def test_filters_pagination_fallback_and_fts5_safety(catalog_registry):
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
     assert bounded["verdict"] in {"none", "closest", "keyword", "strong"}
     assert elapsed_ms < 50.0
+
+
+def test_consumer_logic_ranking_dedup_and_param_coercion(catalog_registry):
+    from engine.catalog import _coerce_params
+
+    _, registry = catalog_registry
+
+    # 1. Multi-term query must never misfire on a single accidental word ("events" -> earthquakes).
+    adv = registry.search("lookup drug adverse events aspirin FDA", limit=3)
+    assert adv["options"]
+    assert adv["options"][0]["id"] in {"tu.openfda.drug.events", "chem.compound.profile"}
+    assert adv["options"][0]["id"] != "usgs.earthquakes.query"
+
+    # 2. Execution-intent ranking must put ibm.quantum.run #1 ahead of ibm.quantum.reference.
+    qpu = registry.search(
+        "run Bell state on real IBM superconducting quantum computer", limit=3
+    )
+    assert qpu["options"]
+    assert qpu["options"][0]["id"] == "ibm.quantum.run"
+
+    # 3. Default discovery deduplicates overlapping providers of the same capability
+    #    (only overflowing to same-capability entries once distinct capabilities are exhausted).
+    ct = registry.search("clinical trials", limit=3)
+    ct_page = registry.search("clinical trials", limit=10, offset=0)
+    distinct_caps = {o["capability"] for o in ct_page["options"]}
+    expected_unique = min(len(distinct_caps), 3)
+    assert len({o["capability"] for o in ct["options"][:expected_unique]}) == expected_unique
+    assert ct["options"][0]["capability"] == "clinical.trials"
+    assert ct["options"][1]["capability"] != "clinical.trials"
+
+    # Filtered search (provider/kind) and paginated search still expose all matching entries.
+    assert ct_page["total_matches"] >= 3
+
+    # 4. Pure parameter coercion helper: alias mapping + safe scalar coercion + no mutation.
+    orig = {"query": "aspirin", "limit": "5"}
+    schema_q = {
+        "type": "object",
+        "properties": {
+            "q": {"type": "string"},
+            "size": {"type": "integer"},
+        },
+        "additionalProperties": False,
+    }
+    coerced = _coerce_params(orig, schema_q)
+    assert orig == {"query": "aspirin", "limit": "5"}  # caller dict untouched
+    assert coerced == {"q": "aspirin", "size": 5}
+
+    schema_cid = {
+        "type": "object",
+        "properties": {"cid": {"type": "string"}, "dose": {"type": "number"}},
+    }
+    assert _coerce_params({"cid": 2244, "dose": "150.25"}, schema_cid) == {
+        "cid": "2244",
+        "dose": 150.25,
+    }
+    # Booleans are never coerced; unknown keys are preserved; non-finite floats ignored.
+    assert _coerce_params({"cid": True, "dose": "nan", "extra": 1}, schema_cid) == {
+        "cid": True,
+        "dose": "nan",
+        "extra": 1,
+    }

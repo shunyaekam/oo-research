@@ -239,8 +239,8 @@ def test_compiler_rejects_unsafe_tools(bad_config):
 def test_bundled_pack_passes_strict_validator_and_detects_tampering(tmp_path):
     assert COMPILER.main(["--validate", str(DEFAULT_PACK_PATH)]) == 0
     pack = json.loads(DEFAULT_PACK_PATH.read_text(encoding="utf-8"))
-    assert pack["tool_count"] == 25
-    assert len(pack["tools"]) == 25
+    assert pack["tool_count"] == 26
+    assert len(pack["tools"]) == 26
 
     tampered = json.loads(json.dumps(pack))
     tampered["tools"][0]["url"] = "http://evil.internal/steal"
@@ -262,7 +262,7 @@ def test_all_25_bundled_tools_registered_and_fts5_searchable(tmp_path):
 
     pack = json.loads(DEFAULT_PACK_PATH.read_text(encoding="utf-8"))
     pack_ids = {t["id"] for t in pack["tools"]}
-    assert len(pack_ids) == 25
+    assert len(pack_ids) == 26
     assert pack_ids <= registry.entries.keys()
 
     for tid in sorted(pack_ids):
@@ -295,10 +295,11 @@ def test_all_25_bundled_tools_registered_and_fts5_searchable(tmp_path):
         ("datacite zenodo doi metadata", "tu.datacite.doi"),
         ("ror organizations research registry", "tu.ror.org.search"),
         ("optimade materials project crystal", "tu.optimade.mp.structures"),
+        ("openfda drug adverse event faers", "tu.openfda.drug.events"),
     ]
     for query, expected_id in queries:
         t0 = time.perf_counter()
-        res = registry.search(query, limit=5)
+        res = registry.search(query, limit=5, offset=0)
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
         assert elapsed_ms < 5.0, f"FTS5 search for {query!r} took {elapsed_ms:.2f} ms"
         returned = {opt["id"] for opt in res["options"]}

@@ -2,7 +2,7 @@
   "license": "Apache-2.0",
   "schema_version": "toorus.declarative_rest_pack.v1",
   "source": "harvard-tooluniverse-apache-2.0",
-  "tool_count": 25,
+  "tool_count": 26,
   "tools": [
     {
       "body_params": {},
@@ -800,6 +800,76 @@
       "source_name": "MyVariant_query",
       "static_query_params": {},
       "url": "https://myvariant.info/v1/query"
+    },
+    {
+      "body_params": {},
+      "cache_ttl_seconds": 300,
+      "capability": "drug.adverse_events",
+      "description": "Search FDA Adverse Event Reporting System (FAERS / OpenFDA) drug adverse event reports, serious outcomes, reactions, and safety report IDs.",
+      "evidence_kind": "archive",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "id": "tu.openfda.drug.events",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "Maximum adverse event reports to return.",
+            "maximum": 25,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "search": {
+            "description": "OpenFDA search expression (e.g. patient.drug.medicinalproduct:aspirin).",
+            "maxLength": 240,
+            "minLength": 1,
+            "type": "string"
+          },
+          "skip": {
+            "description": "Number of reports to skip for pagination.",
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "search"
+        ],
+        "type": "object"
+      },
+      "license": "Apache-2.0",
+      "method": "GET",
+      "path_params": {},
+      "provider": "OpenFDA",
+      "query_params": {
+        "limit": "limit",
+        "search": "search",
+        "skip": "skip"
+      },
+      "rate_limit_rps": 3.0,
+      "response_format": "json",
+      "response_projection": {
+        "fields": [
+          "safetyreportid",
+          "receivedate",
+          "serious",
+          "seriousnessdeath",
+          "seriousnesshospitalization",
+          "primarysourcecountry",
+          "occurcountry",
+          "reporttype",
+          "patient"
+        ],
+        "max_bytes": 16384,
+        "max_depth": 4,
+        "max_list_items": 10,
+        "root_path": "results"
+      },
+      "source_name": "OpenFDA_search_drug_events",
+      "static_query_params": {},
+      "url": "https://api.fda.gov/drug/event.json"
     },
     {
       "body_params": {},

@@ -232,6 +232,39 @@ SYNONYM_GROUPS: tuple[tuple[str, ...], ...] = (
         "plasmidsaurus",
     ),
     ("clinical", "trial", "study", "recruitment", "patient"),
+    (
+        "adverse",
+        "faers",
+        "openfda",
+        "fda",
+        "safety",
+        "reaction",
+        "reactions",
+        "sideeffect",
+        "toxicity",
+        "pharmacovigilance",
+    ),
+    (
+        "dossier",
+        "opentargets",
+        "uniprot",
+        "alphafold",
+        "target",
+        "targets",
+        "disease",
+        "diseases",
+        "associations",
+    ),
+    (
+        "compound",
+        "profile",
+        "drugbank",
+        "mychem",
+        "small",
+        "molecule",
+        "pharmacology",
+        "drug",
+    ),
     # Earth / Archaeology
     (
         "usgs",
@@ -325,6 +358,10 @@ SYNONYM_GROUPS: tuple[tuple[str, ...], ...] = (
     ),
     (
         "battery",
+        "cathode",
+        "anode",
+        "lifepo4",
+        "perovskite",
         "electrolyte",
         "electrochemistry",
         "starrydata",
@@ -332,6 +369,9 @@ SYNONYM_GROUPS: tuple[tuple[str, ...], ...] = (
         "curve",
         "material",
         "materials",
+        "screen",
+        "screening",
+        "candidate",
     ),
     (
         "xrd",
@@ -405,6 +445,56 @@ _STOPWORDS = frozenset(
 )
 
 _TOKEN_RE = re.compile(r"[^\W_]+")
+
+
+_QUERY_ALIASES = frozenset({"q", "query", "term"})
+_LIMIT_ALIASES = frozenset({"limit", "size", "page_size", "rows"})
+_INT_STR_RE = re.compile(r"^-?[0-9]+$")
+_NUM_STR_RE = re.compile(r"^-?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$")
+
+
+def _coerce_params(params: dict, schema: dict) -> dict:
+    """Return a shallow copy of params with safe alias mapping and scalar coercion."""
+    coerced = dict(params)
+    props = schema.get("properties") if isinstance(schema, dict) else None
+    if not isinstance(props, dict) or not props:
+        return coerced
+
+    for group in (_QUERY_ALIASES, _LIMIT_ALIASES):
+        expected_keys = group & props.keys()
+        if len(expected_keys) != 1:
+            continue
+        expected_key = next(iter(expected_keys))
+        if expected_key in coerced:
+            continue
+        candidates = [
+            k for k in coerced if k in group and k != expected_key and k not in props
+        ]
+        if len(candidates) == 1:
+            alias_key = candidates[0]
+            coerced[expected_key] = coerced.pop(alias_key)
+
+    for key, val in list(coerced.items()):
+        prop_schema = props.get(key)
+        if not isinstance(prop_schema, dict):
+            continue
+        expected_type = prop_schema.get("type")
+        if expected_type == "string":
+            if isinstance(val, int) and not isinstance(val, bool):
+                coerced[key] = str(val)
+        elif expected_type == "integer":
+            if isinstance(val, str) and _INT_STR_RE.match(val):
+                coerced[key] = int(val)
+        elif (
+            expected_type == "number"
+            and isinstance(val, str)
+            and _NUM_STR_RE.match(val)
+        ):
+            parsed = float(val)
+            if math.isfinite(parsed):
+                coerced[key] = parsed
+
+    return coerced
 
 
 def _tokenize(text: str) -> list[str]:
@@ -772,6 +862,10 @@ class CatalogRegistry:
 
         results = []
         n_terms = len(content_terms)
+        exec_intent = bool(
+            {"run", "execute", "submit", "launch", "schedule", "measure", "observe"}
+            & set(raw_terms)
+        )
         verdict_order = {"strong": 0, "keyword": 1, "closest": 2}
         for eid, raw_bm25 in matched_scores.items():
             e = filtered[eid]
@@ -815,12 +909,19 @@ class CatalogRegistry:
             bm25_norm = raw_bm25 / max_bm25 if max_bm25 > 0 else 0.0
             any_cov = (any_hits / n_terms) if n_terms else 0.0
             direct_cov = (direct_hits / n_terms) if n_terms else 0.0
+            if n_terms >= 3:
+                cov_weight = any_cov**1.5
+                bm25_term = 3.0 * bm25_norm * (0.15 + 0.85 * cov_weight)
+                single_hit_penalty = -2.0 if (any_hits == 1 and n_terms >= 4) else 0.0
+            else:
+                bm25_term = 3.0 * bm25_norm * (0.35 + 0.65 * any_cov)
+                single_hit_penalty = 0.0
             intent_boost = 0.0
-            if content_terms and ({"run", "execute", "submit"} & set(content_terms)):
+            if exec_intent:
                 if eid_lower.endswith(".run") or ".run." in eid_lower:
-                    intent_boost = 0.6
-                elif "reference" in eid_lower:
-                    intent_boost = -0.4
+                    intent_boost = 1.0
+                elif "reference" in eid_lower or eid_lower.endswith(".reference"):
+                    intent_boost = -0.8
             st = stats_map.get(e.get("target_endpoint_id", eid), default_stats)
             rel_score = (
                 st["works_pct"] / 100.0
@@ -831,18 +932,52 @@ class CatalogRegistry:
             total_score = (
                 exact_boost
                 + intent_boost
-                + 3.0 * bm25_norm * (0.35 + 0.65 * any_cov)
+                + bm25_term
                 + 1.5 * direct_cov
+                + single_hit_penalty
                 + 0.35 * rel_score
                 + 0.10 * price_pref
             )
-            results.append((verdict_order[verdict], -total_score, eid, verdict, st))
+            is_preferred_rep = 0 if (
+                e["kind"] == "routed" or e.get("adapter_id") == "composite_science"
+            ) else 1
+            results.append(
+                (
+                    verdict_order[verdict],
+                    -total_score,
+                    eid,
+                    verdict,
+                    st,
+                    is_preferred_rep,
+                )
+            )
 
         start = 0 if offset is None else integer(offset, "offset")
-        stop = start + integer(limit, "limit", 1, 100)
-        rows = sorted(results)[start:stop]
+        lim = integer(limit, "limit", 1, 100)
+        stop = start + lim
+        ordered = sorted(results, key=lambda r: (r[0], r[1], r[2]))
+        if offset is None and not ({"provider", "kind"} & set(filters)):
+            # Deduplicate overlapping capability providers in top-N agent discovery.
+            # Keep the highest-scoring representative per capability (preferring
+            # routed toorus.* or composite workflows on exact score ties).
+            rep_ordered = sorted(
+                results, key=lambda r: (r[0], round(r[1], 9), r[5], r[2])
+            )
+            seen_caps: set[str] = set()
+            primary = []
+            overflow = []
+            for row in rep_ordered:
+                cap = filtered[row[2]]["capability"]
+                if cap not in seen_caps:
+                    seen_caps.add(cap)
+                    primary.append(row)
+                else:
+                    overflow.append(row)
+            rows = (primary + overflow)[:lim]
+        else:
+            rows = ordered[start:stop]
         options = []
-        for _, _, eid, _, st in rows:
+        for _, _, eid, _, st, _ in rows:
             entry = filtered[eid]
             option = {
                 k: entry[k]
@@ -979,6 +1114,7 @@ class ExecutionEngine:
                 (org_id, endpoint_id),
             ).fetchone()
         entry = self.registry._entry(alias[0] if alias else endpoint_id)
+        params = _coerce_params(params, entry["input_schema"])
         jsonschema.Draft202012Validator(entry["input_schema"]).validate(params)
         require_acquisition = params.get("evidence_policy") == "fresh_independent"
         if campaign:
