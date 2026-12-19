@@ -679,7 +679,7 @@ def _catalog_output(payload, output):
     if output == "search":
         print("Match  " + payload["verdict"])
         _table(
-            ("ENDPOINT", "KIND", "MODE", "PROVIDER", "PRICE", "WORKS %"),
+            ("ENDPOINT", "KIND", "MODE", "PROVIDER", "PRICE", "WORKS %", "DESCRIPTION"),
             [
                 (
                     _cell(row["id"]),
@@ -688,6 +688,7 @@ def _catalog_output(payload, output):
                     _cell(row["provider"]),
                     _price(row),
                     _works(row.get("works_pct")),
+                    _cell(row.get("description") or "")[:76],
                 )
                 for row in payload["options"]
             ],
@@ -1057,6 +1058,12 @@ def _bundle(args):
     ):
         receipt = payload["empirical_receipt"]
         raw_payload = payload
+    elif (
+        isinstance(payload.get("result"), dict)
+        and isinstance(payload["result"].get("empirical_receipt"), dict)
+    ):
+        receipt = payload["result"]["empirical_receipt"]
+        raw_payload = payload["result"]
     else:
         receipt = payload
 

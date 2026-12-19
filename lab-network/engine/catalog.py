@@ -983,6 +983,8 @@ class CatalogRegistry:
                 k: entry[k]
                 for k in ("id", "capability", "kind", "mode", "provider", "price_micro")
             }
+            if "description" in entry:
+                option["description"] = entry["description"]
             options.append({**option, **st})
         response = {"verdict": rows[0][3] if rows else "none", "options": options}
         if offset is not None:
@@ -1128,6 +1130,8 @@ class ExecutionEngine:
             {
                 "endpoint_id": endpoint_id,
                 "capability": entry["capability"],
+                "kind": entry["kind"],
+                "evidence_kind": entry["metadata"].get("evidence_kind"),
                 "policy": entry["metadata"].get("safety", {}),
                 "params": params,
             },
@@ -1187,6 +1191,12 @@ class ExecutionEngine:
                 raise EngineError(409, "quote_required", request_url="/rfqs")
             if entry["mode"] == "byok":
                 raise EngineError(409, "byok_required", binding_url="/tools")
+            if require_acquisition:
+                raise EngineError(
+                    409,
+                    "no_eligible_route",
+                    "evidence_policy='fresh_independent' excludes archive endpoints; omit evidence_policy (or pass --no-cache) to query live upstream archives.",
+                )
             raise EngineError(409, "no_eligible_route")
         attempts.sort(
             key=lambda a: (a[1] != "byok", a[0], a[2]["kind"] != "data", a[2]["id"])

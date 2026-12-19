@@ -155,7 +155,13 @@ def _call_schema(schema):
             **schema,
             "properties": {
                 **schema["properties"],
-                "evidence_policy": choices("fresh_independent"),
+                "evidence_policy": {
+                    **choices("fresh_independent"),
+                    "description": (
+                        "Optional: omit for normal live archive/API queries. "
+                        "Set 'fresh_independent' ONLY to reject archives and require a new physical instrument measurement."
+                    ),
+                },
             },
         }
     return {**schema, "anyOf": [_call_schema(choice) for choice in schema["anyOf"]]}

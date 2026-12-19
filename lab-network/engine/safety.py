@@ -39,7 +39,17 @@ class SafetyGate:
         reasons = [k for k, p in _BLOCK.items() if re.search(p, text)]
         decision, risk = "block", "high"
         if not reasons:
-            reasons = [k for k, p in _REVIEW.items() if re.search(p, text)]
+            is_readonly_archive = (
+                isinstance(request, dict)
+                and request.get("kind") == "data"
+                and request.get("evidence_kind") == "archive"
+            )
+            reasons = [
+                k
+                for k, p in _REVIEW.items()
+                if not (is_readonly_archive and k == "clinical_review")
+                and re.search(p, text)
+            ]
             decision, risk = (
                 ("require_approval", "elevated") if reasons else ("allow", "low")
             )
