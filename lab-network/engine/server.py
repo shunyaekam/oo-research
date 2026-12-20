@@ -31,13 +31,21 @@ from .aso import make_starlette_routes as make_aso_routes
 from .auth import authorize
 from .browser import BrowserPolicy
 from .campaigns import Campaigns
-from .catalog import CallResponse, CatalogRegistry, ExecutionEngine
+from .catalog import AdapterResult, CallResponse, CatalogRegistry, ExecutionEngine
 from .config import EngineError, Settings, canonical, digest, string
 from .db import Database, now, one, unpack
 from .ledger import StripeClient
 from .market import Market
 from .orders import Orders
 from .planner import plan_measurement
+from .rate_limits import (
+    ArchiveResponseCache,
+    QPUQuotaGuard,
+    RateLimiter,
+    client_ip,
+    has_byok_ibm_token,
+    should_bypass_cache,
+)
 from .receipts import PublishedReceipts
 from .safety import SafetyGate
 from .verify_receipt import verify_receipt as verify_empirical_receipt
@@ -59,6 +67,8 @@ def _error(exc):
             headers["WWW-Authenticate"] = "Bearer"
         if exc.status == 402:
             headers["Link"] = "<" + exc.body["topup_url"] + '>; rel="payment"'
+        if exc.status == 429 and "retry_after_s" in exc.body:
+            headers["Retry-After"] = str(max(1, int(exc.body["retry_after_s"])))
         return JSONResponse(exc.body, status_code=exc.status, headers=headers)
     if isinstance(exc, jsonschema.ValidationError):
         body = {
@@ -124,6 +134,53 @@ def create_app(settings=None, adapters=None, stripe_client=None):
     market = Market(db)
     campaigns = Campaigns(db)
     safety = SafetyGate(db)
+    rate_limiter = RateLimiter(billing_mode=settings.billing_mode)
+    qpu_quota = QPUQuotaGuard(db)
+    archive_cache = ArchiveResponseCache()
+    fs_adapter = registry.adapters.get("frontier_science")
+    if fs_adapter is not None and hasattr(fs_adapter, "archive_cache"):
+        fs_adapter.archive_cache = archive_cache
+    comp_adapter = registry.adapters.get("composite_science")
+    if comp_adapter is not None:
+
+        class _CachedCompositeAdapter:
+            def __init__(self, inner, cache):
+                self._inner = inner
+                self._cache = cache
+                self.id = inner.id
+
+            def catalog_entries(self):
+                return self._inner.catalog_entries()
+
+            def execute(self, endpoint_id, params, context):
+                bypass = should_bypass_cache(params, no_cache=context.no_cache)
+                if self._cache.is_cacheable(endpoint_id):
+                    cached = self._cache.get(
+                        endpoint_id, params, no_cache=bypass
+                    )
+                    if cached is not None:
+                        return AdapterResult(payload=cached, cost_micro=0)
+                result = self._inner.execute(endpoint_id, params, context)
+                if (
+                    self._cache.is_cacheable(endpoint_id)
+                    and not bypass
+                    and result.state == "completed"
+                ):
+                    self._cache.set(endpoint_id, params, result.payload)
+                return result
+
+            def poll(self, provider_ref, context):
+                return self._inner.poll(provider_ref, context)
+
+            def cancel(self, provider_ref, context):
+                return self._inner.cancel(provider_ref, context)
+
+            def __getattr__(self, name):
+                return getattr(self._inner, name)
+
+        registry.adapters["composite_science"] = _CachedCompositeAdapter(
+            comp_adapter, archive_cache
+        )
     envelope = Fernet(base64.urlsafe_b64encode(settings.key("mutation-replay-v1")))
     # mcp context is populated by the authenticated ASGI boundary and inherited by worker threads.
     headers_var = ContextVar("toorus_headers")
@@ -334,6 +391,14 @@ def create_app(settings=None, adapters=None, stripe_client=None):
                 actor = await run_in_threadpool(
                     authenticate, role, h, request.path_params
                 )
+                if method == "POST" and label == "guest_session":
+                    rate_limiter.check(
+                        f"ip:{client_ip(request)}", rate_limiter.guest_rpm
+                    )
+                elif method == "POST" and label == "call" and actor is not None:
+                    rate_limiter.check(
+                        f"org:{actor.org_id}", rate_limiter.call_rpm
+                    )
                 body = {}
                 if method == "POST":
                     payload = bytearray()
@@ -465,7 +530,47 @@ def create_app(settings=None, adapters=None, stripe_client=None):
             } or not isinstance(v, str):
                 raise EngineError(422, "invalid_call_header")
             h[k.lower()] = v
-        return engine.call(org(), _credential(h), endpoint_id, params, h)
+        reservation = None
+        if isinstance(params, dict) and params.get("execute_live") is True:
+            caller_org = org()
+            with db.read() as c:
+                alias_row = c.execute(
+                    "SELECT target FROM tool_aliases WHERE org_id=? AND alias=?",
+                    (caller_org, endpoint_id),
+                ).fetchone()
+                resolved_endpoint = alias_row[0] if alias_row else endpoint_id
+                idem_key = h.get("idempotency-key")
+                is_replay = bool(
+                    idem_key
+                    and c.execute(
+                        "SELECT 1 FROM calls WHERE org_id=? AND idempotency_key=?",
+                        (caller_org, idem_key),
+                    ).fetchone()
+                )
+            if resolved_endpoint == "ibm.quantum.run" and not is_replay:
+                vault_secret = engine.vault._resolve(caller_org, endpoint_id) or (
+                    engine.vault._resolve(caller_org, resolved_endpoint)
+                    if resolved_endpoint != endpoint_id
+                    else None
+                )
+                is_byok = has_byok_ibm_token(params, vault_secret=vault_secret)
+                reservation = qpu_quota.reserve(
+                    caller_org, is_byok=is_byok, params=params
+                )
+        try:
+            response = engine.call(org(), _credential(h), endpoint_id, params, h)
+        except Exception:
+            qpu_quota.refund(reservation)
+            raise
+        if reservation is not None and (
+            response.status >= 400
+            or (
+                isinstance(response.payload, dict)
+                and response.payload.get("state") in {"failed", "refunded"}
+            )
+        ):
+            qpu_quota.refund(reservation)
+        return response
 
     def balance():
         return engine.ledger.balance(org())
@@ -1724,6 +1829,9 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         "safety": safety,
         "approvals": approvals,
         "receipts": receipts,
+        "rate_limiter": rate_limiter,
+        "qpu_quota": qpu_quota,
+        "archive_cache": archive_cache,
         "stripe": stripe,
         "mcp": api,
     }.items():

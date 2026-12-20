@@ -6,27 +6,46 @@
     "a2aregistry.org",
     "swarms.world"
   ],
-  "agentCardUrl": "https://api.research.shunyaekam.com/.well-known/agent-card.json",
-  "fallbackAgentCardUrl": "https://api.research.shunyaekam.com/.well-known/agent.json",
-  "deploymentNote": "Alias /.well-known/agent-card.json to /.well-known/agent.json before submitting to strict A2A v0.3+ validators.",
+  "agentCardUrl": "https://toorus.shunyaekam.com/.well-known/agent-card.json",
+  "fallbackAgentCardUrl": "https://toorus.shunyaekam.com/.well-known/agent.json",
   "agent": {
     "name": "TOORUS",
     "version": "0.3.0",
-    "protocolVersion": "0.2.5",
+    "protocolVersion": "1.0",
     "provider": {
       "organization": "Shunyaekam / TOORUS",
-      "url": "https://research.shunyaekam.com/toorus/"
+      "url": "https://toorus.shunyaekam.com"
     },
-    "description": "Zero-key scientific execution & proof layer for AI agents: 1-call multi-archive dossiers, live 156-qubit IBM Quantum Heron QPU ($0 Open Plan), server-side FITS/ChEMBL reducers, spend-capped HITL approvals, and tamper-evident SHA-256 receipts (/r/<sha256>).",
-    "documentationUrl": "https://api.research.shunyaekam.com/llms.txt",
-    "mcpEndpoint": "https://api.research.shunyaekam.com/mcp",
-    "openApiUrl": "https://api.research.shunyaekam.com/openapi.json",
+    "description": "Zero-key scientific execution & proof layer for AI agents: 1,642 live tools (1,473 zero-install Apache-2.0 REST tools), 1-call multi-archive dossiers, live 156-qubit IBM Quantum Heron QPU ($0 Open Plan), server-side FITS/ChEMBL reducers, spend-capped HITL approvals, and tamper-evident SHA-256 receipts (/r/<sha256>).",
+    "documentationUrl": "https://toorus.shunyaekam.com/llms.txt",
+    "mcpEndpoint": "https://toorus.shunyaekam.com/mcp",
+    "mcpStdioPackages": {
+      "npm": "@toorus/mcp",
+      "pypi": "toorus"
+    },
+    "openApiUrl": "https://toorus.shunyaekam.com/openapi.json",
+    "supportedInterfaces": [
+      {
+        "url": "https://toorus.shunyaekam.com",
+        "protocolBinding": "HTTP+JSON"
+      },
+      {
+        "url": "https://toorus.shunyaekam.com/mcp",
+        "protocolBinding": "MCP"
+      }
+    ],
     "guestAuth": {
       "method": "POST",
-      "url": "https://api.research.shunyaekam.com/orgs/guest",
+      "url": "https://toorus.shunyaekam.com/orgs/guest",
       "costUsd": 0.0,
       "kycRequired": false,
       "apiKeysRequired": false
+    },
+    "catalog": {
+      "endpointCount": 1642,
+      "freeEndpointCount": 1636,
+      "freeRestEndpointCount": 1473,
+      "composites": 4
     },
     "defaultInputModes": [
       "application/json",
@@ -93,6 +112,11 @@
         "toolUniverseV164": "9/12 (75.0%)",
         "externalSpendUsd": 0.0,
         "qpuProof": "ibm_kingston dcjgrhsf4m3s73cerbeg, Bell fidelity 0.96875 ($0)"
+      },
+      "asoDiscoverability": {
+        "scorePct": 97.0,
+        "top1PrecisionPct": 85.0,
+        "top3PrecisionPct": 95.0
       },
       "blindAiTaste": {
         "date": "2026-12-19",

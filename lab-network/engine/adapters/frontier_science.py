@@ -24,6 +24,11 @@ import httpx
 from jsonschema import Draft202012Validator
 
 from ..catalog import AdapterResult, ExecutionContext
+from ..rate_limits import (
+    DEFAULT_ARCHIVE_CACHE,
+    ArchiveResponseCache,
+    should_bypass_cache,
+)
 from ..verify_receipt import build_receipt
 from . import DRAFT, ProviderAdapter, choices, entry, integer, obj, string
 
@@ -416,11 +421,18 @@ class FrontierScienceAdapter(ProviderAdapter):
         http_client: httpx.Client | None = None,
         fetcher: Callable[..., Any] | None = None,
         timeout: float = 20.0,
+        archive_cache: ArchiveResponseCache | None = None,
     ):
         self.transport = transport
         self.http_client = http_client
         self.fetcher = fetcher
         self.timeout = timeout
+        if archive_cache is not None:
+            self.archive_cache = archive_cache
+        elif transport is None and http_client is None and fetcher is None:
+            self.archive_cache = DEFAULT_ARCHIVE_CACHE
+        else:
+            self.archive_cache = ArchiveResponseCache()
         self._pool_lock = threading.Lock()
         self._shared_client: httpx.Client | None = None
 
@@ -852,14 +864,27 @@ class FrontierScienceAdapter(ProviderAdapter):
             return AdapterResult(
                 state="failed", payload={"error": "invalid_science_input"}
             )
+        bypass_cache = should_bypass_cache(params, no_cache=context.no_cache)
+        validation_params = (
+            {k: v for k, v in params.items() if k != "fresh"}
+            if isinstance(params, dict) and isinstance(params.get("fresh"), bool)
+            else params
+        )
         if endpoint_id not in self.validators or not self.validators[
             endpoint_id
-        ].is_valid(params):
+        ].is_valid(validation_params):
             return AdapterResult(
                 state="failed", payload={"error": "invalid_science_input"}
             )
+        cache = self.archive_cache
+        if cache is not None and cache.is_cacheable(endpoint_id):
+            cached = cache.get(
+                endpoint_id, params, no_cache=bypass_cache
+            )
+            if cached is not None:
+                return AdapterResult(payload=cached, cost_micro=0)
         try:
-            return super().execute(endpoint_id, params, context)
+            result = super().execute(endpoint_id, validation_params, context)
         except httpx.HTTPStatusError as error:
             return AdapterResult(
                 state="failed",
@@ -872,6 +897,14 @@ class FrontierScienceAdapter(ProviderAdapter):
             return AdapterResult(
                 state="failed", payload={"error": "upstream_unavailable"}
             )
+        if (
+            cache is not None
+            and cache.is_cacheable(endpoint_id)
+            and not bypass_cache
+            and result.state == "completed"
+        ):
+            cache.set(endpoint_id, params, result.payload)
+        return result
 
     def close(self) -> None:
         with self._pool_lock:

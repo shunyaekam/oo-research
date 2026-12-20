@@ -282,6 +282,7 @@ ASO_QUERIES: tuple[ASOQuery, ...] = (
             "toorus.facilities.rfq",
             "toorus.facilities.search",
             "itelescope.observe.quote",
+            "lco.observe.quote",
         ),
         keywords=("rfq", "quote", "telescope", "lab", "cap"),
     ),

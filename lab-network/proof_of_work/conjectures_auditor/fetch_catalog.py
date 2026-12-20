@@ -391,6 +391,260 @@ def strip_md(text: str) -> str:
     return cleaned
 
 
+_STOPWORDS = frozenset(
+    {
+        "a", "an", "the", "and", "or", "but", "of", "in", "on", "at", "to", "for", "with", "from", "by",
+        "as", "is", "are", "was", "were", "be", "been", "being", "may", "might", "could", "can", "would",
+        "should", "will", "shall", "do", "does", "did", "have", "has", "had", "that", "this", "these",
+        "those", "their", "its", "them", "they", "some", "many", "most", "more", "less", "few", "two",
+        "three", "four", "five", "one", "single", "both", "all", "into", "onto", "over", "under", "after",
+        "before", "between", "through", "during", "without", "within", "about", "across", "among",
+        "around", "than", "then", "also", "only", "even", "still", "very", "such", "like", "make", "makes",
+        "made", "carry", "carries", "carried", "encode", "encodes", "encoded", "read", "reads", "appear",
+        "appears", "appeared", "suggest", "suggests", "show", "shows", "found", "find", "seem", "seems",
+        "use", "uses", "used", "using", "own", "new", "novel", "other", "another", "same", "each", "every",
+        "while", "when", "where", "which", "who", "whose", "perhaps", "possibly", "probably", "mainly",
+        "mostly", "nearly", "almost", "often", "sometimes", "usually", "normally", "actually", "instead",
+        "either", "neither", "not", "no", "nor", "non", "per", "via", "vs", "yet", "part", "form",
+        "type", "kind", "way", "case", "cases", "group", "groups", "clade", "lineage", "lineages", "species",
+        "organism", "organisms", "unknown", "unidentified", "unnamed", "probable", "possible", "likely",
+        "putative", "predicted", "apparent", "apparently", "replace", "replaces", "replaced", "turn", "turns",
+    }
+)
+
+_HIGH_LEVEL_TOPICS = {
+    "Bacteria": "Bacteria",
+    "Archaea": "Archaea",
+    "Phages": "Phage / Virus",
+    "Viruses": "Virus",
+    "Giant viruses": "Giant Virus",
+    "Protists and algae": "Protist / Alga",
+    "Fungi": "Fungus",
+    "Animals": "Animal",
+    "Vertebrates": "Vertebrate",
+    "Mammals": "Mammal",
+    "Humans": "Human",
+    "Insects": "Insect",
+    "Plants": "Plant",
+    "Plants and algae": "Plant / Alga",
+    "Eukaryotes": "Eukaryote",
+    "Microbes": "Microbe",
+}
+
+_KNOWN_COMPOUNDS = (
+    "2-aminoadenine",
+    "5-hydroxymethyluracil",
+    "7-deazaadenine",
+    "7-deazaguanine",
+    "homocysteic acid",
+    "homocysteate",
+    "galactosylhydroxylysine",
+    "L-histidine",
+    "selenocysteine",
+    "pyrrolysine",
+    "queuosine",
+    "diaminopurine",
+    "pseudouridine",
+    "methyladenosine",
+    "methylcytosine",
+    "hydroxymethylcytosine",
+    "inosine",
+    "NAD",
+    "cADPR",
+    "cGAMP",
+    "spermidine",
+    "putrescine",
+    "dopamine",
+    "serotonin",
+    "histamine",
+    "taurine",
+    "glutathione",
+    "heme",
+    "cobalamin",
+    "riboflavin",
+    "thiamine",
+    "biotin",
+    "folate",
+    "retinoic acid",
+    "kynurenine",
+    "ornithine",
+    "citrulline",
+    "saccharopine",
+    "carnosine",
+    "beta-alanine",
+    "gamma-aminobutyric acid",
+    "ubiquinone",
+    "menaquinone",
+    "terpene",
+    "ergosterol",
+    "cholesterol",
+    "cardiolipin",
+    "phosphatidylcholine",
+    "chitin",
+    "cellulose",
+    "trehalose",
+    "glycerol",
+    "acetate",
+    "butyrate",
+    "propionate",
+    "lactate",
+    "succinate",
+    "fumarate",
+    "oxaloacetate",
+    "melanin",
+)
+
+_GENE_EXCLUDE = frozenset(
+    {
+        "DNA", "RNA", "MRNA", "TRNA", "RRNA", "CDNA", "SNRNA", "MIRNA", "LNCRNA", "PCR", "ATP", "ADP",
+        "AMP", "GTP", "GDP", "UTP", "CTP", "TTP", "NAD", "NADH", "NADP", "FAD", "SAM", "PAM", "ORF",
+        "ORFS", "CDS", "UTR", "GAA", "GAG", "UAG", "UAA", "UGA", "AUG", "UCU", "UCC", "UUU", "UUC",
+        "CCG", "CGG", "GGG", "AAA", "TTT", "CCC", "UUACC", "MHC", "CRISPR", "TALE", "ZFN", "VLR",
+        "LINE", "SINE", "LTR", "MITE", "TIR", "ITS", "ETS", "GC", "AT", "KB", "MB", "GB", "BP", "NT",
+        "AA", "KD", "KDA", "PH", "UV", "IR", "EM", "NMR", "MS", "LC", "ICE", "HGT", "LOH", "VGT",
+        "SNP", "SNPS", "INDEL", "CNV", "RFLP", "FISH", "CHIP", "CLIP", "RIP", "ATAC", "SAGE", "CAGE",
+        "SR1", "TM1", "TM2", "X11", "II", "III", "IV", "VI", "VII", "VIII", "IX", "XI", "XII",
+        "HUMAN", "MOUSE", "YEAST", "FUNGI", "ALGAE", "PLANT", "VIRUS", "PHAGE", "GENES", "CELLS",
+    }
+)
+
+
+def infer_organism_group(entry: dict[str, Any]) -> str:
+    topics = [str(t).strip() for t in (entry.get("topics") or []) if str(t).strip()]
+    # Prefer a concise descriptive topic near the end or matching known taxonomy labels.
+    labels: list[str] = []
+    for t in topics:
+        if t in _HIGH_LEVEL_TOPICS:
+            lbl = _HIGH_LEVEL_TOPICS[t]
+            if lbl not in labels:
+                labels.append(lbl)
+            if len(labels) >= 2:
+                break
+    # Also check for parenthetical clade/species hints inside longer topic strings
+    hint = ""
+    _skip_topics = {
+        "genetic code and translation", "modified bases", "code and translation",
+        "organelles and symbiosis", "horizontal transfer", "dna modification",
+        "enzymes and metabolism", "genes and rna", "dna reads", "rna reads",
+        "protein databases", "mass spectra", "plants and algae",
+    }
+    _org_kws = (
+        "bacteria", "archaea", "virus", "phage", "fungus", "alga", "protist", "ciliate", "coral",
+        "shark", "whale", "bat", "bird", "moth", "fly", "spider", "beetle", "worm", "sponge",
+        "plant", "fern", "moss", "human", "mammal", "fish", "frog", "lizard", "snake", "turtle",
+        "jellyfish", "amoeba", "diatom", "dinoflagellate", "yeast", "mold",
+    )
+    for t in topics:
+        tl = t.lower()
+        if len(t) <= 68 and ("(" in t or " " in t) and tl not in _skip_topics and any(k in tl for k in _org_kws):
+            hint = t
+            break
+    if labels and hint and len(hint) <= 44:
+        return f"{labels[0]} ({hint})"
+    if labels:
+        return " / ".join(labels[:2])
+    return hint[:44] if hint else "Biological (Catalog I)"
+
+
+def derive_novelty_query(title: str, card_text: str, topics: list[str]) -> str:
+    """Build a focused 4-7 term scholarly novelty query from real catalog metadata."""
+    clean_title = strip_md(title)
+    # Tokenize keeping hyphens in biological symbols (GIY-YIG, RNA-guided, Cas12f, LINC03112, 2-aminoadenine)
+    raw_tokens = re.findall(r"[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9]|[A-Za-z0-9]+", clean_title)
+    tokens: list[str] = []
+    seen_low: set[str] = set()
+    for tok in raw_tokens:
+        low = tok.lower()
+        if low in _STOPWORDS or low in seen_low:
+            continue
+        if len(tok) == 1 and not tok.isdigit():
+            continue
+        if tok.isdigit() and len(tok) < 3:
+            continue
+        seen_low.add(low)
+        tokens.append(tok)
+        if len(tokens) >= 8:
+            break
+    # Supplement with high-specificity entity token from card_text if title is generic
+    if len(tokens) < 5 and card_text:
+        for tok in re.findall(r"\b(?:[A-Z]{2,}[0-9]+[A-Za-z0-9-]*|[A-Z][a-z]+[A-Z][A-Za-z0-9]*|[a-z]{3}[A-Z][0-9]?)\b", strip_md(card_text)):
+            low = tok.lower()
+            if tok.upper() in _GENE_EXCLUDE or low in seen_low or low in _STOPWORDS:
+                continue
+            seen_low.add(low)
+            tokens.append(tok)
+            if len(tokens) >= 7:
+                break
+    return " ".join(tokens[:7]) if tokens else clean_title[:80]
+
+
+def extract_auto_domain_calls(title: str, card_text: str, summary: str, topics: list[str]) -> list[dict[str, Any]]:
+    """Derive targeted UniProt/MyGene/PubChem checks when clear anchors exist."""
+    blob = " ".join([strip_md(title), strip_md(card_text), strip_md(summary)[:350]])
+    low_blob = blob.lower()
+    calls: list[dict[str, Any]] = []
+    seen_endpoints: set[str] = set()
+
+    # 1. Compound anchor -> chem.compound.profile
+    for comp in _KNOWN_COMPOUNDS:
+        if re.search(rf"\b{re.escape(comp.lower())}\b", low_blob):
+            if comp.lower() in {"nad", "heme", "chitin", "cellulose", "melanin", "acetate", "glycerol", "lactate"}:
+                continue  # skip overly generic metabolites
+            calls.append(
+                {
+                    "endpoint": "chem.compound.profile",
+                    "params": {"compound": comp, "max_assays": 5},
+                    "label": f"{comp} compound profile",
+                }
+            )
+            seen_endpoints.add("chem.compound.profile")
+            break
+
+    # 2. Clear gene / protein symbol anchor -> tu.uniprot.search (+ tu.mygene.query for human/gene symbols)
+    gene_candidates: list[str] = []
+    patterns = [
+        r"\b(LINC\d{4,}|MIR\d+[A-Z0-9-]*|Cas\d+[a-z0-9]*|Fanzor\d*|TnpB|IscB|IsrB|ObgE|RuvC|GIY-YIG|HNH|EndA|RtcB|RecA|Rad51|Dicer|Ago\d*|Argonaute|RAG\d|piggyBac|Mariner|Polinton|Helitron|MutS|MutL|Uvr[A-D]|Pol[A-Z]|Dna[A-Z]|Rec[A-Z]|pur[A-Z]|pyr[A-Z]|his[A-Z]|ebg[A-Z]|lac[A-Z]|trp[A-Z])\b",
+        r"\b([A-Z]{2,5}\d{1,5}[A-Z]?)\b",
+    ]
+    for pat in patterns:
+        for m in re.finditer(pat, blob):
+            sym = m.group(1)
+            if sym.upper() in _GENE_EXCLUDE:
+                continue
+            if re.match(r"^(?:19|20)\d{2}$", sym):
+                continue
+            if sym not in gene_candidates:
+                gene_candidates.append(sym)
+            if len(gene_candidates) >= 2:
+                break
+        if gene_candidates:
+            break
+
+    if gene_candidates:
+        primary = gene_candidates[0]
+        calls.append(
+            {
+                "endpoint": "tu.uniprot.search",
+                "params": {"query": primary, "size": 6},
+                "label": f"UniProt {primary} anchor check",
+            }
+        )
+        seen_endpoints.add("tu.uniprot.search")
+        if re.match(r"^(?:LINC\d{4,}|[A-Z]{3,6}\d{1,4}[A-Z]?)$", primary) and any(
+            t in {"Humans", "Mammals", "Vertebrates"} for t in topics
+        ):
+            calls.append(
+                {
+                    "endpoint": "tu.mygene.query",
+                    "params": {"q": primary, "size": 5},
+                    "label": f"MyGene {primary} annotation",
+                }
+            )
+            seen_endpoints.add("tu.mygene.query")
+
+    return calls[:2]
+
+
 def fetch_json(url: str, timeout: int = 25, retries: int = 3) -> dict[str, Any]:
     last_err: Exception | None = None
     for attempt in range(retries):
@@ -434,9 +688,12 @@ def extract_page_fields(page: dict[str, Any]) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch real Anthropic Claude Conjectures catalog entries.")
     parser.add_argument("--refresh", action="store_true", help="Re-download index.json and page.json caches.")
-    parser.add_argument("--out", type=Path, default=OUT_DIR / "catalog_selected.json")
+    parser.add_argument("--all", action="store_true", help="Fetch and emit ALL 270 catalog entries (default output: catalog_all.json).")
+    parser.add_argument("--concurrency", type=int, default=7, help="Concurrent page.json fetch workers (default: 7).")
+    parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
 
+    out_path = args.out or (OUT_DIR / ("catalog_all.json" if args.all else "catalog_selected.json"))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     index_cache = OUT_DIR / "catalog_index_cache.json"
     pages_cache_path = OUT_DIR / "catalog_pages_cache.json"
@@ -461,14 +718,24 @@ def main() -> int:
     if pages_cache_path.exists() and not args.refresh:
         pages_cache = json.loads(pages_cache_path.read_text(encoding="utf-8"))
 
-    target_ids = list(CURATED_AUDIT_SPECS.keys())
-    missing_ids = [cid for cid in target_ids if cid not in all_entries]
-    if missing_ids:
-        raise RuntimeError(f"Curated IDs missing from live catalog: {missing_ids}")
+    if args.all:
+        # Preserve curated 40 order first, then append all remaining entries sorted numerically by id.
+        curated_order = [cid for cid in CURATED_AUDIT_SPECS if cid in all_entries]
+        rest_order = sorted(
+            (cid for cid in all_entries if cid not in CURATED_AUDIT_SPECS),
+            key=lambda x: (0, int(x)) if x.isdigit() else (1, x),
+        )
+        target_ids = curated_order + rest_order
+    else:
+        target_ids = list(CURATED_AUDIT_SPECS.keys())
+        missing_ids = [cid for cid in target_ids if cid not in all_entries]
+        if missing_ids:
+            raise RuntimeError(f"Curated IDs missing from live catalog: {missing_ids}")
 
     to_fetch = [cid for cid in target_ids if cid not in pages_cache]
     if to_fetch:
-        print(f"[fetch] Fetching {len(to_fetch)} official page.json files (concurrency=4)...")
+        workers = max(1, min(10, args.concurrency))
+        print(f"[fetch] Fetching {len(to_fetch)} official page.json files (concurrency={workers})...")
 
         def _worker(cid: str) -> tuple[str, dict[str, Any]]:
             entry = all_entries[cid]
@@ -477,48 +744,80 @@ def main() -> int:
             page = fetch_json(data_url, timeout=25)
             return cid, {"data_url": data_url, **extract_page_fields(page)}
 
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            for cid, extracted in pool.map(_worker, to_fetch):
-                pages_cache[cid] = extracted
-        pages_cache_path.write_text(json.dumps(pages_cache, indent=2) + "\n", encoding="utf-8")
+        done_n = 0
+        failed: list[str] = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            futs = {pool.submit(_worker, cid): cid for cid in to_fetch}
+            for fut in concurrent.futures.as_completed(futs):
+                cid = futs[fut]
+                try:
+                    rcid, extracted = fut.result()
+                    pages_cache[rcid] = extracted
+                except Exception as exc:  # noqa: BLE001
+                    failed.append(f"{cid}: {exc}")
+                done_n += 1
+                if done_n % 40 == 0 or done_n == len(to_fetch):
+                    pages_cache_path.write_text(json.dumps(pages_cache, indent=2) + "\n", encoding="utf-8")
+                    print(f"  [progress] {done_n}/{len(to_fetch)} fetched (cached={len(pages_cache)}, failed={len(failed)})", flush=True)
+        if failed:
+            print(f"[warn] {len(failed)} page fetches failed: {failed[:5]}")
         print(f"[ok] Cached {len(pages_cache)} page.json summaries")
 
     selected: list[dict[str, Any]] = []
     for cid in target_ids:
         entry = all_entries[cid]
-        spec = CURATED_AUDIT_SPECS[cid]
+        spec = CURATED_AUDIT_SPECS.get(cid)
         pinfo = pages_cache.get(cid, {})
         sec_id = str(entry.get("section") or "")
         card = entry.get("card") or {}
+        title_clean = strip_md(str(entry.get("title") or ""))
+        card_text = strip_md(str(card.get("text") or ""))
+        summary_text = pinfo.get("summary") or card_text
+        topics = [str(t) for t in (entry.get("topics") or [])[:16]]
+        if spec:
+            org_group = spec["organism_group"]
+            nov_query = spec["novelty_query"]
+            dom_calls = spec["domain_calls"]
+            pilot_id = spec.get("pilot_id")
+            curated = True
+        else:
+            org_group = infer_organism_group(entry)
+            nov_query = derive_novelty_query(title_clean, card_text, topics)
+            dom_calls = extract_auto_domain_calls(title_clean, card_text, summary_text, topics)
+            pilot_id = None
+            curated = False
+
         selected.append(
             {
                 "id": f"CC-{cid}",
                 "catalog_id": cid,
-                "pilot_id": spec.get("pilot_id"),
+                "pilot_id": pilot_id,
+                "curated_spec": curated,
                 "version": entry.get("current_version"),
                 "status": entry.get("status"),
                 "section": sec_id,
                 "section_title": section_titles.get(sec_id, sec_id),
-                "organism_group": spec["organism_group"],
-                "title": strip_md(str(entry.get("title") or "")),
+                "organism_group": org_group,
+                "title": title_clean,
                 "short_title": strip_md(str(card.get("short") or "")),
-                "card_text": strip_md(str(card.get("text") or "")),
-                "summary": pinfo.get("summary") or strip_md(str(card.get("text") or "")),
+                "card_text": card_text,
+                "summary": summary_text,
                 "significance": pinfo.get("significance", ""),
                 "outcome": pinfo.get("outcome", ""),
                 "open_questions": pinfo.get("open_questions", ""),
+                "refs_preview": pinfo.get("refs_preview", []),
                 "source_url": f"{CATALOG_BASE}/genome-gazing/{cid}",
                 "data_url": pinfo.get("data_url") or f"{CATALOG_BASE}/data/{entry['versions'][-1]['path']}",
                 "content_sha256": pinfo.get("content_sha256"),
                 "released_at": pinfo.get("released_at") or entry.get("first_released_at"),
-                "topics": entry.get("topics", [])[:12],
-                "novelty_query": spec["novelty_query"],
-                "domain_calls": spec["domain_calls"],
+                "topics": topics[:12],
+                "novelty_query": nov_query,
+                "domain_calls": dom_calls,
             }
         )
 
     out_doc = {
-        "schema_version": "toorus.conjectures_catalog.v1",
+        "schema_version": "toorus.conjectures_catalog.v2" if args.all else "toorus.conjectures_catalog.v1",
         "fetched_at_utc": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
         "source_index_url": INDEX_URL,
         "catalog_revision": catalog.get("revision"),
@@ -526,11 +825,12 @@ def main() -> int:
         "selected_count": len(selected),
         "entries": selected,
     }
-    args.out.write_text(json.dumps(out_doc, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(out_doc, indent=2) + "\n", encoding="utf-8")
     by_sec: dict[str, int] = {}
     for e in selected:
         by_sec[e["section"]] = by_sec.get(e["section"], 0) + 1
-    print(f"[done] Wrote {args.out} ({len(selected)} real entries / {len(all_entries)} catalog total)")
+    with_dom = sum(1 for e in selected if e.get("domain_calls"))
+    print(f"[done] Wrote {out_path} ({len(selected)} real entries / {len(all_entries)} catalog total; {with_dom} with targeted DB calls)")
     print(f"[sections] {dict(sorted(by_sec.items()))}")
     return 0
 

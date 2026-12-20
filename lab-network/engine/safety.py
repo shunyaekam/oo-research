@@ -20,6 +20,24 @@ _REVIEW = {
 }
 
 
+_READONLY_ARCHIVE_ENDPOINTS = frozenset(
+    {
+        "science.novelty.audit",
+        "bio.target.dossier",
+        "chem.compound.profile",
+        "materials.candidate.screen",
+        "openalex.works.search",
+        "ncbi.geo.search",
+        "gtdb.taxon.lookup",
+        "chembl.bioassay.search",
+    }
+)
+_PHYSICAL_OR_LAB_KINDS = frozenset(
+    {"instrument", "facility", "lab", "lab_api", "lab_inbox"}
+)
+_READONLY_REVIEW_EXEMPTIONS = frozenset({"clinical_review", "biological_review"})
+
+
 class SafetyGate:
     def __init__(self, db):
         self.db = db
@@ -39,15 +57,22 @@ class SafetyGate:
         reasons = [k for k, p in _BLOCK.items() if re.search(p, text)]
         decision, risk = "block", "high"
         if not reasons:
-            is_readonly_archive = (
-                isinstance(request, dict)
-                and request.get("kind") == "data"
-                and request.get("evidence_kind") == "archive"
+            req_dict = request if isinstance(request, dict) else {}
+            is_physical_or_quote = (
+                req_dict.get("kind") in _PHYSICAL_OR_LAB_KINDS
+                or req_dict.get("mode") == "quote"
+            )
+            is_readonly_archive = not is_physical_or_quote and (
+                (
+                    req_dict.get("kind") == "data"
+                    and req_dict.get("evidence_kind") == "archive"
+                )
+                or req_dict.get("endpoint_id") in _READONLY_ARCHIVE_ENDPOINTS
             )
             reasons = [
                 k
                 for k, p in _REVIEW.items()
-                if not (is_readonly_archive and k == "clinical_review")
+                if not (is_readonly_archive and k in _READONLY_REVIEW_EXEMPTIONS)
                 and re.search(p, text)
             ]
             decision, risk = (

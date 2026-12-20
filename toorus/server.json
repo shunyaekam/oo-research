@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.shunyaekam/toorus",
-  "description": "Zero-key scientific execution & proof layer: live 156q IBM QPU, dossiers, reducers, SHA-256 receipts.",
+  "description": "Zero-key scientific execution & proof layer: 1,642+ live tools (1,473 REST), 156q IBM QPU, dossiers, SHA-256 receipts.",
   "version": "0.3.0",
   "repository": {
     "url": "https://github.com/shunyaekam/oo-research",
     "source": "github",
     "subfolder": "lab-network"
   },
-  "websiteUrl": "https://research.shunyaekam.com/toorus/",
+  "websiteUrl": "https://toorus.shunyaekam.com",
   "packages": [
     {
       "registryType": "pypi",
@@ -21,13 +21,36 @@
       "environmentVariables": [
         {
           "name": "TOORUS_URL",
-          "description": "TOORUS API base URL (defaults to https://api.research.shunyaekam.com).",
+          "description": "TOORUS API base URL (defaults to https://toorus.shunyaekam.com).",
           "isRequired": false,
           "isSecret": false
         },
         {
           "name": "TOORUS_TOKEN",
-          "description": "Optional bearer token; omit or run `toorus login --guest` for instant $0 guest mode.",
+          "description": "Optional bearer token; omit for auto $0 guest mode in MCP or run `toorus login --guest` for CLI.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "registryType": "npm",
+      "identifier": "@toorus/mcp",
+      "version": "0.3.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TOORUS_URL",
+          "description": "TOORUS base or Streamable HTTP MCP URL (defaults to https://toorus.shunyaekam.com/mcp).",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "TOORUS_TOKEN",
+          "description": "Optional bearer token; omit to auto-bootstrap an instant $0 guest session.",
           "isRequired": false,
           "isSecret": true
         }
@@ -37,11 +60,11 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://api.research.shunyaekam.com/mcp",
+      "url": "https://toorus.shunyaekam.com/mcp",
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer token from POST https://api.research.shunyaekam.com/orgs/guest ($0 instant guest).",
+          "description": "Bearer token from POST https://toorus.shunyaekam.com/orgs/guest ($0 instant guest).",
           "isRequired": false,
           "isSecret": true
         }

@@ -1,0 +1,43 @@
+{
+  "name": "@toorus/mcp",
+  "version": "0.3.0",
+  "description": "Zero-dependency stdio-to-Streamable-HTTP MCP proxy for TOORUS (1,642 live scientific tools, 156q IBM Heron QPU, SHA-256 proof bundles).",
+  "type": "module",
+  "bin": {
+    "toorus-mcp": "./bin/toorus-mcp.mjs"
+  },
+  "files": [
+    "bin/toorus-mcp.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://toorus.shunyaekam.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shunyaekam/oo-research.git",
+    "directory": "toorus/pkg-npm"
+  },
+  "bugs": {
+    "url": "https://github.com/shunyaekam/oo-research/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "toorus",
+    "science",
+    "quantum-hardware",
+    "ibm-quantum",
+    "bioinformatics",
+    "chembl",
+    "openfda",
+    "falsification",
+    "sha256-receipts"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

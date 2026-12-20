@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toorus"
+version = "0.3.0"
+description = "Zero-key scientific execution & proof layer CLI and MCP stdio bridge for AI agents (1,642 live tools, 156q IBM Heron QPU, SHA-256 proof bundles)."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Shunyaekam / TOORUS" },
+]
+keywords = [
+    "science",
+    "mcp",
+    "quantum-hardware",
+    "ibm-quantum",
+    "qpu",
+    "scientific-falsification",
+    "drug-target-dossier",
+    "chembl",
+    "openfda",
+    "fits-reduction",
+    "proof-bundles",
+    "sha256-receipts",
+    "spend-governance",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "httpx>=0.27,<1",
+]
+
+[project.urls]
+Homepage = "https://toorus.shunyaekam.com"
+Documentation = "https://toorus.shunyaekam.com/llms.txt"
+Repository = "https://github.com/shunyaekam/oo-research"
+Issues = "https://github.com/shunyaekam/oo-research/issues"
+
+[project.scripts]
+toorus = "toorus_cli.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

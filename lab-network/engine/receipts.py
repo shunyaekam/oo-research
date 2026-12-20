@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hmac
 import json
+import os
 import re
 from datetime import datetime, timezone
 from typing import Any
@@ -101,6 +102,19 @@ def _serialize_bounded(obj: Any, label: str) -> str:
     return serialized
 
 
+def _resolve_public_origin(settings: Any) -> str:
+    env_origin = (os.getenv("TOORUS_PUBLIC_ORIGIN") or "").strip().rstrip("/")
+    configured = (getattr(settings, "public_origin", "") or "").strip().rstrip("/")
+    if configured and configured not in {
+        "http://127.0.0.1:8080",
+        "http://localhost:8080",
+    }:
+        return configured
+    if env_origin.startswith(("https://", "http://")):
+        return env_origin
+    return configured or "https://toorus.shunyaekam.com"
+
+
 class PublishedReceipts:
     def __init__(self, db):
         self.db = db
@@ -109,7 +123,7 @@ class PublishedReceipts:
                 c.execute(statement)
 
     def _urls(self, sha: str) -> tuple[str, str]:
-        origin = self.db.settings.public_origin.rstrip("/")
+        origin = _resolve_public_origin(self.db.settings)
         return f"{origin}/r/{sha}", f"{origin}/api/receipts/{sha}"
 
     def publish(

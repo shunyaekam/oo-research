@@ -4,11 +4,12 @@
   "name": "TOORUS Scientist (Evidence-Gated Research Loop)",
   "version": "0.3.0",
   "publisher": "shunyaekam",
-  "summary": "Zero-key Reviewer #2 scientific falsification & verification loop: novelty audit, multi-archive corroboration, contamination/negative-control checks, budget-capped physical EIG quotes, and SHA-256 /r/<sha256> proof receipts.",
-  "description": "Production skill for OpenClaw agents performing autonomous scientific audits and empirical discovery with TOORUS 0.3.0. Starts at $0 with zero API keys via instant guest bearer token, runs 1-call composite dossiers across OpenAlex/Crossref/EuropePMC/DataCite/UniProt/AlphaFold/OpenTargets/ChEMBL/OpenFDA/Gaia/OPTIMADE, executes live 156-qubit IBM Heron QPU jobs ($0 Open Plan), enforces micro-USD spend caps with HITL approvals, and outputs tamper-evident SHA-256 receipts.",
+  "summary": "Zero-key Reviewer #2 scientific falsification & verification loop across 1,642 live tools (1,473 REST): novelty audit, multi-archive corroboration, negative-control checks, budget-capped physical EIG quotes, and SHA-256 /r/<sha256> proof receipts.",
+  "description": "Production skill for OpenClaw agents performing autonomous scientific audits and empirical discovery with TOORUS 0.3.0. Starts at $0 with zero API keys via instant guest bearer token, runs 1-call composite dossiers across 1,642 live tools (1,473 zero-install Apache-2.0 REST tools), executes live 156-qubit IBM Heron QPU jobs ($0 Open Plan), enforces micro-USD spend caps with HITL approvals, and outputs tamper-evident SHA-256 receipts.",
   "entryPoint": "SKILL_SCIENTIST.md",
-  "homepage": "https://research.shunyaekam.com/toorus/",
-  "documentationUrl": "https://api.research.shunyaekam.com/llms.txt",
+  "homepage": "https://toorus.shunyaekam.com",
+  "documentationUrl": "https://toorus.shunyaekam.com/llms.txt",
+  "agentCardUrl": "https://toorus.shunyaekam.com/.well-known/agent-card.json",
   "repository": "https://github.com/shunyaekam/oo-research",
   "license": "Apache-2.0",
   "compatibility": {
@@ -24,6 +25,7 @@
       ],
       "optionalBins": [
         "toorus",
+        "npx",
         "jq"
       ],
       "env": [],
@@ -31,19 +33,28 @@
     }
   },
   "install": {
-    "cli": "curl -fsSL https://api.research.shunyaekam.com/install.sh | sh && toorus login --guest",
-    "mcp": "https://api.research.shunyaekam.com/mcp",
-    "llmsTxt": "https://api.research.shunyaekam.com/llms.txt"
+    "cli": "pip install toorus && toorus login --guest",
+    "cliCurl": "curl -fsSL https://toorus.shunyaekam.com/install.sh | sh && toorus login --guest",
+    "mcpStdioNpm": "npx -y @toorus/mcp",
+    "mcp": "https://toorus.shunyaekam.com/mcp",
+    "llmsTxt": "https://toorus.shunyaekam.com/llms.txt"
+  },
+  "catalog": {
+    "endpointCount": 1642,
+    "freeEndpointCount": 1636,
+    "freeRestEndpointCount": 1473,
+    "composites": 4
   },
   "governance": {
     "zeroKeyGuestStart": true,
     "defaultMaxCostMicroUsd": 0,
     "hitlApprovalPath": "/approvals",
     "offlineBundleCommand": "toorus bundle result.json --out proof_bundle",
-    "publicReceiptUrlTemplate": "https://api.research.shunyaekam.com/r/{sha256}"
+    "publicReceiptUrlTemplate": "https://toorus.shunyaekam.com/r/{sha256}"
   },
   "verifiedBenchmarks": {
     "sciactEvalV2": "11/12 (91.7%) vs 9/12 (75.0%) Plain Bash & Harvard ToolUniverse v1.6.4 (2026-12-19, gpt-5.6-luna, $0 external spend)",
+    "asoDiscoverability": "97.0% (85% Top-1 / 95% Top-3 across 20 queries / 5 modalities)",
     "blindAiTaste": "20/20 (100.0%) anonymized A/B/C/D vs ToolUniverse, ClawBio, Plain Bash/Python (2026-12-19, gpt-5.6-luna)"
   },
   "tags": [

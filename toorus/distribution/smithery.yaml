@@ -12,8 +12,8 @@ startCommand:
       toorusUrl:
         type: string
         title: TOORUS API Base URL
-        description: Optional override for the TOORUS deployment URL. Defaults to https://api.research.shunyaekam.com.
-        default: https://api.research.shunyaekam.com
+        description: Optional override for the TOORUS deployment URL. Defaults to https://toorus.shunyaekam.com.
+        default: https://toorus.shunyaekam.com
       toorusToken:
         type: string
         title: TOORUS Bearer Token (Optional)
@@ -22,33 +22,37 @@ startCommand:
   commandFunction: |-
     (config) => {
       const env = {
-        TOORUS_URL: config.toorusUrl || "https://api.research.shunyaekam.com",
+        TOORUS_URL: config.toorusUrl || "https://toorus.shunyaekam.com",
       };
       if (config.toorusToken) {
         env.TOORUS_TOKEN = config.toorusToken;
       }
       return {
-        command: "uvx",
-        args: ["toorus", "mcp"],
+        command: "npx",
+        args: ["-y", "@toorus/mcp"],
         env,
       };
     }
   exampleConfig:
-    toorusUrl: https://api.research.shunyaekam.com
+    toorusUrl: https://toorus.shunyaekam.com
     toorusToken: ""
 build:
   dockerfile: Dockerfile
   dockerBuildPath: lab-network
 remote:
   type: streamable-http
-  url: https://api.research.shunyaekam.com/mcp
+  url: https://toorus.shunyaekam.com/mcp
   headers:
-    Authorization: "Optional: Bearer <token> from POST https://api.research.shunyaekam.com/orgs/guest ($0 instant guest)"
+    Authorization: "Optional: Bearer <token> from POST https://toorus.shunyaekam.com/orgs/guest ($0 instant guest)"
 metadata:
-  homepage: https://research.shunyaekam.com/toorus/
-  documentation: https://api.research.shunyaekam.com/llms.txt
+  homepage: https://toorus.shunyaekam.com
+  documentation: https://toorus.shunyaekam.com/llms.txt
+  agentCard: https://toorus.shunyaekam.com/.well-known/agent-card.json
   repository: https://github.com/shunyaekam/oo-research
   license: Apache-2.0
+  endpointCount: 1642
+  freeRestEndpointCount: 1473
+  asoDiscoverabilityPct: 97.0
   tags:
     - science
     - quantum-hardware

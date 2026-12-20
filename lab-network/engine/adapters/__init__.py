@@ -246,6 +246,7 @@ def build_default_adapters(data_dir=None) -> list[Adapter]:
     from .frontier_science import FrontierScienceAdapter
     from .global_instruments import GlobalInstrumentsAdapter
     from .labs_and_hardware import build_labs_and_hardware
+    from .physical_labs import PhysicalLabsAdapter
     from .routed import build_routed
     from .universal_science import UniversalScienceAdapter
 
@@ -260,5 +261,6 @@ def build_default_adapters(data_dir=None) -> list[Adapter]:
         FrontierScienceAdapter(),
         DeclarativeRestAdapter(),
         CompositeScienceAdapter(),
+        PhysicalLabsAdapter(),
     ]
     return [*adapters, build_routed(adapters)]

@@ -6,9 +6,10 @@
   "name": "TOORUS",
   "slug": "com.shunyaekam/toorus",
   "version": "0.3.0",
-  "description": "Zero-key scientific execution & proof layer: live 156q IBM Quantum Heron QPU ($0 Open Plan), 1-call multi-archive dossiers (prior-art, drug targets, compounds, materials), server-side FITS/ChEMBL reducers, spend-capped HITL approvals, and SHA-256 tamper-evident proof bundles.",
-  "homepage": "https://research.shunyaekam.com/toorus/",
-  "documentationUrl": "https://api.research.shunyaekam.com/llms.txt",
+  "description": "Zero-key scientific execution & proof layer: 1,642 live tools (1,473 zero-install Apache-2.0 REST tools), live 156q IBM Quantum Heron QPU ($0 Open Plan), 1-call multi-archive dossiers (prior-art, drug targets, compounds, materials), server-side FITS/ChEMBL reducers, spend-capped HITL approvals, and SHA-256 tamper-evident proof bundles.",
+  "homepage": "https://toorus.shunyaekam.com",
+  "documentationUrl": "https://toorus.shunyaekam.com/llms.txt",
+  "agentCardUrl": "https://toorus.shunyaekam.com/.well-known/agent-card.json",
   "repository": {
     "url": "https://github.com/shunyaekam/oo-research",
     "subfolder": "lab-network"
@@ -17,16 +18,27 @@
   "transports": [
     {
       "type": "streamable-http",
-      "url": "https://api.research.shunyaekam.com/mcp",
+      "url": "https://toorus.shunyaekam.com/mcp",
       "auth": {
         "required": false,
         "scheme": "bearer",
         "guestBootstrap": {
           "method": "POST",
-          "url": "https://api.research.shunyaekam.com/orgs/guest",
+          "url": "https://toorus.shunyaekam.com/orgs/guest",
           "costUsd": 0.0,
           "kycRequired": false
         }
+      }
+    },
+    {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@toorus/mcp"
+      ],
+      "env": {
+        "TOORUS_URL": "https://toorus.shunyaekam.com/mcp"
       }
     },
     {
@@ -37,7 +49,7 @@
         "mcp"
       ],
       "env": {
-        "TOORUS_URL": "https://api.research.shunyaekam.com"
+        "TOORUS_URL": "https://toorus.shunyaekam.com"
       }
     }
   ],
@@ -47,8 +59,9 @@
     "prompts": false,
     "thinMetaTools": true,
     "approxToolSchemaTokens": 1900,
-    "endpointCount": 195,
-    "freeEndpointCount": 189,
+    "endpointCount": 1642,
+    "freeEndpointCount": 1636,
+    "freeRestEndpointCount": 1473,
     "compositeWorkflows": [
       "science.novelty.audit",
       "bio.target.dossier",
@@ -67,6 +80,13 @@
       "plainBashPython": "9/12 (75.0%)",
       "toolUniverseV164": "9/12 (75.0%)",
       "qpuProof": "ibm_kingston 156q Heron job dcjgrhsf4m3s73cerbeg, Bell fidelity 0.96875 ($0)"
+    },
+    "asoDiscoverability": {
+      "scorePct": 97.0,
+      "top1PrecisionPct": 85.0,
+      "top3PrecisionPct": 95.0,
+      "queries": 20,
+      "modalities": 5
     },
     "blindAiTaste": {
       "date": "2026-12-19",

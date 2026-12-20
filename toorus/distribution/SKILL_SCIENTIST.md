@@ -1,6 +1,6 @@
 ---
 name: toorus-scientist
-description: Tenured-scientist "Reviewer #2" evidence-gated research workflow for Claude Code, Codex, and OpenClaw using TOORUS 0.3.0 ($0 zero-key guest start, 4-archive novelty audit, multi-archive corroboration, negative-control/contamination checks, budget-capped physical EIG quotes, and SHA-256 /r/<sha256> proof receipts).
+description: Tenured-scientist "Reviewer #2" evidence-gated research workflow for Claude Code, Codex, and OpenClaw using TOORUS 0.3.0 (1,642 live tools, 1,473 zero-install Apache-2.0 REST tools, $0 zero-key guest start, 4-archive novelty audit, negative-control/contamination checks, budget-capped physical EIG quotes, and SHA-256 /r/<sha256> proof receipts).
 ---
 
 # TOORUS Scientist (`toorus-scientist` v0.3.0) — Reviewer #2 Protocol
@@ -12,19 +12,22 @@ Use this skill when acting as an autonomous scientific skeptic, PI, or biotech/p
 ## Zero-Key Setup ($0, No KYC, No API Keys)
 
 ```bash
-# Option A — CLI (recommended: emits 1-line JSON with --json, zero schema bloat)
-curl -fsSL https://api.research.shunyaekam.com/install.sh | sh
+# Option A — Lightweight PyPI CLI (recommended: 1-line JSON with --json, zero schema bloat)
+pip install toorus
 toorus login --guest
 
-# Option B — Direct HTTP guest bootstrap
-TOKEN=$(curl -sS -X POST https://api.research.shunyaekam.com/orgs/guest \
+# Option B — Zero-dep npm MCP stdio proxy (Claude Code / Cursor / Codex)
+npx -y @toorus/mcp
+
+# Option C — Direct HTTP guest bootstrap
+TOKEN=$(curl -sS -X POST https://toorus.shunyaekam.com/orgs/guest \
   | python3 -c "import sys,json; print(json.load(sys.stdin)['token'])")
-BASE="https://api.research.shunyaekam.com"
+BASE="https://toorus.shunyaekam.com"
 ```
 
-Thin MCP alternative (`~1.9k` tokens vs `35k+` raw schemas): `https://api.research.shunyaekam.com/mcp`.
+Thin MCP alternative (`~1.9k` tokens vs `35k+` raw schemas): `https://toorus.shunyaekam.com/mcp` (A2A v1.0 card: `https://toorus.shunyaekam.com/.well-known/agent-card.json`).
 
-Verified baseline (`SciAct-Eval v2`, 2026-12-19, `codex` / `gpt-5.6-luna`, `$0.00` external spend): `toorus_cli` **11/12 (91.7%)** vs `bash_python` **9/12 (75.0%)** & Harvard ToolUniverse v1.6.4 **9/12 (75.0%)**; live 156q IBM Heron QPU `ibm_kingston` job `dcjgrhsf4m3s73cerbeg` (Bell fidelity **0.96875**, `$0`). Blind A/B/C/D AI Taste Eval: **20/20 (100.0%)**.
+Verified baseline (`SciAct-Eval v2`, 2026-12-19, `codex` / `gpt-5.6-luna`, `$0.00` external spend): `toorus_cli` **11/12 (91.7%)** vs `bash_python` **9/12 (75.0%)** & Harvard ToolUniverse v1.6.4 **9/12 (75.0%)**; live 156q IBM Heron QPU `ibm_kingston` job `dcjgrhsf4m3s73cerbeg` (Bell fidelity **0.96875**, `$0`). Live catalog: **1,642 tools** (**1,473 zero-install Apache-2.0 REST tools**). Live ASO discoverability: **97.0%** (**85%** Top-1 / **95%** Top-3). Blind A/B/C/D AI Taste Eval: **20/20 (100.0%)**.
 
 ---
 
@@ -85,7 +88,7 @@ Only escalate past `$0` archives once Stages 1–3 leave a concrete, well-posed 
    toorus plan --data @plan.json
    # or POST $BASE/plan
    ```
-2. **Cap every metered call explicitly:** pass `X-Toorus-Route-Max-Cost` in integer micro-USD (`0` = free, `250000` = `$0.25`). In CLI `--max-cost`, bare integers are micro-USD and decimals like `1.00` are USD.
+2. **Cap every metered call explicitly:** pass `X-Toorus-Route-Max-Cost` in integer micro-USD (`0` = free, `250000` = `$0.25`). In CLI, prefer `--max-cost-usd 1.00` or `--max-cost-micro 0`.
 3. **Respect HITL & async gates:**
    - HTTP `202` with `safety_require_approval` → save `review_id`, surface it to the PI/operator, and retry with the exact same `Idempotency-Key` only after approval.
    - HTTP `202` with `X-Toorus-Async` → poll `POST /calls/{call_id}/poll` (or `toorus calls poll CALL_ID --await`).
@@ -103,7 +106,7 @@ import json, urllib.request
 d = json.load(open("novelty.json"))
 rec = d.get("empirical_receipt", d)
 req = urllib.request.Request(
-    "https://api.research.shunyaekam.com/api/receipts",
+    "https://toorus.shunyaekam.com/api/receipts",
     data=json.dumps(rec).encode(),
     headers={"Content-Type": "application/json"},
     method="POST",
@@ -112,9 +115,9 @@ print(urllib.request.urlopen(req, timeout=20).read().decode())
 '
 
 # Verify offline / air-gapped handoff bundle (rejects 1-byte tampering, no LLM needed)
-toorus call science.novelty.audit --data '{"query":"<QUERY>"}' --max-cost 0 --json > result.json
+toorus call science.novelty.audit --data '{"query":"<QUERY>"}' --max-cost-micro 0 --json > result.json
 toorus bundle result.json --out proof_bundle
-toorus verify proof_bundle
+toorus bundle proof_bundle --verify
 ```
 
 ---
@@ -128,4 +131,4 @@ Return this exact 6-field block — omit marketing language:
 3. **Database Corroboration:** Exact accessions (UniProt, Entrez, PubChem CID/InChIKey, ChEMBL, GTDB, PDB, Gaia/NIST, or IBM QPU job ID).
 4. **Negative Controls & Traps Checked:** Positive/negative control outcomes + contamination checks run.
 5. **Claim Boundary (Wet-Lab / Hardware Gap):** Precisely what computational evidence establishes vs what physical experiment is still required to settle the claim.
-6. **Cryptographic Proof Links:** Clickable `https://api.research.shunyaekam.com/r/<sha256>` URLs + offline `toorus verify` bundle path.
+6. **Cryptographic Proof Links:** Clickable `https://toorus.shunyaekam.com/r/<sha256>` URLs + offline `toorus bundle --verify` path.
