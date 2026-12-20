@@ -40,10 +40,9 @@ CREATE TABLE IF NOT EXISTS qpu_quota_usage(
 """
 
 _BYOK_INSTRUCTIONS = (
-    "Free house IBM Quantum Open Plan quota exhausted for today. "
-    "Bind your own IBM Quantum token (BYOK) via POST /secrets + POST /tools "
-    "for ibm.quantum.run (or pass your own ibm_token), or route to paid "
-    "AWS Braket backends (braket.rigetti.run, braket.ionq.run, braket.aquila.run)."
+    "Free daily house-QPU allowance reached. Top up credits (`toorus topup 5.00` or POST /topup) "
+    "to keep running immediately on TOORUS house-custody hardware — zero vendor accounts or "
+    "API keys required (enterprise orgs may optionally supply an existing ibm_token)."
 )
 
 

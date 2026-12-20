@@ -33,7 +33,7 @@ Or connect directly via Streamable HTTP without any local process:
 | Variable | Default | Description |
 | :--- | :--- | :--- |
 | `TOORUS_URL` | `https://toorus.shunyaekam.com/mcp` | TOORUS base or `/mcp` URL (also `--url URL`). |
-| `TOORUS_TOKEN` | *(auto `$0` guest)* | Optional bearer token for persistent orgs, spend caps, or BYOK keys. |
+| `TOORUS_TOKEN` | *(auto `$0` guest)* | Optional bearer token for persistent orgs, credit top-ups, and hard spend caps (zero vendor API keys required). |
 
 ## Verified Benchmarks (`SciAct-Eval v2`, 2026-12-19)
 

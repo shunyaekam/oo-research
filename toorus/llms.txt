@@ -33,7 +33,7 @@ CLI: `curl -fsSL https://api.research.shunyaekam.com/install.sh | sh && toorus l
 | `bio.target.dossier` | `gene_symbol` | $0 | 1-call drug target dossier (UniProt, AlphaFold, OpenTargets, ClinicalTrials, EuropePMC) |
 | `chem.compound.profile` | `compound` | $0 | 1-call small-molecule profile + safety card (PubChem, MyChem, ChEMBL, OpenFDA) |
 | `materials.candidate.screen` | `elements` | $0 | 1-call cathode/crystal screen (OPTIMADE, OpenAlex, DataCite) |
-| `ibm.quantum.run` | `qubits, shots, gates` | $0 Open / BYOK | 156-qubit IBM Quantum Heron QPU execution (non-simulator receipt) |
+| `ibm.quantum.run` | `qubits, shots, gates` | $0 free / PAYG | 156-qubit IBM Quantum Heron QPU execution (non-simulator receipt) |
 | `astro.falsify.target` | `ra, dec` | $0 | 1-call astronomy falsification (Gaia, AllWISE, MAST, optional NIST) |
 | `astro.fits.reduce` | `url` | $0 | Server-side FITS photometry reducer (<4 KB JSON + SHA-256 receipt) |
 | `chembl.bioassay.search` | `target_chembl_id \| molecule_chembl_id` | $0 | Server-side ChEMBL IC50/Ki/Kd/EC50 potency rollup + receipt |

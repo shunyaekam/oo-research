@@ -94,7 +94,7 @@ FLAGSHIP_TOOLS: tuple[dict[str, str], ...] = (
     {
         "id": "ibm.quantum.run",
         "required": "qubits, shots, gates",
-        "price": "$0 Open / BYOK",
+        "price": "$0 free / PAYG",
         "summary": "156-qubit IBM Quantum Heron QPU execution (non-simulator receipt)",
     },
     {
@@ -605,7 +605,7 @@ def render_agent_card(
                 "name": "Live Quantum QPU Execution",
                 "description": (
                     "Submit circuits to real non-simulator 156-qubit IBM Quantum Heron QPUs "
-                    "($0 Open Plan / BYOK) with verified provider job IDs and raw shot counts."
+                    "($0 free daily / PAYG house custody — zero vendor keys) with verified provider job IDs and raw shot counts."
                 ),
                 "tags": ["quantum", "qpu", "ibm-heron", "openqasm", "bell-state", "hardware"],
                 "examples": [
