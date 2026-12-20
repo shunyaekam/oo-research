@@ -1,0 +1,69 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.shunyaekam/toorus",
+  "description": "Zero-key scientific execution & proof layer: live 156q IBM QPU, dossiers, reducers, SHA-256 receipts.",
+  "version": "0.3.0",
+  "repository": {
+    "url": "https://github.com/shunyaekam/oo-research",
+    "source": "github",
+    "subfolder": "lab-network"
+  },
+  "websiteUrl": "https://research.shunyaekam.com/toorus/",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "toorus",
+      "version": "0.3.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TOORUS_URL",
+          "description": "TOORUS API base URL (defaults to https://api.research.shunyaekam.com).",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "TOORUS_TOKEN",
+          "description": "Optional bearer token; omit or run `toorus login --guest` for instant $0 guest mode.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.research.shunyaekam.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token from POST https://api.research.shunyaekam.com/orgs/guest ($0 instant guest).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "science",
+    "quantum-hardware",
+    "ibm-quantum",
+    "qpu",
+    "scientific-falsification",
+    "drug-target-dossier",
+    "chembl",
+    "openfda",
+    "gaia",
+    "fits-reduction",
+    "nist-spectra",
+    "materials-optimade",
+    "spend-governance",
+    "hitl-approval",
+    "proof-bundles",
+    "sha256-receipts"
+  ]
+}

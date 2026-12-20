@@ -27,6 +27,7 @@ from starlette.staticfiles import StaticFiles
 from .adapters import build_default_adapters
 from .adapters.universal_science import FACILITY_RFQ
 from .approvals import Approvals
+from .aso import make_starlette_routes as make_aso_routes
 from .auth import authorize
 from .browser import BrowserPolicy
 from .campaigns import Campaigns
@@ -37,6 +38,7 @@ from .ledger import StripeClient
 from .market import Market
 from .orders import Orders
 from .planner import plan_measurement
+from .receipts import PublishedReceipts
 from .safety import SafetyGate
 from .verify_receipt import verify_receipt as verify_empirical_receipt
 
@@ -95,7 +97,9 @@ def create_app(settings=None, adapters=None, stripe_client=None):
     if adapters is None:
         adapters = build_default_adapters(data_dir=settings.data_dir)
     registry = CatalogRegistry(db, adapters)
-    engine = ExecutionEngine(db, registry)
+    approvals = Approvals(db)
+    receipts = PublishedReceipts(db)
+    engine = ExecutionEngine(db, registry, approvals=approvals)
     auth = engine.auth
     if isinstance(stripe_client, httpx.Client):
         stripe = StripeClient(db, client=stripe_client)
@@ -103,7 +107,6 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         stripe = StripeClient(db, transport=stripe_client)
     else:
         stripe = stripe_client or StripeClient(db)
-    approvals = Approvals(db)
     orders = Orders(db, stripe, approvals=approvals)
     market = Market(db)
     campaigns = Campaigns(db)
@@ -1532,6 +1535,117 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         ]
     )
 
+    async def receipt_page(request):
+        sha = request.path_params["sha256"].lower()
+        if not re.fullmatch(r"[0-9a-f]{64}", sha):
+            return JSONResponse({"error": "not_found"}, status_code=404)
+        return FileResponse(web / "receipt.html")
+
+    async def receipt_get_api(request):
+        try:
+            result = await run_in_threadpool(
+                receipts.get, request.path_params["sha256"]
+            )
+            return JSONResponse(result)
+        except (ValueError, KeyError, TypeError) as exc:
+            return _error(exc)
+
+    async def receipt_list_api(request):
+        try:
+            raw_limit = request.query_params.get("limit", "20")
+            limit = int(raw_limit) if raw_limit.isdigit() else 20
+            result = await run_in_threadpool(receipts.list_recent, limit)
+            return JSONResponse(result)
+        except (ValueError, KeyError, TypeError) as exc:
+            return _error(exc)
+
+    async def receipt_publish_api(request):
+        try:
+            raw = bytearray()
+            async for chunk in request.stream():
+                if len(raw) + len(chunk) > 600 * 1024:
+                    raise EngineError(413, "receipt_too_large")
+                raw.extend(chunk)
+            body = json.loads(raw) if raw else {}
+            if not isinstance(body, dict):
+                raise EngineError(422, "expected_object")
+            caller_org = None
+            raw_tok = _credential(dict(request.headers))
+            if raw_tok:
+                caller_org = (
+                    await run_in_threadpool(auth.authenticate, raw_tok)
+                ).org_id
+            result = await run_in_threadpool(
+                lambda: receipts.publish(body, org_id=caller_org)
+            )
+            return JSONResponse(result, headers={"Cache-Control": "private, no-store"})
+        except (ValueError, KeyError, TypeError) as exc:
+            return _error(exc)
+
+    routes.extend(
+        [
+            Route("/r/{sha256}", receipt_page, methods=["GET"], name="receipt_page"),
+            Route(
+                "/api/receipts/{sha256}",
+                receipt_get_api,
+                methods=["GET"],
+                name="get_receipt",
+            ),
+            Route(
+                "/api/receipts",
+                receipt_list_api,
+                methods=["GET"],
+                name="list_receipts_api",
+            ),
+            Route(
+                "/api/receipts",
+                receipt_publish_api,
+                methods=["POST"],
+                name="publish_receipt_api",
+            ),
+            Route(
+                "/receipts",
+                receipt_list_api,
+                methods=["GET"],
+                name="list_receipts",
+            ),
+            Route(
+                "/receipts",
+                receipt_publish_api,
+                methods=["POST"],
+                name="publish_receipt",
+            ),
+        ]
+    )
+    contracts.extend(
+        [
+            {"method": "GET", "path": "/r/{sha256}", "role": "public", "operation": "receipt_page"},
+            {"method": "GET", "path": "/api/receipts/{sha256}", "role": "public", "operation": "get_receipt"},
+            {"method": "GET", "path": "/api/receipts", "role": "public", "operation": "list_receipts"},
+            {"method": "POST", "path": "/api/receipts", "role": "public", "operation": "publish_receipt"},
+        ]
+    )
+
+    # Zero-404 ASO / AI-Taste machine discovery routes (mounted before static guides/root).
+    def _public_base_url(request):
+        origin = getattr(settings, "public_origin", "") or ""
+        if origin and "localhost" not in origin and "127.0.0.1" not in origin:
+            return origin.rstrip("/")
+        return str(request.base_url).rstrip("/")
+
+    routes.extend(
+        r
+        for r in make_aso_routes(
+            registry,
+            base_url_fn=_public_base_url,
+            receipts_fn=lambda: [
+                {"sha256": r["receipt_sha256"], "endpoint_id": r["endpoint_id"]}
+                for r in receipts.list_recent(10)
+            ],
+        )
+        if r.name != "aso_llms_txt"
+    )
+
     routes.append(Route("/skills/{slug}/SKILL.md", skill_file))
     for path in [*guides, "pay", "supplier", "admin", "console", "app"]:
         routes.append(Route("/" + path, static))
@@ -1575,6 +1689,7 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         "campaigns": campaigns,
         "safety": safety,
         "approvals": approvals,
+        "receipts": receipts,
         "stripe": stripe,
         "mcp": api,
     }.items():

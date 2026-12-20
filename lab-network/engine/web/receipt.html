@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Proof receipt · Toorus</title>
+<link rel="stylesheet" href="/web/portal.css">
+<script type="module" src="/web/receipt.js"></script>
+</head>
+<body data-portal="receipt">
+<header>
+<a class="brand" href="https://research.shunyaekam.com/toorus/"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15">
+<ellipse cx="22" cy="22" rx="19" ry="15" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="17" ry="12.7" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="14.8" ry="10.2" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="12.2" ry="7.6" transform="rotate(-27 22 22)"/>
+<ellipse cx="22" cy="22" rx="9.4" ry="5" transform="rotate(-27 22 22)"/>
+</svg> Toorus</a>
+<nav aria-label="Toorus portals"><a href="/console">Console</a><a href="/pay">Wallet</a><a href="/supplier">Supplier</a></nav>
+</header>
+<main>
+<h1>Proof receipt</h1>
+<p class="lead">Public tamper-evident empirical verification receipt. Your browser independently recomputes the canonical SHA-256 digest via Web Crypto.</p>
+<noscript>Enable JavaScript to verify and inspect this proof receipt.</noscript>
+<p id="status" class="status" role="status"></p>
+<section id="receipt-view" class="panel" aria-labelledby="receipt-title" hidden>
+<div class="session-bar">
+<h2 id="receipt-title">—</h2>
+<div class="actions">
+<span id="receipt-status-badge" class="console-badge">pending</span>
+<span id="browser-verify-badge" class="console-badge">checking…</span>
+</div>
+</div>
+<dl class="amounts">
+<div><dt>Endpoint</dt><dd id="receipt-endpoint">—</dd></div>
+<div><dt>Evidence kind</dt><dd id="receipt-evidence-kind">—</dd></div>
+<div><dt>Created at</dt><dd id="receipt-created-at">—</dd></div>
+<div><dt>Published at</dt><dd id="receipt-published-at">—</dd></div>
+</dl>
+<div class="receipt">
+<p><strong>Claim scope:</strong> <span id="receipt-claim-scope">—</span></p>
+<p><strong>Receipt SHA-256:</strong> <code id="receipt-sha256">—</code></p>
+<p><strong>Input SHA-256:</strong> <code id="receipt-input-sha256">—</code></p>
+<p><strong>Output SHA-256:</strong> <code id="receipt-output-sha256">—</code></p>
+</div>
+<div class="actions">
+<button id="btn-copy-verify" class="primary" type="button">Copy toorus verify command</button>
+<button id="btn-copy-curl" type="button">Copy curl command</button>
+<button id="btn-copy-sha" type="button">Copy SHA-256</button>
+</div>
+<div class="console-card">
+<h3>Claim boundary</h3>
+<dl class="amounts">
+<div><dt>Verified</dt><dd id="boundary-verified">—</dd></div>
+<div><dt>Unestablished</dt><dd id="boundary-unestablished">—</dd></div>
+</dl>
+</div>
+<section class="panel" aria-labelledby="controls-title">
+<h3 id="controls-title">Negative controls</h3>
+<div id="negative-controls"></div>
+</section>
+<section class="panel" aria-labelledby="refs-title">
+<h3 id="refs-title">Provider references</h3>
+<div id="provider-refs"></div>
+</section>
+<section class="panel" aria-labelledby="payloads-title">
+<h3 id="payloads-title">Recorded inputs &amp; outputs</h3>
+<details open>
+<summary>Inputs JSON</summary>
+<pre id="receipt-inputs">{}</pre>
+</details>
+<details open>
+<summary>Outputs JSON</summary>
+<pre id="receipt-outputs">{}</pre>
+</details>
+<details>
+<summary>Server verification checks</summary>
+<pre id="receipt-checks">[]</pre>
+</details>
+</section>
+</section>
+</main>
+</body>
+</html>

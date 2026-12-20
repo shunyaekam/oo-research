@@ -994,13 +994,61 @@ class CatalogRegistry:
 
 
 class ExecutionEngine:
-    def __init__(self, db, registry):
+    def __init__(self, db, registry, approvals=None):
         self.db = db
         self.registry = registry
+        self.approvals = approvals
         self.vault = SecretVault(db)
         self._credential_key = db.settings.key("provider-credential-binding")
         self.auth = Auth(db)
         self.ledger = Ledger(db)
+
+    @staticmethod
+    def _consume_call_approval(
+        conn, org_id, approval_id, endpoint_id, served_endpoint_id, amount_micro, call_id
+    ):
+        """Atomically verify and consume a human-approved spend sheet for a direct call."""
+        if not isinstance(approval_id, str) or not re.fullmatch(
+            r"[A-Za-z0-9_-]{1,128}", approval_id
+        ):
+            raise EngineError(409, "invalid_approval")
+        row = conn.execute(
+            "SELECT * FROM spend_approvals WHERE approval_id=? AND org_id=?",
+            (approval_id, org_id),
+        ).fetchone()
+        if not row:
+            raise EngineError(409, "approval_not_found", approval_id=approval_id)
+        data = unpack(row)
+        if data["status"] != "approved":
+            raise EngineError(
+                409,
+                "approval_not_approved",
+                approval_id=approval_id,
+                approval_status=data["status"],
+            )
+        ts = now()
+        if data["expires_at"] <= ts:
+            raise EngineError(
+                410,
+                "approval_expired",
+                approval_id=approval_id,
+                expires_at=data["expires_at"],
+            )
+        if data.get("consumed_at") is not None:
+            raise EngineError(409, "approval_already_consumed", approval_id=approval_id)
+        if (
+            data["endpoint_id"] not in {endpoint_id, served_endpoint_id}
+            or data["amount_micro"] < amount_micro
+        ):
+            raise EngineError(409, "approval_scope_mismatch", approval_id=approval_id)
+        updated = conn.execute(
+            """UPDATE spend_approvals
+               SET consumed_at=?, consumed_ref=?
+               WHERE approval_id=? AND org_id=? AND status='approved' AND consumed_at IS NULL""",
+            (ts, call_id, approval_id, org_id),
+        )
+        if updated.rowcount != 1:
+            raise EngineError(409, "approval_already_consumed", approval_id=approval_id)
 
     def _read(self, org, cid):
         with self.db.read() as c:
@@ -1091,6 +1139,9 @@ class ExecutionEngine:
         fallback = flag("x-toorus-own-key-fallback")
         shared = flag("x-toorus-share-evidence")
         campaign = h.get("x-toorus-campaign")
+        approval_id = h.get("x-toorus-approval-id")
+        if approval_id is not None:
+            approval_id = string(approval_id, "X-Toorus-Approval-Id", 128)
         signature = digest(
             [endpoint_id, params, cap, age, fresh, fallback, shared, campaign]
         )
@@ -1204,6 +1255,7 @@ class ExecutionEngine:
         cid = uid("call")
         request_start = time.time()
         last_error = None
+        cap_exceeded = None
         for index, (price, via, e, secret, evidence_kind) in enumerate(attempts):
             if e != entry or alias:
                 try:
@@ -1266,14 +1318,32 @@ class ExecutionEngine:
                         (cache_key, org_id, shared, now(), now() - age),
                     ).fetchone()
                 effective = (price + 9) // 10 if cache else price
+                needs_approval = False
                 if effective > cap:
-                    last_error = self.ledger.payment_error(
-                        "route_max_cost", required_micro=effective, max_cost_micro=cap
-                    )
-                    continue
+                    if approval_id and self.approvals is not None:
+                        needs_approval = True
+                    else:
+                        last_error = self.ledger.payment_error(
+                            "route_max_cost",
+                            required_micro=effective,
+                            max_cost_micro=cap,
+                        )
+                        if cap_exceeded is None or effective < cap_exceeded[1]:
+                            cap_exceeded = (e, effective, via)
+                        continue
                 hold = self._hold(cid, index)
                 try:
-                    with self.db.transaction():
+                    with self.db.transaction() as tc:
+                        if needs_approval:
+                            self._consume_call_approval(
+                                tc,
+                                org_id,
+                                approval_id,
+                                endpoint_id,
+                                e["id"],
+                                effective,
+                                cid,
+                            )
                         self.ledger.reserve_hold(
                             org_id, effective, hold, identity.token_id, endpoint_id
                         )
@@ -1331,6 +1401,33 @@ class ExecutionEngine:
                 continue
             return self._apply(row, result)
         if last_error:
+            if (
+                not approval_id
+                and self.approvals is not None
+                and last_error.body.get("error") == "route_max_cost"
+                and cap_exceeded is not None
+            ):
+                cap_entry, required_micro, _via = cap_exceeded
+                staged = self.approvals.create_approval(
+                    org_id=org_id,
+                    endpoint_id=endpoint_id,
+                    supplier=str(cap_entry.get("provider") or cap_entry["id"]),
+                    amount_micro=required_micro,
+                    cap_micro=cap,
+                    reason="price_exceeds_cap",
+                    request_summary={
+                        "endpoint_id": endpoint_id,
+                        "served_endpoint_id": cap_entry["id"],
+                        "call_id": cid,
+                        "required_micro": required_micro,
+                        "max_cost_micro": cap,
+                        "idempotency_key": key,
+                    },
+                    agent_token_id=identity.token_id,
+                )
+                last_error.body["approval_id"] = staged["approval_id"]
+                last_error.body["approve_url"] = staged["approve_url"]
+                last_error.body["expires_at"] = staged["expires_at"]
             with self.db.transaction() as c:
                 c.execute(
                     "UPDATE calls SET state='failed',result_json=?,http_status=?,completed_at=? WHERE call_id=?",
