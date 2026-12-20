@@ -1026,7 +1026,14 @@ def xrd_quote(params, _context):
 
 def inbox(params, _context):
     return AdapterResult(
-        {"state": "quote_required", "rfq": RFQ, "request": params}, cost_micro=0
+        {
+            "state": "quote_required",
+            "rfq": RFQ,
+            "suppliers_url": "/suppliers",
+            "hint": "Run 'toorus rfq suppliers' to list valid supplier_id values, then 'toorus rfq create --supplier <SUPPLIER_ID> --data ...'.",
+            "request": params,
+        },
+        cost_micro=0,
     )
 
 

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "name": "toorus-scientist",
+  "package": "com.shunyaekam/toorus-scientist",
+  "version": "0.3.0",
+  "author": {
+    "name": "Shunyaekam / TOORUS",
+    "url": "https://research.shunyaekam.com/toorus/"
+  },
+  "description": "Tenured-scientist Reviewer #2 evidence-gated workflow for Claude Code, Codex, and OpenClaw using TOORUS 0.3.0 ($0 zero-key guest start, 1-call composite dossiers, live 156q IBM Heron QPU, negative controls, spend-capped physical RFQs, and SHA-256 /r/<sha256> proof receipts).",
+  "skillFile": "SKILL_SCIENTIST.md",
+  "companionSkills": [
+    "https://research.shunyaekam.com/toorus/skills/audit-paper/SKILL.md",
+    "https://research.shunyaekam.com/toorus/skills/hunt-empirical/SKILL.md",
+    "https://research.shunyaekam.com/toorus/skills/measure-live/SKILL.md"
+  ],
+  "repository": "https://github.com/shunyaekam/oo-research",
+  "license": "Apache-2.0",
+  "targets": [
+    "claude-code",
+    "codex",
+    "openclaw",
+    "cursor"
+  ],
+  "installCommands": {
+    "skillsCli": "npx skills add shunyaekam/oo-research --skill toorus-scientist",
+    "toorusCli": "curl -fsSL https://api.research.shunyaekam.com/install.sh | sh && toorus login --guest",
+    "mcpHttp": "https://api.research.shunyaekam.com/mcp"
+  },
+  "requires": {
+    "apiKeys": false,
+    "creditCard": false,
+    "kyc": false
+  },
+  "verifiedBenchmarks": {
+    "sciactEvalV2": {
+      "date": "2026-12-19",
+      "model": "gpt-5.6-luna",
+      "toorusCli": "11/12 (91.7%)",
+      "bashPython": "9/12 (75.0%)",
+      "toolUniverseV164": "9/12 (75.0%)",
+      "qpuProof": "ibm_kingston dcjgrhsf4m3s73cerbeg, Bell fidelity 0.96875 ($0)"
+    },
+    "blindAiTaste": {
+      "date": "2026-12-19",
+      "model": "gpt-5.6-luna",
+      "score": "20/20 (100.0%)"
+    }
+  },
+  "keywords": [
+    "scientific-verification",
+    "novelty-audit",
+    "falsification",
+    "drug-discovery",
+    "quantum-hardware",
+    "materials-science",
+    "astronomy",
+    "proof-bundles",
+    "sha256-receipts"
+  ]
+}

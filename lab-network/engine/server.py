@@ -73,6 +73,19 @@ def _error(exc):
                 body["allowed_fields"] = sorted(
                     str(k) for k in exc.schema["properties"]
                 )
+        if exc.context:
+            details = []
+            for sub in exc.context[:6]:
+                item: dict = {"message": sub.message, "path": list(sub.path)}
+                if isinstance(sub.schema, dict):
+                    if isinstance(sub.schema.get("required"), list):
+                        item["required"] = sorted(str(k) for k in sub.schema["required"])
+                    if isinstance(sub.schema.get("properties"), dict):
+                        item["allowed_fields"] = sorted(
+                            str(k) for k in sub.schema["properties"]
+                        )
+                details.append(item)
+            body["details"] = details
         return JSONResponse(
             body,
             status_code=422,
@@ -881,6 +894,27 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         "mutation",
         True,
     )
+    def list_suppliers():
+        """List active registered RFQ suppliers (safe public fields only)."""
+        with db.read() as c:
+            out = []
+            for row in c.execute(
+                """SELECT supplier_id, name, capabilities_json
+                   FROM suppliers
+                   WHERE active=1 AND supplier_id NOT GLOB 'mail_*'
+                   ORDER BY supplier_id"""
+            ):
+                caps = json.loads(row["capabilities_json"] or "[]")
+                out.append(
+                    {
+                        "supplier_id": row["supplier_id"],
+                        "name": row["name"],
+                        "capabilities": caps if isinstance(caps, list) else [],
+                    }
+                )
+            return out
+
+    endpoint("GET", "/suppliers", "public", list_suppliers, name="list_suppliers", mcp=True)
     buyer("POST", "/rfqs", request_quote, "request_quote", "mutation", True)
     buyer(
         "GET",

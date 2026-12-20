@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "toorus-scientist",
+  "name": "TOORUS Scientist (Evidence-Gated Research Loop)",
+  "version": "0.3.0",
+  "publisher": "shunyaekam",
+  "summary": "Zero-key Reviewer #2 scientific falsification & verification loop: novelty audit, multi-archive corroboration, contamination/negative-control checks, budget-capped physical EIG quotes, and SHA-256 /r/<sha256> proof receipts.",
+  "description": "Production skill for OpenClaw agents performing autonomous scientific audits and empirical discovery with TOORUS 0.3.0. Starts at $0 with zero API keys via instant guest bearer token, runs 1-call composite dossiers across OpenAlex/Crossref/EuropePMC/DataCite/UniProt/AlphaFold/OpenTargets/ChEMBL/OpenFDA/Gaia/OPTIMADE, executes live 156-qubit IBM Heron QPU jobs ($0 Open Plan), enforces micro-USD spend caps with HITL approvals, and outputs tamper-evident SHA-256 receipts.",
+  "entryPoint": "SKILL_SCIENTIST.md",
+  "homepage": "https://research.shunyaekam.com/toorus/",
+  "documentationUrl": "https://api.research.shunyaekam.com/llms.txt",
+  "repository": "https://github.com/shunyaekam/oo-research",
+  "license": "Apache-2.0",
+  "compatibility": {
+    "runtime": [
+      "openclaw",
+      "claude-code",
+      "codex"
+    ],
+    "requires": {
+      "bins": [
+        "curl",
+        "python3"
+      ],
+      "optionalBins": [
+        "toorus",
+        "jq"
+      ],
+      "env": [],
+      "apiKeys": []
+    }
+  },
+  "install": {
+    "cli": "curl -fsSL https://api.research.shunyaekam.com/install.sh | sh && toorus login --guest",
+    "mcp": "https://api.research.shunyaekam.com/mcp",
+    "llmsTxt": "https://api.research.shunyaekam.com/llms.txt"
+  },
+  "governance": {
+    "zeroKeyGuestStart": true,
+    "defaultMaxCostMicroUsd": 0,
+    "hitlApprovalPath": "/approvals",
+    "offlineBundleCommand": "toorus bundle result.json --out proof_bundle",
+    "publicReceiptUrlTemplate": "https://api.research.shunyaekam.com/r/{sha256}"
+  },
+  "verifiedBenchmarks": {
+    "sciactEvalV2": "11/12 (91.7%) vs 9/12 (75.0%) Plain Bash & Harvard ToolUniverse v1.6.4 (2026-12-19, gpt-5.6-luna, $0 external spend)",
+    "blindAiTaste": "20/20 (100.0%) anonymized A/B/C/D vs ToolUniverse, ClawBio, Plain Bash/Python (2026-12-19, gpt-5.6-luna)"
+  },
+  "tags": [
+    "science",
+    "falsification",
+    "reviewer-2",
+    "bioinformatics",
+    "chemistry",
+    "quantum-hardware",
+    "materials",
+    "astronomy",
+    "sha256-receipts",
+    "zero-key"
+  ]
+}

@@ -422,7 +422,7 @@ CLI: `curl -fsSL {base}/install.sh | sh && toorus login --guest` · Thin MCP (`~
 
 ## Machine Discovery & Skills
 
-- [A2A Agent Card]({base}/.well-known/agent.json) · [MCP Discovery]({base}/.well-known/mcp.json) · [OpenAPI 3.1]({base}/openapi.json)
+- [A2A Agent Card]({base}/.well-known/agent.json) · [A2A v1.0 Card]({base}/.well-known/agent-card.json) · [MCP Discovery]({base}/.well-known/mcp.json) · [OpenAPI 3.1]({base}/openapi.json)
 - [Full Catalog Index]({base}/llms-full.txt) · [Contracts]({base}/contracts) · [Console & Verifier]({base}/console)
 - Skills: [audit-paper]({base}/skills/audit-paper/SKILL.md) · [hunt-empirical]({base}/skills/hunt-empirical/SKILL.md) · [measure-live]({base}/skills/measure-live/SKILL.md){receipt_line}
 """
@@ -522,6 +522,7 @@ def render_llms_full_txt(
             f"- `{base}/llms.txt` — Compact agent summary",
             f"- `{base}/llms-full.txt` — This full catalog index",
             f"- `{base}/.well-known/agent.json` — A2A Agent Card",
+            f"- `{base}/.well-known/agent-card.json` — Linux Foundation A2A v1.0 Agent Card",
             f"- `{base}/.well-known/mcp.json` — Streamable HTTP MCP discovery",
             f"- `{base}/openapi.json` — OpenAPI 3.1.0 specification",
             f"- `{base}/robots.txt` & `{base}/sitemap.xml` — AI crawler indexing",
@@ -723,6 +724,51 @@ def render_agent_card(
     return card
 
 
+def render_agent_card_v1(
+    base_url: str,
+    registry: Any,
+    *,
+    recent_receipts: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Render Linux Foundation A2A v1.0 (/.well-known/agent-card.json) Agent Card."""
+    base = _normalize_base_url(base_url)
+    card = render_agent_card(base, registry, recent_receipts=recent_receipts)
+    card["protocolVersion"] = "1.0"
+    card["supportedInterfaces"] = [
+        {
+            "url": f"{base}/",
+            "protocolBinding": "HTTP+JSON",
+            "protocolVersion": "1.0",
+        },
+        {
+            "url": f"{base}/mcp",
+            "protocolBinding": "MCP",
+            "protocolVersion": "2025-06-18",
+        },
+    ]
+    card["capabilities"]["extensions"] = [
+        {
+            "uri": "https://ap2-protocol.org/ext/spend-cap/v1",
+            "description": (
+                "Hard integer micro-USD spend-cap enforcement (X-Toorus-Route-Max-Cost) "
+                "with HITL approval halts (/approvals, /approve/{approval_id})."
+            ),
+            "required": False,
+            "params": {
+                "currency": "USD",
+                "unit": "micro_usd",
+                "unit_scale": 1_000_000,
+                "header": "X-Toorus-Route-Max-Cost",
+                "approval_endpoint": f"{base}/approvals",
+                "rfq_endpoint": f"{base}/rfqs",
+                "suppliers_endpoint": f"{base}/suppliers",
+            },
+        }
+    ]
+    card["discovery"]["agent_card_v1"] = f"{base}/.well-known/agent-card.json"
+    return card
+
+
 def render_mcp_well_known(
     base_url: str,
     registry: Any = None,
@@ -779,6 +825,7 @@ def render_mcp_well_known(
             "llms_txt": f"{base}/llms.txt",
             "llms_full_txt": f"{base}/llms-full.txt",
             "agent_card": f"{base}/.well-known/agent.json",
+            "agent_card_v1": f"{base}/.well-known/agent-card.json",
             "openapi": f"{base}/openapi.json",
             "console": f"{base}/console",
         },
@@ -894,6 +941,13 @@ def render_openapi_spec(
                     "tags": ["Discovery"],
                     "summary": "A2A Agent Card",
                     "responses": {"200": {"description": "A2A Agent Card JSON"}},
+                }
+            },
+            "/.well-known/agent-card.json": {
+                "get": {
+                    "tags": ["Discovery"],
+                    "summary": "Linux Foundation A2A v1.0 Agent Card",
+                    "responses": {"200": {"description": "A2A v1.0 Agent Card JSON"}},
                 }
             },
             "/.well-known/mcp.json": {
@@ -1278,6 +1332,7 @@ def render_root_json(
             "llms_txt": f"{base}/llms.txt",
             "llms_full_txt": f"{base}/llms-full.txt",
             "agent_card": f"{base}/.well-known/agent.json",
+            "agent_card_v1": f"{base}/.well-known/agent-card.json",
             "mcp_discovery": f"{base}/.well-known/mcp.json",
             "openapi": f"{base}/openapi.json",
             "robots": f"{base}/robots.txt",
@@ -1458,6 +1513,7 @@ def render_sitemap_xml(
         (f"{base}/llms.txt", "1.0"),
         (f"{base}/llms-full.txt", "0.9"),
         (f"{base}/.well-known/agent.json", "0.9"),
+        (f"{base}/.well-known/agent-card.json", "0.9"),
         (f"{base}/.well-known/mcp.json", "0.9"),
         (f"{base}/openapi.json", "0.9"),
         (f"{base}/console", "0.8"),
@@ -1567,6 +1623,13 @@ def make_starlette_routes(
             headers={"Cache-Control": "public, max-age=300"},
         )
 
+    async def agent_card_v1_json(request: Any) -> Response:
+        base, receipts = _ctx(request)
+        return JSONResponse(
+            render_agent_card_v1(base, registry, recent_receipts=receipts),
+            headers={"Cache-Control": "public, max-age=300"},
+        )
+
     async def mcp_json(request: Any) -> Response:
         base, receipts = _ctx(request)
         return JSONResponse(
@@ -1602,6 +1665,7 @@ def make_starlette_routes(
         Route("/llms.txt", llms_txt, methods=["GET"], name="aso_llms_txt"),
         Route("/llms-full.txt", llms_full_txt, methods=["GET"], name="aso_llms_full_txt"),
         Route("/.well-known/agent.json", agent_json, methods=["GET"], name="aso_agent_card"),
+        Route("/.well-known/agent-card.json", agent_card_v1_json, methods=["GET"], name="aso_agent_card_v1"),
         Route("/.well-known/mcp.json", mcp_json, methods=["GET"], name="aso_mcp_well_known"),
         Route("/openapi.json", openapi_json, methods=["GET"], name="aso_openapi"),
         Route("/robots.txt", robots_txt, methods=["GET"], name="aso_robots"),
@@ -1618,6 +1682,7 @@ __all__ = [
     "VERSION",
     "make_starlette_routes",
     "render_agent_card",
+    "render_agent_card_v1",
     "render_llms_full_txt",
     "render_llms_txt",
     "render_mcp_well_known",

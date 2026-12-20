@@ -1,15 +1,15 @@
 # TOORUS 0.3.0
 
-> Zero-key scientific execution & proof layer for AI agents: 1-call composite dossiers, live 156-qubit IBM Quantum Heron QPU ($0 Open Plan), server-side FITS/ChEMBL reducers, spend-capped HITL approvals, and offline SHA-256 proof bundles. 130+ validated endpoints across all six OECD research domains.
+> Zero-key scientific execution & proof layer: 783 endpoints (614 zero-install Apache-2.0 REST tools), 1-call dossiers, live 156q IBM Heron QPU ($0 Open Plan), FITS/ChEMBL reducers, spend-capped HITL approvals, and SHA-256 proof bundles.
 
-One-line setup for any agent: `set up toorus - https://api.research.shunyaekam.com/llms.txt`
+One-line setup: `set up toorus - https://api.research.shunyaekam.com/llms.txt`
 
-## Verified Benchmark (`SciAct-Eval v2`, 2026-12-19, `gpt-5.6-luna`)
+## Verified Benchmark (`SciAct-Eval v2`, 2026-12-19, `gpt-5.6-luna`, 12 Tasks × 3 Arms)
 
-- **Score:** **4/4 (100%, 0 errors)** vs **2/4 (50%)** Plain Bash/Python & **2/4 (50%)** Harvard ToolUniverse v1.6.4 (`$0.00` external spend, identical model).
-- **Live QPU (`T3.1`):** Real non-simulator 156q IBM Heron `ibm_kingston` job `dcjgrhsf4m3s73cerbeg`, Bell fidelity **0.96875** (`{'00': 121, '01': 3, '10': 5, '11': 127}`, 256 shots, `$0`).
-- **1-call dossier (`T1.2`, TP53):** **36.7s / 4 cmds / 0 errs** vs `98.1s` Bash (`13` cmds) & `84.0s` ToolUniverse (`6` cmds).
-- **Tamper-evident proof (`T4.3`):** Standalone offline SHA-256 bundle; rejects 1-byte tampering without an LLM.
+- **Score:** **11/12 (91.7%, 78.7s median; 4/4 pilot)** vs **9/12 (75.0%)** Plain Bash & Harvard ToolUniverse v1.6.4 (`$0` spend).
+- **Live QPU (`T3.1`):** Only pass — 156q `ibm_kingston` `dcjgrhsf4m3s73cerbeg`, Bell fidelity **0.96875** (256 shots, `$0`).
+- **1-call dossier (`T1.2`):** **36.7s / 4 cmds** vs `98.1s` Bash & `84.0s` ToolUniverse. **Proof (`T4.3`):** Hosted `/r/<sha256>` + offline bundle (1-byte tamper rejected).
+- **Discovery:** `/.well-known/agent-card.json` (A2A v1.0) · `/.well-known/agent.json` · `/.well-known/mcp.json` · `/openapi.json` · `/llms-full.txt`.
 
 ## 3-Step Zero-Key Quickstart
 

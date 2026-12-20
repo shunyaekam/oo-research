@@ -1,0 +1,104 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "shunyaekam"
+  ],
+  "name": "TOORUS",
+  "slug": "com.shunyaekam/toorus",
+  "version": "0.3.0",
+  "description": "Zero-key scientific execution & proof layer: live 156q IBM Quantum Heron QPU ($0 Open Plan), 1-call multi-archive dossiers (prior-art, drug targets, compounds, materials), server-side FITS/ChEMBL reducers, spend-capped HITL approvals, and SHA-256 tamper-evident proof bundles.",
+  "homepage": "https://research.shunyaekam.com/toorus/",
+  "documentationUrl": "https://api.research.shunyaekam.com/llms.txt",
+  "repository": {
+    "url": "https://github.com/shunyaekam/oo-research",
+    "subfolder": "lab-network"
+  },
+  "license": "Apache-2.0",
+  "transports": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.research.shunyaekam.com/mcp",
+      "auth": {
+        "required": false,
+        "scheme": "bearer",
+        "guestBootstrap": {
+          "method": "POST",
+          "url": "https://api.research.shunyaekam.com/orgs/guest",
+          "costUsd": 0.0,
+          "kycRequired": false
+        }
+      }
+    },
+    {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "toorus",
+        "mcp"
+      ],
+      "env": {
+        "TOORUS_URL": "https://api.research.shunyaekam.com"
+      }
+    }
+  ],
+  "capabilities": {
+    "tools": true,
+    "resources": false,
+    "prompts": false,
+    "thinMetaTools": true,
+    "approxToolSchemaTokens": 1900,
+    "endpointCount": 195,
+    "freeEndpointCount": 189,
+    "compositeWorkflows": [
+      "science.novelty.audit",
+      "bio.target.dossier",
+      "chem.compound.profile",
+      "materials.candidate.screen"
+    ]
+  },
+  "benchmarks": {
+    "sciactEvalV2": {
+      "date": "2026-12-19",
+      "driver": "codex",
+      "model": "gpt-5.6-luna",
+      "tasks": 12,
+      "externalSpendUsd": 0.0,
+      "toorusCli": "11/12 (91.7%)",
+      "plainBashPython": "9/12 (75.0%)",
+      "toolUniverseV164": "9/12 (75.0%)",
+      "qpuProof": "ibm_kingston 156q Heron job dcjgrhsf4m3s73cerbeg, Bell fidelity 0.96875 ($0)"
+    },
+    "blindAiTaste": {
+      "date": "2026-12-19",
+      "model": "gpt-5.6-luna",
+      "toorusWins": "20/20 (100.0%)"
+    }
+  },
+  "categories": [
+    "science",
+    "research",
+    "bioinformatics",
+    "chemistry",
+    "physics",
+    "quantum-computing",
+    "verification"
+  ],
+  "keywords": [
+    "science",
+    "quantum-hardware",
+    "ibm-quantum",
+    "qpu",
+    "scientific-falsification",
+    "drug-target-dossier",
+    "chembl",
+    "openfda",
+    "gaia",
+    "fits-reduction",
+    "nist-spectra",
+    "materials-optimade",
+    "spend-governance",
+    "hitl-approval",
+    "proof-bundles",
+    "sha256-receipts"
+  ]
+}

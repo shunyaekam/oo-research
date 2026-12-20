@@ -1,0 +1,62 @@
+# Smithery MCP deployment configuration for TOORUS 0.3.0
+# Docs: https://smithery.ai/docs/config
+name: com.shunyaekam/toorus
+version: "0.3.0"
+runtime: container
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      toorusUrl:
+        type: string
+        title: TOORUS API Base URL
+        description: Optional override for the TOORUS deployment URL. Defaults to https://api.research.shunyaekam.com.
+        default: https://api.research.shunyaekam.com
+      toorusToken:
+        type: string
+        title: TOORUS Bearer Token (Optional)
+        description: Optional bearer token. Omit to use instant $0 guest mode (zero KYC, zero API keys).
+        default: ""
+  commandFunction: |-
+    (config) => {
+      const env = {
+        TOORUS_URL: config.toorusUrl || "https://api.research.shunyaekam.com",
+      };
+      if (config.toorusToken) {
+        env.TOORUS_TOKEN = config.toorusToken;
+      }
+      return {
+        command: "uvx",
+        args: ["toorus", "mcp"],
+        env,
+      };
+    }
+  exampleConfig:
+    toorusUrl: https://api.research.shunyaekam.com
+    toorusToken: ""
+build:
+  dockerfile: Dockerfile
+  dockerBuildPath: lab-network
+remote:
+  type: streamable-http
+  url: https://api.research.shunyaekam.com/mcp
+  headers:
+    Authorization: "Optional: Bearer <token> from POST https://api.research.shunyaekam.com/orgs/guest ($0 instant guest)"
+metadata:
+  homepage: https://research.shunyaekam.com/toorus/
+  documentation: https://api.research.shunyaekam.com/llms.txt
+  repository: https://github.com/shunyaekam/oo-research
+  license: Apache-2.0
+  tags:
+    - science
+    - quantum-hardware
+    - ibm-quantum
+    - bioinformatics
+    - chembl
+    - openfda
+    - prior-art
+    - falsification
+    - sha256-receipts
+    - spend-governance

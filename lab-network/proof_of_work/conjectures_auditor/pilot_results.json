@@ -1,0 +1,1906 @@
+{
+  "schema_version": "toorus.conjectures_audit.v1",
+  "generated_at_utc": "2026-12-20T06:02:44+00:00",
+  "server_url": "https://judy-beverages-hunt-tvs.trycloudflare.com",
+  "server_version": "0.3.0",
+  "external_spend_usd": 0.0,
+  "receipts_published": 23,
+  "receipts_verified": 23,
+  "controls": [
+    {
+      "id": "CTRL-POS",
+      "slug": "positive-control-crispr-cas9",
+      "role": "positive_control_established_prior_art",
+      "query": "CRISPR Cas9 RNA-guided DNA endonuclease",
+      "http_status": 200,
+      "elapsed_ms": 4393.2,
+      "novelty": {
+        "ok": true,
+        "query": "CRISPR Cas9 RNA-guided DNA endonuclease",
+        "novelty_verdict": "prior_art_found",
+        "archives_queried": 4,
+        "archives_succeeded": 4,
+        "total_hits_all_archives": 1260642,
+        "archive_counts": {
+          "crossref": 1221185,
+          "datacite": 64,
+          "europepmc": 5953,
+          "openalex": 33440
+        },
+        "top_records": {
+          "crossref": [
+            {
+              "title": "Faculty Opinions recommendation of DNA interrogation by the CRISPR RNA-guided endonuclease Cas9.",
+              "year": 2014,
+              "doi": "10.3410/f.718256820.793493354",
+              "url": "https://doi.org/10.3410/f.718256820.793493354"
+            },
+            {
+              "title": "Faculty Opinions recommendation of DNA interrogation by the CRISPR RNA-guided endonuclease Cas9.",
+              "year": 2014,
+              "doi": "10.3410/f.718256820.793490309",
+              "url": "https://doi.org/10.3410/f.718256820.793490309"
+            },
+            {
+              "title": "Review: Plant Genome Editing Targeted by RNA-Guided DNA Endonuclease CRISPR/Cas9",
+              "year": 2017,
+              "doi": "10.4236/ajps.2017.813233",
+              "url": "https://doi.org/10.4236/ajps.2017.813233"
+            }
+          ],
+          "datacite": [
+            {
+              "title": "CRISPR-Cas9 texnologiyas\u0131: mexanizmi, t\u0259tbiql\u0259ri v\u0259 perspektivl\u0259ri",
+              "year": 2026,
+              "doi": "10.5281/zenodo.25304509",
+              "url": "https://zenodo.org/doi/10.5281/zenodo.25304509"
+            },
+            {
+              "title": "CRISPR-Cas9 texnologiyas\u0131: mexanizmi, t\u0259tbiql\u0259ri v\u0259 perspektivl\u0259ri",
+              "year": 2026,
+              "doi": "10.5281/zenodo.25304510",
+              "url": "https://zenodo.org/doi/10.5281/zenodo.25304510"
+            },
+            {
+              "title": "CRISPR-Based Gene Editing in Rare Genetic Disorders",
+              "year": 2022,
+              "doi": "10.5281/zenodo.19511404",
+              "url": "https://zenodo.org/doi/10.5281/zenodo.19511404"
+            }
+          ],
+          "europepmc": [
+            {
+              "title": "Perspective of microbial genome editing based on a three-module-framework: DNA targeting, cleavage and repair",
+              "year": 2026,
+              "doi": null,
+              "url": "https://europepmc.org/article/PMC/PMC13864042"
+            },
+            {
+              "title": "When Homing Endonuclease Meets Transposon: The OMEGA System.",
+              "year": 2026,
+              "doi": "10.3390/biology15171491",
+              "url": "https://doi.org/10.3390/biology15171491"
+            },
+            {
+              "title": "CRISPR-Cas in translational research: From molecular mechanisms to therapeutic applications\u00a0in human disease (Review).",
+              "year": 2027,
+              "doi": "10.3892/ijmm.2026.6061",
+              "url": "https://doi.org/10.3892/ijmm.2026.6061"
+            }
+          ],
+          "openalex": [
+            {
+              "title": "DNA interrogation by the CRISPR RNA-guided endonuclease Cas9",
+              "year": 2014,
+              "doi": "https://doi.org/10.1038/nature13011",
+              "url": "https://doi.org/10.1038/nature13011"
+            },
+            {
+              "title": "DNA Interrogation by the CRISPR RNA-Guided Endonuclease Cas9",
+              "year": 2014,
+              "doi": "https://doi.org/10.1016/j.bpj.2013.11.3848",
+              "url": "https://doi.org/10.1016/j.bpj.2013.11.3848"
+            },
+            {
+              "title": "Faculty Opinions recommendation of DNA interrogation by the CRISPR RNA-guided endonuclease Cas9.",
+              "year": 2014,
+              "doi": "https://doi.org/10.3410/f.718256820.793490309",
+              "url": "https://doi.org/10.3410/f.718256820.793490309"
+            }
+          ]
+        },
+        "negative_controls": [
+          {
+            "detail": "4/4 archives responded cleanly.",
+            "name": "all_4_archives_reachable",
+            "passed": true
+          },
+          {
+            "detail": "4/4 archives responded cleanly.",
+            "name": "all_sources_reachable",
+            "passed": true
+          }
+        ]
+      },
+      "published_receipt": {
+        "published": true,
+        "receipt_sha256": "e4c8301b6a1f27db8072399ef388e21015673a4615a917fb26cfe37dcdf92fa1",
+        "endpoint_id": "science.novelty.audit",
+        "evidence_kind": "archive",
+        "claim_scope": "Prior art novelty audit across 4 archives for query 'CRISPR Cas9 RNA-guided DNA endonuclease'",
+        "claim_boundary": {
+          "evidence_kind": "archive",
+          "unestablished": "Does not by itself constitute physical confirmation, causal proof, or independent fresh instrument acquisition outside the recorded query scope.",
+          "verified": "Recorded inputs and outputs from science.novelty.audit within scope: Prior art novelty audit across 4 archives for query 'CRISPR Cas9 RNA-guided DNA endonuclease'."
+        },
+        "post_status": 200,
+        "html_status": 200,
+        "api_status": 200,
+        "verified": true,
+        "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/e4c8301b6a1f27db8072399ef388e21015673a4615a917fb26cfe37dcdf92fa1",
+        "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/e4c8301b6a1f27db8072399ef388e21015673a4615a917fb26cfe37dcdf92fa1"
+      }
+    },
+    {
+      "id": "CTRL-NEG",
+      "slug": "negative-control-synthetic-nonsense",
+      "role": "negative_control_zero_prior_art",
+      "query": "ZZZQX99_NONEXISTENT_BIOLOGY_TOKEN_20261220",
+      "http_status": 200,
+      "elapsed_ms": 2814.2,
+      "novelty": {
+        "ok": true,
+        "query": "ZZZQX99_NONEXISTENT_BIOLOGY_TOKEN_20261220",
+        "novelty_verdict": "zero_hits_all_archives",
+        "archives_queried": 4,
+        "archives_succeeded": 4,
+        "total_hits_all_archives": 0,
+        "archive_counts": {
+          "crossref": 0,
+          "datacite": 0,
+          "europepmc": 0,
+          "openalex": 0
+        },
+        "top_records": {
+          "crossref": [],
+          "datacite": [],
+          "europepmc": [],
+          "openalex": []
+        },
+        "negative_controls": [
+          {
+            "detail": "4/4 archives responded cleanly.",
+            "name": "all_4_archives_reachable",
+            "passed": true
+          },
+          {
+            "detail": "4/4 archives responded cleanly.",
+            "name": "all_sources_reachable",
+            "passed": true
+          }
+        ]
+      },
+      "published_receipt": {
+        "published": true,
+        "receipt_sha256": "3458484c67383beb754f7d8b2b5b4b64a0aaee73b102695e57f9810d0df326ec",
+        "endpoint_id": "science.novelty.audit",
+        "evidence_kind": "archive",
+        "claim_scope": "Prior art novelty audit across 4 archives for query 'ZZZQX99_NONEXISTENT_BIOLOGY_TOKEN_20261220'",
+        "claim_boundary": {
+          "evidence_kind": "archive",
+          "unestablished": "Does not by itself constitute physical confirmation, causal proof, or independent fresh instrument acquisition outside the recorded query scope.",
+          "verified": "Recorded inputs and outputs from science.novelty.audit within scope: Prior art novelty audit across 4 archives for query 'ZZZQX99_NONEXISTENT_BIOLOGY_TOKEN_20261220'."
+        },
+        "post_status": 200,
+        "html_status": 200,
+        "api_status": 200,
+        "verified": true,
+        "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/3458484c67383beb754f7d8b2b5b4b64a0aaee73b102695e57f9810d0df326ec",
+        "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/3458484c67383beb754f7d8b2b5b4b64a0aaee73b102695e57f9810d0df326ec"
+      }
+    }
+  ],
+  "conjectures": [
+    {
+      "id": "CC-01",
+      "slug": "shark-gpr139",
+      "title": "Expanded GPR139-like Shark Olfactory Receptor Family",
+      "catalog_source": "Anthropic Claude Conjectures (Dec 17, 2026); https://conjectures.claude.com",
+      "paper_source": "Yoon, Kallenbach et al., 'Scaling agentic discovery reveals anomalous biological phenomena' (Anthropic, Dec 2026)",
+      "claim": "Sharks encode a massively expanded, previously overlooked GPR139-like GPCR family that accounts for 92-98% of receptor transcripts in shark nasal tissue, explaining acute shark olfaction despite few classical vertebrate olfactory receptor genes.",
+      "novelty_query": "GPR139 shark olfactory receptor",
+      "wet_lab_gap": "Single-cell RNA-seq localization in elasmobranch olfactory sensory neurons, deorphanization/ligand-binding assays for shark GPR139-like paralogs, and G-protein coupling validation remain required.",
+      "novelty_http_status": 200,
+      "novelty_elapsed_ms": 3193.6,
+      "novelty": {
+        "ok": true,
+        "query": "GPR139 shark olfactory receptor",
+        "novelty_verdict": "prior_art_found",
+        "archives_queried": 4,
+        "archives_succeeded": 4,
+        "total_hits_all_archives": 695235,
+        "archive_counts": {
+          "crossref": 695234,
+          "datacite": 0,
+          "europepmc": 0,
+          "openalex": 1
+        },
+        "top_records": {
+          "crossref": [
+            {
+              "title": "A non-olfactory shark adenosine receptor activates CFTR with unique pharmacology and structural features",
+              "year": 2020,
+              "doi": "10.1101/2020.11.01.363762",
+              "url": "https://doi.org/10.1101/2020.11.01.363762"
+            },
+            {
+              "title": "Ancient and nonuniform loss of olfactory receptor expression renders the shark nose a                   <i>de facto</i>                   vomeronasal organ",
+              "year": 2022,
+              "doi": "10.1101/2022.11.27.518102",
+              "url": "https://doi.org/10.1101/2022.11.27.518102"
+            },
+            {
+              "title": "The Chemosensory Receptor Repertoire of a True Shark Is Dominated by a Single Olfactory Receptor Family",
+              "year": 2019,
+              "doi": "10.1093/gbe/evz002",
+              "url": "https://doi.org/10.1093/gbe/evz002"
+            }
+          ],
+          "datacite": [],
+          "europepmc": [],
+          "openalex": [
+            {
+              "title": "The G Protein\u2013Coupled Receptor Subset of the Chicken Genome",
+              "year": 2006,
+              "doi": "https://doi.org/10.1371/journal.pcbi.0020054",
+              "url": "https://doi.org/10.1371/journal.pcbi.0020054"
+            }
+          ]
+        },
+        "negative_controls": [
+          {
+            "detail": "4/4 archives responded cleanly.",
+            "name": "all_4_archives_reachable",
+            "passed": true
+          },
+          {
+            "detail": "4/4 archives responded cleanly.",
+            "name": "all_sources_reachable",
+            "passed": true
+          }
+        ]
+      },
+      "domain_checks": [
+        {
+          "endpoint": "bio.target.dossier",
+          "label": "GPR139 5-source target dossier",
+          "params": {
+            "gene_symbol": "GPR139",
+            "max_trials": 5,
+            "max_papers": 5
+          },
+          "http_status": 200,
+          "elapsed_ms": 1918.9,
+          "summary": {
+            "gene_symbol": "GPR139",
+            "sources_queried": null,
+            "sources_succeeded": null,
+            "uniprot_accession": null,
+            "uniprot_name": null,
+            "uniprot_organism": null,
+            "alphafold_available": true,
+            "alphafold_plddt": null,
+            "opentargets_top": [],
+            "clinical_trials_count": 0,
+            "europepmc_total_hits": null,
+            "keys": [
+              "alphafold",
+              "alphafold_available",
+              "clinical_trials",
+              "disease_association_count",
+              "empirical_receipt",
+              "ensembl_id",
+              "gene_symbol",
+              "negative_controls",
+              "protein",
+              "recent_papers",
+              "sources",
+              "sources_reachable",
+              "top_diseases"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "9d74145acfe5745eab9249615990554ab59bc4e6f83dd08579c5c166867c17a3",
+            "endpoint_id": "bio.target.dossier",
+            "evidence_kind": "archive",
+            "claim_scope": "Unified drug target dossier for human gene GPR139",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Does not by itself constitute physical confirmation, causal proof, or independent fresh instrument acquisition outside the recorded query scope.",
+              "verified": "Recorded inputs and outputs from bio.target.dossier within scope: Unified drug target dossier for human gene GPR139."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/9d74145acfe5745eab9249615990554ab59bc4e6f83dd08579c5c166867c17a3",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/9d74145acfe5745eab9249615990554ab59bc4e6f83dd08579c5c166867c17a3"
+          }
+        },
+        {
+          "endpoint": "tu.uniprot.search",
+          "label": "UniProt shark/elasmobranch GPR139 records",
+          "params": {
+            "query": "GPR139 AND (shark OR Chondrichthyes OR Elasmobranchii)",
+            "size": 10
+          },
+          "http_status": 200,
+          "elapsed_ms": 941.0,
+          "summary": {
+            "returned_count": 1,
+            "sample": [
+              {
+                "accession": "A0A4W3I4V1",
+                "uniProtkbId": "A0A4W3I4V1_CALMI",
+                "organism": "Callorhinchus milii",
+                "protein": null
+              }
+            ],
+            "keys": [
+              "cache_status",
+              "data",
+              "empirical_receipt",
+              "endpoint_id",
+              "original_bytes",
+              "source",
+              "truncated"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "de3cebaa00893a9296470fd67e7412e8c2a8c25b82b485cc5deba97429b2d53a",
+            "endpoint_id": "tu.uniprot.search",
+            "evidence_kind": "archive",
+            "claim_scope": "declarative_rest:protein.uniprot",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+              "verified": "Live GET HTTPS response from UniProt (rest.uniprot.org) under strict allowlist and rate-limit shield."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/de3cebaa00893a9296470fd67e7412e8c2a8c25b82b485cc5deba97429b2d53a",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/de3cebaa00893a9296470fd67e7412e8c2a8c25b82b485cc5deba97429b2d53a"
+          }
+        },
+        {
+          "endpoint": "tu.europepmc.search",
+          "label": "EuropePMC GPR139 + shark/olfactory literature",
+          "params": {
+            "query": "GPR139 AND (shark OR elasmobranch OR olfactory)",
+            "page_size": 10
+          },
+          "http_status": 200,
+          "elapsed_ms": 746.6,
+          "summary": {
+            "hit_count": null,
+            "returned_count": 10,
+            "sample": [
+              {
+                "title": "AI-driven transformation of GPCR research: from structural biology to precision medicine.",
+                "year": "2026",
+                "doi": "10.3389/fmolb.2026.1971587",
+                "pmid": "43080819"
+              },
+              {
+                "title": "Ultra-large virtual screening unveils potent agonists of the neuromodulatory orphan receptor GPR139.",
+                "year": "2025",
+                "doi": "10.1038/s41467-025-66845-y",
+                "pmid": "41365886"
+              },
+              {
+                "title": "Deep Learning-Guided Identification and In Vivo Validation of Compact Cis-Regulatory Elements for the Zebrafish Habenula.",
+                "year": "2026",
+                "doi": "10.3390/genes17091079",
+                "pmid": "42792973"
+              },
+              {
+                "title": "GPR139, an Ancient Receptor and an Emerging Target for Neuropsychiatric and Behavioral Disorders.",
+                "year": "2025",
+                "doi": "10.1007/s12035-025-04828-2",
+                "pmid": "40102345"
+              }
+            ],
+            "keys": [
+              "cache_status",
+              "data",
+              "empirical_receipt",
+              "endpoint_id",
+              "original_bytes",
+              "source",
+              "truncated"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "382b1d15fe11a7bae34d26a30bf9e5ac28555c9aaffcbcba4aa99c0557a8f797",
+            "endpoint_id": "tu.europepmc.search",
+            "evidence_kind": "archive",
+            "claim_scope": "declarative_rest:literature.search",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+              "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/382b1d15fe11a7bae34d26a30bf9e5ac28555c9aaffcbcba4aa99c0557a8f797",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/382b1d15fe11a7bae34d26a30bf9e5ac28555c9aaffcbcba4aa99c0557a8f797"
+          }
+        }
+      ],
+      "published_receipts": [
+        {
+          "published": true,
+          "receipt_sha256": "a9b39d418895b10ece1f7e2479413fe0307654cab988d95e4d48645cac7e9f03",
+          "endpoint_id": "science.novelty.audit",
+          "evidence_kind": "archive",
+          "claim_scope": "Prior art novelty audit across 4 archives for query 'GPR139 shark olfactory receptor'",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Does not by itself constitute physical confirmation, causal proof, or independent fresh instrument acquisition outside the recorded query scope.",
+            "verified": "Recorded inputs and outputs from science.novelty.audit within scope: Prior art novelty audit across 4 archives for query 'GPR139 shark olfactory receptor'."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/a9b39d418895b10ece1f7e2479413fe0307654cab988d95e4d48645cac7e9f03",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/a9b39d418895b10ece1f7e2479413fe0307654cab988d95e4d48645cac7e9f03"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "9d74145acfe5745eab9249615990554ab59bc4e6f83dd08579c5c166867c17a3",
+          "endpoint_id": "bio.target.dossier",
+          "evidence_kind": "archive",
+          "claim_scope": "Unified drug target dossier for human gene GPR139",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Does not by itself constitute physical confirmation, causal proof, or independent fresh instrument acquisition outside the recorded query scope.",
+            "verified": "Recorded inputs and outputs from bio.target.dossier within scope: Unified drug target dossier for human gene GPR139."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/9d74145acfe5745eab9249615990554ab59bc4e6f83dd08579c5c166867c17a3",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/9d74145acfe5745eab9249615990554ab59bc4e6f83dd08579c5c166867c17a3"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "de3cebaa00893a9296470fd67e7412e8c2a8c25b82b485cc5deba97429b2d53a",
+          "endpoint_id": "tu.uniprot.search",
+          "evidence_kind": "archive",
+          "claim_scope": "declarative_rest:protein.uniprot",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+            "verified": "Live GET HTTPS response from UniProt (rest.uniprot.org) under strict allowlist and rate-limit shield."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/de3cebaa00893a9296470fd67e7412e8c2a8c25b82b485cc5deba97429b2d53a",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/de3cebaa00893a9296470fd67e7412e8c2a8c25b82b485cc5deba97429b2d53a"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "382b1d15fe11a7bae34d26a30bf9e5ac28555c9aaffcbcba4aa99c0557a8f797",
+          "endpoint_id": "tu.europepmc.search",
+          "evidence_kind": "archive",
+          "claim_scope": "declarative_rest:literature.search",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+            "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/382b1d15fe11a7bae34d26a30bf9e5ac28555c9aaffcbcba4aa99c0557a8f797",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/382b1d15fe11a7bae34d26a30bf9e5ac28555c9aaffcbcba4aa99c0557a8f797"
+        }
+      ]
+    },
+    {
+      "id": "CC-02",
+      "slug": "ecoli-ebg-galhyl",
+      "title": "E. coli ebg Operon Natural Substrate: Galactosyl-hydroxylysine",
+      "catalog_source": "Anthropic Claude Conjectures (Dec 17, 2026); https://conjectures.claude.com",
+      "paper_source": "Yoon, Kallenbach et al., 'Scaling agentic discovery reveals anomalous biological phenomena' (Anthropic, Dec 2026)",
+      "claim": "The natural physiological substrate of the E. coli ebg (evolved beta-galactosidase, EbgA/EbgC) operon\u2014unknown for >50 years\u2014is galactosyl-hydroxylysine (Gal-Hyl), a glyco-amino acid breakdown product of animal collagen.",
+      "novelty_query": "ebgA galactosyl-hydroxylysine Escherichia coli",
+      "wet_lab_gap": "Independent kinetic replication (kcat/Km of purified EbgAC on synthetic alpha/beta Gal-Hyl vs lactose and host-mucin controls) and in-vivo fitness assays in gut colonization models remain required; Anthropic reported preliminary in-house cleavage support.",
+      "novelty_http_status": 200,
+      "novelty_elapsed_ms": 2398.0,
+      "novelty": {
+        "ok": true,
+        "query": "ebgA galactosyl-hydroxylysine Escherichia coli",
+        "novelty_verdict": "prior_art_found",
+        "archives_queried": 4,
+        "archives_succeeded": 4,
+        "total_hits_all_archives": 208443,
+        "archive_counts": {
+          "crossref": 208443,
+          "datacite": 0,
+          "europepmc": 0,
+          "openalex": 0
+        },
+        "top_records": {
+          "crossref": [
+            {
+              "title": "Sequence of the ebgA gene of Escherichia coli: comparison with the lacZ gene.",
+              "year": 1985,
+              "doi": "10.1093/oxfordjournals.molbev.a040372",
+              "url": "https://doi.org/10.1093/oxfordjournals.molbev.a040372"
+            },
+            {
+              "title": "Synthesis of a C-Glycoside Analogue of b-d-Galactosyl Hydroxylysine and Incorporation in a Glycopeptide from Type II Collagen",
+              "year": 2020,
+              "doi": "10.1021/jo052256z.s001",
+              "url": "https://doi.org/10.1021/jo052256z.s001"
+            },
+            {
+              "title": "Isolation and characterization of the alpha-galactosyl-1,4-beta-galactosyl-specific adhesin (P adhesin) from fimbriated Escherichia coli",
+              "year": 1989,
+              "doi": "10.1128/iai.57.1.76-81.1989",
+              "url": "https://doi.org/10.1128/iai.57.1.76-81.1989"
+            }
+          ],
+          "datacite": [],
+          "europepmc": [],
+          "openalex": []
+        },
+        "negative_controls": [
+          {
+            "detail": "4/4 archives responded cleanly.",
+            "name": "all_4_archives_reachable",
+            "passed": true
+          },
+          {
+            "detail": "4/4 archives responded cleanly.",
+            "name": "all_sources_reachable",
+            "passed": true
+          }
+        ]
+      },
+      "domain_checks": [
+        {
+          "endpoint": "chem.compound.profile",
+          "label": "Galactosyl-hydroxylysine compound profile",
+          "params": {
+            "compound": "galactosylhydroxylysine",
+            "max_assays": 5
+          },
+          "http_status": 200,
+          "elapsed_ms": 7574.0,
+          "summary": {
+            "compound": "galactosylhydroxylysine",
+            "sources_queried": null,
+            "sources_succeeded": null,
+            "pubchem_cid": null,
+            "formula": null,
+            "mw": null,
+            "inchikey": null,
+            "openfda_total": null,
+            "keys": [
+              "bioassay_potency",
+              "compound",
+              "drugbank_indication",
+              "empirical_receipt",
+              "fda_adverse_events",
+              "identity",
+              "negative_controls",
+              "sources",
+              "sources_reachable"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "8f676ccacb7d967b90db71602fdb0ce3ce7e6f2c8ca9b570993593ea49dd82e9",
+            "endpoint_id": "chem.compound.profile",
+            "evidence_kind": "archive",
+            "claim_scope": "Unified compound profile, bioassay potency, and FAERS safety card for galactosylhydroxylysine",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Does not by itself constitute physical confirmation, causal proof, or independent fresh instrument acquisition outside the recorded query scope.",
+              "verified": "Recorded inputs and outputs from chem.compound.profile within scope: Unified compound profile, bioassay potency, and FAERS safety card for galactosylhydroxylysine."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/8f676ccacb7d967b90db71602fdb0ce3ce7e6f2c8ca9b570993593ea49dd82e9",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/8f676ccacb7d967b90db71602fdb0ce3ce7e6f2c8ca9b570993593ea49dd82e9"
+          }
+        },
+        {
+          "endpoint": "tu.uniprot.search",
+          "label": "UniProt E. coli K-12 ebgA entry",
+          "params": {
+            "query": "gene:ebgA AND organism_id:83333",
+            "size": 5
+          },
+          "http_status": 200,
+          "elapsed_ms": 1225.2,
+          "summary": {
+            "returned_count": 1,
+            "sample": [
+              {
+                "accession": "P06864",
+                "uniProtkbId": "BGA2_ECOLI",
+                "organism": "Escherichia coli (strain K12)",
+                "protein": "Evolved beta-galactosidase subunit alpha"
+              }
+            ],
+            "keys": [
+              "cache_status",
+              "data",
+              "empirical_receipt",
+              "endpoint_id",
+              "original_bytes",
+              "source",
+              "truncated"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "8fc9f6ecc46364f8972b35214b3e0047cd8e8e0dd8af052e4173233810f42480",
+            "endpoint_id": "tu.uniprot.search",
+            "evidence_kind": "archive",
+            "claim_scope": "declarative_rest:protein.uniprot",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+              "verified": "Live GET HTTPS response from UniProt (rest.uniprot.org) under strict allowlist and rate-limit shield."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/8fc9f6ecc46364f8972b35214b3e0047cd8e8e0dd8af052e4173233810f42480",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/8fc9f6ecc46364f8972b35214b3e0047cd8e8e0dd8af052e4173233810f42480"
+          }
+        },
+        {
+          "endpoint": "tu.europepmc.search",
+          "label": "EuropePMC ebgA + Gal-Hyl/collagen check",
+          "params": {
+            "query": "ebgA AND (galactosyl OR hydroxylysine OR collagen)",
+            "page_size": 10
+          },
+          "http_status": 200,
+          "elapsed_ms": 664.9,
+          "summary": {
+            "hit_count": null,
+            "returned_count": 10,
+            "sample": [
+              {
+                "title": "<i>Lactobacillus casei</i> CCFM1074 Alleviates Collagen-Induced Arthritis in Rats <i>via</i> Balancing Treg/Th17 and Modulating the Metabolites and Gut Microbio",
+                "year": "2021",
+                "doi": "10.3389/fimmu.2021.680073",
+                "pmid": "34079556"
+              },
+              {
+                "title": "Catalysis by the large subunit of the second beta-galactosidase of Escherichia coli in the absence of the small subunit.",
+                "year": "1995",
+                "doi": "10.1042/bj3120281",
+                "pmid": "7492325"
+              },
+              {
+                "title": "Larger increases in sensitivity to paracatalytic inactivation than in catalytic competence during experimental evolution of the second beta-galactosidase of Esc",
+                "year": "1997",
+                "doi": "10.1042/bj3250117",
+                "pmid": "9224636"
+              },
+              {
+                "title": "Catalytic consequences of experimental evolution: catalysis by a 'third-generation' evolvant of the second beta-galactosidase of Escherichia coli, ebgabcde, and",
+                "year": "1995",
+                "doi": "10.1042/bj3120971",
+                "pmid": "8554546"
+              }
+            ],
+            "keys": [
+              "cache_status",
+              "data",
+              "empirical_receipt",
+              "endpoint_id",
+              "original_bytes",
+              "source",
+              "truncated"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "ea82811c4f33324d48f90681c450863095d05159c56a4169744376123d80cc3a",
+            "endpoint_id": "tu.europepmc.search",
+            "evidence_kind": "archive",
+            "claim_scope": "declarative_rest:literature.search",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+              "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/ea82811c4f33324d48f90681c450863095d05159c56a4169744376123d80cc3a",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/ea82811c4f33324d48f90681c450863095d05159c56a4169744376123d80cc3a"
+          }
+        },
+        {
+          "endpoint": "tu.europepmc.search",
+          "label": "EuropePMC classic ebg operon prior art",
+          "params": {
+            "query": "\"evolved beta-galactosidase\" AND \"Escherichia coli\"",
+            "page_size": 10
+          },
+          "http_status": 200,
+          "elapsed_ms": 757.4,
+          "summary": {
+            "hit_count": null,
+            "returned_count": 10,
+            "sample": [
+              {
+                "title": "Complete genome sequence of <i>Paenibacillus konkukensis</i> sp. nov. SK3146 as a potential probiotic strain.",
+                "year": "2021",
+                "doi": "10.5187/jast.2021.e57",
+                "pmid": "34189514"
+              },
+              {
+                "title": "Prediction of Premature Termination Codon Suppressing Compounds for Treatment of Duchenne Muscular Dystrophy Using Machine Learning.",
+                "year": "2020",
+                "doi": "10.3390/molecules25173886",
+                "pmid": "32858918"
+              },
+              {
+                "title": "Tiny droplets make a big splash.",
+                "year": "2006",
+                "doi": "10.1038/nmeth0206-71",
+                "pmid": "16468173"
+              },
+              {
+                "title": "The EBG system of E. coli: origin and evolution of a novel beta-galactosidase for the metabolism of lactose.",
+                "year": "2003",
+                "doi": "10.1023/a:1024149508376",
+                "pmid": "12868605"
+              }
+            ],
+            "keys": [
+              "cache_status",
+              "data",
+              "empirical_receipt",
+              "endpoint_id",
+              "original_bytes",
+              "source",
+              "truncated"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "443c0c8cfe4db907d4ebcd9cc893249eea1306ead8b979f1f26fb70361ab51b9",
+            "endpoint_id": "tu.europepmc.search",
+            "evidence_kind": "archive",
+            "claim_scope": "declarative_rest:literature.search",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+              "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/443c0c8cfe4db907d4ebcd9cc893249eea1306ead8b979f1f26fb70361ab51b9",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/443c0c8cfe4db907d4ebcd9cc893249eea1306ead8b979f1f26fb70361ab51b9"
+          }
+        }
+      ],
+      "published_receipts": [
+        {
+          "published": true,
+          "receipt_sha256": "eec41cc4dd905264214c1228b80ebb33b39a73c7f0d46322b886ee69f3be2555",
+          "endpoint_id": "science.novelty.audit",
+          "evidence_kind": "archive",
+          "claim_scope": "Prior art novelty audit across 4 archives for query 'ebgA galactosyl-hydroxylysine Escherichia coli'",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Does not by itself constitute physical confirmation, causal proof, or independent fresh instrument acquisition outside the recorded query scope.",
+            "verified": "Recorded inputs and outputs from science.novelty.audit within scope: Prior art novelty audit across 4 archives for query 'ebgA galactosyl-hydroxylysine Escherichia coli'."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/eec41cc4dd905264214c1228b80ebb33b39a73c7f0d46322b886ee69f3be2555",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/eec41cc4dd905264214c1228b80ebb33b39a73c7f0d46322b886ee69f3be2555"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "8f676ccacb7d967b90db71602fdb0ce3ce7e6f2c8ca9b570993593ea49dd82e9",
+          "endpoint_id": "chem.compound.profile",
+          "evidence_kind": "archive",
+          "claim_scope": "Unified compound profile, bioassay potency, and FAERS safety card for galactosylhydroxylysine",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Does not by itself constitute physical confirmation, causal proof, or independent fresh instrument acquisition outside the recorded query scope.",
+            "verified": "Recorded inputs and outputs from chem.compound.profile within scope: Unified compound profile, bioassay potency, and FAERS safety card for galactosylhydroxylysine."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/8f676ccacb7d967b90db71602fdb0ce3ce7e6f2c8ca9b570993593ea49dd82e9",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/8f676ccacb7d967b90db71602fdb0ce3ce7e6f2c8ca9b570993593ea49dd82e9"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "8fc9f6ecc46364f8972b35214b3e0047cd8e8e0dd8af052e4173233810f42480",
+          "endpoint_id": "tu.uniprot.search",
+          "evidence_kind": "archive",
+          "claim_scope": "declarative_rest:protein.uniprot",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+            "verified": "Live GET HTTPS response from UniProt (rest.uniprot.org) under strict allowlist and rate-limit shield."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/8fc9f6ecc46364f8972b35214b3e0047cd8e8e0dd8af052e4173233810f42480",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/8fc9f6ecc46364f8972b35214b3e0047cd8e8e0dd8af052e4173233810f42480"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "ea82811c4f33324d48f90681c450863095d05159c56a4169744376123d80cc3a",
+          "endpoint_id": "tu.europepmc.search",
+          "evidence_kind": "archive",
+          "claim_scope": "declarative_rest:literature.search",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+            "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/ea82811c4f33324d48f90681c450863095d05159c56a4169744376123d80cc3a",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/ea82811c4f33324d48f90681c450863095d05159c56a4169744376123d80cc3a"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "443c0c8cfe4db907d4ebcd9cc893249eea1306ead8b979f1f26fb70361ab51b9",
+          "endpoint_id": "tu.europepmc.search",
+          "evidence_kind": "archive",
+          "claim_scope": "declarative_rest:literature.search",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+            "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/443c0c8cfe4db907d4ebcd9cc893249eea1306ead8b979f1f26fb70361ab51b9",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/443c0c8cfe4db907d4ebcd9cc893249eea1306ead8b979f1f26fb70361ab51b9"
+        }
+      ]
+    },
+    {
+      "id": "CC-03",
+      "slug": "human-brain-linc03112",
+      "title": "Overlooked Human Brain Micropeptide Locus LINC03112 (Entry #25)",
+      "catalog_source": "Anthropic Claude Conjectures (Dec 17, 2026), Entry #25; https://conjectures.claude.com",
+      "paper_source": "Yoon, Kallenbach et al., 'Scaling agentic discovery reveals anomalous biological phenomena' (Anthropic, Dec 2026)",
+      "claim": "Human long non-coding RNA locus LINC03112 actually encodes a short, previously overlooked 42-residue peptide conserved across jawed vertebrates and expressed in the human brain.",
+      "novelty_query": "LINC03112 micropeptide human brain",
+      "wet_lab_gap": "Endogenous peptide detection by targeted LC-MS/MS proteomics or Ribo-seq P-site phasing in post-mortem human brain tissue, plus loss-of-function perturbation confirming coding vs regulatory RNA function, remain required.",
+      "novelty_http_status": 200,
+      "novelty_elapsed_ms": 12772.0,
+      "novelty": {
+        "ok": true,
+        "query": "LINC03112 micropeptide human brain",
+        "novelty_verdict": "prior_art_found",
+        "archives_queried": 4,
+        "archives_succeeded": 3,
+        "total_hits_all_archives": 4302109,
+        "archive_counts": {
+          "crossref": 4302109,
+          "datacite": 0,
+          "europepmc": null,
+          "openalex": 0
+        },
+        "top_records": {
+          "crossref": [
+            {
+              "title": "MiPepid: MicroPeptide identification tool using machine learning",
+              "year": 2019,
+              "doi": "10.21203/rs.2.9710/v2",
+              "url": "https://doi.org/10.21203/rs.2.9710/v2"
+            },
+            {
+              "title": "MiPepid: MicroPeptide identification tool using machine learning",
+              "year": 2019,
+              "doi": "10.21203/rs.2.9710/v1",
+              "url": "https://doi.org/10.21203/rs.2.9710/v1"
+            },
+            {
+              "title": "Micropeptide MIAC Inhibits HNSCC Progression by Interacting with Aquaporin 2",
+              "year": 2020,
+              "doi": "10.1021/jacs.0c00706.s001",
+              "url": "https://doi.org/10.1021/jacs.0c00706.s001"
+            }
+          ],
+          "datacite": [],
+          "europepmc": [],
+          "openalex": []
+        },
+        "negative_controls": [
+          {
+            "detail": "3/4 archives responded cleanly.",
+            "name": "all_4_archives_reachable",
+            "passed": false
+          },
+          {
+            "detail": "3/4 archives responded cleanly.",
+            "name": "all_sources_reachable",
+            "passed": false
+          }
+        ]
+      },
+      "domain_checks": [
+        {
+          "endpoint": "tu.mygene.query",
+          "label": "MyGene.info human LINC03112 annotation",
+          "params": {
+            "q": "LINC03112",
+            "species": "human",
+            "size": 5
+          },
+          "http_status": 200,
+          "elapsed_ms": 843.2,
+          "summary": {
+            "total": null,
+            "returned_count": 1,
+            "sample": [
+              {
+                "entrezgene": "101928092",
+                "symbol": "LINC03112",
+                "name": "long independently transcribed non-coding RNA 3112",
+                "taxid": 9606,
+                "type_of_gene": null
+              }
+            ],
+            "keys": [
+              "cache_status",
+              "data",
+              "empirical_receipt",
+              "endpoint_id",
+              "original_bytes",
+              "source",
+              "truncated"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "30dd76064b1a872c8243ae32b5482ebd5e4721252c0b59973db80e51426ad536",
+            "endpoint_id": "tu.mygene.query",
+            "evidence_kind": "archive",
+            "claim_scope": "declarative_rest:genomics.gene",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+              "verified": "Live GET HTTPS response from MyGene.info (mygene.info) under strict allowlist and rate-limit shield."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/30dd76064b1a872c8243ae32b5482ebd5e4721252c0b59973db80e51426ad536",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/30dd76064b1a872c8243ae32b5482ebd5e4721252c0b59973db80e51426ad536"
+          }
+        },
+        {
+          "endpoint": "tu.uniprot.search",
+          "label": "UniProt protein record check for LINC03112",
+          "params": {
+            "query": "LINC03112",
+            "size": 10
+          },
+          "http_status": 200,
+          "elapsed_ms": 1367.9,
+          "summary": {
+            "returned_count": 0,
+            "sample": [],
+            "keys": [
+              "cache_status",
+              "data",
+              "empirical_receipt",
+              "endpoint_id",
+              "original_bytes",
+              "source",
+              "truncated"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "29c523e09ce8673b7b58f8ef2520b420c7c3b50a48a22bf13f1d0f24a2c03368",
+            "endpoint_id": "tu.uniprot.search",
+            "evidence_kind": "archive",
+            "claim_scope": "declarative_rest:protein.uniprot",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+              "verified": "Live GET HTTPS response from UniProt (rest.uniprot.org) under strict allowlist and rate-limit shield."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/29c523e09ce8673b7b58f8ef2520b420c7c3b50a48a22bf13f1d0f24a2c03368",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/29c523e09ce8673b7b58f8ef2520b420c7c3b50a48a22bf13f1d0f24a2c03368"
+          }
+        },
+        {
+          "endpoint": "tu.europepmc.search",
+          "label": "EuropePMC exact LINC03112 literature",
+          "params": {
+            "query": "LINC03112",
+            "page_size": 10
+          },
+          "http_status": 200,
+          "elapsed_ms": 2242.1,
+          "summary": {
+            "hit_count": null,
+            "returned_count": 0,
+            "sample": [],
+            "keys": [
+              "cache_status",
+              "data",
+              "empirical_receipt",
+              "endpoint_id",
+              "original_bytes",
+              "source",
+              "truncated"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "8d9cb8783bc2916419b6dea34acc3fefe37b641ff54931523ca62baeb1a9a55e",
+            "endpoint_id": "tu.europepmc.search",
+            "evidence_kind": "archive",
+            "claim_scope": "declarative_rest:literature.search",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+              "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/8d9cb8783bc2916419b6dea34acc3fefe37b641ff54931523ca62baeb1a9a55e",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/8d9cb8783bc2916419b6dea34acc3fefe37b641ff54931523ca62baeb1a9a55e"
+          }
+        }
+      ],
+      "published_receipts": [
+        {
+          "published": true,
+          "receipt_sha256": "c9bef3995c80c99b6ab4e179c3692c1cabb2dfec1d0e3dee2bd9cc9f5f65fb52",
+          "endpoint_id": "science.novelty.audit",
+          "evidence_kind": "archive",
+          "claim_scope": "Prior art novelty audit across 4 archives for query 'LINC03112 micropeptide human brain'",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Does not by itself constitute physical confirmation, causal proof, or independent fresh instrument acquisition outside the recorded query scope.",
+            "verified": "Recorded inputs and outputs from science.novelty.audit within scope: Prior art novelty audit across 4 archives for query 'LINC03112 micropeptide human brain'."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/c9bef3995c80c99b6ab4e179c3692c1cabb2dfec1d0e3dee2bd9cc9f5f65fb52",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/c9bef3995c80c99b6ab4e179c3692c1cabb2dfec1d0e3dee2bd9cc9f5f65fb52"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "30dd76064b1a872c8243ae32b5482ebd5e4721252c0b59973db80e51426ad536",
+          "endpoint_id": "tu.mygene.query",
+          "evidence_kind": "archive",
+          "claim_scope": "declarative_rest:genomics.gene",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+            "verified": "Live GET HTTPS response from MyGene.info (mygene.info) under strict allowlist and rate-limit shield."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/30dd76064b1a872c8243ae32b5482ebd5e4721252c0b59973db80e51426ad536",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/30dd76064b1a872c8243ae32b5482ebd5e4721252c0b59973db80e51426ad536"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "29c523e09ce8673b7b58f8ef2520b420c7c3b50a48a22bf13f1d0f24a2c03368",
+          "endpoint_id": "tu.uniprot.search",
+          "evidence_kind": "archive",
+          "claim_scope": "declarative_rest:protein.uniprot",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+            "verified": "Live GET HTTPS response from UniProt (rest.uniprot.org) under strict allowlist and rate-limit shield."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/29c523e09ce8673b7b58f8ef2520b420c7c3b50a48a22bf13f1d0f24a2c03368",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/29c523e09ce8673b7b58f8ef2520b420c7c3b50a48a22bf13f1d0f24a2c03368"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "8d9cb8783bc2916419b6dea34acc3fefe37b641ff54931523ca62baeb1a9a55e",
+          "endpoint_id": "tu.europepmc.search",
+          "evidence_kind": "archive",
+          "claim_scope": "declarative_rest:literature.search",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+            "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/8d9cb8783bc2916419b6dea34acc3fefe37b641ff54931523ca62baeb1a9a55e",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/8d9cb8783bc2916419b6dea34acc3fefe37b641ff54931523ca62baeb1a9a55e"
+        }
+      ]
+    },
+    {
+      "id": "CC-04",
+      "slug": "solirubrobacterales-homocysteate",
+      "title": "Candidate 23rd Amino Acid: Homocysteate at GAA Codon in Solirubrobacterales",
+      "catalog_source": "Anthropic Claude Conjectures (Dec 17, 2026); https://conjectures.claude.com",
+      "paper_source": "Yoon, Kallenbach et al., 'Scaling agentic discovery reveals anomalous biological phenomena' (Anthropic, Dec 2026)",
+      "claim": "Certain soil bacteria in the order Solirubrobacterales systematically avoid the canonical glutamate codon GAA at conserved sites and encode an unusually long tRNA, suggesting codon reassignment to a candidate 23rd amino acid (homocysteate).",
+      "novelty_query": "Solirubrobacterales homocysteate GAA codon reassignment",
+      "wet_lab_gap": "Culturing or heterologous expression of the candidate Solirubrobacterales tRNA and synthetase, intact-mass proteomics showing unambiguous homocysteate (+SO3H vs Glu -COOH) incorporation at GAA positions, and charging-specificity assays remain required.",
+      "novelty_http_status": 200,
+      "novelty_elapsed_ms": 12237.8,
+      "novelty": {
+        "ok": true,
+        "query": "Solirubrobacterales homocysteate GAA codon reassignment",
+        "novelty_verdict": "prior_art_found",
+        "archives_queried": 4,
+        "archives_succeeded": 3,
+        "total_hits_all_archives": 17555,
+        "archive_counts": {
+          "crossref": 17553,
+          "datacite": 2,
+          "europepmc": null,
+          "openalex": 0
+        },
+        "top_records": {
+          "crossref": [
+            {
+              "title": "An extreme codon preference strategy: codon reassignment.",
+              "year": 1991,
+              "doi": "10.1093/oxfordjournals.molbev.a040666",
+              "url": "https://doi.org/10.1093/oxfordjournals.molbev.a040666"
+            },
+            {
+              "title": "Evaluating Sense Codon Reassignment with a Simple Fluorescence Screen",
+              "year": 2026,
+              "doi": "10.1021/acs.biochem.5b00870.s001",
+              "url": "https://doi.org/10.1021/acs.biochem.5b00870.s001"
+            },
+            {
+              "title": "A Small-Molecule-Based Approach to Sense Codon-Templated Natural-Unnatural Hybrid Peptides. Selective Silencing and Reassignment of the Sense Codon by Orthogonal Reacylation Sta...",
+              "year": 2020,
+              "doi": "10.1021/ja0502977.s001",
+              "url": "https://doi.org/10.1021/ja0502977.s001"
+            }
+          ],
+          "datacite": [
+            {
+              "title": "Independent NCBI Genomic Audit of Solirubrobacterales GAA Decoding (txid588673, 1,621 Assemblies)",
+              "year": 2026,
+              "doi": "10.5281/zenodo.25404844",
+              "url": "https://zenodo.org/doi/10.5281/zenodo.25404844"
+            },
+            {
+              "title": "Independent NCBI Genomic Audit of Solirubrobacterales GAA Decoding (txid588673, 1,621 Assemblies)",
+              "year": 2026,
+              "doi": "10.5281/zenodo.25404845",
+              "url": "https://zenodo.org/doi/10.5281/zenodo.25404845"
+            }
+          ],
+          "europepmc": [],
+          "openalex": []
+        },
+        "negative_controls": [
+          {
+            "detail": "3/4 archives responded cleanly.",
+            "name": "all_4_archives_reachable",
+            "passed": false
+          },
+          {
+            "detail": "3/4 archives responded cleanly.",
+            "name": "all_sources_reachable",
+            "passed": false
+          }
+        ]
+      },
+      "domain_checks": [
+        {
+          "endpoint": "chem.compound.profile",
+          "label": "Homocysteic acid chemical profile",
+          "params": {
+            "compound": "homocysteic acid",
+            "max_assays": 5
+          },
+          "http_status": 200,
+          "elapsed_ms": 17117.1,
+          "summary": {
+            "compound": "homocysteic acid",
+            "sources_queried": null,
+            "sources_succeeded": null,
+            "pubchem_cid": null,
+            "formula": null,
+            "mw": null,
+            "inchikey": null,
+            "openfda_total": null,
+            "keys": [
+              "bioassay_potency",
+              "compound",
+              "drugbank_indication",
+              "empirical_receipt",
+              "fda_adverse_events",
+              "identity",
+              "negative_controls",
+              "sources",
+              "sources_reachable"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "d80595bccf617122bcd9a4bb7883a5877f25a570f24b29545d1ec059a7df6c48",
+            "endpoint_id": "chem.compound.profile",
+            "evidence_kind": "archive",
+            "claim_scope": "Unified compound profile, bioassay potency, and FAERS safety card for homocysteic acid",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Does not by itself constitute physical confirmation, causal proof, or independent fresh instrument acquisition outside the recorded query scope.",
+              "verified": "Recorded inputs and outputs from chem.compound.profile within scope: Unified compound profile, bioassay potency, and FAERS safety card for homocysteic acid."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/d80595bccf617122bcd9a4bb7883a5877f25a570f24b29545d1ec059a7df6c48",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/d80595bccf617122bcd9a4bb7883a5877f25a570f24b29545d1ec059a7df6c48"
+          }
+        },
+        {
+          "endpoint": "gtdb.taxon.lookup",
+          "label": "GTDB taxonomy lookup for Solirubrobacterales",
+          "params": {
+            "query": "Solirubrobacterales",
+            "limit": 10
+          },
+          "http_status": 200,
+          "elapsed_ms": 2920.9,
+          "summary": {
+            "returned_count": 0,
+            "sample": [],
+            "keys": [
+              "candidate_novel_taxon",
+              "count",
+              "query",
+              "source",
+              "taxa",
+              "total_matches"
+            ]
+          },
+          "published_receipt": null
+        },
+        {
+          "endpoint": "tu.europepmc.search",
+          "label": "EuropePMC Solirubrobacterales codon/tRNA check",
+          "params": {
+            "query": "Solirubrobacterales AND (codon OR tRNA OR homocysteate)",
+            "page_size": 10
+          },
+          "http_status": 200,
+          "elapsed_ms": 9589.9,
+          "summary": {
+            "hit_count": null,
+            "returned_count": 10,
+            "sample": [
+              {
+                "title": "Functional Metagenomics Insights Into the Allium ampeloprasum Rhizosphere Microbiome Under Different Fertilization Regimes.",
+                "year": "2026",
+                "doi": "10.1002/mbo3.70307",
+                "pmid": "42267859"
+              },
+              {
+                "title": "Exploring functional and taxonomic rhizosphere microbiome signatures in drought-tolerant common beans.",
+                "year": "2026",
+                "doi": "10.1038/s41522-026-01127-z",
+                "pmid": "43167300"
+              },
+              {
+                "title": "Comprehensive Responses of Physiology and Rhizosphere Microbiome to Saline-Alkaline Stress in Soybean Seedlings with Different Tolerances.",
+                "year": "2025",
+                "doi": "10.3390/plants14223480",
+                "pmid": "41304632"
+              },
+              {
+                "title": "Basaltic Lava Tube Hosts a Putative Novel Genus in the Family <i>Solirubrobacteraceae</i>.",
+                "year": "2022",
+                "doi": "10.1128/mra.00499-22",
+                "pmid": "36190248"
+              }
+            ],
+            "keys": [
+              "cache_status",
+              "data",
+              "empirical_receipt",
+              "endpoint_id",
+              "original_bytes",
+              "source",
+              "truncated"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "d5e683012c76a31e6e5a120728640bcaa4e3f0815555130d8336d2b2bafdce57",
+            "endpoint_id": "tu.europepmc.search",
+            "evidence_kind": "archive",
+            "claim_scope": "declarative_rest:literature.search",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+              "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/d5e683012c76a31e6e5a120728640bcaa4e3f0815555130d8336d2b2bafdce57",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/d5e683012c76a31e6e5a120728640bcaa4e3f0815555130d8336d2b2bafdce57"
+          }
+        },
+        {
+          "endpoint": "tu.europepmc.search",
+          "label": "EuropePMC 23rd amino acid / homocysteate prior art",
+          "params": {
+            "query": "\"23rd amino acid\" OR (\"homocysteate\" AND \"codon\")",
+            "page_size": 10
+          },
+          "http_status": 200,
+          "elapsed_ms": 22160.7,
+          "summary": {
+            "hit_count": null,
+            "returned_count": 10,
+            "sample": [
+              {
+                "title": "Scaling agentic discovery reveals anomalous biological phenomena",
+                "year": "2026",
+                "doi": "10.64898/2026.12.17.774882",
+                "pmid": null
+              },
+              {
+                "title": "Hyperhomocysteinemia and Disease-Is 10 \u03bcmol/L a Suitable New Threshold Limit?",
+                "year": "2024",
+                "doi": "10.3390/ijms252212295",
+                "pmid": "39596358"
+              },
+              {
+                "title": "Design of a peptide-based vaccine against human respiratory syncytial virus using a reverse vaccinology approach: evaluation of immunogenicity, antigenicity, al",
+                "year": "2025",
+                "doi": "10.3389/fimmu.2025.1546254",
+                "pmid": "40226615"
+              },
+              {
+                "title": "Role of Aspartate 86 in the Catalytic Mechanism of &lt;i&gt;Escherichia coli&lt;/i&gt; Glutamate Decarboxylase.",
+                "year": "2026",
+                "doi": "10.1021/acs.biochem.5c00666",
+                "pmid": "41717872"
+              }
+            ],
+            "keys": [
+              "cache_status",
+              "data",
+              "empirical_receipt",
+              "endpoint_id",
+              "original_bytes",
+              "source",
+              "truncated"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "43639355db2ca68bf6dfa8ae6d1ce1a0756fcc3335007d391c59c99e7bae9af5",
+            "endpoint_id": "tu.europepmc.search",
+            "evidence_kind": "archive",
+            "claim_scope": "declarative_rest:literature.search",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+              "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/43639355db2ca68bf6dfa8ae6d1ce1a0756fcc3335007d391c59c99e7bae9af5",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/43639355db2ca68bf6dfa8ae6d1ce1a0756fcc3335007d391c59c99e7bae9af5"
+          }
+        }
+      ],
+      "published_receipts": [
+        {
+          "published": true,
+          "receipt_sha256": "4b35080aa5774252c922864c70f873b63440042d91801fe6d9875ec3799d155c",
+          "endpoint_id": "science.novelty.audit",
+          "evidence_kind": "archive",
+          "claim_scope": "Prior art novelty audit across 4 archives for query 'Solirubrobacterales homocysteate GAA codon reassignment'",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Does not by itself constitute physical confirmation, causal proof, or independent fresh instrument acquisition outside the recorded query scope.",
+            "verified": "Recorded inputs and outputs from science.novelty.audit within scope: Prior art novelty audit across 4 archives for query 'Solirubrobacterales homocysteate GAA codon reassignment'."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/4b35080aa5774252c922864c70f873b63440042d91801fe6d9875ec3799d155c",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/4b35080aa5774252c922864c70f873b63440042d91801fe6d9875ec3799d155c"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "d80595bccf617122bcd9a4bb7883a5877f25a570f24b29545d1ec059a7df6c48",
+          "endpoint_id": "chem.compound.profile",
+          "evidence_kind": "archive",
+          "claim_scope": "Unified compound profile, bioassay potency, and FAERS safety card for homocysteic acid",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Does not by itself constitute physical confirmation, causal proof, or independent fresh instrument acquisition outside the recorded query scope.",
+            "verified": "Recorded inputs and outputs from chem.compound.profile within scope: Unified compound profile, bioassay potency, and FAERS safety card for homocysteic acid."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/d80595bccf617122bcd9a4bb7883a5877f25a570f24b29545d1ec059a7df6c48",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/d80595bccf617122bcd9a4bb7883a5877f25a570f24b29545d1ec059a7df6c48"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "d5e683012c76a31e6e5a120728640bcaa4e3f0815555130d8336d2b2bafdce57",
+          "endpoint_id": "tu.europepmc.search",
+          "evidence_kind": "archive",
+          "claim_scope": "declarative_rest:literature.search",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+            "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/d5e683012c76a31e6e5a120728640bcaa4e3f0815555130d8336d2b2bafdce57",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/d5e683012c76a31e6e5a120728640bcaa4e3f0815555130d8336d2b2bafdce57"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "43639355db2ca68bf6dfa8ae6d1ce1a0756fcc3335007d391c59c99e7bae9af5",
+          "endpoint_id": "tu.europepmc.search",
+          "evidence_kind": "archive",
+          "claim_scope": "declarative_rest:literature.search",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+            "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/43639355db2ca68bf6dfa8ae6d1ce1a0756fcc3335007d391c59c99e7bae9af5",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/43639355db2ca68bf6dfa8ae6d1ce1a0756fcc3335007d391c59c99e7bae9af5"
+        }
+      ]
+    },
+    {
+      "id": "CC-05",
+      "slug": "fridge-rna-guided-nuclease",
+      "title": "FRIDGE: Phage-Encoded Dual-Short-RNA-Guided RuvC-like DNA Nucleases",
+      "catalog_source": "Anthropic Claude Conjectures (Dec 17, 2026); https://conjectures.claude.com",
+      "paper_source": "Yoon, Kallenbach et al., 'Scaling agentic discovery reveals anomalous biological phenomena' (Anthropic, Dec 2026)",
+      "claim": "FRIDGE is a newly identified family of mostly phage-encoded RuvC-like nucleases guided by two tiny (~5-nt) RNA strands to cleave target DNA, distinct from canonical long-guide CRISPR effectors.",
+      "novelty_query": "FRIDGE RNA-guided RuvC phage DNA nuclease",
+      "wet_lab_gap": "Independent cleavage specificity profiling, off-target/PAM requirements, mammalian cell activity testing, and cryo-EM structural confirmation of dual 5-nt RNA guide loading remain required; Anthropic reported preliminary cell-free cleavage tests.",
+      "novelty_http_status": 200,
+      "novelty_elapsed_ms": 11912.9,
+      "novelty": {
+        "ok": true,
+        "query": "FRIDGE RNA-guided RuvC phage DNA nuclease",
+        "novelty_verdict": "prior_art_found",
+        "archives_queried": 4,
+        "archives_succeeded": 3,
+        "total_hits_all_archives": 1198015,
+        "archive_counts": {
+          "crossref": 1198008,
+          "datacite": 0,
+          "europepmc": null,
+          "openalex": 7
+        },
+        "top_records": {
+          "crossref": [
+            {
+              "title": "Targeted Gene Deletion Using DNA-Free RNA-Guided Cas9 Nuclease Accelerates Adaptation of CHO Cells to Suspension Culture",
+              "year": 2020,
+              "doi": "10.1021/acssynbio.5b00249.s001",
+              "url": "https://doi.org/10.1021/acssynbio.5b00249.s001"
+            },
+            {
+              "title": "Mechanism of Duplex DNA Destabilization by RNA-Guided Cas9 Nuclease during DNA Interrogation",
+              "year": 2017,
+              "doi": "10.1016/j.bpj.2016.11.1706",
+              "url": "https://doi.org/10.1016/j.bpj.2016.11.1706"
+            },
+            {
+              "title": "Coordinated Actions of Cas9 HNH and RuvC Nuclease Domains Are Regulated by the Bridge Helix and the Target DNA Sequence",
+              "year": 2021,
+              "doi": "10.1021/acs.biochem.1c00354.s001",
+              "url": "https://doi.org/10.1021/acs.biochem.1c00354.s001"
+            }
+          ],
+          "datacite": [],
+          "europepmc": [],
+          "openalex": [
+            {
+              "title": "AbiK: A Novel Polymerase That Confers Resistance to Phage Infection",
+              "year": 2019,
+              "doi": "https://doi.org/10.11575/prism/36599",
+              "url": "https://doi.org/10.11575/prism/36599"
+            },
+            {
+              "title": "Establishment of mouse disease models by using sequence specific nucleases",
+              "year": 2014,
+              "doi": null,
+              "url": "https://openalex.org/W2749573110"
+            },
+            {
+              "title": "DNA-free Gene editing in Vitis vinifera L.; Knockout green fluorescent protein gene in Sultana grape by direct delivery of RNPs into protoplast",
+              "year": 2022,
+              "doi": null,
+              "url": "https://openalex.org/W7248550673"
+            }
+          ]
+        },
+        "negative_controls": [
+          {
+            "detail": "3/4 archives responded cleanly.",
+            "name": "all_4_archives_reachable",
+            "passed": false
+          },
+          {
+            "detail": "3/4 archives responded cleanly.",
+            "name": "all_sources_reachable",
+            "passed": false
+          }
+        ]
+      },
+      "domain_checks": [
+        {
+          "endpoint": "tu.europepmc.search",
+          "label": "EuropePMC exact FRIDGE nuclease check",
+          "params": {
+            "query": "FRIDGE AND (nuclease OR RuvC OR \"RNA-guided\")",
+            "page_size": 10
+          },
+          "http_status": 200,
+          "elapsed_ms": 8621.9,
+          "summary": {
+            "hit_count": null,
+            "returned_count": 10,
+            "sample": [
+              {
+                "title": "Hybridization Chain Reaction and Microscopy to Visualize Feeding Site-Specific Gene Expression in &lt;i&gt;Arabidopsis&lt;/i&gt; Roots Infected by Plant-Parasit",
+                "year": "2026",
+                "doi": "10.21769/bioprotoc.5872",
+                "pmid": "43122028"
+              },
+              {
+                "title": "Protocol for ribosome-protected fragment isolation from rare leukemia cell populations.",
+                "year": "2026",
+                "doi": "10.1016/j.xpro.2026.104861",
+                "pmid": "42801477"
+              },
+              {
+                "title": "Carrier Yeast tRNA Does Not Benefit RT-LAMP in the Detection of SARS-CoV-2 in Clinical Samples.",
+                "year": "2026",
+                "doi": "10.3390/genes17111440",
+                "pmid": "43089437"
+              },
+              {
+                "title": "One-Step Affinity Purification of MarathonRT Reverse Transcriptase for RNA Sequencing Applications.",
+                "year": "2026",
+                "doi": "10.21769/bioprotoc.5703",
+                "pmid": "42367216"
+              }
+            ],
+            "keys": [
+              "cache_status",
+              "data",
+              "empirical_receipt",
+              "endpoint_id",
+              "original_bytes",
+              "source",
+              "truncated"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "54e9784257c296119aad4fd46f1a216ba26f9c0fe871dd7758cffcb8d9233406",
+            "endpoint_id": "tu.europepmc.search",
+            "evidence_kind": "archive",
+            "claim_scope": "declarative_rest:literature.search",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+              "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/54e9784257c296119aad4fd46f1a216ba26f9c0fe871dd7758cffcb8d9233406",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/54e9784257c296119aad4fd46f1a216ba26f9c0fe871dd7758cffcb8d9233406"
+          }
+        },
+        {
+          "endpoint": "tu.europepmc.search",
+          "label": "EuropePMC broader phage RuvC RNA-guided check",
+          "params": {
+            "query": "phage AND RuvC AND \"RNA-guided\" AND nuclease",
+            "page_size": 10
+          },
+          "http_status": 200,
+          "elapsed_ms": 6485.8,
+          "summary": {
+            "hit_count": null,
+            "returned_count": 10,
+            "sample": [
+              {
+                "title": "Perspective of microbial genome editing based on a three-module-framework: DNA targeting, cleavage and repair",
+                "year": "2026",
+                "doi": null,
+                "pmid": null
+              },
+              {
+                "title": "When Homing Endonuclease Meets Transposon: The OMEGA System.",
+                "year": "2026",
+                "doi": "10.3390/biology15171491",
+                "pmid": "42737922"
+              },
+              {
+                "title": "BaCas12a3 represents a new subtype of type V CRISPR effector with collateral activity toward tRNA.",
+                "year": "2026",
+                "doi": "10.1093/nar/gkag915",
+                "pmid": "42770331"
+              },
+              {
+                "title": "The Meta-Analysis of the Structures of Type II and V CRISPR-Cas Effectors Obtained by Cryo-EM and X-Ray Crystallography.",
+                "year": "2026",
+                "doi": "10.3390/ijms272310923",
+                "pmid": "43176361"
+              }
+            ],
+            "keys": [
+              "cache_status",
+              "data",
+              "empirical_receipt",
+              "endpoint_id",
+              "original_bytes",
+              "source",
+              "truncated"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "16e0b9cfd5b05be281f8abd1cbc91536cbcb87ee4d78fd59be7bead4ccb19ff1",
+            "endpoint_id": "tu.europepmc.search",
+            "evidence_kind": "archive",
+            "claim_scope": "declarative_rest:literature.search",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+              "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/16e0b9cfd5b05be281f8abd1cbc91536cbcb87ee4d78fd59be7bead4ccb19ff1",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/16e0b9cfd5b05be281f8abd1cbc91536cbcb87ee4d78fd59be7bead4ccb19ff1"
+          }
+        },
+        {
+          "endpoint": "tu.uniprot.search",
+          "label": "UniProt phage RuvC nuclease baseline",
+          "params": {
+            "query": "RuvC AND phage AND nuclease",
+            "size": 5
+          },
+          "http_status": 200,
+          "elapsed_ms": 1654.4,
+          "summary": {
+            "returned_count": 5,
+            "sample": [
+              {
+                "accession": "A0A1L4BKS3",
+                "uniProtkbId": "TERL_BPG20",
+                "organism": "Thermus phage G20c",
+                "protein": "Terminase, large subunit"
+              },
+              {
+                "accession": "U2UMQ6",
+                "uniProtkbId": "CS12A_ACISB",
+                "organism": "Acidaminococcus sp. (strain BV3L6)",
+                "protein": "CRISPR-associated endonuclease Cas12a"
+              },
+              {
+                "accession": "P0AG74",
+                "uniProtkbId": "RUSA_ECOLI",
+                "organism": "Escherichia coli (strain K12)",
+                "protein": "Crossover junction endodeoxyribonuclease RusA"
+              },
+              {
+                "accession": "P26745",
+                "uniProtkbId": "TERL_BPP22",
+                "organism": "Salmonella phage P22",
+                "protein": "Terminase, large subunit"
+              },
+              {
+                "accession": "P07636",
+                "uniProtkbId": "TNPA_BPMU",
+                "organism": "Escherichia phage Mu",
+                "protein": "DDE-recombinase A"
+              }
+            ],
+            "keys": [
+              "cache_status",
+              "data",
+              "empirical_receipt",
+              "endpoint_id",
+              "original_bytes",
+              "source",
+              "truncated"
+            ]
+          },
+          "published_receipt": {
+            "published": true,
+            "receipt_sha256": "1afa32305bfb42333bb50d95a476f6e10d5f31b244d58c69cd2a7e96a9957cab",
+            "endpoint_id": "tu.uniprot.search",
+            "evidence_kind": "archive",
+            "claim_scope": "declarative_rest:protein.uniprot",
+            "claim_boundary": {
+              "evidence_kind": "archive",
+              "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+              "verified": "Live GET HTTPS response from UniProt (rest.uniprot.org) under strict allowlist and rate-limit shield."
+            },
+            "post_status": 200,
+            "html_status": 200,
+            "api_status": 200,
+            "verified": true,
+            "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/1afa32305bfb42333bb50d95a476f6e10d5f31b244d58c69cd2a7e96a9957cab",
+            "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/1afa32305bfb42333bb50d95a476f6e10d5f31b244d58c69cd2a7e96a9957cab"
+          }
+        }
+      ],
+      "published_receipts": [
+        {
+          "published": true,
+          "receipt_sha256": "8f53484b8fcbb552d0aefd513b46161ddb172f249b2e49535abf86a8c5d6d401",
+          "endpoint_id": "science.novelty.audit",
+          "evidence_kind": "archive",
+          "claim_scope": "Prior art novelty audit across 4 archives for query 'FRIDGE RNA-guided RuvC phage DNA nuclease'",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Does not by itself constitute physical confirmation, causal proof, or independent fresh instrument acquisition outside the recorded query scope.",
+            "verified": "Recorded inputs and outputs from science.novelty.audit within scope: Prior art novelty audit across 4 archives for query 'FRIDGE RNA-guided RuvC phage DNA nuclease'."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/8f53484b8fcbb552d0aefd513b46161ddb172f249b2e49535abf86a8c5d6d401",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/8f53484b8fcbb552d0aefd513b46161ddb172f249b2e49535abf86a8c5d6d401"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "54e9784257c296119aad4fd46f1a216ba26f9c0fe871dd7758cffcb8d9233406",
+          "endpoint_id": "tu.europepmc.search",
+          "evidence_kind": "archive",
+          "claim_scope": "declarative_rest:literature.search",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+            "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/54e9784257c296119aad4fd46f1a216ba26f9c0fe871dd7758cffcb8d9233406",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/54e9784257c296119aad4fd46f1a216ba26f9c0fe871dd7758cffcb8d9233406"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "16e0b9cfd5b05be281f8abd1cbc91536cbcb87ee4d78fd59be7bead4ccb19ff1",
+          "endpoint_id": "tu.europepmc.search",
+          "evidence_kind": "archive",
+          "claim_scope": "declarative_rest:literature.search",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+            "verified": "Live GET HTTPS response from EMBL-EBI Europe PMC (www.ebi.ac.uk) under strict allowlist and rate-limit shield."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/16e0b9cfd5b05be281f8abd1cbc91536cbcb87ee4d78fd59be7bead4ccb19ff1",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/16e0b9cfd5b05be281f8abd1cbc91536cbcb87ee4d78fd59be7bead4ccb19ff1"
+        },
+        {
+          "published": true,
+          "receipt_sha256": "1afa32305bfb42333bb50d95a476f6e10d5f31b244d58c69cd2a7e96a9957cab",
+          "endpoint_id": "tu.uniprot.search",
+          "evidence_kind": "archive",
+          "claim_scope": "declarative_rest:protein.uniprot",
+          "claim_boundary": {
+            "evidence_kind": "archive",
+            "unestablished": "Upstream database curation accuracy or independent experimental replication.",
+            "verified": "Live GET HTTPS response from UniProt (rest.uniprot.org) under strict allowlist and rate-limit shield."
+          },
+          "post_status": 200,
+          "html_status": 200,
+          "api_status": 200,
+          "verified": true,
+          "proof_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/r/1afa32305bfb42333bb50d95a476f6e10d5f31b244d58c69cd2a7e96a9957cab",
+          "api_url": "https://judy-beverages-hunt-tvs.trycloudflare.com/api/receipts/1afa32305bfb42333bb50d95a476f6e10d5f31b244d58c69cd2a7e96a9957cab"
+        }
+      ]
+    }
+  ]
+}

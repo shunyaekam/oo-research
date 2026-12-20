@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0",
+  "submissionType": "a2a-agent-card",
+  "targetMarketplaces": [
+    "a2a.cards",
+    "a2aregistry.org",
+    "swarms.world"
+  ],
+  "agentCardUrl": "https://api.research.shunyaekam.com/.well-known/agent-card.json",
+  "fallbackAgentCardUrl": "https://api.research.shunyaekam.com/.well-known/agent.json",
+  "deploymentNote": "Alias /.well-known/agent-card.json to /.well-known/agent.json before submitting to strict A2A v0.3+ validators.",
+  "agent": {
+    "name": "TOORUS",
+    "version": "0.3.0",
+    "protocolVersion": "0.2.5",
+    "provider": {
+      "organization": "Shunyaekam / TOORUS",
+      "url": "https://research.shunyaekam.com/toorus/"
+    },
+    "description": "Zero-key scientific execution & proof layer for AI agents: 1-call multi-archive dossiers, live 156-qubit IBM Quantum Heron QPU ($0 Open Plan), server-side FITS/ChEMBL reducers, spend-capped HITL approvals, and tamper-evident SHA-256 receipts (/r/<sha256>).",
+    "documentationUrl": "https://api.research.shunyaekam.com/llms.txt",
+    "mcpEndpoint": "https://api.research.shunyaekam.com/mcp",
+    "openApiUrl": "https://api.research.shunyaekam.com/openapi.json",
+    "guestAuth": {
+      "method": "POST",
+      "url": "https://api.research.shunyaekam.com/orgs/guest",
+      "costUsd": 0.0,
+      "kycRequired": false,
+      "apiKeysRequired": false
+    },
+    "defaultInputModes": [
+      "application/json",
+      "text/plain"
+    ],
+    "defaultOutputModes": [
+      "application/json",
+      "text/markdown"
+    ],
+    "capabilities": {
+      "streaming": true,
+      "pushNotifications": false,
+      "stateTransitionHistory": true,
+      "receipts": true,
+      "spendGovernance": true,
+      "offlineBundles": true
+    },
+    "skills": [
+      {
+        "id": "science.novelty.audit",
+        "name": "4-Archive Prior-Art Novelty Audit",
+        "description": "Parallel OpenAlex, Crossref, EuropePMC, and DataCite prior-art check with negative controls and SHA-256 receipt.",
+        "priceUsd": 0.0
+      },
+      {
+        "id": "bio.target.dossier",
+        "name": "Drug Target 5-Source Dossier",
+        "description": "UniProt, AlphaFold DB, OpenTargets, ClinicalTrials.gov, and EuropePMC composite target dossier.",
+        "priceUsd": 0.0
+      },
+      {
+        "id": "chem.compound.profile",
+        "name": "Small-Molecule Profile & Safety Card",
+        "description": "PubChem, MyChem.info, ChEMBL bioassays, and OpenFDA FAERS adverse event rollup.",
+        "priceUsd": 0.0
+      },
+      {
+        "id": "materials.candidate.screen",
+        "name": "Materials Cathode & Crystal Screen",
+        "description": "OPTIMADE crystal structures paired with OpenAlex and DataCite prior art.",
+        "priceUsd": 0.0
+      },
+      {
+        "id": "ibm.quantum.run",
+        "name": "Live 156q IBM Quantum Heron QPU",
+        "description": "Non-simulator quantum circuit execution on IBM Heron processors ($0 Open Plan or BYOK).",
+        "priceUsd": 0.0
+      },
+      {
+        "id": "astro.falsify.target",
+        "name": "Multi-Archive Astronomy Falsification",
+        "description": "Gaia, AllWISE, MAST, and optional NIST line checks with contamination controls.",
+        "priceUsd": 0.0
+      }
+    ],
+    "benchmarks": {
+      "sciactEvalV2": {
+        "date": "2026-12-19",
+        "driver": "codex",
+        "model": "gpt-5.6-luna",
+        "tasks": 12,
+        "toorusCli": "11/12 (91.7%)",
+        "bashPython": "9/12 (75.0%)",
+        "toolUniverseV164": "9/12 (75.0%)",
+        "externalSpendUsd": 0.0,
+        "qpuProof": "ibm_kingston dcjgrhsf4m3s73cerbeg, Bell fidelity 0.96875 ($0)"
+      },
+      "blindAiTaste": {
+        "date": "2026-12-19",
+        "model": "gpt-5.6-luna",
+        "score": "20/20 (100.0%)"
+      }
+    },
+    "tags": [
+      "science",
+      "quantum-hardware",
+      "bioinformatics",
+      "chemistry",
+      "astronomy",
+      "materials",
+      "verification",
+      "spend-governance",
+      "zero-key"
+    ]
+  }
+}

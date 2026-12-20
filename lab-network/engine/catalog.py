@@ -127,29 +127,22 @@ SYNONYM_GROUPS: tuple[tuple[str, ...], ...] = (
     ("exoplanet", "transit", "kepler", "tess"),
     ("neutron", "pulsar", "blackhole", "compact", "transient", "supernova"),
     ("falsify", "falsification", "contaminant", "spike", "anomaly", "candidate"),
-    # Quantum
+    # Quantum (keep vendor hardware families distinct so IBM queries don't boost Rigetti/IQM)
     (
         "quantum",
         "qpu",
         "qubit",
-        "circuit",
-        "gate",
         "openqasm",
         "cqasm",
         "bell",
         "entanglement",
         "sampler",
+        "shots",
     ),
-    (
-        "superconducting",
-        "ibm",
-        "heron",
-        "iqm",
-        "garnet",
-        "rigetti",
-        "cepheus",
-        "transmon",
-    ),
+    ("superconducting", "transmon"),
+    ("ibm", "heron", "kingston"),
+    ("iqm", "garnet"),
+    ("rigetti", "cepheus"),
     ("ion", "ionq", "forte", "aqt", "ibex", "quantinuum"),
     ("neutral", "quera", "aquila", "rydberg"),
     ("anneal", "annealer", "ising", "qubo", "dwave", "leap"),
@@ -396,6 +389,12 @@ SYNONYM_GROUPS: tuple[tuple[str, ...], ...] = (
         "laboratory",
         "supplier",
         "rfq",
+        "quote",
+        "budget",
+        "spend",
+        "cap",
+        "approval",
+        "procurement",
         "directory",
         "corefacility",
         "ilab",
@@ -404,6 +403,7 @@ SYNONYM_GROUPS: tuple[tuple[str, ...], ...] = (
     ("particle", "cern", "collider", "hep"),
     ("clock", "metrology", "ptb", "time", "frequency"),
     ("radio", "satnogs", "kiwisdr", "waterfall", "receiver", "rf"),
+    ("receipt", "proof", "bundle", "tamper", "sha256", "checksum", "verify"),
 )
 
 _SYNONYM_MAP: dict[str, set[str]] = {}
@@ -514,9 +514,28 @@ def _simple_stem(token: str) -> str:
     return token
 
 
+_IGNORED_META_KEYS = frozenset(
+    {
+        "safety",
+        "price_source",
+        "credential_env",
+        "upstream_url",
+        "operator_form_env",
+        "operator_form_fields",
+        "consent_field",
+        "preview_endpoint",
+        "routes",
+    }
+)
+
+
 def _metadata_text(value: Any) -> str:
     if isinstance(value, dict):
-        return " ".join(f"{k} {_metadata_text(v)}" for k, v in value.items())
+        return " ".join(
+            f"{k} {_metadata_text(v)}"
+            for k, v in value.items()
+            if k not in _IGNORED_META_KEYS
+        )
     if isinstance(value, (list, tuple)):
         return " ".join(_metadata_text(v) for v in value)
     if isinstance(value, bool) or value is None:
@@ -866,6 +885,14 @@ class CatalogRegistry:
             {"run", "execute", "submit", "launch", "schedule", "measure", "observe"}
             & set(raw_terms)
         )
+        ref_intent = bool(
+            {"reference", "recorded", "replay", "example", "demo", "sample"}
+            & set(raw_terms)
+        )
+        vet_intent = bool(
+            {"animal", "animals", "vet", "veterinary", "animalvet", "livestock", "pet", "canine", "feline", "equine"}
+            & set(raw_terms)
+        )
         verdict_order = {"strong": 0, "keyword": 1, "closest": 2}
         for eid, raw_bm25 in matched_scores.items():
             e = filtered[eid]
@@ -922,6 +949,12 @@ class CatalogRegistry:
                     intent_boost = 1.0
                 elif "reference" in eid_lower or eid_lower.endswith(".reference"):
                     intent_boost = -0.8
+            elif not ref_intent and (
+                "reference" in eid_lower or eid_lower.endswith(".reference")
+            ):
+                intent_boost = -0.5
+            if not vet_intent and ("animalvet" in eid_lower or "veterinary" in e.get("description", "").lower()):
+                intent_boost -= 0.4
             st = stats_map.get(e.get("target_endpoint_id", eid), default_stats)
             rel_score = (
                 st["works_pct"] / 100.0
@@ -929,6 +962,26 @@ class CatalogRegistry:
                 else 0.5
             )
             price_pref = 1.0 / (1.0 + math.log10(1 + max(0, e["price_micro"])))
+            zero_key_boost = (
+                0.5
+                if e["mode"] == "free"
+                or (e["mode"] == "metered" and e["price_micro"] == 0)
+                else (-0.2 if e["mode"] == "quote" else 0.0)
+            )
+            composite_boost = 0.8 if e.get("metadata", {}).get("composite") else 0.0
+            # When a single-route wrapper simply forwards to a richer direct adapter
+            # (e.g., frontier_science with empirical receipts), prefer the direct entry
+            # so BM25 length normalization does not hide the richer documentation.
+            routes = e.get("metadata", {}).get("routes") or ()
+            if (
+                e["kind"] == "routed"
+                and len(routes) == 1
+                and routes[0] in filtered
+                and filtered[routes[0]].get("adapter_id") == "frontier_science"
+            ):
+                stub_adjust = -0.25
+            else:
+                stub_adjust = 0.0
             total_score = (
                 exact_boost
                 + intent_boost
@@ -937,6 +990,9 @@ class CatalogRegistry:
                 + single_hit_penalty
                 + 0.35 * rel_score
                 + 0.10 * price_pref
+                + zero_key_boost
+                + composite_boost
+                + stub_adjust
             )
             is_preferred_rep = 0 if (
                 e["kind"] == "routed" or e.get("adapter_id") == "composite_science"
@@ -1199,12 +1255,18 @@ class ExecutionEngine:
         else:
             candidates = [entry]
         attempts = []
+        exclusion_reasons: list[str] = []
         with self.db.read() as c:
             for e in candidates:
                 approval = e["metadata"].get("live_approval_param")
                 dry_run = approval and params.get(approval) is not True
                 evidence_kind = (
                     "validation" if dry_run else e["metadata"].get("evidence_kind")
+                )
+                is_instant_quote = bool(
+                    e["mode"] == "quote"
+                    and e["metadata"].get("instant_quote") is True
+                    and e["metadata"].get("evidence_kind") == "model"
                 )
                 if require_acquisition and evidence_kind in {
                     "archive",
@@ -1214,10 +1276,23 @@ class ExecutionEngine:
                     "simulation",
                     "validation",
                 }:
+                    exclusion_reasons.append(
+                        f"{e['id']}: evidence_policy='fresh_independent' excludes evidence_kind='{evidence_kind}'"
+                    )
                     continue
-                if e["mode"] == "quote" or not jsonschema.Draft202012Validator(
-                    e["input_schema"]
-                ).is_valid(params):
+                if e["mode"] == "quote" and not is_instant_quote:
+                    exclusion_reasons.append(
+                        f"{e['id']}: mode='quote' requires RFQ via /rfqs"
+                    )
+                    continue
+                schema_err = next(
+                    jsonschema.Draft202012Validator(e["input_schema"]).iter_errors(params),
+                    None,
+                )
+                if schema_err is not None:
+                    exclusion_reasons.append(
+                        f"{e['id']}: schema mismatch ({schema_err.message})"
+                    )
                     continue
                 secret = (
                     None
@@ -1229,6 +1304,10 @@ class ExecutionEngine:
                 if (secret is None or fallback) and e["mode"] != "byok":
                     price = 0 if dry_run else e["price_micro"]
                     attempts.append((price, "platform", e, None, evidence_kind))
+                elif secret is None and e["mode"] == "byok":
+                    exclusion_reasons.append(
+                        f"{e['id']}: mode='byok' requires tenant credential binding at /tools"
+                    )
         # Finding a usable BYOK binding limits the entire waterfall to tenant
         # credentials unless the caller explicitly authorizes platform fallback.
         if not fallback and any(attempt[1] == "byok" for attempt in attempts):
@@ -1239,7 +1318,25 @@ class ExecutionEngine:
             ]
         if not attempts:
             if entry["mode"] == "quote":
-                raise EngineError(409, "quote_required", request_url="/rfqs")
+                with self.db.read() as c:
+                    supplier_ids = [
+                        r[0]
+                        for r in c.execute(
+                            "SELECT supplier_id FROM suppliers WHERE active=1 AND supplier_id NOT GLOB 'mail_*' ORDER BY supplier_id LIMIT 20"
+                        ).fetchall()
+                    ]
+                extras: dict[str, Any] = {
+                    "request_url": "/rfqs",
+                    "suppliers_url": "/suppliers",
+                    "supplier_ids": supplier_ids,
+                    "hint": (
+                        "Run 'toorus rfq suppliers' to list valid supplier_id values, "
+                        "then 'toorus rfq create --supplier <SUPPLIER_ID> --data ...' (or POST /rfqs)."
+                    ),
+                }
+                if entry.get("capability") == "astro.observe" and "itelescope.observe.quote" in self.registry.entries:
+                    extras["instant_quote_endpoint"] = "itelescope.observe.quote"
+                raise EngineError(409, "quote_required", **extras)
             if entry["mode"] == "byok":
                 raise EngineError(409, "byok_required", binding_url="/tools")
             if require_acquisition:
@@ -1247,8 +1344,17 @@ class ExecutionEngine:
                     409,
                     "no_eligible_route",
                     "evidence_policy='fresh_independent' excludes archive endpoints; omit evidence_policy (or pass --no-cache) to query live upstream archives.",
+                    reasons=exclusion_reasons[:8],
                 )
-            raise EngineError(409, "no_eligible_route")
+            raise EngineError(
+                409,
+                "no_eligible_route",
+                message=(
+                    f"No eligible route for {endpoint_id}."
+                    + (f" ({'; '.join(exclusion_reasons[:3])})" if exclusion_reasons else "")
+                ),
+                reasons=exclusion_reasons[:8],
+            )
         attempts.sort(
             key=lambda a: (a[1] != "byok", a[0], a[2]["kind"] != "data", a[2]["id"])
         )
@@ -1399,6 +1505,62 @@ class ExecutionEngine:
                     c.execute("DELETE FROM campaign_commitments WHERE ref=?", (cid,))
                 last_error = EngineError(502, "providers_failed")
                 continue
+            if (
+                result.state == "completed"
+                and e["mode"] == "quote"
+                and e["metadata"].get("instant_quote") is True
+                and isinstance(result.payload, dict)
+            ):
+                est_micro = result.payload.get("estimated_cost_micro")
+                if est_micro is None and isinstance(result.payload.get("estimated_usd"), (int, float)):
+                    est_micro = round(float(result.payload["estimated_usd"]) * 1_000_000)
+                if isinstance(est_micro, int) and est_micro > cap:
+                    with self.db.transaction() as c:
+                        self.ledger.release_hold(org_id, hold)
+                        c.execute("DELETE FROM campaign_commitments WHERE ref=?", (cid,))
+                        cap_err = self.ledger.payment_error(
+                            "route_max_cost",
+                            required_micro=est_micro,
+                            max_cost_micro=cap,
+                        )
+                        cap_err.body["quote"] = result.payload
+                        cap_err.body["charge_micro"] = 0
+                        cap_err.body["dry_run"] = True
+                        if self.approvals is not None and not approval_id:
+                            staged = self.approvals.create_approval(
+                                org_id=org_id,
+                                endpoint_id=endpoint_id,
+                                supplier=str(e.get("provider") or e["id"]),
+                                amount_micro=est_micro,
+                                cap_micro=cap,
+                                reason="price_exceeds_cap",
+                                request_summary={
+                                    "endpoint_id": endpoint_id,
+                                    "served_endpoint_id": e["id"],
+                                    "call_id": cid,
+                                    "required_micro": est_micro,
+                                    "max_cost_micro": cap,
+                                    "idempotency_key": key,
+                                    "dry_run": True,
+                                },
+                                agent_token_id=identity.token_id,
+                            )
+                            cap_err.body["approval_id"] = staged["approval_id"]
+                            cap_err.body["approve_url"] = staged["approve_url"]
+                            cap_err.body["expires_at"] = staged["expires_at"]
+                        c.execute(
+                            "UPDATE calls SET state='failed',result_json=?,http_status=?,completed_at=? WHERE call_id=?",
+                            (canonical(cap_err.body), cap_err.status, now(), cid),
+                        )
+                    raise cap_err
+                if isinstance(est_micro, int):
+                    enriched = {
+                        **result.payload,
+                        "estimated_cost_micro": est_micro,
+                        "within_budget": True,
+                        "max_cost_micro": cap if cap < 10**15 else None,
+                    }
+                    result = replace(result, payload=enriched, raw_json=None)
             return self._apply(row, result)
         if last_error:
             if (
@@ -1546,10 +1708,28 @@ class ExecutionEngine:
                 )
                 self._attempt(c, row, False)
                 c.execute("DELETE FROM campaign_commitments WHERE ref=?", (cid,))
+                err_payload = {"error": "provider_failed", "call_id": cid}
+                http_status = 502
+                if isinstance(result.payload, dict) and result.payload.get("error") == "upstream_unavailable":
+                    http_status = int(result.payload.get("status") or 503)
+                    if http_status not in {502, 503, 504}:
+                        http_status = 503
+                    err_payload = {"call_id": cid}
+                    for key in (
+                        "error",
+                        "source",
+                        "message",
+                        "fallback_tool",
+                        "fallback_params",
+                        "hint",
+                    ):
+                        if key in result.payload and result.payload[key] is not None:
+                            err_payload[key] = result.payload[key]
                 c.execute(
-                    "UPDATE calls SET state='refunded',result_json=?,http_status=502,completed_at=? WHERE call_id=?",
+                    "UPDATE calls SET state='refunded',result_json=?,http_status=?,completed_at=? WHERE call_id=?",
                     (
-                        canonical({"error": "provider_failed", "call_id": cid}),
+                        canonical(err_payload),
+                        http_status,
                         now(),
                         cid,
                     ),

@@ -45,12 +45,9 @@ ITELESCOPE_URL = "https://www.itelescope.net/"
 SIMBAD_TAP_URL = "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync"
 VIZIER_ASU_URL = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
 CHEMBL_ACTIVITY_URL = "https://www.ebi.ac.uk/chembl/api/data/activity.json"
+SIMBAD_TIMEOUT = httpx.Timeout(connect=4.0, read=8.0, write=4.0, pool=4.0)
 UPSTREAM_MIRRORS: dict[str, tuple[str, ...]] = {
-    SIMBAD_TAP_URL: (
-        SIMBAD_TAP_URL,
-        SIMBAD_TAP_URL,
-        SIMBAD_TAP_URL,
-    ),
+    SIMBAD_TAP_URL: (SIMBAD_TAP_URL,),
     VIZIER_ASU_URL: (
         VIZIER_ASU_URL,
         VIZIER_ASU_URL,
@@ -264,12 +261,24 @@ def _strip_nist_cell(cell: str) -> str:
 
 
 def _parse_nist_lines(
-    raw_text: str, wavelength_nm: float, tolerance_nm: float, limit: int
+    raw_text: str,
+    wavelength_nm: float,
+    tolerance_nm: float,
+    limit: int,
+    *,
+    default_species: str = "",
 ) -> list[dict[str, Any]]:
     """Parse NIST ASD TSV/CSV or JSON spectral line responses."""
     stripped = raw_text.strip()
     if not stripped:
         return []
+    low_head = stripped[:500].lower()
+    if (
+        "software error:" in low_head
+        or "nist asd : input error" in low_head
+        or low_head.startswith(("<!doctype html", "<html", "<h1>"))
+    ):
+        raise ValueError("NIST ASD returned an HTML error page instead of spectral line data.")
     if stripped.startswith(("{", "[")):
         data = json.loads(stripped)
         rows = data.get("lines", []) if isinstance(data, dict) else data
@@ -335,7 +344,12 @@ def _parse_nist_lines(
             continue
         element = row.get("element", "")
         sp_num = row.get("sp_num", "")
-        species = row.get("spectrum") or row.get("species") or f"{element} {sp_num}".strip()
+        species = (
+            row.get("spectrum")
+            or row.get("species")
+            or f"{element} {sp_num}".strip()
+            or default_species.strip()
+        )
         lines.append(
             {
                 "species": species,
@@ -712,6 +726,7 @@ class FrontierScienceAdapter(ProviderAdapter):
                     mode="quote",
                     price=0,
                     evidence="model",
+                    metadata={"instant_quote": True, "dry_run_estimator": True},
                 ),
                 self.itelescope_quote,
             ),
@@ -897,19 +912,25 @@ class FrontierScienceAdapter(ProviderAdapter):
         headers: dict[str, str] | None = None,
         max_bytes: int = MAX_ARCHIVE_RESPONSE_BYTES,
         allowed_hosts: frozenset[str] | None = None,
+        timeout: httpx.Timeout | float | None = None,
     ) -> tuple[int, bytes, str]:
         current_url = url
         current_method = method
         current_params = params
         current_data = data
         for _hop in range(4):
+            stream_kwargs: dict[str, Any] = {
+                "params": current_params,
+                "data": current_data,
+                "headers": headers,
+                "follow_redirects": False,
+            }
+            if timeout is not None:
+                stream_kwargs["timeout"] = timeout
             with client.stream(
                 current_method,
                 current_url,
-                params=current_params,
-                data=current_data,
-                headers=headers,
-                follow_redirects=False,
+                **stream_kwargs,
             ) as response:
                 if response.status_code in REDIRECT_STATUS_CODES:
                     location = response.headers.get("Location")
@@ -968,6 +989,8 @@ class FrontierScienceAdapter(ProviderAdapter):
         params: dict[str, Any] | None = None,
         data: dict[str, Any] | str | None = None,
         headers: dict[str, str] | None = None,
+        timeout: httpx.Timeout | float | None = None,
+        max_attempts: int | None = None,
     ) -> tuple[bytes, str]:
         merged_headers = {"User-Agent": USER_AGENT, **(headers or {})}
         if self.fetcher is not None:
@@ -992,6 +1015,7 @@ class FrontierScienceAdapter(ProviderAdapter):
                 params=params,
                 data=data,
                 headers=merged_headers,
+                timeout=timeout,
             )
             if status_code >= 400:
                 raise httpx.HTTPStatusError(
@@ -1010,6 +1034,7 @@ class FrontierScienceAdapter(ProviderAdapter):
                     params=params,
                     data=data,
                     headers=merged_headers,
+                    timeout=timeout,
                 )
                 if status_code >= 400:
                     raise httpx.HTTPStatusError(
@@ -1022,8 +1047,10 @@ class FrontierScienceAdapter(ProviderAdapter):
         client = self._get_pooled_client()
         candidates = UPSTREAM_MIRRORS.get(url, (url,))
         attempts: list[str] = list(candidates)
-        if len(attempts) == 1:
+        if len(attempts) == 1 and max_attempts is None:
             attempts.append(url)
+        elif max_attempts is not None:
+            attempts = attempts[: max(1, max_attempts)]
         last_error: Exception | None = None
         for idx, target_url in enumerate(attempts):
             try:
@@ -1034,6 +1061,7 @@ class FrontierScienceAdapter(ProviderAdapter):
                     params=params,
                     data=data,
                     headers=merged_headers,
+                    timeout=timeout,
                 )
                 if status_code in RETRYABLE_STATUS_CODES:
                     if idx + 1 < len(attempts):
@@ -1063,6 +1091,8 @@ class FrontierScienceAdapter(ProviderAdapter):
         params: dict[str, Any] | None = None,
         data: dict[str, Any] | str | None = None,
         headers: dict[str, str] | None = None,
+        timeout: httpx.Timeout | float | None = None,
+        max_attempts: int | None = None,
     ) -> Any:
         raw_bytes, _ = self._request_raw(
             method,
@@ -1070,6 +1100,8 @@ class FrontierScienceAdapter(ProviderAdapter):
             params=params,
             data=data,
             headers={"Accept": "application/json", **(headers or {})},
+            timeout=timeout,
+            max_attempts=max_attempts,
         )
         return json.loads(raw_bytes.decode("utf-8"))
 
@@ -1380,6 +1412,7 @@ class FrontierScienceAdapter(ProviderAdapter):
             "low_w": f"{max(0.0, wavelength_nm - tolerance_nm):.4f}",
             "upp_w": f"{wavelength_nm + tolerance_nm:.4f}",
             "unit": "1",
+            "de": "0",
             "format": "3",
             "output": "0",
             "page_size": str(limit),
@@ -1388,9 +1421,33 @@ class FrontierScienceAdapter(ProviderAdapter):
             "show_obs_wl": "1",
             "show_calc_wl": "1",
             "order_out": "0",
+            "allowed_out": "1",
+            "forbid_out": "1",
+            "show_av": "2",
+            "remove_js": "on",
+            "intens_out": "on",
         }
-        raw_text = self._request_text("GET", NIST_ASD_URL, params=query_params)
-        lines = _parse_nist_lines(raw_text, wavelength_nm, tolerance_nm, limit)
+        try:
+            raw_text = self._request_text("GET", NIST_ASD_URL, params=query_params)
+            lines = _parse_nist_lines(
+                raw_text,
+                wavelength_nm,
+                tolerance_nm,
+                limit,
+                default_species=element,
+            )
+        except (httpx.RequestError, httpx.HTTPStatusError, ValueError) as exc:
+            return AdapterResult(
+                state="failed",
+                payload={
+                    "error": "upstream_unavailable",
+                    "status": 503,
+                    "source": "nist_asd",
+                    "message": f"NIST ASD query failed: {exc}",
+                    "hint": "Verify wavelength_nm/element parameters or retry; NIST ASD lines1.pl requires de=0, allowed_out=1, forbid_out=1, show_av=2, intens_out=on.",
+                },
+                cost_micro=0,
+            )
         return AdapterResult(
             payload={
                 "source": "nist_asd",
@@ -2083,6 +2140,7 @@ class FrontierScienceAdapter(ProviderAdapter):
         overhead_min = 4.0 + 0.5 * n_exposures
         raw_cost = 12.0 + (total_imaging_min + overhead_min) * rate_usd_per_min
         estimated_usd = round(max(15.0, min(45.0, raw_cost)), 2)
+        estimated_cost_micro = round(estimated_usd * 1_000_000)
 
         altitude_note = (
             f"Target reaches {max_alt:.1f} deg max altitude from {site_info['name']} "
@@ -2119,6 +2177,8 @@ class FrontierScienceAdapter(ProviderAdapter):
                 "moon_phase_note": moon_note,
                 "altitude_note": altitude_note,
                 "estimated_usd": estimated_usd,
+                "estimated_cost_micro": estimated_cost_micro,
+                "dry_run": True,
                 "cost_band_usd": [15.0, 45.0],
                 "quote_status": "instant_estimate",
             },
@@ -2153,12 +2213,114 @@ class FrontierScienceAdapter(ProviderAdapter):
             )
             query_mode = "cone"
 
-        data = self._request_json(
-            "GET",
-            SIMBAD_TAP_URL,
-            params={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "json", "QUERY": adql},
-        )
-        rows = _parse_tap_rows(data)
+        simbad_error: str | None = None
+        try:
+            data = self._request_json(
+                "GET",
+                SIMBAD_TAP_URL,
+                params={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "json", "QUERY": adql},
+                timeout=SIMBAD_TIMEOUT,
+                max_attempts=1,
+            )
+            rows = _parse_tap_rows(data)
+        except (httpx.RequestError, httpx.HTTPStatusError, ValueError) as exc:
+            simbad_error = str(exc) or type(exc).__name__
+            if query_mode == "cone":
+                try:
+                    viz = self.vizier_query(
+                        {
+                            "catalog": "B/simbad",
+                            "ra": params["ra"],
+                            "dec": params["dec"],
+                            "radius_arcsec": params.get("radius_arcsec", 15.0),
+                            "limit": limit,
+                        },
+                        _context,
+                    )
+                    if viz.state == "completed":
+                        vrows = viz.payload.get("rows") or []
+                        objects = [
+                            {
+                                "main_id": r.get("Main_id") or r.get("main_id") or r.get("ID"),
+                                "ra": _finite_float(r.get("RAJ2000") or r.get("RA_ICRS") or r.get("ra")),
+                                "dec": _finite_float(r.get("DEJ2000") or r.get("DE_ICRS") or r.get("dec")),
+                                "object_type": r.get("Otype") or r.get("otype_txt"),
+                                "spectral_type": r.get("SpType") or r.get("sp_type"),
+                                "radial_velocity_kms": _finite_float(r.get("RV") or r.get("rvz_radvel")),
+                                "reference_count": _clean_int(r.get("Nref") or r.get("nbref")),
+                                "separation_arcsec": _finite_float(r.get("_r")),
+                            }
+                            for r in vrows
+                        ]
+                        summary = {
+                            "query_mode": query_mode,
+                            "match_count": len(objects),
+                            "known_in_simbad": len(objects) > 0,
+                            "objects": objects,
+                            "fallback_used": True,
+                            "fallback_source": "vizier:B/simbad",
+                            "primary_error": simbad_error,
+                        }
+                        receipt = build_receipt(
+                            endpoint_id="simbad.object.resolve",
+                            claim_scope="simbad_canonical_identification",
+                            inputs=params,
+                            outputs={
+                                "match_count": len(objects),
+                                "known_in_simbad": len(objects) > 0,
+                                "fallback_source": "vizier:B/simbad",
+                            },
+                            provider_refs=[
+                                {
+                                    "name": "CDS SIMBAD TAP (unavailable)",
+                                    "url": SIMBAD_TAP_URL,
+                                    "status": "fallback",
+                                },
+                                {
+                                    "name": "CDS VizieR B/simbad (fallback)",
+                                    "url": VIZIER_ASU_URL,
+                                },
+                            ],
+                            negative_controls=[
+                                {
+                                    "name": "not_previously_cataloged_in_simbad",
+                                    "passed": len(objects) == 0,
+                                    "detail": (
+                                        f"Matched {len(objects)} SIMBAD object(s) via VizieR B/simbad fallback."
+                                        if objects
+                                        else "No canonical SIMBAD object within search radius (via VizieR B/simbad fallback)."
+                                    ),
+                                }
+                            ],
+                            evidence_kind="archive",
+                            claim_boundary={
+                                "verified": "Live CDS VizieR B/simbad fallback resolution (primary CDS SIMBAD TAP unreachable).",
+                                "unverified": "Faint uncataloged transients or objects missing from SIMBAD.",
+                            },
+                        )
+                        return AdapterResult(
+                            payload={
+                                "source": "cds_vizier_b_simbad_fallback",
+                                **summary,
+                                "empirical_receipt": receipt,
+                            },
+                            cost_micro=0,
+                        )
+                except (httpx.RequestError, httpx.HTTPStatusError, ValueError, KeyError, TypeError):
+                    pass
+            return AdapterResult(
+                state="failed",
+                payload={
+                    "error": "upstream_unavailable",
+                    "status": 503,
+                    "source": "cds_simbad_tap",
+                    "message": f"CDS SIMBAD is unreachable ({simbad_error}).",
+                    "fallback_tool": "vizier.catalog.query",
+                    "fallback_params": {"catalog": "B/simbad"},
+                    "hint": "CDS SIMBAD is unreachable; retry via vizier.catalog.query with catalog='B/simbad'.",
+                },
+                cost_micro=0,
+            )
         objects = []
         for row in rows:
             sep_deg = _finite_float(row.get("sep_deg"))

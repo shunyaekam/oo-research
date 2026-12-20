@@ -239,8 +239,8 @@ def test_compiler_rejects_unsafe_tools(bad_config):
 def test_bundled_pack_passes_strict_validator_and_detects_tampering(tmp_path):
     assert COMPILER.main(["--validate", str(DEFAULT_PACK_PATH)]) == 0
     pack = json.loads(DEFAULT_PACK_PATH.read_text(encoding="utf-8"))
-    assert pack["tool_count"] == 26
-    assert len(pack["tools"]) == 26
+    assert pack["tool_count"] == len(pack["tools"])
+    assert pack["tool_count"] >= 600
 
     tampered = json.loads(json.dumps(pack))
     tampered["tools"][0]["url"] = "http://evil.internal/steal"
@@ -262,7 +262,8 @@ def test_all_25_bundled_tools_registered_and_fts5_searchable(tmp_path):
 
     pack = json.loads(DEFAULT_PACK_PATH.read_text(encoding="utf-8"))
     pack_ids = {t["id"] for t in pack["tools"]}
-    assert len(pack_ids) == 26
+    assert len(pack_ids) == pack["tool_count"]
+    assert len(pack_ids) >= 600
     assert pack_ids <= registry.entries.keys()
 
     for tid in sorted(pack_ids):

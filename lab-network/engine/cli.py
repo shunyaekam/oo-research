@@ -87,17 +87,31 @@ def _usd(text):
     return _money(text, bare_micro=False)
 
 
+def _micro(text):
+    raw = text.strip().lower().removesuffix("micro").removesuffix("micro-usd").strip()
+    if not (raw.isascii() and raw.isdecimal()):
+        raise argparse.ArgumentTypeError(
+            "expected nonnegative integer micro-USD"
+        )
+    micro = int(raw)
+    if micro > 10**15:
+        raise argparse.ArgumentTypeError("amount exceeds one billion USD")
+    return micro
+
+
 def _money(text, bare_micro=True):
     value = text.strip().lower()
     if len(value) > 32:
         raise argparse.ArgumentTypeError("amount is too long")
+    if bare_micro and value.endswith(("micro-usd", "micro")):
+        return _micro(value)
     if bare_micro and value.isascii() and value.isdecimal():
         micro = int(value)
     else:
         dollars = value.removeprefix("$").removesuffix("usd").strip()
         if not re.fullmatch(r"(?:[0-9]+(?:\.[0-9]{0,6})?|\.[0-9]{1,6})", dollars):
             raise argparse.ArgumentTypeError(
-                "expected dollars with up to six decimal places"
+                "expected dollars (e.g. $25, 25usd, 25.00) or micro-USD (e.g. 25000000micro)"
             )
         micro = Decimal(dollars) * 1_000_000
     if micro > 10**15:
@@ -316,11 +330,26 @@ def _parser():
     call.add_argument("endpoint_id")
     call.add_argument("--query", action="append", default=[], metavar="KEY=VALUE")
     call.add_argument("--data", type=_data, metavar="JSON|@FILE|@-")
-    call.add_argument(
+    cost_cap = call.add_mutually_exclusive_group()
+    cost_cap.add_argument(
+        "--max-cost-usd",
+        dest="max_cost_usd",
+        type=_usd,
+        metavar="USD",
+        help="Maximum allowed cost in USD (e.g. --max-cost-usd 25 -> 25000000 micro-USD)",
+    )
+    cost_cap.add_argument(
+        "--max-cost-micro",
+        dest="max_cost_micro",
+        type=_micro,
+        metavar="MICRO_USD",
+        help="Maximum allowed cost in integer micro-USD (1 USD = 1000000 micro-USD)",
+    )
+    cost_cap.add_argument(
         "--max-cost",
         type=_money,
-        metavar="USD_OR_MICRO",
-        help="Bare integer in micro-USD, or USD with a decimal point or $ prefix",
+        metavar="AMOUNT",
+        help="Legacy cost cap: use suffix ($25, 25usd, 25000000micro) or decimal (25.00). Bare integer = micro-USD; prefer --max-cost-usd or --max-cost-micro.",
     )
     call.add_argument("--no-cache", action="store_true")
     call.add_argument("--max-age", type=int, metavar="SEC")
@@ -409,9 +438,10 @@ def _parser():
         keyed=True,
     )
     recipient = create.add_mutually_exclusive_group(required=True)
-    recipient.add_argument("--supplier", dest="supplier_id")
+    recipient.add_argument("--supplier", dest="supplier_id", help="Registered supplier_id (list via: toorus rfq suppliers)")
     recipient.add_argument("--lab-email", help="Invite a lab to quote by email")
     _add_route(rfq, "ls", "GET", "/rfqs")
+    _add_route(rfq, "suppliers", "GET", "/suppliers")
     order = _group(commands, "order")
     accept = _add_route(
         order,
@@ -571,7 +601,7 @@ def _local_error(message, machine, *, call=False, key=None):
     return 1
 
 
-def _emit_error(response, payload, *, machine, key=None, emit=True):
+def _emit_error(response, payload, *, machine, key=None, emit=True, raw_max_cost=None):
     status = response.status_code
     error = _field(payload, "error") or "request_failed"
     if status == 402:
@@ -580,6 +610,18 @@ def _emit_error(response, payload, *, machine, key=None, emit=True):
                 _hint(
                     "Route exceeds the cost cap. Check the catalog and authorize a new cap and key, or choose a cheaper endpoint."
                 )
+                cap_micro = _field(payload, "max_cost_micro")
+                if (
+                    raw_max_cost is not None
+                    and str(raw_max_cost).strip().isdigit()
+                    and 0 < int(str(raw_max_cost).strip()) < 1000
+                    and cap_micro == int(str(raw_max_cost).strip())
+                ):
+                    n = int(str(raw_max_cost).strip())
+                    _hint(
+                        f"Note: bare --max-cost {n} means {n} micro-USD (${n / 1_000_000:.6f}). "
+                        f"For ${n} USD, pass --max-cost-usd {n} (or --max-cost {n}usd)."
+                    )
             else:
                 required = _field(payload, "required_micro")
                 available = _field(payload, "available_micro")
@@ -611,6 +653,36 @@ def _emit_error(response, payload, *, machine, key=None, emit=True):
             )
             if status == 401:
                 _hint("Run toorus login or set TOORUS_TOKEN for this server.")
+            elif status == 409 and error == "quote_required":
+                suppliers = _field(payload, "supplier_ids")
+                if isinstance(suppliers, list) and suppliers:
+                    _hint("Valid supplier_id values: " + ", ".join(str(s) for s in suppliers))
+                _hint(
+                    "Run `toorus rfq suppliers` to discover valid supplier_id values, "
+                    "then `toorus rfq create --supplier <SUPPLIER_ID> --data '{\"capability\":\"...\"}'`."
+                )
+                if instant := _field(payload, "instant_quote_endpoint"):
+                    _hint(f"For an instant dry-run priced estimate, call `{instant}`.")
+            elif status == 409 and error == "no_eligible_route":
+                reasons = _field(payload, "reasons")
+                if isinstance(reasons, list) and reasons:
+                    _hint("Reasons: " + "; ".join(str(r) for r in reasons[:5]))
+            elif status == 422 and error == "invalid_params":
+                req = _field(payload, "required")
+                if isinstance(req, list) and req:
+                    _hint("Required fields: " + ", ".join(str(r) for r in req))
+                allowed = _field(payload, "allowed_fields")
+                if isinstance(allowed, list) and allowed:
+                    _hint("Allowed fields: " + ", ".join(str(a) for a in allowed))
+                details = _field(payload, "details")
+                if isinstance(details, list) and details:
+                    for item in details[:4]:
+                        if isinstance(item, dict) and item.get("message"):
+                            _hint(f"  - {item['message']}")
+            elif error == "upstream_unavailable" and (fb := _field(payload, "fallback_tool")):
+                fb_params = _field(payload, "fallback_params")
+                suffix = f" with {fb_params}" if fb_params else ""
+                _hint(f"Fallback: retry via `{fb}`{suffix}.")
         code = 2 if error == "provider_failed" else 1
     if emit and machine:
         if _approval_pending(response, payload) and key:
@@ -838,7 +910,7 @@ def _wait(client, response, payload, args, headers):
     return response, payload, True
 
 
-def _finish_call(client, response, args, token, key=None):
+def _finish_call(client, response, args, token, key=None, raw_max_cost=None):
     payload = _payload(response)
     response, payload, timed_out = _wait(
         client, response, payload, args, _headers(token)
@@ -850,7 +922,14 @@ def _finish_call(client, response, args, token, key=None):
     if timed_out:
         return 3
     if not response.is_success or approval_pending:
-        return _emit_error(response, payload, machine=args.machine, key=key, emit=False)
+        return _emit_error(
+            response,
+            payload,
+            machine=args.machine,
+            key=key,
+            emit=False,
+            raw_max_cost=raw_max_cost,
+        )
     return 0
 
 
@@ -865,7 +944,12 @@ def _call(client, args, token):
         raise ValueError("--max-age must be nonnegative")
     key = _key(args.idempotency_key)
     headers = _headers(token, key)
-    if args.max_cost is not None:
+    raw_max_cost = getattr(args, "raw_max_cost", None)
+    if args.max_cost_usd is not None:
+        headers["X-Toorus-Route-Max-Cost"] = str(args.max_cost_usd)
+    elif args.max_cost_micro is not None:
+        headers["X-Toorus-Route-Max-Cost"] = str(args.max_cost_micro)
+    elif args.max_cost is not None:
         headers["X-Toorus-Route-Max-Cost"] = str(args.max_cost)
     if args.no_cache:
         headers["Cache-Control"] = "no-cache"
@@ -889,7 +973,7 @@ def _call(client, args, token):
             response = client.post(path, json={**query, **data}, headers=headers)
     except httpx.RequestError as exc:
         return _local_error(str(exc), args.machine, call=True, key=key)
-    return _finish_call(client, response, args, token, key)
+    return _finish_call(client, response, args, token, key, raw_max_cost=raw_max_cost)
 
 
 def _route(client, args, token):
@@ -1099,6 +1183,14 @@ def main(argv=None, client_factory=None) -> int:
     try:
         args = parser.parse_args(argv)
         args.machine = getattr(args, "machine", False)
+        args.raw_max_cost = None
+        for idx, tok in enumerate(argv):
+            if tok == "--max-cost" and idx + 1 < len(argv):
+                args.raw_max_cost = argv[idx + 1]
+                break
+            if tok.startswith("--max-cost="):
+                args.raw_max_cost = tok.split("=", 1)[1]
+                break
         if args.command == "serve":
             from .server import serve
 

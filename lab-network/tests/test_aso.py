@@ -182,6 +182,7 @@ def test_llms_txt_compact_and_high_signal():
     assert "dcjgrhsf4m3s73cerbeg" in text
     assert "https://api.example.com/orgs/guest" in text
     assert "https://api.example.com/.well-known/agent.json" in text
+    assert "https://api.example.com/.well-known/agent-card.json" in text
     assert "https://api.example.com/.well-known/mcp.json" in text
     assert "https://api.example.com/openapi.json" in text
     assert "https://api.example.com/llms-full.txt" in text
@@ -220,6 +221,18 @@ def test_agent_card_and_mcp_well_known():
     assert "guest_instant_bearer" in card["authentication"]["schemes"]
     assert len(card["skills"]) >= 8
     assert card["benchmarks"]["scores"]["toorus_cli"]["passed"] == 4
+
+    card_v1 = aso.render_agent_card_v1(
+        "https://api.example.com", reg, recent_receipts=[SAMPLE_RECEIPT]
+    )
+    assert card_v1["protocolVersion"] == "1.0"
+    assert isinstance(card_v1["supportedInterfaces"], list)
+    assert len(card_v1["supportedInterfaces"]) >= 2
+    assert any(i["protocolBinding"] == "HTTP+JSON" for i in card_v1["supportedInterfaces"])
+    assert any(i["protocolBinding"] == "MCP" for i in card_v1["supportedInterfaces"])
+    exts = card_v1["capabilities"].get("extensions", [])
+    assert any("ap2-protocol.org" in e["uri"] for e in exts)
+    assert card_v1["discovery"]["agent_card_v1"] == "https://api.example.com/.well-known/agent-card.json"
 
     mcp = aso.render_mcp_well_known("https://api.example.com", reg)
     assert mcp["endpoint"] == "https://api.example.com/mcp"
@@ -283,6 +296,8 @@ def test_root_negotiation_robots_and_sitemap():
     assert "https://api.example.com/" in locs
     assert "https://api.example.com/llms.txt" in locs
     assert "https://api.example.com/openapi.json" in locs
+    assert "https://api.example.com/.well-known/agent.json" in locs
+    assert "https://api.example.com/.well-known/agent-card.json" in locs
     assert "https://api.example.com/catalog/bio.target.dossier" in locs
     assert "https://api.example.com/r/" + "a" * 64 in locs
 

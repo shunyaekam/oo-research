@@ -25,7 +25,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit
 
 from jsonschema import Draft202012Validator, SchemaError
 
@@ -33,6 +33,43 @@ PACK_SCHEMA_VERSION = "toorus.declarative_rest_pack.v1"
 DRAFT_2020_12 = "https://json-schema.org/draft/2020-12/schema"
 ALLOWED_METHODS = frozenset({"GET", "POST"})
 ALLOWED_RESPONSE_FORMATS = frozenset({"json", "text"})
+TEXT_RETURN_FORMATS = frozenset({"text", "txt", "tsv", "csv", "fasta", "xml", "embl", "plain", "rdf"})
+BINARY_RETURN_FORMATS = frozenset({"png", "jpg", "jpeg", "gif", "pdf", "svg", "zip", "gz", "binary", "octet-stream", "webp", "tiff"})
+SKIP_DATA_SUBDIRS = frozenset({"schemas", "broken_apis", "remote_tools", "packages"})
+MAX_DESCRIPTION_CHARS = 300
+REQUIRED_TOKEN_OPTIONAL_KEYS = frozenset({"WAQI_API_KEY"})
+
+# Verified HTTPS base URLs derived from ToolUniverse v1.6.4 REST tool classes.
+TOOL_CLASS_BASE_URLS: dict[str, str] = {
+    "ChEMBLRESTTool": "https://www.ebi.ac.uk/chembl/api/data",
+    "PubChemRESTTool": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
+    "IEDBTool": "https://query-api.iedb.org",
+    "OpenAlexRESTTool": "https://api.openalex.org",
+    "STRINGRESTTool": "https://string-db.org/api",
+    "AlphaFoldRESTTool": "https://alphafold.ebi.ac.uk/api",
+    "CDCRESTTool": "https://data.cdc.gov",
+    "ICD10Tool": "https://clinicaltables.nlm.nih.gov/api",
+    "ClinVarSearchVariants": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+    "ClinVarGetVariantDetails": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+    "ClinVarGetClinicalSignificance": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+    "dbSNPGetVariantByRsID": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+    "dbSNPSearchByGene": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+    "dbSNPGetFrequencies": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+    "GEOSearchDatasets": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+    "GEOGetDatasetInfo": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+    "GEOGetSampleInfo": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+    "KEGGSearchPathway": "https://rest.kegg.jp",
+    "KEGGGetPathwayInfo": "https://rest.kegg.jp",
+    "KEGGFindGenes": "https://rest.kegg.jp",
+    "KEGGGetGeneInfo": "https://rest.kegg.jp",
+    "KEGGListOrganisms": "https://rest.kegg.jp",
+    "ODPHPMyHealthfinder": "https://odphp.health.gov/myhealthfinder/api/v4",
+    "ODPHPItemList": "https://odphp.health.gov/myhealthfinder/api/v4",
+    "ODPHPTopicSearch": "https://odphp.health.gov/myhealthfinder/api/v4",
+    "ODPHPOutlinkFetch": "https://odphp.health.gov/myhealthfinder/api/v4",
+}
+
+CIVIC_GRAPHQL_URL = "https://civicdb.org/api/graphql"
 
 TOOL_ID_RE = re.compile(r"^[a-zA-Z0-9_.:/-]{1,200}$")
 PLACEHOLDER_RE = re.compile(r"\{([^{}]+)\}")
@@ -153,7 +190,65 @@ HOST_DEFAULTS: dict[str, tuple[str, float]] = {
     "api.crossref.org": ("Crossref", 5.0),
     "api.datacite.org": ("DataCite", 5.0),
     "api.ror.org": ("ROR", 5.0),
+    "api.openalex.org": ("OpenAlex", 5.0),
+    "api.semanticscholar.org": ("Semantic Scholar", 1.0),
+    "api.fda.gov": ("OpenFDA", 3.0),
     "optimade.materialsproject.org": ("Materials Project OPTIMADE", 3.0),
+    "www.cbioportal.org": ("cBioPortal", 3.0),
+    "www.proteinatlas.org": ("Human Protein Atlas", 3.0),
+    "gnomad.broadinstitute.org": ("gnomAD", 2.0),
+    "civicdb.org": ("CIViC", 3.0),
+    "query-api.iedb.org": ("IEDB", 3.0),
+    "www.encodeproject.org": ("ENCODE", 3.0),
+    "jaspar.elixir.no": ("JASPAR", 4.0),
+    "rxnav.nlm.nih.gov": ("NLM RxNorm", 4.0),
+    "api.cpicpgx.org": ("CPIC", 3.0),
+    "api.gbif.org": ("GBIF", 4.0),
+    "api.obis.org": ("OBIS", 4.0),
+    "api.catalogueoflife.org": ("Catalogue of Life", 3.0),
+    "www.marinespecies.org": ("WoRMS", 3.0),
+    "ccmc.gsfc.nasa.gov": ("NASA CCMC", 2.0),
+    "api.worldbank.org": ("World Bank", 4.0),
+    "zenodo.org": ("Zenodo", 3.0),
+    "datadryad.org": ("Dryad", 3.0),
+    "api.figshare.com": ("Figshare", 3.0),
+    "data.cdc.gov": ("CDC Open Data", 3.0),
+    "clinicaltables.nlm.nih.gov": ("NLM Clinical Tables", 4.0),
+    "odphp.health.gov": ("ODPHP Health.gov", 3.0),
+    "neurovault.org": ("NeuroVault", 3.0),
+    "modeldb.science": ("ModelDB", 3.0),
+    "massbank.eu": ("MassBank Europe", 3.0),
+    "www.crystallography.net": ("Crystallography Open Database", 2.0),
+    "paleobiodb.org": ("Paleobiology Database", 3.0),
+    "api.bmrb.io": ("BMRB", 3.0),
+    "www.sasbdb.org": ("SASBDB", 3.0),
+    "rnacentral.org": ("RNAcentral", 4.0),
+    "gtexportal.org": ("GTEx Portal", 3.0),
+    "ratgtex.org": ("RatGTEx", 3.0),
+    "api.gdc.cancer.gov": ("NCI GDC", 3.0),
+    "services.cancerimagingarchive.net": ("TCIA", 2.0),
+    "bio.tools": ("bio.tools", 4.0),
+    "www.omicsdi.org": ("OmicsDI", 3.0),
+    "www.guidetopharmacology.org": ("GtoPdb", 3.0),
+    "icite.od.nih.gov": ("NIH iCite", 3.0),
+    "dailymed.nlm.nih.gov": ("DailyMed", 3.0),
+    "klifs.net": ("KLIFS", 3.0),
+    "www.humanmine.org": ("HumanMine", 3.0),
+    "www.mousemine.org": ("MouseMine", 3.0),
+    "ghoapi.azureedge.net": ("WHO GHO", 3.0),
+    "ssd.jpl.nasa.gov": ("NASA JPL Horizons", 2.0),
+    "api.weather.gov": ("NWS Weather", 3.0),
+    "coastwatch.pfeg.noaa.gov": ("NOAA ERDDAP", 3.0),
+    "api.opencitations.net": ("OpenCitations", 4.0),
+    "dataverse.harvard.edu": ("Harvard Dataverse", 3.0),
+    "rest.variantvalidator.org": ("VariantValidator", 3.0),
+    "genenetwork.org": ("GeneNetwork", 3.0),
+    "www.openml.org": ("OpenML", 3.0),
+    "www.fpbase.org": ("FPbase", 3.0),
+    "pdb-redo.eu": ("PDB-REDO", 3.0),
+    "huggingface.co": ("Hugging Face Hub", 3.0),
+    "api.open-meteo.com": ("Open-Meteo", 4.0),
+    "disease.sh": ("disease.sh", 3.0),
 }
 
 CAPABILITY_HINTS: tuple[tuple[str, str], ...] = (
@@ -161,24 +256,128 @@ CAPABILITY_HINTS: tuple[tuple[str, str], ...] = (
     ("alphafold", "protein.structure"),
     ("rcsb", "protein.structure"),
     ("pdbe", "protein.structure"),
+    ("emdb", "protein.structure"),
+    ("sasbdb", "protein.structure"),
+    ("bmrb", "protein.nmr"),
     ("interpro", "protein.domain"),
     ("stringdb", "protein.interaction"),
+    ("string_", "protein.interaction"),
+    ("intact", "protein.interaction"),
+    ("proteins_api", "protein.annotation"),
+    ("proteinatlas", "protein.expression"),
+    ("hpa_", "protein.expression"),
     ("reactome", "bio.pathway"),
     ("kegg", "bio.pathway"),
+    ("biomodels", "bio.modeling"),
+    ("modeldb", "neuro.modeling"),
+    ("neurovault", "neuro.imaging"),
     ("ensembl", "genomics.ensembl"),
     ("mygene", "genomics.gene"),
     ("myvariant", "genomics.variant"),
+    ("clinvar", "genomics.variant"),
+    ("dbsnp", "genomics.variant"),
     ("gnomad", "genomics.variant"),
+    ("eva_", "genomics.variant"),
+    ("civic", "genomics.oncology"),
+    ("cbioportal", "genomics.oncology"),
+    ("gdc_", "genomics.oncology"),
+    ("encode", "genomics.epigenetics"),
+    ("remap", "genomics.epigenetics"),
+    ("regulomedb", "genomics.regulation"),
+    ("jaspar", "genomics.regulation"),
+    ("gtex", "genomics.expression"),
+    ("arrayexpress", "genomics.expression"),
+    ("geo_", "genomics.expression"),
+    ("rnacentral", "genomics.rna"),
+    ("ena_", "genomics.sequence"),
+    ("dbfetch", "genomics.sequence"),
+    ("metabolights", "metabolomics.studies"),
+    ("massbank", "chemistry.spectra"),
+    ("pride_", "proteomics.studies"),
+    ("mgnify", "microbiome.metagenomics"),
+    ("iedb", "immunology.epitope"),
+    ("chembl", "chemistry.bioactivity"),
     ("pubchem", "chemistry.properties"),
     ("chebi", "chemistry.ontology"),
     ("mychem", "chemistry.properties"),
+    ("lotus", "chemistry.natural_products"),
+    ("klifs", "chemistry.kinase"),
+    ("cod_", "materials.crystallography"),
+    ("optimade", "materials.structure"),
     ("opentargets", "drug.targets"),
+    ("gtopdb", "drug.pharmacology"),
+    ("cpic", "drug.pharmacogenomics"),
+    ("rxnorm", "drug.nomenclature"),
+    ("rxnav", "drug.nomenclature"),
+    ("dailymed", "drug.labels"),
+    ("openfda", "regulatory.fda"),
+    ("fda_", "regulatory.fda"),
+    ("icd10", "clinical.coding"),
+    ("cdc_", "epidemiology.public_health"),
+    ("disease_", "epidemiology.public_health"),
+    ("odphp", "clinical.guidelines"),
+    ("magicapp", "clinical.guidelines"),
+    ("medlineplus", "clinical.health_info"),
     ("clinicaltrials", "clinical.trials"),
+    ("tcia", "imaging.medical"),
+    ("idr_", "imaging.microscopy"),
     ("europepmc", "literature.search"),
+    ("epmc_", "literature.search"),
+    ("pubmed", "literature.search"),
+    ("openalex", "literature.search"),
+    ("semanticscholar", "literature.search"),
+    ("dblp", "literature.search"),
+    ("icite", "literature.citations"),
     ("crossref", "literature.audit"),
     ("datacite", "literature.doi"),
+    ("zenodo", "literature.repository"),
+    ("dryad", "literature.repository"),
+    ("figshare", "literature.repository"),
+    ("biostudies", "bio.repository"),
+    ("omicsdi", "bio.repository"),
+    ("biotools", "bio.software"),
+    ("bioconductor", "bio.software"),
+    ("anaconda", "software.packages"),
+    ("github", "software.repository"),
+    ("gbif", "ecology.biodiversity"),
+    ("obis", "ecology.marine"),
+    ("worms", "ecology.taxonomy"),
+    ("catalogueoflife", "ecology.taxonomy"),
+    ("paleobio", "earth.paleobiology"),
+    ("nasa", "astro.space_weather"),
+    ("ccmc", "astro.space_weather"),
+    ("donki", "astro.space_weather"),
+    ("worldbank", "earth.economics"),
+    ("ceda", "earth.climate"),
     ("ror", "facilities.global"),
-    ("optimade", "materials.structure"),
+    ("panelapp", "clinical.genetics"),
+    ("mousemine", "genomics.model_organism"),
+    ("humanmine", "genomics.gene"),
+    ("flymine", "genomics.model_organism"),
+    ("variantvalidator", "genomics.variant"),
+    ("ncbigene", "genomics.gene"),
+    ("genenetwork", "genomics.genetics"),
+    ("litvar", "literature.variants"),
+    ("opencitations", "literature.citations"),
+    ("dataverse", "literature.repository"),
+    ("whogho", "epidemiology.public_health"),
+    ("diseasesh", "epidemiology.public_health"),
+    ("jplhorizons", "astro.ephemeris"),
+    ("nws_", "earth.weather"),
+    ("open-meteo", "earth.weather"),
+    ("erddap", "earth.oceanography"),
+    ("nominatim", "earth.geocoding"),
+    ("openml", "ml.datasets"),
+    ("huggingface", "ml.registry"),
+    ("fpbase", "protein.fluorescence"),
+    ("pdb_redo", "protein.structure"),
+    ("channelsdb", "protein.structure"),
+    ("col_", "ecology.taxonomy"),
+    ("ebird", "ecology.biodiversity"),
+    ("powo", "ecology.botany"),
+    ("mibig", "microbiome.biosynthesis"),
+    ("cran_", "software.packages"),
+    ("identifiersorg", "bio.identifiers"),
 )
 
 DEFAULT_PROJECTION: dict[str, Any] = {
@@ -462,9 +661,64 @@ def _sanitize_headers(raw: Any) -> dict[str, str]:
     return safe
 
 
-def _resolve_url_from_fields(fields: dict[str, Any]) -> str:
+def _check_requires_auth(config: dict[str, Any], fields: dict[str, Any]) -> str | None:
+    """Reject tools that require API keys, tokens, or credentials."""
+    req_keys = config.get("required_api_keys") or fields.get("required_api_keys")
+    if req_keys:
+        return f"rejected_requires_api_keys:{req_keys}"
+    if config.get("auth_required") is True or fields.get("auth_required") is True:
+        return "rejected_auth_required"
+    if config.get("requires_auth") is True or fields.get("requires_auth") is True:
+        return "rejected_auth_required"
+    opt_raw = config.get("optional_api_keys") or fields.get("optional_api_keys") or []
+    opt_keys = {str(k) for k in opt_raw} if isinstance(opt_raw, list) else set()
+    for auth_key in ("auth_header", "auth_param"):
+        auth_cfg = fields.get(auth_key)
+        if not auth_cfg:
+            continue
+        env_var = auth_cfg.get("env_var") if isinstance(auth_cfg, dict) else None
+        if not env_var or str(env_var) not in opt_keys or str(env_var) in REQUIRED_TOKEN_OPTIONAL_KEYS:
+            return f"rejected_required_{auth_key}:{env_var or 'unknown'}"
+    return None
+
+
+def _truncate_description(desc: str, max_chars: int = MAX_DESCRIPTION_CHARS) -> str:
+    clean = " ".join(desc.split())
+    if len(clean) <= max_chars:
+        return clean
+    clipped = clean[: max_chars - 3]
+    if " " in clipped[max_chars // 2 :]:
+        clipped = clipped.rsplit(" ", 1)[0]
+    return clipped.rstrip(" ,;:-") + "..."
+
+
+def _split_embedded_query(raw_url: str) -> tuple[str, dict[str, str], dict[str, str]]:
+    """Split pure static or simple {param} query items out of a ToolUniverse endpoint URL."""
+    parts = urlsplit(raw_url)
+    if not parts.query:
+        return raw_url, {}, {}
+    static_q: dict[str, str] = {}
+    dyn_q: dict[str, str] = {}
+    simple_ph = re.compile(r"^\{([A-Za-z_][A-Za-z0-9_]*)\}$")
+    for k, v in parse_qsl(parts.query, keep_blank_values=True):
+        if "{" in k:
+            raise ValueError(f"unsupported templated query key: {k!r}")
+        if "{" in v:
+            m = simple_ph.match(v)
+            if not m:
+                raise ValueError(f"unsupported templated query value: {k}={v!r}")
+            dyn_q[m.group(1)] = k
+        else:
+            static_q[k] = v
+    clean_url = parts._replace(query="", fragment="").geturl()
+    return clean_url, static_q, dyn_q
+
+
+def _resolve_url_from_fields(
+    fields: dict[str, Any], *, tool_type: str = "", allow_class_base_url: bool = False
+) -> str:
     raw_url = fields.get("url") or fields.get("url_template")
-    endpoint = fields.get("endpoint")
+    endpoint = fields.get("endpoint") or fields.get("path")
     base_url = fields.get("base_url")
     if isinstance(raw_url, str) and raw_url.strip():
         return raw_url.strip()
@@ -474,8 +728,86 @@ def _resolve_url_from_fields(fields: dict[str, Any]) -> str:
             return ep
         if isinstance(base_url, str) and base_url.strip():
             return base_url.strip().rstrip("/") + "/" + ep.lstrip("/")
+        if allow_class_base_url and ep.startswith("/") and tool_type in TOOL_CLASS_BASE_URLS:
+            bu = TOOL_CLASS_BASE_URLS[tool_type]
+            if tool_type == "PubChemRESTTool" and fields.get("use_pugview"):
+                bu = "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view"
+            return bu.rstrip("/") + "/" + ep.lstrip("/")
         raise ValueError("relative fields.endpoint requires fields.base_url")
+    if allow_class_base_url and tool_type == "CIViCTool" and isinstance(fields.get("query"), str):
+        return CIVIC_GRAPHQL_URL
     raise ValueError("missing fields.url or fields.endpoint")
+
+
+def _infer_response_format(fields: dict[str, Any]) -> str:
+    explicit = fields.get("response_format")
+    if explicit is not None:
+        fmt = str(explicit).lower().strip()
+        if fmt not in ALLOWED_RESPONSE_FORMATS:
+            raise ValueError(f"unsupported response_format {fmt!r}")
+        return fmt
+    ret_fmt = str(fields.get("return_format") or "").lower().strip()
+    if not ret_fmt or ret_fmt == "json":
+        return "json"
+    if ret_fmt in TEXT_RETURN_FORMATS:
+        return "text"
+    if ret_fmt in BINARY_RETURN_FORMATS:
+        raise ValueError(f"unsupported binary return_format {ret_fmt!r}")
+    return "json"
+
+
+def _build_graphql_body_template(
+    query: str,
+    fields: dict[str, Any],
+    schema_props: set[str],
+    required_props: set[str],
+) -> tuple[dict[str, Any], str]:
+    """Build a safe GraphQL json_body_template for ToolUniverse gnomAD/CIViC configs."""
+    if fields.get("derived_variables") or fields.get("array_wrap"):
+        raise ValueError("graphql tool uses derived_variables or array_wrap")
+    var_map = fields.get("variable_map") or fields.get("param_map") or {}
+    if not isinstance(var_map, dict):
+        var_map = {}
+    defaults = fields.get("default_variables") or fields.get("variable_defaults") or {}
+    if not isinstance(defaults, dict):
+        defaults = {}
+
+    # Parse variable declarations from the GraphQL query header.
+    header_match = re.search(r"\(([^)]*)\)", query)
+    declared: dict[str, bool] = {}
+    if header_match:
+        for vm in re.finditer(r"\$([A-Za-z_][A-Za-z0-9_]*)\s*:\s*([^,)=\s]+)", header_match.group(1)):
+            declared[vm.group(1)] = vm.group(2).endswith("!")
+
+    reverse_map = {str(v): str(k) for k, v in var_map.items()}
+    variables: dict[str, Any] = {}
+    for gvar, is_non_null in declared.items():
+        if gvar in schema_props:
+            pkey = gvar
+        elif gvar in reverse_map and reverse_map[gvar] in schema_props:
+            pkey = reverse_map[gvar]
+        else:
+            # Also try camelCase -> snake_case match
+            snake = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", gvar).lower()
+            pkey = snake if snake in schema_props else ""
+
+        if pkey:
+            if gvar in defaults:
+                variables[gvar] = f"${pkey}|{json.dumps(defaults[gvar])}"
+            elif is_non_null and pkey not in required_props:
+                raise ValueError(f"graphql non-null var ${gvar} lacks required param or default")
+            else:
+                variables[gvar] = f"${pkey}"
+        elif gvar in defaults:
+            variables[gvar] = defaults[gvar]
+        elif is_non_null:
+            raise ValueError(f"graphql non-null var ${gvar} cannot be bound")
+
+    body: dict[str, Any] = {"query": " ".join(query.split()), "variables": variables}
+    op_name = fields.get("operation_name")
+    if isinstance(op_name, str) and op_name.strip():
+        body["operationName"] = op_name.strip()
+    return body, "POST"
 
 
 def _normalize_projection(raw: Any) -> dict[str, Any]:
@@ -500,7 +832,11 @@ def _normalize_projection(raw: Any) -> dict[str, Any]:
 
 
 def compile_tool_config(
-    config: dict[str, Any], *, default_rps: float = 3.0
+    config: dict[str, Any],
+    *,
+    default_rps: float = 3.0,
+    allow_embedded_query: bool = False,
+    allow_class_base_url: bool = False,
 ) -> dict[str, Any]:
     """Compile a single ToolUniverse declarative REST tool_config into TOORUS pack format."""
     if not isinstance(config, dict):
@@ -510,30 +846,46 @@ def compile_tool_config(
     if local_reason is not None:
         raise ValueError(local_reason)
 
-    raw_name = config.get("id") or config.get("name")
-    if not isinstance(raw_name, str) or not raw_name.strip():
-        raise ValueError("missing tool name")
-    tool_id = _slug_tool_id(raw_name)
-
-    description = str(config.get("description") or "").strip()
-    if not description:
-        raise ValueError(f"{tool_id}: missing description")
-
     fields = config.get("fields")
     if not isinstance(fields, dict):
         # Support flattened pack-style configs as well.
         fields = config
 
-    url = validate_https_url(_resolve_url_from_fields(fields))
+    auth_reason = _check_requires_auth(config, fields)
+    if auth_reason is not None:
+        raise ValueError(auth_reason)
+
+    if fields.get("is_async") is True:
+        raise ValueError("rejected_async_polling_tool")
+
+    raw_name = config.get("id") or config.get("name")
+    if not isinstance(raw_name, str) or not raw_name.strip():
+        raise ValueError("missing tool name")
+    tool_id = _slug_tool_id(raw_name)
+
+    description = _truncate_description(str(config.get("description") or "").strip())
+    if not description:
+        raise ValueError(f"{tool_id}: missing description")
+
+    tool_type = str(config.get("type") or "")
+    raw_resolved_url = _resolve_url_from_fields(
+        fields, tool_type=tool_type, allow_class_base_url=allow_class_base_url
+    )
+    split_static_q: dict[str, str] = {}
+    split_dyn_q: dict[str, str] = {}
+    if allow_embedded_query and "?" in raw_resolved_url:
+        raw_resolved_url, split_static_q, split_dyn_q = _split_embedded_query(
+            raw_resolved_url
+        )
+
+    url = validate_https_url(raw_resolved_url)
     host = (urlsplit(url).hostname or "").lower().rstrip(".")
 
     method = str(fields.get("method") or fields.get("http_method") or "GET").upper()
     if method not in ALLOWED_METHODS:
         raise ValueError(f"{tool_id}: unsupported HTTP method {method!r}")
 
-    response_format = str(fields.get("response_format") or "json").lower()
-    if response_format not in ALLOWED_RESPONSE_FORMATS:
-        raise ValueError(f"{tool_id}: unsupported response_format {response_format!r}")
+    response_format = _infer_response_format(fields)
 
     raw_params = (
         config.get("parameter")
@@ -544,6 +896,22 @@ def compile_tool_config(
     )
     input_schema = normalize_parameter_schema(raw_params)
     schema_props = set(input_schema.get("properties", {}))
+    required_props = set(input_schema.get("required", []))
+
+    json_body_template: dict[str, Any] | None = (
+        fields["json_body_template"]
+        if isinstance(fields.get("json_body_template"), dict)
+        else None
+    )
+    gql_query = fields.get("query_schema") or (
+        fields.get("query") if tool_type == "CIViCTool" else None
+    )
+    if json_body_template is None and isinstance(gql_query, str) and gql_query.strip():
+        json_body_template, method = _build_graphql_body_template(
+            gql_query, fields, schema_props, required_props
+        )
+    elif "graphql" in url.lower() and json_body_template is None:
+        raise ValueError(f"{tool_id}: graphql endpoint lacks json_body_template")
 
     url_placeholders = PLACEHOLDER_RE.findall(urlsplit(url).path)
     explicit_path_params = _normalize_param_map(fields.get("path_params"))
@@ -567,22 +935,35 @@ def compile_tool_config(
 
     query_params = _normalize_param_map(fields.get("query_params"))
     body_params = _normalize_param_map(fields.get("body_params"))
-    static_query_params = (
-        {
-            str(k): str(v)
-            for k, v in fields["static_query_params"].items()
-            if isinstance(k, str)
-        }
-        if isinstance(fields.get("static_query_params"), dict)
-        else {}
+    param_remap = _normalize_param_map(
+        fields.get("param_mapping") or fields.get("param_map")
     )
 
-    if not query_params and not body_params:
+    static_query_params: dict[str, str] = dict(split_static_q)
+    for src_key in ("params", "default_params", "static_query_params"):
+        raw_sq = fields.get(src_key)
+        if isinstance(raw_sq, dict):
+            for k, v in raw_sq.items():
+                if isinstance(k, str) and k.strip() and v is not None:
+                    static_query_params[k.strip()] = (
+                        json.dumps(v) if isinstance(v, (dict, list)) else str(v).lower() if isinstance(v, bool) else str(v)
+                    )
+
+    if split_dyn_q:
+        for k, upstream in split_dyn_q.items():
+            if k in schema_props and k not in path_params:
+                query_params.setdefault(k, upstream)
+
+    if not query_params and not body_params and json_body_template is None:
         remaining = sorted(schema_props - set(path_params))
         if method == "GET":
-            query_params = {k: k for k in remaining}
+            query_params = {k: param_remap.get(k, k) for k in remaining}
         else:
-            body_params = {k: k for k in remaining}
+            body_params = {k: param_remap.get(k, k) for k in remaining}
+    elif query_params and param_remap:
+        for k in list(query_params):
+            if k in param_remap:
+                query_params[k] = param_remap[k]
 
     for mapping_name, mapping in (
         ("query_params", query_params),
@@ -611,6 +992,14 @@ def compile_tool_config(
     if not isinstance(cache_ttl, int) or isinstance(cache_ttl, bool) or cache_ttl < 0:
         cache_ttl = 300
 
+    headers = _sanitize_headers(fields.get("headers"))
+    if json_body_template is not None and not any(
+        k.lower() == "content-type" for k in headers
+    ):
+        headers["Content-Type"] = "application/json"
+    if not any(k.lower() == "accept" for k in headers):
+        headers["Accept"] = "application/json" if response_format == "json" else "text/plain"
+
     compiled: dict[str, Any] = {
         "id": tool_id,
         "provider": provider,
@@ -622,7 +1011,7 @@ def compile_tool_config(
         "query_params": dict(sorted(query_params.items())),
         "static_query_params": dict(sorted(static_query_params.items())),
         "body_params": dict(sorted(body_params.items())),
-        "headers": _sanitize_headers(fields.get("headers")),
+        "headers": headers,
         "response_format": response_format,
         "rate_limit_rps": rps,
         "cache_ttl_seconds": cache_ttl,
@@ -632,8 +1021,8 @@ def compile_tool_config(
         "source_name": str(raw_name),
         "input_schema": input_schema,
     }
-    if isinstance(fields.get("json_body_template"), dict):
-        compiled["json_body_template"] = fields["json_body_template"]
+    if json_body_template is not None:
+        compiled["json_body_template"] = json_body_template
     return compiled
 
 
@@ -649,29 +1038,63 @@ def _iter_configs_from_file(path: Path) -> list[dict[str, Any]]:
 
 
 def compile_directory(
-    input_dir: Path, *, default_rps: float = 3.0
+    input_dir: Path,
+    *,
+    default_rps: float = 3.0,
+    preserve_pack: dict[str, Any] | None = None,
+    allow_embedded_query: bool = True,
+    allow_class_base_url: bool = True,
 ) -> tuple[dict[str, Any], list[dict[str, str]]]:
     """Compile every eligible declarative REST tool config under input_dir."""
     if not input_dir.is_dir():
         raise FileNotFoundError(f"Input directory does not exist: {input_dir}")
 
     compiled_by_id: dict[str, dict[str, Any]] = {}
+    preserved_source_names: set[str] = set()
+    if preserve_pack and isinstance(preserve_pack.get("tools"), list):
+        for tool in preserve_pack["tools"]:
+            if isinstance(tool, dict) and isinstance(tool.get("id"), str):
+                compiled_by_id[tool["id"]] = tool
+                if isinstance(tool.get("source_name"), str):
+                    preserved_source_names.add(tool["source_name"].lower())
+
     rejected: list[dict[str, str]] = []
 
     for json_path in sorted(input_dir.rglob("*.json")):
+        rel_parts = json_path.relative_to(input_dir).parts
+        if rel_parts and rel_parts[0] in SKIP_DATA_SUBDIRS:
+            rejected.append(
+                {"file": str(json_path), "reason": f"skipped_subdir:{rel_parts[0]}"}
+            )
+            continue
         try:
             configs = _iter_configs_from_file(json_path)
         except (OSError, json.JSONDecodeError) as exc:
             rejected.append({"file": str(json_path), "reason": f"json_error:{exc}"})
             continue
         for idx, cfg in enumerate(configs):
+            raw_name = str(cfg.get("name") or cfg.get("id") or "")
+            if raw_name and raw_name.lower() in preserved_source_names:
+                rejected.append(
+                    {
+                        "file": f"{json_path}#{idx}",
+                        "name": raw_name,
+                        "reason": f"preserved_curated_source:{raw_name}",
+                    }
+                )
+                continue
             try:
-                tool = compile_tool_config(cfg, default_rps=default_rps)
+                tool = compile_tool_config(
+                    cfg,
+                    default_rps=default_rps,
+                    allow_embedded_query=allow_embedded_query,
+                    allow_class_base_url=allow_class_base_url,
+                )
             except (ValueError, TypeError, SchemaError) as exc:
                 rejected.append(
                     {
                         "file": f"{json_path}#{idx}",
-                        "name": str(cfg.get("name") or cfg.get("id") or ""),
+                        "name": raw_name,
                         "reason": str(exc),
                     }
                 )
@@ -852,6 +1275,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Optional path to write JSON compilation report (accepted/rejected details).",
     )
     parser.add_argument(
+        "--preserve-pack",
+        type=Path,
+        help="Optional existing pack JSON whose curated tools take priority and are preserved verbatim.",
+    )
+    parser.add_argument(
         "--default-rps",
         type=float,
         default=3.0,
@@ -879,7 +1307,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.input_dir is None or args.output is None:
         parser.error("Provide input_dir and --output, or use --validate <pack.json>.")
 
-    pack, rejected = compile_directory(args.input_dir, default_rps=args.default_rps)
+    preserve_pack = None
+    if args.preserve_pack is not None:
+        preserve_pack = json.loads(args.preserve_pack.read_text(encoding="utf-8"))
+
+    pack, rejected = compile_directory(
+        args.input_dir,
+        default_rps=args.default_rps,
+        preserve_pack=preserve_pack,
+    )
     validation_errors = validate_pack(pack)
     if validation_errors:
         for err in validation_errors:
