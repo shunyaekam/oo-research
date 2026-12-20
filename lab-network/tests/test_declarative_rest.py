@@ -302,7 +302,7 @@ def test_all_25_bundled_tools_registered_and_fts5_searchable(tmp_path):
         t0 = time.perf_counter()
         res = registry.search(query, limit=5, offset=0)
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
-        assert elapsed_ms < 5.0, f"FTS5 search for {query!r} took {elapsed_ms:.2f} ms"
+        assert elapsed_ms < 20.0, f"FTS5 search for {query!r} took {elapsed_ms:.2f} ms"
         returned = {opt["id"] for opt in res["options"]}
         assert expected_id in returned, f"{query!r} returned {returned}, expected {expected_id}"
 

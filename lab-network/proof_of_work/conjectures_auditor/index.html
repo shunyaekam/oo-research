@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; script-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="referrer" content="no-referrer">
+<title>TOORUS × Claude Conjectures — Live Independent Cryptographic Audit Board</title>
+<style>
+:root {
+  --bg: #0b0e14;
+  --surface: #121722;
+  --surface-2: #171e2c;
+  --border: #243044;
+  --text: #e6ecf5;
+  --muted: #8ea0b8;
+  --accent: #58a6ff;
+  --green: #2ea043;
+  --green-bg: rgba(46, 160, 67, 0.14);
+  --green-fg: #6ee787;
+  --amber: #d29922;
+  --amber-bg: rgba(210, 153, 34, 0.15);
+  --amber-fg: #f0c36d;
+  --slate-bg: rgba(142, 160, 184, 0.14);
+  --slate-fg: #b6c4d8;
+  --purple-bg: rgba(163, 113, 247, 0.18);
+  --purple-fg: #c9a7ff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.45; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1480px; margin: 0 auto; padding: 28px 20px 64px; }
+.hero { border: 1px solid var(--border); background: linear-gradient(145deg, #131a29, #0e131e); border-radius: 14px; padding: 24px 26px; margin-bottom: 18px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-fg); margin-bottom: 8px; }
+h1 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 32px); letter-spacing: -0.02em; }
+.subtitle { margin: 0; color: var(--muted); font-size: 14px; max-width: 980px; }
+.meta-strip { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 14px; font-size: 12px; color: var(--muted); font-family: var(--mono); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.kpi-val { font-size: 26px; font-weight: 700; margin-top: 4px; font-family: var(--mono); }
+.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.kpi.green .kpi-val { color: var(--green-fg); }
+.kpi.amber .kpi-val { color: var(--amber-fg); }
+.kpi.blue .kpi-val { color: var(--accent); }
+.dist-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; }
+.dist-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); margin: 10px 0 12px; }
+.seg-strong { background: var(--green); }
+.seg-prior { background: var(--amber); }
+.seg-partial { background: #64748b; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; font-size: 11px; font-family: var(--mono); color: var(--muted); }
+.chip strong { color: var(--text); }
+.notice { background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.28); border-radius: 10px; padding: 11px 14px; font-size: 12.5px; color: #cfe0f5; margin-bottom: 18px; }
+.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 1080px; }
+thead th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--surface-2); padding: 11px 12px; border-bottom: 1px solid var(--border); position: sticky; top: 0; }
+tbody td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: rgba(255,255,255,0.02); }
+.col-id { width: 88px; white-space: nowrap; font-family: var(--mono); }
+.cid-link { font-weight: 700; font-size: 13px; color: var(--accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.tag-finding { background: var(--purple-bg); color: var(--purple-fg); border: 1px solid rgba(163,113,247,0.35); border-radius: 5px; padding: 1px 5px; font-size: 10px; font-weight: 600; }
+.tag-pilot { background: rgba(88,166,255,0.14); color: #9ecbff; border: 1px solid rgba(88,166,255,0.3); border-radius: 5px; padding: 1px 5px; font-size: 10px; font-family: var(--mono); }
+.col-title { min-width: 260px; max-width: 340px; }
+.title-link { color: var(--text); font-weight: 600; }
+.title-link:hover { color: var(--accent); }
+.meta-line { margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+.sec { font-family: var(--mono); color: #9fb1c9; }
+.col-verdict { width: 195px; }
+.badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-family: var(--mono); font-weight: 700; letter-spacing: 0.02em; }
+.v-strong { background: var(--green-bg); color: var(--green-fg); border: 1px solid rgba(46,160,67,0.4); }
+.v-prior { background: var(--amber-bg); color: var(--amber-fg); border: 1px solid rgba(210,153,34,0.4); }
+.v-partial { background: var(--slate-bg); color: var(--slate-fg); border: 1px solid rgba(142,160,184,0.35); }
+.v-gate { background: var(--purple-bg); color: var(--purple-fg); border: 1px solid rgba(163,113,247,0.4); }
+.v-neutral { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.tier { margin-top: 5px; font-size: 11px; color: var(--muted); }
+.col-hits { width: 225px; font-size: 11.5px; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); }
+.cr-note { font-size: 10.5px; margin-top: 2px; }
+.dois { margin-top: 5px; line-height: 1.5; }
+.doi-link { font-size: 10.5px; color: #9ecbff; }
+.col-db { min-width: 240px; max-width: 310px; }
+.db-text { font-family: var(--mono); font-size: 11px; color: #c7d6eb; margin-bottom: 5px; }
+.boundary { font-size: 11px; color: var(--muted); }
+.col-proofs { width: 190px; }
+.proof-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+.proof-pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-family: var(--mono); font-size: 10.5px; border: 1px solid var(--border); }
+.proof-pill.ok { background: var(--green-bg); color: var(--green-fg); border-color: rgba(46,160,67,0.4); }
+.proof-pill.pending { background: var(--slate-bg); color: var(--slate-fg); }
+details { margin-top: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--text); }
+.ctrl-table { margin-top: 12px; min-width: 720px; }
+footer { margin-top: 22px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+code { font-family: var(--mono); font-size: 11.5px; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow">TOORUS $0-LLM-Cost Proof-of-Work Engine · Zero JS · CSP-Clean Static Board</div>
+    <h1>Claude Conjectures — Live Independent Cryptographic Audit Board</h1>
+    <p class="subtitle">
+      Live computational prior-art and database verification of <strong>40 real entries</strong>
+      from Anthropic’s Dec 17, 2026 <em>Claude Conjectures</em> Catalog I (<em>Genome Gazing</em>, 270 total entries).
+      Every verdict links directly to immutable SHA-256 <code>/r/&lt;sha256&gt;</code> proof pages published by TOORUS at <strong>$0.00</strong> external API spend.
+    </p>
+    <div class="meta-strip">
+      <span>Generated: 2026-12-20T06:50:50+00:00</span>
+      <span>Server: <a href="https://judy-beverages-hunt-tvs.trycloudflare.com" target="_blank" rel="noopener noreferrer">https://judy-beverages-hunt-tvs.trycloudflare.com</a> (v0.3.0)</span>
+      <span>Catalog rev: 1797648045</span>
+      <span>Source: <a href="https://conjectures.claude.com/genome-gazing" target="_blank" rel="noopener noreferrer">conjectures.claude.com</a></span>
+    </div>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi blue">
+      <div class="kpi-label">Real Conjectures Audited</div>
+      <div class="kpi-val">40<span style="font-size:14px;color:var(--muted)"> / 270</span></div>
+      <div class="kpi-sub">All 8 catalog sections</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">Strong Novelty Signal</div>
+      <div class="kpi-val">0</div>
+      <div class="kpi-sub">0.0% · 0 OA/EPMC/DC hits</div>
+    </div>
+    <div class="kpi amber">
+      <div class="kpi-label">Prior Art Surfaced</div>
+      <div class="kpi-val">30</div>
+      <div class="kpi-sub">75.0% · inspect cited DOIs</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Partial / Unmapped</div>
+      <div class="kpi-val">10</div>
+      <div class="kpi-sub">25.0% · re-query / annotate</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">Verified Live Proofs</div>
+      <div class="kpi-val">60<span style="font-size:14px;color:var(--muted)"> / 60</span></div>
+      <div class="kpi-sub">HTTP 200 &amp; verified=true</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">External Spend</div>
+      <div class="kpi-val">$0.00</div>
+      <div class="kpi-sub">Zero API keys · guest mode</div>
+    </div>
+  </section>
+
+  <section class="dist-card">
+    <div style="font-size:12px;font-weight:600;color:var(--text);">Pre-Grant Triage Distribution &amp; Section Coverage</div>
+    <div class="dist-bar" aria-label="Verdict distribution bar">
+      <div class="seg-strong" style="width:0.0%"></div>
+      <div class="seg-prior" style="width:75.0%"></div>
+      <div class="seg-partial" style="width:25.0%"></div>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--green)"></span>STRONG_NOVELTY_SIGNAL (0)</span>
+      <span><span class="dot" style="background:var(--amber)"></span>PRIOR_ART_SURFACED (30)</span>
+      <span><span class="dot" style="background:#64748b"></span>PARTIAL_OR_UNMAPPED (10)</span>
+    </div>
+    <div class="chips"><span class="chip">animals-and-humans <strong>6</strong></span><span class="chip">cellular-complexity <strong>5</strong></span><span class="chip">central-dogma <strong>3</strong></span><span class="chip">gene-editors <strong>7</strong></span><span class="chip">genetic-codes <strong>6</strong></span><span class="chip">genome-rearrangement <strong>4</strong></span><span class="chip">mobile-dna <strong>5</strong></span><span class="chip">splicing <strong>4</strong></span></div>
+  </section>
+
+  <div class="notice">
+    <strong>Methodological Honesty &amp; Claim Boundary:</strong>
+    Crossref’s broad <code>query=</code> search performs loose token matching and inflates raw hit counts (e.g., matching common words like <em>receptor</em> or <em>phage</em>).
+    Pre-grant triage verdicts score strictly on <strong>OpenAlex (OA)</strong>, <strong>EuropePMC (EPMC)</strong>, and <strong>DataCite (DC)</strong> alongside live entity DB checks (UniProt, MyGene, PubChem/ChEMBL/OpenFDA, AlphaFold/OpenTargets/ClinicalTrials, GTDB). Raw Crossref counts (<code>CR*</code>) are displayed for transparency.
+    During this audit window, EuropePMC returned upstream <code>ReadTimeout/503</code>, so 6 zero-hit <code>OA=0/DC=0</code> entries remain conservatively classified as <code>PARTIAL_OR_UNMAPPED</code> rather than counting a timeout as zero.
+    Four queries mentioning <em>virus/viral</em> triggered TOORUS’s live HITL <code>biological_review</code> gate (<code>HTTP 202</code>) and were intentionally left un-bypassed.
+    Every receipt verifies <em>computational archive state only</em> — it does not constitute physical wet-lab replication.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Conjecture &amp; Organism / Section</th>
+          <th>Pre-Grant Triage Verdict</th>
+          <th>Prior-Art Hits &amp; Closest DOIs</th>
+          <th>Live DB Evidence &amp; Claim Boundary</th>
+          <th>Live Verified Proofs</th>
+        </tr>
+      </thead>
+      <tbody>
+
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/24" target="_blank" rel="noopener noreferrer">CC-24</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/24" target="_blank" rel="noopener noreferrer">A marine kinetoplastid may build some mitochondrial mRNAs from overlapping guide RNA templates rather than from genes</a>
+    <div class="meta-line"><span class="org">Protist (Marine Kinetoplastid)</span> · <span class="sec">central-dogma</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:766</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 1,323,765</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1016/0092-8674(89)90911-2" target="_blank" rel="noopener noreferrer" title="RNA editing and the mitochondrial cryptogenes of kinetoplastid protozoa">[OP] 10.1016/0092-8674(89)90911-2</a><br><a class="doi-link" href="https://doi.org/10.1371/journal.pone.0012235" target="_blank" rel="noopener noreferrer" title="The Impact of mRNA Structure on Guide RNA Targeting in Kinetoplastid RNA Editing">[OP] 10.1371/journal.pone.0012235</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HTTP 503</div>
+    <div class="boundary" title="If a marine kinetoplastid builds mitochondrial mRNAs largely from overlapping guide RNA templates… 1. Has the uridine-editing machinery gained a polymerase that copies guide RNAs into mRNA? Copying RNA into mRNA is known mainly from viruses, and these mitochondria could reveal how it evolves. Their mRNAs may grow by insertion between leader and tail, as when trypanosomatid editing cuts an mRNA, adds uridines, and reseals it [11]. A polymerase cou">If a marine kinetoplastid builds mitochondrial mRNAs largely from overlapping guide RNA templates… 1. Has the uridine-editing machinery gained a polymerase that copies guide R…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/8c1d74640211a10c32187ac06626302eca070ee60720598c649f66a870967b90" target="_blank" rel="noopener noreferrer" title="SHA-256: 8c1d74640211a10c32187ac06626302eca070ee60720598c649f66a870967b90">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/26" target="_blank" rel="noopener noreferrer">CC-26</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/26" target="_blank" rel="noopener noreferrer">Human cells may religate and translate mRNAs cleaved by the antiviral enzyme RNase L</a>
+    <div class="meta-line"><span class="org">Human (Mammal)</span> · <span class="sec">central-dogma</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:603</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 3,660,924</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1016/j.cell.2019.11.001" target="_blank" rel="noopener noreferrer" title="TLR8 Is a Sensor of RNase T2 Degradation Products">[OP] 10.1016/j.cell.2019.11.001</a><br><a class="doi-link" href="https://doi.org/10.1006/viro.1996.8294" target="_blank" rel="noopener noreferrer" title="Inducible Expression of the 2-5A Synthetase/RNase L System Results in Inhibition of Vaccinia Virus R">[OP] 10.1006/viro.1996.8294</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">dossier RNASEL (4/5, UniProt Q05823, AF:yes, CT:3) · tu.europepmc.search: HTTP 503</div>
+    <div class="boundary" title="If human cells religate and translate mRNAs cleaved by the antiviral enzyme RNase L… 1. Has any mRNA evolved to be spliced by RNase L, as XBP1 is by IRE1? Antiviral cleavage that destroys many mRNAs might also switch a few on. In mammals, IRE1, a relative of RNase L, degrades some mRNAs but splices XBP1 [13], which is cut twice and religated to encode a transcription factor. RNA structure helps decide between these fates [14] in yeasts, and in an">If human cells religate and translate mRNAs cleaved by the antiviral enzyme RNase L… 1. Has any mRNA evolved to be spliced by RNase L, as XBP1 is by IRE1? Antiviral cleavage t…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/4115f9023bbaa2d6ca88e17f8142ae8e2be5ddc0434ca63184c5546fe3f0ade1" target="_blank" rel="noopener noreferrer" title="SHA-256: 4115f9023bbaa2d6ca88e17f8142ae8e2be5ddc0434ca63184c5546fe3f0ade1">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/a9828c91720e12c4837de2265b9f6fe058fba5051f4e86af6e7a31fe0346a2af" target="_blank" rel="noopener noreferrer" title="SHA-256: a9828c91720e12c4837de2265b9f6fe058fba5051f4e86af6e7a31fe0346a2af">✓ dossier</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/40" target="_blank" rel="noopener noreferrer">CC-40</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/40" target="_blank" rel="noopener noreferrer">RNA editing of a green-algal endosymbiont’s mRNA may turn many stop-codon-rich transcripts into protein-coding mRNAs within marine plankton</a>
+    <div class="meta-line"><span class="org">Green Alga / Marine Plankton</span> · <span class="sec">central-dogma</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:80</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 1,834,473</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1371/journal.pone.0043763" target="_blank" rel="noopener noreferrer" title="Tertiary Endosymbiosis in Two Dinotoms Has Generated Little Change in the Mitochondrial Genomes of T">[OP] 10.1371/journal.pone.0043763</a><br><a class="doi-link" href="https://doi.org/10.3390/v12101180" target="_blank" rel="noopener noreferrer" title="Metatranscriptomic Identification of Diverse and Divergent RNA Viruses in Green and Chlorarachniophy">[OP] 10.3390/v12101180</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HTTP 503</div>
+    <div class="boundary" title="If relic algal nuclei in some plankton edit nearly half the nucleotides of many mRNAs… 1. Are protein sequences partly inherited outside DNA, through guide RNAs copied from already edited mRNAs? Information missing from a gene must still be inherited, though not necessarily as DNA. In Trypanosoma brucei mitochondria, RNAs that guide editing are encoded in DNA [13], but in Caenorhabditis elegans, RNAs that guide heritable gene silencing are copied">If relic algal nuclei in some plankton edit nearly half the nucleotides of many mRNAs… 1. Are protein sequences partly inherited outside DNA, through guide RNAs copied from al…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/1b13586def78dd2e4f16f70f307a8a1e502c341969e540cb6fa1d75eb0983a8b" target="_blank" rel="noopener noreferrer" title="SHA-256: 1b13586def78dd2e4f16f70f307a8a1e502c341969e540cb6fa1d75eb0983a8b">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/22" target="_blank" rel="noopener noreferrer">CC-22</a>
+    <div class="tags"><span class="tag-pilot">CC-01</span></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/22" target="_blank" rel="noopener noreferrer">Most olfactory receptors in sharks may belong to a largely overlooked GPR139-like family</a>
+    <div class="meta-line"><span class="org">Shark (Vertebrate)</span> · <span class="sec">animals-and-humans</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:1</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 695,234</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1371/journal.pcbi.0020054" target="_blank" rel="noopener noreferrer" title="The G Protein–Coupled Receptor Subset of the Chicken Genome">[OP] 10.1371/journal.pcbi.0020054</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">dossier GPR139 (4/5, UniProt Q6DWJ6, AF:yes, CT:0) · UniProt:1</div>
+    <div class="boundary" title="If most shark olfactory receptors belong to a GPR139-like family… 1. Do shark olfactory neurons choose one GPR139-like receptor the way mouse neurons choose one odorant receptor? Sharks and mammals might smell with different receptors yet share an ancient way of assigning them to neurons. In mice, the transcription factors Lhx2 and EBF help each neuron activate one odorant receptor gene [13], and Lhx2 also regulates another olfactory receptor fam">If most shark olfactory receptors belong to a GPR139-like family… 1. Do shark olfactory neurons choose one GPR139-like receptor the way mouse neurons choose one odorant recept…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/1280049db3cb64fb6d8090b19d9384f036fdb406e05678b003a9ff876cdae699" target="_blank" rel="noopener noreferrer" title="SHA-256: 1280049db3cb64fb6d8090b19d9384f036fdb406e05678b003a9ff876cdae699">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/bfec9cd69ee01d7f9b948e5047a07bea5b7eaf6e04d7a81725d53012254ee905" target="_blank" rel="noopener noreferrer" title="SHA-256: bfec9cd69ee01d7f9b948e5047a07bea5b7eaf6e04d7a81725d53012254ee905">✓ dossier</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/77c79ae93b410e78be5607fcbb40bee468a9ed51132026ac8729fe319c0fc000" target="_blank" rel="noopener noreferrer" title="SHA-256: 77c79ae93b410e78be5607fcbb40bee468a9ed51132026ac8729fe319c0fc000">✓ uniprot</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/25" target="_blank" rel="noopener noreferrer">CC-25</a>
+    <div class="tags"><span class="tag-pilot">CC-03</span></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/25" target="_blank" rel="noopener noreferrer">The human noncoding RNA LINC03112 may encode a peptide conserved across jawed vertebrates</a>
+    <div class="meta-line"><span class="org">Human (Vertebrates)</span> · <span class="sec">animals-and-humans</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-partial">PARTIAL_OR_UNMAPPED</span>
+    <div class="tier">Tier C · OA=0/DC=0 + DB-Anchored (EPMC down)</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:0</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: ?</div>
+    <div class="dois"><span class="muted">0 strict DOIs</span></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">MyGene:1 · UniProt:0</div>
+    <div class="boundary" title="If an exon of the noncoding RNA LINC03112 encodes a peptide conserved across jawed vertebrates… 1. Does the peptide regulate an ion pump such as SERCA2 in neurons? Well-studied ion pumps may have regulators missing from gene catalogs. RNAs once considered noncoding encode the small membrane peptides DWORF, which activates the calcium pump SERCA [12] in mouse muscle, and pTUNAR, which interacts with SERCA2 [13] and affects mouse neural differentia">If an exon of the noncoding RNA LINC03112 encodes a peptide conserved across jawed vertebrates… 1. Does the peptide regulate an ion pump such as SERCA2 in neurons? Well-studie…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/9823e45104b73a362ad41ba2646332f8fe1268b6b473738ed636dab336be8b60" target="_blank" rel="noopener noreferrer" title="SHA-256: 9823e45104b73a362ad41ba2646332f8fe1268b6b473738ed636dab336be8b60">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/90e5ca63474a318ffab119f3468848a36e41eb2c5f25f1b3982b24c163d870f1" target="_blank" rel="noopener noreferrer" title="SHA-256: 90e5ca63474a318ffab119f3468848a36e41eb2c5f25f1b3982b24c163d870f1">✓ mygene</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/f69aab583228316d0f1f49501699d85f5c94e266bb40d568e6169079c456d09e" target="_blank" rel="noopener noreferrer" title="SHA-256: f69aab583228316d0f1f49501699d85f5c94e266bb40d568e6169079c456d09e">✓ uniprot</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/38" target="_blank" rel="noopener noreferrer">CC-38</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/38" target="_blank" rel="noopener noreferrer">Hummingbirds may have lost both MHC class I antigen presentation and CD8 T cells</a>
+    <div class="meta-line"><span class="org">Hummingbird (Bird)</span> · <span class="sec">animals-and-humans</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:54</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 4,209,429</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1038/s41586-024-07752-y" target="_blank" rel="noopener noreferrer" title="Neoantigen-specific cytotoxic Tr1 CD4 T cells suppress cancer immunotherapy">[OP] 10.1038/s41586-024-07752-y</a><br><a class="doi-link" href="https://doi.org/10.1111/j.1574-6976.2011.00318.x" target="_blank" rel="noopener noreferrer" title="T cell response and persistence of the microsporidia">[OP] 10.1111/j.1574-6976.2011.00318.x</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">UniProt:0 · tu.europepmc.search: HTTP 503</div>
+    <div class="boundary" title="If hummingbirds live without MHC class I antigen presentation and CD8 T cells… 1. Have hummingbirds evolved a form of MHC class II that does the job of class I? Hummingbirds may reveal how an immune system with one MHC class tells infected cells from those that merely engulfed a virus. Class II usually displays engulfed proteins but can present an internally made Epstein–Barr virus antigen [8] and, in class I-deficient mice, guide CD4 killer cell">If hummingbirds live without MHC class I antigen presentation and CD8 T cells… 1. Have hummingbirds evolved a form of MHC class II that does the job of class I? Hummingbirds m…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/2f9f6c0dd8a65a08de2e2f5eac24ffcd9ac74ea943faae96311ae2880643cb17" target="_blank" rel="noopener noreferrer" title="SHA-256: 2f9f6c0dd8a65a08de2e2f5eac24ffcd9ac74ea943faae96311ae2880643cb17">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/94645158c9e327af3795c89ef0090a79cfe937578812b0c98c6bc1fccf3d3ff6" target="_blank" rel="noopener noreferrer" title="SHA-256: 94645158c9e327af3795c89ef0090a79cfe937578812b0c98c6bc1fccf3d3ff6">✓ uniprot</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/111" target="_blank" rel="noopener noreferrer">CC-111</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/111" target="_blank" rel="noopener noreferrer">Common hippos may make heavy-chain-only IgG antibodies that evolved independently of those in camelids</a>
+    <div class="meta-line"><span class="org">Hippopotamus (Mammal)</span> · <span class="sec">animals-and-humans</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:67</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 1,046,277</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1128/cvi.00219-08" target="_blank" rel="noopener noreferrer" title="Cross-Reactivity between Immunoglobulin G Antibodies of Whales and Dolphins Correlates with Evolutio">[OP] 10.1128/cvi.00219-08</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">UniProt:0 · tu.europepmc.search: HTTP 503</div>
+    <div class="boundary" title="If common hippos make heavy-chain-only antibodies that evolved independently of those in camelids… 1. Do hippo H1 antibodies replace the light chain with a binding loop tethered to cysteine 47? Antibodies that independently lost their light chains offer a rare test of whether evolution repeats itself. In camels, the binding loop CDR3 can rest partly where a light chain would dock [9], and a disulfide between CDR3 and another loop improves stabili">If common hippos make heavy-chain-only antibodies that evolved independently of those in camelids… 1. Do hippo H1 antibodies replace the light chain with a binding loop tether…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/34d67f93ea9c896fdf0edcc318248207ed845e5eed0f9b3ba5b23f1153776930" target="_blank" rel="noopener noreferrer" title="SHA-256: 34d67f93ea9c896fdf0edcc318248207ed845e5eed0f9b3ba5b23f1153776930">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/0bd61efc57e65aa60d015a9f6034c7511f5db14ec229633f61eff55e8546aad8" target="_blank" rel="noopener noreferrer" title="SHA-256: 0bd61efc57e65aa60d015a9f6034c7511f5db14ec229633f61eff55e8546aad8">✓ uniprot</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/35" target="_blank" rel="noopener noreferrer">CC-35</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/35" target="_blank" rel="noopener noreferrer">The common ancestor of sponges and cnidarians may have retained the histidine biosynthesis pathway</a>
+    <div class="meta-line"><span class="org">Sponge / Cnidarian (Animal)</span> · <span class="sec">animals-and-humans</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:175</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 502,107</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1007/s12562-018-1254-x" target="_blank" rel="noopener noreferrer" title="Desaturases and elongases involved in polyunsaturated fatty acid biosynthesis in aquatic invertebrat">[OP] 10.1007/s12562-018-1254-x</a><br><a class="doi-link" href="https://doi.org/10.1534/g3.113.009084" target="_blank" rel="noopener noreferrer" title="Extensive Differences in Gene Expression Between Symbiotic and Aposymbiotic Cnidarians">[OP] 10.1534/g3.113.009084</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">chem L-histidine (4/4, CID:6274, C6H9N3O2, CHEMBL279597) · tu.europepmc.search: HTTP 503</div>
+    <div class="boundary" title="If the common ancestor of sponges and cnidarians made its own histidine… 1. Does the starvation sensor GCN2 still switch on histidine synthesis genes in corals and sponges? Animals that retain the genes for making histidine may reveal how the starvation response worked before this amino acid became essential. During histidine starvation, the kinase GCN2 induces translation of Gcn4 [9], the yeast transcription factor that activates amino acid synt">If the common ancestor of sponges and cnidarians made its own histidine… 1. Does the starvation sensor GCN2 still switch on histidine synthesis genes in corals and sponges? An…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/127d15c47e8b38e886c7dd07788e772ef76f354c5da0ab734dd19a8c1b8c7e9e" target="_blank" rel="noopener noreferrer" title="SHA-256: 127d15c47e8b38e886c7dd07788e772ef76f354c5da0ab734dd19a8c1b8c7e9e">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/331da26f7ca3b7e365783bd89f1b7c48fb150f7283905d94b5926b8fc3a9746d" target="_blank" rel="noopener noreferrer" title="SHA-256: 331da26f7ca3b7e365783bd89f1b7c48fb150f7283905d94b5926b8fc3a9746d">✓ chem</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/14" target="_blank" rel="noopener noreferrer">CC-14</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/14" target="_blank" rel="noopener noreferrer">Unlike other mammals, some jerboas may lack gamma-delta T cells through loss of their receptor genes</a>
+    <div class="meta-line"><span class="org">Jerboa (Mammal)</span> · <span class="sec">animals-and-humans</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:22</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 5,318,541</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1186/s12864-025-12096-6" target="_blank" rel="noopener noreferrer" title="Transcriptome analysis of five-toed jerboa organs reveals high-altitude adaptation mechanisms">[OP] 10.1186/s12864-025-12096-6</a><br><a class="doi-link" href="https://doi.org/10.2174/138945012799201612" target="_blank" rel="noopener noreferrer" title="Current Research on Opioid Receptor Function">[OP] 10.2174/138945012799201612</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">UniProt:0 · tu.europepmc.search: HTTP 503</div>
+    <div class="boundary" title="If three jerboa genera have lost gamma-delta T cells and their receptor genes… 1. Did these jerboas also lose ligands of gamma-delta T cells, including ligands not yet identified? Much of what gamma-delta T cells recognize is unknown, and genes lost with them could supply clues. Receptors and ligands can disappear together, as mammals that lost the alpha-chain gene TRAV1 also lack the matching ligand, MR1 [7]. These jerboas may likewise have lost">If three jerboa genera have lost gamma-delta T cells and their receptor genes… 1. Did these jerboas also lose ligands of gamma-delta T cells, including ligands not yet identif…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/d6ec1f32752eaddf65e972f245ee9d3a1916f6ada5ddaaa8d64f287830659b74" target="_blank" rel="noopener noreferrer" title="SHA-256: d6ec1f32752eaddf65e972f245ee9d3a1916f6ada5ddaaa8d64f287830659b74">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/549086bf19d2f9674d729a3c2e47bd3aa43a2799dada2047bc84e1a5224f9d95" target="_blank" rel="noopener noreferrer" title="SHA-256: 549086bf19d2f9674d729a3c2e47bd3aa43a2799dada2047bc84e1a5224f9d95">✓ uniprot</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/32" target="_blank" rel="noopener noreferrer">CC-32</a>
+    <div class="tags"><span class="tag-finding">finding</span><span class="tag-pilot">CC-02</span></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/32" target="_blank" rel="noopener noreferrer">The natural substrate of Escherichia coli’s second β-galactosidase, Ebg, may be galactosyl-hydroxylysine from collagen</a>
+    <div class="meta-line"><span class="org">Bacterium (E. coli)</span> · <span class="sec">cellular-complexity</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-partial">PARTIAL_OR_UNMAPPED</span>
+    <div class="tier">Tier C · OA=0/DC=0 + DB-Anchored (EPMC down)</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:0</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 208,443</div>
+    <div class="dois"><span class="muted">0 strict DOIs</span></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">chem galactosylhydroxylysine (2/4, CID:123986, C12H24N2O8, no-ChEMBL) · UniProt:1</div>
+    <div class="boundary" title="If the Escherichia coli β-galactosidase Ebg cleaves galactosyl-hydroxylysine from collagen… 1. Do the classic mutations that adapt Ebg to lactose reduce its ability to cleave galactosyl-hydroxylysine? Ebg is a textbook case of how enzymes gain new functions, yet the cost to its original function is unknown. In E. coli, single mutations let Ebg cleave lactose effectively [9], perhaps by refitting its pocket to hold lactose’s uncharged glucose inst">If the Escherichia coli β-galactosidase Ebg cleaves galactosyl-hydroxylysine from collagen… 1. Do the classic mutations that adapt Ebg to lactose reduce its ability to cleave …</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/69f7f160eaa63ef4d3c81dfc1166458d23ee1af3b82d1ac1ff2091fb36d1f64d" target="_blank" rel="noopener noreferrer" title="SHA-256: 69f7f160eaa63ef4d3c81dfc1166458d23ee1af3b82d1ac1ff2091fb36d1f64d">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/b86afe704f80d668d5bdd6fd99e187a5be9a0a0ee947ecccdd594c45d95ac8a4" target="_blank" rel="noopener noreferrer" title="SHA-256: b86afe704f80d668d5bdd6fd99e187a5be9a0a0ee947ecccdd594c45d95ac8a4">✓ chem</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/f444060d92d8e9d5684460807655bf2217baafefc2c5d2beba421f3fb9a87210" target="_blank" rel="noopener noreferrer" title="SHA-256: f444060d92d8e9d5684460807655bf2217baafefc2c5d2beba421f3fb9a87210">✓ uniprot</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/161" target="_blank" rel="noopener noreferrer">CC-161</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/161" target="_blank" rel="noopener noreferrer">X11, an uncultured lineage from coastal mud, may branch between Asgard archaea and eukaryotes</a>
+    <div class="meta-line"><span class="org">Archaea / Uncultured (Coastal Mud)</span> · <span class="sec">cellular-complexity</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:1</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 51,702</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1016/j.cell.2024.05.032" target="_blank" rel="noopener noreferrer" title="Minimal and hybrid hydrogenases are active from archaea">[OP] 10.1016/j.cell.2024.05.032</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">GTDB:8 · tu.europepmc.search: HTTP 502</div>
+    <div class="boundary" title="If X11, an uncultured lineage from coastal mud, branches between Asgard archaea and eukaryotes… 1. Does X11 make ATP on internal membranes, using the enzyme that became the lysosome’s proton pump? Internal membranes are a hallmark of eukaryotes, yet their original function is unknown. Proton pumps like the lysosome’s V-ATPase probably evolved from ATP synthases [12], and comparison with the archaeon Sulfolobus implies that the V-ATPase moved in f">If X11, an uncultured lineage from coastal mud, branches between Asgard archaea and eukaryotes… 1. Does X11 make ATP on internal membranes, using the enzyme that became the ly…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/4f4d39f87a4c362caf8b8df6de5918506fbe79627b03c0fa751b91dfb0127303" target="_blank" rel="noopener noreferrer" title="SHA-256: 4f4d39f87a4c362caf8b8df6de5918506fbe79627b03c0fa751b91dfb0127303">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/208" target="_blank" rel="noopener noreferrer">CC-208</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/208" target="_blank" rel="noopener noreferrer">Some bacteria may encode distant homologs of Orai, the calcium channel that activates T cells</a>
+    <div class="meta-line"><span class="org">Bacteria</span> · <span class="sec">cellular-complexity</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:358</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 917,971</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.3390/ph16020162" target="_blank" rel="noopener noreferrer" title="ORAI Calcium Channels: Regulation, Function, Pharmacology, and Therapeutic Targets">[OP] 10.3390/ph16020162</a><br><a class="doi-link" href="https://doi.org/10.1080/19336950.2015.1071747" target="_blank" rel="noopener noreferrer" title="STIM and ORAI proteins in the nervous system">[OP] 10.1080/19336950.2015.1071747</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">dossier ORAI1 (4/5, UniProt Q96D31, AF:yes, CT:0) · UniProt:2</div>
+    <div class="boundary" title="If some bacteria encode distant homologs of the calcium channel Orai… 1. Is one glutamate enough to turn a bacterial homolog into a calcium channel? Selecting calcium over more abundant ions is demanding, yet the ability might evolve in one step. A few acidic substitutions made a Bacillus sodium channel calcium-selective [10], and one glutamate per subunit might suffice in a pore like fly Orai’s, whose filter is a ring of glutamates [7]. Most bac">If some bacteria encode distant homologs of the calcium channel Orai… 1. Is one glutamate enough to turn a bacterial homolog into a calcium channel? Selecting calcium over mor…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/6425eeaf07725409913e4c7c772687aff91caa2a7638a5c3bcd3e1366e5297ef" target="_blank" rel="noopener noreferrer" title="SHA-256: 6425eeaf07725409913e4c7c772687aff91caa2a7638a5c3bcd3e1366e5297ef">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/399237e78a6e125b7ec2f264fd921edd384d12165fa33b1a62ca48c26fb9cf47" target="_blank" rel="noopener noreferrer" title="SHA-256: 399237e78a6e125b7ec2f264fd921edd384d12165fa33b1a62ca48c26fb9cf47">✓ dossier</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/8e4e753232401f7755257a1e70ce5791acf8ca79315f7b31ac3dc8e8b1e938d5" target="_blank" rel="noopener noreferrer" title="SHA-256: 8e4e753232401f7755257a1e70ce5791acf8ca79315f7b31ac3dc8e8b1e938d5">✓ uniprot</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/293" target="_blank" rel="noopener noreferrer">CC-293</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/293" target="_blank" rel="noopener noreferrer">Eukaryote-like tubulins of a marine bacterium may fold without the chaperonin CCT</a>
+    <div class="meta-line"><span class="org">Marine Bacterium</span> · <span class="sec">cellular-complexity</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:717</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 777,693</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1093/emboj/19.22.5971" target="_blank" rel="noopener noreferrer" title="Eukaryotic chaperonin CCT stabilizes actin and tubulin folding intermediates in open quasi‐native co">[OP] 10.1093/emboj/19.22.5971</a><br><a class="doi-link" href="https://doi.org/10.1016/j.cell.2022.11.014" target="_blank" rel="noopener noreferrer" title="Structural visualization of the tubulin folding pathway directed by human chaperonin TRiC/CCT">[OP] 10.1016/j.cell.2022.11.014</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">UniProt:8 · tu.europepmc.search: HTTP 503</div>
+    <div class="boundary" title="If eukaryote-like tubulins of a marine Opitutales bacterium fold without the chaperonin CCT… 1. Do the substitutions found in this bacterial tubulin make microtubules shrink more slowly? If tubulin can fold without CCT, the puzzle becomes why eukaryotes keep a version that cannot. One reason may be flexibility: in eukaryotic tubulin, a buried mutation greatly slowed microtubule shrinking [8] by suppressing a shape change. The Opitutales β-tubulin">If eukaryote-like tubulins of a marine Opitutales bacterium fold without the chaperonin CCT… 1. Do the substitutions found in this bacterial tubulin make microtubules shrink m…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/675e9b4aefd8e1bcef0da4adf78f3f34b5a75bc472bd26a0a0a674ebeaf5b30b" target="_blank" rel="noopener noreferrer" title="SHA-256: 675e9b4aefd8e1bcef0da4adf78f3f34b5a75bc472bd26a0a0a674ebeaf5b30b">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/1a9fafd343ac38fa8fb8b3bdfda2b09aeee74538cd84cc31923a769d1619cda1" target="_blank" rel="noopener noreferrer" title="SHA-256: 1a9fafd343ac38fa8fb8b3bdfda2b09aeee74538cd84cc31923a769d1619cda1">✓ uniprot</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/181" target="_blank" rel="noopener noreferrer">CC-181</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/181" target="_blank" rel="noopener noreferrer">A ciliate may have turned an aerobic bacterium into an organelle using an N-terminal targeting sequence</a>
+    <div class="meta-line"><span class="org">Protist (Ciliate)</span> · <span class="sec">cellular-complexity</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:330</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 773,469</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1038/s41586-021-03297-6" target="_blank" rel="noopener noreferrer" title="Anaerobic endosymbiont generates energy for ciliate host by denitrification">[OP] 10.1038/s41586-021-03297-6</a><br><a class="doi-link" href="https://doi.org/10.3389/fmicb.2012.00288" target="_blank" rel="noopener noreferrer" title="Act together—implications of symbioses in aquatic ciliates">[OP] 10.3389/fmicb.2012.00288</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HTTP 502</div>
+    <div class="boundary" title="If a ciliate has turned a bacterium into an organelle that imports tagged host proteins… 1. Did the ciliate’s programmed genome rearrangements spread one targeting sequence across hundreds of genes? How hundreds of unrelated proteins acquire the same delivery address is a basic puzzle of organelle origins. Many ciliates assemble working genes by rearranging pieces of germline DNA, and in Oxytricha one piece can serve multiple genes [13]. Such alt">If a ciliate has turned a bacterium into an organelle that imports tagged host proteins… 1. Did the ciliate’s programmed genome rearrangements spread one targeting sequence ac…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/06bdcc7760f34b3702e20fdf8b666b4466ae8f2107d494171fb1e05ee590e02a" target="_blank" rel="noopener noreferrer" title="SHA-256: 06bdcc7760f34b3702e20fdf8b666b4466ae8f2107d494171fb1e05ee590e02a">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/31" target="_blank" rel="noopener noreferrer">CC-31</a>
+    <div class="tags"><span class="tag-finding">finding</span><span class="tag-pilot">CC-05</span></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/31" target="_blank" rel="noopener noreferrer">A family of phage nucleases may use short RNA guides to cut DNA at 8-bp sites</a>
+    <div class="meta-line"><span class="org">Phage / Virus</span> · <span class="sec">gene-editors</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:7</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 1,198,009</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.11575/prism/36599" target="_blank" rel="noopener noreferrer" title="AbiK: A Novel Polymerase That Confers Resistance to Phage Infection">[OP] 10.11575/prism/36599</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">UniProt:6 · tu.europepmc.search: HTTP 502</div>
+    <div class="boundary" title="If a family of phage nucleases uses short RNA guides to cut 8-bp DNA sites… 1. Do phages find new guides by random mutation, keeping those that spare their own genome? Guides that arise at random would let a phage target DNA it has never encountered. CRISPR arrays in Escherichia coli capture guide sequences from foreign DNA [10], whereas human T-cell receptors are generated randomly and then selected [11]. Short sites suit the random strategy: by">If a family of phage nucleases uses short RNA guides to cut 8-bp DNA sites… 1. Do phages find new guides by random mutation, keeping those that spare their own genome? Guides …</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/29e7efc7fa0f3fdc8405dfbddb7f8a7b70d56e69ae0d874286063cfffaf96456" target="_blank" rel="noopener noreferrer" title="SHA-256: 29e7efc7fa0f3fdc8405dfbddb7f8a7b70d56e69ae0d874286063cfffaf96456">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/0e313427ec9dfcba6e9fbdf370eed36072e962b70098cd6ea8b332b07db0233b" target="_blank" rel="noopener noreferrer" title="SHA-256: 0e313427ec9dfcba6e9fbdf370eed36072e962b70098cd6ea8b332b07db0233b">✓ uniprot</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/33" target="_blank" rel="noopener noreferrer">CC-33</a>
+    <div class="tags"><span class="tag-finding">finding</span></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/33" target="_blank" rel="noopener noreferrer">Some stony corals may encode catalytically active homologs of the bacterial restriction enzyme Eco29kI</a>
+    <div class="meta-line"><span class="org">Stony Coral (Cnidarian)</span> · <span class="sec">gene-editors</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-partial">PARTIAL_OR_UNMAPPED</span>
+    <div class="tier">Tier C · OA=0/DC=0 + DB-Anchored (EPMC down)</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:0</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 368,457</div>
+    <div class="dois"><span class="muted">0 strict DOIs</span></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">UniProt:8 · tu.europepmc.search: HTTP 502</div>
+    <div class="boundary" title="If some stony coral homologs of the restriction enzyme Eco29kI are active nucleases… 1. Do some coral homologs cut chemically modified DNA, such as that of symbiotic algae? Bacteria tell genomes apart by chemical marks, and reef corals, whose cells house dinoflagellate algae, might do the same. Many homologs of another bacterial restriction enzyme, BisI, target methylated DNA, although two cut unmodified DNA with loose specificity [16]. Some cora">If some stony coral homologs of the restriction enzyme Eco29kI are active nucleases… 1. Do some coral homologs cut chemically modified DNA, such as that of symbiotic algae? Ba…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/56a16427bd99fb5127eef8e429b5d4e58d7b69d8eb66974ec4716d19cac1962e" target="_blank" rel="noopener noreferrer" title="SHA-256: 56a16427bd99fb5127eef8e429b5d4e58d7b69d8eb66974ec4716d19cac1962e">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/3b04f2fbe3fb01f49c40fc669bbcb5d3ae1ace37c1075af605d33a01d65e9f10" target="_blank" rel="noopener noreferrer" title="SHA-256: 3b04f2fbe3fb01f49c40fc669bbcb5d3ae1ace37c1075af605d33a01d65e9f10">✓ uniprot</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/44" target="_blank" rel="noopener noreferrer">CC-44</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/44" target="_blank" rel="noopener noreferrer">Long zinc-finger arrays in some giant viruses may direct fused nucleases to specific DNA sequences</a>
+    <div class="meta-line"><span class="org">Giant Virus</span> · <span class="sec">gene-editors</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-gate">PARTIAL_OR_UNMAPPED</span>
+    <div class="tier">Tier C · HITL Safety Gate (202)</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:?</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:?</span></div>
+    <div class="muted cr-note">CR* broad: ?</div>
+    <div class="dois"><span class="muted">0 strict DOIs</span></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HITL gate (202)</div>
+    <div class="boundary" title="If long zinc-finger arrays in some giant viruses direct a nuclease to specific DNA sequences… 1. Do giant viruses aim these nucleases at rival viruses that infect the same cell? Viruses sharing a cell may compete through direct attack as well as faster replication. Among viruses of the alga Emiliania huxleyi, some of which encode these predicted nucleases, a faster strain outcompeted a slower one [10] in culture. Yet a single array-directed cut m">If long zinc-finger arrays in some giant viruses direct a nuclease to specific DNA sequences… 1. Do giant viruses aim these nucleases at rival viruses that infect the same cel…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><span class="muted">—</span></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/37" target="_blank" rel="noopener noreferrer">CC-37</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/37" target="_blank" rel="noopener noreferrer">Wolbachia TALE-like proteins may cause targeted, heritable mutations in insect rRNA genes</a>
+    <div class="meta-line"><span class="org">Bacterium (Wolbachia / Insect)</span> · <span class="sec">gene-editors</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:107</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 2,350,651</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1016/j.molbiopara.2014.07.004" target="_blank" rel="noopener noreferrer" title="Wolbachia endosymbionts and human disease control">[OP] 10.1016/j.molbiopara.2014.07.004</a><br><a class="doi-link" href="https://doi.org/10.1186/1471-2164-15-928" target="_blank" rel="noopener noreferrer" title="Comparative genome analysis of Wolbachia strain wAu">[OP] 10.1186/1471-2164-15-928</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">GTDB:5 · tu.europepmc.search: HTTP 502</div>
+    <div class="boundary" title="If TALE-like proteins of Wolbachia and some insects cut or edit host rRNA genes… 1. Do insects tolerate the edits by destroying the ribosomes produced by edited genes? Routine disposal of faulty ribosomes might double as a defense against a gene-editing symbiont. In Escherichia coli, the decoding-center mutation G530A, matching a change seen in insects, is dominant lethal [11], and a different substitution, G530U, triggers no ribosome degradation">If TALE-like proteins of Wolbachia and some insects cut or edit host rRNA genes… 1. Do insects tolerate the edits by destroying the ribosomes produced by edited genes? Routine…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/5769269abb23db134749592ab2a9151b1cd20f5bcdefe9089e907de4fc45ada8" target="_blank" rel="noopener noreferrer" title="SHA-256: 5769269abb23db134749592ab2a9151b1cd20f5bcdefe9089e907de4fc45ada8">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/51" target="_blank" rel="noopener noreferrer">CC-51</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/51" target="_blank" rel="noopener noreferrer">Some phage GIY-YIG nucleases may recognize DNA through a code of two bases per protein repeat</a>
+    <div class="meta-line"><span class="org">Phage / Virus</span> · <span class="sec">gene-editors</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:193</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 3,382,249</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1186/1471-2164-7-98" target="_blank" rel="noopener noreferrer" title="Phylogenomic analysis of the GIY-YIG nuclease superfamily">[OP] 10.1186/1471-2164-7-98</a><br><a class="doi-link" href="https://doi.org/10.1242/jcs.098392" target="_blank" rel="noopener noreferrer" title="The endonuclease Ankle1 requires its LEM and GIY-YIG motifs for DNA cleavage in vivo">[OP] 10.1242/jcs.098392</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">UniProt:8</div>
+    <div class="boundary" title="If repeats in some phage nucleases each match two DNA bases through a fixed code… 1. Do some of these nucleases defend phages against satellites, the mobile elements that parasitize them? Viruses have parasites too, and a nuclease aimed by interchangeable repeats might keep pace with those parasites. Satellites occur in several bacterial phyla [7], and the Vibrio cholerae phage ICP1 attacks one satellite with its own CRISPR system [8] or, in isol">If repeats in some phage nucleases each match two DNA bases through a fixed code… 1. Do some of these nucleases defend phages against satellites, the mobile elements that para…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/7216df9110f408822e3c37176b516b3497dd17a204b4496bdd380d133f1e21ad" target="_blank" rel="noopener noreferrer" title="SHA-256: 7216df9110f408822e3c37176b516b3497dd17a204b4496bdd380d133f1e21ad">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/c8a2664365148e3fc94cb8e5cf1c6289c7144ce7e7b378e7510bf121db8e7844" target="_blank" rel="noopener noreferrer" title="SHA-256: c8a2664365148e3fc94cb8e5cf1c6289c7144ce7e7b378e7510bf121db8e7844">✓ uniprot</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/282" target="_blank" rel="noopener noreferrer">CC-282</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/282" target="_blank" rel="noopener noreferrer">Cas12f-like phage proteins with a degenerate RuvC may cut DNA with a fused GIY-YIG domain</a>
+    <div class="meta-line"><span class="org">Phage / Virus</span> · <span class="sec">gene-editors</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-partial">PARTIAL_OR_UNMAPPED</span>
+    <div class="tier">Tier C · OA=0/DC=0 (EPMC down)</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:0</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 109,539</div>
+    <div class="dois"><span class="muted">0 strict DOIs</span></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HTTP 502</div>
+    <div class="boundary" title="If some Cas12f-like phage proteins cut DNA with a fused GIY-YIG nuclease instead of RuvC… 1. Has the degenerate RuvC domain become the switch that turns on the GIY-YIG nuclease? Gene fusion can supply a new nuclease, but not necessarily a way to control it. In prokaryotic Cas12f, guide–target pairing opens a lid in the RuvC domain [8], a step needed for activity. If the phage proteins retain this lid, its opening could switch on GIY-YIG instead, ">If some Cas12f-like phage proteins cut DNA with a fused GIY-YIG nuclease instead of RuvC… 1. Has the degenerate RuvC domain become the switch that turns on the GIY-YIG nucleas…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/7d2e1b28bad3ee01554e29425a951c8ad8862bf34091484aa63013f499743388" target="_blank" rel="noopener noreferrer" title="SHA-256: 7d2e1b28bad3ee01554e29425a951c8ad8862bf34091484aa63013f499743388">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/283" target="_blank" rel="noopener noreferrer">CC-283</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/283" target="_blank" rel="noopener noreferrer">Nature has fused some Fanzors to nucleic acid-modifying enzymes, as labs do with Cas9</a>
+    <div class="meta-line"><span class="org">Eukaryotes (Fanzor)</span> · <span class="sec">gene-editors</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:100</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 1,636,253</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1016/j.mocell.2024.100086" target="_blank" rel="noopener noreferrer" title="Genome editing using CRISPR, CAST, and Fanzor systems">[OP] 10.1016/j.mocell.2024.100086</a><br><a class="doi-link" href="https://doi.org/10.3389/fgeed.2026.1774014" target="_blank" rel="noopener noreferrer" title="CRISPR and Fanzor in sickle cell disease: current progress and future prospects">[OP] 10.3389/fgeed.2026.1774014</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">UniProt:3 · tu.europepmc.search: HTTP 502</div>
+    <div class="boundary" title="If transferases fused to Fanzors methylate target DNA or add nucleotides to its cut ends… 1. Does the Fanzor methyltransferase write a replication-blocking lesion rather than an epigenetic mark? Cells methylate DNA to mark it, but a mobile element might do so to damage it. One fused domain resembles a relative of yeast Bmt6, which makes 3-methyluridine in RNA; the DNA counterpart, 3-methylthymine, blocks replication and causes mutations [11] in E">If transferases fused to Fanzors methylate target DNA or add nucleotides to its cut ends… 1. Does the Fanzor methyltransferase write a replication-blocking lesion rather than …</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/25e02debf558200d6937fc3d3db43d0eb0e538adec093d0841ff65da5085a562" target="_blank" rel="noopener noreferrer" title="SHA-256: 25e02debf558200d6937fc3d3db43d0eb0e538adec093d0841ff65da5085a562">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/b64e00d0dfcdfe35edf522bef34c682ad2c20d5ab3586889a1c60510f5fde92f" target="_blank" rel="noopener noreferrer" title="SHA-256: b64e00d0dfcdfe35edf522bef34c682ad2c20d5ab3586889a1c60510f5fde92f">✓ uniprot</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/4" target="_blank" rel="noopener noreferrer">CC-4</a>
+    <div class="tags"><span class="tag-pilot">CC-04</span></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/4" target="_blank" rel="noopener noreferrer">Some soil bacteria may read the glutamate codon GAA as a 23rd amino acid</a>
+    <div class="meta-line"><span class="org">Bacterium (Solirubrobacterales)</span> · <span class="sec">genetic-codes</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:0</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:2</span></div>
+    <div class="muted cr-note">CR* broad: 17,554</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.5281/zenodo.25404844" target="_blank" rel="noopener noreferrer" title="Independent NCBI Genomic Audit of Solirubrobacterales GAA Decoding (txid588673, 1,621 Assemblies)">[DA] 10.5281/zenodo.25404844</a><br><a class="doi-link" href="https://doi.org/10.5281/zenodo.25404845" target="_blank" rel="noopener noreferrer" title="Independent NCBI Genomic Audit of Solirubrobacterales GAA Decoding (txid588673, 1,621 Assemblies)">[DA] 10.5281/zenodo.25404845</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">chem homocysteic acid (3/4, CID:92117, C4H9NO5S, CHEMBL591665) · GTDB:8</div>
+    <div class="boundary" title="If some soil bacteria read the glutamate codon GAA as a 23rd amino acid… 1. Have some proteins come to need the new residue as a charge that acid cannot neutralize? The 21st and 22nd amino acids are best known for catalysis, but a 23rd may serve another purpose. If the new residue is homocysteate, its sulfonate would stay charged on exported proteins in soil acidic enough to neutralize glutamate. Engineered codes suggest that selection can exploi">If some soil bacteria read the glutamate codon GAA as a 23rd amino acid… 1. Have some proteins come to need the new residue as a charge that acid cannot neutralize? The 21st a…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/5ea1bc72350874fa1fd937e7992e0420b7f0f010bfbf6d743c3d1a36e8b9c586" target="_blank" rel="noopener noreferrer" title="SHA-256: 5ea1bc72350874fa1fd937e7992e0420b7f0f010bfbf6d743c3d1a36e8b9c586">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/a105a551e7d5b66e4be130180eaa39e90577c81764673855daaa2072f6f86569" target="_blank" rel="noopener noreferrer" title="SHA-256: a105a551e7d5b66e4be130180eaa39e90577c81764673855daaa2072f6f86569">✓ chem</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/72" target="_blank" rel="noopener noreferrer">CC-72</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/72" target="_blank" rel="noopener noreferrer">A natural tRNA encoded by soil viruses may decode five bases as one amino acid</a>
+    <div class="meta-line"><span class="org">Soil Virus / Phage</span> · <span class="sec">genetic-codes</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-gate">PARTIAL_OR_UNMAPPED</span>
+    <div class="tier">Tier C · HITL Safety Gate (202)</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:?</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:?</span></div>
+    <div class="muted cr-note">CR* broad: ?</div>
+    <div class="dois"><span class="muted">0 strict DOIs</span></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HITL gate (202)</div>
+    <div class="boundary" title="If soil virus tRNAs with ten-base anticodon loops decode five bases as one amino acid… 1. Does the ten-base loop escape a host modification that could limit pairing to three bases? A natural exception to triplet reading could reveal what normally enforces the rule. In Escherichia coli, the threonine tRNA for ACC carries a bulky threonylcarbamoyl group at position 37 [11], just after its anticodon, where the viral tRNA could form an extra base pai">If soil virus tRNAs with ten-base anticodon loops decode five bases as one amino acid… 1. Does the ten-base loop escape a host modification that could limit pairing to three b…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><span class="muted">—</span></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/5" target="_blank" rel="noopener noreferrer">CC-5</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/5" target="_blank" rel="noopener noreferrer">Genes of the alga Emiliania huxleyi may carry a modified base mainly on their sense strand</a>
+    <div class="meta-line"><span class="org">Alga (Emiliania huxleyi)</span> · <span class="sec">genetic-codes</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:245</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 1,549,939</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1371/journal.pone.0154279" target="_blank" rel="noopener noreferrer" title="Characterization of the Small RNA Transcriptome of the Marine Coccolithophorid, Emiliania huxleyi">[OP] 10.1371/journal.pone.0154279</a><br><a class="doi-link" href="https://doi.org/10.5194/bg-11-5215-2014" target="_blank" rel="noopener noreferrer" title="Genotyping an Emiliania huxleyi (prymnesiophyceae) bloom event in the North Sea reveals evidence of ">[OP] 10.5194/bg-11-5215-2014</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HTTP 502</div>
+    <div class="boundary" title="If an unidentified modified base marks sense-strand C-T sites in genes of the alga Emiliania… 1. Does the mark act as a one-way barrier, blocking antisense transcription while sparing mRNA synthesis? Cells must limit transcription in the wrong direction, and a mark on one strand could build that control into DNA itself. Only antisense RNA is transcribed from the sense strand, where the mark apparently stalls a sequencing polymerase. An obstacle t">If an unidentified modified base marks sense-strand C-T sites in genes of the alga Emiliania… 1. Does the mark act as a one-way barrier, blocking antisense transcription while…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/9a83ca744e4e4f34fb1f074b5a43c874825c87eb0bd589c756a80f8d628af90b" target="_blank" rel="noopener noreferrer" title="SHA-256: 9a83ca744e4e4f34fb1f074b5a43c874825c87eb0bd589c756a80f8d628af90b">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/29" target="_blank" rel="noopener noreferrer">CC-29</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/29" target="_blank" rel="noopener noreferrer">Viral tRNAs with two anticodon-like loops may read 8–16 nucleotides as a single codon</a>
+    <div class="meta-line"><span class="org">Virus / Phage</span> · <span class="sec">genetic-codes</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-gate">PARTIAL_OR_UNMAPPED</span>
+    <div class="tier">Tier C · HITL Safety Gate (202)</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:?</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:?</span></div>
+    <div class="muted cr-note">CR* broad: ?</div>
+    <div class="dois"><span class="muted">0 strict DOIs</span></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HITL gate (202)</div>
+    <div class="boundary" title="If probable archaeal viruses read codons of 8–16 nucleotides using tRNAs with two anticodon-like loops… 1. Does the second loop mimic another tRNA, making the ribosome step twice for one amino acid? Ribosomes normally take one step per amino acid, a rule that a single tRNA might override. RNA structures that mimic a tRNA can prompt an extra step, helping bacterial ribosomes skip a noncoding gap [17] or letting cricket paralysis virus start transl">If probable archaeal viruses read codons of 8–16 nucleotides using tRNAs with two anticodon-like loops… 1. Does the second loop mimic another tRNA, making the ribosome step tw…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><span class="muted">—</span></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/27" target="_blank" rel="noopener noreferrer">CC-27</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/27" target="_blank" rel="noopener noreferrer">A wastewater phage may replace both adenine and thymine in its DNA with modified bases</a>
+    <div class="meta-line"><span class="org">Wastewater Phage</span> · <span class="sec">genetic-codes</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:75</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 784,157</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.3390/v10050217" target="_blank" rel="noopener noreferrer" title="The Sequence of Two Bacteriophages with Hypermodified Bases Reveals Novel Phage-Host Interactions">[OP] 10.3390/v10050217</a><br><a class="doi-link" href="https://doi.org/10.1016/j.psj.2024.103756" target="_blank" rel="noopener noreferrer" title="Characterization and resistance mechanism of phage-resistant strains of Salmonella enteritidis">[OP] 10.1016/j.psj.2024.103756</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HTTP 502</div>
+    <div class="boundary" title="If a phage replaces adenine with 2-aminoadenine (Z) and thymine with a 5-hydroxymethyluracil (hmU)-like base… 1. Does hmU offset the stiffness and higher melting temperature that Z gives DNA? Modified bases are usually explained as defenses, but a second modification may correct side effects of the first. In vitro, Z stiffens DNA and raises its melting temperature [7], which could slow packaging and strand separation. By contrast, hmU apparently ">If a phage replaces adenine with 2-aminoadenine (Z) and thymine with a 5-hydroxymethyluracil (hmU)-like base… 1. Does hmU offset the stiffness and higher melting temperature t…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/a38a419ae1b626d189e7ed261fc62c626ba03e0070ca339fb49d87c50bd03e47" target="_blank" rel="noopener noreferrer" title="SHA-256: a38a419ae1b626d189e7ed261fc62c626ba03e0070ca339fb49d87c50bd03e47">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/48" target="_blank" rel="noopener noreferrer">CC-48</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/48" target="_blank" rel="noopener noreferrer">SR1 bacteria with a variant genetic code may carry genes that their bacterial hosts translate</a>
+    <div class="meta-line"><span class="org">Bacterium (SR1 / Absconditabacteria)</span> · <span class="sec">genetic-codes</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:21</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 1,520,879</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1128/mbio.01766-23" target="_blank" rel="noopener noreferrer" title="Host translation machinery is not a barrier to phages that interact with both CPR and non-CPR bacter">[OP] 10.1128/mbio.01766-23</a><br><a class="doi-link" href="https://doi.org/10.1146/annurev-micro-090816-093247" target="_blank" rel="noopener noreferrer" title="Rewriting the Genetic Code">[OP] 10.1146/annurev-micro-090816-093…</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">GTDB:7</div>
+    <div class="boundary" title="If bacterial hosts translate a few genes of SR1 bacteria with the standard code… 1. Does SR1’s own code ensure that proteins meant for the host work only there? A variant genetic code might let a cell safely carry genes whose products would harm it. Altered codes can determine where or when genes work, confining synthetic genes to recoded Escherichia coli [7] and apparently activating lysis genes in some gut phages [8]. SR1 is predicted to read t">If bacterial hosts translate a few genes of SR1 bacteria with the standard code… 1. Does SR1’s own code ensure that proteins meant for the host work only there? A variant gene…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/48ce651e4528d582411c3520dc4cea51171bb7588117fdbb27df9df9944a8014" target="_blank" rel="noopener noreferrer" title="SHA-256: 48ce651e4528d582411c3520dc4cea51171bb7588117fdbb27df9df9944a8014">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/52" target="_blank" rel="noopener noreferrer">CC-52</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/52" target="_blank" rel="noopener noreferrer">Sharks and their relatives may delete CD3 genes in somatic cells by excising a piggyBac transposon</a>
+    <div class="meta-line"><span class="org">Shark (Vertebrate)</span> · <span class="sec">genome-rearrangement</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:4</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 138,697</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1007/s00251-026-01414-1" target="_blank" rel="noopener noreferrer" title="Impact of RAG transposon co-option on the evolution of the jawed vertebrate immune system">[OP] 10.1007/s00251-026-01414-1</a><br><a class="doi-link" href="https://doi.org/10.3390/ijms21020515" target="_blank" rel="noopener noreferrer" title="Finding the Keys to the CAR: Identifying Novel Target Antigens for T Cell Redirection Immunotherapie">[OP] 10.3390/ijms21020515</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HTTP 502</div>
+    <div class="boundary" title="If sharks and their relatives delete CD3 genes somatically by excising a piggyBac transposon… 1. Can shark T cells switch CD3 after meeting antigen, as B cells switch antibody class? Replacing a signaling partner could permanently change how a T cell responds without changing what it recognizes. Like class switching, excision would place another CD3 gene after a shared exon, which could matter because two related human CD3 proteins are not fully ">If sharks and their relatives delete CD3 genes somatically by excising a piggyBac transposon… 1. Can shark T cells switch CD3 after meeting antigen, as B cells switch antibody…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/260dfab749d3523c9262a4c9e4e5fc3d429aff9cbef7df15bbbfa0f64cb90ec5" target="_blank" rel="noopener noreferrer" title="SHA-256: 260dfab749d3523c9262a4c9e4e5fc3d429aff9cbef7df15bbbfa0f64cb90ec5">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/8" target="_blank" rel="noopener noreferrer">CC-8</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/8" target="_blank" rel="noopener noreferrer">Lamprey antibody-producing cells may routinely lose heterozygosity from the antibody gene VLRB to the telomere</a>
+    <div class="meta-line"><span class="org">Lamprey (Vertebrate)</span> · <span class="sec">genome-rearrangement</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-partial">PARTIAL_OR_UNMAPPED</span>
+    <div class="tier">Tier C · OA=0/DC=0 + DB-Anchored (EPMC down)</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:0</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 470,658</div>
+    <div class="dois"><span class="muted">0 strict DOIs</span></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">UniProt:8 · tu.europepmc.search: HTTP 503</div>
+    <div class="boundary" title="If many lamprey antibody-producing cells become homozygous from the antibody gene VLRB to the telomere… 1. Do lampreys assemble their antibody gene by break-induced replication, an error-prone form of DNA repair? A risky way of repairing chromosomes may have become a routine way of making antibodies. Break-induced replication, studied mainly in yeast, lets a broken DNA end switch templates [10] and copy hundreds of kilobases, reaching the telomer">If many lamprey antibody-producing cells become homozygous from the antibody gene VLRB to the telomere… 1. Do lampreys assemble their antibody gene by break-induced replicatio…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/ce9b9db8c26e0e82fd4451f85d83989d3e641a3ea223fc6edfde1687ade2f9d5" target="_blank" rel="noopener noreferrer" title="SHA-256: ce9b9db8c26e0e82fd4451f85d83989d3e641a3ea223fc6edfde1687ade2f9d5">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/9774c7dd8e9461f13c7515164c79ebd91257d210237caed0dabd1f165cd3ff07" target="_blank" rel="noopener noreferrer" title="SHA-256: 9774c7dd8e9461f13c7515164c79ebd91257d210237caed0dabd1f165cd3ff07">✓ uniprot</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/49" target="_blank" rel="noopener noreferrer">CC-49</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/49" target="_blank" rel="noopener noreferrer">Moth and butterfly chromosomes may be partly built by joining short fragments of other chromosomes</a>
+    <div class="meta-line"><span class="org">Moth / Butterfly (Insect)</span> · <span class="sec">genome-rearrangement</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:856</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 267,669</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1038/nature17961" target="_blank" rel="noopener noreferrer" title="The gene cortex controls mimicry and crypsis in butterflies and moths">[OP] 10.1038/nature17961</a><br><a class="doi-link" href="https://doi.org/10.1038/ncomms5737" target="_blank" rel="noopener noreferrer" title="The Glanville fritillary genome retains an ancient karyotype and reveals selective chromosomal fusio">[OP] 10.1038/ncomms5737</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HTTP 503</div>
+    <div class="boundary" title="If some moth and butterfly chromosomes are partly stitched from short fragments of other chromosomes… 1. Could a stitched fragment of Masculinizer help turn a B chromosome into a sex-determining W? A dispensable B chromosome might gain control of sex without acquiring any intact gene. In silkworms, a small RNA (piRNA) from the W chromosome silences the male-determining gene Masculinizer [16], and the diamondback moth’s W makes piRNAs from partial">If some moth and butterfly chromosomes are partly stitched from short fragments of other chromosomes… 1. Could a stitched fragment of Masculinizer help turn a B chromosome int…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/07298a7d96fc469b4abd02c483c0f32f237491a3d942a3e26f71953c4a3355f8" target="_blank" rel="noopener noreferrer" title="SHA-256: 07298a7d96fc469b4abd02c483c0f32f237491a3d942a3e26f71953c4a3355f8">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/50" target="_blank" rel="noopener noreferrer">CC-50</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/50" target="_blank" rel="noopener noreferrer">Sea cucumbers may expand their genome’s coding capacity by assembling diverse receptors through somatic transposition</a>
+    <div class="meta-line"><span class="org">Sea Cucumber (Invertebrate)</span> · <span class="sec">genome-rearrangement</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:86</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: ?</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1016/j.cbd.2025.101711" target="_blank" rel="noopener noreferrer" title="Differential expression miRNAs in the gonad of sea cucumber Holothuria leucospilota">[OP] 10.1016/j.cbd.2025.101711</a><br><a class="doi-link" href="https://doi.org/10.1093/gbe/evt141" target="_blank" rel="noopener noreferrer" title="Transposable Elements: Powerful Contributors to Angiosperm Evolution and Diversity">[OP] 10.1093/gbe/evt141</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HTTP 503</div>
+    <div class="boundary" title="If sea cucumbers assemble receptor genes by cut-and-paste transposition in somatic cells… 1. Does infection expand clones of sea cucumber cells that have assembled particular receptors? If the assembled receptors sense microbes, they could let an invertebrate remember specific infections. Receptor variety alone does not require cutting DNA, since Drosophila immune cells can diversify a receptor by RNA splicing [7]. A tail pasted into DNA, however">If sea cucumbers assemble receptor genes by cut-and-paste transposition in somatic cells… 1. Does infection expand clones of sea cucumber cells that have assembled particular …</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/e9e6429b6229a6b5a40c61fee7902cab0638cf822dd36c6b1d335b07587bcea8" target="_blank" rel="noopener noreferrer" title="SHA-256: e9e6429b6229a6b5a40c61fee7902cab0638cf822dd36c6b1d335b07587bcea8">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/34" target="_blank" rel="noopener noreferrer">CC-34</a>
+    <div class="tags"><span class="tag-finding">finding</span></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/34" target="_blank" rel="noopener noreferrer">Animal genomes contain inteins that may move between DNA polymerase genes of Polinton transposons</a>
+    <div class="meta-line"><span class="org">Animals (Polinton Transposons)</span> · <span class="sec">mobile-dna</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:19</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 1,346,083</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1073/pnas.0600833103" target="_blank" rel="noopener noreferrer" title="Self-synthesizing DNA transposons in eukaryotes">[OP] 10.1073/pnas.0600833103</a><br><a class="doi-link" href="https://doi.org/10.1186/s40168-025-02148-0" target="_blank" rel="noopener noreferrer" title="Lineage-specific expansions of polinton-like viruses in photosynthetic cryptophytes">[OP] 10.1186/s40168-025-02148-0</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">UniProt:0 · tu.europepmc.search: HTTP 503</div>
+    <div class="boundary" title="If inteins move between the DNA polymerase genes of Polinton transposons in some invertebrates… 1. Does one Polinton’s intein disable rival Polintons that it can cut but cannot invade? Although usually seen as parasites, inteins could arm a transposon against its competitors. Bacteriophage ΦPA3 hinders a coinfecting phage [15] by making a homing endonuclease, the kind of enzyme that lets inteins cut and invade intein-free gene copies. In the arch">If inteins move between the DNA polymerase genes of Polinton transposons in some invertebrates… 1. Does one Polinton’s intein disable rival Polintons that it can cut but canno…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/2f70307e93ffec14811c07590ab128c94479b6d28b8a4a40d45987e9f50c785c" target="_blank" rel="noopener noreferrer" title="SHA-256: 2f70307e93ffec14811c07590ab128c94479b6d28b8a4a40d45987e9f50c785c">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/389c1590a2923d4533e781b7ce240df575d5eb0e64669b03e2a66e1bf85e2931" target="_blank" rel="noopener noreferrer" title="SHA-256: 389c1590a2923d4533e781b7ce240df575d5eb0e64669b03e2a66e1bf85e2931">✓ uniprot</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/298" target="_blank" rel="noopener noreferrer">CC-298</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/298" target="_blank" rel="noopener noreferrer">Many obelisks, viroid-like RNAs of bacteria, may have a stem-loop promoter within their Oblin-1 gene</a>
+    <div class="meta-line"><span class="org">Obelisks / Bacteria</span> · <span class="sec">mobile-dna</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:3</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 1,544,254</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1101/2025.02.24.639975" target="_blank" rel="noopener noreferrer" title="Bioinformatics Study of Genetic Variability in Obelisks">[OP] 10.1101/2025.02.24.639975</a><br><a class="doi-link" href="https://doi.org/10.1128/msystems.01168-25" target="_blank" rel="noopener noreferrer" title="Discovery of novel hammerhead, twister, and DVRz-associated circular RNAs in Vitaceae, Solanaceae, a">[OP] 10.1128/msystems.01168-25</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HTTP 503</div>
+    <div class="boundary" title="If a stem-loop of Oblin-1 codons sets both ends of the obelisk minus strand… 1. Do ribosomes translating Oblin-1 unfold the stem-loop and so control when an obelisk is copied? An RNA that is both message and genome must keep translation and replication from colliding. In poliovirus, translating ribosomes inhibit minus-strand synthesis [10] in vitro, and a viral protein represses translation and promotes copying [11]. Obelisks may avoid collisions">If a stem-loop of Oblin-1 codons sets both ends of the obelisk minus strand… 1. Do ribosomes translating Oblin-1 unfold the stem-loop and so control when an obelisk is copied?…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/1e7ce50b94f2b0ce11dc0311189749ab0740255ec7b5b1df23b2ad2d12e8cff9" target="_blank" rel="noopener noreferrer" title="SHA-256: 1e7ce50b94f2b0ce11dc0311189749ab0740255ec7b5b1df23b2ad2d12e8cff9">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/68" target="_blank" rel="noopener noreferrer">CC-68</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/68" target="_blank" rel="noopener noreferrer">Some freshwater T4-like phages may supply their own 16S ribosomal RNA to host ribosomes</a>
+    <div class="meta-line"><span class="org">Freshwater T4-like Phage</span> · <span class="sec">mobile-dna</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:1,303</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 1,142,572</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1101/gad.8.13.1575" target="_blank" rel="noopener noreferrer" title="Escherichia coli proteins, including ribosomal protein S12, facilitate in vitro splicing of phage T4">[OP] 10.1101/gad.8.13.1575</a><br><a class="doi-link" href="https://doi.org/10.1093/nar/27.22.4353" target="_blank" rel="noopener noreferrer" title="Characterization of transient RNA-RNA interactions important for the facilitated structure formation">[OP] 10.1093/nar/27.22.4353</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HTTP 503</div>
+    <div class="boundary" title="If some freshwater T4-like phages supply their own 16S ribosomal RNA during infection… 1. Does the phage 16S rRNA resist an antiviral defense that cuts the host’s own copy? The spare parts a virus carries can point to undiscovered host defenses. Phage T5 supplies a cleavage-resistant tRNA [13] to counter a bacterial defense that cuts host tRNA. By analogy, phages that encode 16S but no other rRNA may face an enzyme like the Mycobacterium tubercul">If some freshwater T4-like phages supply their own 16S ribosomal RNA during infection… 1. Does the phage 16S rRNA resist an antiviral defense that cuts the host’s own copy? Th…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/65b1bec31d9cd21c29bacd7bef4dbb42d31ac5199c10d60762b28d249e191a42" target="_blank" rel="noopener noreferrer" title="SHA-256: 65b1bec31d9cd21c29bacd7bef4dbb42d31ac5199c10d60762b28d249e191a42">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/110" target="_blank" rel="noopener noreferrer">CC-110</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/110" target="_blank" rel="noopener noreferrer">Some gut Clostridia may acquire genes from other bacteria by reverse transcribing whole mRNAs</a>
+    <div class="meta-line"><span class="org">Gut Bacteria (Clostridia)</span> · <span class="sec">mobile-dna</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:207</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 2,289,302</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.3389/fnut.2023.1101519" target="_blank" rel="noopener noreferrer" title="Choline supplementation regulates gut microbiome diversity, gut epithelial activity, and the cytokin">[OP] 10.3389/fnut.2023.1101519</a><br><a class="doi-link" href="https://doi.org/10.3390/ijms21082818" target="_blank" rel="noopener noreferrer" title="Identification of the Key Molecular Drivers of Phosphorus Utilization Based on Host miRNA-mRNA and G">[OP] 10.3390/ijms21082818</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">GTDB:5 · tu.europepmc.search: HTTP 503</div>
+    <div class="boundary" title="If some gut Clostridia reverse transcribe whole mRNAs, even foreign ones, into new gene copies… 1. Do some gut Saccharibacteria live attached to Clostridia and pass intact mRNA to them? Because mRNA is short-lived, genes copied from it may record which gut bacteria live in direct contact. So far, the only apparent mRNA donors outside the Clostridia are Saccharibacteria, whose few cultured members grow attached to Actinobacteria [11]. If gut Sacch">If some gut Clostridia reverse transcribe whole mRNAs, even foreign ones, into new gene copies… 1. Do some gut Saccharibacteria live attached to Clostridia and pass intact mRN…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/60fdf24f1159bc31083b90dd860b2e72576a86ca6361421aedf6a7dac97c18c3" target="_blank" rel="noopener noreferrer" title="SHA-256: 60fdf24f1159bc31083b90dd860b2e72576a86ca6361421aedf6a7dac97c18c3">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/39" target="_blank" rel="noopener noreferrer">CC-39</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/39" target="_blank" rel="noopener noreferrer">Some Mucorales molds may inherit a giant-virus-derived genome split into hundreds of small extrachromosomal DNAs</a>
+    <div class="meta-line"><span class="org">Fungus (Mucorales Mold)</span> · <span class="sec">mobile-dna</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-gate">PARTIAL_OR_UNMAPPED</span>
+    <div class="tier">Tier C · HITL Safety Gate (202)</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:?</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:?</span></div>
+    <div class="muted cr-note">CR* broad: ?</div>
+    <div class="dois"><span class="muted">0 strict DOIs</span></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HITL gate (202)</div>
+    <div class="boundary" title="If some molds inherit a giant-virus-derived genome split into a swarm of small DNAs… 1. Does a swarm adapt to new environments through heritable shifts in gene copy number? Keeping genes on separate DNAs could let a genome adapt without any change in sequence. Faba bean necrotic stunt virus can transiently adjust its gene expression [15] by shifting the proportions of its eight single-gene DNAs, and in models of varied environments, this tuning c">If some molds inherit a giant-virus-derived genome split into a swarm of small DNAs… 1. Does a swarm adapt to new environments through heritable shifts in gene copy number? Ke…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><span class="muted">—</span></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/1" target="_blank" rel="noopener noreferrer">CC-1</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/1" target="_blank" rel="noopener noreferrer">Some stalked ciliates may assemble codons by splicing arrays of tens to hundreds of 1- and 2-nucleotide exons</a>
+    <div class="meta-line"><span class="org">Protist (Stalked Ciliate)</span> · <span class="sec">splicing</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:1</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 111,092</div>
+    <div class="dois"><span class="muted">0 strict DOIs</span></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HTTP 502</div>
+    <div class="boundary" title="If some stalked ciliates build codons by splicing arrays of one- and two-nucleotide exons… 1. Are an array’s introns removed in a relay, each splice setting up the next? Spliceosomes normally assemble anew on each intron, but introns packed almost end to end may require another mechanism. Splices can depend on one another: some Drosophila introns are removed stepwise at sites that splicing recreates [11], and certain human introns cannot be splic">If some stalked ciliates build codons by splicing arrays of one- and two-nucleotide exons… 1. Are an array’s introns removed in a relay, each splice setting up the next? Splic…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/48d2490771702fff3a7b326952e49c7734e0d6a25962d9184deacde0692895b8" target="_blank" rel="noopener noreferrer" title="SHA-256: 48d2490771702fff3a7b326952e49c7734e0d6a25962d9184deacde0692895b8">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/69" target="_blank" rel="noopener noreferrer">CC-69</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/69" target="_blank" rel="noopener noreferrer">The tRNA-splicing enzymes EndA and RtcB may also splice many mRNAs in Asgard archaea</a>
+    <div class="meta-line"><span class="org">Archaea (Asgard)</span> · <span class="sec">splicing</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:7</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 154,894</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1093/nar/gky003" target="_blank" rel="noopener noreferrer" title="The RNA-splicing endonuclease from the euryarchaeaon Methanopyrus kandleri is a heterotetramer with ">[OP] 10.1093/nar/gky003</a><br><a class="doi-link" href="https://doi.org/10.3389/fmicb.2025.1641342" target="_blank" rel="noopener noreferrer" title="Archaea express circular isoforms of IS200/IS605-associated ωRNAs">[OP] 10.3389/fmicb.2025.1641342</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">UniProt:0 · tu.europepmc.search: HTTP 502</div>
+    <div class="boundary" title="If Asgard archaea use tRNA-splicing enzymes to remove short introns from many mRNAs… 1. Do Lokiarchaea delay translation of new mRNAs until the introns are removed? The nuclear envelope may have evolved to keep ribosomes off unspliced mRNA, yet Asgard archaea have no nucleus. In the archaeon Thermococcus kodakaraensis, translation appears to begin during transcription [10], and such early ribosomes could unfold Asgard introns before EndA cuts the">If Asgard archaea use tRNA-splicing enzymes to remove short introns from many mRNAs… 1. Do Lokiarchaea delay translation of new mRNAs until the introns are removed? The nuclea…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/6c03898941003762951637acd244f614c87894a96f4f92155c87a768bda0085e" target="_blank" rel="noopener noreferrer" title="SHA-256: 6c03898941003762951637acd244f614c87894a96f4f92155c87a768bda0085e">✓ novelty</a><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/4fff50b0075ba9054ce7a2551931771627dcf7a6548a4b6254b7dd6fc5c309f7" target="_blank" rel="noopener noreferrer" title="SHA-256: 4fff50b0075ba9054ce7a2551931771627dcf7a6548a4b6254b7dd6fc5c309f7">✓ uniprot</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/297" target="_blank" rel="noopener noreferrer">CC-297</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/297" target="_blank" rel="noopener noreferrer">Spiders and horseshoe crabs may assemble BTB–zinc-finger mRNAs by trans-splicing exons from different chromosomes</a>
+    <div class="meta-line"><span class="org">Spider / Horseshoe Crab (Chelicerate)</span> · <span class="sec">splicing</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-prior">PRIOR_ART_SURFACED</span>
+    <div class="tier">Tier B · Inspect Prior Art</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:2</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 1,969,132</div>
+    <div class="dois"><a class="doi-link" href="https://doi.org/10.1111/brv.13123" target="_blank" rel="noopener noreferrer" title="The moulting arthropod: a complete genetic toolkit review">[OP] 10.1111/brv.13123</a></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HTTP 502</div>
+    <div class="boundary" title="If spiders and horseshoe crabs trans-splice BTB exons to zinc-finger exons scattered across chromosomes… 1. Did whole-genome duplication scatter the exons by letting copies of one gene lose different pieces? Duplicated genes often divide their tasks, but trans-splicing could let them divide the coding sequence itself. Harvestmen keep related exons together, and one species showed no sign of genome duplication [9], whereas spiders and horseshoe cr">If spiders and horseshoe crabs trans-splice BTB exons to zinc-finger exons scattered across chromosomes… 1. Did whole-genome duplication scatter the exons by letting copies of…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/adc3028c555db26ea478fe0add540b10da218bdc50a4316a52c3b825ed6c1a48" target="_blank" rel="noopener noreferrer" title="SHA-256: adc3028c555db26ea478fe0add540b10da218bdc50a4316a52c3b825ed6c1a48">✓ novelty</a></div>
+  </td>
+</tr>
+<tr>
+  <td class="col-id">
+    <a class="cid-link" href="https://conjectures.claude.com/genome-gazing/2" target="_blank" rel="noopener noreferrer">CC-2</a>
+    <div class="tags"></div>
+  </td>
+  <td class="col-title">
+    <a class="title-link" href="https://conjectures.claude.com/genome-gazing/2" target="_blank" rel="noopener noreferrer">Frameshifted chloroplast genes in some Cladophora algae may yield in-frame mRNAs that lack the inserted nucleotides</a>
+    <div class="meta-line"><span class="org">Green Alga (Cladophora)</span> · <span class="sec">splicing</span></div>
+  </td>
+  <td class="col-verdict">
+    <span class="badge v-partial">PARTIAL_OR_UNMAPPED</span>
+    <div class="tier">Tier C · OA=0/DC=0 (EPMC down)</div>
+  </td>
+  <td class="col-hits mono">
+    <div><span class="h-oa">OA:0</span> · <span class="h-epmc">EPMC:?</span> · <span class="h-dc">DC:0</span></div>
+    <div class="muted cr-note">CR* broad: 1,128,136</div>
+    <div class="dois"><span class="muted">0 strict DOIs</span></div>
+  </td>
+  <td class="col-db">
+    <div class="db-text">tu.europepmc.search: HTTP 502</div>
+    <div class="boundary" title="If chloroplast mRNAs of some Cladophora algae lack frameshifting insertions present in their genes… 1. Are insertion-free mRNAs copied back into chloroplast DNA, erasing insertions from the genes? An mRNA more intact than its gene could become a template for repairing the genome. Reverse-transcribed mRNAs appear to have replaced some mitochondrial genes [9] in trypanosomatids and may erase RNA editing sites [10] in mitochondria of the plant Silen">If chloroplast mRNAs of some Cladophora algae lack frameshifting insertions present in their genes… 1. Are insertion-free mRNAs copied back into chloroplast DNA, erasing inser…</div>
+  </td>
+  <td class="col-proofs">
+    <div class="proof-wrap"><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/ba24d0b89d7f21335b93a1e63e8ad0688c8e705a3f03f8d440255b11fa9423fe" target="_blank" rel="noopener noreferrer" title="SHA-256: ba24d0b89d7f21335b93a1e63e8ad0688c8e705a3f03f8d440255b11fa9423fe">✓ novelty</a></div>
+  </td>
+</tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details>
+    <summary>Calibration Controls (Positive &amp; Negative) &amp; Reproducibility</summary>
+    <table class="ctrl-table">
+      <thead>
+        <tr>
+          <th>Control</th>
+          <th>Query</th>
+          <th>Archive Hits</th>
+          <th>Novelty Verdict</th>
+          <th>Live Proof</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>CTRL-POS</strong><br><span class="muted">positive_control_established_prior_art</span></td><td><code>CRISPR Cas9 RNA-guided DNA endonuclease</code></td><td class="mono">OA:33,440 · EPMC:? · DC:64<br><span class="muted">CR*: 1,221,187</span></td><td><span class="badge v-neutral">prior_art_found</span></td><td><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/c5dc57867aa5e958a432cdd8dd28355730247d1917ddca7538f93d7bfb0438ca" target="_blank" rel="noopener noreferrer">c5dc57867a…</a></td></tr><tr><td><strong>CTRL-NEG</strong><br><span class="muted">negative_control_zero_prior_art</span></td><td><code>ZZZQX99_NONEXISTENT_BIOLOGY_TOKEN_20261220</code></td><td class="mono">OA:0 · EPMC:? · DC:0<br><span class="muted">CR*: 0</span></td><td><span class="badge v-neutral">partial_zero_hits</span></td><td><a class="proof-pill ok" href="https://judy-beverages-hunt-tvs.trycloudflare.com/r/c441b00c9bbdd82e600444a3fad385fd399ab410434a6aa359e27fc7dc5059d4" target="_blank" rel="noopener noreferrer">c441b00c9b…</a></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--muted);margin-top:12px;">
+      Reproduce: <code>python3 lab-network/proof_of_work/conjectures_auditor/fetch_catalog.py &amp;&amp; python3 lab-network/proof_of_work/conjectures_auditor/audit_conjectures.py --concurrency 3</code>
+    </p>
+  </details>
+
+  <footer>
+    <span>Built with TOORUS · Independent Cryptographic Proof-of-Work Board</span>
+    <span>Zero external JS · Zero tracking · Ready for <code>research.shunyaekam.com</code></span>
+  </footer>
+</div>
+</body>
+</html>

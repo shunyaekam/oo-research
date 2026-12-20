@@ -691,16 +691,31 @@ class CatalogRegistry:
                 except sqlite3.Error:
                     pass
 
-    def _fts_match(self, terms: list[str]) -> dict[str, float]:
+    def _fts_match(
+        self, terms: list[str], candidate_limit: int | None = None
+    ) -> dict[str, float]:
         if not self._fts_available or self._fts_conn is None or not terms:
             return {}
-        fts_query = " OR ".join(f'"{t}"' for t in terms)
+        fts_terms = (
+            [t for t in terms if t != "tu"]
+            if len(terms) > 1 and any(t != "tu" for t in terms)
+            else terms
+        )
+        fts_query = " OR ".join(f'"{t}"' for t in fts_terms)
         with self._fts_lock:
-            rows = self._fts_conn.execute(
-                "SELECT id, bm25(catalog_fts, 3.0, 2.0, 2.5, 1.5, 0.8) AS score "
-                "FROM catalog_fts WHERE catalog_fts MATCH ?",
-                (fts_query,),
-            ).fetchall()
+            if candidate_limit is not None:
+                rows = self._fts_conn.execute(
+                    "SELECT id, bm25(catalog_fts, 3.0, 2.0, 2.5, 1.5, 0.8) AS score "
+                    "FROM catalog_fts WHERE catalog_fts MATCH ? "
+                    "ORDER BY score ASC LIMIT ?",
+                    (fts_query, candidate_limit),
+                ).fetchall()
+            else:
+                rows = self._fts_conn.execute(
+                    "SELECT id, bm25(catalog_fts, 3.0, 2.0, 2.5, 1.5, 0.8) AS score "
+                    "FROM catalog_fts WHERE catalog_fts MATCH ?",
+                    (fts_query,),
+                ).fetchall()
         return {eid: max(0.0, -float(score)) for eid, score in rows}
 
     def _doc_tokens(self, eid: str, entry: dict):
@@ -840,7 +855,12 @@ class CatalogRegistry:
             max_bm25 = 0.0
         else:
             if self._fts_available:
-                raw_scores = self._fts_match(content_terms)
+                cand_lim = (
+                    max(80, integer(limit, "limit", 1, 100) * 8)
+                    if (offset is None and not filters)
+                    else None
+                )
+                raw_scores = self._fts_match(content_terms, candidate_limit=cand_lim)
                 matched_scores = {
                     eid: score for eid, score in raw_scores.items() if eid in filtered
                 }

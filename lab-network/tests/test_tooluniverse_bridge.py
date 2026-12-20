@@ -79,7 +79,7 @@ def test_pack_scale_diversity_and_determinism(compiled_pack: dict):
     tools = compiled_pack["tools"]
     assert compiled_pack["schema_version"] == "toorus.declarative_rest_pack.v1"
     assert compiled_pack["tool_count"] == len(tools)
-    assert len(tools) >= 500
+    assert len(tools) >= 1200
 
     ids = [t["id"] for t in tools]
     assert ids == sorted(ids)
@@ -89,8 +89,8 @@ def test_pack_scale_diversity_and_determinism(compiled_pack: dict):
 
     hosts = {urlsplit(t["url"]).hostname for t in tools}
     domains = {t["capability"].split(".")[0] for t in tools}
-    assert len(hosts) >= 100
-    assert len(domains) >= 15
+    assert len(hosts) >= 200
+    assert len(domains) >= 20
 
     # Compactness: every description stays bounded to <= 300 chars.
     for tool in tools:
@@ -307,7 +307,7 @@ def test_adapter_fast_load_and_graphql_receipt_replay():
     adapter = DeclarativeRestAdapter()
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
     assert elapsed_ms < 250.0, f"DeclarativeRestAdapter load took {elapsed_ms:.1f} ms"
-    assert len(adapter._specs) >= 500
+    assert len(adapter._specs) >= 1200
     assert ORIGINAL_CURATED_IDS <= set(adapter._specs)
 
     seen: list[tuple[str, str, dict]] = []
@@ -337,3 +337,29 @@ def test_adapter_fast_load_and_graphql_receipt_replay():
     assert chembl_res.state == "completed"
     assert chembl_res.payload["data"]["molecule_chembl_id"] == "CHEMBL25"
     assert verify_receipt(chembl_res.payload["empirical_receipt"])["verified"] is True
+
+
+def test_python_class_ast_extractor_and_unlocked_providers(compiled_pack: dict):
+    by_id = {t["id"]: t for t in compiled_pack["tools"]}
+    # Verify newly unlocked Python-class REST/GraphQL tools exist with exact URLs & formats.
+    assert by_id["tu.ensembl_get_alignment"]["url"].startswith("https://rest.ensembl.org/")
+    assert by_id["tu.reactome_get_complex"]["url"].startswith("https://reactome.org/ContentService/")
+    assert by_id["tu.get_assembly_info_by_pdb_id"]["url"] == "https://data.rcsb.org/rest/v1/core/entry/{id}"
+    assert by_id["tu.get_assembly_info_by_pdb_id"]["path_params"] == {"pdb_id": "id"}
+    assert by_id["tu.opentargets_drug_pharmacogenomics_data"]["url"] == "https://api.platform.opentargets.org/api/v4/graphql"
+    assert by_id["tu.opentargets_drug_pharmacogenomics_data"]["method"] == "POST"
+    assert by_id["tu.alliance_get_disease"]["url"] == "https://www.alliancegenome.org/api/disease/{disease_id}"
+    assert by_id["tu.kegg_convert_ids"]["url"] == "https://rest.kegg.jp/conv/{target_db}/{kegg_id}"
+    assert by_id["tu.kegg_convert_ids"]["response_format"] == "text"
+    assert by_id["tu.openneuro_get_dataset"]["url"] == "https://openneuro.org/crn/graphql"
+    assert by_id["tu.openneuro_get_dataset"]["method"] == "POST"
+    assert by_id["tu.cellatlasapprox_data_sources"]["url"] == "https://api.atlasapprox.org/v1/data_sources"
+
+    # Verify AST safety gates block hardcoded keys, local ML imports, and auth headers.
+    assert COMPILER._module_is_unsafe_or_auth_gated('BIOPORTAL_API_KEY = "8b5b7825-538d-40e0-9e9e"')
+    assert COMPILER._module_is_unsafe_or_auth_gated("import subprocess\n")
+    assert COMPILER._module_is_unsafe_or_auth_gated("import torch\n")
+    assert COMPILER._module_is_unsafe_or_auth_gated('headers = {"Authorization": f"Bearer {tok}"}')
+    assert not COMPILER._module_is_unsafe_or_auth_gated(
+        'BASE = "https://api.example.org/v1"\nrequests.get(f"{BASE}/items")'
+    )

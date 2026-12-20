@@ -19,6 +19,7 @@ schema and security invariants.
 from __future__ import annotations
 
 import argparse
+import ast
 import ipaddress
 import json
 import re
@@ -67,9 +68,162 @@ TOOL_CLASS_BASE_URLS: dict[str, str] = {
     "ODPHPItemList": "https://odphp.health.gov/myhealthfinder/api/v4",
     "ODPHPTopicSearch": "https://odphp.health.gov/myhealthfinder/api/v4",
     "ODPHPOutlinkFetch": "https://odphp.health.gov/myhealthfinder/api/v4",
+    # Verified HTTPS base URLs from ToolUniverse Python REST tool classes.
+    "EnsemblRESTTool": "https://rest.ensembl.org",
+    "EnsemblComparaTool": "https://rest.ensembl.org",
+    "EnsemblArchiveTool": "https://rest.ensembl.org",
+    "EnsemblInfoTool": "https://rest.ensembl.org",
+    "EnsemblMapTool": "https://rest.ensembl.org",
+    "EnsemblOverlapTool": "https://rest.ensembl.org",
+    "EnsemblSequenceTool": "https://rest.ensembl.org",
+    "EnsemblVariationExtTool": "https://rest.ensembl.org",
+    "EnsemblXrefsTool": "https://rest.ensembl.org",
+    "EnsemblPhenotypeTool": "https://rest.ensembl.org",
+    "ReactomeRESTTool": "https://reactome.org/ContentService",
+    "ReactomeContentTool": "https://reactome.org/ContentService",
+    "ReactomeInteractorsTool": "https://reactome.org/ContentService",
+    "ReactomeAnalysisTool": "https://reactome.org/AnalysisService",
+    "KEGGExtTool": "https://rest.kegg.jp",
+    "EBIProteinsExtTool": "https://www.ebi.ac.uk/proteins/api",
+    "EBIProteinsCoordinatesTool": "https://www.ebi.ac.uk/proteins/api",
+    "EBIProteinsInteractionsTool": "https://www.ebi.ac.uk/proteins/api",
+    "UniProtRefTool": "https://rest.uniprot.org",
+    "UniParcTool": "https://rest.uniprot.org/uniparc",
+    "UniProtLocationsTool": "https://rest.uniprot.org/locations",
+    "UniProtTaxonomyTool": "https://rest.uniprot.org/taxonomy",
+    "UniRefTool": "https://rest.uniprot.org/uniref",
+    "InterProMemberDBTool": "https://www.ebi.ac.uk/interpro/api",
+    "InterProDomainArchTool": "https://www.ebi.ac.uk/interpro/api",
+    "InterProEntryTool": "https://www.ebi.ac.uk/interpro/api",
+    "InterProExtTool": "https://www.ebi.ac.uk/interpro/api",
+    "PfamTool": "https://www.ebi.ac.uk/interpro/api",
+    "PDBe_KB_Tool": "https://www.ebi.ac.uk/pdbe/graph-api",
+    "PDBeSIFTSTool": "https://www.ebi.ac.uk/pdbe/api",
+    "PDBECompoundTool": "https://www.ebi.ac.uk/pdbe/graph-api/compound",
+    "PDBeLigandsTool": "https://www.ebi.ac.uk/pdbe/api/pdb/entry",
+    "PDBeValidationTool": "https://www.ebi.ac.uk/pdbe/api",
+    "ThreeDBeaconsTool": "https://www.ebi.ac.uk/pdbe/pdbe-kb/3dbeacons/api",
+    "QuickGOTool": "https://www.ebi.ac.uk/QuickGO/services",
+    "MonarchV3Tool": "https://api.monarchinitiative.org/v3/api",
+    "AllianceGenomeTool": "https://www.alliancegenome.org/api",
+    "GTExV2Tool": "https://gtexportal.org/api/v2",
+    "OmniPathTool": "https://omnipathdb.org",
+    "OMATool": "https://omabrowser.org/api",
+    "HarmonizomeTool": "https://maayanlab.cloud/Harmonizome/api/1.0",
+    "HGNCTool": "https://rest.genenames.org",
+    "NCIThesaurusTool": "https://api-evsrest.nci.nih.gov/api/v1",
+    "GenomeNexusTool": "https://www.genomenexus.org",
+    "CATHTool": "https://www.cathdb.info/version/v4_3_0/api/rest",
+    "EOLTool": "https://eol.org/api",
+    "GProfilerTool": "https://biit.cs.ut.ee/gprofiler/api",
+    "INaturalistTool": "https://api.inaturalist.org/v1",
+    "ITISTool": "https://www.itis.gov/ITISWebService/jsonservice",
+    "OpenTreeTool": "https://api.opentreeoflife.org/v3",
+    "OrthoDBTool": "https://data.orthodb.org/v12",
+    "DfamTool": "https://www.dfam.org/api",
+    "GOAPITool": "https://api.geneontology.org/api",
+    "NDExTool": "https://public.ndexbio.org/v2",
+    "DiseaseOntologyTool": "https://www.disease-ontology.org/api/metadata",
+    "DisProtTool": "https://www.disprot.org/api",
+    "MobiDBTool": "https://mobidb.org/api/download",
+    "MyDiseaseTool": "https://mydisease.info/v1",
+    "OxOTool": "https://www.ebi.ac.uk/spot/oxo/api",
+    "STRINGExtTool": "https://string-db.org/api/json",
+    "RCSBDataTool": "https://data.rcsb.org/rest/v1/core",
+    "RCSBTool": "https://data.rcsb.org/rest/v1/core",
+    "OrphanetTool": "https://api.orphadata.com",
+    "MaveDBTool": "https://api.mavedb.org/api/v1",
+    "MGnifyExpandedTool": "https://www.ebi.ac.uk/metagenomics/api/v1",
+    "NCBIVariationTool": "https://api.ncbi.nlm.nih.gov/variation/v0",
+    "CellAtlasApproxTool": "https://api.atlasapprox.org/v1",
+    "SYNERGxDBTool": "https://synergxdb.ca/api",
+    "EpiGraphDBTool": "https://api.epigraphdb.org",
+    "PharmGKBTool": "https://api.clinpgx.org/v1",
+    "SGDTool": "https://www.yeastgenome.org/backend",
+    "SGDProteinTool": "https://www.yeastgenome.org/backend",
 }
 
 CIVIC_GRAPHQL_URL = "https://civicdb.org/api/graphql"
+
+# Verified HTTPS GraphQL endpoints derived from ToolUniverse Python classes.
+TOOL_CLASS_GRAPHQL_URLS: dict[str, str] = {
+    "CIViCTool": CIVIC_GRAPHQL_URL,
+    "OpenTarget": "https://api.platform.opentargets.org/api/v4/graphql",
+    "OpentargetTool": "https://api.platform.opentargets.org/api/v4/graphql",
+    "OpentargetToolDrugNameMatch": "https://api.platform.opentargets.org/api/v4/graphql",
+    "DiseaseTargetScoreTool": "https://api.platform.opentargets.org/api/v4/graphql",
+    "OpenNeuroTool": "https://openneuro.org/crn/graphql",
+    "RCSBGraphQLTool": "https://data.rcsb.org/graphql",
+    "PharmacoDBTool": "https://pharmacodb.ca/graphql",
+    "CryoETTool": "https://graphql.cryoetdataportal.czscience.com/graphql",
+    "PharosTool": "https://pharos-api.ncats.io/graphql",
+}
+
+DISPATCH_SELECTOR_KEYS = frozenset(
+    {"operation", "endpoint_type", "endpoint", "action", "data_type", "query_mode"}
+)
+
+NON_API_URL_SUBSTRINGS = (
+    "github.com",
+    "schema.org",
+    "w3.org",
+    "doi.org",
+    "creativecommons.org",
+    "apache.org",
+    "example.com",
+    "pypi.org",
+    "readthedocs",
+    "open.fda.gov/apis",
+    "open.fda.gov/for",
+    "nccn.org",
+    "nice.org.uk",
+    "/mcp",
+    "/account/settings",
+    "/documentation",
+    "/docs/",
+    "apiReference.html",
+)
+
+NON_API_PATH_SUFFIXES = (
+    ".html",
+    ".htm",
+    ".md",
+    ".pdf",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".svg",
+    ".zip",
+    ".gz",
+    ".tar",
+    ".aspx",
+)
+
+PYTHON_AUTH_ENV_RE = re.compile(
+    r"""(?:os\.environ|os\.getenv)\s*(?:\.get)?\s*[\[(]\s*["']([A-Z0-9_]*(?:API_KEY|ACCESS_KEY|TOKEN|SECRET|PASSWORD|AUTH)[A-Z0-9_]*)["']"""
+)
+PYTHON_HARDCODED_KEY_RE = re.compile(
+    r"""^[A-Z0-9_]+_API_KEY\s*=\s*["'][^"']{8,}["']""", re.MULTILINE
+)
+PYTHON_FORBIDDEN_IMPORTS_RE = re.compile(
+    r"""^\s*(?:import|from)\s+(?:subprocess|torch|tensorflow|jax|sklearn|transformers|docker|pty)\b""",
+    re.MULTILINE,
+)
+PYTHON_REQUIRED_AUTH_HEADER_RE = re.compile(
+    r"""["'](?:authorization|x-api-key|apikey)["']\s*:""", re.IGNORECASE
+)
+PYTHON_OPTIONAL_KEY_RE = re.compile(
+    r"""(?:optional.*api.?key|api.?key.*optional|without\s+(?:an?\s+)?api.?key|higher\s+rate\s+limit)""",
+    re.IGNORECASE,
+)
+
+# Verified simple 1:1 REST endpoints from rcsb_pdb_tool.py lines 67-96.
+RCSB_REST_INPUT_TYPE_URLS: dict[str, tuple[str, str]] = {
+    "entry": ("https://data.rcsb.org/rest/v1/core/entry/{id}", "entry"),
+    "entries": ("https://data.rcsb.org/rest/v1/core/entry/{id}", "entry"),
+    "chem_comp": ("https://data.rcsb.org/rest/v1/core/chem_comp/{id}", "chem_comp"),
+}
 
 TOOL_ID_RE = re.compile(r"^[a-zA-Z0-9_.:/-]{1,200}$")
 PLACEHOLDER_RE = re.compile(r"\{([^{}]+)\}")
@@ -249,6 +403,63 @@ HOST_DEFAULTS: dict[str, tuple[str, float]] = {
     "huggingface.co": ("Hugging Face Hub", 3.0),
     "api.open-meteo.com": ("Open-Meteo", 4.0),
     "disease.sh": ("disease.sh", 3.0),
+    "www.alliancegenome.org": ("Alliance of Genome Resources", 3.0),
+    "api.monarchinitiative.org": ("Monarch Initiative", 3.0),
+    "omnipathdb.org": ("OmniPath", 3.0),
+    "omabrowser.org": ("OMA Browser", 3.0),
+    "maayanlab.cloud": ("Ma'ayan Lab", 3.0),
+    "ontology.jax.org": ("JAX HPO", 4.0),
+    "rest.genenames.org": ("HGNC", 4.0),
+    "api-evsrest.nci.nih.gov": ("NCI EVS Thesaurus", 3.0),
+    "www.genomenexus.org": ("Genome Nexus", 3.0),
+    "www.cathdb.info": ("CATH", 3.0),
+    "eol.org": ("Encyclopedia of Life", 3.0),
+    "biit.cs.ut.ee": ("g:Profiler", 3.0),
+    "api.inaturalist.org": ("iNaturalist", 3.0),
+    "www.itis.gov": ("ITIS", 3.0),
+    "api.opentreeoflife.org": ("Open Tree of Life", 3.0),
+    "data.orthodb.org": ("OrthoDB", 3.0),
+    "www.bgee.org": ("Bgee", 3.0),
+    "www.dfam.org": ("Dfam", 3.0),
+    "api.geneontology.org": ("Gene Ontology", 4.0),
+    "public.ndexbio.org": ("NDEx", 3.0),
+    "www.disease-ontology.org": ("Disease Ontology", 3.0),
+    "www.disprot.org": ("DisProt", 3.0),
+    "mobidb.org": ("MobiDB", 3.0),
+    "mydisease.info": ("MyDisease.info", 5.0),
+    "api.orphadata.com": ("Orphanet Orphadata", 3.0),
+    "api.mavedb.org": ("MaveDB", 3.0),
+    "api.ncbi.nlm.nih.gov": ("NCBI API", 3.0),
+    "api.atlasapprox.org": ("Cell Atlas Approx", 3.0),
+    "synergxdb.ca": ("SYNERGxDB", 3.0),
+    "api.epigraphdb.org": ("EpiGraphDB", 3.0),
+    "api.clinpgx.org": ("ClinPGx / PharmGKB", 3.0),
+    "www.yeastgenome.org": ("SGD", 3.0),
+    "openneuro.org": ("OpenNeuro", 3.0),
+    "progenetix.org": ("Progenetix", 3.0),
+    "beacon.progenetix.org": ("Progenetix", 3.0),
+    "rfam.org": ("Rfam", 3.0),
+    "www.dgidb.org": ("DGIdb", 3.0),
+    "gpcrdb.org": ("GPCRdb", 3.0),
+    "search.api.hubmapconsortium.org": ("HuBMAP", 3.0),
+    "pharmacodb.ca": ("PharmacoDB", 3.0),
+    "graphql.cryoetdataportal.czscience.com": ("CryoET Data Portal", 3.0),
+    "pharos-api.ncats.io": ("Pharos", 3.0),
+    "bioregistry.io": ("Bioregistry", 4.0),
+    "finngen.org": ("FinnGen", 2.0),
+    "opig.stats.ox.ac.uk": ("SAbDab", 2.0),
+    "www.pgscatalog.org": ("PGS Catalog", 3.0),
+    "gsrs.ncats.nih.gov": ("FDA GSRS", 3.0),
+    "www.pathwaycommons.org": ("Pathway Commons", 3.0),
+    "data.4dnucleome.org": ("4DN Data Portal", 3.0),
+    "www.metabolomicsworkbench.org": ("Metabolomics Workbench", 3.0),
+    "api.genome.ucsc.edu": ("UCSC Genome Browser", 3.0),
+    "www.intogen.org": ("IntOGen", 3.0),
+    "www.rhea-db.org": ("Rhea", 3.0),
+    "synbiohub.org": ("SynBioHub", 3.0),
+    "rnasysu.com": ("ENCORI", 2.0),
+    "chip-atlas.org": ("ChIP-Atlas", 3.0),
+    "chip-atlas.dbcls.jp": ("ChIP-Atlas", 3.0),
 }
 
 CAPABILITY_HINTS: tuple[tuple[str, str], ...] = (
@@ -378,6 +589,80 @@ CAPABILITY_HINTS: tuple[tuple[str, str], ...] = (
     ("mibig", "microbiome.biosynthesis"),
     ("cran_", "software.packages"),
     ("identifiersorg", "bio.identifiers"),
+    ("alliance_", "genomics.model_organism"),
+    ("monarch", "genomics.phenotype"),
+    ("hpo_", "genomics.phenotype"),
+    ("hgnc", "genomics.gene"),
+    ("orphanet", "clinical.rare_disease"),
+    ("orphadata", "clinical.rare_disease"),
+    ("pharmgkb", "drug.pharmacogenomics"),
+    ("clinpgx", "drug.pharmacogenomics"),
+    ("dgidb", "drug.interactions"),
+    ("synergxdb", "drug.synergy"),
+    ("pharmacodb", "drug.oncology"),
+    ("epigraphdb", "genomics.epidemiology"),
+    ("mavedb", "genomics.variant"),
+    ("rfam", "genomics.rna"),
+    ("dfam", "genomics.repeats"),
+    ("bgee", "genomics.expression"),
+    ("gxa_", "genomics.expression"),
+    ("expressionatlas", "genomics.expression"),
+    ("omnipath", "bio.pathway"),
+    ("pathwaycommons", "bio.pathway"),
+    ("ndex", "bio.pathway"),
+    ("harmonizome", "genomics.gene"),
+    ("oma_", "genomics.orthology"),
+    ("orthodb", "genomics.orthology"),
+    ("cath_", "protein.structure"),
+    ("pfam", "protein.domain"),
+    ("disprot", "protein.disorder"),
+    ("mobidb", "protein.disorder"),
+    ("gpcrdb", "protein.receptor"),
+    ("sabdab", "immunology.antibody"),
+    ("progenetix", "genomics.oncology"),
+    ("intogen", "genomics.oncology"),
+    ("genomenexus", "genomics.oncology"),
+    ("depmap", "genomics.oncology"),
+    ("openneuro", "neuro.imaging"),
+    ("cryoet", "imaging.cryoet"),
+    ("hubmap", "bio.atlas"),
+    ("cellatlas", "bio.atlas"),
+    ("atlasapprox", "bio.atlas"),
+    ("biosamples", "bio.samples"),
+    ("bioregistry", "bio.identifiers"),
+    ("goapi", "bio.ontology"),
+    ("quickgo", "bio.ontology"),
+    ("ols_", "bio.ontology"),
+    ("nci_", "bio.ontology"),
+    ("diseaseontology", "bio.ontology"),
+    ("oxo_", "bio.ontology"),
+    ("mesh_", "bio.ontology"),
+    ("itis_", "ecology.taxonomy"),
+    ("eol_", "ecology.biodiversity"),
+    ("inaturalist", "ecology.biodiversity"),
+    ("opentree", "ecology.taxonomy"),
+    ("rgd_", "genomics.model_organism"),
+    ("sgd_", "genomics.model_organism"),
+    ("rxclass", "drug.nomenclature"),
+    ("pgs_", "genomics.genetics"),
+    ("finngen", "genomics.genetics"),
+    ("gsrs", "drug.nomenclature"),
+    ("rhea", "chemistry.reactions"),
+    ("gnps", "metabolomics.spectra"),
+    ("metabolomics", "metabolomics.studies"),
+    ("pharos", "drug.targets"),
+    ("chipatlas", "genomics.epigenetics"),
+    ("encode", "genomics.epigenetics"),
+    ("ucsc", "genomics.sequence"),
+    ("gprofiler", "bio.enrichment"),
+    ("enrichr", "bio.enrichment"),
+    ("mydisease", "clinical.disease"),
+    ("fourdn", "genomics.epigenetics"),
+    ("synbiohub", "bio.synthetic"),
+    ("ncbi_variation", "genomics.variant"),
+    ("ncbi_datasets", "genomics.gene"),
+    ("ncbi_sra", "genomics.sequence"),
+    ("mgnify", "microbiome.metagenomics"),
 )
 
 DEFAULT_PROJECTION: dict[str, Any] = {
@@ -684,6 +969,11 @@ def _check_requires_auth(config: dict[str, Any], fields: dict[str, Any]) -> str 
 
 def _truncate_description(desc: str, max_chars: int = MAX_DESCRIPTION_CHARS) -> str:
     clean = " ".join(desc.split())
+    # Strip trailing "Example:"/"Examples:" demo snippets and inline "(e.g., ...)"
+    # single-entity examples that add noise to BM25/FTS5 semantic tool discovery.
+    clean = re.sub(r"\s+Examples?:\s+.*$", "", clean, flags=re.IGNORECASE)
+    clean = re.sub(r"\s*\(\s*e\.g\.[^)]{0,120}\)", "", clean, flags=re.IGNORECASE)
+    clean = " ".join(clean.split())
     if len(clean) <= max_chars:
         return clean
     clipped = clean[: max_chars - 3]
@@ -714,11 +1004,709 @@ def _split_embedded_query(raw_url: str) -> tuple[str, dict[str, str], dict[str, 
     return clean_url, static_q, dyn_q
 
 
+def _is_safe_extracted_api_url(url: str) -> bool:
+    """Reject doc pages, HTML pages, MCP URLs, and non-HTTPS URLs from AST extraction."""
+    if not isinstance(url, str) or not url.startswith("https://"):
+        return False
+    low = url.lower()
+    if any(marker in low for marker in NON_API_URL_SUBSTRINGS):
+        return False
+    path = urlsplit(url).path.lower()
+    if any(path.endswith(suffix) for suffix in NON_API_PATH_SUFFIXES):
+        return False
+    return not (
+        path.endswith(".php")
+        and not any(
+            ok in path for ok in ("search_download.php", "getdata.php", "mw_rest.php", "api")
+        )
+    )
+
+
+def _resolve_ast_str(node: ast.AST, env: dict[str, str]) -> str | None:
+    """Statically resolve a Python AST expression into a URL template string."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    if isinstance(node, ast.Name):
+        val = env.get(node.id)
+        return val if isinstance(val, str) else None
+    if (
+        isinstance(node, ast.Attribute)
+        and isinstance(node.value, ast.Name)
+        and node.value.id == "self"
+    ):
+        val = env.get(f"self.{node.attr}")
+        return val if isinstance(val, str) else None
+    if isinstance(node, ast.JoinedStr):
+        parts: list[str] = []
+        for item in node.values:
+            if isinstance(item, ast.Constant) and isinstance(item.value, str):
+                parts.append(item.value)
+            elif isinstance(item, ast.FormattedValue):
+                resolved = _resolve_ast_str(item.value, env)
+                if resolved is not None:
+                    parts.append(resolved)
+                elif isinstance(item.value, ast.Name) and PARAM_NAME_RE.match(item.value.id):
+                    parts.append("{" + item.value.id + "}")
+                elif isinstance(item.value, ast.Call):
+                    fn = item.value.func
+                    if isinstance(fn, ast.Name) and fn.id in ("quote", "str") and item.value.args:
+                        a0 = item.value.args[0]
+                        sv = _resolve_ast_str(a0, env)
+                        if sv is not None:
+                            parts.append(sv)
+                        elif isinstance(a0, ast.Name) and PARAM_NAME_RE.match(a0.id):
+                            parts.append("{" + a0.id + "}")
+                        else:
+                            return None
+                    elif (
+                        isinstance(fn, ast.Attribute)
+                        and fn.attr in ("upper", "lower", "strip", "lstrip", "rstrip")
+                    ):
+                        sv = _resolve_ast_str(fn.value, env)
+                        if sv is not None and "{" not in sv:
+                            parts.append(sv)
+                        elif isinstance(fn.value, ast.Name) and PARAM_NAME_RE.match(fn.value.id):
+                            parts.append("{" + fn.value.id + "}")
+                        else:
+                            return None
+                    else:
+                        return None
+                else:
+                    return None
+            else:
+                return None
+        return "".join(parts)
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+        left = _resolve_ast_str(node.left, env)
+        right = _resolve_ast_str(node.right, env)
+        if left is not None and right is not None:
+            return left + right
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+        attr = node.func.attr
+        if attr in ("rstrip", "lstrip", "strip"):
+            inner = _resolve_ast_str(node.func.value, env)
+            if inner is not None and "{" not in inner:
+                arg = (
+                    node.args[0].value
+                    if node.args
+                    and isinstance(node.args[0], ast.Constant)
+                    and isinstance(node.args[0].value, str)
+                    else None
+                )
+                return getattr(inner, attr)(arg) if arg is not None else getattr(inner, attr)()
+        if attr == "format":
+            tpl = _resolve_ast_str(node.func.value, env)
+            if tpl is not None and "{" in tpl:
+                pos_vals: list[str] = []
+                for arg in node.args:
+                    rv = _resolve_ast_str(arg, env)
+                    if rv is not None:
+                        pos_vals.append(rv)
+                    elif isinstance(arg, ast.Name) and PARAM_NAME_RE.match(arg.id):
+                        pos_vals.append("{" + arg.id + "}")
+                    else:
+                        return None
+                kw_vals: dict[str, str] = {}
+                for kw in node.keywords:
+                    if not kw.arg:
+                        return None
+                    rv = _resolve_ast_str(kw.value, env)
+                    if rv is not None:
+                        kw_vals[kw.arg] = rv
+                    elif isinstance(kw.value, ast.Name) and PARAM_NAME_RE.match(kw.value.id):
+                        kw_vals[kw.arg] = "{" + kw.value.id + "}"
+                    else:
+                        return None
+                try:
+                    return tpl.format(*pos_vals, **kw_vals)
+                except (IndexError, KeyError, ValueError):
+                    return None
+    return None
+
+
+def _extract_var_to_arg(nodes: list[ast.AST]) -> dict[str, str]:
+    mapping: dict[str, str] = {}
+    for stmt in nodes:
+        for sub in ast.walk(stmt):
+            if not isinstance(sub, ast.Assign):
+                continue
+            val = sub.value
+            arg_key: str | None = None
+            # Handle (arguments.get("x") or "").strip()
+            if (
+                isinstance(val, ast.Call)
+                and isinstance(val.func, ast.Attribute)
+                and val.func.attr in ("strip", "upper", "lower")
+            ):
+                val = val.func.value
+            if isinstance(val, ast.BoolOp) and isinstance(val.op, ast.Or) and val.values:
+                val = val.values[0]
+            if (
+                isinstance(val, ast.Call)
+                and isinstance(val.func, ast.Attribute)
+                and val.func.attr == "get"
+                and isinstance(val.func.value, ast.Name)
+                and val.func.value.id in ("arguments", "args", "params")
+                and val.args
+                and isinstance(val.args[0], ast.Constant)
+                and isinstance(val.args[0].value, str)
+            ):
+                arg_key = val.args[0].value
+            elif (
+                isinstance(val, ast.Subscript)
+                and isinstance(val.value, ast.Name)
+                and val.value.id in ("arguments", "args", "params")
+                and isinstance(val.slice, ast.Constant)
+                and isinstance(val.slice.value, str)
+            ):
+                arg_key = val.slice.value
+            if arg_key:
+                for target in sub.targets:
+                    if isinstance(target, ast.Name):
+                        mapping[target.id] = arg_key
+    return mapping
+
+
+def _extract_params_dict(
+    dict_node: ast.Dict, vmap: dict[str, str], local_env: dict[str, str]
+) -> tuple[dict[str, str], dict[str, str]]:
+    """Extract dynamic query_params (arg->upstream) and static literal params from an AST Dict."""
+    dyn: dict[str, str] = {}
+    static: dict[str, str] = {}
+    for k, v in zip(dict_node.keys, dict_node.values):
+        if not (isinstance(k, ast.Constant) and isinstance(k.value, str) and k.value.strip()):
+            continue
+        up_key = k.value.strip()
+        if isinstance(v, ast.Constant) and v.value is not None:
+            if isinstance(v.value, bool):
+                static[up_key] = str(v.value).lower()
+            elif isinstance(v.value, (str, int, float)):
+                static[up_key] = str(v.value)
+        elif isinstance(v, ast.Name):
+            if v.id in local_env and "{" not in local_env[v.id]:
+                static[up_key] = local_env[v.id]
+            else:
+                dyn[vmap.get(v.id, v.id)] = up_key
+        elif (
+            isinstance(v, ast.Call)
+            and isinstance(v.func, ast.Attribute)
+            and v.func.attr == "get"
+            and isinstance(v.func.value, ast.Name)
+            and v.func.value.id in ("arguments", "args", "params")
+            and v.args
+            and isinstance(v.args[0], ast.Constant)
+            and isinstance(v.args[0].value, str)
+        ):
+            dyn[v.args[0].value] = up_key
+    return dyn, static
+
+
+def _extract_http_specs(
+    stmts: list[ast.stmt],
+    base_env: dict[str, str],
+    base_vmap: dict[str, str],
+    *,
+    is_branch: bool = False,
+) -> list[dict[str, Any]]:
+    local_env = dict(base_env)
+    vmap = dict(base_vmap)
+    vmap.update(_extract_var_to_arg(list(stmts)))
+
+    for s in stmts:
+        if isinstance(s, ast.Assign):
+            sv = _resolve_ast_str(s.value, local_env)
+            if sv is not None:
+                for t in s.targets:
+                    if isinstance(t, ast.Name):
+                        local_env[t.id] = sv
+        elif isinstance(s, ast.AnnAssign) and s.value is not None:
+            sv = _resolve_ast_str(s.value, local_env)
+            if sv is not None and isinstance(s.target, ast.Name):
+                local_env[s.target.id] = sv
+
+    if is_branch:
+        for s in stmts:
+            for sub in ast.walk(s):
+                if isinstance(sub, ast.Assign):
+                    sv = _resolve_ast_str(sub.value, local_env)
+                    if sv is not None and sv.startswith(("https://", "/")):
+                        for t in sub.targets:
+                            if isinstance(t, ast.Name):
+                                local_env[t.id] = sv
+
+    # Collect named params={...} dict assignments inside this block.
+    named_dyn: dict[str, str] = {}
+    named_static: dict[str, str] = {}
+    for s in stmts:
+        for sub in ast.walk(s):
+            if (
+                isinstance(sub, ast.Assign)
+                and isinstance(sub.value, ast.Dict)
+                and any(isinstance(t, ast.Name) and "param" in t.id.lower() for t in sub.targets)
+            ):
+                    d, st = _extract_params_dict(sub.value, vmap, local_env)
+                    named_dyn.update(d)
+                    named_static.update(st)
+
+    specs: list[dict[str, Any]] = []
+    for s in stmts:
+        for node in ast.walk(s):
+            if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)):
+                continue
+            attr = node.func.attr.lower()
+            method: str | None = None
+            raw_url: str | None = None
+            if attr in ("get", "post") and isinstance(node.func.value, (ast.Name, ast.Attribute)):
+                obj_name = (
+                    node.func.value.id
+                    if isinstance(node.func.value, ast.Name)
+                    else node.func.value.attr
+                )
+                if (
+                    any(k in obj_name.lower() for k in ("request", "session", "client", "httpx"))
+                    and node.args
+                ):
+                        raw_url = _resolve_ast_str(node.args[0], local_env)
+                        method = attr.upper()
+            elif attr in (
+                "_get",
+                "_post",
+                "_request",
+                "_make_request",
+                "_fetch",
+                "_fetch_json",
+                "_http_get",
+                "_api_get",
+                "_get_json",
+                "_post_json",
+                "_do_get",
+                "_do_post",
+            ):
+                if node.args:
+                    raw_url = _resolve_ast_str(node.args[0], local_env)
+                    method = "POST" if "post" in attr else "GET"
+
+            if not raw_url or not method:
+                continue
+            if not (_is_safe_extracted_api_url(raw_url) or raw_url.startswith("/")):
+                continue
+
+            q_dyn = dict(named_dyn)
+            q_static = dict(named_static)
+            for kw in node.keywords:
+                if kw.arg == "params" and isinstance(kw.value, ast.Dict):
+                    d, st = _extract_params_dict(kw.value, vmap, local_env)
+                    q_dyn.update(d)
+                    q_static.update(st)
+
+            specs.append(
+                {
+                    "method": method,
+                    "url": raw_url,
+                    "query_params": q_dyn,
+                    "static_query_params": q_static,
+                    "var_to_arg": dict(vmap),
+                    "has_explicit_params": bool(q_dyn or q_static),
+                }
+            )
+
+    # Infer plain-text response format from Python AST (response.text without .json()).
+    uses_text = bool(
+        re.search(r"\b(?:resp|response|r)\s*\.\s*text\b", ast.unparse(ast.Module(body=stmts, type_ignores=[])))
+        and not re.search(r"\b(?:resp|response|r)\s*\.\s*json\s*\(", ast.unparse(ast.Module(body=stmts, type_ignores=[])))
+    ) if stmts else False
+
+    if not specs and is_branch:
+        for k, v in local_env.items():
+            if k not in base_env and ("url" in k.lower() or "endpoint" in k.lower() or k.lower() == "path"):
+                if _is_safe_extracted_api_url(v):
+                    specs.append(
+                        {
+                            "method": "GET",
+                            "url": v,
+                            "query_params": dict(named_dyn),
+                            "static_query_params": dict(named_static),
+                            "var_to_arg": dict(vmap),
+                            "has_explicit_params": bool(named_dyn or named_static),
+                            "response_format": "text" if uses_text else "json",
+                        }
+                    )
+                elif (
+                    k.lower() in ("path", "subpath", "endpoint", "route")
+                    and v
+                    and not v.startswith("{")
+                    and "{" not in v
+                    and re.fullmatch(r"[A-Za-z0-9._/-]+", v)
+                ):
+                    specs.append(
+                        {
+                            "method": "GET",
+                            "url": "/" + v.lstrip("/"),
+                            "query_params": dict(named_dyn),
+                            "static_query_params": dict(named_static),
+                            "var_to_arg": dict(vmap),
+                            "has_explicit_params": bool(named_dyn or named_static),
+                            "response_format": "text" if uses_text else "json",
+                        }
+                    )
+    for sp in specs:
+        sp.setdefault("response_format", "text" if uses_text else "json")
+    return specs
+
+
+def _module_is_unsafe_or_auth_gated(src: str) -> bool:
+    if PYTHON_FORBIDDEN_IMPORTS_RE.search(src):
+        return True
+    if PYTHON_HARDCODED_KEY_RE.search(src):
+        return True
+    has_optional = bool(PYTHON_OPTIONAL_KEY_RE.search(src))
+    if PYTHON_AUTH_ENV_RE.search(src) and not has_optional:
+        return True
+    return bool(PYTHON_REQUIRED_AUTH_HEADER_RE.search(src) and not has_optional)
+
+
+class ToolUniversePythonExtractor:
+    """Static AST extractor for ToolUniverse Python REST/GraphQL tool classes.
+
+    Never imports or executes ToolUniverse Python modules; parses AST only.
+    """
+
+    def __init__(self, pkg_dir: Path) -> None:
+        self.pkg_dir = pkg_dir
+        self._registry_ci: dict[str, tuple[str, str]] = {}
+        self._class_cache: dict[tuple[str, str], dict[str, Any] | None] = {}
+        lazy_reg = pkg_dir / "_lazy_registry_static.py"
+        if lazy_reg.is_file():
+            try:
+                tree = ast.parse(lazy_reg.read_text(encoding="utf-8", errors="replace"))
+                for node in tree.body:
+                    if isinstance(node, ast.Assign):
+                        for t in node.targets:
+                            if isinstance(t, ast.Name) and t.id == "STATIC_LAZY_REGISTRY":
+                                raw_reg = ast.literal_eval(node.value)
+                                if isinstance(raw_reg, dict):
+                                    for k, v in raw_reg.items():
+                                        if isinstance(k, str) and isinstance(v, str):
+                                            self._registry_ci[k.lower()] = (k, v)
+            except (OSError, SyntaxError, ValueError):
+                pass
+
+    def get_class_info(self, tool_type: str) -> dict[str, Any] | None:
+        entry = self._registry_ci.get(tool_type.lower())
+        if not entry:
+            return None
+        cls_name, mod_name = entry
+        cache_key = (cls_name, mod_name)
+        if cache_key in self._class_cache:
+            return self._class_cache[cache_key]
+        mod_path = self.pkg_dir / (mod_name.replace(".", "/") + ".py")
+        info = self._parse_class_module(mod_path, cls_name) if mod_path.is_file() else None
+        self._class_cache[cache_key] = info
+        return info
+
+    def _parse_class_module(self, mod_path: Path, cls_name: str) -> dict[str, Any] | None:
+        try:
+            src = mod_path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            return None
+        if _module_is_unsafe_or_auth_gated(src):
+            return None
+        try:
+            mod_tree = ast.parse(src)
+        except SyntaxError:
+            return None
+
+        env: dict[str, str] = {}
+        dict_consts: dict[str, dict[str, str]] = {}
+        for node in mod_tree.body:
+            if isinstance(node, ast.Assign):
+                val = _resolve_ast_str(node.value, env)
+                if val is not None:
+                    for t in node.targets:
+                        if isinstance(t, ast.Name):
+                            env[t.id] = val
+                elif isinstance(node.value, ast.Dict):
+                    parsed: dict[str, str] = {}
+                    for k, v in zip(node.value.keys, node.value.values):
+                        if isinstance(k, ast.Constant) and isinstance(k.value, str):
+                            sv = _resolve_ast_str(v, env)
+                            if sv is not None:
+                                parsed[k.value] = sv
+                    if parsed:
+                        for t in node.targets:
+                            if isinstance(t, ast.Name):
+                                dict_consts[t.id] = parsed
+
+        cls_node = None
+        for node in mod_tree.body:
+            if isinstance(node, ast.ClassDef) and node.name == cls_name:
+                cls_node = node
+                break
+        if cls_node is None:
+            # Handle case-insensitive class name match (e.g. OpenTarget -> OpentargetTool)
+            for node in mod_tree.body:
+                if isinstance(node, ast.ClassDef) and cls_name.lower() in node.name.lower():
+                    cls_node = node
+                    break
+        if cls_node is None:
+            return None
+
+        methods: dict[str, ast.FunctionDef] = {}
+        for item in cls_node.body:
+            if isinstance(item, ast.Assign):
+                val = _resolve_ast_str(item.value, env)
+                if val is not None:
+                    for t in item.targets:
+                        if isinstance(t, ast.Name):
+                            env[t.id] = val
+                            env[f"self.{t.id}"] = val
+                elif isinstance(item.value, ast.Dict):
+                    parsed = {}
+                    for k, v in zip(item.value.keys, item.value.values):
+                        if isinstance(k, ast.Constant) and isinstance(k.value, str):
+                            sv = _resolve_ast_str(v, env)
+                            if sv is not None:
+                                parsed[k.value] = sv
+                    if parsed:
+                        for t in item.targets:
+                            if isinstance(t, ast.Name):
+                                dict_consts[t.id] = parsed
+                                dict_consts[f"self.{t.id}"] = parsed
+            elif isinstance(item, ast.FunctionDef):
+                methods[item.name] = item
+
+        if "__init__" in methods:
+            for stmt in ast.walk(methods["__init__"]):
+                if isinstance(stmt, ast.Assign):
+                    val = _resolve_ast_str(stmt.value, env)
+                    if val is not None:
+                        for t in stmt.targets:
+                            if (
+                                isinstance(t, ast.Attribute)
+                                and isinstance(t.value, ast.Name)
+                                and t.value.id == "self"
+                            ):
+                                env[f"self.{t.attr}"] = val
+                            elif isinstance(t, ast.Name):
+                                env[t.id] = val
+
+        base_url: str | None = None
+        for k, v in env.items():
+            if (
+                _is_safe_extracted_api_url(v)
+                and "{" not in v
+                and "graphql" not in v.lower()
+                and any(
+                    m in k.lower()
+                    for m in ("base_url", "api_base", "rest_base", "api_url", "endpoint_url", "base")
+                )
+            ):
+                    base_url = v.rstrip("/")
+                    break
+        if not base_url:
+            for v in env.values():
+                if _is_safe_extracted_api_url(v) and "{" not in v and "graphql" not in v.lower():
+                    base_url = v.rstrip("/")
+                    break
+
+        gql_url: str | None = None
+        for v in env.values():
+            if _is_safe_extracted_api_url(v) and "graphql" in v.lower():
+                gql_url = v
+                break
+
+        def _normalize_url(raw_u: str) -> str | None:
+            if raw_u.startswith("/") and base_url:
+                raw_u = base_url + raw_u
+            if not _is_safe_extracted_api_url(raw_u):
+                return None
+            return raw_u
+
+        def _resolve_method(
+            mname: str,
+            const_args: list[str | None] | None = None,
+            _depth: int = 0,
+        ) -> list[dict[str, Any]]:
+            if _depth > 2:
+                return []
+            fn = methods.get(mname)
+            if fn is None:
+                return []
+            menv = dict(env)
+            if const_args:
+                pos_params = [a.arg for a in fn.args.args if a.arg != "self"]
+                for pname, pval in zip(pos_params, const_args):
+                    if isinstance(pval, str):
+                        menv[pname] = pval
+            direct = _extract_http_specs(fn.body, menv, _extract_var_to_arg(fn.body))
+            if direct:
+                return direct
+            # 2-hop fallback: follow self._helper(...) inside this method.
+            for sub in ast.walk(ast.Module(body=fn.body, type_ignores=[])):
+                if (
+                    isinstance(sub, ast.Call)
+                    and isinstance(sub.func, ast.Attribute)
+                    and isinstance(sub.func.value, ast.Name)
+                    and sub.func.value.id == "self"
+                    and sub.func.attr != mname
+                    and sub.func.attr in methods
+                ):
+                    sub_args = [_resolve_ast_str(a, menv) for a in sub.args]
+                    nested = _resolve_method(sub.func.attr, sub_args, _depth + 1)
+                    if nested:
+                        return nested
+            return []
+
+        dispatch: dict[str, dict[str, Any]] = {}
+        for disp_fn in ("run", "execute", "_dispatch", "_query", "_execute", "_run_operation", "_fetch"):
+            fn = methods.get(disp_fn)
+            if fn is None:
+                continue
+            fn_vmap = _extract_var_to_arg(fn.body)
+            fn_env = dict(env)
+            for node in ast.walk(fn):
+                if isinstance(node, ast.If):
+                    test = node.test
+                    ops: list[str] = []
+                    if (
+                        isinstance(test, ast.Compare)
+                        and len(test.ops) == 1
+                        and isinstance(test.ops[0], ast.Eq)
+                        and isinstance(test.comparators[0], ast.Constant)
+                        and isinstance(test.comparators[0].value, str)
+                    ):
+                        ops.append(test.comparators[0].value)
+                    elif (
+                        isinstance(test, ast.Compare)
+                        and len(test.ops) == 1
+                        and isinstance(test.ops[0], ast.In)
+                        and isinstance(test.comparators[0], (ast.Tuple, ast.List, ast.Set))
+                    ):
+                        for elt in test.comparators[0].elts:
+                            if isinstance(elt, ast.Constant) and isinstance(elt.value, str):
+                                ops.append(elt.value)
+                    if not ops:
+                        continue
+                    bspecs = _extract_http_specs(node.body, fn_env, fn_vmap, is_branch=True)
+                    if not bspecs:
+                        for sub in ast.walk(ast.Module(body=node.body, type_ignores=[])):
+                            if (
+                                isinstance(sub, ast.Call)
+                                and isinstance(sub.func, ast.Attribute)
+                                and isinstance(sub.func.value, ast.Name)
+                                and sub.func.value.id == "self"
+                            ):
+                                const_args = [_resolve_ast_str(a, fn_env) for a in sub.args]
+                                mspecs = _resolve_method(sub.func.attr, const_args)
+                                if mspecs:
+                                    bspecs = mspecs
+                                    break
+                    if bspecs:
+                        spec = dict(bspecs[0])
+                        norm_u = _normalize_url(spec["url"])
+                        if norm_u:
+                            spec["url"] = norm_u
+                            for op in ops:
+                                dispatch.setdefault(op, spec)
+                elif isinstance(node, ast.Dict):
+                    for k, v in zip(node.keys, node.values):
+                        if not (isinstance(k, ast.Constant) and isinstance(k.value, str)):
+                            continue
+                        if (
+                            isinstance(v, ast.Attribute)
+                            and isinstance(v.value, ast.Name)
+                            and v.value.id == "self"
+                        ):
+                            mspecs = _resolve_method(v.attr)
+                            if mspecs:
+                                spec = dict(mspecs[0])
+                                norm_u = _normalize_url(spec["url"])
+                                if norm_u:
+                                    spec["url"] = norm_u
+                                    dispatch.setdefault(k.value, spec)
+
+        for d in dict_consts.values():
+            for k, v in d.items():
+                norm_u = _normalize_url(v)
+                if norm_u and ("/" in v or v.startswith("https://")):
+                    dispatch.setdefault(
+                        k,
+                        {
+                            "method": "GET",
+                            "url": norm_u,
+                            "query_params": {},
+                            "static_query_params": {},
+                            "var_to_arg": {},
+                            "has_explicit_params": False,
+                        },
+                    )
+
+        # Fallback for helper-dispatched classes like `MGnifyExpandedTool`:
+        # match (endpoint_type, query_mode) or single dispatch key against class method names.
+        for mname in methods:
+            if not mname.startswith("_"):
+                continue
+            key_stem = mname.lstrip("_")
+            if key_stem in dispatch:
+                continue
+            mspecs = _resolve_method(mname)
+            if mspecs:
+                spec = dict(mspecs[0])
+                norm_u = _normalize_url(spec["url"])
+                if norm_u:
+                    spec["url"] = norm_u
+                    dispatch.setdefault(key_stem, spec)
+
+        return {
+            "class_name": cls_name,
+            "base_url": base_url,
+            "gql_url": gql_url,
+            "dispatch": dispatch,
+        }
+
+    def resolve_config(
+        self, config: dict[str, Any], fields: dict[str, Any]
+    ) -> dict[str, Any] | None:
+        """Resolve a ToolUniverse JSON config to a verified Python-class REST/GraphQL spec."""
+        tool_type = str(config.get("type") or "")
+        if not tool_type:
+            return None
+        info = self.get_class_info(tool_type)
+        if not info:
+            return None
+        dispatch = info["dispatch"]
+        for key_src in (fields, config):
+            for key_name in ("operation", "endpoint_type", "endpoint", "action"):
+                val = key_src.get(key_name)
+                if isinstance(val, str) and val in dispatch:
+                    return dispatch[val]
+        # Compound dispatch match for (endpoint_type, query_mode), e.g., MGnifyExpandedTool.
+        ep_type = fields.get("endpoint_type")
+        q_mode = fields.get("query_mode")
+        if isinstance(ep_type, str) and isinstance(q_mode, str):
+            cands = (
+                [f"get_{ep_type}", f"{ep_type}_detail", ep_type]
+                if q_mode == "detail"
+                else [f"search_{ep_type}s", f"search_{ep_type}", f"list_{ep_type}s"]
+            )
+            for cand in cands:
+                if cand in dispatch:
+                    return dispatch[cand]
+        return None
+
+
 def _resolve_url_from_fields(
-    fields: dict[str, Any], *, tool_type: str = "", allow_class_base_url: bool = False
+    fields: dict[str, Any],
+    *,
+    config: dict[str, Any] | None = None,
+    tool_type: str = "",
+    allow_class_base_url: bool = False,
+    py_extractor: ToolUniversePythonExtractor | None = None,
 ) -> str:
     raw_url = fields.get("url") or fields.get("url_template")
     endpoint = fields.get("endpoint") or fields.get("path")
+    if endpoint is None and config is not None:
+        endpoint = config.get("endpoint")
     base_url = fields.get("base_url")
     if isinstance(raw_url, str) and raw_url.strip():
         return raw_url.strip()
@@ -728,14 +1716,33 @@ def _resolve_url_from_fields(
             return ep
         if isinstance(base_url, str) and base_url.strip():
             return base_url.strip().rstrip("/") + "/" + ep.lstrip("/")
-        if allow_class_base_url and ep.startswith("/") and tool_type in TOOL_CLASS_BASE_URLS:
-            bu = TOOL_CLASS_BASE_URLS[tool_type]
+        if allow_class_base_url and ep.startswith("/"):
+            bu = TOOL_CLASS_BASE_URLS.get(tool_type)
             if tool_type == "PubChemRESTTool" and fields.get("use_pugview"):
                 bu = "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view"
-            return bu.rstrip("/") + "/" + ep.lstrip("/")
+            if not bu and py_extractor is not None:
+                info = py_extractor.get_class_info(tool_type)
+                if info:
+                    bu = info.get("base_url")
+            if bu:
+                return bu.rstrip("/") + "/" + ep.lstrip("/")
         raise ValueError("relative fields.endpoint requires fields.base_url")
-    if allow_class_base_url and tool_type == "CIViCTool" and isinstance(fields.get("query"), str):
-        return CIVIC_GRAPHQL_URL
+    if allow_class_base_url:
+        gql_schema = fields.get("query_schema") or fields.get("query")
+        if gql_schema is None and config is not None:
+            gql_schema = config.get("query_schema")
+        if isinstance(gql_schema, str) and gql_schema.strip():
+            gql_url = TOOL_CLASS_GRAPHQL_URLS.get(tool_type)
+            if not gql_url and py_extractor is not None:
+                info = py_extractor.get_class_info(tool_type)
+                if info:
+                    gql_url = info.get("gql_url")
+            if gql_url:
+                return gql_url
+        if tool_type == "RCSBTool" and config is not None:
+            rcsb_type = str(config.get("input_type") or "").strip()
+            if rcsb_type in RCSB_REST_INPUT_TYPE_URLS:
+                return RCSB_REST_INPUT_TYPE_URLS[rcsb_type][0]
     raise ValueError("missing fields.url or fields.endpoint")
 
 
@@ -768,9 +1775,19 @@ def _build_graphql_body_template(
     var_map = fields.get("variable_map") or fields.get("param_map") or {}
     if not isinstance(var_map, dict):
         var_map = {}
-    defaults = fields.get("default_variables") or fields.get("variable_defaults") or {}
-    if not isinstance(defaults, dict):
-        defaults = {}
+    # Handle DiseaseTargetScoreTool defaults verbatim from graphql_tool.py lines 754-785.
+    defaults = dict(
+        fields.get("default_variables") or fields.get("variable_defaults") or {}
+    )
+    if (
+        "associatedTargets(page: { index: $index, size: $size })" in query
+        and "efoId" in schema_props
+        and "pageSize" in schema_props
+    ):
+        defaults.setdefault("index", 0)
+        defaults.setdefault("size", 25)
+        if "size" not in var_map and "pageSize" not in var_map:
+            var_map = {**var_map, "pageSize": "size"}
 
     # Parse variable declarations from the GraphQL query header.
     header_match = re.search(r"\(([^)]*)\)", query)
@@ -831,12 +1848,33 @@ def _normalize_projection(raw: Any) -> dict[str, Any]:
     return base
 
 
+def _map_placeholder_to_schema(
+    placeholder: str,
+    schema_props: set[str],
+    var_to_arg: dict[str, str],
+) -> str | None:
+    if placeholder in schema_props:
+        return placeholder
+    mapped = var_to_arg.get(placeholder)
+    if mapped and mapped in schema_props:
+        return mapped
+    lower_matches = [p for p in schema_props if p.lower() == placeholder.lower()]
+    if len(lower_matches) == 1:
+        return lower_matches[0]
+    snake = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", placeholder).lower()
+    snake_matches = [p for p in schema_props if p.lower() == snake]
+    if len(snake_matches) == 1:
+        return snake_matches[0]
+    return None
+
+
 def compile_tool_config(
     config: dict[str, Any],
     *,
     default_rps: float = 3.0,
     allow_embedded_query: bool = False,
     allow_class_base_url: bool = False,
+    py_extractor: ToolUniversePythonExtractor | None = None,
 ) -> dict[str, Any]:
     """Compile a single ToolUniverse declarative REST tool_config into TOORUS pack format."""
     if not isinstance(config, dict):
@@ -868,9 +1906,22 @@ def compile_tool_config(
         raise ValueError(f"{tool_id}: missing description")
 
     tool_type = str(config.get("type") or "")
-    raw_resolved_url = _resolve_url_from_fields(
-        fields, tool_type=tool_type, allow_class_base_url=allow_class_base_url
-    )
+    py_spec: dict[str, Any] | None = None
+    try:
+        raw_resolved_url = _resolve_url_from_fields(
+            fields,
+            config=config,
+            tool_type=tool_type,
+            allow_class_base_url=allow_class_base_url,
+            py_extractor=py_extractor,
+        )
+    except ValueError:
+        if allow_class_base_url and py_extractor is not None:
+            py_spec = py_extractor.resolve_config(config, fields)
+        if py_spec is None:
+            raise
+        raw_resolved_url = py_spec["url"]
+
     split_static_q: dict[str, str] = {}
     split_dyn_q: dict[str, str] = {}
     if allow_embedded_query and "?" in raw_resolved_url:
@@ -878,14 +1929,32 @@ def compile_tool_config(
             raw_resolved_url
         )
 
+    if py_spec is not None and not _is_safe_extracted_api_url(raw_resolved_url):
+        raise ValueError(f"{tool_id}: rejected non-API extracted URL: {raw_resolved_url}")
+
     url = validate_https_url(raw_resolved_url)
     host = (urlsplit(url).hostname or "").lower().rstrip(".")
 
-    method = str(fields.get("method") or fields.get("http_method") or "GET").upper()
+    default_method = py_spec["method"] if py_spec is not None else "GET"
+    method = str(
+        fields.get("method")
+        or fields.get("http_method")
+        or config.get("method")
+        or default_method
+    ).upper()
     if method not in ALLOWED_METHODS:
         raise ValueError(f"{tool_id}: unsupported HTTP method {method!r}")
 
     response_format = _infer_response_format(fields)
+    if "return_format" not in fields and "response_format" not in fields:
+        path_low = urlsplit(url).path.lower()
+        if (
+            (py_spec is not None and py_spec.get("response_format") == "text")
+            or (host == "rest.kegg.jp" and not path_low.endswith("/json"))
+            or (host == "rfam.org" and path_low.endswith(("/id", "/acc", "/desc")))
+            or path_low.endswith((".fasta", ".tsv", ".csv", ".txt", ".xml", ".embl", ".rdf"))
+        ):
+            response_format = "text"
 
     raw_params = (
         config.get("parameter")
@@ -903,8 +1972,14 @@ def compile_tool_config(
         if isinstance(fields.get("json_body_template"), dict)
         else None
     )
-    gql_query = fields.get("query_schema") or (
-        fields.get("query") if tool_type == "CIViCTool" else None
+    gql_query = (
+        fields.get("query_schema")
+        or config.get("query_schema")
+        or (
+            fields.get("query")
+            if tool_type in TOOL_CLASS_GRAPHQL_URLS
+            else None
+        )
     )
     if json_body_template is None and isinstance(gql_query, str) and gql_query.strip():
         json_body_template, method = _build_graphql_body_template(
@@ -917,6 +1992,25 @@ def compile_tool_config(
     explicit_path_params = _normalize_param_map(fields.get("path_params"))
     if explicit_path_params:
         path_params = explicit_path_params
+    elif tool_type == "RCSBTool" and url_placeholders == ["id"]:
+        rcsb_search = fields.get("search_fields")
+        rcsb_param = next(iter(rcsb_search.keys()), None) if isinstance(rcsb_search, dict) else None
+        if rcsb_param and rcsb_param in schema_props:
+            path_params = {rcsb_param: "id"}
+        elif "pdb_id" in schema_props:
+            path_params = {"pdb_id": "id"}
+        else:
+            raise ValueError(f"{tool_id}: RCSBTool id param not in schema")
+    elif py_spec is not None and url_placeholders:
+        path_params = {}
+        vmap = py_spec.get("var_to_arg") or {}
+        for ph in url_placeholders:
+            matched = _map_placeholder_to_schema(ph, schema_props, vmap)
+            if not matched:
+                raise ValueError(
+                    f"{tool_id}: URL placeholder {{{ph}}} cannot be matched to schema properties {sorted(schema_props)}"
+                )
+            path_params[matched] = ph
     else:
         path_params = {name: name for name in url_placeholders}
 
@@ -940,6 +2034,9 @@ def compile_tool_config(
     )
 
     static_query_params: dict[str, str] = dict(split_static_q)
+    if py_spec is not None:
+        for k, v in (py_spec.get("static_query_params") or {}).items():
+            static_query_params.setdefault(k, v)
     for src_key in ("params", "default_params", "static_query_params"):
         raw_sq = fields.get(src_key)
         if isinstance(raw_sq, dict):
@@ -954,8 +2051,16 @@ def compile_tool_config(
             if k in schema_props and k not in path_params:
                 query_params.setdefault(k, upstream)
 
+    if py_spec is not None and not query_params and method == "GET":
+        for arg_name, up_key in (py_spec.get("query_params") or {}).items():
+            if arg_name in schema_props and arg_name not in path_params:
+                query_params[arg_name] = up_key
+
     if not query_params and not body_params and json_body_template is None:
-        remaining = sorted(schema_props - set(path_params))
+        excluded = set(path_params)
+        if py_spec is not None:
+            excluded |= DISPATCH_SELECTOR_KEYS
+        remaining = sorted(schema_props - excluded)
         if method == "GET":
             query_params = {k: param_remap.get(k, k) for k in remaining}
         else:
@@ -997,8 +2102,11 @@ def compile_tool_config(
         k.lower() == "content-type" for k in headers
     ):
         headers["Content-Type"] = "application/json"
+    if host == "omnipathdb.org":
+        static_query_params.setdefault("format", "json")
+
     if not any(k.lower() == "accept" for k in headers):
-        headers["Accept"] = "application/json" if response_format == "json" else "text/plain"
+        headers["Accept"] = "application/json" if response_format == "json" else "*/*"
 
     compiled: dict[str, Any] = {
         "id": tool_id,
@@ -1044,10 +2152,20 @@ def compile_directory(
     preserve_pack: dict[str, Any] | None = None,
     allow_embedded_query: bool = True,
     allow_class_base_url: bool = True,
+    allow_python_classes: bool = True,
+    tooluniverse_pkg: Path | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, str]]]:
     """Compile every eligible declarative REST tool config under input_dir."""
     if not input_dir.is_dir():
         raise FileNotFoundError(f"Input directory does not exist: {input_dir}")
+
+    py_extractor: ToolUniversePythonExtractor | None = None
+    if allow_python_classes:
+        pkg_dir = tooluniverse_pkg
+        if pkg_dir is None and (input_dir.parent / "_lazy_registry_static.py").is_file():
+            pkg_dir = input_dir.parent
+        if pkg_dir is not None and pkg_dir.is_dir():
+            py_extractor = ToolUniversePythonExtractor(pkg_dir)
 
     compiled_by_id: dict[str, dict[str, Any]] = {}
     preserved_source_names: set[str] = set()
@@ -1089,6 +2207,7 @@ def compile_directory(
                     default_rps=default_rps,
                     allow_embedded_query=allow_embedded_query,
                     allow_class_base_url=allow_class_base_url,
+                    py_extractor=py_extractor,
                 )
             except (ValueError, TypeError, SchemaError) as exc:
                 rejected.append(
@@ -1285,6 +2404,11 @@ def main(argv: list[str] | None = None) -> int:
         default=3.0,
         help="Fallback per-provider rate limit in requests/second (default: 3.0).",
     )
+    parser.add_argument(
+        "--tooluniverse-pkg",
+        type=Path,
+        help="Optional path to ToolUniverse Python package root for AST-based REST/GraphQL class extraction.",
+    )
     args = parser.parse_args(argv)
 
     if args.validate is not None:
@@ -1315,6 +2439,7 @@ def main(argv: list[str] | None = None) -> int:
         args.input_dir,
         default_rps=args.default_rps,
         preserve_pack=preserve_pack,
+        tooluniverse_pkg=args.tooluniverse_pkg,
     )
     validation_errors = validate_pack(pack)
     if validation_errors:
