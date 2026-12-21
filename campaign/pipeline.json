@@ -54,21 +54,21 @@
       "detail": "Every real relabeling is covered for the fixed square-root cost on levels 0, 9 and 25. The registered convex-power conjecture concerns q greater than one."
     }
   ],
-  "updated_at": "2026-12-20T23:51:24+00:00",
+  "updated_at": "2026-12-21T00:03:55+00:00",
   "counts": {
-    "leads": 17,
+    "leads": 21,
     "problems": 9,
-    "attempts": 219328523390,
+    "attempts": 219328526375,
     "candidates": 0,
     "partial_results": 8,
     "solutions": 1,
     "exclusions": 3
   },
   "evaluations": {
-    "werner": 10324348,
-    "coherent-cats": 252928,
-    "coherent-bands": 83452,
-    "three-level": 168056,
+    "werner": 10326570,
+    "coherent-cats": 253056,
+    "coherent-bands": 83483,
+    "three-level": 168120,
     "agent-witnesses": 1,
     "bmv-three-level": 192,
     "transport-polygons": 1088,
@@ -77,7 +77,7 @@
     "golay-repairs": 269543351,
     "golay-splices": 14890120410,
     "golay-splice-tails": 204138062744,
-    "schmidt-seven-pairs": 1455840
+    "schmidt-seven-pairs": 1456380
   },
   "attempts_definition": "Recorded search evaluations across the listed arms. Repeated states may occur.",
   "problems": [
@@ -211,6 +211,38 @@
     }
   ],
   "leads": [
+    {
+      "id": "arxiv-2612.28873v1",
+      "title": "Density-enhanced entanglement protection in the strongly anharmonic continuously monitored Bose-Hubbard model",
+      "status": "unreviewed_lead",
+      "url": "https://arxiv.org/abs/2612.28873v1",
+      "detail": "Although high excitation densities and environmental coupling conventionally induce classicality, whether macroscopic fillings in monitored bosonic lattices accelerate decoherence or shield quantum correlations remains open.",
+      "receipt": "https://github.com/shunyaekam/oo-research/blob/research/campaign/intake/2026-W52.json"
+    },
+    {
+      "id": "arxiv-2612.26118v1",
+      "title": "Resurgence of topological string, 4d/5d gauge theories and $\u03c4$-functions",
+      "status": "unreviewed_lead",
+      "url": "https://arxiv.org/abs/2612.26118v1",
+      "detail": "We use analytical and numerical tools to test the conjecture that the resurgence structure of topological string is controlled by the spectrum of BPS states.",
+      "receipt": "https://github.com/shunyaekam/oo-research/blob/research/campaign/intake/2026-W52.json"
+    },
+    {
+      "id": "arxiv-2612.24992v1",
+      "title": "Lovelock's theorem at third order",
+      "status": "unreviewed_lead",
+      "url": "https://arxiv.org/abs/2612.24992v1",
+      "detail": "The oriented problem remains open in higher dimensions.",
+      "receipt": "https://github.com/shunyaekam/oo-research/blob/research/campaign/intake/2026-W52.json"
+    },
+    {
+      "id": "arxiv-2612.23426v1",
+      "title": "Picard-Fuchs Ideals from Mirror Symmetry: An Algorithm for Multiparameter Calabi-Yau Threefolds",
+      "status": "unreviewed_lead",
+      "url": "https://arxiv.org/abs/2612.23426v1",
+      "detail": "From these, more than 22000 certified ideals, we conjecture that $N_3$ is always $0$ or $h^{2,1}-1$ for such families.",
+      "receipt": "https://github.com/shunyaekam/oo-research/blob/research/campaign/intake/2026-W52.json"
+    },
     {
       "id": "arxiv-2612.21013v1",
       "title": "Toric dimers and Schur positivity",
@@ -530,8 +562,8 @@
       "id": "schmidt-pair-search",
       "title": "Rank-seven frames in local dimension 16",
       "status": "under_investigation",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/schmidt-seven-pairs/002695.json",
-      "detail": "1,455,840 exact frame evaluations. Largest pair weight 2. A weight above 2 would defeat the proposed proof extension.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/schmidt-seven-pairs/002696.json",
+      "detail": "1,456,380 exact frame evaluations. Largest pair weight 2. A weight above 2 would defeat the proposed proof extension.",
       "problem_id": "e27-schmidt"
     },
     {
@@ -591,28 +623,28 @@
       "problem_id": "refined-bmv"
     },
     {
-      "id": "round-2648",
-      "title": "Research round 2648",
+      "id": "round-2649",
+      "title": "Research round 2649",
       "status": "completed",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/rounds/00002648.json",
-      "detail": "8,832 Werner vectors evaluated.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/rounds/00002649.json",
+      "detail": "2,222 Werner vectors evaluated.",
       "problem_id": "werner-endpoint",
-      "updated_at": "2026-12-20T23:51:08.588481+00:00"
+      "updated_at": "2026-12-21T00:03:01.803886+00:00"
     },
     {
-      "id": "coherent-bands-00002636",
+      "id": "coherent-bands-00002637",
       "title": "Coherent-band screen",
       "status": "screen_only",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/coherent-bands/00002636.json",
-      "detail": "32 states tested on photon levels 0, 1, 2, 3, 4, 5, 6.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/coherent-bands/00002637.json",
+      "detail": "31 states tested on photon levels 2, 3, 4, 5, 6, 7.",
       "problem_id": "gagatsos-2026-c1"
     },
     {
-      "id": "three-level-batch-00002635",
+      "id": "three-level-batch-00002636",
       "title": "Three-level screen",
       "status": "screen_only",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/three-level/batch-00002635.json",
-      "detail": "64 states tested on photon levels 1, 3, 5.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/three-level/batch-00002636.json",
+      "detail": "64 states tested on photon levels 1, 4, 5.",
       "problem_id": "gagatsos-2026-c1"
     },
     {

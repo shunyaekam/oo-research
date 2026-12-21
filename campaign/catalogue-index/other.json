@@ -7,17 +7,17 @@
       "scope": "Every numbered entry in the open and solved tables. Status is the catalogue's own classification.",
       "page_hashes": {
         "open-quantum-problems": "27f87a48ae30532e784e11fd1bdc8f2f11b6eb26e4a38a78f79086a2846741fc",
-        "solved-quantum-problems": "ef582880baf30459ddc3a15fe394dba2c4898e35eb5519b764f0b26f9c848098"
+        "solved-quantum-problems": "d465c3bee186fa20494cc6340383d3ed97087d61638f26f57222e55b5a212dbc"
       }
     },
     {
       "name": "QIQCOP Zoo",
       "url": "https://qiqc-op.com/",
-      "count": 240,
+      "count": 266,
       "scope": "Every current database/problems_json record in the maintainer repository, including solved questions. Merged aliases have no separate row.",
-      "revision": "c80c5e628ed2f8f7b1a5548b9c99e88fb78ca988",
-      "expected": 240,
-      "repository": "https://github.com/Naixu-Guo/quantum-open-problems/tree/c80c5e628ed2f8f7b1a5548b9c99e88fb78ca988/database/problems_json"
+      "revision": "efba26d0e4ad40afd265668ae04a11eba0576b57",
+      "expected": 266,
+      "repository": "https://github.com/Naixu-Guo/quantum-open-problems/tree/efba26d0e4ad40afd265668ae04a11eba0576b57/database/problems_json"
     },
     {
       "name": "Clay Millennium Prize Problems",
@@ -25,7 +25,7 @@
       "count": 7,
       "scope": "All seven historical prize problems. The source distinguishes active, unsolved, and solved. The collection includes pure mathematics.",
       "expected": 7,
-      "sha256": "cc54d7269399b0fb5743fc535bd3daf1d135a80325ebff83a02d1f8ef6e449c1"
+      "sha256": "5df4396d5c41b31d25946088112c28fefb9b62d68466d6b70c5198c3e0bf38f6"
     },
     {
       "name": "Wolfram Rule 30 Prizes",
@@ -52,7 +52,7 @@
     {
       "name": "Recorded arXiv intake",
       "url": "https://github.com/shunyaekam/oo-research/tree/research/campaign/intake",
-      "count": 14,
+      "count": 23,
       "scope": "Every distinct lead saved by the lab's weekly arXiv query. The query samples up to six recent abstracts from three categories and matches open-question language."
     }
   ],
@@ -799,6 +799,19 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_0d94cb670442ccdc",
+      "title": "Regularized robustness of the Hadamard magic state",
+      "url": "https://qiqc-op.com/problem/op_0d94cb670442ccdc/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Resource Theory",
+        "Quantum magic",
+        "Additivity and regularization"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_0e0ceaac739b74fd",
       "title": "Many-copy Bell nonlocality of every entangled state",
       "url": "https://qiqc-op.com/problem/op_0e0ceaac739b74fd/",
@@ -826,11 +839,38 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_10055ee2bbf4b041",
+      "title": "Entanglement cost of exchanging two quantum shares",
+      "url": "https://qiqc-op.com/problem/op_10055ee2bbf4b041/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Quantum Resource Theory",
+        "Entanglement cost",
+        "Local operations and classical communication",
+        "Quantum source coding"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_10a73447a1647277",
+      "title": "QCMA versus QMA",
+      "url": "https://qiqc-op.com/problem/op_10a73447a1647277/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Complexity",
+        "Computational complexity and computability"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_1482756b02794495",
       "title": "Amortization collapse for superchannel divergences",
       "url": "https://qiqc-op.com/problem/op_1482756b02794495/",
       "kind": "problem",
-      "status": "unsolved",
+      "status": "solved",
       "topics": [
         "Quantum Information Theory",
         "Quantum Learning and Tomography",
@@ -947,7 +987,7 @@
       "title": "Low-energy Holevo additivity for a squeezed thermal attenuator",
       "url": "https://qiqc-op.com/problem/op_1fc674a1578b1e05/",
       "kind": "problem",
-      "status": "unsolved",
+      "status": "solved",
       "topics": [
         "Quantum Information Theory",
         "Classical capacity",
@@ -1185,6 +1225,21 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_2fdc3ca9a31fbc50",
+      "title": "Maximum Schmidt number of a PPT state",
+      "url": "https://qiqc-op.com/problem/op_2fdc3ca9a31fbc50/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Quantum Resource Theory",
+        "Bound entanglement",
+        "Entanglement measures",
+        "Quantum separability"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_308ac6c848756630",
       "title": "SIC-POVM existence in every dimension",
       "url": "https://qiqc-op.com/problem/op_308ac6c848756630/",
@@ -1328,6 +1383,19 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_3966c7ac3eee354b",
+      "title": "Exact tensorization of the qudit depolarizing log-Sobolev constant",
+      "url": "https://qiqc-op.com/problem/op_3966c7ac3eee354b/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Matrix and entropy inequalities",
+        "Open quantum systems"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_39721600d81c6992",
       "title": "Quantum query complexity of Graph Collision",
       "url": "https://qiqc-op.com/problem/op_39721600d81c6992/",
@@ -1430,6 +1498,19 @@
         "Quantum capacity",
         "Private capacity",
         "Additivity and regularization"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_3fae68efd7f29d59",
+      "title": "Simultaneous message identification versus transmission",
+      "url": "https://qiqc-op.com/problem/op_3fae68efd7f29d59/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Classical capacity",
+        "Quantum coding theory"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -1605,6 +1686,19 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_4971360439c39226",
+      "title": "Highest depolarizing noise admitting a classical feedback advantage",
+      "url": "https://qiqc-op.com/problem/op_4971360439c39226/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Classical capacity",
+        "Quantum channel structure"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_4a4434b5cc6e85e6",
       "title": "Gaussian entanglement of formation beyond bisymmetry",
       "url": "https://qiqc-op.com/problem/op_4a4434b5cc6e85e6/",
@@ -1647,10 +1741,10 @@
     },
     {
       "id": "qiqc-op_4cf3e7b8663b1d41",
-      "title": "Achievability of the Rains bound under completely PPT-preserving channels",
+      "title": "Attainability of the Rains bound for full-rank Bell-diagonal states",
       "url": "https://qiqc-op.com/problem/op_4cf3e7b8663b1d41/",
       "kind": "problem",
-      "status": "unsolved",
+      "status": "solved",
       "topics": [
         "Quantum Resource Theory",
         "Entanglement distillation",
@@ -1844,6 +1938,22 @@
         "Quantum communication complexity",
         "Quantum relative entropy",
         "One-shot and finite-blocklength bounds"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_60e7d41045fb107c",
+      "title": "Minimum target dimension for a PPT quantum SWITCH with positive private capacity",
+      "url": "https://qiqc-op.com/problem/op_60e7d41045fb107c/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Cryptography",
+        "Indefinite causal order",
+        "Private capacity",
+        "Quantum channel structure",
+        "PPT-preserving operations"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -2106,6 +2216,21 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_71b04d9dbaac8552",
+      "title": "PPT distillable entanglement of two-qubit Bell-diagonal states",
+      "url": "https://qiqc-op.com/problem/op_71b04d9dbaac8552/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Quantum Resource Theory",
+        "Entanglement distillation",
+        "Bell-diagonal states",
+        "PPT-preserving operations"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_71f84253f425fc7e",
       "title": "Strict stationary squeezing limit for one-mode thermal diffusion",
       "url": "https://qiqc-op.com/problem/op_71f84253f425fc7e/",
@@ -2319,6 +2444,20 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_8418fbac4739a7b6",
+      "title": "Minimum rank of NPT bound-entangled states",
+      "url": "https://qiqc-op.com/problem/op_8418fbac4739a7b6/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Resource Theory",
+        "Entanglement distillation",
+        "Bound entanglement",
+        "Local operations and classical communication"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_845158213592821f",
       "title": "Unknown-structure Hamiltonian learning from Gibbs states at all temperatures",
       "url": "https://qiqc-op.com/problem/op_845158213592821f/",
@@ -2330,6 +2469,46 @@
         "Hamiltonian learning",
         "Computational complexity and computability",
         "Quantum thermodynamics"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_84f38f4f069ab69b",
+      "title": "A stabilizer span for the symmetric qubit subspace",
+      "url": "https://qiqc-op.com/problem/op_84f38f4f069ab69b/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Resource Theory",
+        "Quantum magic",
+        "Computational complexity and computability"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_858a1bd4006b8b49",
+      "title": "Can strong data locking beat a channel’s quantum capacity?",
+      "url": "https://qiqc-op.com/problem/op_858a1bd4006b8b49/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Cryptography",
+        "Quantum capacity",
+        "Private capacity"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_86703e8398efb2c5",
+      "title": "Does local entanglement annihilation at every tensor power imply entanglement breaking?",
+      "url": "https://qiqc-op.com/problem/op_86703e8398efb2c5/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Quantum channel structure",
+        "Quantum separability"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -2536,6 +2715,22 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_959fb65cc9d180dc",
+      "title": "Distillable key from NPT bound entanglement",
+      "url": "https://qiqc-op.com/problem/op_959fb65cc9d180dc/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Cryptography",
+        "Bound entanglement",
+        "Secret-key distillation",
+        "Entanglement distillation",
+        "Local operations and classical communication"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_95fccb9df34a08b1",
       "title": "Parity is not in QAC0",
       "url": "https://qiqc-op.com/problem/op_95fccb9df34a08b1/",
@@ -2571,6 +2766,22 @@
         "Quantum Information Theory",
         "Quantum capacity",
         "Bosonic channels"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_9a35637e74d92148",
+      "title": "An untrusted repeater from individually undistillable links",
+      "url": "https://qiqc-op.com/problem/op_9a35637e74d92148/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Cryptography",
+        "Secret-key distillation",
+        "Bound entanglement",
+        "Entanglement distillation",
+        "Local operations and classical communication"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -2777,7 +2988,7 @@
       "title": "Additivity of the entanglement of purification",
       "url": "https://qiqc-op.com/problem/op_ac5fa4581b04f4c2/",
       "kind": "problem",
-      "status": "unsolved",
+      "status": "solved",
       "topics": [
         "Quantum Resource Theory",
         "Entanglement measures",
@@ -2894,6 +3105,18 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_b0c84fd79f6fdee9",
+      "title": "BPP versus BQP",
+      "url": "https://qiqc-op.com/problem/op_b0c84fd79f6fdee9/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Complexity",
+        "Computational complexity and computability"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_b17234613637b07e",
       "title": "Single-copy identity testing of local Gibbs states",
       "url": "https://qiqc-op.com/problem/op_b17234613637b07e/",
@@ -2984,6 +3207,19 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_b65f246b98a6caf5",
+      "title": "Quantum transmission through a half-erasure channel with classical feedback",
+      "url": "https://qiqc-op.com/problem/op_b65f246b98a6caf5/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Quantum capacity",
+        "Quantum coding theory"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_b93eb7197c926d9e",
       "title": "LOCC distillable entanglement of qubit Bell-diagonal states",
       "url": "https://qiqc-op.com/problem/op_b93eb7197c926d9e/",
@@ -3053,6 +3289,18 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_be6ef344bdef0646",
+      "title": "Classical versus quantum advice for BQP",
+      "url": "https://qiqc-op.com/problem/op_be6ef344bdef0646/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Complexity",
+        "Computational complexity and computability"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_bee5499963f5e390",
       "title": "Minimum number of messages for quantum interactive proofs",
       "url": "https://qiqc-op.com/problem/op_bee5499963f5e390/",
@@ -3093,6 +3341,21 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_c1fa4d3631c33896",
+      "title": "PPT entanglement cost of two-qubit Bell-diagonal states",
+      "url": "https://qiqc-op.com/problem/op_c1fa4d3631c33896/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Quantum Resource Theory",
+        "Entanglement cost",
+        "Bell-diagonal states",
+        "PPT-preserving operations"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_c37650bfb81dbfc6",
       "title": "Minimum LU--LC counterexample for graph states",
       "url": "https://qiqc-op.com/problem/op_c37650bfb81dbfc6/",
@@ -3115,6 +3378,20 @@
         "Quantum Information Theory",
         "Bell nonlocality",
         "Quantum communication complexity"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_c3da436266e42711",
+      "title": "Nontrivial tensor-stable positive maps",
+      "url": "https://qiqc-op.com/problem/op_c3da436266e42711/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Quantum channel structure",
+        "Matrix and entropy inequalities",
+        "Bound entanglement"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -3173,6 +3450,35 @@
         "Quantum coding theory",
         "Quantum state preparation",
         "Quantum circuit complexity"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_c8cdad6043806a55",
+      "title": "Zero capacities and antidegradability for qubit channels",
+      "url": "https://qiqc-op.com/problem/op_c8cdad6043806a55/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Channel degradability",
+        "Quantum capacity",
+        "Private capacity",
+        "Quantum channel structure"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_c97a5916f13a9b76",
+      "title": "Minimum number of PPT channels in series that guarantees entanglement breaking",
+      "url": "https://qiqc-op.com/problem/op_c97a5916f13a9b76/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Quantum channel structure",
+        "PPT-preserving operations",
+        "Quantum separability"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -3405,6 +3711,20 @@
       "topics": [
         "Quantum Foundations",
         "Bell nonlocality"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_dcf4d320010af8ca",
+      "title": "Second-order communication cost of quantum state redistribution",
+      "url": "https://qiqc-op.com/problem/op_dcf4d320010af8ca/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Quantum source coding",
+        "One-shot and finite-blocklength bounds",
+        "Entanglement-assisted communication"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -3684,6 +4004,34 @@
       "source": "QIQCOP Zoo"
     },
     {
+      "id": "qiqc-op_f6b3fc288ec9e053",
+      "title": "The finite-energy boundary of the optical multiple-access channel",
+      "url": "https://qiqc-op.com/problem/op_f6b3fc288ec9e053/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Bosonic channels",
+        "Classical capacity",
+        "Gaussian quantum information"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_f730044d00c02b32",
+      "title": "Antidegradability after two PPT channels",
+      "url": "https://qiqc-op.com/problem/op_f730044d00c02b32/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Quantum Information Theory",
+        "Quantum channel structure",
+        "Channel degradability",
+        "PPT-preserving operations"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
       "id": "qiqc-op_f8345db004d2e958",
       "title": "Addressable transversal T gates on good quantum LDPC codes",
       "url": "https://qiqc-op.com/problem/op_f8345db004d2e958/",
@@ -3775,6 +4123,22 @@
       "topics": [
         "Quantum Foundations",
         "Symmetric informationally complete measurements"
+      ],
+      "source": "QIQCOP Zoo"
+    },
+    {
+      "id": "qiqc-op_ff65ae017a01688a",
+      "title": "Device-independent key from PPT entanglement",
+      "url": "https://qiqc-op.com/problem/op_ff65ae017a01688a/",
+      "kind": "problem",
+      "status": "unsolved",
+      "topics": [
+        "Cryptography",
+        "Quantum Information Theory",
+        "Device-independent cryptography",
+        "Bell nonlocality",
+        "Bound entanglement",
+        "Secret-key distillation"
       ],
       "source": "QIQCOP Zoo"
     },
@@ -5379,6 +5743,96 @@
       "status": "unreviewed_lead",
       "topics": [],
       "batch": "2026-W50.json",
+      "source": "Recorded arXiv intake"
+    },
+    {
+      "id": "intake-arxiv-2612.21013v1",
+      "title": "Toric dimers and Schur positivity",
+      "url": "https://arxiv.org/abs/2612.21013v1",
+      "kind": "lead",
+      "status": "unreviewed_lead",
+      "topics": [],
+      "batch": "2026-W51.json",
+      "source": "Recorded arXiv intake"
+    },
+    {
+      "id": "intake-arxiv-2612.20536v1",
+      "title": "Resurgence of Itzykson--Zuber integrals beyond the unitary group: Stokes constants from Dunkl kernels",
+      "url": "https://arxiv.org/abs/2612.20536v1",
+      "kind": "lead",
+      "status": "unreviewed_lead",
+      "topics": [],
+      "batch": "2026-W51.json",
+      "source": "Recorded arXiv intake"
+    },
+    {
+      "id": "intake-arxiv-2612.20358v1",
+      "title": "Cross-System Pairwise Entanglement --- Lower Bounds on I-Concurrence and Trade-offs with Subsystem Purity",
+      "url": "https://arxiv.org/abs/2612.20358v1",
+      "kind": "lead",
+      "status": "unreviewed_lead",
+      "topics": [],
+      "batch": "2026-W51.json",
+      "source": "Recorded arXiv intake"
+    },
+    {
+      "id": "intake-arxiv-2612.19258v1",
+      "title": "Finite-size corrections to the quantum approximate optimization algorithm on arbitrary order spin glasses",
+      "url": "https://arxiv.org/abs/2612.19258v1",
+      "kind": "lead",
+      "status": "unreviewed_lead",
+      "topics": [],
+      "batch": "2026-W51.json",
+      "source": "Recorded arXiv intake"
+    },
+    {
+      "id": "intake-arxiv-2612.19000v1",
+      "title": "Chiral Pinning: Nonmixing Dynamics from Many-Body Zero Modes",
+      "url": "https://arxiv.org/abs/2612.19000v1",
+      "kind": "lead",
+      "status": "unreviewed_lead",
+      "topics": [],
+      "batch": "2026-W51.json",
+      "source": "Recorded arXiv intake"
+    },
+    {
+      "id": "intake-arxiv-2612.28873v1",
+      "title": "Density-enhanced entanglement protection in the strongly anharmonic continuously monitored Bose-Hubbard model",
+      "url": "https://arxiv.org/abs/2612.28873v1",
+      "kind": "lead",
+      "status": "unreviewed_lead",
+      "topics": [],
+      "batch": "2026-W52.json",
+      "source": "Recorded arXiv intake"
+    },
+    {
+      "id": "intake-arxiv-2612.26118v1",
+      "title": "Resurgence of topological string, 4d/5d gauge theories and $τ$-functions",
+      "url": "https://arxiv.org/abs/2612.26118v1",
+      "kind": "lead",
+      "status": "unreviewed_lead",
+      "topics": [],
+      "batch": "2026-W52.json",
+      "source": "Recorded arXiv intake"
+    },
+    {
+      "id": "intake-arxiv-2612.24992v1",
+      "title": "Lovelock's theorem at third order",
+      "url": "https://arxiv.org/abs/2612.24992v1",
+      "kind": "lead",
+      "status": "unreviewed_lead",
+      "topics": [],
+      "batch": "2026-W52.json",
+      "source": "Recorded arXiv intake"
+    },
+    {
+      "id": "intake-arxiv-2612.23426v1",
+      "title": "Picard-Fuchs Ideals from Mirror Symmetry: An Algorithm for Multiparameter Calabi-Yau Threefolds",
+      "url": "https://arxiv.org/abs/2612.23426v1",
+      "kind": "lead",
+      "status": "unreviewed_lead",
+      "topics": [],
+      "batch": "2026-W52.json",
       "source": "Recorded arXiv intake"
     }
   ]
