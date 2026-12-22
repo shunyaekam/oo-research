@@ -19,7 +19,8 @@ from cryptography.fernet import Fernet
 from mcp.server.fastmcp import FastMCP
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
-from starlette.datastructures import Headers
+from starlette.datastructures import Headers, MutableHeaders
+from starlette.requests import Request
 from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
@@ -36,6 +37,7 @@ from .config import EngineError, Settings, canonical, digest, string
 from .db import Database, now, one, unpack
 from .ledger import StripeClient
 from .market import Market
+from .oauth import OAuthManager, make_oauth_routes
 from .orders import Orders
 from .planner import plan_measurement
 from .rate_limits import (
@@ -134,6 +136,7 @@ def create_app(settings=None, adapters=None, stripe_client=None):
     market = Market(db)
     campaigns = Campaigns(db)
     safety = SafetyGate(db)
+    oauth = OAuthManager(db, auth=auth)
     rate_limiter = RateLimiter(billing_mode=settings.billing_mode)
     qpu_quota = QPUQuotaGuard(db)
     archive_cache = ArchiveResponseCache()
@@ -1454,12 +1457,23 @@ def create_app(settings=None, adapters=None, stripe_client=None):
     api = build_mcp()
     first_lifespan = True
 
+    def _public_base_url(request):
+        origin = getattr(settings, "public_origin", "") or ""
+        if origin and "localhost" not in origin and "127.0.0.1" not in origin:
+            return origin.rstrip("/")
+        return str(request.base_url).rstrip("/")
+
     async def protected_mcp(scope, receive, send):
         h = dict(Headers(scope=scope))
         try:
             await run_in_threadpool(authenticate, "buyer", h)
         except EngineError as exc:
-            return await _error(exc)(scope, receive, send)
+            resp = _error(exc)
+            if exc.status == 401:
+                resp.headers["WWW-Authenticate"] = oauth.www_authenticate_header(
+                    _public_base_url(Request(scope))
+                )
+            return await resp(scope, receive, send)
         transport = scope.get("state", {}).get("toorus_mcp_app")
         if transport is None:
             return await _error(EngineError(503, "mcp_lifespan_required"))(
@@ -1765,13 +1779,10 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         ]
     )
 
-    # Zero-404 ASO / AI-Taste machine discovery routes (mounted before static guides/root).
-    def _public_base_url(request):
-        origin = getattr(settings, "public_origin", "") or ""
-        if origin and "localhost" not in origin and "127.0.0.1" not in origin:
-            return origin.rstrip("/")
-        return str(request.base_url).rstrip("/")
+    # OAuth 2.1 + PKCE + RFC 7591 DCR + RFC 8414 + RFC 9728 discovery routes.
+    routes.extend(make_oauth_routes(oauth, _public_base_url))
 
+    # Zero-404 ASO / AI-Taste machine discovery routes (mounted before static guides/root).
     routes.extend(
         r
         for r in make_aso_routes(
@@ -1814,8 +1825,41 @@ def create_app(settings=None, adapters=None, stripe_client=None):
                     except Exception:  # noqa: BLE001, S110
                         pass
 
+    class _McpPathNormalizer:
+        def __init__(self, inner):
+            self.inner = inner
+
+        async def __call__(self, scope, receive, send):
+            if scope["type"] == "http" and scope.get("path") == "/mcp":
+                scope = {**scope, "path": "/mcp/"}
+                if scope.get("raw_path") == b"/mcp":
+                    scope["raw_path"] = b"/mcp/"
+            await self.inner(scope, receive, send)
+
+    class _OAuthCspOverride:
+        def __init__(self, inner):
+            self.inner = inner
+
+        async def __call__(self, scope, receive, send):
+            if scope["type"] != "http":
+                await self.inner(scope, receive, send)
+                return
+
+            async def rewrite_csp(message):
+                if message["type"] == "http.response.start":
+                    custom_csp = scope.get("_toorus_oauth_csp")
+                    if custom_csp:
+                        MutableHeaders(scope=message)["Content-Security-Policy"] = (
+                            custom_csp
+                        )
+                await send(message)
+
+            await self.inner(scope, receive, rewrite_csp)
+
     app = Starlette(routes=routes, lifespan=lifespan)
+    app.add_middleware(_McpPathNormalizer)
     app.add_middleware(BrowserPolicy)
+    app.add_middleware(_OAuthCspOverride)
     for name, obj in {
         "settings": settings,
         "db": db,
@@ -1827,6 +1871,7 @@ def create_app(settings=None, adapters=None, stripe_client=None):
         "market": market,
         "campaigns": campaigns,
         "safety": safety,
+        "oauth": oauth,
         "approvals": approvals,
         "receipts": receipts,
         "rate_limiter": rate_limiter,

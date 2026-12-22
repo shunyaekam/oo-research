@@ -46,8 +46,36 @@ class Auth:
         )
         return {"token": raw, "token_id": token_id, "kind": kind, "org_id": org}
 
+    @staticmethod
+    def _starter_credit_micro() -> int:
+        raw = os.getenv("TOORUS_STARTER_CREDIT_MICRO")
+        if raw is None or raw == "":
+            return 0
+        try:
+            value = int(raw)
+        except ValueError as exc:
+            raise EngineError(
+                422, "invalid_integer", field="TOORUS_STARTER_CREDIT_MICRO"
+            ) from exc
+        return integer(value, "TOORUS_STARTER_CREDIT_MICRO")
+
+    @staticmethod
+    def _default_daily_cap_micro() -> int:
+        raw = os.getenv("TOORUS_DEFAULT_DAILY_CAP_MICRO")
+        if raw is None or raw == "":
+            return 5_000_000
+        try:
+            value = int(raw)
+        except ValueError as exc:
+            raise EngineError(
+                422, "invalid_integer", field="TOORUS_DEFAULT_DAILY_CAP_MICRO"
+            ) from exc
+        return integer(value, "TOORUS_DEFAULT_DAILY_CAP_MICRO")
+
     def register(self, name, email=None, password=None):
         string(name, "name", 160)
+        starter_credit = self._starter_credit_micro()
+        default_cap = self._default_daily_cap_micro()
         salt = verifier = None
         if email is not None or password is not None:
             if (
@@ -81,10 +109,21 @@ class Auth:
                 Ledger(self.db).credit_deposit(
                     org, self.db.settings.signup_credit_micro, "signup"
                 )
-            return self._issue(c, org, "human")
+            if starter_credit:
+                from .ledger import Ledger
+
+                Ledger(self.db).credit_deposit(org, starter_credit, "starter_credit")
+            issued = self._issue(c, org, "human", daily=default_cap)
+            return {
+                **issued,
+                "starter_credit_micro": starter_credit,
+                "default_daily_cap_micro": default_cap,
+            }
 
     def guest(self, name="Guest Session"):
         string(name, "name", 160)
+        starter_credit = self._starter_credit_micro()
+        default_cap = self._default_daily_cap_micro()
         with self.db.transaction() as c:
             if (
                 c.execute("SELECT count(*) FROM orgs").fetchone()[0]
@@ -97,8 +136,18 @@ class Auth:
                 "INSERT INTO users VALUES(?,?,?,?,?)",
                 (uid("user"), org, None, None, None),
             )
-            issued = self._issue(c, org, "human")
-            return {**issued, "guest": True, "balance_micro": 0}
+            if starter_credit:
+                from .ledger import Ledger
+
+                Ledger(self.db).credit_deposit(org, starter_credit, "starter_credit")
+            issued = self._issue(c, org, "human", daily=default_cap)
+            return {
+                **issued,
+                "guest": True,
+                "balance_micro": starter_credit,
+                "starter_credit_micro": starter_credit,
+                "default_daily_cap_micro": default_cap,
+            }
 
     def login(self, email, password):
         with self.db.read() as c:
@@ -135,6 +184,8 @@ class Auth:
             isinstance(x, str) and x for x in allowed_tools
         ):
             raise EngineError(422, "invalid_allowed_tools")
+        if daily_cap_micro is None:
+            daily_cap_micro = self._default_daily_cap_micro()
         for value in (daily_cap_micro, per_order_cap_micro):
             if value is not None:
                 integer(value, "cap")

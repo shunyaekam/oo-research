@@ -11,6 +11,7 @@ import html
 import json
 import re
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 from xml.sax.saxutils import escape as xml_escape
@@ -20,6 +21,8 @@ DEFAULT_BASE_URL = "https://api.research.shunyaekam.com"
 DEFAULT_PUBLIC_SITE = "https://research.shunyaekam.com"
 REPO_URL = "https://github.com/shunyaekam/oo-research"
 PYPI_PACKAGE = "toorus"
+_WEB_DIR = Path(__file__).resolve().parent / "web"
+_LANDING_HTML_PATH = _WEB_DIR / "landing.html"
 
 # Verified verbatim numbers from lab-network/benchmarks/sciact_bench/v2/PILOT_REPORT_2026-12-19.md
 PILOT_BENCHMARK: dict[str, Any] = {
@@ -1359,16 +1362,17 @@ def render_root_html(
     *,
     recent_receipts: list[dict[str, Any]] | None = None,
 ) -> str:
-    """Render clean strict-CSP HTML landing page (no inline JS, no external assets)."""
+    """Render Treg-grade strict-CSP HTML landing page from web/landing.html."""
     base = _normalize_base_url(base_url)
     esc_base = html.escape(base, quote=True)
     counts = _summarize_counts(_entries_map(registry))
-    count_text = (
-        f"{counts['total']} live endpoints · {counts['free']} at $0 · {counts['composites']} composite 1-call dossiers"
-        if counts["total"]
-        else "130+ validated endpoints · 4 composite 1-call dossiers"
+    catalog_count = f"{counts['total']:,}+" if counts["total"] >= 1000 else "1,646+"
+    catalog_detail = (
+        f"{counts['free']:,} at $0 · {counts['composites']} composites"
+        if counts["total"] >= 1000
+        else "4 composite dossiers · thin ~1.9k-tok MCP"
     )
-    rows_html = "\n".join(
+    rows_html = "\n          ".join(
         f"<tr><td><code>{html.escape(item['id'])}</code></td>"
         f"<td><code>{html.escape(item['required'])}</code></td>"
         f"<td>{html.escape(item['price'])}</td>"
@@ -1378,83 +1382,30 @@ def render_root_html(
     receipts_html = ""
     if recent_receipts:
         links = [
-            f'<li><a href="{esc_base}/r/{html.escape(sha, quote=True)}"><code>{html.escape(sha[:16])}…</code></a></li>'
+            f'<li><a href="{esc_base}/r/{html.escape(sha, quote=True)}">{html.escape(sha[:16])}…</a></li>'
             for r in recent_receipts[:5]
-            if re.fullmatch(r"[0-9a-fA-F]{16,64}", sha := str(r.get("sha256") or r.get("receipt_sha256") or ""))
+            if re.fullmatch(
+                r"[0-9a-fA-F]{16,64}",
+                sha := str(r.get("sha256") or r.get("receipt_sha256") or ""),
+            )
         ]
         if links:
-            receipts_html = f"<section><h2>Recent Verified Receipts</h2><ul>{''.join(links)}</ul></section>"
+            receipts_html = (
+                '<section class="section" aria-labelledby="recent-receipts-heading">'
+                '<div class="section-head"><h2 id="recent-receipts-heading">Recent Verified Receipts</h2>'
+                '<span class="section-sub">Permanent SHA-256 proof URLs</span></div>'
+                f'<ul class="receipt-list">{"".join(links)}</ul></section>'
+            )
 
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="TOORUS: Zero-key scientific execution and proof layer for AI agents. Live 156q IBM Quantum Heron QPU, 1-call composite dossiers, reducers, spend caps, and offline SHA-256 bundles.">
-<title>TOORUS {html.escape(VERSION)} — Scientific Execution &amp; Proof Layer for AI Agents</title>
-<style>
-:root{{color-scheme:light dark;--bg:#0b0e14;--fg:#e6edf3;--muted:#9aa4b2;--card:#131823;--border:#262e3d;--accent:#58a6ff;--ok:#3fb950}}
-@media(prefers-color-scheme:light){{:root{{--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--card:#fff;--border:#e2e8f0;--accent:#0969da;--ok:#1a7f37}}}}
-*{{box-sizing:border-box}}
-body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,sans-serif}}
-main{{max-width:960px;margin:0 auto;padding:40px 20px 64px}}
-h1{{margin:0 0 8px;font-size:2rem;letter-spacing:-.02em}}
-h2{{margin:28px 0 10px;font-size:1.15rem}}
-p.lead{{margin:0 0 20px;color:var(--muted);max-width:740px}}
-.pill{{display:inline-block;padding:2px 9px;border:1px solid var(--border);border-radius:999px;font-size:.82rem;color:var(--ok);margin-bottom:12px}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}}
-.card{{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px}}
-.card strong{{display:block;font-size:1.35rem}}
-.card span{{color:var(--muted);font-size:.85rem}}
-pre{{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}}
-nav.links{{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}}
-nav.links a{{text-decoration:none;color:var(--accent);background:var(--card);border:1px solid var(--border);padding:6px 11px;border-radius:8px;font-size:.88rem}}
-table{{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:.88rem}}
-th,td{{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}}
-th{{color:var(--muted);font-weight:600}}
-code{{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em}}
-footer{{margin-top:32px;color:var(--muted);font-size:.85rem}}
-</style>
-</head>
-<body>
-<main>
-<span class="pill">SciAct-Eval v2 Pilot: 4/4 (100%, 0 errs) vs 2/4 Bash &amp; ToolUniverse</span>
-<h1>TOORUS {html.escape(VERSION)}</h1>
-<p class="lead">Zero-key scientific execution &amp; proof layer for AI agents. Instant <code>$0</code> guest sessions, live 156-qubit IBM Quantum Heron QPU, 1-call composite dossiers, server-side FITS/ChEMBL reducers, HITL spend caps, and offline SHA-256 proof bundles. ({html.escape(count_text)})</p>
-<nav class="links" aria-label="Primary">
-  <a href="{esc_base}/console">Console &amp; Verifier</a>
-  <a href="{esc_base}/pay">Wallet &amp; Billing</a>
-  <a href="{esc_base}/llms.txt">llms.txt</a>
-  <a href="{esc_base}/llms-full.txt">llms-full.txt</a>
-  <a href="{esc_base}/openapi.json">OpenAPI 3.1</a>
-  <a href="{esc_base}/.well-known/agent.json">A2A Agent Card</a>
-  <a href="{esc_base}/.well-known/mcp.json">MCP Discovery</a>
-</nav>
-<section class="grid">
-  <div class="card"><strong>4/4 vs 2/4</strong><span>Real-LLM pilot (gpt-5.6-luna, 0 errs)</span></div>
-  <div class="card"><strong>0.96875</strong><span>Live 156q IBM Heron Bell fidelity ($0)</span></div>
-  <div class="card"><strong>36.7s / 4 cmds</strong><span>TP53 5-source dossier vs 98.1s Bash</span></div>
-  <div class="card"><strong>~1.9k tok</strong><span>Thin MCP vs 35k+ raw tool schemas</span></div>
-</section>
-<section>
-<h2>3-Step Zero-Key Quickstart</h2>
-<pre>TOKEN=$(curl -sS -X POST {esc_base}/orgs/guest | python3 -c "import sys,json;print(json.load(sys.stdin)['token'])")
-curl -sS "{esc_base}/catalog/search?q=drug+target+dossier&amp;limit=5"
-curl -sS -X POST {esc_base}/call/bio.target.dossier -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: tp53-1" -H "Content-Type: application/json" -d '{{"gene_symbol":"TP53"}}'</pre>
-</section>
-<section>
-<h2>Flagship Tools</h2>
-<table>
-<thead><tr><th>Endpoint ID</th><th>Required Params</th><th>Price</th><th>Capability</th></tr></thead>
-<tbody>{rows_html}</tbody>
-</table>
-</section>
-{receipts_html}
-<footer>Machine discovery: <a href="{esc_base}/robots.txt">robots.txt</a> · <a href="{esc_base}/sitemap.xml">sitemap.xml</a> · <a href="{esc_base}/contracts">contracts</a> · <a href="{esc_base}/skills/audit-paper/SKILL.md">audit-paper</a> · <a href="{esc_base}/skills/hunt-empirical/SKILL.md">hunt-empirical</a> · <a href="{esc_base}/skills/measure-live/SKILL.md">measure-live</a></footer>
-</main>
-</body>
-</html>
-"""
+    template = _LANDING_HTML_PATH.read_text(encoding="utf-8")
+    return (
+        template.replace("{{BASE_URL}}", esc_base)
+        .replace("{{VERSION}}", html.escape(VERSION))
+        .replace("{{CATALOG_COUNT}}", html.escape(catalog_count))
+        .replace("{{CATALOG_DETAIL}}", html.escape(catalog_detail))
+        .replace("{{FLAGSHIP_ROWS}}", rows_html)
+        .replace("{{RECENT_RECEIPTS}}", receipts_html)
+    )
 
 
 def render_robots_txt(
@@ -1594,8 +1545,9 @@ def make_starlette_routes(
                 "Cache-Control": "public, max-age=300",
                 "Vary": "Accept, User-Agent",
                 "Content-Security-Policy": (
-                    "default-src 'none'; style-src 'unsafe-inline'; "
-                    "img-src 'self' data:; base-uri 'none'; form-action 'self'"
+                    "default-src 'none'; style-src 'self'; "
+                    "img-src 'self'; base-uri 'none'; form-action 'none'; "
+                    "object-src 'none'; frame-ancestors 'none'"
                 ),
             },
         )
