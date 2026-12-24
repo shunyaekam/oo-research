@@ -1,0 +1,503 @@
+{
+  "round": 3006,
+  "utc": "2026-12-24T00:05:47.587083+00:00",
+  "allocation": {
+    "trials4": 1500,
+    "trials5": 1500
+  },
+  "model": {},
+  "code": {
+    "supports.py": "55af07f94364ee782347158ab06acbe431b5068274a676fa33ac8b5b9a54ca0e",
+    "archive_supports.py": "58722a294aa734504ec579f498241b60aabe5966ea52f803d62b084d70822ed4",
+    "complex_search.py": "e3eb6537f7eac89eb98ee86ca59e728b30be640ca0dbf08789972d3d1aa9a564",
+    "continuous.py": "29b749761dcf30fea5d25ada5a760af86455bc63decd4d5d393c487e967c6905",
+    "sphere_bounds.py": "d1326c0511c4d9d083b183c0cc7904fb0a27b0ff4907a305be174763a7aa8b7d",
+    "wigner_search.py": "07e7ad36686162e2f75434c7b44f843a7aa3fd36b15a2758e7b53270ea0bf0b8",
+    "discovery_queue.py": "1a7336bd75e69ca167054201fabbda157bfddbb6a2461f3b3928a7a366bb4f60",
+    "discovery/targets.json": "73ad0bfc4b9662fde61f002f6db419647d02157f1f73a3e46820b79a4ccf1550"
+  },
+  "quantum": [
+    {
+      "d": 3,
+      "k": 4,
+      "seed": 20006,
+      "trials": 1500,
+      "evaluated": 1137,
+      "excluded_fixed_site": 169,
+      "arm": "full-site-variation-v1",
+      "witness": [
+        [
+          [
+            [
+              61,
+              0,
+              -1
+            ],
+            [
+              67,
+              9,
+              2
+            ],
+            [
+              75,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              67,
+              21,
+              2
+            ],
+            [
+              7,
+              -1,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              67,
+              0,
+              0
+            ],
+            [
+              75,
+              5,
+              24
+            ],
+            [
+              48,
+              0,
+              -1
+            ]
+          ],
+          [
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              67,
+              -1,
+              0
+            ],
+            [
+              75,
+              -4,
+              7
+            ]
+          ]
+        ]
+      ],
+      "score": "1429/620368"
+    },
+    {
+      "d": 3,
+      "k": 5,
+      "seed": 20006,
+      "trials": 1500,
+      "evaluated": 1112,
+      "excluded_fixed_site": 169,
+      "arm": "full-site-variation-v1",
+      "witness": [
+        [
+          [
+            [
+              80,
+              0,
+              0
+            ],
+            [
+              65,
+              -16,
+              -34
+            ]
+          ],
+          [
+            [
+              236,
+              0,
+              0
+            ],
+            [
+              65,
+              -10,
+              -5
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              65,
+              0,
+              0
+            ],
+            [
+              196,
+              0,
+              1
+            ],
+            [
+              79,
+              -17,
+              -8
+            ]
+          ],
+          [
+            [
+              196,
+              1,
+              0
+            ],
+            [
+              43,
+              0,
+              0
+            ],
+            [
+              79,
+              -9,
+              -20
+            ]
+          ]
+        ]
+      ],
+      "score": "2541/5554048"
+    }
+  ],
+  "sphere": {
+    "n": 13,
+    "degree": 5,
+    "seed": 20006,
+    "lp_solves": 8,
+    "coeff": [
+      847158883,
+      562458120,
+      329506048,
+      162164408,
+      60308472,
+      12832648
+    ],
+    "lower": "1175022797/20000000"
+  },
+  "frontier": {
+    "status": "support enumeration deferred to eighth-round benchmark slot"
+  },
+  "dispatch": {
+    "primary": "gagatsos-2026-c1",
+    "reason": "three unchanged Werner incumbent pairs",
+    "support_benchmark_due": false
+  },
+  "wigner": [
+    {
+      "target": "gagatsos-2026-c1",
+      "role": "numerical_triage",
+      "states": 32,
+      "sobol_start": 384641,
+      "finalists": [
+        {
+          "state": {
+            "b": 0.6846430778503418,
+            "u": 0.1289248232186015,
+            "phase": 0.7035279309565049,
+            "squeeze": 0.12228012084960938
+          },
+          "checks": [
+            {
+              "grid": 240,
+              "wigner_l1": 1.0000016215210932,
+              "husimi_bound": 1.0132498684127653,
+              "residual": -0.013248246891672144
+            },
+            {
+              "grid": 480,
+              "wigner_l1": 1.0000016248283496,
+              "husimi_bound": 1.0132498684390938,
+              "residual": -0.01324824361074417
+            }
+          ]
+        },
+        {
+          "state": {
+            "b": 1.1658930778503418,
+            "u": 0.17621933993430894,
+            "phase": 1.8816251760526772,
+            "squeeze": -0.12771987915039062
+          },
+          "checks": [
+            {
+              "grid": 240,
+              "wigner_l1": 1.018408416468581,
+              "husimi_bound": 1.0383371010233997,
+              "residual": -0.019928684554818776
+            },
+            {
+              "grid": 480,
+              "wigner_l1": 1.0184000076937372,
+              "husimi_bound": 1.0383364094056204,
+              "residual": -0.019936401711883267
+            }
+          ]
+        },
+        {
+          "state": {
+            "b": 0.8049555778503419,
+            "u": 0.4161744272854807,
+            "phase": 2.5688485690254446,
+            "squeeze": -0.06521987915039062
+          },
+          "checks": [
+            {
+              "grid": 240,
+              "wigner_l1": 1.0721679717168247,
+              "husimi_bound": 1.1113591487352397,
+              "residual": -0.03919117701841501
+            },
+            {
+              "grid": 480,
+              "wigner_l1": 1.0721631906438396,
+              "husimi_bound": 1.1113571586374846,
+              "residual": -0.03919396799364505
+            }
+          ]
+        }
+      ],
+      "status": "no_positive_refined_residual",
+      "scope": "Top three coarse candidates refined. Both grids use midpoint quadrature; tail and integration errors are uncertified."
+    },
+    {
+      "target": "gagatsos-2026-c1",
+      "role": "numerical_triage",
+      "states": 32,
+      "sobol_start": 384673,
+      "finalists": [
+        {
+          "state": {
+            "b": 0.23347120285034179,
+            "u": 0.792851324143745,
+            "phase": 1.7098193278094855,
+            "squeeze": -0.049594879150390625
+          },
+          "checks": [
+            {
+              "grid": 240,
+              "wigner_l1": 1.0000000005489518,
+              "husimi_bound": 1.0002853955557511,
+              "residual": -0.0002853950067993605
+            },
+            {
+              "grid": 480,
+              "wigner_l1": 1.0000000005547953,
+              "husimi_bound": 1.0002853955557374,
+              "residual": -0.00028539500094204584
+            }
+          ]
+        },
+        {
+          "state": {
+            "b": 0.6244868278503418,
+            "u": 0.1449540750906655,
+            "phase": 1.5380134795662936,
+            "squeeze": -0.09646987915039062
+          },
+          "checks": [
+            {
+              "grid": 240,
+              "wigner_l1": 1.000020113656896,
+              "husimi_bound": 1.0048066747854745,
+              "residual": -0.004786561128578448
+            },
+            {
+              "grid": 480,
+              "wigner_l1": 1.0000201545377063,
+              "husimi_bound": 1.0048066747691253,
+              "residual": -0.004786520231419011
+            }
+          ]
+        },
+        {
+          "state": {
+            "b": 0.5041743278503418,
+            "u": 0.4679174861559966,
+            "phase": 1.8325377908403369,
+            "squeeze": 0.09103012084960938
+          },
+          "checks": [
+            {
+              "grid": 240,
+              "wigner_l1": 1.0009826732409879,
+              "husimi_bound": 1.0176739482514645,
+              "residual": -0.016691275010476625
+            },
+            {
+              "grid": 480,
+              "wigner_l1": 1.0009839267056284,
+              "husimi_bound": 1.0176739325844193,
+              "residual": -0.01669000587879088
+            }
+          ]
+        }
+      ],
+      "status": "no_positive_refined_residual",
+      "scope": "Top three coarse candidates refined. Both grids use midpoint quadrature; tail and integration errors are uncertified."
+    },
+    {
+      "target": "gagatsos-2026-c1",
+      "role": "numerical_triage",
+      "states": 32,
+      "sobol_start": 384705,
+      "finalists": [
+        {
+          "state": {
+            "b": 0.3537837028503418,
+            "u": 0.21008468655597884,
+            "phase": 1.2189454756860802,
+            "squeeze": 0.012905120849609375
+          },
+          "checks": [
+            {
+              "grid": 240,
+              "wigner_l1": 1.0000000000037248,
+              "husimi_bound": 1.0005069663209913,
+              "residual": -0.000506966317266544
+            },
+            {
+              "grid": 480,
+              "wigner_l1": 1.0000000000037101,
+              "husimi_bound": 1.0005069663209913,
+              "residual": -0.0005069663172811989
+            }
+          ]
+        },
+        {
+          "state": {
+            "b": 1.7975337028503418,
+            "u": 0.08227034533395298,
+            "phase": 2.397042720782253,
+            "squeeze": -0.23709487915039062
+          },
+          "checks": [
+            {
+              "grid": 240,
+              "wigner_l1": 1.0259872212970922,
+              "husimi_bound": 1.0619832461915666,
+              "residual": -0.0359960248944744
+            },
+            {
+              "grid": 480,
+              "wigner_l1": 1.025956462259286,
+              "husimi_bound": 1.0619859354418397,
+              "residual": -0.03602947318255367
+            }
+          ]
+        },
+        {
+          "state": {
+            "b": 0.7147212028503418,
+            "u": 0.1661906658583551,
+            "phase": 2.8879165729056577,
+            "squeeze": -0.2995948791503906
+          },
+          "checks": [
+            {
+              "grid": 240,
+              "wigner_l1": 1.0027315035338813,
+              "husimi_bound": 1.071591786705652,
+              "residual": -0.06886028317177062
+            },
+            {
+              "grid": 480,
+              "wigner_l1": 1.002731270656976,
+              "husimi_bound": 1.0715917661566203,
+              "residual": -0.06886049549964435
+            }
+          ]
+        }
+      ],
+      "status": "no_positive_refined_residual",
+      "scope": "Top three coarse candidates refined. Both grids use midpoint quadrature; tail and integration errors are uncertified."
+    },
+    {
+      "target": "gagatsos-2026-c1",
+      "role": "numerical_triage",
+      "states": 32,
+      "sobol_start": 384737,
+      "finalists": [
+        {
+          "state": {
+            "b": 0.8951899528503419,
+            "u": 0.2553980270788868,
+            "phase": 0.48263469750097254,
+            "squeeze": -0.018344879150390625
+          },
+          "checks": [
+            {
+              "grid": 240,
+              "wigner_l1": 1.0004303972138517,
+              "husimi_bound": 1.0073817907516969,
+              "residual": -0.00695139353784513
+            },
+            {
+              "grid": 480,
+              "wigner_l1": 1.0004302016396607,
+              "husimi_bound": 1.0073817970994459,
+              "residual": -0.006951595459785187
+            }
+          ]
+        },
+        {
+          "state": {
+            "b": 0.4139399528503418,
+            "u": 0.6521817095587152,
+            "phase": 0.8753337791996967,
+            "squeeze": -0.2683448791503906
+          },
+          "checks": [
+            {
+              "grid": 240,
+              "wigner_l1": 1.000000025580178,
+              "husimi_bound": 1.0245864668584255,
+              "residual": -0.024586441278247495
+            },
+            {
+              "grid": 480,
+              "wigner_l1": 1.0000000257217945,
+              "husimi_bound": 1.024586466864514,
+              "residual": -0.024586441142719462
+            }
+          ]
+        },
+        {
+          "state": {
+            "b": 2.218627452850342,
+            "u": 0.12643119140817827,
+            "phase": 2.347955335569912,
+            "squeeze": -0.08084487915039062
+          },
+          "checks": [
+            {
+              "grid": 240,
+              "wigner_l1": 1.0733737186872057,
+              "husimi_bound": 1.107646985601125,
+              "residual": -0.03427326691391941
+            },
+            {
+              "grid": 480,
+              "wigner_l1": 1.0733514136337972,
+              "husimi_bound": 1.1076476165523796,
+              "residual": -0.034296202918582486
+            }
+          ]
+        }
+      ],
+      "status": "no_positive_refined_residual",
+      "scope": "Top three coarse candidates refined. Both grids use midpoint quadrature; tail and integration errors are uncertified."
+    }
+  ]
+}
