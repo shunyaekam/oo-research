@@ -437,7 +437,8 @@ def test_live_ncbi_entrez_pubmed_smoke():
         ExecutionContext("org_live", "call_live_ncbi", "ncbi.entrez.search"),
     )
     assert res.state == "completed", res.payload
-    assert res.cost_micro == 2000
+    expected_cost = 2000 if res.payload["auth_mode"] == "house_key" else 0
+    assert res.cost_micro == expected_cost
     assert res.payload["db"] == "pubmed"
     assert res.payload["total_count"] > 0
     assert len(res.payload["results"]) >= 1

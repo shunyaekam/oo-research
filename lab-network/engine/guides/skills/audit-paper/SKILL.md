@@ -18,7 +18,7 @@ set up toorus - https://research.shunyaekam.com/toorus/llms.txt
 Or connect directly via CLI / MCP:
 
 ```sh
-curl -fsSL https://api.research.shunyaekam.com/install.sh | sh
+curl -fsSL https://toorus.shunyaekam.com/install.sh | sh
 toorus login --guest
 ```
 
@@ -64,7 +64,7 @@ Report all four items clearly to the user:
 - **Verdict:** `SUPPORTED`, `PARTIAL`, `REFUTED`, or `INSUFFICIENT_DATA` (with exact numbers side by side).
 - **Claim scope & null check:** What passed, what failed, and any missing raw files.
 - **Provider job / call ID:** Exact `X-Toorus-Call-Id` and upstream source URL or accession ID.
-- **Replay command:** `toorus verify audit-receipt.json` (or paste the receipt JSON into `https://api.research.shunyaekam.com/console#verify`).
+- **Replay command:** `toorus verify audit-receipt.json` (or paste the receipt JSON into `https://toorus.shunyaekam.com/console#verify`).
 
 ## Rules
 - Never fabricate missing numbers or smooth over discrepancies.

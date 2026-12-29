@@ -42,6 +42,10 @@ AWS_PRICE = "https://aws.amazon.com/braket/pricing/"
 TASK_MICRO = 300_000
 SHOT_MICRO = 425
 MAX_SHOTS = 1024
+IBM_MAX_QUBITS = 156
+IBM_MAX_SHOTS = 8192
+IBM_MAX_GATES = 2048
+IBM_MAX_QASM_BYTES = 65_536
 SKYFI = "https://app.skyfi.com/platform-api"
 ECL_DOCS = "https://www.emeraldcloudlab.com/helpfiles/experimentabsorbancespectroscopy"
 RFQ = {"method": "POST", "path": "/rfqs", "supplier_portal": "/supplier"}
@@ -59,6 +63,53 @@ CIRCUIT = {
     },
 }
 CIRCUIT_REQUIRED = tuple(CIRCUIT)
+
+IBM_SINGLE_GATES = frozenset(
+    {"h", "x", "y", "z", "s", "sdg", "t", "tdg", "sx", "sxdg", "id"}
+)
+IBM_ROT1_GATES = frozenset({"rx", "ry", "rz", "p"})
+IBM_TWO_GATES = frozenset({"cx", "cy", "cz", "swap", "ecr"})
+IBM_ROT2_GATES = frozenset({"rxx", "ryy", "rzz"})
+IBM_SCHEMA = {
+    **obj(
+        {
+            "qasm3": {
+                **string(IBM_MAX_QASM_BYTES, minimum=10),
+                "description": (
+                    "Full OpenQASM 3.0 program string (supports arbitrary universal gates, "
+                    "parameterized rotations, and mid-circuit measurements on up to 156 qubits). "
+                    "Provide either qasm3 OR qubits+gates."
+                ),
+            },
+            "qubits": integer(1, IBM_MAX_QUBITS),
+            "shots": integer(1, IBM_MAX_SHOTS),
+            "gates": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": IBM_MAX_GATES,
+                "items": string(
+                    120,
+                    pattern=r"^\s*[A-Za-z][A-Za-z0-9_]{0,7}(?:\s+[^\s]+){1,4}\s*$",
+                ),
+                "description": (
+                    "Universal gate list (h, x, y, z, s, sdg, t, tdg, sx, sxdg, id, "
+                    "rx/ry/rz/p <theta> <q>, u <theta> <phi> <lam> <q>, "
+                    "cx/cy/cz/swap/ecr <q0> <q1>, rxx/ryy/rzz <theta> <q0> <q1>, ccx <c0> <c1> <t>). "
+                    "Angles accept floats or pi expressions like pi/2 or -0.25*pi."
+                ),
+            },
+            "device": string(100, pattern=r"^ibm_[a-z0-9_]+$"),
+            "optimization_level": integer(0, 3),
+            "include_raw_shots": {"type": "boolean"},
+            "execute_live": {"type": "boolean"},
+        },
+        ("shots",),
+    ),
+    "anyOf": [
+        {"required": ["qasm3", "shots"]},
+        {"required": ["qubits", "gates", "shots"]},
+    ],
+}
 LCO_FIELDS = {
     "target": string(60, pattern=r"^[A-Za-z0-9][A-Za-z0-9 +_.()-]{0,59}$"),
     "ra_deg": {"type": "number", "minimum": 0, "exclusiveMaximum": 360},
@@ -196,6 +247,46 @@ def failed(reason=None):
     return AdapterResult(state="failed", payload={"error": reason} if reason else None)
 
 
+def _parse_angle(token: str) -> float:
+    """Parse finite radian angle (float or simple pi multiple like pi/4, -0.5*pi, 3*pi/4)."""
+    raw = token.strip().lower()
+    if not raw or len(raw) > 48:
+        raise Rejected("invalid_circuit")
+    m = re.fullmatch(
+        r"([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)",
+        raw,
+    )
+    if m:
+        val = float(m.group(1))
+        if not math.isfinite(val):
+            raise Rejected("invalid_circuit")
+        return val
+    m_pi = re.fullmatch(
+        r"([+-])?(?:(\d+(?:\.\d*)?|\.\d+)\s*\*?\s*)?pi(?:\s*/\s*(\d+(?:\.\d*)?|\.\d+))?",
+        raw,
+    )
+    if m_pi:
+        sign = -1.0 if m_pi.group(1) == "-" else 1.0
+        num = float(m_pi.group(2)) if m_pi.group(2) else 1.0
+        den = float(m_pi.group(3)) if m_pi.group(3) else 1.0
+        if den == 0.0:
+            raise Rejected("invalid_circuit")
+        val = sign * (num * math.pi / den)
+        if not math.isfinite(val):
+            raise Rejected("invalid_circuit")
+        return val
+    raise Rejected("invalid_circuit")
+
+
+def _parse_qubit(token: str, num_qubits: int) -> int:
+    if not re.fullmatch(r"\d+", token):
+        raise Rejected("invalid_circuit")
+    idx = int(token)
+    if idx < 0 or idx >= num_qubits:
+        raise Rejected("invalid_circuit")
+    return idx
+
+
 def parse_gates(params):
     gates = []
     for line in params["gates"]:
@@ -210,6 +301,158 @@ def parse_gates(params):
             raise Rejected("invalid_circuit")
         gates.append((op, operands))
     return gates
+
+
+def parse_ibm_gates(params):
+    """Parse universal 1/2/3-qubit and parameterized gates for IBM Heron hardware."""
+    num_qubits = params.get("qubits")
+    if type(num_qubits) is not int or not 1 <= num_qubits <= IBM_MAX_QUBITS:
+        raise Rejected("invalid_circuit")
+    raw_gates = params.get("gates")
+    if not isinstance(raw_gates, list) or not 1 <= len(raw_gates) <= IBM_MAX_GATES:
+        raise Rejected("invalid_circuit")
+    parsed = []
+    for line in raw_gates:
+        if not isinstance(line, str) or not line.strip():
+            raise Rejected("invalid_circuit")
+        op, *args = line.lower().split()
+        if op in IBM_SINGLE_GATES:
+            if len(args) != 1:
+                raise Rejected("invalid_circuit")
+            parsed.append((op, (), (_parse_qubit(args[0], num_qubits),)))
+        elif op in IBM_ROT1_GATES:
+            if len(args) != 2:
+                raise Rejected("invalid_circuit")
+            parsed.append(
+                (op, (_parse_angle(args[0]),), (_parse_qubit(args[1], num_qubits),))
+            )
+        elif op == "u":
+            if len(args) != 4:
+                raise Rejected("invalid_circuit")
+            angles = tuple(_parse_angle(a) for a in args[:3])
+            parsed.append((op, angles, (_parse_qubit(args[3], num_qubits),)))
+        elif op in IBM_TWO_GATES:
+            if len(args) != 2:
+                raise Rejected("invalid_circuit")
+            qs = (_parse_qubit(args[0], num_qubits), _parse_qubit(args[1], num_qubits))
+            if len(set(qs)) != 2:
+                raise Rejected("invalid_circuit")
+            parsed.append((op, (), qs))
+        elif op in IBM_ROT2_GATES:
+            if len(args) != 3:
+                raise Rejected("invalid_circuit")
+            qs = (_parse_qubit(args[1], num_qubits), _parse_qubit(args[2], num_qubits))
+            if len(set(qs)) != 2:
+                raise Rejected("invalid_circuit")
+            parsed.append((op, (_parse_angle(args[0]),), qs))
+        elif op == "ccx":
+            if len(args) != 3:
+                raise Rejected("invalid_circuit")
+            qs = tuple(_parse_qubit(a, num_qubits) for a in args)
+            if len(set(qs)) != 3:
+                raise Rejected("invalid_circuit")
+            parsed.append((op, (), qs))
+        else:
+            raise Rejected("invalid_circuit")
+    return parsed
+
+
+def _inspect_qasm3_offline(qasm3: str) -> dict:
+    """Lightweight OpenQASM 3 validation when qiskit is not installed locally."""
+    text = qasm3.strip()
+    if (
+        not text
+        or len(text.encode("utf-8")) > IBM_MAX_QASM_BYTES
+        or not re.search(r"\bOPENQASM\s+3(?:\.0)?\s*;", text)
+    ):
+        raise Rejected("invalid_qasm3")
+    qubit_total = 0
+    for m in re.finditer(r"\bqubit\s*\[\s*(\d+)\s*\]", text):
+        qubit_total += int(m.group(1))
+    qubit_total += len(re.findall(r"\bqubit\s+[A-Za-z_][A-Za-z0-9_]*\s*;", text))
+    if not 1 <= qubit_total <= IBM_MAX_QUBITS:
+        raise Rejected("invalid_qasm3")
+    clbit_total = sum(
+        int(m.group(1)) for m in re.finditer(r"\bbit\s*\[\s*(\d+)\s*\]", text)
+    )
+    clbit_total += len(re.findall(r"\bbit\s+[A-Za-z_][A-Za-z0-9_]*\s*;", text))
+    gate_lines = [
+        ln.strip()
+        for ln in text.splitlines()
+        if ln.strip()
+        and not ln.strip().startswith(("//", "OPENQASM", "include", "qubit", "bit"))
+    ]
+    return {
+        "input_format": "qasm3",
+        "qubits": qubit_total,
+        "clbits": clbit_total or qubit_total,
+        "gate_count": len(gate_lines),
+    }
+
+
+def validate_ibm_input(params: dict) -> dict:
+    """Validate IBM run parameters (either OpenQASM 3.0 string or universal gates list)."""
+    shots = params.get("shots")
+    if type(shots) is not int or not 1 <= shots <= IBM_MAX_SHOTS:
+        raise Rejected("invalid_circuit")
+    if "qasm3" in params and params["qasm3"] is not None:
+        if "gates" in params and params["gates"] is not None:
+            raise Rejected("provide_either_qasm3_or_gates")
+        qasm3 = params["qasm3"]
+        if not isinstance(qasm3, str):
+            raise Rejected("invalid_qasm3")
+        try:
+            from qiskit import qasm3 as qiskit_qasm3
+        except ImportError:
+            return _inspect_qasm3_offline(qasm3)
+        try:
+            qc = qiskit_qasm3.loads(qasm3)
+        except Exception as exc:
+            raise Rejected("invalid_qasm3") from exc
+        if not 1 <= qc.num_qubits <= IBM_MAX_QUBITS:
+            raise Rejected("invalid_qasm3")
+        return {
+            "input_format": "qasm3",
+            "qubits": qc.num_qubits,
+            "clbits": qc.num_clbits or qc.num_qubits,
+            "gate_count": len(qc.data),
+            "operations": dict(qc.count_ops()),
+        }
+    parsed = parse_ibm_gates(params)
+    ops = dict(Counter(op for op, _, _ in parsed))
+    return {
+        "input_format": "gates",
+        "qubits": params["qubits"],
+        "clbits": params["qubits"],
+        "gate_count": len(parsed),
+        "operations": ops,
+    }
+
+
+def build_ibm_circuit(params: dict):
+    """Construct a Qiskit QuantumCircuit from OpenQASM 3 or universal gate list."""
+    from qiskit import QuantumCircuit
+
+    if "qasm3" in params and params["qasm3"] is not None:
+        from qiskit import qasm3 as qiskit_qasm3
+
+        try:
+            circuit = qiskit_qasm3.loads(params["qasm3"])
+        except Exception as exc:
+            raise Rejected("invalid_qasm3") from exc
+        if not 1 <= circuit.num_qubits <= IBM_MAX_QUBITS:
+            raise Rejected("invalid_qasm3")
+        has_measure = any(inst.operation.name == "measure" for inst in circuit.data)
+        if not has_measure:
+            circuit.measure_all()
+        return circuit
+
+    parsed = parse_ibm_gates(params)
+    circuit = QuantumCircuit(params["qubits"])
+    for op, angles, qs in parsed:
+        getattr(circuit, op)(*angles, *qs)
+    circuit.measure_all()
+    return circuit
 
 
 def fixture_counts(qubits, gates, shots):
@@ -350,51 +593,269 @@ def ibm_runtime(context):
     return service, instance
 
 
+def _ibm_open_instance(service, instance, *, house: bool):
+    if not house:
+        return instance
+    chosen = next(
+        (
+            row["crn"]
+            for row in service.instances()
+            if row.get("crn")
+            and str(row.get("plan")).lower() == "open"
+            and (instance in (None, "auto") or row["crn"] == instance)
+        ),
+        None,
+    )
+    if not chosen:
+        raise Rejected("ibm_open_plan_required")
+    return chosen
+
+
+def ibm_backends(params, context):
+    """Live discovery of operational IBM Quantum hardware backends, queue depths & calibrations."""
+    ibm_house = os.getenv("TOORUS_IBM_HOUSE_ENABLED") == "1"
+    if context.billing_mode == "test" and not ibm_house and context.secret is None:
+        return AdapterResult(
+            {
+                "provider": "IBM Quantum",
+                "billing_mode": "test",
+                "backends": [
+                    {
+                        "name": "ibm_kingston",
+                        "num_qubits": 156,
+                        "operational": True,
+                        "pending_jobs": 0,
+                        "basis_gates": ["cz", "id", "rz", "sx", "x"],
+                        "max_shots": IBM_MAX_SHOTS,
+                        "simulated": True,
+                    }
+                ],
+            },
+            cost_micro=0,
+        )
+    try:
+        service, instance = ibm_runtime(context)
+        instance = _ibm_open_instance(service, instance, house=context.secret is None)
+    except Rejected as exc:
+        return AdapterResult(
+            state="failed",
+            payload={
+                "error": str(exc),
+                "status": 503,
+                "provider": "IBM Quantum",
+                "detail": "IBM Quantum credentials are not configured on this server.",
+            },
+            cost_micro=0,
+        )
+
+    min_qubits = int(params.get("min_qubits", 1))
+    include_calibration = bool(params.get("include_calibration", True))
+    backends = []
+    for backend in service.backends(
+        instance=instance,
+        min_num_qubits=min_qubits,
+        simulator=False,
+        operational=True,
+    ):
+        status = backend.status()
+        cfg = backend.configuration()
+        item = {
+            "name": backend.name,
+            "num_qubits": int(backend.num_qubits),
+            "operational": bool(status.operational),
+            "pending_jobs": int(status.pending_jobs),
+            "status_msg": str(getattr(status, "status_msg", "")),
+            "basis_gates": list(getattr(cfg, "basis_gates", []) or []),
+            "max_shots": int(getattr(cfg, "max_shots", IBM_MAX_SHOTS) or IBM_MAX_SHOTS),
+            "processor_type": getattr(cfg, "processor_type", None),
+            "supports_qasm3": True,
+        }
+        if include_calibration:
+            t1s, t2s, ro, two_q = [], [], [], []
+            try:
+                target = getattr(backend, "target", None)
+                qprops = getattr(target, "qubit_properties", None) if target is not None else None
+                if isinstance(qprops, (list, tuple)) and qprops:
+                    for qp in qprops:
+                        if qp is None:
+                            continue
+                        t1_v = getattr(qp, "t1", None)
+                        t2_v = getattr(qp, "t2", None)
+                        if isinstance(t1_v, (int, float)) and t1_v > 0:
+                            t1s.append(float(t1_v))
+                        if isinstance(t2_v, (int, float)) and t2_v > 0:
+                            t2s.append(float(t2_v))
+                if target is not None and hasattr(target, "get"):
+                    meas_map = target.get("measure")
+                    if isinstance(meas_map, dict):
+                        for props_v in meas_map.values():
+                            err = getattr(props_v, "error", None)
+                            if isinstance(err, (int, float)) and err >= 0:
+                                ro.append(float(err))
+                    for gate_name in ("cz", "ecr", "cx"):
+                        gate_map = target.get(gate_name)
+                        if isinstance(gate_map, dict) and gate_map:
+                            for props_v in gate_map.values():
+                                err = getattr(props_v, "error", None)
+                                if isinstance(err, (int, float)) and err >= 0:
+                                    two_q.append(float(err))
+                            if two_q:
+                                item["native_two_qubit_gate"] = gate_name
+                                break
+            except Exception:
+                pass
+            if not (t1s or t2s or ro):
+                try:
+                    props = backend.properties()
+                    if props is not None:
+                        t1s = [
+                            float(q_val)
+                            for q in range(backend.num_qubits)
+                            if isinstance((q_val := props.t1(q)), (int, float)) and q_val > 0
+                        ]
+                        t2s = [
+                            float(q_val)
+                            for q in range(backend.num_qubits)
+                            if isinstance((q_val := props.t2(q)), (int, float)) and q_val > 0
+                        ]
+                        ro = [
+                            float(err)
+                            for q in range(backend.num_qubits)
+                            if isinstance((err := props.readout_error(q)), (int, float))
+                        ]
+                except Exception:
+                    pass
+            if t1s:
+                t1s.sort()
+                item["median_t1_us"] = round(t1s[len(t1s) // 2] * 1e6, 2)
+            if t2s:
+                t2s.sort()
+                item["median_t2_us"] = round(t2s[len(t2s) // 2] * 1e6, 2)
+            if ro:
+                ro.sort()
+                item["median_readout_error"] = round(ro[len(ro) // 2], 6)
+            if two_q:
+                two_q.sort()
+                item["median_two_qubit_error"] = round(two_q[len(two_q) // 2], 6)
+        backends.append(item)
+
+    backends.sort(key=lambda b: (b["pending_jobs"], -b["num_qubits"], b["name"]))
+    receipt = build_receipt(
+        endpoint_id="ibm.quantum.backends",
+        claim_scope="hardware_qpu_inventory",
+        inputs={"min_qubits": min_qubits, "include_calibration": include_calibration},
+        outputs={
+            "backend_count": len(backends),
+            "backends": [
+                {
+                    "name": b["name"],
+                    "num_qubits": b["num_qubits"],
+                    "pending_jobs": b["pending_jobs"],
+                }
+                for b in backends
+            ],
+        },
+        evidence_kind="instrument",
+        claim_boundary={
+            "verified": f"Live IBM Quantum hardware backend status ({len(backends)} operational non-simulator QPUs).",
+            "unestablished": "Queue depths and calibration metrics drift over time.",
+        },
+        provider_refs=[{"name": "IBM Quantum Runtime", "url": "https://quantum.cloud.ibm.com/"}],
+        negative_controls=[
+            {
+                "name": "all_non_simulator_operational",
+                "passed": all(b["operational"] and b["num_qubits"] >= min_qubits for b in backends),
+                "detail": f"Verified {len(backends)} operational hardware QPU(s).",
+            }
+        ],
+    )
+    return AdapterResult(
+        {
+            "provider": "IBM Quantum",
+            "backend_count": len(backends),
+            "backends": backends,
+            "empirical_receipt": receipt,
+        },
+        cost_micro=0,
+    )
+
+
 def ibm_submit(params, context):
     service, instance = ibm_runtime(context)
     # The operator's zero-price route is limited to a verified Open Plan instance.
-    if context.secret is None:
-        instance = next(
-            (
-                row["crn"]
-                for row in service.instances()
-                if row.get("crn")
-                and str(row.get("plan")).lower() == "open"
-                and (instance in (None, "auto") or row["crn"] == instance)
-            ),
-            None,
-        )
-        if not instance:
-            raise Rejected("ibm_open_plan_required")
-    from qiskit import QuantumCircuit, transpile
+    instance = _ibm_open_instance(service, instance, house=context.secret is None)
+    from qiskit import transpile
     from qiskit_ibm_runtime import SamplerV2
 
+    circuit = build_ibm_circuit(params)
+    raw_qubits = getattr(circuit, "num_qubits", None)
+    num_qubits = (
+        int(raw_qubits)
+        if isinstance(raw_qubits, int) and not isinstance(raw_qubits, bool)
+        else int(params["qubits"])
+    )
     device = (
         service.backend(params["device"], instance=instance)
         if params.get("device")
         else service.least_busy(
             instance=instance,
-            min_num_qubits=params["qubits"],
+            min_num_qubits=num_qubits,
             simulator=False,
             operational=True,
         )
     )
     if (
         device.configuration().simulator
-        or device.num_qubits < params["qubits"]
+        or device.num_qubits < num_qubits
         or not device.status().operational
     ):
         raise Rejected("ibm_backend_unavailable")
-    circuit = QuantumCircuit(params["qubits"])
-    for op, operands in parse_gates(params):
-        getattr(circuit, op)(*operands)
-    circuit.measure_all()
-    compiled = transpile(circuit, device, optimization_level=1, seed_transpiler=7)
+    opt_level = int(params.get("optimization_level", 1))
+    compiled = transpile(
+        circuit, device, optimization_level=opt_level, seed_transpiler=7
+    )
     sampler = SamplerV2(
         mode=device, options={"environment": {"job_tags": [context.call_id]}}
     )
     job = sampler.run([compiled], shots=params["shots"])
-    return Job(job.job_id(), {"request": params, "device": device.name})
+    raw_clbits = getattr(compiled, "num_clbits", None)
+    measured_bits = (
+        int(raw_clbits)
+        if isinstance(raw_clbits, int) and not isinstance(raw_clbits, bool) and raw_clbits > 0
+        else num_qubits
+    )
+    transpiled_ops = {}
+    try:
+        ops_obj = compiled.count_ops()
+        if isinstance(ops_obj, dict):
+            transpiled_ops = {str(k): int(v) for k, v in ops_obj.items()}
+    except Exception:
+        transpiled_ops = {}
+    transpiled_depth = None
+    try:
+        depth_val = compiled.depth()
+        if isinstance(depth_val, int) and not isinstance(depth_val, bool):
+            transpiled_depth = depth_val
+    except Exception:
+        transpiled_depth = None
+    include_raw_shots = (
+        bool(params["include_raw_shots"])
+        if "include_raw_shots" in params
+        else params["shots"] <= MAX_SHOTS
+    )
+    return Job(
+        job.job_id(),
+        {
+            "request": params,
+            "device": device.name,
+            "qubits": num_qubits,
+            "measured_bits": measured_bits,
+            "optimization_level": opt_level,
+            "transpiled_depth": transpiled_depth,
+            "transpiled_ops": transpiled_ops,
+            "include_raw_shots": include_raw_shots,
+        },
+    )
 
 
 def _quantum_summary(counts: dict[str, int], shots: int, qubits: int) -> dict:
@@ -421,6 +882,17 @@ def _quantum_summary(counts: dict[str, int], shots: int, qubits: int) -> dict:
     }
 
 
+def _extract_bitstrings(pub_result) -> list[str]:
+    data = pub_result.data
+    meas = getattr(data, "meas", None)
+    if meas is not None and hasattr(meas, "get_bitstrings"):
+        return list(meas.get_bitstrings())
+    for reg in data.values():
+        if hasattr(reg, "get_bitstrings"):
+            return list(reg.get_bitstrings())
+    raise ValueError("IBM job returned no classical measurement register.")
+
+
 def ibm_poll(job, context):
     service, _ = ibm_runtime(context)
     remote = service.job(job.ref)
@@ -429,25 +901,32 @@ def ibm_poll(job, context):
         return failed()
     if status != "DONE":
         return pending(job.ref)
-    bits = remote.result()[0].data.meas.get_bitstrings()
+    bits = _extract_bitstrings(remote.result()[0])
     request = job.info["request"]
+    qubits = int(job.info.get("qubits") or request.get("qubits") or len(bits[0]))
+    measured_bits = int(job.info.get("measured_bits") or qubits)
     if len(bits) != request["shots"] or any(
-        not re.fullmatch(f"[01]{{{request['qubits']}}}", bit) for bit in bits
+        not re.fullmatch(f"[01]{{{measured_bits}}}", bit) for bit in bits
     ):
         raise ValueError("IBM job measurements differ from the requested dimensions.")
     if remote.backend().name != job.info["device"]:
         raise ValueError("IBM job backend differs from submission.")
     counts = dict(Counter(bits))
     raw_digest = sha256(("\n".join(bits) + "\n").encode()).hexdigest()
-    summary = _quantum_summary(counts, request["shots"], request["qubits"])
+    summary = _quantum_summary(counts, request["shots"], measured_bits)
+    transpiled_stats = {
+        "optimization_level": job.info.get("optimization_level", 1),
+        "depth": job.info.get("transpiled_depth"),
+        "ops": job.info.get("transpiled_ops") or {},
+    }
     receipt = build_receipt(
         endpoint_id="ibm.quantum.run",
         claim_scope="hardware_qpu_measurement",
         inputs=request,
-        outputs=summary,
+        outputs={**summary, "transpiled": transpiled_stats},
         evidence_kind="instrument",
         claim_boundary={
-            "verified": f"Physical SamplerV2 execution on IBM QPU {job.info['device']} ({request['qubits']} qubits, {request['shots']} shots, raw_sha256={raw_digest}).",
+            "verified": f"Physical SamplerV2 execution on IBM QPU {job.info['device']} ({qubits} qubits, {measured_bits} measured bits, {request['shots']} shots, raw_sha256={raw_digest}).",
             "unverified": "Fault-tolerant error-corrected expectation without readout/gate error mitigation.",
         },
         provider_refs=[
@@ -472,21 +951,25 @@ def ibm_poll(job, context):
             },
         ],
     )
-    return AdapterResult(
-        {
-            "provider": "IBM Quantum",
-            "request": request,
-            "provider_job_id": job.ref,
-            "device": job.info["device"],
-            "raw_shots": bits,
-            "counts": counts,
-            "summary": summary,
-            "bit_order": "highest classical bit first",
-            "raw_sha256": raw_digest,
-            "empirical_receipt": receipt,
-        },
-        cost_micro=0,
-    )
+    payload = {
+        "provider": "IBM Quantum",
+        "execution_mode": "live_hardware",
+        "request": request,
+        "provider_job_id": job.ref,
+        "device": job.info["device"],
+        "qubits": qubits,
+        "measured_bits": measured_bits,
+        "transpiled": transpiled_stats,
+        "counts": counts,
+        "summary": summary,
+        "bit_order": "highest classical bit first",
+        "raw_sha256": raw_digest,
+        "empirical_receipt": receipt,
+    }
+    include_raw = job.info.get("include_raw_shots", request["shots"] <= MAX_SHOTS)
+    if include_raw:
+        payload["raw_shots"] = bits
+    return AdapterResult(payload, cost_micro=0)
 
 
 def ibm_cancel(job, context):
@@ -1075,7 +1558,10 @@ class LabsAndHardware(ProviderAdapter):
             return super().execute(endpoint_id, params, context)
         params = provider_params(params)
         try:
-            if endpoint_id in QUANTUM:
+            ibm_info = None
+            if endpoint_id == "ibm.quantum.run":
+                ibm_info = validate_ibm_input(params)
+            elif endpoint_id in QUANTUM:
                 parse_gates(params)
             if (
                 endpoint_id == "ibm.quantum.run"
@@ -1085,8 +1571,12 @@ class LabsAndHardware(ProviderAdapter):
                     {
                         "execution_mode": "dry_run",
                         "validated": True,
-                        "qubits": params["qubits"],
+                        "qubits": ibm_info["qubits"],
+                        "clbits": ibm_info["clbits"],
                         "shots": params["shots"],
+                        "input_format": ibm_info["input_format"],
+                        "gate_count": ibm_info["gate_count"],
+                        "hint": "Set execute_live=true to run on live 156-qubit IBM Heron hardware.",
                     },
                     cost_micro=0,
                 )
@@ -1109,7 +1599,26 @@ class LabsAndHardware(ProviderAdapter):
         return pending(job.ref)
 
     def _fixture(self, endpoint, params, context):
-        if endpoint in QUANTUM:
+        if endpoint == "ibm.quantum.run":
+            info = validate_ibm_input(params)
+            if (
+                info["input_format"] == "gates"
+                and info["qubits"] <= 5
+                and set(info["operations"]) <= {"h", "x", "z", "cx"}
+            ):
+                counts = fixture_counts(
+                    params["qubits"], parse_gates(params), params["shots"]
+                )
+            else:
+                zero = "0" * info["clbits"]
+                counts = {zero: params["shots"]}
+            output = {
+                "request": params,
+                "qubits": info["qubits"],
+                "counts": counts,
+                "shots": params["shots"],
+            }
+        elif endpoint in QUANTUM:
             counts = fixture_counts(
                 params["qubits"], parse_gates(params), params["shots"]
             )
@@ -1191,24 +1700,44 @@ def build_labs_and_hardware(data_dir: Path):
         )
 
     add(
+        "ibm.quantum.backends",
+        "IBM Quantum",
+        "quantum.inventory",
+        obj(
+            {
+                "min_qubits": integer(1, IBM_MAX_QUBITS),
+                "include_calibration": {"type": "boolean"},
+            }
+        ),
+        "Inspect live operational IBM Quantum Heron processors (qubit counts, pending queue depth, basis gates, and median T1/T2/readout calibration) before submitting OpenQASM 3 circuits.",
+        ibm_backends,
+        kind="instrument",
+        mode="free",
+        evidence="instrument",
+        ttl=60,
+        metadata={
+            "operator_plan": "Open",
+            "live_hardware": True,
+            "credential_env": "TOORUS_IBM_TOKEN",
+            "saved_account_opt_in_env": "TOORUS_IBM_HOUSE_ENABLED",
+        },
+    )
+    add(
         "ibm.quantum.run",
         "IBM Quantum",
         "quantum.run",
-        obj(
-            {
-                **CIRCUIT,
-                "device": string(100, pattern=r"^ibm_[a-z0-9_]+$"),
-                "execute_live": {"type": "boolean"},
-            },
-            CIRCUIT_REQUIRED,
-        ),
-        "Validate an IBM circuit. Set execute_live=true on a live instance to submit a Sampler job with your key or an operator Open Plan instance.",
+        IBM_SCHEMA,
+        "Run any OpenQASM 3.0 program or universal gate circuit (1-156 qubits, up to 8192 shots, universal parameterized gates) on live IBM Quantum Heron hardware. Set execute_live=true to submit a real SamplerV2 job.",
         kind="instrument",
         mode="metered",
         evidence="instrument",
         asynchronous=True,
         metadata={
             "operator_plan": "Open",
+            "live_hardware": True,
+            "supports_qasm3": True,
+            "max_qubits": IBM_MAX_QUBITS,
+            "max_shots": IBM_MAX_SHOTS,
             "byok": True,
             "credential_env": "TOORUS_IBM_TOKEN",
             "saved_account_opt_in_env": "TOORUS_IBM_HOUSE_ENABLED",

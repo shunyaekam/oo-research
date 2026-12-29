@@ -4,8 +4,8 @@ CLI-first ($0 guest start): pre-screen hypotheses fast via server-side reducers 
 One-line setup for any AI agent:
   set up toorus - https://research.shunyaekam.com/toorus/llms.txt
 
-Use BASE=https://api.research.shunyaekam.com or your operator's base URL.
-Live console ($0 Instant Free Guest Session + Receipt Verifier): https://api.research.shunyaekam.com/console
+Use BASE=https://toorus.shunyaekam.com or your operator's base URL.
+Live console ($0 Instant Free Guest Session + Receipt Verifier): https://toorus.shunyaekam.com/console
 Public storefront & evidence: https://research.shunyaekam.com/toorus/
 
 Copy-paste agent skills
@@ -22,7 +22,7 @@ Empirical findings
 
 1. Start in 10 seconds (CLI-first, zero token bloat, zero API keys).
    Local / coding agent (Recommended — CLI):
-     curl -fsSL https://api.research.shunyaekam.com/install.sh | sh
+     curl -fsSL https://toorus.shunyaekam.com/install.sh | sh
      toorus login --guest
    Set TOORUS_TOKEN, run toorus login --guest, or run toorus login --token TOKEN. Use TOORUS_URL or toorus config set-url BASE for another deployment.
    Direct HTTP agent: POST BASE/orgs/guest for an instant $0 token, then send HTTPS calls with X-Toorus-Token (or Authorization: Bearer).
@@ -38,7 +38,7 @@ Empirical findings
    On HTTP 402 insufficient_balance, show topup_url to the account owner and reuse the same intent after funding. On HTTP 402 route_max_cost, choose a cheaper route or obtain approval for a higher cap and send a new key. CLI exit 4 covers both.
    On HTTP 202 with X-Toorus-Async, keep call_id. POST /calls/CALL_ID/poll, call MCP poll_call, or run toorus calls poll CALL_ID --await. CLI exits 0 on completion, 2 on confirmed provider failure, and 3 on local wait timeout. Poll the same call_id after a timeout.
    On HTTP 202 safety_require_approval, keep review_id. After operator approval, repeat the original request with the same key.
-   Full API guide: https://api.research.shunyaekam.com/llms.txt
+   Full API guide: https://toorus.shunyaekam.com/llms.txt
 
 Public evidence routes
 - Science coverage — https://research.shunyaekam.com/toorus/routes/science-coverage.json

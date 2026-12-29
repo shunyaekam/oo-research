@@ -17,7 +17,7 @@ from urllib.parse import quote
 from xml.sax.saxutils import escape as xml_escape
 
 VERSION = "0.3.0"
-DEFAULT_BASE_URL = "https://api.research.shunyaekam.com"
+DEFAULT_BASE_URL = "https://toorus.shunyaekam.com"
 DEFAULT_PUBLIC_SITE = "https://research.shunyaekam.com"
 REPO_URL = "https://github.com/shunyaekam/oo-research"
 PYPI_PACKAGE = "toorus"
@@ -71,6 +71,48 @@ AI_CRAWLERS: tuple[str, ...] = (
 
 FLAGSHIP_TOOLS: tuple[dict[str, str], ...] = (
     {
+        "id": "ibm.quantum.backends",
+        "required": "none",
+        "price": "$0",
+        "summary": "LIVE HARDWARE: Inspect operational 156-qubit IBM Heron QPUs, queue depth, basis gates & T1/T2 calibration",
+    },
+    {
+        "id": "ibm.quantum.run",
+        "required": "qasm3 + shots | qubits + gates + shots",
+        "price": "$0 free / PAYG",
+        "summary": "LIVE HARDWARE: Run uncaged OpenQASM 3.0 or universal gates (1-156q, up to 8192 shots) on real IBM Heron QPUs",
+    },
+    {
+        "id": "kiwisdr.spectrum.capture",
+        "required": "station, freq_khz, bandwidth_khz",
+        "price": "$0",
+        "summary": "LIVE HARDWARE: Capture live HF radio spectrum (10-30000 kHz) from global KiwiSDR antennas (station='auto')",
+    },
+    {
+        "id": "satnogs.observations.list",
+        "required": "none",
+        "price": "$0",
+        "summary": "LIVE HARDWARE: Query real satellite RF ground-station observations & waterfalls from global SatNOGS network",
+    },
+    {
+        "id": "lco.archive.search",
+        "required": "target_name | ra + dec",
+        "price": "$0",
+        "summary": "LIVE OBSERVATORY: Query Las Cumbres global robotic telescope network for reduced FITS frames",
+    },
+    {
+        "id": "astro.fits.reduce",
+        "required": "url",
+        "price": "$0",
+        "summary": "Server-side FITS photometry reducer (<4 KB JSON + SHA-256 receipt)",
+    },
+    {
+        "id": "astro.falsify.target",
+        "required": "ra, dec",
+        "price": "$0",
+        "summary": "1-call astronomy falsification (Gaia, AllWISE, MAST, optional NIST)",
+    },
+    {
         "id": "science.novelty.audit",
         "required": "query",
         "price": "$0",
@@ -83,52 +125,10 @@ FLAGSHIP_TOOLS: tuple[dict[str, str], ...] = (
         "summary": "1-call drug target dossier (UniProt, AlphaFold, OpenTargets, ClinicalTrials, EuropePMC)",
     },
     {
-        "id": "chem.compound.profile",
-        "required": "compound",
-        "price": "$0",
-        "summary": "1-call small-molecule profile + safety card (PubChem, MyChem, ChEMBL, OpenFDA)",
-    },
-    {
-        "id": "materials.candidate.screen",
-        "required": "elements",
-        "price": "$0",
-        "summary": "1-call cathode/crystal screen (OPTIMADE, OpenAlex, DataCite)",
-    },
-    {
-        "id": "ibm.quantum.run",
-        "required": "qubits, shots, gates",
-        "price": "$0 free / PAYG",
-        "summary": "156-qubit IBM Quantum Heron QPU execution (non-simulator receipt)",
-    },
-    {
-        "id": "astro.falsify.target",
-        "required": "ra, dec",
-        "price": "$0",
-        "summary": "1-call astronomy falsification (Gaia, AllWISE, MAST, optional NIST)",
-    },
-    {
-        "id": "astro.fits.reduce",
-        "required": "url",
-        "price": "$0",
-        "summary": "Server-side FITS photometry reducer (<4 KB JSON + SHA-256 receipt)",
-    },
-    {
-        "id": "chembl.bioassay.search",
-        "required": "target_chembl_id | molecule_chembl_id",
-        "price": "$0",
-        "summary": "Server-side ChEMBL IC50/Ki/Kd/EC50 potency rollup + receipt",
-    },
-    {
         "id": "nist.asd.lines",
         "required": "wavelength_nm",
         "price": "$0",
         "summary": "NIST Atomic Spectra transition lookup & spike falsification",
-    },
-    {
-        "id": "tu.openfda.drug.events",
-        "required": "search",
-        "price": "$0",
-        "summary": "OpenFDA FAERS adverse drug event search (read-only)",
     },
 )
 
@@ -394,40 +394,42 @@ def render_llms_txt(
 
     text = f"""# TOORUS {VERSION}
 
-> Zero-key scientific execution & proof layer for AI agents: 1-call composite dossiers, live 156-qubit IBM Quantum Heron QPU ($0 Open Plan), server-side FITS/ChEMBL reducers, spend-capped approvals, and offline SHA-256 proof bundles. {catalog_label}.
+> Physical Reality API for frontier AI agents: give Claude Code, Codex, or any autonomous agent one API and one capped wallet to run real experiments on real physical hardware — starting with uncaged 156-qubit IBM Quantum Heron OpenQASM 3 QPUs, live global KiwiSDR RF antennas, SatNOGS ground stations, and LCO telescope archives — returning verifiable raw instrument receipts. {catalog_label}.
 
-## Verified Benchmark (`SciAct-Eval v2`, 2026-12-19, `gpt-5.6-luna`)
-
-- **Score:** **4/4 (100%, 0 errors)** vs **2/4 (50%)** Plain Bash/Python & **2/4 (50%)** Harvard ToolUniverse v1.6.4 (`$0.00` external spend).
-- **Live QPU (`T3.1`):** Real non-simulator 156q IBM Heron `ibm_kingston` job `dcjgrhsf4m3s73cerbeg`, Bell fidelity **0.96875** (256 shots, `$0`).
-- **1-call dossier (`T1.2`, TP53):** **36.7s / 4 cmds / 0 errs** vs `98.1s` Bash (`13` cmds) & `84.0s` ToolUniverse (`6` cmds).
-- **Tamper-evident proof (`T4.3`):** Standalone offline SHA-256 bundle; rejects 1-byte tampering without an LLM.
-
-## 3-Step Zero-Key Quickstart
+## Live Physical Hardware Quickstart (Zero API Keys)
 
 ```bash
-# 1. Instant $0 guest bearer token (no KYC, no API keys)
+# 1. Instant $0 guest bearer token (no KYC, no vendor keys)
 TOKEN=$(curl -sS -X POST {base}/orgs/guest | python3 -c "import sys,json;print(json.load(sys.stdin)['token'])")
-# 2. Search catalog (FTS5 + synonyms) & call a 1-call composite or live tool
-curl -sS "{base}/catalog/search?q=drug+target+dossier&limit=5"
-curl -sS -X POST {base}/call/bio.target.dossier -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $(uuidgen)" -H "Content-Type: application/json" -d '{{"gene_symbol":"TP53"}}' > out.json
-# 3. Verify receipt offline/online (or inspect permanent receipt URL GET {base}/r/<sha>)
-curl -sS -X POST {base}/verify -H "Content-Type: application/json" -d @out.json
+
+# 2. Inspect live 156-qubit IBM Heron QPUs (queue depth, basis gates, T1/T2 calibration)
+curl -sS -X POST {base}/call/ibm.quantum.backends -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $(uuidgen)" -H "Content-Type: application/json" -d '{{}}'
+
+# 3. Execute real OpenQASM 3.0 circuit on physical 156q IBM Heron hardware (returns 202 call_id → poll)
+curl -sS -X POST {base}/call/ibm.quantum.run -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $(uuidgen)" -H "Content-Type: application/json" -d '{{"qasm3":"OPENQASM 3.0; include \\"stdgates.inc\\"; qubit[2] q; bit[2] c; h q[0]; ry(0.785398) q[1]; cx q[0], q[1]; c = measure q;","shots":256,"execute_live":true}}'
+
+# 4. Capture live HF RF spectrum (10 MHz WWV atomic clock carrier) from a real physical KiwiSDR antenna
+curl -sS -X POST {base}/call/kiwisdr.spectrum.capture -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $(uuidgen)" -H "Content-Type: application/json" -d '{{"station":"auto","freq_khz":10000,"bandwidth_khz":10}}'
+
+# 5. Poll async hardware job → receive raw instrument measurements + SHA-256 empirical_receipt
+curl -sS -X POST {base}/calls/$CALL_ID/poll -H "Authorization: Bearer $TOKEN"
 ```
 
-CLI: `curl -fsSL {base}/install.sh | sh && toorus login --guest` · Thin MCP (`~1.9k` tok vs `35k+` raw): `{base}/mcp`.
+Thin MCP (`~1.9k` tok): `{base}/mcp` · OAuth 2.1 DCR + PKCE supported for ChatGPT/Claude Connectors.
+Live QPU proof: `ibm_kingston` (156q) job `dcjgrhsf4m3s73cerbeg` (Bell fidelity `0.96875`, `4/4` pilot verified).
 
-## Flagship Tools (Exact IDs & Required Params)
+## Flagship Physical Instruments & Data Reducers
 
 | Endpoint ID | Required Params | Price | Capability |
 | :--- | :--- | :--- | :--- |
 {chr(10).join(flagship_rows)}
 
-## Machine Discovery & Skills
+## Machine Discovery & Governance
 
+- Spend caps & HITL: `X-Toorus-Route-Max-Cost` (integer micro-USD) · `POST /approvals` → `/approve/{{approval_id}}`
 - [A2A Agent Card]({base}/.well-known/agent.json) · [A2A v1.0 Card]({base}/.well-known/agent-card.json) · [MCP Discovery]({base}/.well-known/mcp.json) · [OpenAPI 3.1]({base}/openapi.json)
 - [Full Catalog Index]({base}/llms-full.txt) · [Contracts]({base}/contracts) · [Console & Verifier]({base}/console)
-- Skills: [audit-paper]({base}/skills/audit-paper/SKILL.md) · [hunt-empirical]({base}/skills/hunt-empirical/SKILL.md) · [measure-live]({base}/skills/measure-live/SKILL.md){receipt_line}
+- Skills: [measure-live]({base}/skills/measure-live/SKILL.md) · [audit-paper]({base}/skills/audit-paper/SKILL.md) · [hunt-empirical]({base}/skills/hunt-empirical/SKILL.md){receipt_line}
 """
     return text.strip() + "\n"
 

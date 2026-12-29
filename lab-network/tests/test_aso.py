@@ -79,6 +79,17 @@ class _FakeRegistry:
                 "input_schema": {"type": "object", "required": ["elements"]},
                 "metadata": {"composite": True},
             },
+            "ibm.quantum.backends": {
+                "id": "ibm.quantum.backends",
+                "provider": "IBM Quantum",
+                "capability": "quantum.inventory",
+                "kind": "instrument",
+                "mode": "free",
+                "price_micro": 0,
+                "description": "Inspect live 156q IBM Heron QPUs, queue depth & calibration.",
+                "input_schema": {"type": "object"},
+                "metadata": {"live_hardware": True},
+            },
             "ibm.quantum.run": {
                 "id": "ibm.quantum.run",
                 "provider": "IBM Quantum",
@@ -86,9 +97,40 @@ class _FakeRegistry:
                 "kind": "instrument",
                 "mode": "metered",
                 "price_micro": 0,
-                "description": "Submit a live 156q IBM Quantum Heron circuit.",
-                "input_schema": {"type": "object", "required": ["qubits", "shots", "gates"]},
-                "metadata": {"operator_plan": "Open"},
+                "description": "Submit a live 156q IBM Quantum Heron OpenQASM 3 circuit.",
+                "input_schema": {"type": "object", "required": ["shots"]},
+                "metadata": {"operator_plan": "Open", "live_hardware": True},
+            },
+            "kiwisdr.spectrum.capture": {
+                "id": "kiwisdr.spectrum.capture",
+                "provider": "KiwiSDR",
+                "capability": "radio.observe",
+                "kind": "instrument",
+                "mode": "free",
+                "price_micro": 0,
+                "description": "Live HF radio spectrum capture from global KiwiSDR antennas.",
+                "input_schema": {"type": "object", "required": ["station", "freq_khz", "bandwidth_khz"]},
+                "metadata": {"live_hardware": True},
+            },
+            "satnogs.observations.list": {
+                "id": "satnogs.observations.list",
+                "provider": "SatNOGS",
+                "capability": "radio.observe",
+                "kind": "data",
+                "mode": "free",
+                "price_micro": 0,
+                "description": "Live satellite RF ground-station observations.",
+                "input_schema": {"type": "object"},
+            },
+            "lco.archive.search": {
+                "id": "lco.archive.search",
+                "provider": "Las Cumbres Observatory",
+                "capability": "astro.archive",
+                "kind": "data",
+                "mode": "free",
+                "price_micro": 0,
+                "description": "Search live LCO robotic telescope reduced FITS frames.",
+                "input_schema": {"type": "object"},
             },
             "astro.falsify.target": {
                 "id": "astro.falsify.target",
@@ -177,9 +219,9 @@ def test_llms_txt_compact_and_high_signal():
     raw_bytes = len(text.encode("utf-8"))
     assert raw_bytes < 6144, f"llms.txt exceeded 6 KB: {raw_bytes}"
     assert raw_bytes < 8192
-    assert "4/4" in text
-    assert "ibm_kingston" in text
-    assert "dcjgrhsf4m3s73cerbeg" in text
+    assert "OpenQASM 3.0" in text
+    assert "ibm.quantum.backends" in text
+    assert "kiwisdr.spectrum.capture" in text
     assert "https://api.example.com/orgs/guest" in text
     assert "https://api.example.com/.well-known/agent.json" in text
     assert "https://api.example.com/.well-known/agent-card.json" in text
@@ -189,7 +231,6 @@ def test_llms_txt_compact_and_high_signal():
     assert "https://api.example.com/r/" + "a" * 64 in text
     for item in aso.FLAGSHIP_TOOLS:
         assert item["id"] in text
-    assert "target_chembl_id | molecule_chembl_id" in text
 
 
 def test_llms_full_txt_grouped_by_domain():
@@ -314,12 +355,13 @@ def test_static_server_json_and_llms_txt():
 
     static_llms = (ROOT / "toorus" / "llms.txt").read_text(encoding="utf-8")
     assert len(static_llms.encode("utf-8")) < 6144
-    assert "4/4" in static_llms
-    assert "ibm_kingston" in static_llms
+    assert "https://toorus.shunyaekam.com/orgs/guest" in static_llms
+    assert "api.research.shunyaekam.com" not in static_llms
+    assert "ibm.quantum.backends" in static_llms
+    assert "ibm.quantum.run" in static_llms
+    assert "kiwisdr.spectrum.capture" in static_llms
     assert "bio.target.dossier" in static_llms
-    assert "chem.compound.profile" in static_llms
     assert "science.novelty.audit" in static_llms
-    assert "materials.candidate.screen" in static_llms
 
 
 def test_aso_eval_dry_run_and_offline_self_discovery():

@@ -18,11 +18,11 @@ set up toorus - https://research.shunyaekam.com/toorus/llms.txt
 Or connect directly via CLI / MCP:
 
 ```sh
-curl -fsSL https://api.research.shunyaekam.com/install.sh | sh
+curl -fsSL https://toorus.shunyaekam.com/install.sh | sh
 toorus login --guest
 ```
 
-For paid routes, fund one balance at `https://api.research.shunyaekam.com/console` or run `toorus topup AMOUNT_USD`.
+For paid routes, fund one balance at `https://toorus.shunyaekam.com/console` or run `toorus topup AMOUNT_USD`.
 
 ## Escalation ladder (cheapest live signal first)
 
@@ -66,4 +66,4 @@ Every completed run returns a provider job/order ID, observation conditions, and
 toorus verify live-receipt.json
 ```
 
-Or paste the receipt JSON into the **Verify lab receipt** panel at `https://api.research.shunyaekam.com/console#verify`.
+Or paste the receipt JSON into the **Verify lab receipt** panel at `https://toorus.shunyaekam.com/console#verify`.

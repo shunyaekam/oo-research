@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-default_url=https://api.research.shunyaekam.com
+default_url=https://toorus.shunyaekam.com
 default_source='git+https://github.com/shunyaekam/oo-research.git@feat/toorus-platform#subdirectory=lab-network'
 source_spec=$default_source
 url=

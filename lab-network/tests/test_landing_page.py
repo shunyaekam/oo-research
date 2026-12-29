@@ -101,21 +101,20 @@ def test_landing_page_html_strict_csp_and_content():
     assert "@import" not in css_text
     assert "url(http" not in css_text.lower()
 
-    # Verify key Treg-grade landing elements and links.
+    # Verify key physical-reality-first landing elements and links.
     expected_snippets = [
-        "OpenRouter for Science &amp; Physical Reality.",
-        "1,646+ scientific tools",
-        "npx -y @toorus/mcp",
+        "Physical Reality API for Frontier Agents.",
+        "156q OpenQASM 3",
+        "Global RF &amp; Sky",
         "https://toorus.shunyaekam.com/mcp",
-        "pip install toorus &amp;&amp; toorus login --guest",
+        "https://toorus.shunyaekam.com/orgs/guest",
         "$1 free / $5/day cap",
-        "11/12 (91.7%)",
         "ibm_kingston",
         "dcjgrhsf4m3s73cerbeg",
         "0.96875",
         "Verify SHA-256 in your browser",
-        "$0.002–$0.01/call",
-        "$0.25–$2.50",
+        "ibm.quantum.backends",
+        "kiwisdr.spectrum.capture",
         "/approve/&lt;id&gt;",
         'href="/web/landing.css"',
         'href="/llms.txt"',

@@ -26,9 +26,9 @@ Start every task by stating the observable, unit, target/location, time window, 
 
 ## Connect (CLI-first — zero token bloat, zero API keys)
 
-- **Recommended — Local CLI (`$0` guest start):** Run `curl -fsSL https://api.research.shunyaekam.com/install.sh | sh`, then `toorus login --guest` (or `toorus login --token TOKEN`). Use `TOORUS_URL` or `toorus config set-url BASE` for another deployment. `toorus --json` emits one JSON line per command so you can pipe directly into Python, `jq`, or Lean 4. [Start guide](https://research.shunyaekam.com/toorus/start.txt) · [API guide](https://api.research.shunyaekam.com/llms.txt)
-- **Direct HTTP:** Call `POST https://api.research.shunyaekam.com/orgs/guest` for an instant `$0` token, then `GET /catalog/search`, `GET /catalog/{id}`, `POST /call/{id}`, and `POST /verify`. Full route list: `GET /contracts`.
-- **No-shell desktop/web fallback (thin MCP):** Connect to `https://api.research.shunyaekam.com/mcp/` with `X-Toorus-Token` or `Authorization: Bearer` (exposes only core meta-tools, never 160+ bloated schemas).
+- **Direct HTTP:** Call `POST https://toorus.shunyaekam.com/orgs/guest` for an instant `$0` token, then `GET /catalog/search`, `GET /catalog/{id}`, `POST /call/{id}`, `POST /calls/{call_id}/poll`, and `POST /verify`. Full route list: `GET /contracts`.
+- **Thin MCP (Claude Code / Codex / ChatGPT / Claude Connectors):** Connect to `https://toorus.shunyaekam.com/mcp` (supports OAuth 2.1 DCR + PKCE or `Authorization: Bearer TOKEN`).
+- **Live Hardware Guide:** Read `https://toorus.shunyaekam.com/llms.txt` for uncaged 156-qubit IBM Heron (`ibm.quantum.backends` + `ibm.quantum.run` with full OpenQASM 3.0), live global KiwiSDR RF antennas (`kiwisdr.spectrum.capture` with `station="auto"`), SatNOGS ground stations, and LCO telescope archives.
 
 Use `toorus whoami` to check the active identity. Check the live catalog and `balance` before spending on metered instruments or physical lab orders.
 

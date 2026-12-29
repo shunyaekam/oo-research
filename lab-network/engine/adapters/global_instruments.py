@@ -24,6 +24,7 @@ import httpx
 from jsonschema import Draft202012Validator
 
 from ..catalog import AdapterResult, ExecutionContext
+from ..verify_receipt import build_receipt
 from . import choices, entry, integer, obj, provider_params, string
 from .labs_and_hardware import (
     AWS_PRICE,
@@ -1574,67 +1575,136 @@ def kiwi_connect():
     return connect
 
 
-def kiwi_submit(_adapter, params, context):
+def _kiwi_public_candidates(adapter, requested: str, context) -> list[dict]:
+    """Resolve verified public KiwiSDR receiver(s) from the live KiwiSDR directory."""
+    listing = kiwi_list(adapter, {"limit": 500}, context)
+    stations = (listing.payload or {}).get("stations") or []
+    if not stations:
+        raise Rejected("kiwi_public_directory_unavailable")
+
+    def _to_ws(row: dict) -> dict | None:
+        parsed = urlsplit(row["url"])
+        if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+            return None
+        ws_scheme = "wss" if parsed.scheme == "https" else "ws"
+        return {
+            "station": row["station"],
+            "url": f"{ws_scheme}://{parsed.netloc}",
+            "ceiling": 30_000.0,
+            "correction": -13.0,
+            "offset": 0.0,
+            "max_zoom": 14,
+        }
+
+    if requested.lower() != "auto":
+        req_low = requested.lower()
+        for row in stations:
+            if row["station"].lower() == req_low or row["station"].split(":")[0].lower() == req_low:
+                cand = _to_ws(row)
+                if cand:
+                    return [cand]
+        raise Rejected("kiwi_station_not_found_in_public_directory")
+
+    # Prefer direct :8073 IP/host receivers first (fast handshake), then proxy.kiwisdr.com.
+    ranked = sorted(
+        stations,
+        key=lambda r: (
+            0 if r["station"].endswith(":8073") else (1 if "proxy.kiwisdr.com" in r["station"] else 2),
+            r["station"],
+        ),
+    )
+    candidates = []
+    for row in ranked:
+        cand = _to_ws(row)
+        if cand:
+            candidates.append(cand)
+        if len(candidates) >= 10:
+            break
+    if not candidates:
+        raise Rejected("kiwi_public_directory_unavailable")
+    return candidates
+
+
+def kiwi_submit(adapter, params, context):
     kiwi_connect()
-    try:
-        settings = json.loads(os.getenv("TOORUS_KIWI_STATIONS", "{}"))[
-            params["station"]
-        ]
-        url = urlsplit(settings["url"])
-        ceiling = float(settings["max_freq_khz"])
-        correction = float(settings["calibration_db"])
-        offset = float(settings.get("offset_khz", 0))
-        max_zoom = settings.get("max_zoom", 14)
-        if (
-            url.scheme not in {"ws", "wss"}
-            or not url.hostname
-            or url.username
-            or url.query
-            or url.fragment
-            or url.path not in {"", "/"}
-            or not all(math.isfinite(value) for value in (ceiling, correction, offset))
-            or not 1_000 <= ceiling <= 40_000
-            or type(max_zoom) is not int
-            or not 1 <= max_zoom <= 14
-        ):
-            raise ValueError
-    except (ValueError, KeyError, TypeError) as exc:
-        raise Rejected("kiwi_receiver_requires_operator_configuration") from exc
-    center = params["freq_khz"] - offset
-    bandwidth = params["bandwidth_khz"]
-    if center - bandwidth / 2 < 0 or center + bandwidth / 2 > ceiling:
+    configured = json.loads(os.getenv("TOORUS_KIWI_STATIONS", "{}"))
+    if params["station"] in configured:
+        try:
+            settings = configured[params["station"]]
+            url = urlsplit(settings["url"])
+            ceiling = float(settings["max_freq_khz"])
+            correction = float(settings["calibration_db"])
+            offset = float(settings.get("offset_khz", 0))
+            max_zoom = settings.get("max_zoom", 14)
+            if (
+                url.scheme not in {"ws", "wss"}
+                or not url.hostname
+                or url.username
+                or url.query
+                or url.fragment
+                or url.path not in {"", "/"}
+                or not all(math.isfinite(value) for value in (ceiling, correction, offset))
+                or not 1_000 <= ceiling <= 40_000
+                or type(max_zoom) is not int
+                or not 1 <= max_zoom <= 14
+            ):
+                raise ValueError
+        except (ValueError, KeyError, TypeError) as exc:
+            raise Rejected("kiwi_receiver_requires_operator_configuration") from exc
+        center = params["freq_khz"] - offset
+        bandwidth = params["bandwidth_khz"]
+        if center - bandwidth / 2 < 0 or center + bandwidth / 2 > ceiling:
+            raise Rejected("kiwi_band_outside_receiver_range")
+        return Job(
+            "kiwi-" + context.call_id,
+            {
+                "url": f"{url.scheme}://{url.netloc}",
+                "ceiling": ceiling,
+                "correction": correction,
+                "offset": offset,
+                "max_zoom": max_zoom,
+                "station": params["station"],
+                "frequency": center,
+                "bandwidth": bandwidth,
+            },
+        )
+
+    if os.getenv("TOORUS_KIWI_PUBLIC_ENABLED") != "1":
+        raise Rejected("kiwi_receiver_requires_operator_configuration")
+
+    center = float(params["freq_khz"])
+    bandwidth = float(params["bandwidth_khz"])
+    if center - bandwidth / 2 < 0 or center + bandwidth / 2 > 30_000.0:
         raise Rejected("kiwi_band_outside_receiver_range")
+    candidates = _kiwi_public_candidates(adapter, params["station"], context)
+    primary = candidates[0]
     return Job(
         "kiwi-" + context.call_id,
         {
-            "url": f"{url.scheme}://{url.netloc}",
-            "ceiling": ceiling,
-            "correction": correction,
-            "offset": offset,
-            "max_zoom": max_zoom,
-            "station": params["station"],
+            **primary,
+            "candidates": candidates,
+            "requested_station": params["station"],
             "frequency": center,
             "bandwidth": bandwidth,
         },
     )
 
 
-def kiwi_poll(_adapter, job, _context):
+def _kiwi_capture_single(conn, info: dict, *, per_station_deadline_s: float) -> AdapterResult | None:
     from struct import unpack_from
 
-    info = job.info
     base = info["ceiling"]
     center, bandwidth = info["frequency"], info["bandwidth"]
     zoom = min(info["max_zoom"], max(0, math.floor(math.log2(base / bandwidth))))
     span = base / 2**zoom
     start = max(0, min(center - span / 2, base - span))
     unit = base / (1024 * 2 ** info["max_zoom"])
-    counter = round(start / unit)
-    conn = kiwi_connect()
-    deadline = monotonic() + 16
+    step = 1 << max(0, info["max_zoom"] - zoom)
+    counter = (round(start / unit) // step) * step
+    deadline = monotonic() + per_station_deadline_s
     target = info["url"] + f"/kiwi/{int(time())}/W/F"
     with conn(
-        target, open_timeout=8, close_timeout=2, max_size=65_536, proxy=None
+        target, open_timeout=min(5, per_station_deadline_s), close_timeout=2, max_size=2_097_152, proxy=None
     ) as socket:
         socket.send("SET auth t=kiwi p=")
         setup = False
@@ -1645,7 +1715,7 @@ def kiwi_poll(_adapter, job, _context):
             if message.startswith(b"MSG"):
                 if re.search(rb"\bbadp=[1-9]|\btoo_busy=", message):
                     return failed("kiwi_receiver_unavailable")
-                if not setup and b"wf_setup" in message:
+                if not setup and (b"wf_setup" in message or b"wf_fft_size" in message):
                     for command in (
                         f"SET zoom={zoom} start={counter}",
                         "SET maxdb=-10 mindb=-110",
@@ -1658,7 +1728,7 @@ def kiwi_poll(_adapter, job, _context):
             if not setup or not message.startswith(b"W/F") or len(message) != 1040:
                 continue
             first_bin, zoom_flags, sequence = unpack_from("<III", message, 4)
-            if first_bin != counter or (zoom_flags & 0xFFFF) != zoom:
+            if abs(first_bin - counter) > step or (zoom_flags & 0xFFFF) != zoom:
                 continue
             spacing = span / 1024
             bins = []
@@ -1672,19 +1742,94 @@ def kiwi_poll(_adapter, job, _context):
                 continue
             levels = [level for _, level in bins]
             noise = median(levels)
+            peak_bin = max(bins, key=lambda pair: pair[1])
+            peak_to_median = peak_bin[1] - noise
+            summary = {
+                "station": info["station"],
+                "freq_khz": round(center + info["offset"], 4),
+                "bandwidth_khz": bandwidth,
+                "bin_count": len(bins),
+                "median_bin_dbm": noise,
+                "peak_freq_khz": round(peak_bin[0], 4),
+                "peak_dbm": peak_bin[1],
+                "peak_to_median_db": peak_to_median,
+                "waterfall_sequence": sequence,
+            }
+            receipt = build_receipt(
+                endpoint_id="kiwisdr.spectrum.capture",
+                claim_scope="live_rf_spectrum_measurement",
+                inputs={
+                    "station": info.get("requested_station", info["station"]),
+                    "freq_khz": center + info["offset"],
+                    "bandwidth_khz": bandwidth,
+                },
+                outputs=summary,
+                evidence_kind="instrument",
+                claim_boundary={
+                    "verified": f"Live physical HF RF waterfall capture from KiwiSDR station {info['station']} ({len(bins)} bins, peak {peak_bin[1]} dBm at {peak_bin[0]:.2f} kHz).",
+                    "unestablished": "Uncalibrated local antenna gain/ionospheric propagation path effects beyond receiver calibration offset.",
+                },
+                provider_refs=[
+                    {
+                        "name": "KiwiSDR",
+                        "station": info["station"],
+                        "url": info["url"],
+                    }
+                ],
+                negative_controls=[
+                    {
+                        "name": "nonzero_waterfall_bins",
+                        "passed": len(bins) >= 3,
+                        "detail": f"Captured {len(bins)} valid spectrum bins above floor.",
+                    }
+                ],
+            )
             return AdapterResult(
                 {
+                    "execution_mode": "live_hardware",
                     "station": info["station"],
+                    "station_url": info["url"],
                     "waterfall_sequence": sequence,
                     "bin_width_khz": spacing,
                     "bins_khz_dbm": bins,
                     "calibration_db": info["correction"],
                     "median_bin_dbm": noise,
-                    "peak_to_median_db": max(levels) - noise,
+                    "peak_freq_khz": round(peak_bin[0], 4),
+                    "peak_dbm": peak_bin[1],
+                    "peak_to_median_db": peak_to_median,
+                    "empirical_receipt": receipt,
                 },
                 cost_micro=0,
             )
-    raise TimeoutError("No matching KiwiSDR waterfall frame arrived.")
+    return None
+
+
+def kiwi_poll(_adapter, job, _context):
+    info = job.info
+    conn = kiwi_connect()
+    candidates = info.get("candidates")
+    if not candidates:
+        res = _kiwi_capture_single(conn, info, per_station_deadline_s=16.0)
+        if res is not None:
+            return res
+        raise TimeoutError("No matching KiwiSDR waterfall frame arrived.")
+
+    last_err = None
+    for cand in candidates:
+        attempt = {
+            **cand,
+            "requested_station": info.get("requested_station", cand["station"]),
+            "frequency": info["frequency"],
+            "bandwidth": info["bandwidth"],
+        }
+        try:
+            res = _kiwi_capture_single(conn, attempt, per_station_deadline_s=6.0)
+            if res is not None and res.state == "completed":
+                return res
+        except Exception as exc:
+            last_err = exc
+            continue
+    return failed(f"kiwi_public_receivers_busy_or_unreachable: {type(last_err).__name__ if last_err else 'timeout'}")
 
 
 class RequestForms(HTMLParser):
@@ -2442,15 +2587,17 @@ def build_entries():
             freq_khz=number(10, 30_000),
             bandwidth_khz=number(0.5, 10_000),
         ),
-        "Read calibrated waterfall bins and peak-to-median signal level from an operator-configured receiver.",
+        "Capture live HF radio spectrum waterfall bins (10-30000 kHz) and peak-to-median SNR from a real physical KiwiSDR antenna (pass station='auto' for automatic live receiver selection, or a station from kiwisdr.stations.list).",
         KIWI,
         mode="free",
         interface="websocket",
         handler=LiveJob(kiwi_submit, kiwi_poll),
         docs="https://github.com/jks-prv/kiwiclient",
         metadata={
+            "live_hardware": True,
             "operator_stations_env": "TOORUS_KIWI_STATIONS",
-            "live_dependency": "websockets>=15",
+            "public_auto_env": "TOORUS_KIWI_PUBLIC_ENABLED",
+            "live_dependency": "websockets>=14",
             "operator_station_fields": [
                 "url",
                 "calibration_db",

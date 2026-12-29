@@ -18,7 +18,7 @@ set up toorus - https://research.shunyaekam.com/toorus/llms.txt
 Or connect directly via CLI / MCP:
 
 ```sh
-curl -fsSL https://api.research.shunyaekam.com/install.sh | sh
+curl -fsSL https://toorus.shunyaekam.com/install.sh | sh
 toorus login --guest
 ```
 

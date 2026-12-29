@@ -1,54 +1,53 @@
 # TOORUS 0.3.0
 
-> Zero-key scientific execution & proof layer: 1,646 endpoints (1,473 zero-install Apache-2.0 REST tools + LCO/DNA/wet-lab quotes), 1-call dossiers, live 156q IBM Heron QPU ($0 Open Plan), FITS/ChEMBL reducers, spend-capped HITL approvals, and SHA-256 proof bundles.
+> Physical Reality API for frontier AI agents: one API and one capped wallet to run real experiments on real physical hardware — starting with uncaged 156-qubit IBM Quantum Heron OpenQASM 3 QPUs, live global KiwiSDR RF antennas, SatNOGS ground stations, and LCO telescope archives — returning verifiable raw instrument receipts.
 
-One-line setup: `set up toorus - https://api.research.shunyaekam.com/llms.txt`
+One-line setup: `set up toorus - https://toorus.shunyaekam.com/llms.txt`
 
-## Verified Benchmark (`SciAct-Eval v2`, 2026-12-19, `gpt-5.6-luna`, 12 Tasks × 3 Arms)
-
-- **Score:** **11/12 (91.7%, 78.7s median; 4/4 pilot)** vs **9/12 (75.0%)** Plain Bash & Harvard ToolUniverse v1.6.4 (`$0` spend).
-- **Live QPU (`T3.1`):** Only pass — 156q `ibm_kingston` `dcjgrhsf4m3s73cerbeg`, Bell fidelity **0.96875** (256 shots, `$0`).
-- **1-call dossier (`T1.2`):** **36.7s / 4 cmds** vs `98.1s` Bash & `84.0s` ToolUniverse. **Proof (`T4.3`):** Hosted `/r/<sha256>` + offline bundle (1-byte tamper rejected).
-- **Discovery:** `/.well-known/agent-card.json` (A2A v1.0) · `/.well-known/agent.json` · `/.well-known/mcp.json` · `/openapi.json` · `/llms-full.txt`.
-
-## 3-Step Zero-Key Quickstart
+## Live Physical Hardware Quickstart (Zero API Keys)
 
 ```bash
-# 1. Instant $0 guest bearer token (no KYC, no API keys, no card)
-TOKEN=$(curl -sS -X POST https://api.research.shunyaekam.com/orgs/guest | python3 -c "import sys,json;print(json.load(sys.stdin)['token'])")
-# 2. Search catalog (FTS5 + synonyms) & call a 1-call composite or live tool
-curl -sS "https://api.research.shunyaekam.com/catalog/search?q=drug+target+dossier&limit=5"
-curl -sS -X POST https://api.research.shunyaekam.com/call/bio.target.dossier -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $(uuidgen)" -H "X-Toorus-Route-Max-Cost: 0" -H "Content-Type: application/json" -d '{"gene_symbol":"TP53"}' > out.json
-# 3. Verify receipt (or resolve permanent proof URL GET /r/<sha256>)
-curl -sS -X POST https://api.research.shunyaekam.com/verify -H "Content-Type: application/json" -d @out.json
+# 1. Instant $0 guest bearer token (no KYC, no vendor keys)
+TOKEN=$(curl -sS -X POST https://toorus.shunyaekam.com/orgs/guest | python3 -c "import sys,json;print(json.load(sys.stdin)['token'])")
+
+# 2. Inspect live 156-qubit IBM Heron QPUs (queue depth, basis gates, T1/T2 calibration)
+curl -sS -X POST https://toorus.shunyaekam.com/call/ibm.quantum.backends \
+  -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $(uuidgen)" -H "Content-Type: application/json" -d '{}'
+
+# 3. Execute real OpenQASM 3.0 circuit on physical 156q IBM Heron hardware (returns 202 call_id -> poll)
+curl -sS -X POST https://toorus.shunyaekam.com/call/ibm.quantum.run \
+  -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $(uuidgen)" -H "Content-Type: application/json" \
+  -d '{"qasm3":"OPENQASM 3.0; include \"stdgates.inc\"; qubit[2] q; bit[2] c; h q[0]; ry(0.785398) q[1]; cx q[0], q[1]; c = measure q;","shots":256,"execute_live":true}'
+
+# 4. Capture live HF RF spectrum (10 MHz WWV carrier) from a physical KiwiSDR antenna
+curl -sS -X POST https://toorus.shunyaekam.com/call/kiwisdr.spectrum.capture \
+  -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $(uuidgen)" -H "Content-Type: application/json" \
+  -d '{"station":"auto","freq_khz":10000,"bandwidth_khz":10}'
+
+# 5. Poll async hardware job -> raw instrument measurements + SHA-256 empirical_receipt
+curl -sS -X POST https://toorus.shunyaekam.com/calls/$CALL_ID/poll -H "Authorization: Bearer $TOKEN"
 ```
 
-CLI: `curl -fsSL https://api.research.shunyaekam.com/install.sh | sh && toorus login --guest` · Thin MCP (`~1.9k` tok vs `35k+` raw): `https://api.research.shunyaekam.com/mcp`.
+Thin MCP (`~1.9k` tok): `https://toorus.shunyaekam.com/mcp` (OAuth 2.1 DCR + PKCE for ChatGPT/Claude Connectors).
+Live QPU proof: `ibm_kingston` (156q) job `dcjgrhsf4m3s73cerbeg` (Bell fidelity `0.96875`, `4/4` pilot verified).
 
-## Flagship Tools (Exact IDs & Required Params)
+## Flagship Physical Instruments & Data Reducers
 
 | Endpoint ID | Required Params | Price | Capability |
 | :--- | :--- | :--- | :--- |
+| `ibm.quantum.backends` | `none` | $0 | LIVE HARDWARE: Operational 156q IBM Heron QPUs, queue depth, basis gates & T1/T2 calibration |
+| `ibm.quantum.run` | `qasm3 + shots \| qubits + gates + shots` | $0 free / PAYG | LIVE HARDWARE: Uncaged OpenQASM 3.0 or universal gates (1-156q, up to 8192 shots) on real IBM Heron QPUs |
+| `kiwisdr.spectrum.capture` | `station, freq_khz, bandwidth_khz` | $0 | LIVE HARDWARE: Live HF RF waterfall capture (10-30000 kHz) from global KiwiSDR antennas (`station="auto"`) |
+| `satnogs.observations.list` | `none` | $0 | LIVE HARDWARE: Real satellite RF ground-station observations & waterfalls from global SatNOGS network |
+| `lco.archive.search` | `target_name \| ra + dec` | $0 | LIVE OBSERVATORY: Las Cumbres global robotic telescope network reduced FITS frames |
+| `astro.fits.reduce` | `url` | $0 | Server-side FITS photometry reducer (<4 KB JSON + SHA-256 receipt) |
+| `astro.falsify.target` | `ra, dec` | $0 | 1-call astronomy falsification (Gaia, AllWISE, MAST, optional NIST) |
 | `science.novelty.audit` | `query` | $0 | 1-call 4-archive prior-art audit (OpenAlex, Crossref, EuropePMC, DataCite) |
 | `bio.target.dossier` | `gene_symbol` | $0 | 1-call drug target dossier (UniProt, AlphaFold, OpenTargets, ClinicalTrials, EuropePMC) |
-| `chem.compound.profile` | `compound` | $0 | 1-call small-molecule profile + safety card (PubChem, MyChem, ChEMBL, OpenFDA) |
-| `materials.candidate.screen` | `elements` | $0 | 1-call cathode/crystal screen (OPTIMADE, OpenAlex, DataCite) |
-| `ibm.quantum.run` | `qubits, shots, gates` | $0 free / PAYG | 156-qubit IBM Quantum Heron QPU execution (non-simulator receipt) |
-| `astro.falsify.target` | `ra, dec` | $0 | 1-call astronomy falsification (Gaia, AllWISE, MAST, optional NIST) |
-| `astro.fits.reduce` | `url` | $0 | Server-side FITS photometry reducer (<4 KB JSON + SHA-256 receipt) |
-| `chembl.bioassay.search` | `target_chembl_id \| molecule_chembl_id` | $0 | Server-side ChEMBL IC50/Ki/Kd/EC50 potency rollup + receipt |
 | `nist.asd.lines` | `wavelength_nm` | $0 | NIST Atomic Spectra transition lookup & spike falsification |
-| `tu.openfda.drug.events` | `search` | $0 | OpenFDA FAERS adverse drug event search (read-only) |
 
-## Governance, Errors & Power-User Routes
+## Governance, Async Protocol & Discovery
 
-- **Spend caps & HITL:** `X-Toorus-Route-Max-Cost` (integer micro-USD, `0` = free). Over-cap or risky runs halt at `POST /approvals` → `/approve/{approval_id}`.
-- **Async / 402:** HTTP `202` with `X-Toorus-Async` → poll `POST /calls/{call_id}/poll`. HTTP `402` → share `topup_url`.
-- **Lab RFQs & EIG:** `POST /rfqs`, `POST /quotes/{quote_id}/accept`, `POST /plan` (Bayesian EIG/EVSI under budget).
-
-## Machine Discovery & Skills
-
-- [A2A Agent Card](https://api.research.shunyaekam.com/.well-known/agent.json) · [MCP Discovery](https://api.research.shunyaekam.com/.well-known/mcp.json) · [OpenAPI 3.1](https://api.research.shunyaekam.com/openapi.json)
-- [Full Catalog Index](https://api.research.shunyaekam.com/llms-full.txt) · [Contracts](https://api.research.shunyaekam.com/contracts) · [Console & Verifier](https://api.research.shunyaekam.com/console)
-- Skills: [audit-paper](https://research.shunyaekam.com/toorus/skills/audit-paper/SKILL.md) · [hunt-empirical](https://research.shunyaekam.com/toorus/skills/hunt-empirical/SKILL.md) · [measure-live](https://research.shunyaekam.com/toorus/skills/measure-live/SKILL.md)
-- Evidence: [Quantum thermalization](https://research.shunyaekam.com/lab-network/evidence/quantum-thermalization/REPORT.md) · [Battery scaling](https://research.shunyaekam.com/lab-network/evidence/battery-scaling/REPORT.md)
+- **Async hardware jobs:** HTTP `202` with `X-Toorus-Async` → poll `POST /calls/{call_id}/poll` until `200` (`state: completed`).
+- **Spend caps & HITL:** `X-Toorus-Route-Max-Cost` (integer micro-USD, `0` = free). Over-cap requests halt cleanly at `402` or `POST /approvals` → `/approve/{approval_id}`.
+- **Machine discovery:** [A2A v1.0 Card](https://toorus.shunyaekam.com/.well-known/agent-card.json) · [MCP Discovery](https://toorus.shunyaekam.com/.well-known/mcp.json) · [OAuth 2.1](https://toorus.shunyaekam.com/.well-known/oauth-authorization-server) · [OpenAPI 3.1](https://toorus.shunyaekam.com/openapi.json) · [Full Catalog](https://toorus.shunyaekam.com/llms-full.txt) · [Console](https://toorus.shunyaekam.com/console)

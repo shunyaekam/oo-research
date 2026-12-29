@@ -18,7 +18,7 @@ from urllib.parse import quote, urlsplit
 
 import httpx
 
-DEFAULT_URL = "https://api.research.shunyaekam.com"
+DEFAULT_URL = "https://toorus.shunyaekam.com"
 REQUEST_TIMEOUT = 30
 RATINGS = ("useful", "partly", "not_useful", "not_sure")
 PLATFORM_COMMANDS = frozenset(

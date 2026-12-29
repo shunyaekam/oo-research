@@ -880,7 +880,7 @@ class PaidScienceArbitrageAdapter(ProviderAdapter):
                     "the scientific claims or reproducibility of the indexed papers."
                 ),
             },
-            price_micro=PRICE_S2_MICRO,
+            price_micro=PRICE_S2_MICRO if house_key else 0,
             secrets=secrets,
             provider_ref=f"s2:{raw_sha[:16]}",
         )
@@ -1022,7 +1022,7 @@ class PaidScienceArbitrageAdapter(ProviderAdapter):
                     "constitute clinical guidance, causal proof, or peer-review verification."
                 ),
             },
-            price_micro=PRICE_NCBI_MICRO,
+            price_micro=PRICE_NCBI_MICRO if house_key else 0,
             secrets=secrets,
             provider_ref=f"ncbi:{db}:{s_sha[:16]}",
         )

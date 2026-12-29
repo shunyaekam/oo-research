@@ -1730,21 +1730,41 @@ class ExecutionEngine:
                 c.execute("DELETE FROM campaign_commitments WHERE ref=?", (cid,))
                 err_payload = {"error": "provider_failed", "call_id": cid}
                 http_status = 502
-                if isinstance(result.payload, dict) and result.payload.get("error") == "upstream_unavailable":
-                    http_status = int(result.payload.get("status") or 503)
-                    if http_status not in {502, 503, 504}:
+                if isinstance(result.payload, dict) and result.payload.get("error"):
+                    err_code = str(result.payload.get("error"))
+                    raw_status = result.payload.get("status")
+                    if err_code == "upstream_unavailable":
+                        http_status = int(raw_status or 503)
+                        if http_status not in {502, 503, 504}:
+                            http_status = 503
+                        err_payload = {"call_id": cid}
+                        for key in (
+                            "error",
+                            "source",
+                            "message",
+                            "fallback_tool",
+                            "fallback_params",
+                            "hint",
+                        ):
+                            if key in result.payload and result.payload[key] is not None:
+                                err_payload[key] = result.payload[key]
+                    elif err_code == "house_key_not_configured" or raw_status == 503:
                         http_status = 503
-                    err_payload = {"call_id": cid}
-                    for key in (
-                        "error",
-                        "source",
-                        "message",
-                        "fallback_tool",
-                        "fallback_params",
-                        "hint",
-                    ):
-                        if key in result.payload and result.payload[key] is not None:
-                            err_payload[key] = result.payload[key]
+                        err_payload = {"call_id": cid}
+                        for key in ("error", "endpoint_id", "provider", "detail", "hint"):
+                            if key in result.payload and result.payload[key] is not None:
+                                err_payload[key] = result.payload[key]
+                    elif raw_status in {400, 404, 409, 422, 429, 502, 504}:
+                        http_status = int(raw_status)
+                        err_payload = {"call_id": cid}
+                        for key in ("error", "endpoint_id", "provider", "detail", "hint"):
+                            if key in result.payload and result.payload[key] is not None:
+                                err_payload[key] = result.payload[key]
+                    else:
+                        err_payload = {"error": err_code, "call_id": cid}
+                        for key in ("detail", "provider", "hint"):
+                            if key in result.payload and result.payload[key] is not None:
+                                err_payload[key] = result.payload[key]
                 c.execute(
                     "UPDATE calls SET state='refunded',result_json=?,http_status=?,completed_at=? WHERE call_id=?",
                     (
