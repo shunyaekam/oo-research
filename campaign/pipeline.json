@@ -54,21 +54,21 @@
       "detail": "Every real relabeling is covered for the fixed square-root cost on levels 0, 9 and 25. The registered convex-power conjecture concerns q greater than one."
     }
   ],
-  "updated_at": "2026-12-31T20:16:14+00:00",
+  "updated_at": "2026-12-31T20:29:02+00:00",
   "counts": {
     "leads": 26,
     "problems": 9,
-    "attempts": 219334335236,
+    "attempts": 219334344652,
     "candidates": 0,
     "partial_results": 8,
     "solutions": 1,
     "exclusions": 3
   },
   "evaluations": {
-    "werner": 15212282,
+    "werner": 15221063,
     "coherent-cats": 374272,
-    "coherent-bands": 123455,
-    "three-level": 248601,
+    "coherent-bands": 123486,
+    "three-level": 248665,
     "agent-witnesses": 1,
     "bmv-three-level": 192,
     "transport-polygons": 1088,
@@ -77,7 +77,7 @@
     "golay-repairs": 269543351,
     "golay-splices": 14890120410,
     "golay-splice-tails": 204138062744,
-    "schmidt-seven-pairs": 2137860
+    "schmidt-seven-pairs": 2138400
   },
   "attempts_definition": "Recorded search evaluations across the listed arms. Repeated states may occur.",
   "problems": [
@@ -602,8 +602,8 @@
       "id": "schmidt-pair-search",
       "title": "Rank-seven frames in local dimension 16",
       "status": "under_investigation",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/schmidt-seven-pairs/003958.json",
-      "detail": "2,137,860 exact frame evaluations. Largest pair weight 2. A weight above 2 would defeat the proposed proof extension.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/schmidt-seven-pairs/003959.json",
+      "detail": "2,138,400 exact frame evaluations. Largest pair weight 2. A weight above 2 would defeat the proposed proof extension.",
       "problem_id": "e27-schmidt"
     },
     {
@@ -663,28 +663,28 @@
       "problem_id": "refined-bmv"
     },
     {
-      "id": "round-3911",
-      "title": "Research round 3911",
+      "id": "round-3912",
+      "title": "Research round 3912",
       "status": "completed",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/rounds/00003911.json",
-      "detail": "2,253 Werner vectors evaluated.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/rounds/00003912.json",
+      "detail": "8,781 Werner vectors evaluated.",
       "problem_id": "werner-endpoint",
-      "updated_at": "2026-12-31T20:15:44.503669+00:00"
+      "updated_at": "2026-12-31T20:28:23.431566+00:00"
     },
     {
-      "id": "coherent-bands-00003899",
+      "id": "coherent-bands-00003900",
       "title": "Coherent-band screen",
       "status": "screen_only",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/coherent-bands/00003899.json",
-      "detail": "32 states tested on photon levels 5, 6, 7, 8, 9, 10, 11.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/coherent-bands/00003900.json",
+      "detail": "31 states tested on photon levels 0, 2, 4, 8, 16, 24.",
       "problem_id": "gagatsos-2026-c1"
     },
     {
-      "id": "three-level-batch-00003898",
+      "id": "three-level-batch-00003899",
       "title": "Three-level screen",
       "status": "screen_only",
-      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/three-level/batch-00003898.json",
-      "detail": "64 states tested on photon levels 2, 3, 5.",
+      "url": "https://github.com/shunyaekam/oo-research/blob/research/campaign/three-level/batch-00003899.json",
+      "detail": "64 states tested on photon levels 2, 4, 5.",
       "problem_id": "gagatsos-2026-c1"
     },
     {
